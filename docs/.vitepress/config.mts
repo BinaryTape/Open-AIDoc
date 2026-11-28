@@ -83,7 +83,9 @@ export default defineConfig({
       alias: [
         { find: '@', replacement: resolve(__dirname, '../.vitepress') },
         // The outline, with the primary labels of headings (P2-26)
-        { find: /^.*\/VPDocOutlineItem\.vue$/, replacement: resolve(__dirname, 'theme/OutlineItem.vue') }
+        { find: /^.*\/VPDocOutlineItem\.vue$/, replacement: resolve(__dirname, 'theme/OutlineItem.vue') },
+        // The outline's first item is the page's title, with no title above it (P2-38)
+        { find: /^.*\/VPDocAsideOutline\.vue$/, replacement: resolve(__dirname, 'theme/AsideOutline.vue') }
       ]
     },
     plugins: [liquidIncludePlugin(), releaseSfcAstPlugin()],

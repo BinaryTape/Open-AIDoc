@@ -28,6 +28,7 @@ const { defaultStrategy } = await import('../tools/pipeline/sync-strategies/stra
 const { koogStrategy } = await import('../tools/pipeline/sync-strategies/strategy-koog.mjs')
 const { FatalApiError } = await import('../tools/pipeline/utils/llm-retry.mjs')
 const { snapshotSource } = await import('../tools/pipeline/utils/snapshot-source.mjs')
+const { syncSidebar } = await import('../tools/pipeline/processors/SidebarProcessor.mjs')
 
 const LANGS = ['zh-Hans', 'zh-Hant', 'ja', 'ko']
 const LOCALE_PREFIX: Record<string, string> = { 'zh-Hans': '', 'zh-Hant': 'zh-Hant/', ja: 'ja/', ko: 'ko/' }
@@ -633,5 +634,49 @@ describe('docs pipeline with a snapshot source', () => {
 
     expect(originLog()).toHaveLength(commits)
     expect(readSite('docs/snap/guide.md')).toContain('[zh-Hans]')
+  })
+})
+
+// A Writerside repository: its sidebar labels are kept in the locale files
+describe('docs pipeline with a Writerside tree', () => {
+  const ws = {
+    ...repos[0], id: 'ws', docType: 'ws', sidebarId: 'ws', repo: 'test/ws', cloneDir: 'ws-repo',
+    lastCheckFile: '.github/last_check_ws.txt',
+    syncStrategy: { ...defaultStrategy, postSync: (repoPath: string) => syncSidebar(join(repoPath, 'docs/ws.tree'), 'ws') },
+  }
+  const tree = (entry: string) => `<instance-profile id="ws"><toc-element topic="guide.md"/>${entry}</instance-profile>\n`
+  const label = (dir: string, lang: string) =>
+    JSON.parse(readFileSync(join(dir, `docs/.vitepress/locales/${lang}.json`), 'utf8'))['ws.setup']
+
+  beforeEach(() => {
+    const dir = join(root, 'upstream', 'ws')
+    mkdirSync(dir, { recursive: true })
+    git(dir, 'init', '-q', '-b', 'main')
+    commitUpstream('ws', {
+      'docs/guide.md': doc('Guide', ['Install', 'Configure', 'Run']),
+      'docs/setup.md': doc('Setup', ['Gradle', 'Maven', 'Verify']),
+      'docs/ws.tree': tree('<toc-element topic="setup.md" toc-title="Set it up"/>'),
+    }, 'initial docs')
+  })
+
+  // P3-17 in one process; P3-32: the CI jobs carry the deletion into the commit too
+  it('drops the label of an entry upstream no longer gives a toc-title, in CI jobs as in one process', async () => {
+    await runPipeline({ repos: [ws], repoUrl })
+    expect(label(site(), 'en')).toBe('Set it up')
+    for (const lang of LANGS) expect(label(site(), lang)).toBe(`[${lang}] Set it up`)
+
+    commitUpstream('ws', { 'docs/ws.tree': tree('<toc-element topic="setup.md"/>') }, 'untitle setup')
+    process.chdir(checkout('job-ws'))
+    const context = await translateRepos({ repos: [ws], repoUrl })
+    await exportRepoChanges(context, join(artifacts(), 'sync-ws'))
+    const { dir } = await finalizeJob('finalize', ['ws'])
+
+    for (const lang of ['en', ...LANGS]) expect(label(dir, lang), lang).toBeUndefined()
+    expect(JSON.parse(readFileSync(join(dir, 'docs/.vitepress/locales/ja.json'), 'utf8'))['site.title']).toBe('[ja] Docs')
+
+    process.chdir(site())
+    await runPipeline({ repos: [ws], repoUrl })
+    expect(label(site(), 'ja')).toBeUndefined()
+    expect(treeOf(dir)).toBe(git(origin(), 'rev-parse', 'main^{tree}'))
   })
 })
