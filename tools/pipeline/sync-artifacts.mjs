@@ -12,7 +12,7 @@
  *
  * The locale files are the only files several repositories write to (each
  * adds its own `<docType>.*` sidebar labels), so they travel as a key delta
- * and are merged, not copied. Artifacts are applied in REPOS order, which is
+ * (null for a key the run removed) and are merged, not copied. Artifacts are applied in REPOS order, which is
  * the order a single run writes in; overlapping files (shared image folders)
  * end up exactly as a single run would leave them.
  */
@@ -97,12 +97,16 @@ export async function exportRepoChanges(context, outDir) {
     }
   }
 
-  // Sidebar labels a strategy registered in the locale files
+  // Sidebar labels a strategy registered in the locale files, and those it
+  // removed as null (a label upstream dropped, P3-17; P3-32)
   const locales = {};
   for (const name of await glob("*.json", { cwd: LOCALE_DIR })) {
     const file = `${LOCALE_DIR}/${name}`;
     const [before, after] = [await headJson(file), await readJson(file)];
     const delta = Object.fromEntries(Object.entries(after).filter(([key, value]) => before[key] !== value));
+    for (const key of Object.keys(before)) {
+      if (!Object.hasOwn(after, key)) delta[key] = null;
+    }
     if (Object.keys(delta).length > 0) locales[name] = delta;
   }
 
@@ -172,7 +176,11 @@ export async function applyRepoArtifacts(artifactsDir, expected) {
 
   for (const [name, delta] of Object.entries(localeUpdates)) {
     const file = `${LOCALE_DIR}/${name}`;
-    await fs.outputFile(file, JSON.stringify({ ...(await readJson(file)), ...delta }, null, 2) + "\n");
+    const merged = { ...(await readJson(file)), ...delta };
+    for (const [key, value] of Object.entries(delta)) {
+      if (value === null) delete merged[key];
+    }
+    await fs.outputFile(file, JSON.stringify(merged, null, 2) + "\n");
     context.gitAddPaths.add(file);
   }
 
