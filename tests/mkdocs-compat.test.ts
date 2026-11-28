@@ -392,3 +392,25 @@ describe('Koog collapsible admonition boundaries', () => {
     expect(html).not.toContain('## Following heading')
   })
 })
+
+// docs.koog.ai (Material's .tabbed-labels): the tabs stay on one line and scroll sideways when they do not
+// fit, its scroll bar hidden, over a line across the whole bar; the selected tab's line is as wide as the tab (P2-19)
+describe('the tab bar of MkDocs content tabs', () => {
+  const css = readFileSync('docs/.vitepress/theme/style.css', 'utf8').replace(/\r\n/g, '\n')
+  const rule = (selector: string) => css.match(new RegExp(selector.replace(/[.*+?^${}()|[\]\>]/g, '\$&') + ' \{([^}]*)\}'))?.[1] ?? ''
+
+  it('is one line that scrolls, under a continuous line', () => {
+    const bar = rule('.ws-tabs-static > .ws-tablist')
+    expect(bar).toContain('display: flex;')
+    expect(bar).toContain('overflow-x: auto;')
+    expect(bar).toContain('scrollbar-width: none;')
+    expect(bar).toContain('box-shadow: inset 0 -1px 0 var(--vp-c-divider);')
+    expect(rule('.ws-tabs-static > .ws-tablist::-webkit-scrollbar')).toContain('display: none;')
+    expect(rule('.ws-tabs-static > .ws-tablist > .ws-tab')).toContain('flex-shrink: 0;')
+    const line = rule('.ws-tabs-static > .ws-tablist > .ws-tab::after')
+    expect(line).toContain('right: 0;')
+    expect(line).toContain('bottom: 0;')
+    expect(line).toContain('left: 0;')
+    expect(line).toContain('background-color: transparent;')
+  })
+})
