@@ -3,15 +3,25 @@ import { computed, onMounted, onUnmounted, onUpdated, ref, shallowRef } from 'vu
 import { useData } from 'vitepress'
 import { useLayout } from 'vitepress/dist/client/theme-default/composables/layout.js'
 import { useAside } from 'vitepress/dist/client/theme-default/composables/aside.js'
+import { docFramework } from '../doc-frameworks'
 import OutlineItem from './OutlineItem.vue'
 
-// VitePress's VPDocAsideOutline (config.mts aliases it here), as the outline on
-// kotlinlang.org and ktor.io (P2-38): no title above it, and the page's title
-// as its first item, highlighted from the top of the page down to the first
-// heading. The title stays for screen readers, in the page's language.
+// VitePress's VPDocAsideOutline (config.mts aliases it here), as the outline
+// on each upstream site (P2-38):
+// - kotlinlang.org, ktor.io (Writerside): no title above it, and the page's
+//   title as its first item, highlighted from the top of the page down to the
+//   first heading
+// - docs.koog.ai, Coil, SQLDelight (MkDocs): a title above it ("On this page",
+//   "Table of contents"), no item for the page's title, as VitePress has it
+// - insert-koin.io (Docusaurus): neither
+// A title not shown stays for screen readers, in the page's language.
 const { theme, page } = useData()
 const { headers, hasLocalNav } = useLayout()
 const { isAsideEnabled } = useAside()
+
+const framework = computed(() => docFramework(page.value.relativePath))
+const hasTitleItem = computed(() => framework.value === 'Writerside')
+const showsLabel = computed(() => framework.value !== 'Writerside' && framework.value !== 'Docusaurus')
 
 // As VitePress's resolveTitle (composables/outline.js)
 const label = computed(() => theme.value.outline?.label ?? theme.value.outlineTitle ?? 'On this page')
@@ -43,8 +53,8 @@ function readPageTitle() {
   if (now?.title !== next?.title || now?.link !== next?.link) pageTitle.value = next
 }
 
-// VitePress's useActiveAnchor, except that the page's title is the active
-// item where VitePress has none
+// VitePress's useActiveAnchor, except that the page's title, where it is an
+// item, is the active one where VitePress has none
 type Flat = { link: string; element?: HTMLElement }
 const flatten = (items: readonly any[]): Flat[] => items.flatMap((h) => [h, ...flatten(h.children ?? [])])
 
@@ -137,11 +147,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     <div class="content">
       <div class="outline-marker" ref="marker" />
 
-      <div aria-level="2" class="visually-hidden" id="doc-outline-aria-label" role="heading">
+      <div aria-level="2" :class="showsLabel ? 'outline-title' : 'visually-hidden'" id="doc-outline-aria-label" role="heading">
         {{ label }}
       </div>
 
-      <a ref="titleLink" class="outline-link outline-page-title" :href="title.link" :title="title.title">{{ title.title }}</a>
+      <a v-if="hasTitleItem" ref="titleLink" class="outline-link outline-page-title" :href="title.link" :title="title.title">{{ title.title }}</a>
       <OutlineItem :headers :root="true" />
     </div>
   </nav>
@@ -178,6 +188,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     top 0.25s cubic-bezier(0, 1, 0.5, 1),
     background-color 0.5s,
     opacity 0.25s;
+}
+
+/* As VitePress has it */
+.outline-title {
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 /* As the items below (OutlineItem.vue) */
