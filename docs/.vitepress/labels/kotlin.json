@@ -2,39 +2,47 @@
   "primary": {
     "experimental-general": {
       "name": "Experimental",
+      "shortName": "Experimental",
       "color": "red",
       "description": "The feature is Experimental. It may be dropped or changed at any time. Use it only for evaluation purposes."
     },
     "experimental-opt-in": {
       "name": "Experimental",
+      "shortName": "Experimental",
       "color": "red",
       "description": "The feature is Experimental. It may be dropped or changed at any time. Opt-in is required (see the details below), and you should use it only for evaluation purposes."
     },
     "experimental-exp": {
       "name": "Experimental",
+      "shortName": "Experimental",
       "color": "red",
       "description": "This includes features with Beta, Alpha, and Experimental status."
     },
     "stable": {
       "name": "Stable",
+      "shortName": "Stable",
       "color": "green"
     },
     "alpha": {
       "name": "Alpha",
+      "shortName": "α",
       "color": "strawberry",
       "description": "The feature is in Alpha. It may change incompatibly and require manual migration in the future."
     },
     "beta": {
       "name": "Beta",
+      "shortName": "β",
       "color": "tangerine",
       "description": "The feature is in Beta. It is almost stable, but migration steps may be required in the future. We'll do our best to minimize any changes you have to make."
     },
     "advanced": {
       "name": "Advanced",
+      "shortName": "☆",
       "color": "purple"
     },
     "eap": {
       "name": "EAP",
+      "shortName": "EAP",
       "color": "red",
       "description": "This functionality is available only in the latest EAP version."
     }

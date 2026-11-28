@@ -10,7 +10,8 @@
  * Values follow the labels on kotlinlang.org (.sub-title__labels,
  * .label__content): white text on the label's colour, the colours measured
  * there. `ws-label--<colour>` sets --ws-label-color, which both draw with. A
- * label labels.list gives no colour is grey.
+ * label labels.list gives no colour (KMP's EAP) is purple, as kotlinlang.org
+ * shows it (P2-35).
  * -------------------------------------------------------------------------- */
 
 .ws-label--black { --ws-label-color: #19191c; }
@@ -22,6 +23,7 @@
 .ws-label--strawberry { --ws-label-color: #ff318c; }
 .ws-label--tangerine { --ws-label-color: #fc801d; }
 .ws-label--yellow { --ws-label-color: #f3c033; }
+.ws-label--default { --ws-label-color: #7f52ff; }
 
 /* Black on the dark background would vanish */
 .dark .ws-label--black { --ws-label-color: #3d3d42; }
@@ -37,7 +39,7 @@
   display: inline-block;
   padding: 2px 8px;
   border-radius: 4px;
-  background-color: var(--ws-label-color, #8e8e93);
+  background-color: var(--ws-label-color, #7f52ff);
   color: #fff;
   font-size: 13px;
   font-weight: 400;
@@ -52,8 +54,8 @@
   margin-right: 5px;
   padding: 2px 8px;
   border-radius: 4px;
-  color: var(--ws-label-color, #8e8e93);
-  background-color: color-mix(in srgb, var(--ws-label-color, #8e8e93) 20%, transparent);
+  color: var(--ws-label-color, #7f52ff);
+  background-color: color-mix(in srgb, var(--ws-label-color, #7f52ff) 20%, transparent);
   font-size: 13px;
   line-height: 20px;
   cursor: default;

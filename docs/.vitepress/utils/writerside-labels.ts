@@ -16,6 +16,8 @@ import { labelWithVariables, parseVariables } from './variable-text'
  */
 export interface Label {
   name: string
+  /** What the outline beside the page shows: "α" for Alpha, Ktor's "S" for Server Plugin (P2-35) */
+  shortName?: string
   color?: string
   description?: string
 }

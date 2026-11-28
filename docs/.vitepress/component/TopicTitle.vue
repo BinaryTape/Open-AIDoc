@@ -28,6 +28,8 @@ const {page} = useData()
 // colours in styles/ws-label.css. An id labels.list does not have shows as itself, in grey.
 const label = computed(() => findLabel('primary', labelsDocType(page.value.relativePath), props.labelRef))
 const labelText = computed(() => label.value?.name ?? props.labelRef)
+// The outline shows the short name (P2-35); only written when it is another text
+const shortText = computed(() => label.value?.shortName && label.value.shortName !== labelText.value ? label.value.shortName : undefined)
 const colorClass = computed(() => labelColorClass(label.value))
 // The heading carries the label too (data-ws-label*), for the outline: theme/OutlineItem.vue only sees the heading
 
@@ -44,6 +46,7 @@ const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}
         :is="props.level ? 'h' + props.level : 'h1'"
         :id="props.id"
         :data-ws-label="labelRef ? labelText : undefined"
+        :data-ws-label-short="labelRef ? shortText : undefined"
         :data-ws-label-class="labelRef ? colorClass : undefined"
         :data-ws-label-description="label?.description"
     >{{ props.title }}</component>
@@ -81,7 +84,7 @@ const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}
   width: 100%;
   height: 330px;
   border-radius: 4px;
-  background-image: linear-gradient(155deg, color-mix(in srgb, var(--ws-label-color, #8e8e93) 20%, transparent), transparent 24%);
+  background-image: linear-gradient(155deg, color-mix(in srgb, var(--ws-label-color, #7f52ff) 20%, transparent), transparent 24%);
 }
 
 /* Values of .label__content on kotlinlang.org */
@@ -94,6 +97,6 @@ const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}
   font-weight: 400;
   line-height: 20px;
   color: #fff;
-  background-color: var(--ws-label-color, #8e8e93);
+  background-color: var(--ws-label-color, #7f52ff);
 }
 </style>

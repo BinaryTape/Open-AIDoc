@@ -26,7 +26,8 @@ const decode = (text) =>
 /**
  * @param {string} xml - labels.list
  * @returns {{primary: Record<string, Label>, secondary: Record<string, Label>}}
- * @typedef {{name: string, color?: string, description?: string}} Label
+ * @typedef {{name: string, shortName?: string, color?: string, description?: string}} Label
+ *   shortName: what the outline beside the page shows (`short-name`, "α" for Alpha)
  */
 export function parseLabels(xml) {
   const labels = { primary: {}, secondary: {} };
@@ -36,6 +37,7 @@ export function parseLabels(xml) {
     const description = decode(body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
     labels[kind][attributes.id] = {
       name: attributes.name ?? attributes.id,
+      ...(attributes["short-name"] ? { shortName: attributes["short-name"] } : {}),
       ...(attributes.color ? { color: attributes.color } : {}),
       ...(description ? { description } : {}),
     };

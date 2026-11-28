@@ -4,6 +4,7 @@ import { useData } from 'vitepress'
 import { useLayout } from 'vitepress/dist/client/theme-default/composables/layout.js'
 import { useAside } from 'vitepress/dist/client/theme-default/composables/aside.js'
 import { docFramework } from '../doc-frameworks'
+import { type PageTitle, pageTitleOf, samePageTitle } from '../utils/outline-page-title'
 import OutlineItem from './OutlineItem.vue'
 
 // VitePress's VPDocAsideOutline (config.mts aliases it here), as the outline
@@ -30,27 +31,15 @@ const container = ref<HTMLElement>()
 const marker = ref<HTMLElement>()
 const titleLink = ref<HTMLAnchorElement>()
 
-// The page's h1, read like the headings below it; until the page is mounted
-// (and on the server), the title VitePress has for the page
-const pageTitle = shallowRef<{ title: string; link: string } | null>(null)
-const title = computed(() => pageTitle.value ?? { title: page.value.title, link: '#' })
-
-const IGNORE = /\b(?:VPBadge|header-anchor|footnote-ref|ignore-header)\b/
+// The page's h1 and its label (utils/outline-page-title.ts); until the page is
+// mounted (and on the server), the title VitePress has for the page
+const pageTitle = shallowRef<PageTitle | null>(null)
+const title = computed<PageTitle>(() => pageTitle.value ?? { title: page.value.title, link: '#' })
 
 function readPageTitle() {
-  const h1 = document.querySelector<HTMLElement>('.VPDoc h1')
-  let next: { title: string; link: string } | null = null
-  if (h1) {
-    let text = ''
-    for (const node of h1.childNodes) {
-      if (node.nodeType === 1 && IGNORE.test((node as Element).className)) continue
-      if (node.nodeType === 1 || node.nodeType === 3) text += node.textContent
-    }
-    next = { title: text.trim() || page.value.title, link: h1.id ? '#' + h1.id : '#' }
-  }
+  const next = pageTitleOf(document.querySelector<HTMLElement>('.VPDoc h1'), page.value.title)
   // Only when it changed: setting it updates the component, which reads it again
-  const now = pageTitle.value
-  if (now?.title !== next?.title || now?.link !== next?.link) pageTitle.value = next
+  if (!samePageTitle(pageTitle.value, next)) pageTitle.value = next
 }
 
 // VitePress's useActiveAnchor, except that the page's title, where it is an
@@ -151,7 +140,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         {{ label }}
       </div>
 
-      <a v-if="hasTitleItem" ref="titleLink" class="outline-link outline-page-title" :href="title.link" :title="title.title">{{ title.title }}</a>
+      <a v-if="hasTitleItem" ref="titleLink" class="outline-link outline-page-title" :href="title.link" :title="title.title">
+        <span
+          v-if="title.label"
+          class="ws-outline-label"
+          :class="title.labelClass"
+          :title="title.labelDescription"
+        >{{ title.label }}</span>{{ title.title }}
+      </a>
       <OutlineItem :headers :root="true" />
     </div>
   </nav>

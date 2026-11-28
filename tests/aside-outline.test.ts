@@ -49,3 +49,21 @@ describe('the outline beside the page', () => {
     expect(koin).not.toContain('outline-page-title')
   })
 })
+
+// ktor.io's outline shows the label of the page's title too, by its short name (P2-35)
+describe('the page title item', () => {
+  it('takes the title and the label of the page h1', async () => {
+    const { pageTitleOf } = await import('../docs/.vitepress/utils/outline-page-title')
+    const h1 = {
+      id: '',
+      childNodes: [{ nodeType: 3, textContent: 'Ktor Server 中的 WebSockets' }, { nodeType: 1, className: 'header-anchor', textContent: '#' }],
+      dataset: { wsLabel: 'Server Plugin', wsLabelShort: 'S', wsLabelClass: 'ws-label--purple', wsLabelDescription: 'Server Plugin' },
+    } as unknown as HTMLElement
+    expect(pageTitleOf(h1, 'fallback')).toEqual({
+      title: 'Ktor Server 中的 WebSockets', link: '#', label: 'S', labelClass: 'ws-label--purple', labelDescription: 'Server Plugin',
+    })
+    const plain = { id: 'idioms', childNodes: [{ nodeType: 3, textContent: '习惯用法 ' }], dataset: {} } as unknown as HTMLElement
+    expect(pageTitleOf(plain, 'fallback')).toEqual({ title: '习惯用法', link: '#idioms' })
+    expect(pageTitleOf(null, 'fallback')).toBeNull()
+  })
+})
