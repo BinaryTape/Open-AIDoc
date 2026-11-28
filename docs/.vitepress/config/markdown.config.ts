@@ -43,6 +43,7 @@ import markdownItMkCodeTabs from "../plugins/markdown/mkdocs/markdown-it-mk-code
 import markdownItMkLinks from "../plugins/markdown/mkdocs/markdown-it-mk-links"
 import markdownItMkApiLinks from "../plugins/markdown/mkdocs/markdown-it-mk-api-links"
 import markdownItDiffTitleWrapper from "../plugins/markdown/mkdocs/markdown-it-mk-diff-code-block"
+import markdownItMkListComment from "../plugins/markdown/mkdocs/markdown-it-mk-list-comment"
 import markdownItMKInclude from "../plugins/markdown/mkdocs/markdown-it-mk-Include"
 
 // ===== Common plugins =====
@@ -154,6 +155,7 @@ export function registerMarkdownPlugins(md: any) {
   md.use(markdownItMKInclude)
   md.use(markdownItMKVars)
   md.use(markdownItDiffTitleWrapper)
+  md.use(markdownItMkListComment)
 
   // Common plugins
   md.use(markdownItRemoveContributeUrl)
