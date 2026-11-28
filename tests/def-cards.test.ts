@@ -5,7 +5,8 @@ const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 const sfc = readFileSync('docs/.vitepress/component/Def.vue', 'utf8')
 const style = strip(sfc.match(/<style scoped>([\s\S]*?)<\/style>/)![1])
 const colours = strip(readFileSync('docs/.vitepress/styles/ws-def.css', 'utf8'))
-const theme = readFileSync('docs/.vitepress/theme/index.ts', 'utf8')
+// The documentation's styles are loaded for the main site and kotlin-cn alike (P3-38)
+const theme = readFileSync('docs/.vitepress/theme/docs-components.ts', 'utf8')
 
 /** The declarations of the first rule for exactly this selector, as {property: value}. */
 const rule = (css: string, selector: string) => {
