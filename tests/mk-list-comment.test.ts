@@ -22,6 +22,8 @@ describe('a list split by a Markdown comment in an MkDocs page', () => {
     )
     expect(count(html, 'ul')).toBe(1)
     expect(count(html, 'li')).toBe(3)
+    // Blank lines between the items: every item a paragraph, the one after the comment too
+    expect(html.split(/<li>\s*<p>/).length - 1).toBe(3)
     expect(html).not.toContain('TODO')
 
     // Only across a comment, and only in MkDocs pages
