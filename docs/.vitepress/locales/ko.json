@@ -85,7 +85,7 @@
   "kotlin.kotlin-overview": "Kotlin 개요",
   "kotlin.what-s-new-in-kotlin": "Kotlin의 새로운 기능",
   "kotlin.whatsnew22": "Kotlin 2.2.0",
-  "kotlin.whatsnew-eap": "Kotlin 2.5.0-RC",
+  "kotlin.whatsnew-eap": "Kotlin 2.5.0-RC2",
   "kotlin.earlier-versions": "이전 버전",
   "kotlin.whatsnew2120": "Kotlin 2.1.20",
   "kotlin.whatsnew21": "Kotlin 2.1.0",
@@ -778,5 +778,6 @@
   "kotlin.type-specific-operations": "타입별 연산",
   "ktor.releases.group": "릴리스",
   "kmp.compose-share-feature": "콘텐츠 공유",
-  "kmp.multiplatform-reasons-to-try": "Kotlin Multiplatform을 도입하는 이유"
+  "kmp.multiplatform-reasons-to-try": "Kotlin Multiplatform을 도입하는 이유",
+  "kmp.compose-ios-text-input": "텍스트 입력 옵션"
 }

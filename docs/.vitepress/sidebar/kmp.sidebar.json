@@ -290,6 +290,10 @@
             "link": "ios-liquid-glass"
           },
           {
+            "text": "kmp.compose-ios-text-input",
+            "link": "compose-ios-text-input"
+          },
+          {
             "text": "kmp.compose-ios-touch",
             "link": "compose-ios-touch"
           },
@@ -384,6 +388,10 @@
           {
             "text": "kmp.compose-css-styles",
             "link": "compose-css-styles"
+          },
+          {
+            "text": "kmp.compose-webgl-interop",
+            "link": "compose-webgl-interop"
           },
           {
             "text": "kmp.webassembly-wasm",

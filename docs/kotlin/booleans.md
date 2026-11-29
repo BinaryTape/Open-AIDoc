@@ -1,21 +1,21 @@
 [//]: # (title: 布尔值)
-<web-summary>了解如何在 Kotlin 中使用布尔值，包括声明、逻辑运算符以及条件。</web-summary>
+<web-summary>了解如何在 Kotlin 中使用布尔值（Boolean），包括变量声明、逻辑运算符以及条件语句。</web-summary>
 
 <show-structure depth="1"/>
 
 [`Boolean`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/) 类型表示逻辑值：`true` 和 `false`。
 
-可在用于回答是非问题的函数中，以及 `while`、`if` 和 `when` 条件中使用 `Boolean` 值。
+可在回答是非问题的函数中，以及 `while`、`if` 和 `when` 的条件中使用 `Boolean` 值。
 
 ## 声明 `Boolean` 变量 {id="declare-a-boolean-variable"}
 
 要声明 `Boolean` 变量，为其赋值 `true` 或 `false` 即可。
 
-你可以显式指定 `Boolean` 类型，也可以让 Kotlin 根据值自动推断：
+你可以显式指定 `Boolean` 类型，也可以让 Kotlin 根据所赋的值进行类型推断：
 
 ```kotlin
 val isTrue: Boolean = true
-val isFalse = false // Kotlin 推断出 Boolean 类型
+val isFalse = false // Kotlin 会推断为 Boolean
 ```
 
 如果值可能为 `null`，请使用 `Boolean?`：
@@ -37,18 +37,20 @@ val isEnabled: Boolean? = null
 fun main() {
 //sampleStart
     val number = 10
-    val isPositive = number > 0 
-    println(isPositive) // true
+    val isPositive = number > 0
+    println(isPositive)
+    // true
 
     val language = "Kotlin"
-    val isEmpty = language.isEmpty() 
-    println(isEmpty) // false
+    val isEmpty = language.isEmpty()
+    println(isEmpty)
+    // false
 //sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-你也可以在条件和其他表达式中使用这些结果：
+你也可以在条件以及其他表达式中使用这些结果：
 
 ```kotlin
 fun main() {
@@ -59,7 +61,7 @@ fun main() {
     if (isPositive) {
         println("The number is positive.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
@@ -67,13 +69,13 @@ fun main() {
 ## `Boolean` 运算 {id="boolean-operations"}
 
 Kotlin 提供了用于处理 `Boolean` 值的运算符和中缀函数。
-你可以使用它们来反转 `Boolean` 值，或将多个 `Boolean` 值组合为一个结果。
+你可以使用它们对 `Boolean` 值进行取反，或者将多个 `Boolean` 值组合为单个结果。
 
 ### 逻辑非 (NOT) {id="negation-not"}
 
-NOT 运算符用于反转 `Boolean` 值。
+NOT 运算符可对 `Boolean` 值取反。
 
-要使用 NOT，请在 `Boolean` 值前放置 `!` 运算符：
+要使用 NOT，请在 `Boolean` 值前面放置 `!` 运算符：
 
 ```kotlin
 val isOn = true
@@ -82,7 +84,7 @@ val isOff = !isOn // isOff 为 false
 
 ### 逻辑与 (AND) {id="logical-and"}
 
-仅当两个操作数都为 `true` 时，AND 运算符才返回 `true`。
+仅当两个操作数都为 `true` 时，AND 运算符才会返回 `true`。
 
 要使用逻辑与，请在操作数之间放置 `&&` 运算符：
 
@@ -93,14 +95,14 @@ val c = true && false // false
 val d = true && true  // true
 ```
 
-> 如果第一个操作数为 `false`，则 `&&` 运算符会跳过第二个操作数。
+> 如果第一个操作数为 `false`，则 `&&` 运算符会跳过对第二个操作数的计算。
 > 若要对两个操作数都进行求值，请改用 `and` [中缀函数](functions.md#infix-notation)。
 >
 {style="note"}
 
 ### 逻辑或 (OR) {id="logical-or"}
 
-如果至少有一个操作数为 `true`，则 OR 运算符返回 `true`。
+只要至少有一个操作数为 `true`，OR 运算符就会返回 `true`。
 
 要使用逻辑或，请在操作数之间放置 `||` 运算符：
 
@@ -111,16 +113,16 @@ val c = true || false  // true
 val d = true || true   // true
 ```
 
-> 如果第一个操作数为 `true`，则 `||` 运算符会跳过第二个操作数。
+> 如果第一个操作数为 `true`，则 `||` 运算符会跳过对第二个操作数的计算。
 > 若要对两个操作数都进行求值，请改用 `or` [中缀函数](functions.md#infix-notation)。
 >
 {style="note"}
 
 ### 逻辑异或 (XOR) {id="exclusive-or-xor"}
 
-如果操作数具有不同的值，则异或 (XOR) 运算返回 `true`。
+当两个操作数的值不同时，异或 (XOR) 运算返回 `true`。
 
-要使用 XOR，请在操作数之间写入 `xor`：
+要使用 XOR，请在操作数之间编写 `xor`：
 
 ```kotlin
 val a = false xor false // false
@@ -137,42 +139,44 @@ val d = true xor true   // false
 
 ## 运算符优先级 {id="operator-precedence"}
 
-如果表达式中包含多个逻辑运算且未使用圆括号指定求值顺序，Kotlin 将应用优先级规则。具有较高优先级的运算将在具有较低优先级的运算之前求值。
+如果表达式包含多个逻辑运算，且未通过圆括号来明确求值顺序，Kotlin 会应用运算符优先级规则。优先级较高的运算先于优先级较低的运算执行。
 
-对于本节中介绍的 `Boolean` 运算，优先级顺序如下：
+对于本节中介绍的 `Boolean` 运算，其优先级顺序如下：
 
 1. `!`
 2. `xor`（以及其他中缀函数）
 3. `&&`
 4. `||`
 
-在以下示例中，编译器会先对 `&&` 求值，然后再对 `||` 求值：
+在以下示例中，编译器会先对 `&&` 求值，再对 `||` 求值：
 
 ```kotlin
 fun main() {
 //sampleStart
     val result = true || false && false
-    println(result) // true
-//sampleEnd    
+    println(result)
+    // true
+//sampleEnd
 }
 ```
 {kotlin-runnable="true" validate="false"}
 
-要明确指定求值顺序，请使用圆括号：
+若要显式指定求值顺序，请使用圆括号：
 
 ```kotlin
 fun main() {
 //sampleStart
     val result = (true || false) && false
-    println(result) // false
-//sampleEnd    
+    println(result)
+    // false
+//sampleEnd
 }
 ```
 {kotlin-runnable="true" validate="false"}
 
 ## 条件中的 `Boolean` {id="boolean-in-conditions"}
 
-[`if`](control-flow.md#if-expression)、[`when`](control-flow.md#when-expressions-and-statements) 以及 [`while`](control-flow.md#while-loops) 通过对 `Boolean` 表达式求值来控制程序流程。
+[`if`](control-flow.md#if-expression)、[`when`](control-flow.md#when-expressions-and-statements) 以及 [`while`](control-flow.md#while-loops) 均通过对 `Boolean` 表达式求值来控制程序流程。
 
 ### `if` 表达式 {id="if-expressions"}
 
@@ -182,14 +186,14 @@ fun main() {
     val number = 4
     val isEven = number % 2 == 0
 
-    // 条件已具有 `Boolean` 类型
-    // 无需将其与 `true` 或 `false` 进行比较
-    if (isEven) { 
+    // 条件本身已经是 `Boolean` 类型
+    // 无需将其再与 `true` 或 `false` 进行比较
+    if (isEven) {
         println("The number is even.")
     } else {
         println("The number is odd.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
@@ -206,7 +210,7 @@ fun main() {
         number < 0 -> println("The number is negative.")
         else -> println("The number is zero.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
@@ -217,12 +221,12 @@ fun main() {
 fun main() {
 //sampleStart
     var isCalculating = true
-    
+
     while (isCalculating) {
         println("Calculating...")
         isCalculating = false
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}

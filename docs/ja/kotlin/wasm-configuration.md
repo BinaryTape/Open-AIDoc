@@ -1,62 +1,63 @@
-[//]: # (title: サポートされているバージョンと構成)
+[//]: # (title: サポートされているバージョンと設定)
 
 <primary-label ref="beta"/> 
 
-このページでは、[WebAssembly プロポーザル (WebAssembly proposals)](https://webassembly.org/roadmap/)、サポートされているブラウザ、および Kotlin/Wasm を使用して効率的に開発を行うための構成に関する推奨事項について詳しく説明します。
+このページでは、[WebAssembly proposals（プロポーザル）](https://webassembly.org/roadmap/)、サポートされているブラウザ、およびKotlin/Wasmで効率的に開発するための推奨設定について詳しく説明します。
 
 ## ブラウザのバージョン {id="browser-versions"}
 
-Kotlin/Wasm は、WebAssembly 内での改善や新機能の導入のために、[ガーベッジコレクション (WasmGC)](#garbage-collection-proposal) や [例外処理](#exception-handling-proposal) といった最新の WebAssembly プロポーザルに依存しています。
+Kotlin/Wasmは、WebAssembly内での改善や新機能を導入するために、[ガベージコレクション (WasmGC)](#garbage-collection-proposal) や[例外処理](#exception-handling-proposal)などの最新のWebAssemblyプロポーザルに依存しています。
 
-これらの機能が正しく動作するように、最新のプロポーザルをサポートする環境を用意してください。お使いのブラウザのバージョンがデフォルトで新しい WasmGC をサポートしているか、あるいは環境に変更を加える必要があるかを確認してください。
+これらの機能が正しく動作することを確認するために、最新のプロポーザルをサポートする環境を用意してください。
+お使いのブラウザバージョンがデフォルトで新しいWasmGCをサポートしているか、環境に変更を加える必要があるかを確認してください。
 
 ### Chrome {id="chrome"}
 
-* **バージョン 119 以降の場合:**
+* **バージョン119以降の場合:**
 
   デフォルトで動作します。
 
 * **それより古いバージョンの場合:**
 
-  > 古いブラウザでアプリケーションを実行するには、1.9.20 より前の Kotlin バージョンが必要です。
+  > 古いブラウザでアプリケーションを実行するには、1.9.20より古いKotlinバージョンが必要です。
   >
   {style="note"}
 
-  1. ブラウザで `chrome://flags/#enable-webassembly-garbage-collection` に移動します。
-  2. **WebAssembly Garbage Collection** を有効にします。
+  1. ブラウザで `chrome://flags/#enable-webassembly-garbage-collection` にアクセスします。
+  2. **WebAssembly Garbage Collection** を有効化（Enable）します。
   3. ブラウザを再起動します。
 
-### Chromium ベースのブラウザ {id="chromium-based"}
+### Chromiumベース {id="chromium-based"}
 
-Edge、Brave、Opera、Samsung Internet などの Chromium ベースのブラウザを含みます。
+Edge、Brave、Opera、Samsung InternetなどのChromiumベースのブラウザを含みます。
 
-* **バージョン 119 以降の場合:**
+* **バージョン119以降の場合:**
 
   デフォルトで動作します。
 
 * **それより古いバージョンの場合:**
 
-   > 古いブラウザでアプリケーションを実行するには、1.9.20 より前の Kotlin バージョンが必要です。
+   > 古いブラウザでアプリケーションを実行するには、1.9.20より古いKotlinバージョンが必要です。
    >
    {style="note"}
 
-  `--js-flags=--experimental-wasm-gc` コマンドライン引数を指定してアプリケーションを実行してください。
+  アプリケーションを `--js-flags=--experimental-wasm-gc` コマンドライン引数を指定して実行します。
 
 ### Firefox {id="firefox"}
 
-* **バージョン 120 以降の場合:**
+* **バージョン120以降の場合:**
 
   デフォルトで動作します。
 
-* **バージョン 119 の場合:**
+* **バージョン119の場合:**
 
-  1. ブラウザで `about:config` に移動します。
+  1. ブラウザで `about:config` にアクセスします。
   2. `javascript.options.wasm_gc` オプションを有効にします。
-  3. ページをリフレッシュします。
+  3. ページを更新します。
 
 ### Safari/WebKit {id="safari-webkit"}
 
-* **バージョン 18.2 以降の場合:**
+* **バージョン18.2以降の場合:**
 
   デフォルトで動作します。
 
@@ -64,42 +65,45 @@ Edge、Brave、Opera、Samsung Internet などの Chromium ベースのブラウ
 
    サポートされていません。
 
-> Safari 18.2 は、iOS 18.2、iPadOS 18.2、visionOS 2.2、macOS 15.2、macOS Sonoma、および macOS Ventura で利用可能です。
-> iOS および iPadOS では、Safari 18.2 はオペレーティングシステムに同梱されています。入手するには、デバイスをバージョン 18.2 以降にアップデートしてください。
+> Safari 18.2は、iOS 18.2、iPadOS 18.2、visionOS 2.2、macOS 15.2、macOS Sonoma、およびmacOS Venturaで利用可能です。
+> iOSおよびiPadOSでは、Safari 18.2はOSにバンドルされています。利用するには、デバイスをバージョン18.2以降にアップデートしてください。
 >
-> 詳細については、[Safari リリースノート](https://developer.apple.com/documentation/safari-release-notes/safari-18_2-release-notes#Overview) を参照してください。
+> 詳細については、[Safariリリースノート](https://developer.apple.com/documentation/safari-release-notes/safari-18_2-release-notes#Overview)を参照してください。
 >
 {style="note"}
 
-## Wasm プロポーザルのサポート {id="wasm-proposals-support"}
+## Wasmプロポーザルのサポート {id="wasm-proposals-support"}
 
-Kotlin/Wasm の改善は [WebAssembly プロポーザル](https://webassembly.org/roadmap/) に基づいています。ここでは、WebAssembly のガーベッジコレクションおよび (レガシーな) 例外処理プロポーザルのサポート状況について説明します。
+Kotlin/Wasmの改善は[WebAssembly proposals](https://webassembly.org/roadmap/)に基づいています。ここでは、WebAssemblyのガベージコレクションおよび（レガシーな）例外処理プロポーザルに対するサポートの詳細について説明します。
 
-### ガーベッジコレクション・プロポーザル {id="garbage-collection-proposal"}
+### ガベージコレクションプロポーザル {id="garbage-collection-proposal"}
 
-Kotlin 1.9.20 以降、Kotlin ツールチェーンは最新バージョンの [Wasm ガーベッジコレクション (WasmGC)](https://github.com/WebAssembly/gc) プロポーザルを使用しています。
+Kotlin 1.9.20以降、Kotlinツールチェーンは[Wasmガベージコレクション](https://github.com/WebAssembly/gc)（WasmGC）プロポーザルの最新バージョンを使用しています。
 
-このため、Wasm プロジェクトを最新バージョンの Kotlin にアップデートすることを強くお勧めします。また、Wasm 環境を備えた最新バージョンのブラウザを使用することもお勧めします。
+このため、Wasmプロジェクトを最新バージョンのKotlinに更新することを強く推奨します。また、Wasm環境を備えた最新バージョンのブラウザを使用することも推奨します。
 
 ### 例外処理プロポーザル {id="exception-handling-proposal"}
 
-Kotlin ツールチェーンは、例外処理プロポーザルの [レガシー](https://github.com/WebAssembly/exception-handling/blob/master/proposals/exception-handling/legacy/Exceptions.md) バージョンと [新しい](https://github.com/WebAssembly/exception-handling/blob/main/proposals/exception-handling/Exceptions.md) バージョンの両方をサポートしています。これにより、Kotlin で生成された Wasm バイナリをより幅広い環境で実行できるようになります。
+Kotlinツールチェーンは、例外処理プロポーザルの[レガシー（legacy）](https://github.com/WebAssembly/exception-handling/blob/master/proposals/exception-handling/legacy/Exceptions.md)および[新（new）](https://github.com/WebAssembly/exception-handling/blob/main/proposals/exception-handling/Exceptions.md)バージョンの両方をサポートしています。これにより、Kotlinが生成したWasmバイナリをより幅広い環境で実行できます。
 
-[`wasmJs` ターゲット](wasm-overview.md#kotlin-wasm-and-compose-multiplatform) は、デフォルトでレガシーな例外処理プロポーザルを使用します。`wasmJs` ターゲットで新しい例外処理プロポーザルを有効にするには、`-Xwasm-use-new-exception-proposal` コンパイラオプションを使用します。
+[`wasmJs` ターゲット](wasm-overview.md#kotlin-wasm-and-compose-multiplatform)は、デフォルトでレガシー例外処理プロポーザルを使用します。
+`wasmJs` ターゲットで新しい例外処理プロポーザルを有効にするには、`-Xwasm-use-new-exception-proposal` コンパイラオプションを使用します。
 
-対照的に、[`wasmWasi` ターゲット](wasm-overview.md#kotlin-wasm-and-wasi) はデフォルトで新しいプロポーザルを使用し、最新の WebAssembly ランタイムとの互換性を高めています。レガシーなプロポーザルに切り替えるには、`-Xwasm-use-new-exception-proposal=false` コンパイラオプションを使用します。
+対照的に、[`wasmWasi` ターゲット](wasm-overview.md#kotlin-wasm-and-wasi)はデフォルトで新しいプロポーザルを使用し、最新のWebAssemblyランタイムとのより良い互換性を確保します。
+レガシープロポーザルに切り替えるには、`-Xwasm-use-new-exception-proposal=false` コンパイラオプションを使用します。
 
-`wasmWasi` ターゲットについては、新しい例外処理プロポーザルを採用しても安全です。この環境をターゲットとするアプリケーションは通常、ユーザーによって制御される（多くの場合、単一の特定の VM 上で動作する）多様性の低いランタイム環境で実行されるため、互換性の問題が発生するリスクが低くなります。
+`wasmWasi` ターゲットでは、新しい例外処理プロポーザルを導入しても安全です。
+この環境を対象とするアプリケーションは、通常、多様性の低いランタイム環境（多くの場合、特定の単一VM上）で実行され、通常はユーザーによって制御されているため、互換性の問題が発生するリスクが低減されます。
 
-> プロジェクトのセットアップ、依存関係の使用、およびその他のタスクの詳細については、[Kotlin/Wasm の例 (examples)](https://github.com/Kotlin/kotlin-wasm-examples#readme) を参照してください。
+> プロジェクトのセットアップ、依存関係の使用、その他のタスクについての詳細は、[Kotlin/Wasmのサンプル](https://github.com/Kotlin/kotlin-wasm-examples#readme)を参照してください。
 >
 {style="tip"}
 
 ## デフォルトインポートの使用 {id="use-default-import"}
 
-[Kotlin/Wasm コードの JavaScript へのインポート](wasm-js-interop.md) は、デフォルトエクスポート (default exports) から名前付きエクスポート (named exports) に移行しました。
+[Kotlin/WasmコードのJavaScriptへのインポート](wasm-js-interop.md)は、デフォルトエクスポート（default export）から名前付きエクスポート（named export）へと移行しました。
 
-引き続きデフォルトインポート (default import) を使用したい場合は、新しい JavaScript ラッパーモジュールを生成してください。以下のスニペットを含む `.mjs` ファイルを作成します。
+引き続きデフォルトインポート（default import）を使用したい場合は、新しいJavaScriptラッパーモジュールを生成してください。以下のスニペットを含む `.mjs` ファイルを作成します。
 
 ```Javascript
 // メインの .mjs ファイルへのパスを指定します
@@ -108,15 +112,16 @@ import * as moduleExports from "./wasm-test.mjs";
 export { moduleExports as default };
 ```
 
-新しい `.mjs` ファイルを resources フォルダに配置すると、ビルドプロセス中に自動的にメインの `.mjs` ファイルの隣に配置されます。
+新しい `.mjs` ファイルをresourcesフォルダに配置すると、ビルドプロセス中に自動的にメインの `.mjs` ファイルの隣に配置されます。
 
-また、`.mjs` ファイルをカスタムの場所に配置することもできます。その場合は、手動でメインの `.mjs` ファイルの隣に移動するか、インポートステートメントのパスをその場所に合わせて調整する必要があります。
+また、`.mjs` ファイルをカスタムの場所に配置することもできます。この場合は、手動でメインの `.mjs` ファイルの隣に移動するか、インポート文内のパスを配置場所に合わせて調整する必要があります。
 
-## Kotlin/Wasm のインクリメンタルコンパイル {id="kotlin-wasm-incremental-compilation"}
+## Kotlin/Wasmのインクリメンタルコンパイル {id="kotlin-wasm-incremental-compilation"}
 
-Kotlin/Wasm ターゲットはインクリメンタルコンパイル (incremental compilation) をサポートしています。これにより、コンパイラは前回のコンパイルからの変更に関連するファイルのみを再コンパイルできるようになり、コンパイル時間の短縮に役立ちます。
+Kotlin/Wasmターゲットはインクリメンタルコンパイル（増分コンパイル）をサポートしており、コンパイラが直近の変更の影響を受けたファイルのみを再コンパイルできます。これにより、コンパイル時間を短縮できます。
 
-Wasm ターゲットのインクリメンタルコンパイルはデフォルトで有効になっています。無効にするには、プロジェクトの `local.properties` または `gradle.properties` ファイルに以下の行を追加してください。
+Wasmターゲットのインクリメンタルコンパイルはデフォルトで有効になっています。
+無効にするには、プロジェクトの `local.properties` または `gradle.properties` ファイルに次の行を追加します。
 
 ```text
 kotlin.incremental.wasm=false
@@ -124,11 +129,11 @@ kotlin.incremental.wasm=false
 
 ## 完全修飾クラス名に関する診断 {id="diagnostics-in-fully-qualified-class-names"}
 
-Kotlin/Wasm では、アプリケーションのサイズが増大するのを避けるため、コンパイラはデフォルトで生成されたバイナリにクラスの完全修飾名 (fully qualified names, FQN) を保存しません。
+Kotlin/Wasmでは、アプリケーションサイズの増大を防ぐため、コンパイラはデフォルトでクラスの完全修飾名（FQN: Fully Qualified Name）を生成されたバイナリに保持しません。
 
-このため、完全修飾名機能を明示的に有効にしない限り、Kotlin/Wasm プロジェクトで `KClass::qualifiedName` プロパティを呼び出すとコンパイラがエラーを報告します。
+このため、完全修飾名機能を明示的に有効にしない限り、Kotlin/Wasmプロジェクトで `KClass::qualifiedName` プロパティを呼び出すと、コンパイラはエラーを報告します。
 
-この診断はデフォルトで有効になっており、エラーは自動的に報告されます。診断を無効にして Kotlin/Wasm で `qualifiedName` を許可するには、`build.gradle.kts` ファイルに以下のオプションを追加して、すべてのクラスの完全修飾名を保存するようにコンパイラに指示します。
+この診断はデフォルトで有効になっており、エラーが自動的に報告されます。この診断を無効にしてKotlin/Wasmで `qualifiedName` を許可するには、`build.gradle.kts` ファイルに次のオプションを追加して、コンパイラにすべてのクラスの完全修飾名を保持するよう指示します。
 
 ```kotlin
 // build.gradle.kts
@@ -142,27 +147,28 @@ kotlin {
 }
 ```
 
-このオプションを有効にすると、アプリケーションのサイズが大きくなることに注意してください。
+このオプションを有効にするとアプリケーションサイズが増加することに注意してください。
 
 ### 完全修飾名 {id="fully-qualified-names"}
 
-Kotlin/Wasm ターゲットでは、追加の構成なしで実行時に完全修飾名 (FQN) を利用できます。つまり、`KClass.qualifiedName` プロパティはデフォルトで有効になっています。
+Kotlin/Wasmターゲットでは、追加の設定なしで完全修飾名（FQN）を実行時に利用できます。
+これは、`KClass.qualifiedName` プロパティがデフォルトで有効であることを意味します。
 
-FQN を使用すると、JVM から Wasm ターゲットへのコードのポータビリティが向上し、完全修飾名が表示されることで実行時エラーの情報量が増えます。
+FQNを使用することで、JVMからWasmターゲットへのコードの移植性が向上し、完全修飾名を表示することでランタイムエラーの有用な情報が増えます。
 
 ## 配列の範囲外アクセスとトラップ {id="array-out-of-bounds-access-and-traps"}
 
-Kotlin/Wasm では、配列の境界外のインデックスで配列にアクセスすると、通常の Kotlin の例外ではなく WebAssembly のトラップ (trap) が発生します。トラップは現在の実行スタックを即座に停止させます。
+Kotlin/Wasmでは、配列の境界外のインデックスで配列にアクセスすると、通常のKotlin例外ではなくWebAssemblyトラップ（trap）が発生します。このトラップは現在の実行スタックを直ちに停止します。
 
-JavaScript 環境で実行している場合、これらのトラップは `WebAssembly.RuntimeError` として現れ、JavaScript 側でキャッチできます。
+JavaScript環境で実行している場合、これらのトラップは `WebAssembly.RuntimeError` として現れ、JavaScript側でキャッチできます。
 
-実行ファイルをリンクする際にコマンドラインで以下のコンパイラオプションを使用することで、Kotlin/Wasm 環境でのこのようなトラップを回避できます。
+実行可能ファイルをリンクする際にコマンドラインで次のコンパイラオプションを使用することで、Kotlin/Wasm環境でこのようなトラップを回避できます。
 
 ```
 -Xwasm-enable-array-range-checks
 ```
 
-または、Gradle ビルドファイルの `compilerOptions {}` ブロックに追加します。
+または、Gradleビルドファイルの `compilerOptions {}` ブロックに追加します。
 
 ```kotlin
 // build.gradle.kts
@@ -175,23 +181,25 @@ kotlin {
 
 このコンパイラオプションを有効にすると、トラップの代わりに `IndexOutOfBoundsException` がスローされます。
 
-詳細の確認およびフィードバックの共有は、こちらの [YouTrack イシュー](https://youtrack.jetbrains.com/issue/KT-73452/K-Wasm-turning-on-range-checks-by-default) で行ってください。
+詳細の確認やフィードバックの共有については、こちらの[YouTrack issue](https://youtrack.jetbrains.com/issue/KT-73452/K-Wasm-turning-on-range-checks-by-default)を参照してください。
 
 ## 実験的アノテーション {id="experimental-annotations"}
 
-Kotlin/Wasm は、一般的な WebAssembly 相互運用性のためのいくつかの実験的アノテーションを提供しています。
+Kotlin/Wasmは、一般的なWebAssemblyとの相互運用性のためのいくつかの実験的アノテーションを提供しています。
 
-[`@WasmImport`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.wasm/-wasm-import/) と [`@WasmExport`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.wasm/-wasm-export/) を使用すると、それぞれ Kotlin/Wasm モジュールの外部で定義された関数を呼び出したり、Kotlin 関数をホストや他の Wasm モジュールに公開したりできます。
+[`@WasmImport`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.wasm/-wasm-import/) および [`@WasmExport`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.wasm/-wasm-export/) により、それぞれKotlin/Wasmモジュールの外部で定義された関数を呼び出したり、Kotlin関数をホストや他のWasmモジュールに公開したりできます。
 
-これらのメカニズムはまだ進化の過程にあるため、すべてのアノテーションは実験的 (experimental) としてマークされています。これらを使用するには明示的に [オプトイン](opt-in-requirements.md) する必要があり、将来の Kotlin バージョンで設計や動作が変更される可能性があります。
+これらの仕組みは現在も発展中であるため、すべてのアノテーションは実験的（experimental）としてマークされています。使用するには明示的に[オプトイン](opt-in-requirements.md)する必要があり、将来のKotlinバージョンで設計や動作が変更される可能性があります。
 
 ## デバッグ中のリロード {id="reloads-during-debugging"}
 
-[最新のブラウザ](#browser-versions) でのアプリケーションの [デバッグ](wasm-debugging.md) は、特に追加の設定なしで動作します。開発用の Gradle タスク (`*DevRun`) を実行すると、Kotlin は自動的にソースファイルをブラウザに提供します。
+[モダンブラウザ](#browser-versions)でのアプリケーションの[デバッグ](wasm-debugging.md)は、設定なしでそのまま動作します。
+開発用のGradleタスク（`*DevRun`）を実行すると、Kotlinはブラウザに対してソースファイルを自動的に提供します。
 
-しかし、デフォルトでソースを提供すると、[Kotlin のコンパイルとバンドルが完了する前に、ブラウザでアプリケーションのリロードが繰り返される](https://youtrack.jetbrains.com/issue/KT-80582/Multiple-reloads-when-using-webpack-dev-server-after-2.2.20-Beta2#focus=Comments-27-12596427.0-0) 原因になることがあります。回避策として、Kotlin ソースファイルを無視し、提供される静的ファイルの監視を無効にするように webpack の構成を調整してください。プロジェクトのルートにある `webpack.config.d` ディレクトリに、以下の内容の `.js` ファイルを追加します。
+ただし、デフォルトでソースを提供すると、[Kotlinのコンパイルとバンドルが完了する前にブラウザでアプリケーションのリロードが繰り返される](https://youtrack.jetbrains.com/issue/KT-80582/Multiple-reloads-when-using-webpack-dev-server-after-2.2.20-Beta2#focus=Comments-27-12596427.0-0)原因となる場合があります。
+回避策として、Kotlinソースファイルを無視し、提供される静的ファイルの監視を無効にするようwebpack設定を調整します。プロジェクトのルートにある `webpack.config.d` ディレクトリに、以下の内容の `.js` ファイルを追加してください。
 
-```kotlin
+```javascript
 config.watchOptions = config.watchOptions || {
     ignored: ["**/*.kt", "**/node_modules"]
 }

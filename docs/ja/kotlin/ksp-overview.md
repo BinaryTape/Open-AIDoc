@@ -1,49 +1,51 @@
 [//]: # (title: Kotlin Symbol Processing API)
 
-Kotlin Symbol Processing（KSP）は、Kotlin向けのソースコード生成フレームワークです。KSP APIを使用すると、ソースコードに関する静的情報を検査し、それをもとに新しいコードを生成するプロセッサーを作成できます。最も一般的なユースケースは、[アノテーション](annotations.md)に基づいたコード生成です。
+<web-summary>Kotlin Symbol Processing（KSP）の概要、KSPがコンパイル時にコードを生成するシンボルプロセッサを実行する仕組み、およびKSPをサポートしている一般的なライブラリについて学びます。</web-summary>
 
-KSPは、軽量なコンパイラープラグインの作成を簡素化することを目的としています。KSPで構築されたコンパイラープラグインは、シンボルプロセッサー（symbol processor）、または略してプロセッサーと呼ばれます。KSPの明確に定義されたAPIがコンパイラーの内部変更を隠蔽するため、プロセッサーのメンテナンスに多くの労力を費やす必要がありません。ただし、このアプローチにはトレードオフもあります。例えば、KSPベースのプロセッサーは式や文を検査することはできず、ソースコード自体を変更することもできません。
+Kotlin Symbol Processing（KSP）は、Kotlinのソースコード生成のためのフレームワークです。KSP APIを使用すると、ソースコードに関する静的情報を検査し、それに基づいて新しいコードを生成するプロセッサを作成できます。最も一般的なユースケースは、[アノテーション](annotations.md)に基づいたコード生成です。
 
-KSPベースのプラグインの代表的なユースケースには、以下のようなものがあります。
-* 依存性注入 ([Dagger](https://dagger.dev/dev-guide/ksp))
+KSPは、軽量なコンパイラプラグインの作成を簡素化することを目的としています。KSPで構築されたコンパイラプラグインは_シンボルプロセッサ_（symbol processor）、または単に_プロセッサ_（processor）と呼ばれます。KSPの明確に定義されたAPIはコンパイラの変更を隠蔽するため、プロセッサのメンテナンスに多くの労力を費やす必要がありません。ただし、このアプローチにはトレードオフが伴います。例えば、KSPベースのプロセッサは式や文を検査することはできず、ソースコードを変更することもできません。
+
+KSPベースのプロセッサの代表的なユースケースには、以下のようなものがあります。
+
+* 依存関係の注入（DI: Dependency Injection）([Dagger](https://dagger.dev/dev-guide/ksp))
 * シリアライゼーション ([Moshi](https://github.com/square/moshi))
-* データベース管理 ([Room](https://developer.android.com/jetpack/androidx/releases/room#2.3.0-beta02))
+* データベース管理 ([Room](https://developer.android.com/training/data-storage/room))
 
-最初のKSPベースのプロセッサーを作成する方法については、[KSP入門](ksp-quickstart.md)を参照してください。
+初めてのKSPベースのプロセッサを作成する方法については、[KSP入門](ksp-quickstart.md)を参照してください。
 
-## 必要条件 {id="requirements"}
+## 要件 {id="requirements"}
 
-最新のKSPバージョン（%kspVersion%）は、以下の依存関係バージョンをサポートしています：
+最新のKSPバージョンである %kspVersion% は、以下の依存関係のバージョンをサポートしています。
 
-| 依存関係 | 最小および最大バージョン |
-|-----------------------------|------------------------------------------------------|
-| Kotlin Gradleプラグイン (KGP)  | 2.3.20–2.4.x |
-| Android Gradleプラグイン (AGP) | 8.13.0以降 |
-| Gradle | 8.13以降。AGP 9.0以降の場合はGradle 9.xを使用。 |
-| JDK | 17以降 |
+| 依存関係                    | サポートされているバージョン                                                                                                                                      |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kotlin Gradle plugin (KGP)  | 2.3.20–2.4.x                                                                                                                                                      |
+| Android Gradle plugin (AGP) | 8.13.0 以降                                                                                                                                                       |
+| Gradle                      | 8.13 以降。Androidプロジェクトの場合は、[AGPとGradleの互換性テーブル](https://developer.android.com/build/releases/about-agp#updating-gradle)も確認してください。 |
+| JDK                         | 17 以降                                                                                                                                                           |
 
-## コンパイル時のKSPの動作 {id="how-ksp-works-during-compilation"}
+## コンパイル時におけるKSPの仕組み {id="how-ksp-works-during-compilation"}
 
-KSPは、[Kotlin文法](https://kotlinlang.org/grammar/)に基づいてKotlinソースコードをシンボルの階層として表現します。プロセッサーはこれらのシンボルを使用して、クラス、関数、プロパティ、型などの宣言を検査します。
+KSPは、[Kotlinの文法](https://kotlinlang.org/grammar/)に基づいてKotlinのソースコードをシンボルの階層構造として表現します。プロセッサはこれらのシンボルを使用して、クラス、関数、プロパティ、型などの宣言を検査します。
 
-> KSPは宣言と型情報をモデル化しますが、プロセッサーに式や関数本体へのアクセスは提供しません。
+> KSPは宣言と型情報をモデル化しますが、プロセッサに式や関数本体へのアクセスは提供しません。
+>
 {style="note"}
 
-KSPはコンパイルプロセスにおいて以下のように動作します：
+KSPはコンパイルプロセスに次のように組み込まれます。
 
-1. KSPプロセッサーがソースコードとリソースを解析します。
+1. KSPがプロセッサを読み込み、実行します。
+2. プロセッサはKSPを使用してソースコードとその依存関係を解析します。シンボルや型を検査し、ソースファイルやリソースなどの新しいファイルを生成します。重要な点として、プロセッサは既存のファイルを変更することはできません。
+3. Kotlinコンパイラが、元のソースコードと生成されたコードをまとめてコンパイルします。
 
-2. プロセッサーがソースファイルやその他の出力を生成します。
-
-3. Kotlinコンパイラーが、元のソースコードを生成されたコードと一緒にコンパイルします。
-
-KSPの詳細については、こちらの動画をご覧ください：
+KSPの詳細については、こちらの動画をご覧ください。
 
 <video src="https://www.youtube.com/v/bv-VyGM3HCY" title="Kotlin Symbol Processing (KSP)"/>
 
-## KSPによるプロセッサーの実行方法 {id="how-ksp-runs-a-processor"}
+## KSPがプロセッサを実行する仕組み {id="how-ksp-runs-a-processor"}
 
-KSPは、`SymbolProcessor`インスタンスを作成するためのエントリーポイントとして`SymbolProcessorProvider`の実装を使用します：
+KSPは、`SymbolProcessor` インスタンスを作成するためのエントリポイントとして `SymbolProcessorProvider` の実装を使用します。
 
 ```kotlin
 interface SymbolProcessorProvider {
@@ -51,7 +53,7 @@ interface SymbolProcessorProvider {
 }
 ```
 
-`SymbolProcessor`インターフェースには処理ロジックが含まれます。KSPは`process()`関数を呼び出し、プロセッサーがソースコード内のシンボルにアクセスするために使用する`Resolver`を提供します：
+`SymbolProcessor` インターフェースには処理ロジックが含まれています。KSPは `process()` 関数を呼び出し、プロセッサがソースコード内のシンボルにアクセスするために使用する `Resolver` を提供します。
 
 ```kotlin
 interface SymbolProcessor {
@@ -61,44 +63,44 @@ interface SymbolProcessor {
 }
 ```
 
-プロセッサーの実装および登録方法に関するステップバイステップのガイドについては、[KSP入門](ksp-quickstart.md)を参照してください。
+プロセッサの実装と登録の手順については、[KSP入門](ksp-quickstart.md)を参照してください。
 
 ## サポートされているライブラリ {id="supported-libraries"}
 
-以下の表は、Androidの主要なライブラリと、それぞれのKSPサポート状況を示しています：
+以下の表は、一般的なライブラリとそれぞれのKSPサポート状況の一覧です。
 
-| ライブラリ | ステータス |
-|------------------|---------------------------------------------------------------------------------------------------|
-| Room | [公式サポート](https://developer.android.com/jetpack/androidx/releases/room#2.3.0-beta02) |
-| Moshi | [公式サポート](https://github.com/square/moshi/) |
-| RxHttp | [公式サポート](https://github.com/liujingxing/rxhttp) |
-| Kotshi | [公式サポート](https://github.com/ansman/kotshi) |
-| Lyricist | [公式サポート](https://github.com/adrielcafe/lyricist) |
-| Lich SavedState | [公式サポート](https://github.com/line/lich/tree/master/savedstate) |
-| gRPC Dekorator | [公式サポート](https://github.com/mottljan/grpc-dekorator) |
-| EasyAdapter | [公式サポート](https://github.com/AmrDeveloper/EasyAdapter) |
-| Koin Annotations | [公式サポート](https://github.com/InsertKoinIO/koin-annotations) |
-| Glide | [公式サポート](https://github.com/bumptech/glide) | 
-| Micronaut | [公式サポート](https://micronaut.io/2023/07/14/micronaut-framework-4-0-0-released/) |
-| Epoxy | [公式サポート](https://github.com/airbnb/epoxy) |
-| Paris | [公式サポート](https://github.com/airbnb/paris) |
-| Auto Dagger | [公式サポート](https://github.com/ansman/auto-dagger) |
-| SealedX | [公式サポート](https://github.com/skydoves/sealedx) |
-| Ktorfit | [公式サポート](https://github.com/Foso/Ktorfit) |
-| Mockative | [公式サポート](https://github.com/mockative/mockative) |
-| Kotest | [公式サポート](https://github.com/kotest/kotest) |
-| DeeplinkDispatch | [airbnb/DeepLinkDispatch#323によりサポート](https://github.com/airbnb/DeepLinkDispatch/pull/323) |
-| Dagger | [Alpha](https://dagger.dev/dev-guide/ksp) |
-| Motif | [Alpha](https://github.com/uber/motif) |
-| Hilt | [対応中](https://dagger.dev/dev-guide/ksp) |
-| Auto Factory | [未サポート](https://github.com/google/auto/issues/982) |
+| ライブラリ       | ステータス                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Room 2.x         | [公式サポート](https://developer.android.com/jetpack/androidx/releases/room#declaring_dependencies)                      |
+| Room 3.x         | [公式サポート、KSP必須](https://developer.android.com/jetpack/androidx/releases/room3#declaring_dependencies)              |
+| Moshi            | [公式サポート](https://github.com/square/moshi#codegen)                                                                   |
+| RxHttp           | [公式サポート](https://github.com/liujingxing/rxhttp#required)                                                            |
+| Kotshi           | [公式サポート](https://github.com/ansman/kotshi#download)                                                                 |
+| Lyricist         | [公式サポート](https://github.com/adrielcafe/lyricist#import-to-your-project)                                             |
+| Lich SavedState  | [公式サポート](https://github.com/line/lich/tree/master/savedstate#set-up)                                                |
+| gRPC Dekorator   | [公式サポート](https://github.com/mottljan/grpc-dekorator#installation)                                                   |
+| EasyAdapter      | [公式サポート](https://github.com/AmrDeveloper/EasyAdapter/blob/master/docs/install.md)                                   |
+| Glide            | [公式サポート](https://bumptech.github.io/glide/doc/download-setup.html#kotlin---ksp)                                     |
+| Micronaut        | [公式サポート](https://docs.micronaut.io/5.2.x/core/#core-ksp)                                                            |
+| Epoxy            | [公式サポート](https://github.com/airbnb/epoxy#kotlin-with-ksp-recommended)                                               |
+| Paris            | [公式サポート](https://github.com/airbnb/paris#installation)                                                              |
+| Auto Dagger      | [公式サポート](https://auto-dagger.ansman.se/latest/getting-started/#installation)                                        |
+| SealedX          | [公式サポート](https://github.com/skydoves/sealedx#1-enable-ksp-in-your-module)                                           |
+| Ktorfit          | [公式サポート](https://foso.github.io/Ktorfit/installation/#gradle-plugins)                                               |
+| Mockative        | [公式サポート](https://github.com/mockative/mockative#installation-for-multiplatform-projects)                            |
+| Kotest           | [公式サポート](https://kotest.io/docs/framework/project-setup.html)                                                       |
+| Dagger           | [公式サポート](https://dagger.dev/dev-guide/ksp)                                                                          |
+| Hilt             | [公式サポート](https://dagger.dev/dev-guide/ksp)                                                                          |
+| DeepLinkDispatch | [公式サポート](https://github.com/airbnb/DeepLinkDispatch#ksp)                                                            |
+| Motif            | [Alpha](https://github.com/uber/motif/blob/main/CHANGELOG.md#040-alpha01)                                                 |
+| Auto Factory     | [未サポート](https://github.com/google/auto/issues/982)                                                                    |
+| Koin Annotations | [KSPプロセッサは非推奨となり、Koin Compiler Pluginが推奨されています](https://insert-koin.io/docs/setup/annotations-ksp/) |
 
-## その他のリソース {id="other-resources"}
+## 関連項目 {id="see-also"}
 
-* [KSP入門](ksp-quickstart.md)
-* [KSPによるKotlinコードのモデル化](ksp-kotlin-model.md)
-* [Javaアノテーションプロセッサー作者向けリファレンス](ksp-reference.md)
-* [インクリメンタル処理に関する注意事項](ksp-incremental.md)
-* [マルチラウンド処理に関する注意事項](ksp-multi-round.md)
-* [マルチプラットフォームプロジェクトにおけるKSP](ksp-multiplatform.md)
-* [コマンドラインからのKSPの実行](ksp-command-line.md)
+* [プロジェクトにプロセッサを追加する、または独自にプロセッサを作成する方法](ksp-quickstart.md)について学ぶ。
+* [KSPがソースコードをシンボルとして表現する方法と、型を解決するタイミング](ksp-kotlin-model.md)について学ぶ。
+* [Kotlin MultiplatformプロジェクトでKSPを使用する方法](ksp-multiplatform.md)について学ぶ。
+* [Javaのアノテーション処理APIに相当するKSPの機能](ksp-reference.md)を確認する。
+* [アノテーションプロセッサをkaptからKSPへ移行する方法](ksp-kapt-migration.md)について学ぶ。
+* KSPリポジトリ内の[サンプルプロジェクト](https://github.com/google/ksp/tree/main/examples)を確認する。

@@ -1,20 +1,21 @@
 [//]: # (title: Lincheck 入门)
-[//]: # (description: 本快速入门指南将引导您完成 Lincheck 的设置、编写您的第一个 Lincheck 测试以及解读测试报告。)
+[//]: # (description: 本快速入门指南将引导你配置 Lincheck、编写你的第一个 Lincheck 测试，)
+[//]: # (并解读测试报告。)
 
-本快速入门指南将引导您完成 Lincheck 的设置、编写您的第一个 Lincheck 测试以及解读测试报告。
+本快速入门指南将引导你配置 Lincheck、编写你的第一个 Lincheck 测试，并解读测试报告。
 
-您将：
+你将：
 * 创建一个新的 IntelliJ IDEA 项目并安装 Lincheck。
-* 编写您的第一个并发测试并使用 Lincheck 运行它。
+* 编写你的第一个并发测试并使用 Lincheck 运行。
 * 创建一个并发数据结构，并使用两种测试策略通过 Lincheck 对其进行测试。
 
 ## 创建项目 {id="create-a-project"}
 
-在 IntelliJ IDEA 中打开一个现有的 Kotlin 项目或[创建一个新项目](https://kotlinlang.org/docs/jvm-get-started.html)。
+在 IntelliJ IDEA 中打开现有的 Kotlin 项目，或[创建一个新项目](https://kotlinlang.org/docs/jvm-get-started.html)。
 
 ## 添加依赖项 {id="add-dependencies"}
 
-要在项目中使用 Lincheck，请将相应的依赖项添加到您的构建配置中：
+要在项目中使用 Lincheck，请将对应的依赖项添加到你的构建配置中：
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -72,42 +73,24 @@ dependencies {
 </tab>
 </tabs>
 
-## 编写您的第一个测试 {id="write-your-first-test"}
+## 编写你的第一个测试 {id="write-your-first-test"}
 
-对于基本的并发测试，请创建一个测试函数，其中描述应在每个线程中执行的操作以及预期的断言。Lincheck 使用[模型检查](lincheck-testing-strategies.md#model-checking)探索程序可能的线程交替，并在出现错误行为时提供错误报告。
+对于基础并发测试，创建一个测试函数来描述每个线程中应执行的操作以及预期的断言。Lincheck 使用[模型检验](lincheck-testing-strategies.md#model-checking)来探索程序所有可能的线程交错，并在出现不正确行为时提供错误报告。
 
-1. 在 `src/test` 目录中，创建一个 `CounterTest.kt` 文件。
+1. 在 `src/test` 目录下，创建一个 `CounterTest.kt` 文件。
 2. 导入 `org.jetbrains.lincheck`、`kotlinx.concurrent` 和 `kotlin.test` 库： 
-    
-    ```kotlin
-    import org.jetbrains.lincheck.*
-    import kotlin.concurrent.*
-    import kotlin.test.*
-    ```
 
-3. 编写一个测试，创建一个变量和两个操作该变量的线程：
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterTest.kt" include-lines="3-5" }
 
-    ```kotlin
-    class CounterTest {
-        @Test // 测试函数声明
-        fun test() = Lincheck.runConcurrentTest {
-            var counter = 0
+3. 编写一个测试，创建一个变量以及操作该变量的两个线程：
 
-            // 并发增加计数器
-            val t1 = thread { counter++ }
-            val t2 = thread { counter++ }
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterTest.kt" include-symbol="CounterTest" }
 
-            // 等待线程执行完毕
-            t1.join()
-            t2.join()
-
-            // 检查两次增加是否都已应用
-            assertEquals(2, counter)
-        }
-    }
-    ```
-
-4. 运行测试。Lincheck 会生成一个报告，其中包含导致错误行为的线程交替：
+4. 运行测试。Lincheck 会生成一份报告，其中显示导致不正确行为的线程交错：
 
     > 安装 [Lincheck 插件](https://plugins.jetbrains.com/plugin/24171-lincheck)以可视化错误跟踪。
     > 
@@ -134,76 +117,54 @@ dependencies {
     | ------------------------------------------------------------------------------- |
     ```
 
-    Lincheck 发现了一个线程交替，其中一个 `inc()` 操作覆盖了 `counter` 的值。
+    Lincheck 发现了一种线程交错情况，其中一个 `inc()` 操作覆盖了 `counter` 的值。
     <deflist collapsible="true">
-        <def title="报告的逐步说明" default-state="collapsed">
+        <def title="报告逐步详解" default-state="collapsed">
         <list type="decimal">
-            <li> 在线程 2 中，JVM 读取初始的 <code>counter</code> 值。</li>
-            <li> 执行从线程 2 切换到线程 1。</li>
-            <li> 在线程 1 中，JVM 增加计数器。<code>inc()</code> 操作的所有步骤都在没有中断的情况下执行：从变量中读取值、增加值并将值写回变量。</li>
-            <li> 执行切换回线程 2。</li>
-            <li> 在线程 2 中，JVM 增加在步骤 1 中获取的值，并将结果写入 <code>counter</code> 变量。</li>
+            <li> 在 Thread 2 中，JVM 读取 <code>counter</code> 的初始值。</li>
+            <li> 执行从 Thread 2 切换到 Thread 1。</li>
+            <li> 在 Thread 1 中，JVM 递增计数器。<code>inc()</code> 操作的所有步骤均不中断地执行：从变量中读取值、递增该值、然后将值写回变量。</li>
+            <li> 执行切换回 Thread 2。</li>
+            <li> 在 Thread 2 中，JVM 递增在第 1 步中获取的值，并将结果写入 <code>counter</code> 变量。</li>
             </list>
             </def>
     </deflist>
 
 ## 为数据结构编写测试 {id="write-a-test-for-a-data-structure"}
 
-除了基本的并发测试外，Lincheck 还支持一种[声明式方法](lincheck-how-to-test-data-structures.md)来测试并发数据结构。
+除了基础并发测试之外，Lincheck 还支持使用[声明式方法](lincheck-how-to-test-data-structures.md)来测试并发数据结构。
 
-要在 Lincheck 中测试数据结构，您只需要声明该结构的并发方法和测试函数。Lincheck 生成随机并发方案，使用指定的测试策略执行它们，并提供错误报告。
+要在 Lincheck 中测试数据结构，你只需要声明该结构的并发方法和一个测试函数。Lincheck 会生成并运行随机并发场景，并提供错误报告。
 
-在本节中，您将测试一个简单的计数器：
+在本节中，你将测试一个简单的计数器：
 
-1. 在 `src/test` 目录中，创建一个 `CounterStructureTest.kt` 文件。
+1. 在 `src/test` 目录下，创建一个 `CounterStructureTest.kt` 文件。
 2. 导入 `lincheck.datastructures` 和 `kotlin.test` 库：
 
-    ```kotlin
-    import org.jetbrains.lincheck.datastructures.*
-    import kotlin.test.*
-    ```
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="3,5-6" }
 
 3. 创建一个 `Counter` 结构：
 
-    ```kotlin
-    class Counter {
-        @Volatile
-        private var value = 0
-    
-        fun inc(): Int = ++value
-        fun get() = value
-    }
-    ```
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="Counter" }
    
-4. 创建一个 `CounterStructureTest` 类。设置结构的初始状态，并使用 `@Operation` 注解标记结构的并发操作：
+4. 创建一个 `CounterStructureTest` 类。设置该结构的初始状态，并使用 `@Operation` 注解标记该结构的并发操作：
 
-    ```kotlin
-    class CounterStructureTest {
-        // 初始状态
-        private val c = Counter()
-    
-        // 并发操作
-        @Operation
-        fun inc() = c.inc()
-    
-        @Operation
-        fun get() = c.get()
-    }
-    ```
-   
-5. 在 `CounterTest` 类中，使用 `ModelCheckingOptions()` 声明一个测试函数：
-    
-    ```kotlin
-    @Test
-    fun stressTest() = ModelCheckingOptions().check(this::class)
-    ```
-   
-    > 在[测试策略](lincheck-testing-strategies.md#model-checking)文章中了解模型检查的工作原理。
-    > 
-    {style=”tip”}
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="15-22,37" }
 
-6. 运行测试。Lincheck 生成一份错误报告，其中包含并发方案以及导致错误行为的具体线程交替：
-    
+5. 在 `CounterStructureTest` 类中，声明一个调用 `Lincheck.runConcurrentTest()` 的测试函数。
+
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="CounterStructureTest.test" }
+
+6. 运行测试。如果 Lincheck 检测到不正确的行为，它将报告暴露该错误的并发场景。
+
     ```text
     | ------------------- |
     | Thread 1 | Thread 2 |
@@ -212,21 +173,6 @@ dependencies {
     | ------------------- |
     ```
 
-    ```text
-    | ------------------------ |
-    | Thread 1 |   Thread 2    |
-    | ------------------------ |
-    |          | inc(): 1      |
-    |          |   c.inc(): 1  |
-    |          |     value ➜ 0 |
-    |          |     switch    |
-    | inc(): 1 |               |
-    |          |     value = 1 |
-    |          |     value ➜ 1 |
-    |          |   result: 1   |
-    | ------------------------ |
-    ```
-
-## 下一步 {id="what-s-next"}
+## 后续步骤 {id="what-s-next"}
 
 了解 Lincheck 中[测试并发数据结构的声明式方法](lincheck-how-to-test-data-structures.md)。

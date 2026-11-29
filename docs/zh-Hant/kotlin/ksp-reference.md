@@ -1,14 +1,18 @@
-[//]: # (title: Java 註解處理到 KSP 參考指南)
+[//]: # (title: Java 註解處理到 KSP 參考)
+
+<web-summary>了解 Java 註解處理 API 如何對應到 KSP，包含程式元素、型別和常見操作的 KSP 對等項目。</web-summary>
+
+以下表格將 Java 註解處理 API 對應到其在 Kotlin 符號處理 (KSP) 中的對等項目。
 
 ## 程式元素 {id="program-elements"}
 
-| **Java**               | **KSP 中最接近的設施**                  | **備註**                                      |
-|------------------------|----------------------------------------------|------------------------------------------------|
+| **Java**               | **KSP 中最接近的功能**                       | **備註**                                       |
+| ---------------------- | -------------------------------------------- | ---------------------------------------------- |
 | `AnnotationMirror`     | `KSAnnotation`                               |                                                |
-| `AnnotationValue`      | `KSValueArguments`                           |                                                |
+| `AnnotationValue`      | `KSValueArgument`                            |                                                |
 | `Element`              | `KSDeclaration` / `KSDeclarationContainer`   |                                                |
 | `ExecutableElement`    | `KSFunctionDeclaration`                      |                                                |
-| `PackageElement`       | `KSFile`                                     | KSP 不會將套件建模為程式元素 |
+| `PackageElement`       | `KSFile`                                     | KSP 不會將套件建模為程式元素                   |
 | `Parameterizable`      | `KSDeclaration`                              |                                                |
 | `QualifiedNameable`    | `KSDeclaration`                              |                                                |
 | `TypeElement`          | `KSClassDeclaration`                         |                                                |
@@ -17,109 +21,116 @@
 
 ## 型別 {id="types"}
 
-KSP 需要明確的型別解析，因此 Java 中的某些功能只能由 `KSType` 和解析前的對應元素來執行。
+KSP 將未解析的型別表示為 `KSTypeReference`，並需要明確的型別解析。
+當你需要底層的 `KSType` 時（例如檢查其宣告或可 null 性），請呼叫 `KSTypeReference.resolve()`。若要了解更多資訊，請參閱[何時解析型別](ksp-kotlin-model.md#when-to-resolve-types)。
 
-| **Java**           | **KSP 中最接近的設施**        | **備註**                                                                                                       |
-|--------------------|------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `ArrayType`        | `KSBuiltIns.arrayType`             |                                                                                                                 |
-| `DeclaredType`     | `KSType` / `KSClassifierReference` |                                                                                                                 |
-| `ErrorType`        | `KSType.isError`                   |                                                                                                                 |
-| `ExecutableType`   | `KSType` / `KSCallableReference`   |                                                                                                                 |
-| `IntersectionType` | `KSType` / `KSTypeParameter`       |                                                                                                                 |
-| `NoType`           | `KSType.isError`                   | 在 KSP 中不適用                                                                                                      |
-| `NullType`         |                                    | 在 KSP 中不適用                                                                                                      |
-| `PrimitiveType`    | `KSBuiltIns`                       | 與 Java 中的基本型別不完全相同                                                                      |
-| `ReferenceType`    | `KSTypeReference`                  |                                                                                                                 |
-| `TypeMirror`       | `KSType`                           |                                                                                                                 |
-| `TypeVariable`     | `KSTypeParameter`                  |                                                                                                                 |
-| `UnionType`        | 不適用                                | Kotlin 每個 catch 區塊只有一種型別。`UnionType` 甚至對於 Java 註解處理器也是不可見的 |
-| `WildcardType`     | `KSType` / `KSTypeArgument`        |                                                                                                                 |
+| **Java**           | **KSP 中最接近的功能**             | **備註**                                                                                                                       |
+| ------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `ArrayType`        | `KSBuiltIns.arrayType`             | 僅涵蓋 `Array<T>`。基本型別陣列對應到專用類別，例如 `int[]` 對應到 `IntArray`。                                                |
+| `DeclaredType`     | `KSType` / `KSClassifierReference` |                                                                                                                                |
+| `ErrorType`        | `KSType.isError`                   |                                                                                                                                |
+| `ExecutableType`   | `KSType` / `KSCallableReference`   |                                                                                                                                |
+| `IntersectionType` | `KSType` / `KSTypeParameter`       |                                                                                                                                |
+| `NoType`           | `KSBuiltIns.unitType`              | Kotlin 使用 [`Unit`](functions.md#unit-returning-functions) 取代 `void`。其他 `NoType` 種類在 KSP 中沒有對等項目。            |
+| `NullType`         |                                    | 在 KSP 中不適用                                                                                                                |
+| `PrimitiveType`    | `KSBuiltIns`                       | Kotlin 內建型別可在 JVM 上被裝箱                                                                                               |
+| `ReferenceType`    | `KSTypeReference`                  |                                                                                                                                |
+| `TypeMirror`       | `KSType`                           |                                                                                                                                |
+| `TypeVariable`     | `KSTypeParameter`                  |                                                                                                                                |
+| `UnionType`        | N/A                                | Kotlin 的每個 catch 區塊只有一種型別。即使是 Java 註解處理器也無法觀察到 `UnionType`。                                         |
+| `WildcardType`     | `KSType` / `KSTypeArgument`        |                                                                                                                                |
 
-## 其他 {id="misc"}
+## 其他雜項 {id="miscellaneous"}
 
-| **Java**                       | **KSP 中最接近的設施**   | **備註**                                                                              |
-|--------------------------------|-------------------------------|----------------------------------------------------------------------------------------|
-| `Name`                         | `KSName`                      |                                                                                        |
-| `ElementKind`                  | `ClassKind` / `FunctionKind`  |                                                                                        |
-| `Modifier`                     | `Modifier`                    |                                                                                        |
-| `NestingKind`                  | `ClassKind` / `FunctionKind`  |                                                                                        |
-| `AnnotationValueVisitor`       |                               |                                                                                        |
-| `ElementVisitor`               | `KSVisitor`                   |                                                                                        |
-| `AnnotatedConstruct`           | `KSAnnotated`                 |                                                                                        |
-| `TypeVisitor`                  |                               |                                                                                        |
-| `TypeKind`                     | `KSBuiltIns`                  | 有些可以在內建功能中找到，否則請檢查 `KSClassDeclaration` 以獲取 `DeclaredType` |
-| `ElementFilter`                | `Collection.filterIsInstance` |                                                                                        |
-| `ElementKindVisitor`           | `KSVisitor`                   |                                                                                        |
-| `ElementScanner`               | `KSTopDownVisitor`            |                                                                                        |
-| `SimpleAnnotationValueVisitor` |                               | 在 KSP 中不需要                                                                      |
-| `SimpleElementVisitor`         | `KSVisitor`                   |                                                                                        |
-| `SimpleTypeVisitor`            |                               |                                                                                        |
-| `TypeKindVisitor`              |                               |                                                                                        |
-| `Types`                        | `Resolver` / `utils`          | 某些 `utils` 也整合到了符號介面中                         |
-| `Elements`                     | `Resolver` / `utils`          |                                                                                        |
+| **Java**                       | **KSP 中最接近的功能**          | **備註**                                                                                   |
+| ------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------ |
+| `Name`                         | `KSName`                        |                                                                                            |
+| `ElementKind`                  | `ClassKind` / `FunctionKind`    |                                                                                            |
+| `Modifier`                     | `Modifier`                      |                                                                                            |
+| `NestingKind`                  | `ClassKind` / `FunctionKind`    |                                                                                            |
+| `AnnotationValueVisitor`       |                                 |                                                                                            |
+| `ElementVisitor`               | `KSVisitor`                     |                                                                                            |
+| `AnnotatedConstruct`           | `KSAnnotated`                   |                                                                                            |
+| `TypeVisitor`                  |                                 |                                                                                            |
+| `TypeKind`                     | `KSBuiltIns`                    | 對於內建型別，請使用 `KSBuiltIns`。對於宣告的型別，請檢查 `KSClassDeclaration`。           |
+| `ElementFilter`                | `Collection.filterIsInstance()` |                                                                                            |
+| `ElementKindVisitor`           | `KSVisitor`                     |                                                                                            |
+| `ElementScanner`               | `KSTopDownVisitor`              |                                                                                            |
+| `SimpleAnnotationValueVisitor` |                                 | 在 KSP 中不需要                                                                            |
+| `SimpleElementVisitor`         | `KSVisitor`                     |                                                                                            |
+| `SimpleTypeVisitor`            |                                 |                                                                                            |
+| `TypeKindVisitor`              |                                 |                                                                                            |
+| `Types`                        | `Resolver` / `utils`            | 部分 `utils` 也已整合至符號介面中                                                          |
+| `Elements`                     | `Resolver` / `utils`            |                                                                                            |
 
 ## 詳細資訊 {id="details"}
 
-查看 Java 註解處理 API 的功能如何由 KSP 執行。
+以下表格顯示如何使用 KSP 執行 Java 註解處理 API 的個別操作。
 
-### AnnotationMirror {id="annotationmirror"}
+> 部分列出的 KSP 函式（例如 `getAnnotationsByType()`、`getJvmCheckedException()`、
+> `mapToJvmSignature()` 和 `getDeclarationsFromPackage()`）屬於實驗性質。若要使用它們，請使用
+> `@OptIn(KspExperimental::class)` 加入選擇性使用。
+>
+{style="warning"}
 
-| **Java**            | **KSP 對應項目**            |
-|---------------------|-------------------------------|
+### `AnnotationMirror` {id="annotationmirror"}
+
+| **Java**            | **KSP 對等項目**              |
+| ------------------- | ----------------------------- |
 | `getAnnotationType` | `ksAnnotation.annotationType` |
 | `getElementValues`  | `ksAnnotation.arguments`      |
 
-### AnnotationValue {id="annotationvalue"}
+### `AnnotationValue` {id="annotationvalue"}
 
-| **Java**   | **KSP 對應項目**      |
-|------------|-------------------------|
+| **Java**   | **KSP 對等項目**        |
+| ---------- | ----------------------- |
 | `getValue` | `ksValueArgument.value` |
 
-### Element {id="element"}
+### `Element` {id="element"}
 
-| **Java**               | **KSP 對應項目**                                                                                               |
-|------------------------|------------------------------------------------------------------------------------------------------------------|
-| `asType`               | `ksClassDeclaration.asType(...)` 僅適用於 `KSClassDeclaration`。需要提供型別引數。 |
-| `getAnnotation`        | 待實作                                                                                                |
+| **Java**               | **KSP 對等項目**                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `asType`               | `ksClassDeclaration.asType(...)` 僅適用於 `KSClassDeclaration`。需要提供型別引數。                               |
+| `getAnnotation`        | `ksAnnotated.getAnnotationsByType()`                                                                             |
 | `getAnnotationMirrors` | `ksDeclaration.annotations`                                                                                      |
 | `getEnclosedElements`  | `ksDeclarationContainer.declarations`                                                                            |
-| `getEnclosingElements` | `ksDeclaration.parentDeclaration`                                                                                |
-| `getKind`              | 根據 `ClassKind` 或 `FunctionKind` 進行型別檢查與轉型                                                      |
+| `getEnclosingElement`  | `ksDeclaration.parentDeclaration`                                                                                |
+| `getKind`              | 依據 `ClassKind` 或 `FunctionKind` 進行型別檢查與轉換                                                            |
 | `getModifiers`         | `ksDeclaration.modifiers`                                                                                        |
 | `getSimpleName`        | `ksDeclaration.simpleName`                                                                                       |
 
-### ExecutableElement {id="executableelement"}
+### `ExecutableElement` {id="executableelement"}
 
-| **Java**            | **KSP 對應項目**                                      |
-|---------------------|---------------------------------------------------------|
-| `getDefaultValue`   | 待實作                                       |
-| `getParameters`     | `ksFunctionDeclaration.parameters`                      |
-| `getReceiverType`   | `ksFunctionDeclaration.parentDeclaration`               |
-| `getReturnType`     | `ksFunctionDeclaration.returnType`                      |
-| `getSimpleName`     | `ksFunctionDeclaration.simpleName`                      |
-| `getThrownTypes`    | 在 Kotlin 中不需要                                    |
-| `getTypeParameters` | `ksFunctionDeclaration.typeParameters`                  |
-| `isDefault`         | 檢查父級宣告是否為介面 |
-| `isVarArgs`         | `ksFunctionDeclaration.parameters.any { it.isVarArg }`  |
+| **Java**            | **KSP 對等項目**                                                                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getDefaultValue`   | 註解成員使用 `ksAnnotation.defaultArguments`                                                                                                               |
+| `getParameters`     | `ksFunctionDeclaration.parameters`                                                                                                                         |
+| `getReceiverType`   | 成員函式使用 `ksFunctionDeclaration.parentDeclaration`，擴充函式使用 `ksFunctionDeclaration.extensionReceiver`                                            |
+| `getReturnType`     | `ksFunctionDeclaration.returnType`                                                                                                                         |
+| `getSimpleName`     | `ksFunctionDeclaration.simpleName`                                                                                                                         |
+| `getThrownTypes`    | `resolver.getJvmCheckedException(ksFunctionDeclaration)`                                                                                                   |
+| `getTypeParameters` | `ksFunctionDeclaration.typeParameters`                                                                                                                     |
+| `isDefault`         | 檢查父宣告是否為介面，且函式非抽象 (`isAbstract`)、非 static (`functionKind`) 或非 private (`isPrivate()`)                                                 |
+| `isVarArgs`         | `ksFunctionDeclaration.parameters.any { it.isVararg }`                                                                                                     |
 
-### Parameterizable {id="parameterizable"}
+### `Parameterizable` {id="parameterizable"}
 
-| **Java**            | **KSP 對應項目**                     |
-|---------------------|----------------------------------------|
-| `getTypeParameters` | `ksFunctionDeclaration.typeParameters` |
+| **Java**            | **KSP 對等項目**                       |
+| ------------------- | -------------------------------------- |
+| `getTypeParameters` | `ksDeclaration.typeParameters`         |
 
-### QualifiedNameable {id="qualifiednameable"}
+### `QualifiedNameable` {id="qualifiednameable"}
 
-| **Java**           | **KSP 對應項目**            |
-|--------------------|-------------------------------|
+| **Java**           | **KSP 對等項目**              |
+| ------------------ | ----------------------------- |
 | `getQualifiedName` | `ksDeclaration.qualifiedName` |
 
-### TypeElement {id="typeelement"}
+### `TypeElement` {id="typeelement"}
 
 <table>
     <tr>
         <td><b>Java</b></td>
-        <td><b>KSP 對應項目</b></td>
+        <td><b>KSP 對等項目</b></td>
     </tr>
     <tr>
         <td><code>getEnclosedElements</code></td>
@@ -134,17 +145,17 @@ KSP 需要明確的型別解析，因此 Java 中的某些功能只能由 `KSTyp
 <td>
 
 ```kotlin
-// 應該可以在不進行解析的情況下完成
+// 解析每個超型別以檢查其是否為介面
 ksClassDeclaration.superTypes
     .map { it.resolve() }
-    .filter { (it?.declaration as? KSClassDeclaration)?.classKind == ClassKind.INTERFACE }
+    .filter { (it.declaration as? KSClassDeclaration)?.classKind == ClassKind.INTERFACE }
 ```
 
 </td>
     </tr>
     <tr>
         <td><code>getNestingKind</code></td>
-        <td>檢查 <code>KSClassDeclaration.parentDeclaration</code> 與 <code>inner</code> 修飾符</td>
+        <td>檢查 <code>KSClassDeclaration.parentDeclaration</code> 和 <code>inner</code> 修飾詞</td>
     </tr>
     <tr>
         <td><code>getQualifiedName</code></td>
@@ -159,10 +170,10 @@ ksClassDeclaration.superTypes
 <td>
 
 ```kotlin
-// 應該可以在不進行解析的情況下完成
+// 解析每個超型別以尋找超類別
 ksClassDeclaration.superTypes
     .map { it.resolve() }
-    .filter { (it?.declaration as? KSClassDeclaration)?.classKind == ClassKind.CLASS }
+    .firstOrNull { (it.declaration as? KSClassDeclaration)?.classKind == ClassKind.CLASS }
 ```
 
 </td>
@@ -173,76 +184,76 @@ ksClassDeclaration.superTypes
     </tr>
 </table>
 
-### TypeParameterElement {id="typeparameterelement"}
+### `TypeParameterElement` {id="typeparameterelement"}
 
-| **Java**              | **KSP 對應項目**                  |
-|-----------------------|-------------------------------------|
+| **Java**              | **KSP 對等項目**                    |
+| --------------------- | ----------------------------------- |
 | `getBounds`           | `ksTypeParameter.bounds`            |
 | `getEnclosingElement` | `ksTypeParameter.parentDeclaration` |
 | `getGenericElement`   | `ksTypeParameter.parentDeclaration` |
 
-### VariableElement {id="variableelement"}
+### `VariableElement` {id="variableelement"}
 
-| **Java**              | **KSP 對應項目**                   |
-|-----------------------|--------------------------------------|
-| `getConstantValue`    | 待實作                    |
-| `getEnclosingElement` | `ksValueParameter.parentDeclaration` |
-| `getSimpleName`       | `ksValueParameter.simpleName`        |
+| **Java**              | **KSP 對等項目**                                                    |
+| --------------------- | ------------------------------------------------------------------- |
+| `getConstantValue`    | 不支援。KSP 不提供對屬性初始設定式的存取。                           |
+| `getEnclosingElement` | `ksValueParameter.parentDeclaration`                                |
+| `getSimpleName`       | `ksValueParameter.simpleName`                                       |
 
-### ArrayType {id="arraytype"}
+### `ArrayType` {id="arraytype"}
 
-| **Java**           | **KSP 對應項目**         |
-|--------------------|----------------------------|
-| `getComponentType` | `ksType.arguments.first()` |
+| **Java**           | **KSP 對等項目**                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `getComponentType` | 對於 `Array<T>`，使用 `ksType.arguments.first().type?.resolve()`。對於基本型別陣列，`ksType.arguments` 為空，因此請使用 `KSBuiltIns` 中相符的型別。      |
 
-### DeclaredType {id="declaredtype"}
+### `DeclaredType` {id="declaredtype"}
 
-| **Java**           | **KSP 對應項目**                     |
-|--------------------|----------------------------------------|
+| **Java**           | **KSP 對等項目**                       |
+| ------------------ | -------------------------------------- |
 | `asElement`        | `ksType.declaration`                   |
 | `getEnclosingType` | `ksType.declaration.parentDeclaration` |
 | `getTypeArguments` | `ksType.arguments`                     |
 
-### ExecutableType {id="executabletype"}
+### `ExecutableType` {id="executabletype"}
 
-> 函式的 `KSType` 僅是由 `FunctionN<R, T1, T2, ..., TN>` 系列所表示的簽章。
+> 函式的 `KSType` 僅是由 `FunctionN<T1, T2, ..., TN, R>` 系列所表示的簽章。
 >
 {style="note"}
 
-| **Java**            | **KSP 對應項目**                                                                      |
-|---------------------|-----------------------------------------------------------------------------------------|
+| **Java**            | **KSP 對等項目**                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------- |
 | `getParameterTypes` | `ksType.declaration.typeParameters`, `ksFunctionDeclaration.parameters.map { it.type }` |
 | `getReceiverType`   | `ksFunctionDeclaration.parentDeclaration.asType(...)`                                   |
 | `getReturnType`     | `ksType.declaration.typeParameters.last()`                                              |
-| `getThrownTypes`    | 在 Kotlin 中不需要                                                                    |
+| `getThrownTypes`    | `resolver.getJvmCheckedException(ksFunctionDeclaration)`                                |
 | `getTypeVariables`  | `ksFunctionDeclaration.typeParameters`                                                  |
 
-### IntersectionType {id="intersectiontype"}
+### `IntersectionType` {id="intersectiontype"}
 
-| **Java**    | **KSP 對應項目**       |
-|-------------|--------------------------|
+| **Java**    | **KSP 對等項目**         |
+| ----------- | ------------------------ |
 | `getBounds` | `ksTypeParameter.bounds` |
 
-### TypeMirror {id="typemirror"}
+### `TypeMirror` {id="typemirror"}
 
-| **Java**  | **KSP 對應項目**                                                                            |
-|-----------|-----------------------------------------------------------------------------------------------|
-| `getKind` | 對於基本型別、`Unit` 型別，與 `KSBuiltIns` 中的型別進行比較，否則為宣告型別 |
+| **Java**  | **KSP 對等項目**                                                                              |
+| --------- | --------------------------------------------------------------------------------------------- |
+| `getKind` | 基本型別與 `Unit` 型別與 `KSBuiltIns` 中的型別進行比對，否則為宣告型別                         |
 
-### TypeVariable {id="typevariable"}
+### `TypeVariable` {id="typevariable"}
 
-| **Java**        | **KSP 對應項目**                                                                       |
-|-----------------|------------------------------------------------------------------------------------------|
-| `asElement`     | `ksType.declaration`                                                                     |
-| `getLowerBound` | 待定。僅在提供擷取並需要進行明確邊界檢查時才需要。 |
-| `getUpperBound` | `ksTypeParameter.bounds`                                                                 |
+| **Java**        | **KSP 對等項目**                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| `asElement`     | `ksType.declaration`                                                                                          |
+| `getLowerBound` | 不支援。Kotlin 型別參數無法宣告下界，且 KSP 不支援捕獲轉換 (capture conversion)。                             |
+| `getUpperBound` | `ksTypeParameter.bounds`                                                                                      |
 
-### WildcardType {id="wildcardtype"}
+### `WildcardType` {id="wildcardtype"}
 
 <table>
     <tr>
         <td><b>Java</b></td>
-        <td><b>KSP 對應項目</b></td>
+        <td><b>KSP 對等項目</b></td>
     </tr>
     <tr>
         <td><code>getExtendsBound</code></td>
@@ -266,64 +277,64 @@ if (ksTypeArgument.variance == Variance.CONTRAVARIANT) ksTypeArgument.type else 
     </tr>
 </table>
 
-### Elements {id="elements"}
+### `Elements` {id="elements"}
 
 <table>
     <tr>
         <td><b>Java</b></td>
-        <td><b>KSP 對應項目</b></td>
+        <td><b>KSP 對等項目</b></td>
     </tr>
     <tr>
         <td><code>getAllAnnotationMirrors</code></td>
-        <td><code>KSDeclarations.annotations</code></td>
+        <td><code>KSDeclaration.annotations</code></td>
     </tr>
     <tr>
         <td><code>getAllMembers</code></td>
-        <td><code>getAllFunctions</code>，<code>getAllProperties</code> 待實作</td>
+        <td><code>ksClassDeclaration.getAllFunctions()</code> 與 <code>ksClassDeclaration.getAllProperties()</code></td>
     </tr>
     <tr>
         <td><code>getBinaryName</code></td>
-        <td>待定，參見 <a href="https://docs.oracle.com/javase/specs/jls/se13/html/jls-13.html#jls-13.1">Java 規範</a></td>
+        <td>無直接對等項目。<code>resolver.mapToJvmSignature()</code> 會回傳類別的 JVM 描述項，例如 <code>Lcom/example/Outer$Inner;</code>，其中包含其<a href="https://docs.oracle.com/javase/specs/jls/se13/html/jls-13.html#jls-13.1">二進位名稱 (binary name)</a></td>
     </tr>
     <tr>
         <td><code>getConstantExpression</code></td>
-        <td>只有常數值，沒有運算式</td>
+        <td>KSP 提供常數值，而非運算式</td>
     </tr>
     <tr>
         <td><code>getDocComment</code></td>
-        <td>待實作</td>
+        <td><code>ksDeclaration.docString</code></td>
     </tr>
     <tr>
         <td><code>getElementValuesWithDefaults</code></td>
-        <td>待實作</td>
+        <td><code>ksAnnotation.arguments</code>，其中包含省略引數的預設值</td>
     </tr>
     <tr>
         <td><code>getName</code></td>
-        <td><code>resolver.getKSNameFromString</code></td>
+        <td><code>resolver.getKSNameFromString()</code></td>
     </tr>
     <tr>
         <td><code>getPackageElement</code></td>
-        <td>不支援套件，但可以檢索套件資訊。在 KSP 中無法對套件進行操作</td>
+        <td>不支援。若要取得套件中的宣告，請使用 <code>resolver.getDeclarationsFromPackage()</code>。</td>
     </tr>
     <tr>
         <td><code>getPackageOf</code></td>
-        <td>不支援套件</td>
+        <td><code>ksDeclaration.packageName</code></td>
     </tr>
     <tr>
         <td><code>getTypeElement</code></td>
-        <td><code>Resolver.getClassDeclarationByName</code></td>
+        <td><code>Resolver.getClassDeclarationByName()</code></td>
     </tr>
     <tr>
         <td><code>hides</code></td>
-        <td>待實作</td>
+        <td>不支援</td>
     </tr>
     <tr>
         <td><code>isDeprecated</code></td>
 <td>
 
 ```kotlin
-KsDeclaration.annotations.any { 
-    it.annotationType.resolve()!!.declaration.qualifiedName!!.asString() == Deprecated::class.qualifiedName
+ksDeclaration.annotations.any {
+    it.annotationType.resolve().declaration.qualifiedName?.asString() == Deprecated::class.qualifiedName
 }
 ```
 
@@ -331,34 +342,40 @@ KsDeclaration.annotations.any {
     </tr>
     <tr>
         <td><code>overrides</code></td>
-        <td><code>KSFunctionDeclaration.overrides</code> / <code>KSPropertyDeclaration.overrides</code> (各種類別的成員函式)</td>
+        <td><code>resolver.overrides()</code></td>
     </tr>
     <tr>
         <td><code>printElements</code></td>
-        <td>KSP 在大多數類別上都有基本的 <code>toString()</code> 實作</td>
+        <td>KSP 在大多數類別上都具備基本的 <code>toString()</code> 實作</td>
     </tr>
 </table>
 
-### Types
+### `Types`
 {id="type-operations"}
 
-| **Java**           | **KSP 對應項目**                                                                   |
-|--------------------|--------------------------------------------------------------------------------------|
+| **Java**           | **KSP 對等項目**                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------ |
 | `asElement`        | `ksType.declaration`                                                                 |
-| `asMemberOf`       | `resolver.asMemberOf`                                                                |
-| `boxedClass`       | 不需要                                                                           |
-| `capture`          | 待定                                                                        |
-| `contains`         | `KSType.isAssignableFrom`                                                            |
-| `directSuperTypes` | `(ksType.declaration as KSClassDeclaration).superTypes`                              |
+| `asMemberOf`       | `ksPropertyDeclaration.asMemberOf()` / `ksFunctionDeclaration.asMemberOf()`          |
+| `boxedClass`       | 不需要                                                                               |
+| `capture`          | 不支援                                                                               |
+| `contains`         | `KSType.isAssignableFrom()`                                                          |
+| `directSupertypes` | `(ksType.declaration as KSClassDeclaration).superTypes`                              |
 | `erasure`          | `ksType.starProjection()`                                                            |
 | `getArrayType`     | `ksBuiltIns.arrayType.replace(...)`                                                  |
-| `getDeclaredType`  | `ksClassDeclaration.asType`                                                          |
-| `getNoType`        | `ksBuiltIns.nothingType` / `null`                                                    |
-| `getNullType`      | 根據上下文，`KSType.markNullable` 可能很有用                      |
-| `getPrimitiveType` | 不需要，請檢查 `KSBuiltins`                                                   |
-| `getWildcardType`  | 在預期 `KSTypeArgument` 的地方使用 `Variance`                                  |
-| `isAssignable`     | `ksType.isAssignableFrom`                                                            |
-| `isSameType`       | `ksType.equals`                                                                      |
+| `getDeclaredType`  | `ksClassDeclaration.asType(...)`                                                     |
+| `getNoType`        | `ksBuiltIns.unitType` / `null`                                                       |
+| `getNullType`      | 視上下文而定，`KSType.makeNullable()` 可能有用                                       |
+| `getPrimitiveType` | 不需要，請檢查 `KSBuiltIns`                                                          |
+| `getWildcardType`  | 在預期使用 `KSTypeArgument` 的位置使用 `Variance`                                    |
+| `isAssignable`     | `ksType.isAssignableFrom()`                                                          |
+| `isSameType`       | `ksType.equals()`                                                                    |
 | `isSubsignature`   | `functionTypeA == functionTypeB` / `functionTypeA == functionTypeB.starProjection()` |
-| `isSubtype`        | `ksType.isAssignableFrom`                                                            |
-| `unboxedType`      | 不需要                                                                           |
+| `isSubtype`        | `ksType.isAssignableFrom()`                                                          |
+| `unboxedType`      | 不需要                                                                               |
+
+## 另請參閱 {id="see-also"}
+
+* [KSP 如何為 Kotlin 程式碼建模](ksp-kotlin-model.md)
+* [從 kapt 遷移至 KSP](ksp-kapt-migration.md)
+* [包含同時撰寫 Java 註解處理器與其 KSP 對應項目的範例專案](https://github.com/google/ksp/tree/main/examples/playground/processors/src/main/kotlin)

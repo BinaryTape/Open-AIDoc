@@ -1,37 +1,37 @@
-# OpenTelemetry のサポート
+# OpenTelemetry サポート
 
-このページでは、AI エージェントのトレースとモニタリングのための Koog エージェンティック・フレームワーク（agentic framework）における OpenTelemetry サポートの詳細について説明します。
+このページでは、AI エージェントのトレースおよびモニタリングを行うための、Koog エージェントフレームワークにおける OpenTelemetry サポートの詳細について説明します。
 
 ## 概要 {id="overview"}
 
-OpenTelemetry は、アプリケーションからテレメトリデータ（トレース）を生成、収集、エクスポートするためのツールを提供するオブザーバビリティ（可観測性）フレームワークです。Koog の OpenTelemetry 機能を使用すると、AI エージェントをインスツルメント（instrument）してテレメトリデータを収集できます。これにより、以下のことが可能になります。
+OpenTelemetry は、アプリケーションからテレメトリデータ（トレース）を生成、収集、エクスポートするためのツールを提供するオブザーバビリティ（可観測性）フレームワークです。Koog の OpenTelemetry 機能を使用すると、AI エージェントをインストルメント（計測）してテレメトリデータを収集できます。これにより、以下が可能になります。
 
 - エージェントのパフォーマンスと動作の監視
-- 複雑なエージェント・ワークフローにおける問題のデバッグ
+- 複雑なエージェントワークフローにおける問題のデバッグ
 - エージェントの実行フローの可視化
-- LLM の呼び出しとツール使用の追跡
-- エージェントの動作パターンの分析
+- LLM 呼び出しとツールの使用状況の追跡
+- エージェントの行動パターンの分析
 
 ## OpenTelemetry の主要な概念 {id="key-opentelemetry-concepts"}
 
-- **スパン (Spans)**: スパンは、分散トレース内での個々の作業単位または操作を表します。エージェントの実行、関数呼び出し、LLM の呼び出し、ツールの呼び出しなど、アプリケーション内の特定の活動の開始と終了を示します。
-- **属性 (Attributes)**: 属性は、スパンなどのテレメトリ関連アイテムに関するメタデータを提供します。属性はキー・バリューペアとして表されます。
-- **イベント (Events)**: イベントは、スパンの生存期間中の特定の時点（スパン関連イベント）であり、発生した注目すべき出来事を表します。
-- **エクスポーター (Exporters)**: エクスポーターは、収集されたテレメトリデータをさまざまなバックエンドや宛先に送信する役割を担うコンポーネントです。
-- **コレクター (Collectors)**: コレクターは、テレメトリデータを受信、処理、エクスポートします。アプリケーションとオブザーバビリティ・バックエンドの間の仲介役として機能します。
-- **サンプラー (Samplers)**: サンプラーは、サンプリング戦略に基づいてトレースを記録するかどうかを決定します。テレメトリデータのボリュームを管理するために使用されます。
-- **リソース (Resources)**: リソースは、テレメトリデータを生成するエンティティを表します。これらはリソース属性によって識別されます。リソース属性は、リソースに関する情報を提供するキー・バリューペアです。
+- **Span（スパン）**: スパンは、分散トレース内の個々の作業単位または操作を表します。エージェントの実行、関数呼び出し、LLM 呼び出し、ツール呼び出しなど、アプリケーション内の特定のアクティビティの開始と終了を示します。
+- **Attribute（属性）**: 属性は、スパンなどのテレメトリ関連アイテムに関するメタデータを提供します。属性はキーと値のペアとして表されます。
+- **Event（イベント）**: イベントは、スパンの有効期間内の特定の時点（スパン関連イベント）であり、発生した注目すべき出来事を表します。
+- **Exporter（エクスポーター）**: エクスポーターは、収集されたテレメトリデータをさまざまなバックエンドや宛先に送信する役割を持つコンポーネントです。
+- **Collector（コレクター）**: コレクターは、テレメトリデータを受信、処理、エクスポートします。アプリケーションとオブザーバビリティバックエンドの間の仲介役として機能します。
+- **Sampler（サンプラー）**: サンプラーは、サンプリング戦略に基づいてトレースを記録するかどうかを決定します。テレメトリデータの量を管理するために使用されます。
+- **Resource（リソース）**: リソースは、テレメトリデータを生成するエンティティを表します。リソースに関する情報を提供するキーと値のペアであるリソース属性によって識別されます。
 
-Koog の OpenTelemetry 機能は、以下を含むさまざまなエージェントイベントに対して自動的にスパンを作成します。
+Koog の OpenTelemetry 機能は、以下を含むさまざまなエージェントイベントに対してスパンを自動的に作成します。
 
 - エージェント実行の開始と終了
 - ノードの実行
-- LLM の呼び出し
-- ツールの呼び出し
+- LLM 呼び出し
+- ツール呼び出し
 
 ## インストール {id="installation"}
 
-Koog で OpenTelemetry を使用するには、OpenTelemetry 機能をエージェントに追加します。
+Koog で OpenTelemetry を使用するには、エージェントに OpenTelemetry 機能を追加します。
 
 === "Kotlin"
 
@@ -89,19 +89,19 @@ Koog で OpenTelemetry を使用するには、OpenTelemetry 機能をエージ�
 
 ### 基本設定 {id="basic-configuration"}
 
-エージェントで OpenTelemetry 機能を設定する際に指定可能なプロパティの一覧は以下の通りです。
+以下は、エージェントで OpenTelemetry 機能を設定する際に指定可能なプロパティの完全なリストです。
 
-| 名前 | データ型 | デフォルト値 | 説明 |
-|------------------|-----------|------------------------------|------------------------------------------------------------------------------|
-| `serviceName`    | `String`  | `ai.koog`                    | インスツルメントされるサービスの名前。 |
-| `serviceVersion` | `String`  | 現在の Koog ライブラリバージョン | インスツルメントされるサービスのバージョン。 |
-| `isVerbose`      | `Boolean` | `false`                      | OpenTelemetry 設定のデバッグ用に詳細なロギングを有効にするかどうか。 |
-| `tracer`         | `Tracer`  |                              | スパンの作成に使用される OpenTelemetry トレーサーインスタンス。 |
+| 名前             | データ型  | デフォルト値                  | 説明                                                                         |
+|------------------|-----------|-------------------------------|------------------------------------------------------------------------------|
+| `serviceName`    | `String`  | `ai.koog`                     | 計測対象のサービス名。                                                       |
+| `serviceVersion` | `String`  | 現在の Koog ライブラリのバージョン | 計測対象のサービスのバージョン。                                             |
+| `isVerbose`      | `Boolean` | `false`                       | OpenTelemetry 設定のデバッグ用に詳細ログを有効にするかどうか。               |
+| `tracer`         | `Tracer`  |                               | スパンの作成に使用される OpenTelemetry tracer インスタンス。                  |
 
 !!! note
-    `tracer` プロパティはアクセス可能なパブリックプロパティですが、提供されたエクスポーターとリソース属性に基づいて自動的に設定されます。
+`tracer` プロパティはアクセス可能なパブリックプロパティですが、指定されたエクスポーターおよびリソース属性に基づいて自動的に設定されます。
 
-`OpenTelemetryConfig` クラスには、異なる設定項目に関連するアクションを表すメソッドも含まれています。以下は、基本的な設定項目セットを使用して OpenTelemetry 機能をインストールする例です。
+`OpenTelemetryConfig` クラスには、さまざまな設定項目に関連するアクションを表すメソッドも含まれています。以下は、基本的な設定項目のセットで OpenTelemetry 機能をインストールする例です。
 
 === "Kotlin"
 
@@ -123,7 +123,7 @@ Koog で OpenTelemetry を使用するには、OpenTelemetry 機能をエージ�
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // サービス情報を設定
+        // サービス設定を指定
         setServiceInfo("my-agent-service", "1.0.0")
         
         // Logging エクスポーターを追加
@@ -159,7 +159,7 @@ Koog で OpenTelemetry を使用するには、OpenTelemetry 機能をエージ�
     -->
     ```java
     install(OpenTelemetry.Feature, config -> {
-        // サービス情報を設定
+        // サービス設定を指定
         config.setServiceInfo("my-agent-service", "1.0.0");
 
         // Logging エクスポーターを追加
@@ -174,84 +174,84 @@ Koog で OpenTelemetry を使用するには、OpenTelemetry 機能をエージ�
 
 名前とバージョンを含むサービス情報を設定します。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|--------------------|-----------|----------|---------------|-------------------------------------------------------------|
-| `serviceName`      | String    | はい |               | インスツルメントされるサービスの名前。 |
-| `serviceVersion`   | String    | はい |               | インスツルメントされるサービスのバージョン。 |
+| 名前               | データ型 | 必須 | デフォルト値 | 説明                                            |
+|--------------------|----------|------|--------------|-------------------------------------------------|
+| `serviceName`      | String   | はい |              | 計測対象のサービス名。                           |
+| `serviceVersion`   | String   | はい |              | 計測対象のサービスのバージョン。                 |
 
 #### addSpanExporter {id="addspanexporter"}
 
 テレメトリデータを外部システムに送信するためのスパンエクスポーターを追加します。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|------------|----------------|----------|---------------|-------------------------------------------------------------------------------|
-| `exporter` | `SpanExporter` | はい |               | カスタムスパンエクスポーターのリストに追加される `SpanExporter` インスタンス。 |
+| 名前       | データ型       | 必須 | デフォルト値 | 説明                                                                          |
+|------------|----------------|------|--------------|-------------------------------------------------------------------------------|
+| `exporter` | `SpanExporter` | はい |              | カスタムスパンエクスポーターのリストに追加する `SpanExporter` インスタンス。 |
 
-Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) と Java SDK (`io.opentelemetry.sdk.trace.export.SpanExporter`) の両方のエクスポーターを使用できます。Java SDK エクスポーターは、互換ブリッジ（compat bridge）を介して自動的に変換されます。
+Kotlin SDK（`io.opentelemetry.kotlin.tracing.export.SpanExporter`）と Java SDK（`io.opentelemetry.sdk.trace.export.SpanExporter`）の両方のエクスポーターが受け入れられます。Java SDK のエクスポーターは、互換ブリッジを介して自動的に変換されます。
 
-エクスポーターは `batchSpanProcessor` の背後に登録されます。これは本番環境における OpenTelemetry 推奨のデフォルト設定です。スパンはバッファリングされ、ワーカースレッドでフラッシュされるため、スパンの終了時にエージェントがネットワーク I/O でブロックされることはありません。プロセッサーを完全に制御する必要がある場合（カスタムバッチ処理パラメータ、テスト用のシンプルなプロセッサー、または複合プロセッサーなど）は、代わりに [`addSpanProcessor`](#addspanprocessor) を使用してください。
+エクスポーターは `batchSpanProcessor` の背後に登録されます。これは本番環境向けに OpenTelemetry が推奨するデフォルトです。スパンはバッファリングされ、ワーカー上でフラッシュされるため、スパン終了時にエージェントがネットワーク I/O でブロックされることはありません。プロセッサーを完全に制御する必要がある場合（カスタムバッチパラメータ、テスト用のシンプルなプロセッサー、複合プロセッサーなど）は、代わりに [`addSpanProcessor`](#addspanprocessor) を使用してください。
 
 #### addSpanProcessor {id="addspanprocessor"}
 
-[`addSpanExporter`](#addspanexporter) による `batchSpanProcessor` のラッピングをバイパスして、`SpanProcessor` を直接登録します。ファクトリは SDK の `TraceExportConfigDsl` スコープ内で実行され、`batchSpanProcessor`、`simpleSpanProcessor`、および `compositeSpanProcessor` を公開します。以下の引数を取ります。
+[`addSpanExporter`](#addspanexporter) による `batchSpanProcessor` のラッピングをバイパスして、`SpanProcessor` を直接登録します。ファクトリは SDK の `TraceExportConfigDsl` スコープ内で実行され、`batchSpanProcessor`、`simpleSpanProcessor`、`compositeSpanProcessor` を公開します。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|-----------|------------------------------------------|----------|---------------|--------------------------------------------------------------------------|
-| `factory` | `TraceExportConfigDsl.() -> SpanProcessor` | はい |               | 登録する `SpanProcessor` を返すラムダ。 |
+| 名前      | データ型                                 | 必須 | デフォルト値 | 説明                                                         |
+|-----------|------------------------------------------|------|--------------|--------------------------------------------------------------|
+| `factory` | `TraceExportConfigDsl.() -> SpanProcessor` | はい |              | 登録する `SpanProcessor` を返すラムダ。                      |
 
-以下のような場合に使用します。
+これを使用するケース：
 
-- カスタムバッチ処理パラメータを使用したい場合: `addSpanProcessor { batchSpanProcessor(exporter, scheduleDelayMs = 500) }`
-- スパンを同期的にフラッシュしたい場合（テストに便利）: `addSpanProcessor { simpleSpanProcessor(exporter) }`
-- 同時に複数のプロセッサーにファンアウト（fan out）したい場合: `addSpanProcessor { compositeSpanProcessor(p1, p2) }`
+- カスタムバッチパラメータを使用したい場合：`addSpanProcessor { batchSpanProcessor(exporter, scheduleDelayMs = 500) }`。
+- スパンを同期的にフラッシュしたい場合（テストで有用）：`addSpanProcessor { simpleSpanProcessor(exporter) }`。
+- 複数のプロセッサーに一度にファンアウトしたい場合：`addSpanProcessor { compositeSpanProcessor(p1, p2) }`。
 
-Java SDK エクスポーターの場合は、まず compat パッケージの `toOtelKotlinSpanExporter()` でラップしてください。
+Java SDK エクスポーターの場合は、最初に compat パッケージの `toOtelKotlinSpanExporter()` でラップしてください。
 
 #### addResourceAttributes {id="addresourceattributes"}
 
 サービスに関する追加のコンテキストを提供するためのリソース属性を追加します。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|--------------|--------------------|----------|---------------|------------------------------------------------------------------------|
-| `attributes` | `Map<String, Any>` | はい |               | サービスに関する詳細情報を提供するキー・バリューペア。サポートされている値の型: `String`, `Long`, `Double`, `Boolean` |
+| 名前         | データ型           | 必須 | デフォルト値 | 説明                                                                                                   |
+|--------------|--------------------|------|--------------|--------------------------------------------------------------------------------------------------------|
+| `attributes` | `Map<String, Any>` | はい |              | サービスに関する追加の詳細を提供するキーと値のペア。サポートされている値の型: `String`、`Long`、`Double`、`Boolean`。 |
 
 #### setVerbose {id="setverbose"}
 
-詳細なロギングを有効または無効にします。以下の引数を取ります。
+詳細ログを有効または無効にします。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|-----------|-----------|----------|---------------|-----------------------------------------------------------------|
-| `verbose` | `Boolean` | はい | `false`       | true の場合、アプリケーションはより詳細なテレメトリデータを収集します。 |
+| 名前      | データ型  | 必須 | デフォルト値 | 説明                                                             |
+|-----------|-----------|------|--------------|------------------------------------------------------------------|
+| `verbose` | `Boolean` | はい | `false`      | true の場合、アプリケーションはより詳細なテレメトリデータを収集します。 |
 
 !!! note
 
-    セキュリティ上の理由から、OpenTelemetry スパンの一部のコンテンツはデフォルトでマスクされます。例えば、LLM のメッセージは実際のメッセージ内容ではなく `HIDDEN:non-empty` としてマスクされます。内容を取得するには、`verbose` 引数の値を `true` に設定してください。
+    セキュリティ上の理由から、OpenTelemetry スパンの一部のコンテンツはデフォルトでマスクされています。例えば、LLM メッセージは実際のメッセージ内容ではなく `HIDDEN:non-empty` としてマスクされます。コンテンツを取得するには、`verbose` 引数の値を `true` に設定してください。
 
 #### addMetricExporter {id="addmetricexporter"}
 
 メトリクスデータを外部システムに送信するためのメトリクスエクスポーターを追加します。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|-----------------|------------------|----------|---------------|------------------------------------------------------------------------------|
-| `exporter`      | `MetricExporter` | はい |               | 定期的なメトリクスリーダーに登録する `MetricExporter` インスタンス。 |
-| `meterInterval` | `Duration`       | いいえ | `1s`          | メトリクス読み取りの間隔。`java.time.Duration` としても利用可能です。 |
+| 名前            | データ型         | 必須 | デフォルト値 | 説明                                                                         |
+|-----------------|------------------|------|--------------|------------------------------------------------------------------------------|
+| `exporter`      | `MetricExporter` | はい |              | 定期的なメトリクスリーダーに登録する `MetricExporter` インスタンス。         |
+| `meterInterval` | `Duration`       | いいえ | `1s`         | メトリクス読み取りの間隔。`java.time.Duration` としても利用可能です。        |
 
-メトリクスエクスポーターが登録されていない場合、メトリクスは無効になります。メトリクスは Java OpenTelemetry SDK に支えられた JVM 限定の機能です。Kotlin Multiplatform SDK 0.2.0 では、まだメトリクス API は公開されていません。
+メトリクスエクスポーターが登録されていない場合、メトリクスは無効になります。メトリクスは Java OpenTelemetry SDK によってサポートされる JVM 専用の機能です。Kotlin Multiplatform SDK 0.2.0 では、まだメトリクス API が公開されていません。
 
 #### addMetricFilter {id="addmetricfilter"}
 
-特定のメトリクスインストゥルメントに対して報告される属性キーを制限します。これにより、リストにない属性を削除する OpenTelemetry の `View` がインストールされます。以下の引数を取ります。
+特定のメトリクスインストゥルメントに対してレポートされる属性キーを制限します。これにより、リストにない属性をドロップする OpenTelemetry の `View` がインストールされます。以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト値 | 説明 |
-|-----------------|---------------|----------|---------------|-------------------------------------------------------------|
-| `metricName`    | `String`      | はい |               | フィルターを適用するメトリクスインストゥルメントの名前。 |
-| `keysToRetain`  | `Set<String>` | はい |               | このメトリクスで保持すべき属性キー。 |
+| 名前            | データ型      | 必須 | デフォルト値 | 説明                                                         |
+|-----------------|---------------|------|--------------|--------------------------------------------------------------|
+| `metricName`    | `String`      | はい |              | フィルターを適用するメトリクスインストゥルメントの名前。     |
+| `keysToRetain`  | `Set<String>` | はい |              | このメトリクスで保持する必要がある属性キー。                 |
 
-これを使用して、高カーディナリティ（high-cardinality）な属性（リクエスト識別子など）がメトリクスバックエンドを圧迫するのを防ぎつつ、メトリクス自体はエクスポートし続けることができます。
+メトリクス自体をエクスポートしつつ、高カーディナリティの属性（例えばリクエスト識別子など）によってメトリクスバックエンドが圧迫されるのを防ぐためにこれを使用します。
 
 ### 高度な設定 {id="advanced-configuration"}
 
-より高度な設定を行うために、リソース属性をカスタマイズして、テレメトリデータを生成しているプロセスに関する情報をさらに追加することもできます。
+より高度な設定として、テレメトリデータを生成しているプロセスに関する情報を追加するために、リソース属性をカスタマイズすることもできます。
 
 === "Kotlin"
 
@@ -273,7 +273,7 @@ Java SDK エクスポーターの場合は、まず compat パッケージの `t
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // サービス情報を設定
+        // サービス設定を指定
         setServiceInfo("my-agent-service", "1.0.0")
         
         // Logging エクスポーターを追加
@@ -314,7 +314,7 @@ Java SDK エクスポーターの場合は、まず compat パッケージの `t
     -->
     ```java
     install(OpenTelemetry.Feature, config -> {
-        // サービス情報を設定
+        // サービス設定を指定
         config.setServiceInfo("my-agent-service", "1.0.0");
 
         // Logging エクスポーターを追加
@@ -339,9 +339,9 @@ Java SDK エクスポーターの場合は、まず compat パッケージの `t
 - `os.version`
 - `os.arch`
 
-`service.name` 属性のデフォルト値は `ai.koog` であり、`service.version` のデフォルト値は現在使用されている Koog ライブラリのバージョンです。
+`service.name` 属性のデフォルト値は `ai.koog` で、`service.version` のデフォルト値は現在使用されている Koog ライブラリのバージョンです。
 
-デフォルトのリソース属性に加えて、カスタム属性を追加することもできます。Koog の OpenTelemetry 設定にカスタム属性を追加するには、引数としてキーと値を受け取る `addResourceAttributes()` メソッドを使用します。
+デフォルトのリソース属性に加えて、カスタム属性を追加することもできます。Koog の OpenTelemetry 設定にカスタム属性を追加するには、キーと値を引数に取る `addResourceAttributes()` メソッドを使用します。
 
 === "Kotlin"
 
@@ -402,33 +402,33 @@ Java SDK エクスポーターの場合は、まず compat パッケージの `t
     ```
     <!--- KNIT exampleOpentelemetrySupportJava04.java -->
 
-## トレースの対象 {id="what-gets-traced"}
+## トレースされる内容 {id="what-gets-traced"}
 
-OpenTelemetry 機能は以下のエージェント活動をキャプチャします。
+OpenTelemetry 機能は、以下のエージェントアクティビティをキャプチャします。
 
 - **エージェントのライフサイクルイベント**: エージェントの開始、停止、エラー
-- **LLM インタラクション**: プロンプト、レスポンス、トークン使用量、レイテンシ、および失敗（LLM 呼び出しが例外を投げた場合、スパンはスパンステータ `ERROR` および `error.type` でマークされます）
-- **ツールの呼び出し**: ツール実行のトレース
+- **LLM とのやり取り**: プロンプト、レスポンス、トークン使用量、レイテンシ、および失敗（LLM 呼び出しが例外をスローした場合、スパンはスパンステータス `ERROR` および `error.type` でマークされます）
+- **ツール呼び出し**: ツール呼び出しの実行トレース
 - **システムコンテキスト**: モデル名、環境、Koog バージョンなどのメタデータ
 
-デフォルトでは、機密データの露出を避けるため、エクスポートされたスパン内の LLM のプロンプトとレスポンスの内容はマスクされます。完全な内容を含めるには、[`setVerbose(true)`](#setverbose) を呼び出してください。
+デフォルトでは、機密データの漏洩を防ぐため、エクスポートされるスパン内の LLM プロンプトとレスポンスの内容はマスクされます。完全なコンテンツを含めるには、[`setVerbose(true)`](#setverbose) を呼び出します。
 
-個々のスパンの種類と属性の詳細な内訳については、[スパンの種類と属性](#span-types-and-attributes) を参照してください。
+個々のスパンタイプと属性の詳細な内訳については、[スパンのタイプと属性](#span-types-and-attributes)を参照してください。
 
-## スパンの種類と属性 {id="span-types-and-attributes"}
+## スパンのタイプと属性 {id="span-types-and-attributes"}
 
-OpenTelemetry 機能は、エージェント内のさまざまな操作を追跡するために、異なる種類のスパンを自動的に作成します。
+OpenTelemetry 機能は、エージェント内のさまざまな操作を追跡するために、異なるタイプのスパンを自動的に作成します。
 
-- **CreateAgentSpan**: エージェントを実行したときに作成され、エージェントが閉じられるかプロセスが終了したときに閉じられます。
+- **CreateAgentSpan**: エージェントを実行したときに作成され、エージェントが閉じられるかプロセスが終了したときにクローズされます。
 - **InvokeAgentSpan**: エージェントの呼び出し。
 - **StrategySpan**: エージェントの戦略（最上位の実行フロー）の実行。
 - **NodeExecuteSpan**: エージェントの戦略内のノードの実行。これは Koog 固有のカスタムスパンです。
 - **SubgraphExecuteSpan**: エージェント戦略内のサブグラフの実行。これは Koog 固有のカスタムスパンです。
-- **InferenceSpan**: LLM の呼び出し。
-- **ExecuteToolSpan**: ツールの呼び出し。
-- **McpClientSpan**: MCP (Model Context Protocol) クライアント操作。このスパンは、MCP に関する OpenTelemetry セマンティック・コンベンションに従います。
+- **InferenceSpan**: LLM 呼び出し。
+- **ExecuteToolSpan**: ツール呼び出し。
+- **McpClientSpan**: MCP（Model Context Protocol）クライアント操作。このスパンは MCP 用の OpenTelemetry セマンティック規約に準拠しています。
 
-スパンは入れ子になった階層構造で構成されます。スパン構造の例を以下に示します。
+スパンはネストされた階層構造で構成されます。以下はスパン構造の例です。
 
 ```text
 CreateAgentSpan
@@ -446,88 +446,90 @@ CreateAgentSpan
 
 ### スパン属性 {id="span-attributes"}
 
-スパン属性は、スパンに関連するメタデータを提供します。各スパンには独自の属性セットがありますが、一部のスパンでは属性が重複する場合もあります。
+スパン属性は、スパンに関連するメタデータを提供します。各スパンには独自の属性のセットがあり、一部のスパンでは属性が重複して含まれることもあります。
 
-Koog は、OpenTelemetry の [生成 AI スパン用セマンティック・コンベンション](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/) に従った定義済み属性のリストをサポートしています。例えば、コンベンションでは `gen_ai.conversation.id` という属性を定義しており、これは通常スパンに必須の属性です。Koog では、この属性の値はエージェント実行のユニークな識別子であり、`agent.run()` メソッドを呼び出したときに自動的に設定されます。
+Koog は、OpenTelemetry の [Semantic conventions for generative AI spans（生成 AI スパンのセマンティック規約）](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/) に準拠した事前定義属性のリストをサポートしています。例えば、この規約では `gen_ai.conversation.id` という名前の属性が定義されており、通常スパンに必須の属性です。Koog では、この属性の値はエージェント実行の一意の識別子であり、`agent.run()` メソッドを呼び出したときに自動的に設定されます。
 
-さらに、Koog にはカスタムの Koog 固有属性も含まれています。これらの属性のほとんどは `koog.` プレフィックスで識別できます。利用可能なカスタム属性は以下の通りです。
+さらに、Koog には Koog 固有のカスタム属性も含まれています。これらの属性のほとんどは、`koog.` プレフィックスで識別できます。利用可能なカスタム属性は以下のとおりです。
 
-- `koog.strategy.name`: エージェント戦略の名前。戦略はエージェントの目的を記述する Koog 関連のエンティティです。`StrategySpan` スパンで使用されます。
-- `koog.node.id`: 実行されているノードの識別子（名前）。`NodeExecuteSpan` スパンで使用されます。
-- `koog.node.input`: 実行開始時にノードに渡された入力。ノード開始時の `NodeExecuteSpan` に存在します。
-- `koog.node.output`: 完了時にノードによって生成された出力。ノードが正常に完了したときの `NodeExecuteSpan` に存在します。
-- `koog.subgraph.id`: 実行されているサブグラフの識別子（名前）。`SubgraphExecuteSpan` スパンで使用されます。
-- `koog.subgraph.input`: 実行開始時にサブグラフに渡された入力。サブグラフ開始時の `SubgraphExecuteSpan` に存在します。
-- `koog.subgraph.output`: 完了時にサブグラフによって生成された出力。サブグラフが正常に完了したときの `SubgraphExecuteSpan` に存在します。
-- `koog.moderation.result`: LLM 呼び出しに対する JSON エンコードされたモデレーション結果（利用可能な場合）。モデレーションが実行された場合のみ `InferenceSpan` に存在します。OpenTelemetry 生成 AI セマンティック・コンベンションにはモデレーション属性が定義されていないため、Koog はこれを `koog.` 名前空間の下で公開します。
+- `koog.strategy.name`: エージェント戦略の名前。戦略（Strategy）は、エージェントの目的を記述する Koog 関連のエンティティです。`StrategySpan` スパンで使用されます。
+- `koog.node.id`: 実行中のノードの識別子（名前）。`NodeExecuteSpan` スパンで使用されます。
+- `koog.node.input`: 実行開始時にノードに渡された入力。ノード開始時に `NodeExecuteSpan` に存在します。
+- `koog.node.output`: 完了時にノードによって生成された出力。ノードが正常に完了したときに `NodeExecuteSpan` に存在します。
+- `koog.subgraph.id`: 実行中のサブグラフの識別子（名前）。`SubgraphExecuteSpan` スパンで使用されます。
+- `koog.subgraph.input`: 実行開始時にサブグラフに渡された入力。サブグラフ開始時に `SubgraphExecuteSpan` に存在します。
+- `koog.subgraph.output`: 完了時にサブグラフによって生成された出力。サブグラフが正常に完了したときに `SubgraphExecuteSpan` に存在します。
+- `koog.moderation.result`: 利用可能な場合における、LLM 呼び出しに対する JSON エンコードされたモデレーション結果。呼び出しに対してモデレーションが実行された場合にのみ `InferenceSpan` に存在します。OpenTelemetry GenAI セマンティック規約ではモデレーション属性が定義されていないため、Koog はこれを `koog.` 名前空間配下で公開します。
 
-### メッセージ内容 {id="message-content"}
+### メッセージコンテンツ {id="message-content"}
 
-OpenTelemetry 生成 AI セマンティック・コンベンションに従い、メッセージ内容はメッセージごとのイベントではなく、2 つのスパン属性を介して `InferenceSpan` に保持されます。
+OpenTelemetry GenAI セマンティック規約に基づき、メッセージコンテンツはメッセージごとのイベントではなく、2 つのスパン属性を介して `InferenceSpan` に保持されます。
 
-- `gen_ai.input.messages`: モデルに送信されたメッセージ（system / user / assistant / tool ロール）の JSON 配列。
+- `gen_ai.input.messages`: モデルに送信されたメッセージの JSON 配列（system / user / assistant / tool ロール）。
 - `gen_ai.output.messages`: モデルから返されたメッセージの JSON 配列。
 
-Koog の以前のバージョンでは、メッセージ内容をキャプチャするためにメッセージごとの OpenTelemetry イベント (`gen_ai.system.message`, `gen_ai.user.message`, `gen_ai.assistant.message`, `gen_ai.tool.message`, `gen_ai.choice`) を出力していました。これらのイベントは OpenTelemetry 生成 AI 仕様から削除されたため、Koog からも出力されなくなりました。インデックス化された `gen_ai.prompt.{i}.*` / `gen_ai.completion.{i}.*` 形式を依然として期待するバックエンド（Langfuse、Weave）は、対応するスパンアダプターを介して引き続きそれらを受信します。
+`InvokeAgentSpan` は、実行全体に対して同じ 2 つの属性を保持します。`gen_ai.input.messages` には実行開始時の設定済みプロンプトが保持され、`gen_ai.output.messages` には実行によって生成されたアシスタントのレスポンスが保持されます。その `gen_ai.usage.input_tokens` および `gen_ai.usage.output_tokens` 属性には、それらのレスポンスの使用量の合計が設定されます。
+
+以前のバージョンの Koog では、メッセージコンテンツをキャプチャするためにメッセージごとの OpenTelemetry イベント（`gen_ai.system.message`、`gen_ai.user.message`、`gen_ai.assistant.message`、`gen_ai.tool.message`、`gen_ai.choice`）を出力していました。これらのイベントは OpenTelemetry GenAI 仕様から削除されたため、Koog からも出力されなくなりました。インデックス付きの `gen_ai.prompt.{i}.*` / `gen_ai.completion.{i}.*` 形式を現在も期待するバックエンド（Langfuse、Weave）は、対応するスパンアダプターを介して引き続きその形式を受信します。
 
 ## メトリクス {id="metrics"}
 
-スパンに加えて、OpenTelemetry 機能は OpenTelemetry の [生成 AI メトリクス用セマンティック・コンベンション](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) に従ったメトリクスを出力します。メトリクスは [addMetricExporter](#addmetricexporter) を介して設定されたメータープロバイダーを通じてエクスポートされます。エクスポーターが登録されていない場合、デフォルトでコンソールの `LoggingMetricExporter` が使用されます。
+スパンに加えて、OpenTelemetry 機能は OpenTelemetry の [Semantic conventions for GenAI metrics（GenAI メトリクスのセマンティック規約）](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) に準拠したメトリクスを出力します。メトリクスは [addMetricExporter](#addmetricexporter) を介して設定されたメータープロバイダーを通じてエクスポートされます。エクスポーターが登録されていない場合は、デフォルトでコンソールの `LoggingMetricExporter` が使用されます。
 
-以下のインストゥルメント（計測器）が登録されます。
+以下のインストゥルメントが登録されます。
 
-| 名前 | インストゥルメント | 単位 | 説明 |
-|-------------------------------------|------------|---------|-------------------------------------------------------------------------------------------------------------|
-| `gen_ai.client.token.usage`         | Histogram  | `{token}` | 各 LLM 呼び出しに対して報告されるトークン使用量。`gen_ai.token.type` (`input`/`output`) で分割されます。 |
-| `gen_ai.client.operation.duration`  | Histogram  | `s`     | 生成 AI 操作の所要時間。`text_completion` (LLM 呼び出し) と `execute_tool` (ツール呼び出し) の両方が対象です。 |
-| `koog.gen_ai.client.tool.call.count`| Counter    | `{call}` | エージェントによって実行されたツール呼び出しの Koog 固有カウンター。ツール名と呼び出しステータスでラベル付けされます。 |
+| 名前                                | インストゥルメント | 単位      | 説明                                                                                                        |
+|-------------------------------------|--------------------|-----------|-------------------------------------------------------------------------------------------------------------|
+| `gen_ai.client.token.usage`         | Histogram          | `{token}` | 各 LLM 呼び出しについてレポートされるトークン使用量。`gen_ai.token.type`（`input`/`output`）で分割されます。 |
+| `gen_ai.client.operation.duration`  | Histogram          | `s`       | GenAI 操作の所要時間 — `text_completion`（LLM 呼び出し）と `execute_tool`（ツール呼び出し）の両方。          |
+| `koog.gen_ai.client.tool.call.count`| Counter            | `{call}`  | エージェントによって実行されたツール呼び出しの Koog 固有のカウンター。ツール名と呼び出しステータスでラベル付けされます。 |
 
-セマンティック・コンベンションに沿って、明示的なヒストグラムバケット境界がアドバイスとして提供されます。
+セマンティック規約に従い、明示的なヒストグラムのバケット境界が推奨（advice）として提供されます。
 
 - `gen_ai.client.token.usage`: `[1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864]`
 - `gen_ai.client.operation.duration`: `[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]`
 
 ### gen_ai.provider.name {id="genai-provider-name"}
 
-すべてのデータポイントには `gen_ai.provider.name` 属性が付与されます。
+すべてのデータポイントには `gen_ai.provider.name` 属性が付加されます。
 
-- `text_completion` 操作の場合、値は LLM プロバイダー ID（例: `openai`, `anthropic`）です。
-- `execute_tool` 操作の場合、ツールの実行はサードパーティプロバイダーではなくプロセス内で発生するため、値は `koog` になります。MCP ツール実行はこの値を維持しつつ、対応するスパン上の個別の `mcp.*` 属性を通じて MCP 固有の詳細を表示します。これにより、ツールメトリクスのカーディナリティを低く保つことができます。
+- `text_completion` 操作の場合、値は LLM プロバイダー ID（例: `openai`、`anthropic`）です。
+- `execute_tool` 操作の場合、ツールの実行はサードパーティプロバイダーに対してではなくインプロセスで行われるため、値は `koog` になります。MCP ツールの実行でもこの値が維持され、対応するスパン上の個別の `mcp.*` 属性を通じて MCP 固有の詳細が提示されるため、ツールメトリクスは低カーディナリティに保たれます。
 
 ### error.type {id="error-type"}
 
-`error.type` は、生成 AI セマンティック・コンベンションの要件に従い、失敗した `gen_ai.client.operation.duration` データポイントにのみ設定されます。値は失敗の原因となったエラーの正規の Java クラス名であるため、例外階層によって制限され、メトリクスディメンションとして安全に使用できます。
+GenAI セマンティック規約の要件に従い、`error.type` は失敗した `gen_ai.client.operation.duration` データポイントにのみ設定されます。値は失敗の原因となったエラーの正規 Java クラス名であるため、例外階層によって範囲が制限され、メトリクスのディメンションとして安全に使用できます。
 
-- `AIAgentError` のサブクラス — `execute_tool` の失敗およびツールの検証失敗用。
-- LLM クライアントまたはエージェントランタイムによって発生した任意の `Throwable` — エージェントレベルの失敗フックを通じて表面化する `text_completion` の失敗用。
-- `_OTHER` — 関連するエラーなしにエージェントのクローズ時などで実行中の操作がフラッシュされた場合のフォールバック。
+- `AIAgentError` のサブクラス — `execute_tool` の失敗およびツール検証の失敗の場合。
+- LLM クライアントまたはエージェントランタイムによってスローされた任意の `Throwable` — エージェントレベルの失敗フックを通じて表面化する `text_completion` の失敗の場合。
+- `_OTHER` — 関連するエラーなしにエージェントのクローズ時に処理中の操作がフラッシュされた場合のフォールバック。
 
 この属性は、成功した操作には設定されません。
 
 ### restrictToolNameCardinality {id="restricttoolnamecardinality"}
 
-ツールメトリクスには `gen_ai.tool.name` がラベル付けされます。名前が動的またはユーザー生成であるツールを公開する場合、ツール名のカーディナリティが無制限に増加する可能性があります。`restrictToolNameCardinality` を使用して、許可リスト外の名前を単一のフォールバック値にマップしてください。
+ツールメトリクスには `gen_ai.tool.name` のラベルが付けられます。動的またはユーザー生成の名前を持つツールを公開している場合、ツール名のカーディナリティが無制限に増加する可能性があります。ホワイトリストに含まれない名前を単一のフォールバック値にマッピングするには、`restrictToolNameCardinality` を使用します。
 
-任意のインストゥルメントおよび属性キーに適用されるメトリクス固有 of 属性フィルタリングについては、[addMetricFilter](#addmetricfilter) を使用してください。
+任意のインストゥルメントおよび任意の属性キーに適用されるメトリクス固有の属性フィルタリングについては、[addMetricFilter](#addmetricfilter) を使用してください。
 
 ## エクスポーター {id="exporters"}
 
-エクスポーターは、収集されたテレメトリデータを OpenTelemetry コレクター、または他の種類の宛先やバックエンド実装に送信します。エクスポーターを追加するには、OpenTelemetry 機能をインストールするときに `addSpanExporter()` メソッドを使用します。このメソッドは以下の引数を取ります。
+エクスポーターは、収集されたテレメトリデータを OpenTelemetry Collector やその他の宛先、またはバックエンド実装に送信します。エクスポーターを追加するには、OpenTelemetry 機能をインストールする際に `addSpanExporter()` メソッドを使用します。このメソッドは以下の引数を取ります。
 
-| 名前 | データ型 | 必須 | デフォルト | 説明 |
-|------------|--------------|----------|---------|-----------------------------------------------------------------------------|
-| `exporter` | SpanExporter | はい |         | カスタムスパンエクスポーターのリストに追加される SpanExporter インスタンス。 |
+| 名前       | データ型       | 必須 | デフォルト | 説明                                                                          |
+|------------|----------------|------|------------|-------------------------------------------------------------------------------|
+| `exporter` | `SpanExporter` | はい |            | カスタムスパンエクスポーターのリストに追加する `SpanExporter` インスタンス。 |
 
-以下のセクションでは、最も一般的に使用されるエクスポーターの一部について説明します。Koog は Kotlin SDK と Java SDK の両方のエクスポーターを受け入れます。Java SDK エクスポーターは互換ブリッジを介して自動的に変換されます。
+以下のセクションでは、最も一般的に使用されるエクスポーターに関する情報を提供します。Koog は Kotlin SDK と Java SDK の両方のエクスポーターを受け入れます。Java SDK のエクスポーターは、互換ブリッジを介して自動的に変換されます。
 
 !!! note
-    カスタムエクスポーターを設定しない場合、Koog はデフォルトでコンソールの標準出力（stdout）エクスポーターを使用します。これはローカルでの開発やデバッグに役立ちます。
+カスタムエクスポーターを設定しない場合、Koog はデフォルトでコンソール標準出力エクスポーターを使用します。これはローカルでの開発やデバッグ時に役立ちます。
 
 ### Logging エクスポーター {id="logging-exporter"}
 
-トレース情報をコンソールに出力するロギングエクスポーターです。`LoggingSpanExporter` (`io.opentelemetry.exporter.logging.LoggingSpanExporter`) は、`opentelemetry-java` SDK の一部です。
+トレース情報をコンソールに出力するロギングエクスポーターです。`LoggingSpanExporter`（`io.opentelemetry.exporter.logging.LoggingSpanExporter`）は、`opentelemetry-java` SDK の一部です。
 
-このタイプのエクスポートは、開発およびデバッグ目的に便利です。
+このタイプのエクスポートは、開発およびデバッグの目的に役立ちます。
 
 === "Kotlin"
 
@@ -549,9 +551,9 @@ Koog の以前のバージョンでは、メッセージ内容をキャプチャ
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // logging エクスポーターを追加
+        // Logging エクスポーターを追加
         addSpanExporter(LoggingSpanExporter.create())
-        // 必要に応じてさらにエクスポーターを追加
+        // 必要に応じて他のエクスポーターを追加
     }
     ```
     <!--- KNIT example-opentelemetry-support-05.kt -->
@@ -582,16 +584,16 @@ Koog の以前のバージョンでは、メッセージ内容をキャプチャ
     -->
     ```java
     install(OpenTelemetry.Feature, config -> {
-        // logging エクスポーターを追加
+        // Logging エクスポーターを追加
         config.addSpanExporter(LoggingSpanExporter.create());
-        // 必要に応じてさらにエクスポーターを追加
+        // 必要に応じて他のエクスポーターを追加
     })
     ```
     <!--- KNIT exampleOpentelemetrySupportJava05.java -->
 
 ### OpenTelemetry HTTP エクスポーター {id="opentelemetry-http-exporter"}
 
-OpenTelemetry HTTP エクスポーター (`OtlpHttpSpanExporter`) は、`opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter`) の一部であり、HTTP を介してバックエンドにスパンデータを送信します。
+OpenTelemetry HTTP エクスポーター（`OtlpHttpSpanExporter`）は `opentelemetry-java` SDK（`io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter`）の一部であり、HTTP 経由でスパンデータをバックエンドに送信します。
 
 === "Kotlin"
 
@@ -615,14 +617,14 @@ OpenTelemetry HTTP エクスポーター (`OtlpHttpSpanExporter`) は、`opentel
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // OpenTelemetry HTTP エクスポーターを追加
+        // OpenTelemetry HTTP エクスポーターを追加 
         addSpanExporter(
             OtlpHttpSpanExporter.builder()
-                // コレクターがエクスポートされたスパンのバッチを処理するのを待機する最大時間を設定
+                // エクスポートされたスパンのバッチをコレクターが処理するのを待機する最大時間を設定 
                 .setTimeout(30, TimeUnit.SECONDS)
-                // 接続先の OpenTelemetry エンドポイントを設定
+                // 接続する OpenTelemetry エンドポイントを設定
                 .setEndpoint("http://localhost:3000/api/public/otel/v1/traces")
-                // Authorization ヘッダーを追加
+                // 認可ヘッダーを追加
                 .addHeader("Authorization", "Basic $AUTH_STRING")
                 .build()
         )
@@ -661,11 +663,11 @@ OpenTelemetry HTTP エクスポーター (`OtlpHttpSpanExporter`) は、`opentel
         // OpenTelemetry HTTP エクスポーターを追加
         config.addSpanExporter(
             OtlpHttpSpanExporter.builder()
-                // コレクターがエクスポートされたスパンのバッチを処理するのを待機する最大時間を設定
+                // エクスポートされたスパンのバッチをコレクターが処理するのを待機する最大時間を設定
                 .setTimeout(30, TimeUnit.SECONDS)
-                // 接続先の OpenTelemetry エンドポイントを設定
+                // 接続する OpenTelemetry エンドポイントを設定
                 .setEndpoint("http://localhost:3000/api/public/otel/v1/traces")
-                // Authorization ヘッダーを追加
+                // 認可ヘッダーを追加
                 .addHeader("Authorization", "Basic " + AUTH_STRING)
                 .build()
         );
@@ -675,7 +677,7 @@ OpenTelemetry HTTP エクスポーター (`OtlpHttpSpanExporter`) は、`opentel
 
 ### OpenTelemetry gRPC エクスポーター {id="opentelemetry-grpc-exporter"}
 
-OpenTelemetry gRPC エクスポーター (`OtlpGrpcSpanExporter`) は、`opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`) の一部です。これは gRPC を介してバックエンドにテレメトリデータをエクスポートし、データを受信するバックエンド、コレクター、またはエンドポイントのホストとポートを定義できます。デフォルトのポートは `4317` です。
+OpenTelemetry gRPC エクスポーター（`OtlpGrpcSpanExporter`）は、`opentelemetry-java` SDK（`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`）の一部です。gRPC 経由でテレメトリデータをバックエンドにエクスポートし、データを受信するバックエンド、コレクター、またはエンドポイントのホストとポートを定義できます。デフォルトのポートは `4317` です。
 
 === "Kotlin"
 
@@ -697,7 +699,7 @@ OpenTelemetry gRPC エクスポーター (`OtlpGrpcSpanExporter`) は、`opentel
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // OpenTelemetry gRPC エクスポーターを追加
+        // OpenTelemetry gRPC エクスポーターを追加 
         addSpanExporter(
             OtlpGrpcSpanExporter.builder()
                 // ホストとポートを設定
@@ -745,11 +747,11 @@ OpenTelemetry gRPC エクスポーター (`OtlpGrpcSpanExporter`) は、`opentel
     ```
     <!--- KNIT exampleOpentelemetrySupportJava07.java -->
 
-## Langfuse との統合 {id="integration-with-langfuse"}
+## Langfuse との連携 {id="integration-with-langfuse"}
 
-Langfuse は、LLM/エージェントのワークロードに対するトレースの可視化と分析を提供します。
+Langfuse は、LLM／エージェントワークロード向けのトレースの可視化と分析を提供します。
 
-Koog を設定して、ヘルパー関数を使用して OpenTelemetry トレースを直接 Langfuse にエクスポートすることができます。
+ヘルパー関数を使用して、OpenTelemetry トレースを Langfuse に直接エクスポートするように Koog を設定できます。
 
 === "Kotlin"
 
@@ -816,11 +818,11 @@ Koog を設定して、ヘルパー関数を使用して OpenTelemetry トレー
     ```
     <!--- KNIT exampleOpentelemetrySupportJava08.java -->
 
-Langfuse との統合に関する詳細は、[完全なドキュメント](opentelemetry-langfuse-exporter.md) をお読みください。
+Langfuse との連携に関する[完全なドキュメント](opentelemetry-langfuse-exporter.md)を参照してください。
 
-## W&B Weave との統合 {id="integration-with-w-b-weave"}
+## W&B Weave との連携 {id="integration-with-w-b-weave"}
 
-W&B Weave は、LLM/エージェントのワークロードに対するトレースの可視化と分析を提供します。W&B Weave との統合は、定義済みのエクスポーターを介して設定できます。
+W&B Weave は、LLM／エージェントワークロード向けのトレースの可視化と分析を提供します。W&B Weave との連携は、事前定義されたエクスポーターを介して設定できます。
 
 === "Kotlin"
 
@@ -857,7 +859,6 @@ W&B Weave は、LLM/エージェントのワークロードに対するトレー
     <!--- INCLUDE
     import ai.koog.agents.core.agent.AIAgent;
     import ai.koog.agents.features.opentelemetry.feature.OpenTelemetry;
-    import ai.koog.agents.features.opentelemetry.integration.weave.WeaveKt;
     import ai.koog.prompt.executor.clients.openai.OpenAIModels;
     import ai.koog.prompt.executor.model.PromptExecutor;
     public class exampleOpentelemetrySupportJava09 {
@@ -889,18 +890,17 @@ W&B Weave は、LLM/エージェントのワークロードに対するトレー
     ```
     <!--- KNIT exampleOpentelemetrySupportJava09.java -->
 
-W&B Weave との統合に関する詳細は、[完全なドキュメント](opentelemetry-weave-exporter.md) をお読みください。
+W&B Weave との連携に関する[完全なドキュメント](opentelemetry-weave-exporter.md)を参照してください。
 
-## Datadog との統合 {id="integration-with-datadog"}
+## Datadog との連携 {id="integration-with-datadog"}
 
-Datadog は、クラウドスケールのアプリケーション向けのモニタリング、オブザーバビリティ、および分析を提供します。Datadog との統合は、定義済みのエクスポーターを介して設定できます。
+Datadog は、クラウド規模のアプリケーション向けのモニタリング、オブザーバビリティ、および分析を提供します。Datadog との連携は、事前定義されたエクスポーターを介して設定できます。
 
 === "Kotlin"
 
     <!--- INCLUDE
     import ai.koog.agents.core.agent.AIAgent
     import ai.koog.agents.features.opentelemetry.feature.OpenTelemetry
-    import ai.koog.agents.features.opentelemetry.integration.datadog.addDatadogExporter
     import ai.koog.prompt.executor.clients.openai.OpenAIModels
     import ai.koog.prompt.executor.llms.all.simpleOpenAIExecutor
     val promptExecutor = simpleOpenAIExecutor("openai-api-key")
@@ -958,22 +958,22 @@ Datadog は、クラウドスケールのアプリケーション向けのモニ
     ```
     <!--- KNIT exampleOpentelemetrySupportJava10.java -->
 
-Datadog との統合に関する詳細は、[完全なドキュメント](opentelemetry-datadog-exporter.md) をお読みください。
+Datadog との連携に関する[完全なドキュメント](opentelemetry-datadog-exporter.md)を参照してください。
 
-## Jaeger との統合 {id="integration-with-jaeger"}
+## Jaeger との連携 {id="integration-with-jaeger"}
 
-Jaeger は、OpenTelemetry で動作する人気のある分散トレースシステムです。Koog リポジトリの `examples` 内にある `opentelemetry` ディレクトリには、Jaeger と Koog エージェントで OpenTelemetry を使用する例が含まれています。
+Jaeger は、OpenTelemetry と連携できる一般的な分散トレースシステムです。Koog リポジトリの `examples` 内の `opentelemetry` ディレクトリには、Koog エージェントと Jaeger で OpenTelemetry を使用する例が含まれています。
 
 ### 前提条件 {id="prerequisites"}
 
-Koog と Jaeger で OpenTelemetry をテストするには、提供されている `docker-compose.yaml` ファイルを使用して、Jaeger OpenTelemetry オールインワン・プロセスを開始します。以下のコマンドを実行してください。
+Koog および Jaeger で OpenTelemetry をテストするには、提供されている `docker-compose.yaml` ファイルを使用し、次のコマンドを実行して Jaeger OpenTelemetry all-in-one プロセスを起動します。
 
 ```bash
 docker compose up -d
 ```
 <!--- KNIT example-opentelemetry-support-02.txt -->
 
-提供されている Docker Compose YAML ファイルの内容は以下の通りです。
+提供されている Docker Compose YAML ファイルの内容は以下のとおりです。
 
 ```yaml
 # docker-compose.yaml
@@ -989,13 +989,13 @@ services:
 ```
 <!--- KNIT example-opentelemetry-support-03.txt -->
 
-Jaeger UI にアクセスしてトレースを表示するには、`http://localhost:16686` を開いてください。
+Jaeger UI にアクセスしてトレースを表示するには、`http://localhost:16686` を開きます。
 
 ### 例 {id="example"}
 
-Jaeger で使用するためにテレメトリデータをエクスポートする際、この例では `opentelemetry-java` SDK の `LoggingSpanExporter` (`io.opentelemetry.exporter.logging.LoggingSpanExporter`) と `OtlpGrpcSpanExporter` (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`) を使用します。
+Jaeger で使用するためのテレメトリデータをエクスポートするために、この例では `opentelemetry-java` SDK の `LoggingSpanExporter`（`io.opentelemetry.exporter.logging.LoggingSpanExporter`）と `OtlpGrpcSpanExporter`（`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`）を使用しています。
 
-以下は完全なコードサンプルです。
+完全なコードサンプルは以下のとおりです。
 
 === "Kotlin"
 
@@ -1020,7 +1020,7 @@ Jaeger で使用するためにテレメトリデータをエクスポートす�
             systemPrompt = "You are a code assistant. Provide concise code examples."
         ) {
             install(OpenTelemetry) {
-                // ローカルデバッグ用にコンソールロガーを追加
+                // ローカルデバッグ用のコンソールロガーを追加
                 addSpanExporter(LoggingSpanExporter.create())
 
                 // OpenTelemetry コレクターにトレースを送信
@@ -1038,8 +1038,7 @@ Jaeger で使用するためにテレメトリデータをエクスポートす�
             val result = agent.run("Tell me a joke about programming")
 
             println("Agent run completed with result: '$result'." +
-                    "
-Check Jaeger UI at http://localhost:16686 to view traces")
+                    "\nCheck Jaeger UI at http://localhost:16686 to view traces")
         }
     }
     ```
@@ -1069,7 +1068,7 @@ Check Jaeger UI at http://localhost:16686 to view traces")
             .llmModel(OpenAIModels.Chat.O4Mini)
             .systemPrompt("You are a code assistant. Provide concise code examples.")
             .install(OpenTelemetry.Feature, config -> {
-                // ローカルデバッグ用にコンソールロガーを追加
+                // ローカルデバッグ用のコンソールロガーを追加
                 config.addSpanExporter(LoggingSpanExporter.create());
 
                 // OpenTelemetry コレクターにトレースを送信
@@ -1087,8 +1086,7 @@ Check Jaeger UI at http://localhost:16686 to view traces")
 
         System.out.println(
             "Agent run completed with result: '" + result + "'." +
-                "
-Check Jaeger UI at http://localhost:16686 to view traces"
+                "\nCheck Jaeger UI at http://localhost:16686 to view traces"
         );
     }
     ```
@@ -1099,71 +1097,71 @@ Check Jaeger UI at http://localhost:16686 to view traces"
 ### よくある問題 {id="common-issues"}
 
 1. **バックエンドにトレースが表示されない**
-    - 必要なすべての環境変数がシェルで設定およびエクスポートされているか確認してください。
-    - API キーまたはシークレットが有効であり、失効しておらず、書き込み/トレース権限があることを確認してください。
-    - サービスが実行されており、OpenTelemetry ポート (4317) にアクセス可能であることを確認してください。
-    - エクスポーターが正しいエンドポイントで設定されているか確認してください。
-    - エージェントの実行後、トレースが表示されるまで数秒待ってください。
+    - 必要なすべての環境変数が設定され、シェルでエクスポートされていることを確認します。
+    - API キーまたはシークレットが有効で、失効しておらず、書き込み／トレース権限を持っていることを確認します。
+    - サービスが実行されており、OpenTelemetry のポート（4317）にアクセスできることを確認します。
+    - エクスポーターに正しいエンドポイントが設定されていることを確認します。
+    - エージェントの実行後、数秒待ちます。トレースがすぐに表示されない場合があります。
 
 2. **接続の問題**
-    - 環境がエクスポーターのインテーク（取り込み）エンドポイントに到達可能であることを確認してください。
-    - 送信 HTTPS トラフィックをブロックするファイアウォールまたはプロキシ設定がないか確認してください。
+    - お使いの環境からエクスポーターのインテーク（取り込み）エンドポイントに到達できることを確認します。
+    - 送信 HTTPS トラフィックをブロックするファイアウォールまたはプロキシ設定がないか確認します。
 
-3. **スパンが不足している、またはトレースが不完全である**
-    - エージェントの実行が正常に完了することを確認してください。
-    - エージェントの実行後、アプリケーションをすぐに終了していないか確認してください。
-    - スパンがエクスポートされる時間を確保するために、エージェント実行後に遅延を追加してください。
+3. **スパンの欠落または不完全なトレース**
+    - エージェントの実行が正常に完了したことを確認します。
+    - エージェント実行後、アプリケーションがすぐに終了していないことを確認します。`addSpanExporter()` で登録されたエクスポーターは、約 1 秒に 1 回エクスポートするバッチスパンプロセッサーの背後で実行されるため、`agent.run()` の直後に終了するプロセスでは最後のスパン（通常はトレースの最上位全体）が失われます。
+    - 短命なプロセス（スクリプト、CLI ツール、テスト）では、機能設定で `setShutdownOnAgentClose(true)` を呼び出し、エージェントを閉じます（例えば `agent.use { ... }` を使用）。これにより、エージェントが閉じたときに機能がフラッシュを行い、SDK をシャットダウンします。または、実行後数秒間プロセスを実行したまま維持します。
 
-4. **スパンの数が多すぎる**
+4. **スパン数が多すぎる**
     - `sampler` プロパティを設定して、別のサンプリング戦略を使用することを検討してください。
-    - 例えば、`Sampler.traceIdRatioBased(0.1)` を使用して、トレースの 10% のみをサンプリングするようにします。
+    - 例えば、`Sampler.traceIdRatioBased(0.1)` を使用すると、トレースの 10% のみをサンプリングします。
 
-5. **スパンアダプターが互いに上書きされる**
+5. **スパンアダプターが互いに上書きし合う**
     - 現在、OpenTelemetry エージェント機能は複数のスパンアダプターの適用をサポートしていません [KG-265](https://youtrack.jetbrains.com/issue/KG-265/Adding-Weave-exporter-breaks-Langfuse-exporter)。
 
-## MCP (Model Context Protocol) テレメトリのサポート {id="mcp-model-context-protocol-telemetry-support"}
+## MCP（Model Context Protocol）テレメトリのサポート {id="mcp-model-context-protocol-telemetry-support"}
 
-Koog は、[公式の OpenTelemetry MCP 用セマンティック・コンベンション](https://github.com/open-telemetry/semantic-conventions/pull/2083) に従って、MCP 操作に対する包括的な OpenTelemetry インスツルメンテーションを提供します。
+Koog は、[MCP 向けの公式 OpenTelemetry セマンティック規約](https://github.com/open-telemetry/semantic-conventions/pull/2083) に準拠した、MCP 操作向けの包括的な OpenTelemetry インストルメンテーションを提供します。
 
 ### 概要
 
 MCP テレメトリサポートには以下が含まれます。
 
-- ツール実行スパンへの MCP 固有属性の **自動エンリッチメント**
-- MCP クライアント操作 (tools/call) の **クライアントサイド・インスツルメンテーション**
-- 必須、条件付き必須、および推奨されるすべての属性を備えた **完全なセマンティック・コンベンションへの準拠**
+- ツール実行スパンに対する MCP 固有の属性の**自動付加（エンリッチメント）**
+- MCP クライアント操作（tools/call）に対する**クライアントサイドのインストルメンテーション**
+- 必須、条件付き必須、および推奨されるすべての属性に対する**セマンティック規約の完全な準拠**
 
 ### MCP 属性 {id="mcp-attributes"}
 
-MCP テレメトリは OpenTelemetry セマンティック・コンベンションに従い、以下の属性グループが含まれます。
+MCP テレメトリは OpenTelemetry セマンティック規約に従い、以下の属性グループを含みます。
 
 **必須属性:**
-- `mcp.method.name`: MCP メソッド名 (例: "tools/call")
+- `mcp.method.name`: MCP メソッド名（例: "tools/call"）
 
 **条件付き必須属性:**
-- `gen_ai.tool.name`: 操作にツールが含まれる場合
-- `gen_ai.prompt.name`: 操作にプロンプトが含まれる場合
-- `jsonrpc.request.id`: リクエストを実行する場合（通知ではない場合）
+- `gen_ai.tool.name`: 操作にツールが関与する場合
+- `gen_ai.prompt.name`: 操作にプロンプトが関与する場合
+- `jsonrpc.request.id`: リクエスト（通知ではない）を実行する場合
 - `error.type`: 操作が失敗した場合
 
 **推奨属性:**
 - `mcp.session.id`: セッション識別子
-- `mcp.protocol.version`: MCP プロトコルバージョン (例: "2025-06-18")
-- `network.transport`: トランスポートタイプ (標準入出力の場合は "pipe"、HTTP の場合は "tcp")
-- `server.address` および `server.port`: クライアント操作用
+- `mcp.protocol.version`: MCP プロトコルバージョン（例: "2025-06-18"）
+- `network.transport`: トランスポートタイプ（stdio の場合は "pipe"、HTTP の場合は "tcp"）
+- `server.address` および `server.port`: クライアント操作の場合
 
 ### スパンの命名規則 {id="span-naming-convention"}
 
 MCP スパンは次の命名規則に従います: `{mcp.method.name} {target}`
 
-ここで `{target}` は、該当する場合のツール名またはプロンプト名です。例：
-- `"tools/call search"` - "search" という名前のツールを呼び出す場合
+ここで、`{target}` は該当する場合のツール名またはプロンプト名です。例:
+- `"tools/call search"` - "search" という名前のツールの呼び出し
 
 ### ベストプラクティス {id="best-practices"}
 
-- 永続的な MCP セッションを操作する場合は、セッションの追跡を可能にするために **常にセッション ID を設定** してください。
-- 完全なリクエストトレースのために、JSON-RPC リクエストから **リクエスト ID を伝播** させてください。
-- MCP 操作のパフォーマンスのボトルネックを特定するために **メトリクスを監視** してください。
+- 永続的な MCP セッションを扱う場合は、セッショントラッキングを可能にするために**常にセッション ID を設定する**
+- 完全なリクエストトレースを行うために、JSON-RPC リクエストからの**リクエスト ID を伝播させる**
+- MCP 操作におけるパフォーマンスのボトルネックを特定するために**メトリクスを監視する**
 
 ### 例: テレメトリを備えた完全な MCP クライアント {id="example-full-mcp-client-with-telemetry"}
 
@@ -1203,11 +1201,11 @@ MCP スパンは次の命名規則に従います: `{mcp.method.name} {target}`
         }
     }
     
-    // エージェントを実行 - MCP ツールの呼び出しは自動的にインスツルメントされる
+    // エージェントを実行 - MCP ツール呼び出しは自動的にインストルメントされます
     agent.use {
         it.run("Use the search tool to find information")
     }
     ```
     <!--- KNIT example-opentelemetry-support-12.kt -->
 
-このセットアップにより、OpenTelemetry のベストプラクティスとセマンティック・コンベンションに従って、最小限のコード変更で MCP 操作の完全な可観測性が提供されます。
+このセットアップにより、OpenTelemetry のベストプラクティスとセマンティック規約に従い、最小限のコード変更で MCP 操作の完全な可観測性（オブザーバビリティ）が提供されます。

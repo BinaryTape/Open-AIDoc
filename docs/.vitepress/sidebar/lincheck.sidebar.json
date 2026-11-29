@@ -44,5 +44,13 @@
       }
     ],
     "collapsed": true
+  },
+  {
+    "text": "lincheck.lincheck-model-checking",
+    "link": "lincheck-model-checking"
+  },
+  {
+    "text": "lincheck.lincheck-kmp",
+    "link": "lincheck-kmp"
   }
 ]

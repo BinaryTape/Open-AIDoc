@@ -1,17 +1,19 @@
 # Langfuse 匯出器
 
-Koog 使用 [OpenTelemetry](https://opentelemetry.io/) 傳送 agent 追蹤，這是一種可觀測性資料的開放標準。
-為了將這些追蹤發送到 [Langfuse](https://langfuse.com/)，Koog 包含了一個內建的 OpenTelemetry 匯出器 — 不需要手動檢測 (manual instrumentation)。
+Koog 使用 [OpenTelemetry](https://opentelemetry.io/) 發送 Agent 追蹤（traces），這是一項用於可觀測性資料的開放標準。
+為了將這些追蹤傳送到 [Langfuse](https://langfuse.com/)，Koog 內建了 OpenTelemetry 匯出器 —
+無需手動檢測（instrumentation）。
 
-連接後，Langfuse 的 [OpenTelemetry 支援](https://langfuse.com/integrations/native/opentelemetry) 可讓您視覺化、分析並偵錯您的 agent 如何與 LLM、工具及外部 API 互動。
+連線完成後，Langfuse 的 [OpenTelemetry 支援](https://langfuse.com/integrations/native/opentelemetry) 讓您可以視覺化呈現、
+分析並偵錯 Agent 與 LLM、工具及外部 API 之間的互動。
 
 ---
 
 ## 設定說明 {id="setup-instructions"}
 
-1. 使用 [設定指南](https://langfuse.com/docs/get-started#create-new-project-in-langfuse) 建立 Langfuse 專案。
+1. 使用[設定指南](https://langfuse.com/docs/get-started#create-new-project-in-langfuse)建立 Langfuse 專案。
 2. 從 [Organization Settings > API Keys](https://langfuse.com/faq/all/where-are-langfuse-api-keys) 取得您的 `public key` 與 `secret key`。
-3. 提供主機、public key 與 secret key — 可以作為 [`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 的參數提供，或透過環境變數提供：
+3. 提供主機、public key 與 secret key — 可作為 [`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 的參數傳入，或透過環境變數提供：
 
 ```bash
    export LANGFUSE_HOST="https://cloud.langfuse.com"
@@ -20,9 +22,9 @@ Koog 使用 [OpenTelemetry](https://opentelemetry.io/) 傳送 agent 追蹤，這
 ```
 <!--- KNIT example-langfuse-exporter-01.txt -->
 
-## 配置 {id="configuration"}
+## 設定 {id="configuration"}
 
-安裝 **OpenTelemetry feature** 並呼叫 [`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 以啟用 Langfuse 匯出。
+安裝 **OpenTelemetry 功能**並呼叫 [`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 以啟用 Langfuse 匯出。
 
 ### 基本範例 {id="basic-example"}
 
@@ -52,8 +54,7 @@ Koog 使用 [OpenTelemetry](https://opentelemetry.io/) 傳送 agent 追蹤，這
         println("Running agent with Langfuse tracing")
     
         val result = agent.run("Tell me a joke about programming")
-        println("Result: $result
-See traces on the Langfuse instance")
+        println("Result: $result\nSee traces on the Langfuse instance")
     }
     ```
     <!--- KNIT example-langfuse-exporter-01.kt -->
@@ -88,27 +89,27 @@ See traces on the Langfuse instance")
         System.out.println("Running agent with Langfuse tracing");
 
         var result = agent.run("Tell me a joke about programming");
-        System.out.println("Result: " + result + "
-See traces on the Langfuse instance");
+        System.out.println("Result: " + result + "\nSee traces on the Langfuse instance");
     }
     ```
     <!--- KNIT exampleLangfuseExporterJava01.java -->
 
 ## 追蹤屬性 {id="trace-attributes"}
 
-當 Koog 將 agent 活動發送到 Langfuse 時，它是以一系列 *span* 的形式進行的 — 這些是個別的工作記錄，例如 LLM 呼叫或工具執行。相關的 span 會被分組到一個 *追蹤* (trace) 中，代表一個 agent 從開始到結束的完整執行過程。
+當 Koog 將 Agent 活動傳送到 Langfuse 時，會以一系列的 *span* 形式傳送 — 也就是單項工作的記錄，例如
+LLM 呼叫或工具執行。相關的 span 會分組為一個 *trace*（追蹤），代表從開始到結束的完整 Agent 執行過程。
 
-[`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 接受一個 `traceAttributes` 參數 — 這是一個附加到每個追蹤根部的鍵值對清單。這些屬性啟用了 Langfuse 的特定功能，例如工作階段、環境和標籤，讓您在 Langfuse UI 中輕鬆篩選與分組追蹤。
+[`addLangfuseExporter()`](api:agents-features-opentelemetry::ai.koog.agents.features.opentelemetry.integration.langfuse.addLangfuseExporter) 接受一個 `traceAttributes` 參數 — 附加至每個追蹤根部的鍵值組清單。這些屬性啟用了 Langfuse 專屬的功能，例如工作階段（session）、環境（environment）與標籤（tag），讓您在 Langfuse UI 中輕鬆篩選並分組追蹤。
 
-如需支援屬性的完整清單，請參閱 [Langfuse OpenTelemetry 文件](https://langfuse.com/integrations/native/opentelemetry#trace-level-attributes)。
+有關支援屬性的完整清單，請參閱 [Langfuse OpenTelemetry 文件](https://langfuse.com/integrations/native/opentelemetry#trace-level-attributes)。
 
 常見包含的屬性：
 
-- **工作階段 ID** (`langfuse.session.id`)：將相關追蹤分組，以便進行聚合指標、成本分析和評分
-- **環境** (`langfuse.environment`)：將生產環境追蹤與開發和暫存（staging）隔離
-- **標籤** (`langfuse.trace.tags`)：使用功能名稱、實驗 ID 或客戶細分標記追蹤（字串陣列）
+- **Session ID** (`langfuse.session.id`)：將相關追蹤分組，以用於彙總指標、成本分析與評分
+- **Environment** (`langfuse.environment`)：將正式環境追蹤與開發及預行（staging）環境隔離
+- **Tags** (`langfuse.trace.tags`)：使用功能名稱、實驗 ID 或客群標記追蹤（字串陣列）
 
-### 帶有工作階段和標籤的範例 {id="example-with-session-and-tags"}
+### 包含 Session 與標籤的範例 {id="example-with-session-and-tags"}
 
 === "Kotlin"
 
@@ -154,27 +155,41 @@ See traces on the Langfuse instance");
 === "Java"
 
     !!! note
-        目前不支援從 Java 設定 `traceAttributes`，因為底層 Kotlin 函式包含一個 [`kotlin.time.Duration`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.time/-duration/) 參數（一個 value class），這會導致所有多載（包含其後的參數）產生 JVM 名稱混淆 (name mangling)。當您需要 `traceAttributes` 時，請使用上方的 Kotlin 範例。
+        目前不支援從 Java 設定 `traceAttributes`，因為底層的 Kotlin 函式帶有 [`kotlin.time.Duration`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.time/-duration/) 參數（一個 value class），這會導致包含其後參數的所有多載在 JVM 名稱上發生重整（mangling）。當您需要 `traceAttributes` 時，請使用上方的 Kotlin 範例。
 
-## 追蹤內容 {id="what-gets-traced"}
+## 追蹤內容涵蓋哪些項目 {id="what-gets-traced"}
 
-Langfuse 匯出器擷取的活動與 Koog 常規的 OpenTelemetry 整合相同。
-它還會擷取 Langfuse 顯示 [Agent 圖表 (Agent Graphs)](https://langfuse.com/docs/observability/features/agent-graphs) 所需的 span 屬性。
+Langfuse 匯出器擷取的活動與 Koog 一般的 OpenTelemetry 整合相同。
+它還會擷取 Langfuse 顯示 [Agent Graphs](https://langfuse.com/docs/observability/features/agent-graphs) 所需的 span 屬性。
 
-如需擷取的 span 完整清單，以及如何包含 LLM 提示和回應內容，請參閱 [追蹤內容](index.md#what-gets-traced)。
+有關擷取的完整 span 清單，以及如何包含 LLM 提示詞和回應內容，請參閱[追蹤內容涵蓋哪些項目](index.md#what-gets-traced)。
 
-在 Langfuse 中視覺化時，追蹤如下所示：
-<img src="/koog/opentelemetry-langfuse-exporter-light.png#only-light" alt="Langfuse traces"/>
-<img src="/koog/opentelemetry-langfuse-exporter-dark.png#only-dark" alt="Langfuse traces"/>
+在 Langfuse 中以視覺化呈現時，追蹤如下所示：
+![Langfuse traces](../../img/opentelemetry-langfuse-exporter-light.png#only-light)
+![Langfuse traces](../../img/opentelemetry-langfuse-exporter-dark.png#only-dark)
 
-有關 Langfuse OpenTelemetry 追蹤的更多詳細資訊，請參閱：  
+如需更多關於 Langfuse OpenTelemetry 追蹤的詳細資訊，請參閱：  
 [Langfuse OpenTelemetry 文件](https://langfuse.com/integrations/native/opentelemetry#opentelemetry-endpoint)。
+
+### Langfuse v4 {id="langfuse-v4"}
+
+Langfuse v4 採用「觀測優先（observations-first）」架構：篩選與評估均針對每個觀測執行，且單次執行的請求與回應是從追蹤的根觀測讀取。匯出器無需額外設定即可支援此資料模型：
+
+- 每個請求都帶有 `x-langfuse-ingestion-version: 4` 標頭，因此 Langfuse 會在其即時 v4 路徑上處理 span，而非延遲的舊版路徑。較舊的自行託管 Langfuse 版本會忽略此標頭。
+- 每個追蹤的根觀測（`create_agent` span）都以 `langfuse.observation.input` 與 `langfuse.observation.output` 形式攜帶整個執行的輸入與輸出，以便針對根觀測的觀測層級評估器有資料可讀取。這兩個值使用的訊息結構與 `gen_ai.prompt` 和 `gen_ai.completion` 相同。
+- 每個節點與子圖（subgraph）觀測都會攜帶其輸入與輸出作為 `langfuse.observation.input` 和 `langfuse.observation.output`，這些值是從 Langfuse 本身不會讀取的 Koog 專屬 `koog.node.*` 和 `koog.subgraph.*` 屬性複製而來。除非開啟詳細（verbose）模式，否則這些值會被遮罩處理。
+- 每個觀測都會解析為其 Agent 執行的 session。Langfuse 會自行解析每個觀測的 session，不會從父層繼承。Koog span 在 GenAI 語意慣例定義的任何地方都會將 `gen_ai.conversation.id` 設定為 run ID（其中不包含 `create_agent`），因此匯出器改為在該根觀測上設定 `langfuse.session.id`。`langfuse.session.id` 追蹤屬性將會覆寫每個觀測上的 run ID。
+
+判讀結果時，有兩項 Langfuse 慣例值得了解：
+
+- Langfuse 會忽略每個 `invoke_agent` 觀測上的模型、使用量與成本，以確保彙總的 Agent 使用量不會重複計算。執行的 Token 計數與成本是從其 `chat` 生成（generation）中讀取。
+- 追蹤名稱會備援回退為根觀測的名稱，即 `create_agent <agent id>`。傳入 `langfuse.trace.name` 追蹤屬性可覆寫此名稱。
 
 ---
 
 ## 疑難排解 {id="troubleshooting"}
 
-- **沒有追蹤**：確認已設定 `LANGFUSE_HOST`、`LANGFUSE_PUBLIC_KEY` 與 `LANGFUSE_SECRET_KEY`，且金鑰配對屬於正確的專案。
-- **連線問題**：如果執行自我託管 (self-hosted) 的 Langfuse，請確認您的環境可以連通 `LANGFUSE_HOST`。
+- **無追蹤資料**：確認已設定 `LANGFUSE_HOST`、`LANGFUSE_PUBLIC_KEY` 與 `LANGFUSE_SECRET_KEY`，且金鑰配對屬於正確的專案。
+- **連線問題**：如果執行自行託管的 Langfuse，請確認可從您的環境連線至 `LANGFUSE_HOST`。
 
-如需一般疑難排解，請參閱 [疑難排解](index.md#troubleshooting)。
+有關一般疑難排解，請參閱[疑難排解](index.md#troubleshooting)。

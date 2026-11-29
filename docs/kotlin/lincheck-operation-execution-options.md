@@ -1,5 +1,5 @@
 [//]: # (title: 操作执行选项)
-[//]: # (description: 了解 Lincheck 对于并发操作的执行选项。)
+[//]: # (description: 了解 Lincheck 用于并发操作的执行选项。)
 
 Lincheck 提供了一组选项，用于控制特定操作的执行方式，例如在单个线程上运行操作、仅执行一次操作、将操作标记为阻塞等。
 
@@ -7,25 +7,15 @@ Lincheck 提供了一组选项，用于控制特定操作的执行方式，例�
 
 ## 单线程操作组 {id="single-thread-operation-groups"}
 
-某些操作要求永远不要并发运行，例如单生产者单消费者队列中的操作。
+某些操作绝不能并发运行，例如单生产者单消费者队列中的操作。
 
-要创建一个永远不会并行执行的操作组，请在声明操作时使用 `nonParallelGroup` 选项：
+要创建绝不并行执行的操作组，请在声明操作时使用 `nonParallelGroup` 选项：
 
 ```kotlin
-@Operation(nonParallelGroup = "consumers")
-fun poll(): Int? = queue.poll()
-
-@Operation(nonParallelGroup = "consumers")
-fun peek(): Int? = queue.peek()
-
-@Operation(nonParallelGroup = "producer")
-fun offer(x: Int) = queue.offer(x)
-
-@Operation
-fun isEmpty(): Boolean = queue.isEmpty()
 ```
+{ src="kotlinx-lincheck/NonParallelGroupTest.kt" include-symbol="NonParallelGroupTest.poll,NonParallelGroupTest.peek,NonParallelGroupTest.offer,NonParallelGroupTest.isEmpty" }
 
-Lincheck 确保非并行组中的操作永远不会相互并行执行。然而，这些操作仍然可以与非并行组之外的操作并行运行：
+Lincheck 确保非并行组中的操作绝不会相互并行执行。但是，这些操作仍然可以与非并行组之外的操作并行运行：
 
 ```text
 | --------------------- |
@@ -39,27 +29,23 @@ Lincheck 确保非并行组中的操作永远不会相互并行执行。然而�
 | --------------------- |
 ```
 
-## 单次执行操作 {id="single-use-operations"}
+## 单次操作 {id="single-use-operations"}
 
-使用 `runOnce` 选项可以使操作在每次测试调用中仅执行一次：
+使用 `runOnce` 选项可以在每次测试调用中仅执行该操作一次：
 
 ```kotlin
-@Operation(runOnce = true)
-fun foo() = struct.foo()
-
-@Operation
-fun buzz() = struct.buzz()
 ```
+{ src="kotlinx-lincheck/RunOnceTest.kt" include-symbol="RunOnceTest.singleOp,RunOnceTest.regularOp" }
 
-生成的方案示例：
+生成的场景示例：
 
 ```text
-| ------------------- |
-| Thread 1 | Thread 2 |
-| ------------------- |
-| buzz()   | foo()    |
-| buzz()   | buzz()   |
-| ------------------- |
+| ----------------------------- |
+| Thread 1      | Thread 2      |
+| ----------------------------- |
+| regularOp()   | singleOp()    |
+| regularOp()   | regularOp()   |
+| ----------------------------- |
 ```
 
 ## 阻塞操作 {id="blocking-operations"}
@@ -67,47 +53,27 @@ fun buzz() = struct.buzz()
 如果操作旨在阻塞执行，请使用 `blocking` 选项。如果测试检查[非阻塞保证](lincheck-progress-guarantees.md)，当执行在标记有 `blocking` 选项的操作上停滞时，Lincheck 不会使测试失败：
 
 ```kotlin
-@Operation(blocking = true)
-fun foo(): Int = struct.foo()
 ```
+{ src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentHashMapWithBlockingTest.put" }
 
 ## 可取消操作 {id="cancelable-operations"}
 
-如果操作在[挂起时可以被取消](https://kotlinlang.org/docs/cancellation-and-timeouts.html#suspension-points-and-cancellation)，请使用 `cancellableOnSuspension` 选项：
+如果操作可以在[挂起时被取消](https://kotlinlang.org/docs/cancellation-and-timeouts.html#suspension-points-and-cancellation)，请使用 `cancellableOnSuspension` 选项：
 
 ```kotlin
-@Operation(cancellableOnSuspension = true)
-fun foo(): Int = struct.foo()
 ```
+{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="CancellableOnSuspensionTest.receive" }
 
 考虑以下通道测试：
 
 ```kotlin
-@Param(name = "value", gen = IntGen::class, conf = "1:3")
-class ChannelCancellableTest {
-    private val ch = Channel<Int>()
-    
-    @Operation
-    suspend fun send(@Param(name = "value") value: Int) = ch.send(value)
-    
-    @Operation(cancellableOnSuspension = true)
-    suspend fun receive() = ch.receive()
-  
-  
-    @Test
-    fun test() = ModelCheckingOptions()
-        .iterations(50)
-        .invocationsPerIteration(1000)
-        // 即使测试未失败也报告方案
-        .logLevel(LoggingLevel.INFO)
-        .check(this::class)
-}
 ```
+{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="CancellableOnSuspensionTest" }
 
 <table>
 <tr><td><code>cancellableOnSuspension = false</code></td><td><code>cancellableOnSuspension = true</code></td></tr>
 <tr>
-<td>如果 <code>receive()</code> 被挂起，它在方案的其余部分将保持挂起状态：
+<td>如果 <code>receive()</code> 被挂起，它将在场景的剩余部分中保持挂起状态：
 <code-block lang="text">
 | ----------------------------------- |
 |      Thread 1    |      Thread 2    |
@@ -120,7 +86,7 @@ class ChannelCancellableTest {
 | ----------------------------------- |
 </code-block>
 </td>
-<td>Lincheck 会探索 <code>receive()</code> 被挂起然后被取消的方案，这能更好地模拟实际的协程代码：
+<td>Lincheck 会探索 <code>receive()</code> 被挂起然后被取消的场景，这能更好地模拟真实的协程代码：
 <code-block lang="text">
 | --------------------------------------- |
 |      Thread 1      |      Thread 2      |
@@ -136,42 +102,24 @@ class ChannelCancellableTest {
 </tr>
 </table>
 
-### 即时取消 {id="prompt-cancellation"}
+### 及时取消 {id="prompt-cancellation"}
 
-如果启用了 `cancellableOnSuspension` 并且操作应该支持[即时取消](https://kotlinlang.org/docs/cancellation-and-timeouts.html#handle-values-safely-when-canceling-coroutines)，你还可以将 `promptCancellation` 设置为 `true`：
+如果启用了 `cancellableOnSuspension` 且该操作应支持[及时取消](https://kotlinlang.org/docs/cancellation-and-timeouts.html#handle-values-safely-when-canceling-coroutines)，还可以将 `promptCancellation` 设置为 `true`：
 
 ```kotlin
-@Operation(cancellableOnSuspension = true, promptCancellation = true)
-fun foo(): Int = struct.foo()
 ```
+{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="PromptCancellationTest.receive" }
 
 考虑以下通道测试：
 
 ```kotlin
-@Param(name = "value", gen = IntGen::class, conf = "1:3")
-class PromptCancellationTest {
-    private val ch = Channel<Int>()
-    
-    @Operation
-    suspend fun send(@Param(name = "value") value: Int) = ch.send(value)
-    
-    @Operation(cancellableOnSuspension = true, promptCancellation = true)
-    suspend fun receive() = ch.receive()
-    
-    @Test
-    fun test() = ModelCheckingOptions()
-        .iterations(50)
-        .invocationsPerIteration(1000)
-        // 即使测试未失败也报告方案
-        .logLevel(LoggingLevel.INFO)
-        .check(this::class)
-}
 ```
+{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="PromptCancellationTest" }
 
 <table>
 <tr><td><code>promptCancellation = false</code></td><td><code>promptCancellation = true</code></td></tr>
 <tr>
-<td>Lincheck 只能在操作实际挂起<b>之后</b>尝试取消它。如果操作在 Lincheck 尝试取消之前已经恢复，则取消操作失败，操作将正常完成：
+<td>Lincheck 只能在操作实际挂起<b>之后</b>尝试取消它。如果该操作在 Lincheck 尝试取消之前已恢复，则取消失败且操作正常完成：
 <code-block lang="text">
 | --------------------------------------- |
 |      Thread 1      |      Thread 2      |
@@ -184,7 +132,7 @@ class PromptCancellationTest {
 | --------------------------------------- |
 </code-block>
 </td>
-<td>Lincheck 即使在操作<b>已经恢复</b>但尚未有机会运行时，也可以将其取消。这模拟了实际生活中的行为，即协程可以在其恢复的瞬间与其实际处理结果的瞬间之间被取消：
+<td>即使操作<b>已经恢复</b>但尚未有机会运行，Lincheck 也可以取消该操作。这模拟了协程在被恢复到实际处理结果之间可能被取消的真实行为：
 <code-block lang="text">
 | ---------------------------------------------- |
 |      Thread 1      |         Thread 2          |
@@ -203,4 +151,4 @@ class PromptCancellationTest {
 ## 另请参阅 {id="see-also"}
 
 * [检查非阻塞进度保证](lincheck-progress-guarantees.md)
-* [定义算法的顺序规范](lincheck-results-validation.md)
+* [定义算法的顺序规约](lincheck-results-validation.md)

@@ -3,7 +3,7 @@
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="server-plugin"/>
 
-[micrometer_jvm_metrics]: https://micrometer.io/docs/ref/jvm
+[micrometer_jvm_metrics]: https://docs.micrometer.io/micrometer/reference/reference/jvm.html
 
 <var name="package_name" value="io.ktor.server.metrics.micrometer"/>
 
@@ -12,20 +12,23 @@
 <b>必要な依存関係</b>: <code>io.ktor:ktor-server-metrics-micrometer</code>
 </p>
 <var name="example_name" value="micrometer-metrics"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-<link-summary>MicrometerMetrics プラグインは、Ktor サーバーアプリケーションで Micrometer メトリクスを有効にし、Prometheus、JMX、Elastic などの必要なモニタリングシステムを選択できるようにします。</link-summary>
+<link-summary>MicrometerMetrics プラグインを使用すると、Ktor サーバーアプリケーションで Micrometer メトリクスを有効にし、Prometheus、JMX、Elastic などの必要な監視システムを選択できます。</link-summary>
 
-[MicrometerMetrics](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics) プラグインは、Ktor サーバーアプリケーションで [Micrometer](https://micrometer.io/docs) メトリクスを有効にし、Prometheus、JMX、Elastic などの必要なモニタリングシステムを選択できるようにします。デフォルトでは、Ktor は HTTP リクエストを監視するためのメトリクスと、[JVM を監視するための][micrometer_jvm_metrics]一連の低レベルメトリクスを公開します。これらのメトリクスをカスタマイズしたり、新しいメトリクスを作成したりできます。
+[MicrometerMetrics](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics) プラグインは、Ktor サーバーアプリケーションで [Micrometer](https://micrometer.io/docs) メトリクスを有効にし、Prometheus、JMX、Elastic などの必要な監視システムを選択できるようにします。デフォルトで、Ktor は HTTP リクエストを監視するためのメトリクスと、[JVM を監視する][micrometer_jvm_metrics]ための一連の低レベルメトリクスを公開します。これらのメトリクスをカスタマイズしたり、新しいメトリクスを作成したりできます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 `MicrometerMetrics` を有効にするには、ビルドスクリプトに以下のアーティファクトを含める必要があります:
@@ -37,15 +40,15 @@
       <TabItem title="Gradle (Kotlin)" group-key="kotlin">
           <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
           <note>
-              上記のコードスニペットでは、<a href="server-dependencies.topic#using-version-catalog">
-              Ktor バージョンカタログ</a>を使用して Ktor の依存関係を指定しています。
+              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+              Ktor バージョンカタログ</a> を使用しています。
           </note>
       </TabItem>
       <TabItem title="Gradle (Groovy)" group-key="groovy">
           <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
           <note>
-              上記のコードスニペットでは、<a href="server-dependencies.topic#using-version-catalog">
-              Ktor バージョンカタログ</a>を使用して Ktor の依存関係を指定しています。
+              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+              Ktor バージョンカタログ</a> を使用しています。
           </note>
       </TabItem>
       <TabItem title="Maven" group-key="maven">
@@ -53,7 +56,7 @@
       </TabItem>
   </Tabs>
   
-* モニタリングシステムに必要な依存関係を追加します。以下の例は、Prometheus 用のアーティファクトを追加する方法を示しています:
+* 監視システムに必要な依存関係を追加します。以下の例は、Prometheus 用のアーティファクトを追加する方法を示しています:
 
   <var name="group_id" value="io.micrometer"/>
   <var name="artifact_name" value="micrometer-registry-prometheus"/>
@@ -75,13 +78,14 @@
 ## MicrometerMetrics のインストール {id="install_plugin"}
 
 <var name="plugin_name" value="MicrometerMetrics"/>
+
 <p>
     アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
     以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数の呼び出し内。
+        <code>embeddedServer()</code> 関数呼び出し内。
     </li>
     <li>
         <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
@@ -97,19 +101,19 @@
 </Tabs>
 
 ### 公開されるメトリクス {id="ktor_metrics"}
-Ktor は HTTP リクエストを監視するために以下のメトリクスを公開します:
-* `ktor.http.server.requests.active`: 同時実行中の HTTP リクエスト数をカウントする [gauge](https://micrometer.io/docs/concepts#_gauges)（ゲージ）。このメトリクスにはタグは提供されません。
-* `ktor.http.server.requests`: 各リクエストの時間を測定するための [timer](https://micrometer.io/docs/concepts#_timers)（タイマー）。このメトリクスは、リクエストされた URL の `address`、HTTP メソッドの `method`、リクエストを処理する Ktor ルートの `route` など、リクエストデータを監視するための一連のタグを提供します。
+Ktor は、HTTP リクエストを監視するために以下のメトリクスを公開します:
+* `ktor.http.server.requests.active`: 同時実行されている HTTP リクエスト数をカウントする [gauge](https://docs.micrometer.io/micrometer/reference/concepts/gauges.html)。このメトリクスにはタグが提供されません。
+* `ktor.http.server.requests`: 各リクエストの処理時間を計測する [timer](https://docs.micrometer.io/micrometer/reference/concepts/timers.html)。このメトリクスは、リクエストされた URL のための `address`、HTTP メソッドのための `method`、リクエストを処理する Ktor ルートのための `route` など、リクエストデータを監視するための一連のタグを提供します。
 
-`metricName` [設定](#configure_metrics)プロパティを使用して、デフォルトの `ktor.http.server.requests` プレフィックスをカスタマイズできます。
+デフォルトの `ktor.http.server.requests` プレフィックスは、`metricName` [設定](#configure_metrics)プロパティを使用してカスタマイズできます。
 
-> メトリクス名は、設定されたモニタリングシステムによって[異なる](https://micrometer.io/docs/concepts#_naming_meters)場合があります。
+> メトリクス名は、設定された監視システムによって[異なる](https://docs.micrometer.io/micrometer/reference/concepts/naming.html)場合があります。
 
-HTTP メトリクスに加えて、Ktor は [JVM を監視するための](#jvm_metrics)一連のメトリクスも公開します。
+HTTP メトリクスに加えて、Ktor は [JVM を監視する](#jvm_metrics)ための一連のメトリクスも公開します。
 
 ## レジストリの作成 {id="create_registry"}
 
-`MicrometerMetrics` をインストールした後、[モニタリングシステム用のレジストリ](https://micrometer.io/docs/concepts#_registry)を作成し、それを `registry` プロパティに割り当てる必要があります。以下の例では、異なる[ルートハンドラー](server-routing.md)でこのレジストリを再利用できるように、`install` ブロックの外側で `PrometheusMeterRegistry` を作成しています:
+`MicrometerMetrics` をインストールした後、[監視システムのレジストリ](https://docs.micrometer.io/micrometer/reference/concepts/registry.html)を作成し、それを `registry` プロパティに割り当てる必要があります。以下の例では、さまざまな[ルートハンドラー](server-routing.md)でこのレジストリを再利用できるように、`install` ブロックの外部で `PrometheusMeterRegistry` を作成しています:
 
 ```kotlin
 fun Application.module() {
@@ -136,7 +140,7 @@ install(MicrometerMetrics) {
 ```
 
 ### 分布統計 {id="distribution_statistics"}
-`distributionStatisticConfig` プロパティを使用して[分布統計](https://micrometer.io/docs/concepts#_configuring_distribution_statistics)を設定できます。例えば、次のようになります:
+[分布統計](https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html)の設定は `distributionStatisticConfig` プロパティを使用して行います。例:
 
 ```kotlin
 install(MicrometerMetrics) {
@@ -152,7 +156,7 @@ install(MicrometerMetrics) {
 ```
 
 ### JVM およびシステムメトリクス {id="jvm_metrics"}
-[HTTP メトリクス](#ktor_metrics)に加えて、Ktor は [JVM を監視するための][micrometer_jvm_metrics]一連のメトリクスを公開します。`meterBinders` プロパティを使用して、これらのメトリクスのリストをカスタマイズできます。例えば、次のようになります:
+[HTTP メトリクス](#ktor_metrics)に加えて、Ktor は [JVM を監視する][micrometer_jvm_metrics]ための一連のメトリクスも公開します。これらのメトリクスのリストは、`meterBinders` プロパティを使用してカスタマイズできます。例:
 
 ```kotlin
 install(MicrometerMetrics) {
@@ -164,10 +168,10 @@ install(MicrometerMetrics) {
 }
 ```
 
-空のリストを割り当てて、これらのメトリクスを完全に無効にすることもできます。
+空のリストを割り当てて、これらのメトリクスを完全に無効化することもできます。
 
 ## Prometheus: スクレイプエンドポイントの公開 {id="prometheus_endpoint"}
-モニタリングシステムとして Prometheus を使用する場合、Prometheus スクレイパーに HTTP エンドポイントを公開する必要があります。Ktor では、以下の方法でこれを行うことができます:
+監視システムとして Prometheus を使用する場合、Prometheus スクレイパーに HTTP エンドポイントを公開する必要があります。Ktor では、以下の方法で行うことができます:
 1. 必要なアドレス（以下の例では `/metrics`）で GET リクエストを受け付ける専用の[ルート](server-routing.md)を作成します。
 2. `call.respond` を使用して、スクレイピングデータを Prometheus に送信します。
 
@@ -185,4 +189,4 @@ install(MicrometerMetrics) {
    }
    ```
 
-   完全な例はここから確認できます: [micrometer-metrics](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/micrometer-metrics)。
+   完全な例はこちらにあります: [micrometer-metrics](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/micrometer-metrics)。

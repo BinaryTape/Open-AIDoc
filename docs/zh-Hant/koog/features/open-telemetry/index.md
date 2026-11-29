@@ -1,37 +1,37 @@
 # OpenTelemetry 支援
 
-此頁面提供有關 Koog 代理架構對 OpenTelemetry 支援的詳細資訊，用於追蹤和監控您的 AI 代理。
+此頁面詳細說明在 Koog 代理架構（agentic framework）中對 OpenTelemetry 的支援，用於追蹤（trace）與監控你的 AI 代理（agent）。
 
-## 總覽 {id="overview"}
+## 概述 {id="overview"}
 
-OpenTelemetry 是一個可觀測性架構，提供用於從您的應用程式產生、收集和匯出遙測資料（追蹤）的工具。Koog OpenTelemetry 特性允許您對 AI 代理進行檢測以收集遙測資料，這可以幫助您：
+OpenTelemetry 是一套可觀測性架構，提供用於從應用程式產生、收集與匯出遙測資料（追蹤）的工具。Koog OpenTelemetry 功能允許你檢測（instrument）你的 AI 代理以收集遙測資料，這可以幫助你：
 
-- 監控代理效能和行為
-- 在複雜的代理工作流中偵錯問題
-- 視覺化代理的執行流程
-- 追蹤 LLM 呼叫和工具使用情況
+- 監控代理的效能與行為
+- 偵錯複雜代理工作流程中的問題
+- 將代理的執行流程視覺化
+- 追蹤 LLM 呼叫與工具使用情況
 - 分析代理行為模式
 
-## OpenTelemetry 關鍵概念 {id="key-opentelemetry-concepts"}
+## OpenTelemetry 核心概念 {id="key-opentelemetry-concepts"}
 
-- **Span**：Span 代表分散式追蹤中的單個工作單元或操作。它們指出應用程式中特定活動的開始和結束，例如代理執行、函式呼叫、LLM 呼叫或工具呼叫。
-- **屬性 (Attribute)**：屬性提供有關遙測相關項目（如 Span）的元資料。屬性以鍵值對的形式表示。
-- **事件 (Event)**：事件是 Span 生命週期中的特定時間點（與 Span 相關的事件），代表發生的某些可能值得注意的事情。
-- **匯出器 (Exporter)**：匯出器是負責將收集到的遙測資料發送到各種後端或目的地的組件。
-- **收集器 (Collector)**：收集器接收、處理並匯出遙測資料。它們充當您的應用程式與可觀測性後端之間的中介。
-- **採樣器 (Sampler)**：採樣器根據採樣策略決定是否應記錄追蹤。它們用於管理遙測資料的數量。
-- **資源 (Resource)**：資源代表產生遙測資料的實體。它們由資源屬性識別，這些屬性是提供有關資源資訊的鍵值對。
+- **Spans**：span 代表分散式追蹤中的單一工作單元或操作。它們指出應用程式中特定活動的開始與結束，例如代理執行、函式呼叫、LLM 呼叫或工具呼叫。
+- **Attributes**：attribute 提供有關遙測相關項目（例如 span）的元資料。Attribute 以鍵值組（key-value pairs）表示。
+- **Events**：event 是 span 生命週期內的特定時間點（span 相關事件），代表發生的某些潛在值得注意的事件。
+- **Exporters**：exporter 是負責將收集到的遙測資料傳送至各種後端或目的地的組件。
+- **Collectors**：collector 接收、處理並匯出遙測資料。它們充當應用程式與可觀測性後端之間的中介。
+- **Samplers**：sampler 根據取樣策略決定是否應記錄追蹤。它們用於管理遙測資料的量。
+- **Resources**：resource 代表產生遙測資料的實體。它們由資源屬性識別，這些屬性是提供有關該資源資訊的鍵值組。
 
-Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包括：
+Koog 中的 OpenTelemetry 功能會自動為各種代理事件建立 span，包括：
 
-- 代理執行開始和結束
+- 代理執行開始與結束
 - 節點執行
 - LLM 呼叫
 - 工具呼叫
 
 ## 安裝 {id="installation"}
 
-要在 Koog 中使用 OpenTelemetry，請將 OpenTelemetry 特性新增到您的代理中：
+若要在 Koog 中使用 OpenTelemetry，請將 OpenTelemetry 功能新增至你的代理：
 
 === "Kotlin"
 
@@ -49,7 +49,7 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
         systemPrompt = "You are a helpful assistant.",
         installFeatures = {
             install(OpenTelemetry) {
-                // 在此處進行配置選項設定
+                // 配置選項放在這裡
             }
         }
     )
@@ -79,7 +79,7 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
         .llmModel(OpenAIModels.Chat.GPT4o)
         .systemPrompt("You are a helpful assistant.")
         .install(OpenTelemetry.Feature, config -> {
-            // 在此處進行配置選項設定
+            // 配置選項放在這裡
         })
         .build();
     ```
@@ -89,19 +89,19 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
 
 ### 基本配置 {id="basic-configuration"}
 
-以下是在代理中配置 OpenTelemetry 特性時設定的可用屬性完整清單：
+以下是在代理中配置 OpenTelemetry 功能時可設定的完整可用屬性清單：
 
-| 名稱             | 資料型別 | 預設值                | 說明                                                                  |
+| 名稱             | 資料型別  | 預設值                       | 描述                                                                         |
 |------------------|-----------|------------------------------|------------------------------------------------------------------------------|
-| `serviceName`    | `String`  | `ai.koog`                    | 正在進行檢測的服務名稱。                                  |
-| `serviceVersion` | `String`  | 目前 Koog 程式庫版本 | 正在進行檢測的服務版本。                               |
-| `isVerbose`      | `Boolean` | `false`                      | 是否啟用詳細記錄，用於對 OpenTelemetry 配置進行偵錯。 |
-| `tracer`         | `Tracer`  |                              | 用於建立 Span 的 OpenTelemetry tracer 執行個體。                   |
+| `serviceName`    | `String`  | `ai.koog`                    | 被檢測的服務名稱。                                                           |
+| `serviceVersion` | `String`  | 目前的 Koog 程式庫版本       | 被檢測的服務版本。                                                           |
+| `isVerbose`      | `Boolean` | `false`                      | 是否啟用詳細記錄以偵錯 OpenTelemetry 配置。                                  |
+| `tracer`         | `Tracer`  |                              | 用於建立 span 的 OpenTelemetry tracer 執行個體。                              |
 
 !!! note
-    `tracer` 屬性是您可以存取的公開屬性，但它是根據您提供的匯出器和資源屬性自動配置的。
+`tracer` 屬性是一個你可以存取的公用屬性，但它是根據你提供的匯出器與資源屬性自動配置的。
 
-`OpenTelemetryConfig` 類別還包含代表與不同配置項目相關之操作的方法。以下是安裝具有基本配置項目集的 OpenTelemetry 特性範例：
+`OpenTelemetryConfig` 類別還包含代表與不同配置項目相關操作的方法。以下是使用基本配置項目組安裝 OpenTelemetry 功能的範例：
 
 === "Kotlin"
 
@@ -123,7 +123,7 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // 設定您的服務配置
+        // 設定你的服務配置
         setServiceInfo("my-agent-service", "1.0.0")
         
         // 新增 Logging 匯出器
@@ -159,7 +159,7 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
     -->
     ```java
     install(OpenTelemetry.Feature, config -> {
-        // 設定您的服務配置
+        // 設定你的服務配置
         config.setServiceInfo("my-agent-service", "1.0.0");
 
         // 新增 Logging 匯出器
@@ -174,84 +174,84 @@ Koog 中的 OpenTelemetry 特性會自動為各種代理事件建立 Span，包�
 
 設定服務資訊，包括名稱和版本。接受以下引數：
 
-| 名稱               | 資料型別 | 必填 | 預設值 | 說明                                                 |
-|--------------------|-----------|----------|---------------|-------------------------------------------------------------|
-| `serviceName`      | String    | 是      |               | 正在進行檢測的服務名稱。                 |
-| `serviceVersion`   | String    | 是      |               | 正在進行檢測的服務版本。              |
+| 名稱               | 資料型別 | 必要 | 預設值 | 描述                                                        |
+|--------------------|----------|------|--------|-------------------------------------------------------------|
+| `serviceName`      | String   | 是   |        | 被檢測的服務名稱。                                          |
+| `serviceVersion`   | String   | 是   |        | 被檢測的服務版本。                                          |
 
 #### addSpanExporter {id="addspanexporter"}
 
-新增 Span 匯出器以將遙測資料發送到外部系統。接受以下引數：
+新增 span 匯出器以將遙測資料傳送至外部系統。接受以下引數：
 
-| 名稱       | 資料型別      | 必填 | 預設值 | 說明                                                                   |
-|------------|----------------|----------|---------------|-------------------------------------------------------------------------------|
-| `exporter` | `SpanExporter` | 是      |               | 要新增到自訂 Span 匯出器清單中的 `SpanExporter` 執行個體。 |
+| 名稱       | 資料型別       | 必要 | 預設值 | 描述                                                                          |
+|------------|----------------|------|--------|-------------------------------------------------------------------------------|
+| `exporter` | `SpanExporter` | 是   |        | 要新增至自訂 span 匯出器清單中的 `SpanExporter` 執行個體。                    |
 
-Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK (`io.opentelemetry.sdk.trace.export.SpanExporter`) 匯出器均可接受。Java SDK 匯出器會透過相容性橋接器自動轉換。
+Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 與 Java SDK (`io.opentelemetry.sdk.trace.export.SpanExporter`) 匯出器均受支援。Java SDK 匯出器會透過相容橋接器（compat bridge）自動轉換。
 
-此匯出器註冊在 `batchSpanProcessor` 之後 — 這是 OpenTelemetry 針對生產環境建議的預設值：Span 會在背景工作執行緒上進行緩衝與排清，因此代理在 Span 結束時永遠不會因網路 I/O 而阻塞。如果您需要對處理器進行完整控制（自訂批次參數、用於測試的簡單處理器或複合處理器），請改用 [`addSpanProcessor`](#addspanprocessor)。
+匯出器會註冊在 `batchSpanProcessor` 之後——這是 OpenTelemetry 推薦用於生產環境的預設值：span 會在背景工作執行緒上進行緩衝並清理（flush），因此當 span 結束時，代理永遠不會阻塞在網路 I/O 上。如果你需要完全控制處理器（自訂批次參數、用於測試的簡單處理器或複合處理器），請改用 [`addSpanProcessor`](#addspanprocessor)。
 
 #### addSpanProcessor {id="addspanprocessor"}
 
-直接註冊 `SpanProcessor`，繞過 [`addSpanExporter`](#addspanexporter) 所做的 `batchSpanProcessor` 封裝。該工廠在 SDK 的 `TraceExportConfigDsl` 作用域內執行，該作用域公開了 `batchSpanProcessor`、`simpleSpanProcessor` 和 `compositeSpanProcessor`。接受以下引數：
+直接註冊 `SpanProcessor`，繞過 [`addSpanExporter`](#addspanexporter) 所進行的 `batchSpanProcessor` 包裝。工廠方法在 SDK 的 `TraceExportConfigDsl` 作用域內執行，該作用域公開了 `batchSpanProcessor`、`simpleSpanProcessor` 和 `compositeSpanProcessor`。接受以下引數：
 
-| 名稱      | 資料型別                                | 必填 | 預設值 | 說明                                                              |
-|-----------|------------------------------------------|----------|---------------|--------------------------------------------------------------------------|
-| `factory` | `TraceExportConfigDsl.() -> SpanProcessor` | 是    |               | 傳回要註冊的 `SpanProcessor` 的 Lambda。                     |
+| 名稱      | 資料型別                                 | 必要 | 預設值 | 描述                                                                     |
+|-----------|------------------------------------------|------|--------|--------------------------------------------------------------------------|
+| `factory` | `TraceExportConfigDsl.() -> SpanProcessor` | 是   |        | 回傳要註冊之 `SpanProcessor` 的 Lambda。                                 |
 
-在以下情況下使用此功能：
+在以下情況使用此方法：
 
-- 您需要自訂批次參數：`addSpanProcessor { batchSpanProcessor(exporter, scheduleDelayMs = 500) }`。
-- 您希望同步排清 Span（在測試中很有用）：`addSpanProcessor { simpleSpanProcessor(exporter) }`。
-- 您希望同時扇出到多個處理器：`addSpanProcessor { compositeSpanProcessor(p1, p2) }`。
+- 你需要自訂批次參數：`addSpanProcessor { batchSpanProcessor(exporter, scheduleDelayMs = 500) }`。
+- 你希望同步清理 span（在測試中很有用）：`addSpanProcessor { simpleSpanProcessor(exporter) }`。
+- 你想同時散發到多個處理器：`addSpanProcessor { compositeSpanProcessor(p1, p2) }`。
 
-對於 Java SDK 匯出器，請先使用相容套件中的 `toOtelKotlinSpanExporter()` 進行封裝。
+對於 Java SDK 匯出器，請先使用 compat 套件中的 `toOtelKotlinSpanExporter()` 進行包裝。
 
 #### addResourceAttributes {id="addresourceattributes"}
 
 新增資源屬性以提供有關服務的額外上下文。接受以下引數：
 
-| 名稱         | 資料型別          | 必填 | 預設值 | 說明                                                            |
-|--------------|--------------------|----------|---------------|------------------------------------------------------------------------|
-| `attributes` | `Map<String, Any>` | 是      |               | 提供有關服務額外詳細資訊的鍵值對。支援的值型別：`String`、`Long`、`Double`、`Boolean`。 |
+| 名稱         | 資料型別           | 必要 | 預設值 | 描述                                                                   |
+|--------------|--------------------|------|--------|------------------------------------------------------------------------|
+| `attributes` | `Map<String, Any>` | 是   |        | 提供有關服務的額外詳細資訊的鍵值組。支援的值型別：`String`、`Long`、`Double`、`Boolean`。 |
 
 #### setVerbose {id="setverbose"}
 
 啟用或停用詳細記錄。接受以下引數：
 
-| 名稱      | 資料型別 | 必填 | 預設值 | 說明                                                     |
-|-----------|-----------|----------|---------------|-----------------------------------------------------------------|
-| `verbose` | `Boolean` | 是      | `false`       | 如果為 true，則應用程式會收集更詳細的遙測資料。 |
+| 名稱      | 資料型別  | 必要 | 預設值  | 描述                                                            |
+|-----------|-----------|------|---------|-----------------------------------------------------------------|
+| `verbose` | `Boolean` | 是   | `false` | 若為 true，應用程式將收集更詳細的遙測資料。                     |
 
 !!! note
 
-    出於安全原因，OpenTelemetry Span 的某些內容預設會被遮蔽。例如，LLM 訊息會被遮蔽為 `HIDDEN:non-empty` 而不是實際的訊息內容。要獲取內容，請將 `verbose` 引數的值設定為 `true`。
+    基於安全考量，OpenTelemetry span 的某些內容預設會被遮罩。例如，LLM 訊息會被遮罩為 `HIDDEN:non-empty`，而非實際的訊息內容。若要取得內容，請將 `verbose` 引數的值設為 `true`。
 
 #### addMetricExporter {id="addmetricexporter"}
 
-新增指標匯出器以將指標資料發送到外部系統。接受以下引數：
+新增指標匯出器以將指標資料傳送至外部系統。接受以下引數：
 
-| 名稱            | 資料型別        | 必填 | 預設值 | 說明                                                                  |
-|-----------------|------------------|----------|---------------|------------------------------------------------------------------------------|
-| `exporter`      | `MetricExporter` | 是      |               | 要註冊到定期指標讀取器中的 `MetricExporter` 執行個體。     |
-| `meterInterval` | `Duration`       | 否       | `1s`          | 指標讀取之間的間隔。也可以作為 `java.time.Duration` 使用。 |
+| 名稱            | 資料型別         | 必要 | 預設值 | 描述                                                                         |
+|-----------------|------------------|------|--------|------------------------------------------------------------------------------|
+| `exporter`      | `MetricExporter` | 是   |        | 要向定期指標讀取器註冊的 `MetricExporter` 執行個體。                         |
+| `meterInterval` | `Duration`       | 否   | `1s`   | 指標讀取之間的間隔。亦可作為 `java.time.Duration` 使用。                     |
 
-如果沒有註冊指標匯出器，則會停用指標。指標是僅限 JVM 的功能，由 Java OpenTelemetry SDK 支援；Kotlin Multiplatform SDK 0.2.0 尚未公開指標 API。
+如果未註冊任何指標匯出器，指標功能將被停用。指標是由 Java OpenTelemetry SDK 支援的僅限 JVM 功能；Kotlin Multiplatform SDK 0.2.0 尚未公開指標 API。
 
 #### addMetricFilter {id="addmetricfilter"}
 
-限制為特定指標儀器報告的屬性鍵。這會安裝一個 OpenTelemetry `View`，該視圖會捨棄未列出的任何屬性。接受以下引數：
+限制針對特定指標儀器所回報的屬性鍵。這會安裝一個 OpenTelemetry `View`，該視圖會捨棄任何未列出的屬性。接受以下引數：
 
-| 名稱            | 資料型別     | 必填 | 預設值 | 說明                                                 |
-|-----------------|---------------|----------|---------------|-------------------------------------------------------------|
-| `metricName`    | `String`      | 是      |               | 要套用篩選器的指標儀器名稱。   |
-| `keysToRetain`  | `Set<String>` | 是      |               | 此指標應保留的屬性鍵。 |
+| 名稱            | 資料型別      | 必要 | 預設值 | 描述                                                        |
+|-----------------|---------------|------|--------|-------------------------------------------------------------|
+| `metricName`    | `String`      | 是   |        | 要套用篩選器的指標儀器名稱。                                |
+| `keysToRetain`  | `Set<String>` | 是   |        | 應為此指標保留的屬性鍵。                                    |
 
-使用此功能可防止高基數屬性（例如，請求識別碼）使您的指標後端膨脹，同時仍然能匯出指標本身。
+使用此方法可防止高基數（high-cardinality）屬性（例如請求識別碼）使你的指標後端不堪負荷，同時仍能匯出指標本身。
 
 ### 進階配置 {id="advanced-configuration"}
 
-對於更進階的配置，您還可以自訂資源屬性，以新增有關產生遙測資料之程序的更多資訊。
+對於更進階的配置，你還可以自訂資源屬性，以新增有關產生遙測資料之處理程序的更多資訊。
 
 === "Kotlin"
 
@@ -273,7 +273,7 @@ Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK 
     -->
     ```kotlin
     install(OpenTelemetry) {
-        // 設定您的服務配置
+        // 設定你的服務配置
         setServiceInfo("my-agent-service", "1.0.0")
         
         // 新增 Logging 匯出器
@@ -314,7 +314,7 @@ Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK 
     -->
     ```java
     install(OpenTelemetry.Feature, config -> {
-        // 設定您的服務配置
+        // 設定你的服務配置
         config.setServiceInfo("my-agent-service", "1.0.0");
 
         // 新增 Logging 匯出器
@@ -330,7 +330,7 @@ Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK 
 
 #### 資源屬性 {id="resource-attributes"}
 
-資源屬性代表有關產生遙測資料之程序的額外資訊。Koog 包含一組預設設定的資源屬性：
+資源屬性代表有關產生遙測資料之處理程序的額外資訊。Koog 包含一組預設設定的資源屬性：
 
 - `service.name`
 - `service.version`
@@ -339,9 +339,9 @@ Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK 
 - `os.version`
 - `os.arch`
 
-`service.name` 屬性的預設值為 `ai.koog`，而預設的 `service.version` 值是目前使用的 Koog 程式庫版本。
+`service.name` 屬性的預設值為 `ai.koog`，而預設的 `service.version` 值為目前使用的 Koog 程式庫版本。
 
-除了預設資源屬性外，您還可以新增自訂屬性。要在 Koog 的 OpenTelemetry 配置中新增自訂屬性，請在 OpenTelemetry 配置中使用 `addResourceAttributes()` 方法，該方法接受鍵和值作為其引數。
+除了預設資源屬性外，你還可以新增自訂屬性。要在 Koog 中的 OpenTelemetry 配置中新增自訂屬性，請在 OpenTelemetry 配置中使用 `addResourceAttributes()` 方法，該方法接受鍵和值作為其引數。
 
 === "Kotlin"
 
@@ -402,33 +402,33 @@ Kotlin SDK (`io.opentelemetry.kotlin.tracing.export.SpanExporter`) 和 Java SDK 
     ```
     <!--- KNIT exampleOpentelemetrySupportJava04.java -->
 
-## 追蹤內容 {id="what-gets-traced"}
+## 會追蹤哪些內容 {id="what-gets-traced"}
 
-OpenTelemetry 特性會擷取以下代理活動：
+OpenTelemetry 功能會擷取以下代理活動：
 
 - **代理生命週期事件**：代理啟動、停止、錯誤
-- **LLM 互動**：提示詞、回應、權杖使用量、延遲和失敗（當 LLM 呼叫拋出異常時，Span 會標記為 Span 狀態 `ERROR` 和 `error.type`）
-- **工具呼叫**：工具調用的執行追蹤
-- **系統上下文**：元資料，如模型名稱、環境、Koog 版本
+- **LLM 互動**：提示、回應、權杖使用量、延遲和失敗（當 LLM 呼叫擲出例外時，span 會被標記為 span 狀態 `ERROR` 和 `error.type`）
+- **工具呼叫**：工具叫用的執行追蹤
+- **系統上下文**：模型名稱、環境、Koog 版本等元資料
 
-預設情況下，LLM 提示詞和回應的內容在匯出的 Span 中會被遮蔽，以避免洩漏敏感資料。要包含完整內容，請呼叫 [`setVerbose(true)`](#setverbose)。
+預設情況下，LLM 提示和回應的內容在匯出的 span 中會被遮罩，以避免暴露敏感資料。若要包含完整內容，請呼叫 [`setVerbose(true)`](#setverbose)。
 
-有關個別 Span 類型和屬性的詳細明細，請參閱 [Span 類型與屬性](#span-types-and-attributes)。
+有關個別 span 型別和屬性的詳細說明，請參閱 [Span 型別與屬性](#span-types-and-attributes)。
 
-## Span 類型與屬性 {id="span-types-and-attributes"}
+## Span 型別與屬性 {id="span-types-and-attributes"}
 
-OpenTelemetry 特性會自動建立不同類型的 Span，以追蹤代理中的各種操作：
+OpenTelemetry 功能會自動建立不同型別的 span，以追蹤代理中的各種操作：
 
-- **CreateAgentSpan**：在您執行代理時建立，在代理關閉或程序終止時關閉。
-- **InvokeAgentSpan**：代理的調用。
-- **StrategySpan**：代理策略（頂層執行流程）的執行。
-- **NodeExecuteSpan**：代理策略中節點的執行。這是一個自訂的、Koog 特定的 Span。
-- **SubgraphExecuteSpan**：代理策略中子圖的執行。這是一個自訂的、Koog 特定的 Span。
+- **CreateAgentSpan**：在你執行代理時建立，在代理關閉或處理程序終止時關閉。
+- **InvokeAgentSpan**：代理的叫用。
+- **StrategySpan**：代理策略（最上層執行流程）的執行。
+- **NodeExecuteSpan**：代理策略中節點的執行。這是自訂的 Koog 專用 span。
+- **SubgraphExecuteSpan**：代理策略內子圖的執行。這是自訂的 Koog 專用 span。
 - **InferenceSpan**：LLM 呼叫。
 - **ExecuteToolSpan**：工具呼叫。
-- **McpClientSpan**：MCP (Model Context Protocol) 用戶端操作。此 Span 遵循 MCP 的 OpenTelemetry 語意規範。
+- **McpClientSpan**：MCP (Model Context Protocol) 用戶端操作。此 span 遵循 OpenTelemetry 的 MCP 語意慣例。
 
-Span 以巢狀、階層結構組織。以下是 Span 結構的範例：
+Span 以巢狀階層結構組織。以下是 span 結構的範例：
 
 ```text
 CreateAgentSpan
@@ -446,88 +446,90 @@ CreateAgentSpan
 
 ### Span 屬性 {id="span-attributes"}
 
-Span 屬性提供與 Span 相關的元資料。每個 Span 都有其屬性集，而某些 Span 也可以重複屬性。
+Span 屬性提供與 span 相關的元資料。每個 span 都有自己的一組屬性，而某些 span 也可以重複出現屬性。
 
-Koog 支援一組預定義屬性，這些屬性遵循 OpenTelemetry 的 [產生式 AI Span 語意規範 (Semantic conventions for generative AI spans)](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/)。例如，該規範定義了一個名為 `gen_ai.conversation.id` 的屬性，這通常是 Span 的必填屬性。在 Koog 中，此屬性的值是代理執行的唯一識別碼，當您呼叫 `agent.run()` 方法時會自動設定。
+Koog 支援一系列預先定義的屬性，這些屬性遵循 OpenTelemetry 的[生成式 AI span 語意慣例](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/)。例如，該慣例定義了一個名為 `gen_ai.conversation.id` 的屬性，該屬性通常是 span 的必要屬性。在 Koog 中，此屬性的值是代理執行的唯一識別碼，當你呼叫 `agent.run()` 方法時會自動設定。
 
-此外，Koog 還包含自訂的、Koog 特定的屬性。您可以透過 `koog.` 前綴識別大多數此類屬性。以下是可用的自訂屬性：
+此外，Koog 還包含自訂的 Koog 專用屬性。你可以透過 `koog.` 前綴辨識其中的大部分屬性。以下是可用的自訂屬性：
 
-- `koog.strategy.name`：代理策略的名稱。策略是一個與 Koog 相關的實體，描述了代理的目的。用於 `StrategySpan` Span 中。
-- `koog.node.id`：正在執行的節點識別碼（名稱）。用於 `NodeExecuteSpan` Span 中。
+- `koog.strategy.name`：代理策略的名稱。策略是描述代理用途的 Koog 相關實體。用於 `StrategySpan` span。
+- `koog.node.id`：正在執行的節點的識別碼（名稱）。用於 `NodeExecuteSpan` span。
 - `koog.node.input`：在執行開始時傳遞給節點的輸入。當節點啟動時存在於 `NodeExecuteSpan` 上。
-- `koog.node.output`：節點完成後產生的輸出。當節點成功完成時存在於 `NodeExecuteSpan` 上。
-- `koog.subgraph.id`：正在執行的子圖識別碼（名稱）。用於 `SubgraphExecuteSpan` Span 中。
+- `koog.node.output`：節點完成時產生的輸出。當節點成功完成時存在於 `NodeExecuteSpan` 上。
+- `koog.subgraph.id`：正在執行的子圖的識別碼（名稱）。用於 `SubgraphExecuteSpan` span。
 - `koog.subgraph.input`：在執行開始時傳遞給子圖的輸入。當子圖啟動時存在於 `SubgraphExecuteSpan` 上。
-- `koog.subgraph.output`：子圖完成後產生的輸出。當子圖成功完成時存在於 `SubgraphExecuteSpan` 上。
-- `koog.moderation.result`：當可用時，針對 LLM 呼叫的 JSON 編碼審核結果。僅當針對該呼叫執行了審核時，才存在於 `InferenceSpan` 上。OpenTelemetry 產生式 AI 語意規範未定義審核屬性，因此 Koog 在 `koog.` 命名空間下發佈此屬性。
+- `koog.subgraph.output`：子圖完成時產生的輸出。當子圖成功完成時存在於 `SubgraphExecuteSpan` 上。
+- `koog.moderation.result`：當 LLM 呼叫有審核結果可用時，經過 JSON 編碼的審核結果。僅在對該呼叫執行了審核時存在於 `InferenceSpan` 上。OpenTelemetry GenAI 語意慣例並未定義審核屬性，因此 Koog 在 `koog.` 命名空間下發佈此屬性。
 
 ### 訊息內容 {id="message-content"}
 
-根據 OpenTelemetry 產生式 AI 語意規範，訊息內容透過兩個 Span 屬性而非逐條訊息事件載入於 `InferenceSpan` 上：
+根據 OpenTelemetry GenAI 語意慣例，訊息內容是透過兩個 span 屬性而非單一訊息事件攜帶在 `InferenceSpan` 上：
 
-- `gen_ai.input.messages`：發送到模型的訊息 JSON 陣列（system / user / assistant / tool 角色）。
+- `gen_ai.input.messages`：傳送給模型的訊息 JSON 陣列（system / user / assistant / tool 角色）。
 - `gen_ai.output.messages`：模型傳回的訊息 JSON 陣列。
 
-較早版本的 Koog 會發出逐條訊息的 OpenTelemetry 事件（`gen_ai.system.message`、`gen_ai.user.message`、`gen_ai.assistant.message`、`gen_ai.tool.message`、`gen_ai.choice`）以擷取訊息內容。這些事件已從 OpenTelemetry 產生式 AI 規範中移除，Koog 不再發出這些事件。對於仍期望索引形式 `gen_ai.prompt.{i}.*` / `gen_ai.completion.{i}.*` 的後端（Langfuse、Weave），會繼續透過相應的 Span 配接器接收該資料。
+`InvokeAgentSpan` 在整個執行過程中攜帶相同的兩個屬性：`gen_ai.input.messages` 保存執行開始時所配置的提示，而 `gen_ai.output.messages` 保存該次執行產生的助理回應。其 `gen_ai.usage.input_tokens` 和 `gen_ai.usage.output_tokens` 屬性會加總這些回應的使用量。
+
+早期版本的 Koog 發出針對個別訊息的 OpenTelemetry 事件（`gen_ai.system.message`、`gen_ai.user.message`、`gen_ai.assistant.message`、`gen_ai.tool.message`、`gen_ai.choice`）來擷取訊息內容。這些事件已從 OpenTelemetry GenAI 規範中移除，Koog 不再發出這些事件。仍期望使用索引形式 `gen_ai.prompt.{i}.*` / `gen_ai.completion.{i}.*` 的後端（Langfuse、Weave）會繼續透過相應的 span 配接器接收它。
 
 ## 指標 {id="metrics"}
 
-除了 Span 之外，OpenTelemetry 特性還會發出遵循 OpenTelemetry [產生式 AI 指標語意規範 (Semantic conventions for GenAI metrics)](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) 的指標。指標透過經由 [addMetricExporter](#addmetricexporter) 配置的 meter provider 匯出；如果沒有註冊匯出器，預設會使用主控台 `LoggingMetricExporter`。
+除了 span 之外，OpenTelemetry 功能還會發出遵循 OpenTelemetry [GenAI 指標語意慣例](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/)的指標。指標會透過經由 [addMetricExporter](#addmetricexporter) 配置的 meter provider 匯出；如果未註冊任何匯出器，預設會使用主控台 `LoggingMetricExporter`。
 
-註冊了以下儀器：
+已註冊以下儀器：
 
-| 名稱                                | 儀器類型 | 單位    | 說明                                                                                                 |
-|-------------------------------------|------------|---------|-------------------------------------------------------------------------------------------------------------|
-| `gen_ai.client.token.usage`         | 分佈圖 (Histogram) | `{token}` | 針對每次 LLM 呼叫報告的權杖使用量，依 `gen_ai.token.type` (`input`/`output`) 拆分。                    |
-| `gen_ai.client.operation.duration`  | 分佈圖 (Histogram) | `s`     | 產生式 AI 操作的持續時間 — 包括 `text_completion` (LLM 呼叫) 和 `execute_tool` (工具調用)。    |
-| `koog.gen_ai.client.tool.call.count`| 計數器 (Counter) | `{call}` | 由代理執行的工具呼叫的 Koog 特定計數器，按工具名稱和呼叫狀態標記。          |
+| 名稱                                | 儀器      | 單位     | 描述                                                                                                        |
+|-------------------------------------|-----------|----------|-------------------------------------------------------------------------------------------------------------|
+| `gen_ai.client.token.usage`         | Histogram | `{token}`| 針對每次 LLM 呼叫所回報的權杖使用量，依 `gen_ai.token.type`（`input`/`output`）劃分。                      |
+| `gen_ai.client.operation.duration`  | Histogram | `s`      | GenAI 操作的持續時間——包括 `text_completion`（LLM 呼叫）和 `execute_tool`（工具叫用）。                     |
+| `koog.gen_ai.client.tool.call.count`| Counter   | `{call}` | 由代理執行的工具呼叫的 Koog 專用計數器，以工具名稱和呼叫狀態為標籤。                                        |
 
-根據語意規範建議，提供了明確的直方圖分區邊界 (histogram bucket boundaries)：
+根據語意慣例，提供明確的直方圖值區邊界（histogram bucket boundaries）作為建議：
 
-- `gen_ai.client.token.usage`: `[1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864]`
-- `gen_ai.client.operation.duration`: `[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]`
+- `gen_ai.client.token.usage`：`[1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864]`
+- `gen_ai.client.operation.duration`：`[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]`
 
 ### gen_ai.provider.name {id="genai-provider-name"}
 
-每個資料點都帶有 `gen_ai.provider.name` 屬性：
+每個資料點都攜帶一個 `gen_ai.provider.name` 屬性：
 
 - 對於 `text_completion` 操作，其值為 LLM 提供者 ID（例如 `openai`、`anthropic`）。
-- 對於 `execute_tool` 操作，其值為 `koog`，因為工具執行是在程序內發生的，而不是針對第三方提供者。MCP 工具執行保留此值，並透過相應 Span 上的獨立 `mcp.*` 屬性呈現 MCP 特定詳細資訊，因此工具指標能保持低基數。
+- 對於 `execute_tool` 操作，其值為 `koog`，因為工具執行是在處理程序內部進行，而非針對第三方提供者。MCP 工具執行會保留此值，並透過相應 span 上的獨立 `mcp.*` 屬性呈現 MCP 專用詳細資訊，從而使工具指標保持低基數。
 
 ### error.type {id="error-type"}
 
-根據產生式 AI 語意規範要求，僅在失敗的 `gen_ai.client.operation.duration` 資料點上設定 `error.type`。該值是導致失敗之錯誤的標準 Java 類別名稱，因此它受限於異常階層結構，可以安全地用作指標維度：
+根據 GenAI semconv 的要求，`error.type` 僅設定在失敗的 `gen_ai.client.operation.duration` 資料點上。該值是導致失敗的錯誤的標準 Java 類別名稱，因此它受限於例外階層結構，可以安全地用作指標維度：
 
-- `AIAgentError` 的子類別 — 用於 `execute_tool` 失敗和工具驗證失敗。
-- LLM 用戶端或代理執行階段拋出的任何 `Throwable` — 用於透過代理層級失敗掛鉤呈現的 `text_completion` 失敗。
-- `_OTHER` — 當進行中的操作在代理關閉時被排清且沒有相關錯誤時的回退值。
+- `AIAgentError` 的子類別——用於 `execute_tool` 失敗和工具驗證失敗。
+- LLM 用戶端或代理執行階段引發的任何 `Throwable`——用於透過代理層級失敗掛鉤呈現的 `text_completion` 失敗。
+- `_OTHER`——當執行中的操作在代理關閉時清理且沒有關聯錯誤時的備援。
 
 成功操作不會設定此屬性。
 
 ### restrictToolNameCardinality {id="restricttoolnamecardinality"}
 
-工具指標會標記 `gen_ai.tool.name`。如果您公開的工具名稱是動態或使用者產生的，則工具名稱基數可能會無限增長。使用 `restrictToolNameCardinality` 可將許可清單之外的任何名稱對應到單一備援值。
+工具指標標有 `gen_ai.tool.name`。如果你公開的工具名稱是動態的或由使用者產生的，則工具名稱的基數可能會無限制地增長。使用 `restrictToolNameCardinality` 將允許清單之外的任何名稱對應到單一備援值。
 
-對於適用於任何儀器和任何屬性鍵的特定指標屬性篩選，請使用 [addMetricFilter](#addmetricfilter)。
+若要進行適用於任何儀器和任何屬性鍵的指標專用屬性篩選，請使用 [addMetricFilter](#addmetricfilter)。
 
 ## 匯出器 {id="exporters"}
 
-匯出器將收集到的遙測資料發送到 OpenTelemetry 收集器或其他類型的目的地或後端實作。要新增匯出器，請在安裝 OpenTelemetry 特性時使用 `addSpanExporter()` 方法。該方法接受以下引數：
+匯出器會將收集到的遙測資料傳送至 OpenTelemetry Collector 或其他類型的目的地或後端實作。若要新增匯出器，請在安裝 OpenTelemetry 功能時使用 `addSpanExporter()` 方法。該方法接受以下引數：
 
-| 名稱       | 資料型別    | 必填 | 預設 | 說明                                                                 |
-|------------|--------------|----------|---------|-----------------------------------------------------------------------------|
-| `exporter` | SpanExporter | 是      |         | 要新增到自訂 Span 匯出器清單中的 SpanExporter 執行個體。 |
+| 名稱       | 資料型別     | 必要 | 預設 | 描述                                                                          |
+|------------|--------------|------|------|-------------------------------------------------------------------------------|
+| `exporter` | SpanExporter | 是   |      | 要新增至自訂 span 匯出器清單中的 SpanExporter 執行個體。                      |
 
-以下章節提供有關 `opentelemetry-java` SDK 中一些最常用匯出器的資訊。Koog 接受 Kotlin SDK 和 Java SDK 匯出器 — Java SDK 匯出器會透過相容性橋接器自動轉換。
+以下章節提供有關一些最常用匯出器的資訊。Koog 同時接受 Kotlin SDK 與 Java SDK 匯出器——Java SDK 匯出器會透過相容橋接器自動轉換。
 
 !!! note
-    如果您不配置任何自訂匯出器，Koog 預設將使用主控台 stdout 匯出器。這有助於在本機開發和偵錯期間使用。
+如果你未配置任何自訂匯出器，Koog 將預設使用主控台 stdout 匯出器。這有助於本機開發與偵錯。
 
 ### Logging 匯出器 {id="logging-exporter"}
 
 將追蹤資訊輸出到主控台的記錄匯出器。`LoggingSpanExporter` (`io.opentelemetry.exporter.logging.LoggingSpanExporter`) 是 `opentelemetry-java` SDK 的一部分。
 
-這種類型的匯出對於開發和偵錯目的非常有用。
+此類型的匯出對於開發與偵錯用途非常有用。
 
 === "Kotlin"
 
@@ -591,7 +593,7 @@ Koog 支援一組預定義屬性，這些屬性遵循 OpenTelemetry 的 [產生�
 
 ### OpenTelemetry HTTP 匯出器 {id="opentelemetry-http-exporter"}
 
-OpenTelemetry HTTP 匯出器 (`OtlpHttpSpanExporter`) 是 `opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter`) 的一部分，它透過 HTTP 將 Span 資料發送到後端。
+OpenTelemetry HTTP 匯出器 (`OtlpHttpSpanExporter`) 是 `opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter`) 的一部分，並透過 HTTP 將 span 資料傳送至後端。
 
 === "Kotlin"
 
@@ -618,9 +620,9 @@ OpenTelemetry HTTP 匯出器 (`OtlpHttpSpanExporter`) 是 `opentelemetry-java` S
         // 新增 OpenTelemetry HTTP 匯出器 
         addSpanExporter(
             OtlpHttpSpanExporter.builder()
-                // 設定等待收集器處理匯出的批次 Span 的最長時間 
+                // 設定等待 collector 處理匯出的一批 span 的最長時間 
                 .setTimeout(30, TimeUnit.SECONDS)
-                // 設定要連接的 OpenTelemetry 端點
+                // 設定要連線的 OpenTelemetry 端點
                 .setEndpoint("http://localhost:3000/api/public/otel/v1/traces")
                 // 新增授權標頭
                 .addHeader("Authorization", "Basic $AUTH_STRING")
@@ -661,9 +663,9 @@ OpenTelemetry HTTP 匯出器 (`OtlpHttpSpanExporter`) 是 `opentelemetry-java` S
         // 新增 OpenTelemetry HTTP 匯出器
         config.addSpanExporter(
             OtlpHttpSpanExporter.builder()
-                // 設定等待收集器處理匯出的批次 Span 的最長時間
+                // 設定等待 collector 處理匯出的一批 span 的最長時間
                 .setTimeout(30, TimeUnit.SECONDS)
-                // 設定要連接的 OpenTelemetry 端點
+                // 設定要連線的 OpenTelemetry 端點
                 .setEndpoint("http://localhost:3000/api/public/otel/v1/traces")
                 // 新增授權標頭
                 .addHeader("Authorization", "Basic " + AUTH_STRING)
@@ -675,7 +677,7 @@ OpenTelemetry HTTP 匯出器 (`OtlpHttpSpanExporter`) 是 `opentelemetry-java` S
 
 ### OpenTelemetry gRPC 匯出器 {id="opentelemetry-grpc-exporter"}
 
-OpenTelemetry gRPC 匯出器 (`OtlpGrpcSpanExporter`) 是 `opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`) 的一部分。它透過 gRPC 將遙測資料匯出到後端，並允許您定義接收資料的後端、收集器或端點的主機和連接埠。預設連接埠為 `4317`。
+OpenTelemetry gRPC 匯出器 (`OtlpGrpcSpanExporter`) 是 `opentelemetry-java` SDK (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`) 的一部分。它透過 gRPC 將遙測資料匯出到後端，並允許你定義接收資料的後端、collector 或端點的主機與連接埠。預設連接埠為 `4317`。
 
 === "Kotlin"
 
@@ -700,7 +702,7 @@ OpenTelemetry gRPC 匯出器 (`OtlpGrpcSpanExporter`) 是 `opentelemetry-java` S
         // 新增 OpenTelemetry gRPC 匯出器 
         addSpanExporter(
             OtlpGrpcSpanExporter.builder()
-                // 設定主機和連接埠
+                // 設定主機與連接埠
                 .setEndpoint("http://localhost:4317")
                 .build()
         )
@@ -737,7 +739,7 @@ OpenTelemetry gRPC 匯出器 (`OtlpGrpcSpanExporter`) 是 `opentelemetry-java` S
         // 新增 OpenTelemetry gRPC 匯出器
         config.addSpanExporter(
             OtlpGrpcSpanExporter.builder()
-                // 設定主機和連接埠
+                // 設定主機與連接埠
                 .setEndpoint("http://localhost:4317")
                 .build()
         );
@@ -747,9 +749,9 @@ OpenTelemetry gRPC 匯出器 (`OtlpGrpcSpanExporter`) 是 `opentelemetry-java` S
 
 ## 與 Langfuse 整合 {id="integration-with-langfuse"}
 
-Langfuse 為 LLM／代理工作負載提供追蹤視覺化和分析。
+Langfuse 為 LLM/代理工作負載提供追蹤視覺化與分析。
 
-您可以使用輔助函式將 Koog 配置為直接向 Langfuse 匯出 OpenTelemetry 追蹤：
+你可以使用協助程式函式將 Koog 配置為直接將 OpenTelemetry 追蹤匯出至 Langfuse：
 
 === "Kotlin"
 
@@ -785,7 +787,6 @@ Langfuse 為 LLM／代理工作負載提供追蹤視覺化和分析。
     <!--- INCLUDE
     import ai.koog.agents.core.agent.AIAgent;
     import ai.koog.agents.features.opentelemetry.feature.OpenTelemetry;
-    import ai.koog.agents.features.opentelemetry.integration.langfuse.LangfuseKt;
     import ai.koog.prompt.executor.clients.openai.OpenAIModels;
     import ai.koog.prompt.executor.model.PromptExecutor;
     public class exampleOpentelemetrySupportJava08 {
@@ -816,11 +817,11 @@ Langfuse 為 LLM／代理工作負載提供追蹤視覺化和分析。
     ```
     <!--- KNIT exampleOpentelemetrySupportJava08.java -->
 
-請閱讀有關與 Langfuse 整合的 [完整文件](opentelemetry-langfuse-exporter.md)。
+請閱讀有關與 Langfuse 整合的[完整文件](opentelemetry-langfuse-exporter.md)。
 
 ## 與 W&B Weave 整合 {id="integration-with-w-b-weave"}
 
-W&B Weave 為 LLM／代理工作負載提供追蹤視覺化和分析。與 W&B Weave 的整合可以透過預定義的匯出器進行配置：
+W&B Weave 為 LLM/代理工作負載提供追蹤視覺化與分析。可透過預先定義的匯出器配置與 W&B Weave 的整合：
 
 === "Kotlin"
 
@@ -889,18 +890,17 @@ W&B Weave 為 LLM／代理工作負載提供追蹤視覺化和分析。與 W&B W
     ```
     <!--- KNIT exampleOpentelemetrySupportJava09.java -->
 
-請閱讀有關與 W&B Weave 整合的 [完整文件](opentelemetry-weave-exporter.md)。
+請閱讀有關與 W&B Weave 整合的[完整文件](opentelemetry-weave-exporter.md)。
 
 ## 與 Datadog 整合 {id="integration-with-datadog"}
 
-Datadog 為雲端規模的應用程式提供監控、可觀測性和分析。與 Datadog 的整合可以透過預定義的匯出器進行配置：
+Datadog 為雲端規模應用程式提供監控、可觀測性與分析。可透過預先定義的匯出器配置與 Datadog 的整合：
 
 === "Kotlin"
 
     <!--- INCLUDE
     import ai.koog.agents.core.agent.AIAgent
     import ai.koog.agents.features.opentelemetry.feature.OpenTelemetry
-    import ai.koog.agents.features.opentelemetry.integration.datadog.addDatadogExporter
     import ai.koog.prompt.executor.clients.openai.OpenAIModels
     import ai.koog.prompt.executor.llms.all.simpleOpenAIExecutor
     val promptExecutor = simpleOpenAIExecutor("openai-api-key")
@@ -958,15 +958,15 @@ Datadog 為雲端規模的應用程式提供監控、可觀測性和分析。與
     ```
     <!--- KNIT exampleOpentelemetrySupportJava10.java -->
 
-請閱讀有關與 Datadog 整合的 [完整文件](opentelemetry-datadog-exporter.md)。
+請閱讀有關與 Datadog 整合的[完整文件](opentelemetry-datadog-exporter.md)。
 
 ## 與 Jaeger 整合 {id="integration-with-jaeger"}
 
-Jaeger 是一個受歡迎的分散式追蹤系統，可與 OpenTelemetry 搭配使用。Koog 存放庫中 `examples` 內的 `opentelemetry` 目錄包含了一個在 Jaeger 和 Koog 代理中使用 OpenTelemetry 的範例。
+Jaeger 是一套常見的分散式追蹤系統，可與 OpenTelemetry 搭配運作。Koog 存儲庫中 `examples` 內的 `opentelemetry` 目錄包含將 OpenTelemetry 與 Jaeger 及 Koog 代理搭配使用的範例。
 
-### 必要條件 {id="prerequisites"}
+### 先決條件 {id="prerequisites"}
 
-要使用 Koog 和 Jaeger 測試 OpenTelemetry，請使用提供的 `docker-compose.yaml` 檔案，透過執行以下指令來啟動 Jaeger OpenTelemetry all-in-one 程序：
+若要使用 Koog 和 Jaeger 測試 OpenTelemetry，請執行以下指令，使用提供的 `docker-compose.yaml` 檔案啟動 Jaeger OpenTelemetry all-in-one 處理程序：
 
 ```bash
 docker compose up -d
@@ -989,11 +989,11 @@ services:
 ```
 <!--- KNIT example-opentelemetry-support-03.txt -->
 
-要存取 Jaeger UI 並查看您的追蹤，請開啟 `http://localhost:16686`。
+若要存取 Jaeger UI 並檢視你的追蹤，請開啟 `http://localhost:16686`。
 
 ### 範例 {id="example"}
 
-為了匯出供 Jaeger 使用的遙測資料，該範例使用了 `opentelemetry-java` SDK 中的 `LoggingSpanExporter` (`io.opentelemetry.exporter.logging.LoggingSpanExporter`) 和 `OtlpGrpcSpanExporter` (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`)。
+為了匯出用於 Jaeger 的遙測資料，此範例使用了來自 `opentelemetry-java` SDK 的 `LoggingSpanExporter` (`io.opentelemetry.exporter.logging.LoggingSpanExporter`) 和 `OtlpGrpcSpanExporter` (`io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter`)。
 
 以下是完整的程式碼範例：
 
@@ -1020,10 +1020,10 @@ services:
             systemPrompt = "You are a code assistant. Provide concise code examples."
         ) {
             install(OpenTelemetry) {
-                // 新增主控台記錄器用於本機偵錯
+                // 新增主控台記錄器以進行本機偵錯
                 addSpanExporter(LoggingSpanExporter.create())
 
-                // 將追蹤發送到 OpenTelemetry 收集器
+                // 傳送追蹤至 OpenTelemetry collector
                 addSpanExporter(
                     OtlpGrpcSpanExporter.builder()
                         .setEndpoint("http://localhost:4317")
@@ -1033,13 +1033,12 @@ services:
         }
 
         agent.use { agent ->
-            println("正在執行帶有 OpenTelemetry 追蹤的代理...")
+            println("Running the agent with OpenTelemetry tracing...")
 
-            val result = agent.run("給我講一個關於程式設計的笑話")
+            val result = agent.run("Tell me a joke about programming")
 
-            println("代理執行完成，結果為：'$result'。" +
-                    "
-請造訪 http://localhost:16686 查看 Jaeger UI 以檢視追蹤")
+            println("Agent run completed with result: '$result'." +
+                    "\nCheck Jaeger UI at http://localhost:16686 to view traces")
         }
     }
     ```
@@ -1069,10 +1068,10 @@ services:
             .llmModel(OpenAIModels.Chat.O4Mini)
             .systemPrompt("You are a code assistant. Provide concise code examples.")
             .install(OpenTelemetry.Feature, config -> {
-                // 新增主控台記錄器用於本機偵錯
+                // 新增主控台記錄器以進行本機偵錯
                 config.addSpanExporter(LoggingSpanExporter.create());
 
-                // 將追蹤發送到 OpenTelemetry 收集器
+                // 傳送追蹤至 OpenTelemetry collector
                 config.addSpanExporter(
                     OtlpGrpcSpanExporter.builder()
                         .setEndpoint("http://localhost:4317")
@@ -1081,14 +1080,13 @@ services:
             })
             .build();
 
-        System.out.println("正在執行帶有 OpenTelemetry 追蹤的代理...");
+        System.out.println("Running the agent with OpenTelemetry tracing...");
 
-        var result = agent.run("給我講一個關於程式設計的笑話");
+        var result = agent.run("Tell me a joke about programming");
 
         System.out.println(
-            "代理執行完成，結果為：'" + result + "'。" +
-                "
-請造訪 http://localhost:16686 查看 Jaeger UI 以檢視追蹤"
+            "Agent run completed with result: '" + result + "'." +
+                "\nCheck Jaeger UI at http://localhost:16686 to view traces"
         );
     }
     ```
@@ -1098,74 +1096,74 @@ services:
 
 ### 常見問題 {id="common-issues"}
 
-1. **後端中沒有出現追蹤**
-    - 確認所有必要的環境變數都已在您的 shell 中設定並匯出。
-    - 驗證您的 API 金鑰或密鑰是否有效、未被撤銷，且具有寫入／追蹤權限。
+1. **後端未顯示追蹤**
+    - 確認所有必要的環境變數均已在你的 shell 中設定並匯出。
+    - 驗證你的 API 金鑰或密碼是否有效、未被撤銷，且具有寫入/追蹤權限。
     - 確保服務正在執行且 OpenTelemetry 連接埠 (4317) 可供存取。
     - 檢查匯出器是否配置了正確的端點。
-    - 代理執行後請等待幾秒鐘 — 追蹤可能不會立即出現。
+    - 在代理執行後等待幾秒鐘——追蹤可能不會立即出現。
 
-2. **連接問題**
-    - 確認您的環境可以存取匯出器的攝取端點 (intake endpoint)。
-    - 檢查是否有封鎖出站 HTTPS 流量的防火牆或代理設定。
+2. **連線問題**
+    - 確認你的環境可以連線到匯出器的接收端點（intake endpoint）。
+    - 檢查是否有防火牆或 Proxy 設定阻止輸出 HTTPS 流量。
 
-3. **缺少 Span 或追蹤不完整**
-    - 確認代理執行成功完成。
-    - 確保在代理執行後不要過快關閉應用程式。
-    - 在代理執行後增加延遲，以便有時間匯出 Span。
+3. **遺失 span 或追蹤不完整**
+    - 驗證代理執行是否成功完成。
+    - 確保在代理執行後沒有過快關閉應用程式。使用 `addSpanExporter()` 註冊的匯出器在批次 span 處理器背後運作，該處理器大約每秒匯出一次，因此在 `agent.run()` 之後立即結束的處理程序會遺失最後的 span，通常是整個追蹤的最頂層。
+    - 在短期的處理程序（指令碼、命令列工具、測試）中，在功能配置中呼叫 `setShutdownOnAgentClose(true)` 並關閉代理（例如使用 `agent.use { ... }`）。當代理關閉時，此功能將清理並關閉 SDK。或者，在執行完成後保持處理程序存活數秒。
 
-4. **Span 數量過多**
-    - 考慮透過配置 `sampler` 屬性來使用不同的採樣策略。
-    - 例如，使用 `Sampler.traceIdRatioBased(0.1)` 僅採樣 10% 的追蹤。
+4. **span 數量過多**
+    - 考慮透過配置 `sampler` 屬性來使用不同的取樣策略。
+    - 例如，使用 `Sampler.traceIdRatioBased(0.1)` 僅對 10% 的追蹤進行取樣。
 
-5. **Span 配接器互相覆蓋**
-    - 目前，OpenTelemetry 代理特性不支援套用多個 Span 配接器 [KG-265](https://youtrack.jetbrains.com/issue/KG-265/Adding-Weave-exporter-breaks-Langfuse-exporter)。
+5. **Span 配接器互相覆寫**
+    - 目前，OpenTelemetry 代理功能不支援套用多個 span 配接器 [KG-265](https://youtrack.jetbrains.com/issue/KG-265/Adding-Weave-exporter-breaks-Langfuse-exporter)。
 
 ## MCP (Model Context Protocol) 遙測支援 {id="mcp-model-context-protocol-telemetry-support"}
 
-Koog 遵循 [官方 MCP 的 OpenTelemetry 語意規範](https://github.com/open-telemetry/semantic-conventions/pull/2083)，為 MCP 操作提供全面的 OpenTelemetry 檢測。
+Koog 遵循[官方 MCP 的 OpenTelemetry 語意慣例](https://github.com/open-telemetry/semantic-conventions/pull/2083)，為 MCP 操作提供全方位的 OpenTelemetry 檢測。
 
-### 總覽
+### 概述
 
 MCP 遙測支援包括：
 
-- 使用 MCP 特定屬性**自動豐富**工具執行 Span
-- 為 MCP 用戶端操作 (tools/call) 提供**用戶端檢測**
-- **完全符合語意規範**，包含所有必填、條件式必填和建議屬性
+- **自動擴充**：使用 MCP 專用屬性自動擴充工具執行 span
+- **用戶端檢測**：針對 MCP 用戶端操作 (tools/call) 的用戶端檢測
+- **完全符合語意慣例**：符合所有必要、條件式必要以及建議的屬性
 
 ### MCP 屬性 {id="mcp-attributes"}
 
-MCP 遙測遵循 OpenTelemetry 語意規範，並包含以下屬性組：
+MCP 遙測遵循 OpenTelemetry 語意慣例，並包含以下屬性群組：
 
-**必填屬性：**
+**必要屬性：**
 - `mcp.method.name`：MCP 方法名稱（例如 "tools/call"）
 
-**條件式必填屬性：**
+**條件式必要屬性：**
 - `gen_ai.tool.name`：當操作涉及工具時
-- `gen_ai.prompt.name`：當操作涉及提示詞時
-- `jsonrpc.request.id`：當執行請求（而非通知）時
+- `gen_ai.prompt.name`：當操作涉及提示時
+- `jsonrpc.request.id`：當執行請求（非通知）時
 - `error.type`：當操作失敗時
 
 **建議屬性：**
 - `mcp.session.id`：工作階段識別碼
 - `mcp.protocol.version`：MCP 協定版本（例如 "2025-06-18"）
 - `network.transport`：傳輸類型（stdio 為 "pipe"，HTTP 為 "tcp"）
-- `server.address` 和 `server.port`：用於用戶端操作
+- `server.address` 與 `server.port`：用於用戶端操作
 
 ### Span 命名慣例 {id="span-naming-convention"}
 
-MCP Span 遵循命名慣例：`{mcp.method.name} {target}`
+MCP span 遵循命名慣例：`{mcp.method.name} {target}`
 
-其中 `{target}` 在適用時為工具名稱或提示詞名稱。範例：
+其中 `{target}` 是適用時的工具名稱或提示名稱。範例：
 - `"tools/call search"` - 呼叫名為 "search" 的工具
 
 ### 最佳實務 {id="best-practices"}
 
-- 在處理持久性 MCP 工作階段時，**務必設定工作階段 ID** 以啟用工作階段追蹤
-- **透傳來自 JSON-RPC 請求的請求 ID**，以實現完整的請求追蹤
-- **監控指標**以識別 MCP 操作中的效能瓶頸
+- **一律設定工作階段 ID**：在處理持續性 MCP 工作階段時設定工作階段 ID，以啟用工作階段追蹤
+- **傳遞請求 ID**：傳遞來自 JSON-RPC 請求的請求 ID 以實現完整的請求追蹤
+- **監控指標**：藉由監控指標來找出 MCP 操作中的效能瓶頸
 
-### 範例：帶有遙測功能的完整 MCP 用戶端 {id="example-full-mcp-client-with-telemetry"}
+### 範例：具備遙測功能的完整 MCP 用戶端 {id="example-full-mcp-client-with-telemetry"}
 
 === "Kotlin"
 
@@ -1203,11 +1201,11 @@ MCP Span 遵循命名慣例：`{mcp.method.name} {target}`
         }
     }
     
-    // 執行代理 - MCP 工具呼叫將自動進行檢測
+    // 執行代理 - MCP 工具呼叫將被自動檢測
     agent.use {
-        it.run("使用搜尋工具查找資訊")
+        it.run("Use the search tool to find information")
     }
     ```
     <!--- KNIT example-opentelemetry-support-12.kt -->
 
-此設定只需極少的程式碼變更，即可為 MCP 操作提供完整的可觀測性，並遵循 OpenTelemetry 最佳實務和語意規範。
+此設定遵循 OpenTelemetry 最佳實務與語意慣例，只需極少的程式碼變更即可為 MCP 操作提供完整的可觀測性。
