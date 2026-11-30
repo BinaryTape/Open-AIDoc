@@ -11,7 +11,7 @@ import {
   shikiRemoveDiffMarker
 } from '../../../docs/.vitepress/config/markdown.config'
 import liquidIncludePlugin from '../../../docs/.vitepress/plugins/vite/vite-liquid-include'
-import { installKotlinCnLinkRewrite } from './kotlin-cn-link-rewrite'
+import { installKotlinCnLinkRewrite, rewriteKotlinCnHref } from './kotlin-cn-link-rewrite'
 import { applyKotlinCnMetadata } from './kotlin-cn-metadata'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -127,7 +127,9 @@ function localizeNode(node: SidebarNode, type: string, sourceDir: string, base: 
       : node.include && !includedItems?.length
         ? normalizeDocLink(base, node.include)
         : undefined,
-    href: node.href,
+    // An entry pointing into another documentation (KMP's WebAssembly entry:
+    // /kotlin/wasm-get-started) goes where a link in a page would (P3-40)
+    href: node.href ? rewriteKotlinCnHref(node.href) : undefined,
     collapsed: node.collapsed
   }
 

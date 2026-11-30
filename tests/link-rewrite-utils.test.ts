@@ -154,12 +154,17 @@ describe('koogRewriteHref: images', () => {
     // left relative, the build failed to find ./../../img/… next to the page
     const env = { relativePath: 'koog/features/open-telemetry/opentelemetry-langfuse-exporter.md' }
     expect(koogRewriteHref(env, '../../img/opentelemetry-langfuse-exporter-light.png#only-light')).toBe(
-      '/koog/opentelemetry-langfuse-exporter-light.png'
+      '/koog/opentelemetry-langfuse-exporter-light.png#only-light'
     )
     expect(koogRewriteHref(env, '../img/a.png')).toBe('/koog/a.png')
     expect(koogRewriteHref(env, './img/a.png')).toBe('/koog/a.png')
-    expect(koogRewriteHref({ relativePath: 'koog/predefined-agent-strategies.md' }, 'img/koog-react-diagram-dark.png#only-dark')).toBe(
-      '/koog/koog-react-diagram-dark.png'
-    )
+  })
+
+  it('keeps the colour scheme an image is for', () => {
+    // predefined-agent-strategies: docs.koog.ai shows the light diagram in the light
+    // scheme and the dark one in the dark scheme; both showed in either (P2-60)
+    const env = { relativePath: 'koog/predefined-agent-strategies.md' }
+    expect(koogRewriteHref(env, 'img/koog-react-diagram-light.png#only-light')).toBe('/koog/koog-react-diagram-light.png#only-light')
+    expect(koogRewriteHref(env, 'img/koog-react-diagram-dark.png#only-dark')).toBe('/koog/koog-react-diagram-dark.png#only-dark')
   })
 })
