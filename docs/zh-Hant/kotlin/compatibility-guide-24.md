@@ -275,7 +275,7 @@
 > - 2.3.0：針對註解呼叫與註解參數預設值之外的陣列常值報告警告
 > - 2.4.0：將警告提升為錯誤
 
-### 在命令列編譯器模式下禁止使用 `_root_ide_package_` {id="prohibit-rootidepackage-in-cli-compiler-mode"}
+### 在命令列編譯器模式下禁止使用 `_root_ide_package_` {id="prohibit-root-ide-package-in-cli-compiler-mode"}
 
 > **問題**：[KTLC-378](https://youtrack.jetbrains.com/issue/KTLC-378)
 >

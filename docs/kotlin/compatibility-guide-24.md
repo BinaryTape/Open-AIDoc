@@ -275,7 +275,7 @@ _[保持语言现代性](kotlin-evolution-principles.md)_和_[舒适更新](kotl
 > - 2.3.0：对注解调用和注解参数默认值之外的数组字面量报告警告
 > - 2.4.0：将该警告提升为错误
 
-### 在 CLI 编译器模式下禁止使用 `_root_ide_package_` {id="prohibit-rootidepackage-in-cli-compiler-mode"}
+### 在 CLI 编译器模式下禁止使用 `_root_ide_package_` {id="prohibit-root-ide-package-in-cli-compiler-mode"}
 
 > **问题**：[KTLC-378](https://youtrack.jetbrains.com/issue/KTLC-378)
 >

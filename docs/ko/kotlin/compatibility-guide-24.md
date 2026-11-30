@@ -275,7 +275,7 @@ _[현대적인 언어 유지(Keeping the Language Modern)](kotlin-evolution-prin
 > - 2.3.0: 어노테이션 호출 및 어노테이션 파라미터의 기본값 외부에서 배열 리터럴 사용 시 경고 보고
 > - 2.4.0: 경고를 에러로 격상
 
-### CLI 컴파일러 모드에서 _root_ide_package_ 금지 {id="prohibit-rootidepackage-in-cli-compiler-mode"}
+### CLI 컴파일러 모드에서 _root_ide_package_ 금지 {id="prohibit-root-ide-package-in-cli-compiler-mode"}
 
 > **이슈**: [KTLC-378](https://youtrack.jetbrains.com/issue/KTLC-378)
 >

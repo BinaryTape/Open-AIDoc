@@ -319,7 +319,7 @@
 > - < 1.3: `Array.copyOfRange` の呼び出しにおいて `toIndex` が配列サイズより大きい場合、範囲内の不足している要素は `null` で埋められ、Kotlin 型システムの健全性に違反していました。
 > - >= 1.3: `toIndex` が配列の範囲内にあることをチェックし、そうでない場合は例外をスローします。
 
-### Int および Long のプログレッシブ（progressions）で、ステップが Int.MIN_VALUE および Long.MIN_VALUE のものは禁止され、インスタンス化できなくなる {id="progressions-of-ints-and-longs-with-a-step-of-int-minvalue-and-long-minvalue-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
+### Int および Long のプログレッシブ（progressions）で、ステップが Int.MIN_VALUE および Long.MIN_VALUE のものは禁止され、インスタンス化できなくなる {id="progressions-of-ints-and-longs-with-a-step-of-int-min-value-and-long-min-value-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
 
 > **Issue**: [KT-17176](https://youtrack.jetbrains.com/issue/KT-17176)
 >

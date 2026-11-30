@@ -319,7 +319,7 @@ _[保持語言現代化](kotlin-evolution-principles.md)_與_[舒適的更新](k
 > - <1.3：如果 `Array.copyOfRange` 調用中的 `toIndex` 大於陣列大小，範圍中缺失的元素將填入 `null`，這違反了 Kotlin 型別系統的健全性。
 > - &gt;=1.3：檢查 `toIndex` 是否在陣列範圍內，若不在則拋出例外
 
-### 步長為 Int.MIN_VALUE 和 Long.MIN_VALUE 的 Int 與 Long 級數被禁止，且不允許具現化 {id="progressions-of-ints-and-longs-with-a-step-of-int-minvalue-and-long-minvalue-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
+### 步長為 Int.MIN_VALUE 和 Long.MIN_VALUE 的 Int 與 Long 級數被禁止，且不允許具現化 {id="progressions-of-ints-and-longs-with-a-step-of-int-min-value-and-long-min-value-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
 
 > **問題**：[KT-17176](https://youtrack.jetbrains.com/issue/KT-17176)
 >

@@ -24,6 +24,18 @@ describe('headingAnchor', () => {
   it('has no anchor to offer for a heading without ASCII words', () => {
     expect(headingAnchor('交叉类型')).toBe('')
   })
+
+  it('keeps an underscore inside a word as a separator, as kotlinlang.org does (P3-33)', () => {
+    // kotlinlang.org/docs/whatsnew18.html#ability-to-not-generate-type-use-and-type-parameter-annotation-targets
+    expect(headingAnchor('Ability to not generate TYPE_USE and TYPE_PARAMETER annotation targets')).toBe(
+      'ability-to-not-generate-type-use-and-type-parameter-annotation-targets'
+    )
+    // kotlinlang.org/docs/whatsnew2220.html#deprecation-of-x86-64-apple-targets
+    expect(headingAnchor('Deprecation of x86_64 Apple targets')).toBe('deprecation-of-x86-64-apple-targets')
+    expect(headingAnchor('The `kotlin_version` property')).toBe('the-kotlin-version-property')
+    // emphasis is still no part of it
+    expect(headingAnchor('An _important_ and __strong__ note')).toBe('an-important-and-strong-note')
+  })
 })
 
 describe('headings that end in braces of their own', () => {

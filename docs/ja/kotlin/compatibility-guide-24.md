@@ -275,7 +275,7 @@ _[言語をモダンに保つ](kotlin-evolution-principles.md)_ および _[快�
 > - 2.3.0: アノテーション呼び出しおよびアノテーションパラメータのデフォルト値以外での配列リテラル使用に対して警告を報告
 > - 2.4.0: 警告をエラーに格上げ
 
-### CLI コンパイラモードにおける `_root_ide_package_` の禁止 {id="prohibit-rootidepackage-in-cli-compiler-mode"}
+### CLI コンパイラモードにおける `_root_ide_package_` の禁止 {id="prohibit-root-ide-package-in-cli-compiler-mode"}
 
 > **課題**: [KTLC-378](https://youtrack.jetbrains.com/issue/KTLC-378)
 >
