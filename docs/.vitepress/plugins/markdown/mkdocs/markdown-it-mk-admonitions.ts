@@ -78,17 +78,31 @@ export default function markdownItMkAdmonition(md: any) {
       if (contentFence) content.push(contentFence)
 
       while (content.at(-1) === '') content.pop()
-      if (content.length === 0) {
-        output.push(line)
-        index++
-        continue
-      }
 
       const transformedContent = transformLines(content, relativePath)
         .map((contentLine) => contentLine ? leading + contentLine : '')
 
       const className = `mk-admonition mk-admonition--${type}`
       const escapedTitle = md.utils.escapeHtml(title)
+      // No indented body (Koog's features/open-telemetry: `!!! note` with the
+      // text unindented below it): Python-Markdown, and so docs.koog.ai, shows
+      // a box with only its title, and the text after it as a paragraph of its
+      // own. Kept as it was, the marker showed as "!!! note" in that paragraph.
+      if (content.length === 0) {
+        if (marker === '!!!') {
+          output.push(`${leading}<div class="${className}">`)
+          if (escapedTitle) output.push(`${leading}<p class="mk-admonition__title">${escapedTitle}</p>`)
+          output.push(`${leading}</div>`)
+        } else {
+          const open = marker === '???+' ? ' open' : ''
+          output.push(`${leading}<details${open} class="${className}">`)
+          output.push(`${leading}<summary class="mk-admonition__title">${escapedTitle}</summary>`)
+          output.push(`${leading}</details>`)
+        }
+        output.push('')
+        index = cursor
+        continue
+      }
       if (marker === '!!!') {
         output.push(`${leading}<div class="${className}">`)
         // `!!! note ""` has no title bar, as in Material.

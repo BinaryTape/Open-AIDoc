@@ -106,6 +106,23 @@ describe('MkDocs admonitions (Material for MkDocs)', () => {
     const html = await render('!!! note\n    Text.\n', 'kotlin/example.md')
     expect(html).not.toContain('mk-admonition')
   })
+
+  it('shows a box with only its title when nothing below it is indented, and the text after it', async () => {
+    // Koog's features/open-telemetry/index.md since the 11-29 sync: docs.koog.ai
+    // shows an empty "Note" box, then the text as a paragraph; we showed "!!! note …".
+    const html = await render([
+      'Before.', '',
+      '!!! note', '`tracer` 属性是一个可访问的公共属性。', '',
+      '!!! warning "Careful"', '', 'After a blank line.', '',
+      '??? tip', 'Folded, with nothing in it.',
+    ].join('\n'))
+    expect(html).not.toContain('!!!')
+    expect(html).not.toContain('???')
+    expect(boxes(html)).toEqual(['div note: 注意', 'div warning: Careful', 'details tip: 提示'])
+    expect(html).toContain('<div class="mk-admonition mk-admonition--note">\n<p class="mk-admonition__title">注意</p>\n</div>\n<p><code>tracer</code> 属性是一个可访问的公共属性。</p>')
+    expect(html).toContain('</div>\n<p>After a blank line.</p>')
+    expect(html).toContain('<summary class="mk-admonition__title">提示</summary>\n</details>\n<p>Folded, with nothing in it.</p>')
+  })
 })
 
 describe('MkDocs sidebar status (navigation.status)', () => {
