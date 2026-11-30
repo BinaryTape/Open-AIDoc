@@ -82,7 +82,8 @@ const KEPT_ATTRS = /\b(?:collapsible|initial-collapse-state|default-state|collap
 
 /**
  * Fills each empty code block followed by a `{src="…"}` attribute line with
- * that file of the snippets directory (lines picked by `include-lines`).
+ * that file of the snippets directory (lines picked by `include-lines`, or
+ * declarations by `include-symbol`).
  * The folding attributes (collapsible, collapsed-title, …) stay on a line of
  * their own after the block. A snippet that cannot be read leaves the block
  * as it was and is reported, so the empty block does not go out unnoticed.
@@ -100,7 +101,8 @@ export async function expandCodeSnippets(content, snippetsPath, label = "") {
 
             const include_lines = /include-lines="([^"]+)"/.exec(attr);
             const ranges = include_lines ? include_lines[1].split(',') : [];
-            const code = await fetchSnippet(snippetsPath, src[1], ranges);
+            const include_symbol = /include-symbol="([^"]+)"/.exec(attr);
+            const code = await fetchSnippet(snippetsPath, src[1], ranges, include_symbol?.[1]);
             if (!code) {
                 console.error(`  ❌ Snippet not found or empty: ${src[1]} (in ${snippetsPath}), used by ${label || "a page"}`);
                 return match;
