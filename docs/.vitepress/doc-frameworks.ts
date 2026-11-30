@@ -22,3 +22,14 @@ export function docFramework(relativePath: string): DocFramework | null {
   const type = relativePath.split('/').find((part) => Object.hasOwn(DOC_FRAMEWORKS, part))
   return type ? DOC_FRAMEWORKS[type as keyof typeof DOC_FRAMEWORKS] : null
 }
+
+/**
+ * The class a page carries on VitePress's .Layout (its pageClass, from
+ * transformPageData), for the styles that differ by framework, as the arrow
+ * after an external link (P2-5): doc-framework--writerside, --mkdocs or
+ * --docusaurus; null outside the documentation.
+ */
+export function docFrameworkClass(relativePath: string): string | null {
+  const framework = docFramework(relativePath)
+  return framework ? `doc-framework--${framework.toLowerCase()}` : null
+}
