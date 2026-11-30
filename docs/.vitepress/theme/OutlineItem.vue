@@ -3,7 +3,8 @@ import type { DefaultTheme } from 'vitepress/theme'
 
 // VitePress's VPDocOutlineItem (config.mts aliases it here), with the primary
 // label of a heading before its title, as in the outline on kotlinlang.org.
-// TopicTitle.vue leaves the label on the heading element the outline is read from.
+// TopicTitle.vue leaves the label on the heading element the outline is read from;
+// the outline shows its short name, as kotlinlang.org and ktor.io do (P2-35).
 type Header = DefaultTheme.OutlineItem & { element?: HTMLElement }
 
 defineProps<{
@@ -21,7 +22,7 @@ defineProps<{
           class="ws-outline-label"
           :class="element.dataset.wsLabelClass"
           :title="element.dataset.wsLabelDescription"
-        >{{ element.dataset.wsLabel }}</span>{{ title }}
+        >{{ element.dataset.wsLabelShort ?? element.dataset.wsLabel }}</span>{{ title }}
       </a>
       <template v-if="children?.length">
         <OutlineItem :headers="children" />

@@ -2,16 +2,19 @@
   "primary": {
     "client-plugin": {
       "name": "Client Plugin",
+      "shortName": "C",
       "color": "strawberry",
       "description": "Client Plugin"
     },
     "server-plugin": {
       "name": "Server Plugin",
+      "shortName": "S",
       "color": "purple",
       "description": "Server Plugin"
     },
     "experimental": {
       "name": "Experimental",
+      "shortName": "Experimental",
       "color": "tangerine",
       "description": "This feature is experimental. It may be dropped or changed at any time. Opt-in is required (see details below)."
     }

@@ -16,9 +16,10 @@ const LIST = `<?xml version="1.0" encoding="UTF-8"?>
 </labels>`
 
 describe('parseLabels', () => {
-  it('reads every label of labels.list: name, colour, description', () => {
+  // The short name is what the outline shows (P2-35)
+  it('reads every label of labels.list: name, short name, colour, description', () => {
     expect(parseLabels(LIST)).toEqual({
-      primary: { alpha: { name: 'Alpha', color: 'strawberry', description: 'Alpha & unstable.' } },
+      primary: { alpha: { name: 'Alpha', shortName: 'α', color: 'strawberry', description: 'Alpha & unstable.' } },
       secondary: {
         maven: { name: 'Maven', color: 'red' },
         'IntelliJ IDEA': { name: 'IntelliJ IDEA', color: 'blue', description: 'This tutorial works with IntelliJ IDEA.' },
@@ -120,5 +121,14 @@ describe('secondary labels on a page', () => {
     for (const docType of ['kotlin', 'kmp', 'ktor']) {
       expect(existsSync(`docs/.vitepress/labels/${docType}.json`), docType).toBe(true)
     }
+  })
+})
+
+// kotlinlang.org shows a label labels.list gives no colour (KMP's EAP) in purple, #7f52ff (P2-35)
+describe('a label without a colour', () => {
+  it('is purple', () => {
+    const css = readFileSync('docs/.vitepress/styles/ws-label.css', 'utf8')
+    expect(css).toMatch(/\.ws-label--default \{ --ws-label-color: #7f52ff; \}/)
+    expect(css).not.toContain('#8e8e93')
   })
 })

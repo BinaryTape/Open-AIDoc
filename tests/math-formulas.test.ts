@@ -73,6 +73,6 @@ describe('Writerside <math>, TeX rendered as on kotlinlang.org', () => {
   it('keeps the formula in the line, though VitePress makes every svg a block', () => {
     const css = readFileSync('docs/.vitepress/styles/ws-math.css', 'utf8')
     expect(css).toMatch(/\.ws-math > svg \{[^}]*display: inline-block;/)
-    expect(readFileSync('docs/.vitepress/theme/index.ts', 'utf8')).toContain("import '../styles/ws-math.css'")
+    expect(readFileSync('docs/.vitepress/theme/docs-components.ts', 'utf8')).toContain("import '../styles/ws-math.css'")
   })
 })

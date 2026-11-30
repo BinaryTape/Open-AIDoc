@@ -44,4 +44,12 @@ describe('the primary label of a heading in the outline', () => {
     const html = await render(OutlineItem, { root: true, headers: [{ title: 'Parent', link: '#p', children: [{ title: 'Nested', link: '#z', element: element(heading) }] }] })
     expect(html).toMatch(/class="VPDocOutlineItem nested"[\s\S]*ws-label--green ws-outline-label[^>]*>Stable<\/span>Nested/)
   })
+
+  // As on kotlinlang.org and ktor.io: the short name of labels.list ("β"; Ktor's "S" for Server Plugin), P2-35
+  it('shows the short name of the label', async () => {
+    const heading = await render(TopicTitle, { id: 'b', level: 2, title: 'Beta things', labelRef: 'beta' })
+    expect(heading).toContain('data-ws-label="Beta" data-ws-label-short="β"')
+    const html = await render(OutlineItem, { root: true, headers: [{ title: 'Beta things', link: '#b', element: element(heading) }] })
+    expect(html).toMatch(/ws-outline-label"[^>]*>β<\/span>Beta things/)
+  })
 })

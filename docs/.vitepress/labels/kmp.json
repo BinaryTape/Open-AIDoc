@@ -2,29 +2,35 @@
   "primary": {
     "EAP": {
       "name": "Compose Multiplatform %org.jetbrains.compose-eap%",
+      "shortName": "EAP",
       "description": "This functionality is available only in the EAP version."
     },
     "Experimental": {
       "name": "Experimental",
+      "shortName": "Experimental",
       "color": "red",
       "description": "This feature is at the experimental stage of development and can be significantly changed or removed in future releases."
     },
     "navEAP": {
       "name": "Compose Multiplatform Navigation %composeNavigationEapVersion%",
+      "shortName": "navEAP",
       "description": "Navigation library for the EAP version of Compose Multiplatform."
     },
     "beta": {
       "name": "Beta",
+      "shortName": "β",
       "color": "tangerine",
       "description": "The feature is in Beta. It is almost stable, but migration steps may be required in the future. We'll do our best to minimize any changes you have to make."
     },
     "alpha": {
       "name": "Alpha",
+      "shortName": "α",
       "color": "strawberry",
       "description": "The feature is in Alpha. It may change incompatibly and require manual migration in the future."
     },
     "advanced": {
       "name": "Advanced",
+      "shortName": "☆",
       "color": "purple"
     }
   },

@@ -17,8 +17,8 @@ import LinkGroup from '../docs/.vitepress/component/LinkGroup.vue'
 const render = (root: Component) => renderToString(createSSRApp(root))
 
 describe('template compiler options', () => {
-  it('knows every component registered in theme/index.ts', () => {
-    const theme = readFileSync('docs/.vitepress/theme/index.ts', 'utf8')
+  it('knows every component registered in theme/index.ts and theme/docs-components.ts', () => {
+    const theme = ['index.ts', 'docs-components.ts'].map((f) => readFileSync(`docs/.vitepress/theme/${f}`, 'utf8')).join('\n')
     const registered = [...theme.matchAll(/app\.component\(['"]([^'"]+)['"]/g)].map((m) => m[1])
     expect([...GLOBAL_COMPONENTS].sort()).toEqual([...registered].sort())
   })
