@@ -1,57 +1,38 @@
 [//]: # (title: 进度保证)
-[//]: # (description: 了解如何在 Lincheck 中检查算法的无障碍性 (obstruction-freedom)。)
+[//]: # (description: 了解如何在 Lincheck 中检查算法的无妨碍性（obstruction-freedom）。)
 
-许多并发算法提供[非阻塞进度保证](https://en.wikipedia.org/wiki/Non-blocking_algorithm)，例如无等待性 (wait-freedom)、无锁性 (lock-freedom) 或无障碍性 (obstruction-freedom)。
+许多并发算法都提供了[非阻塞进度保证](https://en.wikipedia.org/wiki/Non-blocking_algorithm)，例如无等待（wait-freedom）、无锁（lock-freedom）或无妨碍（obstruction-freedom）。
 
-Lincheck 仅支持验证无障碍性 (obstruction-freedom)。然而，由于无锁算法和无等待算法也是无障碍的，因此任何违反无障碍性的情况也意味着违反了那些更强的保证。
+Lincheck 仅支持无妨碍性验证。然而，由于无锁和无等待算法也满足无妨碍性，因此对无妨碍性的任何违反也表明违反了那些更强的保证。
 
-使用 `checkObstructionFreedom` 选项来验证程序的无障碍性保证：
+在 `modelChecking` 中设置 `checkObstructionFreedom = true`，以验证程序的无妨碍性保证：
 
 ```kotlin
-@Test
-fun modelCheckingTest() = ModelCheckingOptions()
-   .checkObstructionFreedom()
-   .check(this::class)
 ```
+{ src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentSkipListMapTest.modelCheckingTest" }
 
-> `checkObstructionFreedom` 选项仅适用于 [模型检查 (model checking)](lincheck-testing-strategies.md#model-checking) 策略。
+> `checkObstructionFreedom` 选项仅适用于[模型检查](lincheck-testing-strategies.md#model-checking)策略。
 >
 {style="warning"}
 
-Lincheck 通过检查当所有其他线程都暂停时，某个线程是否可以继续执行来验证无障碍性。如果一个线程的执行[卡在循环中](lincheck-testing-strategies-options.md#stalled-execution-detection)，Lincheck 会报告一个活动锁。
+Lincheck 通过检查当所有其他线程暂停时某个线程是否能取得进展来验证无妨碍性。如果某个线程的执行[陷入循环](lincheck-testing-strategies-options.md#stalled-execution-detection)，Lincheck 会报告检测到活跃锁。
 
-如果某些函数是有意阻塞的，你可以使用 [`@Operation(blocking = true)`](lincheck-operation-execution-options.md#blocking-operations) 对其进行标记，以防止误报。
+如果某些函数是有意设置为阻塞的，你可以使用 [`@Operation(blocking = true)`](lincheck-operation-execution-options.md#blocking-operations) 进行标记，以防止误报。
 
-## 示例：测试 `ConcurrentHashMap` 的无障碍性 {id="example-test-concurrenthashmap-for-obstruction-freedom"}
+## 示例：测试 `ConcurrentHashMap` 的无妨碍性 {id="example-test-concurrenthashmap-for-obstruction-freedom"}
 
 在此示例中，你将测试 `ConcurrentHashMap` 结构的 `put()` 函数。
 
-1. 创建一个 `ConcurrentHashMapTest.kt` 文件。
-2. 为 `ConcurrentHashMap` 结构创建一个测试类并声明 `put()` 函数：
+1. 创建 `ConcurrentHashMapTest.kt` 文件。
+2. 为 `ConcurrentHashMap` 创建测试类，声明 `put()` 函数以及启用了 `checkObstructionFreedom` 选项的测试函数：
 
    ```kotlin
-   class ConcurrentHashMapTest {
-       private val map = ConcurrentHashMap<Int, Int>()
-
-       @Operation
-       fun put(key: Int, value: Int) = map.put(key, value)
-   }
    ```
-
-3. 声明一个启用了 `checkObstructionFreedom()` 选项的测试函数：
-
-    ```kotlin
-    @Test
-    fun modelCheckingTest() = ModelCheckingOptions()
-        .checkObstructionFreedom()
-        .threads(2)
-        .actorsPerThread(1)
-        .check(this::class)
-   ```
+   { src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentHashMapTest" }
    
-   [`threads`](lincheck-testing-strategies-options.md#scenario-generation) 和 [`actorsPerThread`](lincheck-testing-strategies-options.md#scenario-generation) 选项用于减少潜在的执行场景数量。这些选项不会改变测试的通过/失败状态，但会显著缩短测试时间。
+   [`threads`](lincheck-testing-strategies-options.md#scenario-generation) 和 [`operationsPerThread`](lincheck-testing-strategies-options.md#scenario-generation) 选项用于减少潜在执行场景的数量。这些选项不会改变测试的通过/失败状态，但能显著缩短测试时间。
 
-4. 运行测试。它应该失败并显示以下报告：
+3. 运行测试。测试应当失败并显示以下报告：
 
    ```text
    = The algorithm should be non-blocking, but an active lock is detected =
@@ -80,41 +61,26 @@ Lincheck 通过检查当所有其他线程都暂停时，某个线程是否可�
    | -------------------------------------------------------------------------------------------------------------- |
    ```
 
-5. 在 `put()` 函数注解中添加 `blocking = true` 选项：
+4. 在 `put()` 函数注解中添加 `blocking = true` 选项：
 
    ```kotlin
-   @Operation(blocking = true)
-   fun put(key: Int, value: Int) = map.put(key, value)
    ```
+   { src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentHashMapWithBlockingTest.put" }
 
-6. 重新运行测试。它应该会成功通过。
+5. 重新运行测试。此时测试应成功通过。
 
-## 示例：测试 `ConcurrentSkipListMap` 的无障碍性 {id="example-test-concurrentskiplistmap-for-obstruction-freedom"}
+## 示例：测试 `ConcurrentSkipListMap` 的无妨碍性 {id="example-test-concurrentskiplistmap-for-obstruction-freedom"}
 
 在此示例中，你将测试非阻塞 `ConcurrentSkipListMap` 结构的 `put()` 函数。
 
-1. 创建一个 `ConcurrentSkipListMapTest.kt` 文件。
-2. 为 `ConcurrentSkipListMap` 结构创建一个测试类并声明 `put()` 函数：
+1. 创建 `ConcurrentSkipListMapTest.kt` 文件。
+2. 为 `ConcurrentSkipListMap` 创建测试类，声明 `put()` 函数以及启用了 `checkObstructionFreedom` 选项的测试函数：
 
-    ```kotlin
-    class ConcurrentSkipListMapTest {
-        private val map = ConcurrentSkipListMap<Int, Int>()
-   
-        @Operation
-        fun put(key: Int, value: Int) = map.put(key, value)
-    }
-    ```
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentSkipListMapTest" }
 
-3. 声明一个启用了 `checkObstructionFreedom()` 选项的测试函数：
-
-    ```kotlin
-    @Test
-    fun modelCheckingTest() = ModelCheckingOptions()
-        .checkObstructionFreedom()
-        .check(this::class)
-    ```
-
-4. 运行测试。它应该会成功通过。
+3. 运行测试。测试应成功通过。
 
 ## 另请参阅 {id="see-also"}
 

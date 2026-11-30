@@ -51,7 +51,7 @@
   "kotlin.kotlin-overview": "Kotlin overview",
   "kotlin.what-s-new-in-kotlin": "What's new in Kotlin",
   "kotlin.whatsnew22": "Kotlin 2.2.0",
-  "kotlin.whatsnew-eap": "Kotlin 2.5.0-RC",
+  "kotlin.whatsnew-eap": "Kotlin 2.5.0-RC2",
   "kotlin.earlier-versions": "Earlier versions",
   "kotlin.whatsnew2120": "Kotlin 2.1.20",
   "kotlin.whatsnew21": "Kotlin 2.1.0",
@@ -725,5 +725,6 @@
   "kotlin.collection-combine": "Combine",
   "kotlin.type-specific-operations": "Type-specific operations",
   "ktor.releases.group": "Releases",
-  "kmp.compose-share-feature": "Sharing content"
+  "kmp.compose-share-feature": "Sharing content",
+  "kmp.compose-ios-text-input": "Text input options"
 }

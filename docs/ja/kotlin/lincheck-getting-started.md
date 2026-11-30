@@ -1,16 +1,17 @@
 [//]: # (title: Lincheck 入門)
-[//]: # (description: このクイックスタートでは、Lincheck のセットアップ、最初の Lincheck テストの記述、およびテストレポートの解釈について説明します。)
+[//]: # (description: このクイックスタートでは、Lincheck のセットアップ、最初の Lincheck テストの作成、)
+[//]: # (およびテストレポートの解釈について説明します。)
 
-このクイックスタートでは、Lincheck のセットアップ、最初の Lincheck テストの記述、およびテストレポートの解釈について説明します。
+このクイックスタートでは、Lincheck のセットアップ、最初の Lincheck テストの作成、およびテストレポートの解釈について説明します。
 
-以下の内容を学習します：
-* IntelliJ IDEA プロジェクトを新規作成し、Lincheck をインストールする。
-* 最初の並行テストを記述し、Lincheck で実行する。
+このガイドで学ぶこと:
+* 新しい IntelliJ IDEA プロジェクトを作成し、Lincheck をインストールする。
+* 最初の並行テストを作成し、Lincheck で実行する。
 * 並行データ構造を作成し、2 つのテスト戦略を使用して Lincheck でテストする。
 
 ## プロジェクトの作成 {id="create-a-project"}
 
-IntelliJ IDEA で既存の Kotlin プロジェクトを開くか、[新しく作成](https://kotlinlang.org/docs/jvm-get-started.html)してください。
+IntelliJ IDEA で既存の Kotlin プロジェクトを開くか、[新規作成](https://kotlinlang.org/docs/jvm-get-started.html)してください。
 
 ## 依存関係の追加 {id="add-dependencies"}
 
@@ -72,44 +73,27 @@ dependencies {
 </tab>
 </tabs>
 
-## 最初のテストの記述 {id="write-your-first-test"}
+## 最初のテストを作成する {id="write-your-first-test"}
 
-基本的な並行テストでは、各スレッドで実行すべき操作と期待されるアサーションを記述するテスト関数を作成します。Lincheck は[モデル検査 (model checking)](lincheck-testing-strategies.md#model-checking) を使用してプログラムの考えられるスレッド・インターリービングを探索し、不正な動作が発生した場合にはエラーレポートを提供します。
+基本的な並行テストでは、各スレッドで実行すべき操作と期待されるアサーションを記述したテスト関数を作成します。Lincheck は[モデル検査 (model checking)](lincheck-testing-strategies.md#model-checking) を使用してプログラムの考えられるスレッドインターリーブ（thread interleavings）を探索し、誤った振る舞いがあった場合にエラーレポートを提供します。
 
 1. `src/test` ディレクトリに `CounterTest.kt` ファイルを作成します。
-2. `org.jetbrains.lincheck`、`kotlinx.concurrent`、および `kotlin.test` ライブラリをインポートします： 
-    
-    ```kotlin
-    import org.jetbrains.lincheck.*
-    import kotlin.concurrent.*
-    import kotlin.test.*
-    ```
+2. `org.jetbrains.lincheck`、`kotlinx.concurrent`、および `kotlin.test` ライブラリをインポートします:
 
-3. 変数を作成し、その変数を操作する 2 つのスレッドを持つテストを記述します：
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterTest.kt" include-lines="3-5" }
 
-    ```kotlin
-    class CounterTest {
-        @Test // テスト関数の宣言
-        fun test() = Lincheck.runConcurrentTest {
-            var counter = 0
+3. 変数と、その変数を操作する 2 つのスレッドを作成するテストを記述します:
 
-            // 並行してカウンタをインクリメントします
-            val t1 = thread { counter++ }
-            val t2 = thread { counter++ }
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterTest.kt" include-symbol="CounterTest" }
 
-            // スレッドの終了を待ちます
-            t1.join()
-            t2.join()
+4. テストを実行します。Lincheck は、誤った振る舞いにつながったスレッドインターリーブを含むレポートを生成します:
 
-            // 両方のインクリメントが適用されたことを確認します
-            assertEquals(2, counter)
-        }
-    }
-    ```
-
-4. テストを実行します。Lincheck は、不正な動作につながったスレッド・インターリービングを含むレポートを生成します：
-
-    > [Lincheck プラグイン](https://plugins.jetbrains.com/plugin/24171-lincheck)をインストールして、エラートレースを視覚化しましょう。
+    > エラートレースを可視化するには、[Lincheck プラグイン](https://plugins.jetbrains.com/plugin/24171-lincheck)を
+    > インストールしてください。
     > 
     {style="note"}
    
@@ -134,76 +118,54 @@ dependencies {
     | ------------------------------------------------------------------------------- |
     ```
 
-    Lincheck は、一方の `inc()` 操作が `counter` の値を上書きしてしまうスレッド・インターリービングを発見しました。
+    Lincheck は、いずれかの `inc()` 操作が `counter` の値を上書きしてしまうスレッドインターリーブを発見しました。
     <deflist collapsible="true">
-        <def title="レポートの段階的な説明" default-state="collapsed">
+        <def title="レポートの詳細なステップ解説" default-state="collapsed">
         <list type="decimal">
-            <li> スレッド 2 において、JVM が初期の <code>counter</code> 値を読み取ります。</li>
+            <li> スレッド 2 で、JVM が初期の <code>counter</code> 値を読み取ります。</li>
             <li> 実行がスレッド 2 からスレッド 1 に切り替わります。</li>
-            <li> スレッド 1 において、JVM がカウンタをインクリメントします。<code>inc()</code> 操作のすべてのステップ（変数からの値の読み取り、値のインクリメント、変数への値の書き戻し）が中断されることなく実行されます。</li>
+            <li> スレッド 1 で、JVM がカウンタをインクリメントします。<code>inc()</code> 操作のすべてのステップ（変数からの値の読み取り、値のインクリメント、変数への値の書き戻し）が中断されることなく実行されます。</li>
             <li> 実行がスレッド 2 に戻ります。</li>
-            <li> スレッド 2 において、JVM はステップ 1 で取得した値をインクリメントし、その結果を <code>counter</code> 変数に書き込みます。</li>
+            <li> スレッド 2 で、JVM はステップ 1 で取得した値をインクリメントし、その結果を <code>counter</code> 変数に書き込みます。</li>
             </list>
             </def>
     </deflist>
 
-## データ構造のテストの記述 {id="write-a-test-for-a-data-structure"}
+## データ構造のテストを作成する {id="write-a-test-for-a-data-structure"}
 
-基本的な並行テストに加えて、Lincheck は並行データ構造をテストするための[宣言的アプローチ (declarative approach)](lincheck-how-to-test-data-structures.md) をサポートしています。
+基本的な並行テストに加え、Lincheck は並行データ構造をテストするための[宣言的アプローチ](lincheck-how-to-test-data-structures.md)をサポートしています。
 
-Lincheck でデータ構造をテストするには、構造の並行メソッドとテスト関数を宣言するだけです。Lincheck はランダムな並行シナリオを生成し、指定されたテスト戦略を使用してそれらを実行し、エラーレポートを提供します。
+Lincheck でデータ構造をテストするには、その構造の並行メソッドとテスト関数を宣言するだけです。Lincheck がランダムな並行シナリオを生成・実行し、エラーレポートを提供します。
 
-このセクションでは、単純なカウンタをテストします：
+このセクションでは、シンプルなカウンタをテストします:
 
 1. `src/test` ディレクトリに `CounterStructureTest.kt` ファイルを作成します。
-2. `lincheck.datastructures` および `kotlin.test` ライブラリをインポートします：
+2. `lincheck.datastructures` および `kotlin.test` ライブラリをインポートします:
 
-    ```kotlin
-    import org.jetbrains.lincheck.datastructures.*
-    import kotlin.test.*
-    ```
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="3,5-6" }
 
-3. `Counter` 構造を作成します：
+3. `Counter` 構造を作成します:
 
-    ```kotlin
-    class Counter {
-        @Volatile
-        private var value = 0
-    
-        fun inc(): Int = ++value
-        fun get() = value
-    }
-    ```
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="Counter" }
    
-4. `CounterStructureTest` クラスを作成します。構造の初期状態を設定し、構造の並行操作に `@Operation` アノテーションを付けます：
+4. `CounterStructureTest` クラスを作成します。データ構造の初期状態を設定し、構造の並行操作に `@Operation` アノテーションを付加します:
 
-    ```kotlin
-    class CounterStructureTest {
-        // 初期状態
-        private val c = Counter()
-    
-        // 並行操作
-        @Operation
-        fun inc() = c.inc()
-    
-        @Operation
-        fun get() = c.get()
-    }
-    ```
-   
-5. `CounterTest` クラスで、`ModelCheckingOptions()` を使用してテスト関数を宣言します：
-    
-    ```kotlin
-    @Test
-    fun stressTest() = ModelCheckingOptions().check(this::class)
-    ```
-   
-    > モデル検査の仕組みについては、[テスト戦略](lincheck-testing-strategies.md#model-checking)の記事で詳しく学んでください。
-    > 
-    {style=”tip”}
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="15-22,37" }
 
-6. テストを実行します。Lincheck は、並行シナリオと、不正な動作につながった特定のスレッド・インターリービングを含むエラーレポートを生成します：
-    
+5. `CounterStructureTest` クラスで、`Lincheck.runConcurrentTest()` を呼び出すテスト関数を宣言します。
+
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="CounterStructureTest.test" }
+
+6. テストを実行します。Lincheck が誤った振る舞いを検出した場合、バグを露呈させた並行シナリオを報告します。
+
     ```text
     | ------------------- |
     | Thread 1 | Thread 2 |
@@ -212,21 +174,6 @@ Lincheck でデータ構造をテストするには、構造の並行メソッ�
     | ------------------- |
     ```
 
-    ```text
-    | ------------------------ |
-    | Thread 1 |   Thread 2    |
-    | ------------------------ |
-    |          | inc(): 1      |
-    |          |   c.inc(): 1  |
-    |          |     value ➜ 0 |
-    |          |     switch    |
-    | inc(): 1 |               |
-    |          |     value = 1 |
-    |          |     value ➜ 1 |
-    |          |   result: 1   |
-    | ------------------------ |
-    ```
-
 ## 次のステップ {id="what-s-next"}
 
-Lincheck での[並行データ構造をテストするための宣言的アプローチ (declarative approach)](lincheck-how-to-test-data-structures.md) について詳細を学習してください。
+Lincheck における[並行データ構造テストへの宣言的アプローチ](lincheck-how-to-test-data-structures.md)について学びましょう。

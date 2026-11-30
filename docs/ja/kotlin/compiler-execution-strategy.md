@@ -1,45 +1,44 @@
 [//]: # (title: コンパイラー実行戦略)
 
-_Kotlinコンパイラー実行戦略（Kotlin compiler execution strategy）_ は、Kotlinコンパイラーがどこで実行されるかを定義します。
-[Gradle](gradle.md)や[Maven](maven.md)などのビルドツールがこの戦略を設定します。
+_Kotlinコンパイラー実行戦略_（compiler execution strategy）は、Kotlinコンパイラーがどこで実行されるかを定義します。[Gradle](gradle.md) や [Maven](maven.md) などのビルドツールがこの戦略を設定します。
 
-コンパイラー実行戦略には次の2つがあります。
+コンパイラー実行戦略には次の2つがあります：
 
-| 戦略 | Kotlinコンパイラーが実行される場所 | その他の特徴と注意事項 |
-|---|---|---|
-| [Kotlinデーモン](kotlin-daemon.md) | 独自のデーモンプロセス内 | GradleおよびMavenにおける _デフォルトかつ最速の戦略_ です。デーモンプロセスは、異なるビルドシステムプロセス間や、複数の並列コンパイル間で共有できます。 |
-| プロセス内 (In process) | ビルドツールのプロセス内 | メモリ管理の観点からは最もシンプルな戦略ですが、JVMシステムプロパティなどの状態を共有するため、同じプロセス内で実行されている他のロジックからの分離性は低くなります。 |
+| 戦略 | Kotlinコンパイラーの実行場所 | その他の特徴と注意点 |
+|-----------------------------------|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Kotlinデーモン](kotlin-daemon.md) | 独自のデーモンプロセス内 | GradleおよびMavenにおける_デフォルトかつ最速の戦略_。デーモンプロセスは、異なるビルドシステムプロセス間や複数の並列コンパイル間で共有できます。 |
+| インプロセス（In process） | ビルドツールのプロセス内 | メモリ管理の観点からは最もシンプルな戦略ですが、JVMシステムプロパティなどの状態を共有するため、同じプロセスで実行されている他のロジックからの分離性は低くなります。 |
 
 ## Gradleでの設定 {id="configure-in-gradle"}
 
-Kotlinコンパイラーの実行戦略は、次のいずれかのプロパティを使用して定義できます。
+Kotlinコンパイラー実行戦略は、以下のプロパティのいずれかを使用して定義できます：
 
 * `kotlin.compiler.execution.strategy` Gradleプロパティ
 * `compilerExecutionStrategy` コンパイルタスクプロパティ
 
-### Gradleプロパティを使用する {id="use-the-gradle-property"}
+### Gradleプロパティの使用 {id="use-the-gradle-property"}
 
-`kotlin.compiler.execution.strategy` プロパティで指定可能な値は次のとおりです。
+`kotlin.compiler.execution.strategy` プロパティに設定可能な値は以下のとおりです：
 
 * `daemon`（デフォルト）
 * `in-process`
 
-`gradle.properties` で `kotlin.compiler.execution.strategy` プロパティを設定します。
+`gradle.properties` で `kotlin.compiler.execution.strategy` プロパティを設定します：
 
 ```none
 kotlin.compiler.execution.strategy=in-process
 ```
 
-### コンパイルタスクプロパティを使用する {id="use-the-compile-task-property"}
+### コンパイルタスクプロパティの使用 {id="use-the-compile-task-property"}
 
 `compilerExecutionStrategy` タスクプロパティは、`kotlin.compiler.execution.strategy` Gradleプロパティよりも優先されます。
 
-`compilerExecutionStrategy` タスクプロパティで指定可能な値は次のとおりです。
+`compilerExecutionStrategy` タスクプロパティに設定可能な値は以下のとおりです：
 
 * [`DAEMON`](https://kotlinlang.org/api/kotlin-gradle-plugin/kotlin-gradle-plugin-api/org.jetbrains.kotlin.gradle.tasks/-kotlin-compiler-execution-strategy/-d-a-e-m-o-n/)（デフォルト）
 * [`IN_PROCESS`](https://kotlinlang.org/api/kotlin-gradle-plugin/kotlin-gradle-plugin-api/org.jetbrains.kotlin.gradle.tasks/-kotlin-compiler-execution-strategy/-i-n_-p-r-o-c-e-s-s/)
 
-ビルドスクリプトで `compilerExecutionStrategy` タスクプロパティを設定します。
+ビルドスクリプトで `compilerExecutionStrategy` タスクプロパティを設定します：
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -64,10 +63,9 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilerExecutionStrategy
 
 // ...
 
-tasks.withType(CompileUsingKotlinDaemon)
-        .configureEach {
-            compilerExecutionStrategy = KotlinCompilerExecutionStrategy.IN_PROCESS
-        }
+tasks.withType(CompileUsingKotlinDaemon).configureEach {
+    compilerExecutionStrategy = KotlinCompilerExecutionStrategy.IN_PROCESS
+}
 ```
 
 </tab>
@@ -75,9 +73,9 @@ tasks.withType(CompileUsingKotlinDaemon)
 
 ### フォールバック戦略 {id="fallback-strategy"}
 
-Kotlinデーモンとの通信に失敗した場合、コンパイラーは「プロセス内（In process）」戦略にフォールバックします。
+Kotlinデーモンとの通信に失敗した場合、コンパイラーは「インプロセス（In process）」戦略にフォールバックします。
 
-このフォールバックが発生すると、Gradleはビルド出力に次の警告を表示します。
+このフォールバックが発生すると、Gradleはビルド出力に以下の警告を表示します：
 
 ```none
 Failed to compile with Kotlin daemon: java.lang.RuntimeException: Could not connect to Kotlin compile daemon
@@ -86,18 +84,17 @@ Using fallback strategy: Compile without Kotlin daemon
 Try ./gradlew --stop if this issue persists.
 ```
 
-サイレントなフォールバックは、大量のシステムリソースを消費したり、非決定的なビルドにつながったりする可能性があります。
-詳細については、こちらの[YouTrackの課題](https://youtrack.jetbrains.com/issue/KT-48843/Add-ability-to-disable-Kotlin-daemon-fallback-strategy)を参照してください。
+通知なしのフォールバック（サイレントフォールバック）は、大量のシステムリソースを消費したり、非決定論的なビルドにつながったりする可能性があります。詳細については、こちらの [YouTrackの課題（issue）](https://youtrack.jetbrains.com/issue/KT-48843/Add-ability-to-disable-Kotlin-daemon-fallback-strategy) を参照してください。
 
 フォールバックを防ぐには、`kotlin.daemon.useFallbackStrategy` Gradleプロパティを使用します。デフォルト値は `true` です。
 `false` に設定すると、デーモンの起動や通信に問題がある場合にビルドが失敗します。
-このプロパティを `gradle.properties` で宣言します。
+このプロパティは `gradle.properties` で宣言します：
 
 ```none
 kotlin.daemon.useFallbackStrategy=false
 ```
 
-Kotlinコンパイルタスクには `useDaemonFallbackStrategy` プロパティもあります。両方のプロパティを設定した場合、`useDaemonFallbackStrategy` プロパティが優先されます。
+Kotlinコンパイルタスクには `useDaemonFallbackStrategy` プロパティもあります。両方のプロパティを使用した場合、`useDaemonFallbackStrategy` プロパティが優先されます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -126,7 +123,7 @@ tasks.named("compileKotlin").configure {
 
 ## Mavenでの設定 {id="configure-in-maven"}
 
-デフォルトでは、MavenはKotlinデーモンのコンパイラー実行戦略を使用します。「プロセス内（in process）」戦略に切り替えるには、`pom.xml` ファイルで次のプロパティを設定します。
+デフォルトでは、MavenはKotlinデーモンのコンパイラー実行戦略を使用します。「インプロセス（in process）」戦略に切り替えるには、`pom.xml` ファイルで次のプロパティを設定します：
 
 ```xml
 <properties>

@@ -1,34 +1,36 @@
-[//]: # (title: SwiftパッケージをKMPモジュールの依存関係として追加する)
+[//]: # (title: KMPモジュールへの依存関係としてSwiftパッケージを追加する)
 <primary-label ref="alpha"/>
 
 <tldr>
-   <p>Swift Package Manager (SwiftPM) は CocoaPods と同じ役割を果たします。これにより、iOS アプリのネイティブ iOS 依存関係を透過的にオーケストレート（管理）できます。</p>
-   <p>ここでは、KMP プロジェクトで SwiftPM 依存関係をセットアップする方法と、必要に応じて KMP のセットアップを CocoaPods から SwiftPM へ移行する方法について説明します。</p>
+   <p>Swift Package Manager（SwiftPM）はCocoaPodsと同様の役割を果たします。
+   iOSアプリのネイティブiOS依存関係を意識することなく統合・管理できます。</p>
+   <p>ここでは、KMPプロジェクトにSwiftPM依存関係を設定する方法と、
+   必要に応じてKMPの構成をCocoaPodsからSwiftPMへ移行する方法を説明します。</p>
 </tldr>
 
-> この機能は [Alpha](https://kotlinlang.org/docs/components-stability.html#stability-levels-explained) です。
-> 発生した問題やフィードバックは、専用の Kotlin Slack チャンネル [#kmp-swift-package-manager](https://kotlinlang.slack.com/archives/C09TW68099C) で共有してください。
+> この機能は[アルファ版（Alpha）](https://kotlinlang.org/docs/components-stability.html#stability-levels-explained)です。
+> 問題やフィードバックがありましたら、専用のKotlin Slackチャンネル（[#kmp-swift-package-manager](https://kotlinlang.slack.com/archives/C09TW68099C)）で共有してください。
 >
 {style="note"}
 
-SwiftPM インポート統合を備えた Kotlin Gradle プラグインを使用すると、Apple ターゲットに対して宣言された SwiftPM 依存関係を使用して、Objective-C および Swift コードから Objective-C API をインポートできます。
+SwiftPMインポート連携機能を備えたKotlin Gradleプラグインを使用すると、Appleターゲット向けに宣言されたSwiftPM依存関係を利用して、Objective-CおよびSwiftコードからObjective-C APIをインポートできます。
 
-推移的依存関係（SwiftPM インポートを使用するプロジェクトに依存するプロジェクト）の場合、Kotlin Gradle プラグインは SwiftPM 依存関係から必要なマシンコードを自動的に提供します。
-例えば、Kotlin/Native テストの実行やフレームワークのリンク時に、追加の設定を行う必要はありません。
+推移的依存関係（SwiftPMインポートを使用しているプロジェクトに依存するプロジェクト）に対しては、Kotlin GradleプラグインがSwiftPM依存関係から必要なマシンコードを自動的に提供します。
+例えば、Kotlin/Nativeテストの実行時やフレームワークのリンク時などに追加の設定を行う必要はありません。
 
-> SwiftPM インポートを使用する KMP モジュール自体を Swift パッケージとして [エクスポート](multiplatform-spm-export.md) することは、まだサポートされておらず、動作しない可能性があります。
-> 詳細については、こちらの [YouTrack イシュー](https://youtrack.jetbrains.com/issue/KT-84420) を参照し、あなたのユースケースについてお知らせください。
+> SwiftPMインポートを使用しているKMPモジュール自体をSwiftパッケージとして[エクスポート](multiplatform-spm-export.md)することは現時点ではサポートされておらず、正常に動作しない可能性があります。
+> 詳細についてはこちらの[YouTrack課題](https://youtrack.jetbrains.com/issue/KT-84420)を確認し、ユースケースをお知らせください。
 >
 {style="note"}
 
-プロジェクトを構成するには：
+プロジェクトを設定する手順：
 
 1. [開発環境のセットアップ](#set-the-kotlin-multiplatform-gradle-plugin-version)
-2. [KMP モジュールでの SwiftPM 依存関係の追加と使用](#add-and-use-swiftpm-dependencies)
+2. [KMPモジュールへのSwiftPM依存関係の追加と使用](#add-and-use-swiftpm-dependencies)
 
-## Kotlin Multiplatform Gradle プラグインのバージョン設定 {id="set-the-kotlin-multiplatform-gradle-plugin-version"}
+## Kotlin Multiplatform Gradleプラグインのバージョンを設定する {#set-the-kotlin-multiplatform-gradle-plugin-version}
 
-SwiftPM インポート機能を試すには、Kotlin Multiplatform Gradle プラグインの **%kotlinEapVersion%** バージョンを使用していることを確認してください。
+SwiftPMインポート機能を試すには、Kotlin Multiplatform Gradleプラグインのバージョン **%kotlinEapVersion%** を使用していることを確認してください。
 `gradle/libs.versions.toml` ファイルの例：
 
 ```toml
@@ -39,20 +41,19 @@ kotlin = "%kotlinEapVersion%"
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 ```
 
-## SwiftPM 依存関係の追加と使用 {id="add-and-use-swiftpm-dependencies"}
+## SwiftPM依存関係の追加と使用 {#add-and-use-swiftpm-dependencies}
 
-> 動作する例については、サンプルプロジェクトを参照してください。
-> `master` ブランチでは各プロジェクトは CocoaPods を使用してセットアップされていますが、`spm_import` ブランチでは SwiftPM を使用しています。
+> 実際の動作例については、以下のサンプルプロジェクトを参照してください。
 > 
-> * [SwiftUI と Firebase のサンプルアプリ](https://github.com/Kotlin/kmp-with-cocoapods-firebase-sample/tree/spm_import)
-> * [Compose Multiplatform iOS サンプルアプリ](https://github.com/Kotlin/kmp-with-cocoapods-compose-sample/tree/spm_import)
+> * [SwiftUIとFirebaseのサンプルアプリ](https://github.com/Kotlin/kmp-with-swiftpm-firebase-sample): `master` ブランチはSwiftPMを使用、`cocoapods` ブランチはCocoaPodsを使用。
+> * [Compose Multiplatform iOSサンプルアプリ](https://github.com/Kotlin/kmp-with-cocoapods-compose-sample/tree/spm_import): `master` ブランチはCocoaPodsを使用、`spm_import` ブランチはSwiftPMを使用。
 >
 {type="tip"}
 
-### ビルドの構成 {id="configure-the-build"}
+### ビルドの設定 {id="configure-the-build"}
 
-特定の SwiftPM 依存関係は、Apple ターゲットが宣言されている `build.gradle.kts` ファイルの `swiftPMDependencies {}` ブロックに追加できます。
-例えば、Firebase の場合は以下のようになります。
+特定のSwiftPM依存関係は、Appleターゲットが宣言されている `build.gradle.kts` ファイル内の `swiftPMDependencies {}` ブロックに追加できます。
+例えば、Firebaseの場合は次のようになります。
 
 ```kotlin
 kotlin {
@@ -60,15 +61,14 @@ kotlin {
     iosSimulatorArm64()
 
     swiftPMDependencies {
-        // FirebaseAnalytics を Kotlin コードにインポートする
+        // FirebaseAnalyticsをKotlinコードにインポート
         swiftPackage(
             url = url("https://github.com/firebase/firebase-ios-sdk.git"),
             version = from("12.5.0"),
             products = listOf(product("FirebaseAnalytics")),
         )
-        // swift-protobuf は Firebase の推移的依存関係であるため、
-        // 特定のバージョンを使用したい場合にのみ
-        // 含める必要があります
+        // swift-protobufはFirebaseの推移的依存関係であるため、
+        // 特定のバージョンを使用したい場合にのみ含める必要があります
         swiftPackage(
             url = url("https://github.com/apple/swift-protobuf.git"),
             version = exact("1.32.0"),
@@ -78,23 +78,23 @@ kotlin {
 }
 ```
 
-SwiftPM 統合は Clang モジュールのインポートに基づいています。
-デフォルトでは、インポートメカニズムは指定された Swift パッケージ内の Clang モジュールを自動的に検出し、利用可能なすべてのモジュールを Kotlin コードからアクセス可能にします。これは Swift や Objective-C における API の可視性の仕組みに似ています。
+SwiftPM連携はClangモジュールのインポートに基づいています。
+デフォルトでは、インポートメカニズムは指定されたSwiftパッケージ内のClangモジュールを自動的に検出し、利用可能なすべてのモジュールをKotlinコードからアクセスできるようにします。これはSwiftやObjective-CにおけるAPIの可視性の仕組みと似ています。
 <!-- TODO link to where it is explained? -->
 
-デフォルトの動作と自動的なモジュール検出を無効にするには、`discoverClangModulesImplicitly` を `false` に設定します。
-モジュール検出が無効な場合、SwiftPM インポートはプロダクト名を Clang モジュール名として使用します。
+デフォルトの挙動およびモジュールの自動検出を無効にするには、`discoverClangModulesImplicitly` を `false` に設定します。
+モジュール検出が無効になっている場合、SwiftPMインポートはプロダクト名をClangモジュール名として使用します。
 
-プロダクト名と異なる名前の Clang モジュールをインポートするには、`importedClangModules` パラメーターを使用します。例：
+プロダクト名と異なる名前を持つClangモジュールをインポートするには、`importedClangModules` パラメーターを使用します。例：
 
 ```kotlin
 kotlin {
     swiftPMDependencies {
-        // 'discoverClangModulesImplicitly' が 'true' に設定されている場合、
-        // 以下の 'importedClangModules' パラメーターは無視されます
+        // 'discoverClangModulesImplicitly'が'true'に設定されている場合、
+        // 以下の'importedClangModules'パラメーターは無視されます
         discoverClangModulesImplicitly = false
 
-        // インポートされるパッケージ、そのプロダクト、および Clang モジュール
+        // インポートされるパッケージ、そのプロダクト、およびClangモジュール
         swiftPackage(
             url = url("https://github.com/firebase/firebase-ios-sdk.git"),
             version = from("12.5.0"),
@@ -104,8 +104,8 @@ kotlin {
             ),
             importedClangModules = listOf(
                 "FirebaseAnalytics", 
-                // FirebaseFirestore の Objective-C API は
-                // 'FirebaseFirestoreInternal' Clang モジュールにあります
+                // FirebaseFirestoreのObjective-C APIは
+                // 'FirebaseFirestoreInternal' Clangモジュール内に配置されています
                 "FirebaseFirestoreInternal"
             ),
         )
@@ -115,13 +115,13 @@ kotlin {
 
 ### プラットフォーム制約の設定 {id="set-platform-constraints"}
 
-一部の SwiftPM 依存関係は、ビルドスクリプト内のすべてのターゲットに対してコンパイルできなかったり、有効な API を提供できなかったりする場合があります。
-例えば、Google Maps SDK は現在 iOS ターゲットのみをサポートしています。
+一部のSwiftPM依存関係は、ビルドスクリプト内のすべてのターゲット向けにコンパイルできなかったり、有効なAPIを提供できなかったりする場合があります。
+例えば、Google Maps SDKは現在iOSターゲットのみをサポートしています。
 
-プロジェクトが iOS のみをターゲットとしている場合は、プラットフォームを明示的に宣言する必要はありません。
-しかし、macOS などの別のターゲットを追加した場合は、各依存関係に対してプラットフォーム制約を指定する必要があります。
+プロジェクトがiOSのみをターゲットにしている場合、プラットフォームを明示的に宣言する必要はありません。
+ただし、別のターゲット（macOSなど）を追加した場合は、依存関係ごとにプラットフォーム制約を指定する必要があります。
 
-依存関係が関連するコンパイルにのみ適用されるようにするには、`product` 指定の `platforms` パラメーターで正しいターゲットを指定します。
+関連するコンパイルに対してのみ依存関係が適用されるようにするには、`product` 仕様の `platforms` パラメーターで正しいターゲットを指定します。
 
 ```kotlin
 kotlin {
@@ -138,7 +138,7 @@ kotlin {
                     "GoogleMaps", 
                     platforms = setOf(
                         // `GoogleMaps` パッケージは
-                        // iOS のコンパイルに対してのみ可視になります
+                        // iOSのコンパイルからのみ参照可能になります
                         iOS()
                     )
                 )
@@ -148,34 +148,35 @@ kotlin {
 }
 ```
 
-### SwiftPM 統合タスクの実行 {id="run-the-swiftpm-integration-task"}
+### SwiftPM連携タスクの実行 {id="run-the-swiftpm-integration-task"}
 
-SwiftPM インポートツールは、現在の SwiftPM 依存関係のリストを追跡するための中間パッケージを生成します。
-プロジェクトに初めて SwiftPM 依存関係を追加するときは、生成されたパッケージを Xcode プロジェクトにリンクする必要があります。
+SwiftPMインポートのツールは、現在のSwiftPM依存関係のリストを追跡するための中間パッケージを生成します。
+プロジェクトに初めてSwiftPM依存関係を追加する際は、生成されたパッケージをXcodeプロジェクトにリンクする必要があります。
 
-これを行うには、プロジェクトのディレクトリで以下のコマンドを使用して、専用の Gradle タスクを実行します。
+リンクを行うには、プロジェクトのディレクトリで以下のコマンドを実行し、専用のGradleタスクを実行します。
 
 ```shell
 XCODEPROJ_PATH='/path/to/project/iosApp/iosApp.xcodeproj' ./gradlew :kotlin-library:integrateLinkagePackage
 ```
 
-このコマンドは SwiftPM パッケージを生成し、Xcode プロジェクトに必要な変更を加えます。生成されたパッケージと更新された Xcode プロジェクトは、必ずリポジトリにコミットしてください。
+このコマンドはSwiftPMパッケージを生成し、Xcodeプロジェクトに必要な変更を加えます。
+生成されたパッケージと更新されたXcodeプロジェクトの両方を、必ずリポジトリにコミットしてください。
 
-最初の統合後は、SwiftPM 依存関係のセットやそのバージョンを変更するたびに、合成パッケージが自動的に更新されます。
+初回連携後は、SwiftPMの依存関係セットやそのバージョンを変更するたびに、このシンセティックパッケージが自動的に更新されます。
 
-### インポートされた API の使用 {id="use-imported-apis"}
+### インポートされたAPIの使用 {id="use-imported-apis"}
 
-インポートされた Objective-C API は、`swiftPMImport` プレフィックスで始まり、プロジェクトとそのグループの Gradle 名で終わる名前空間に含まれます。
+インポートされたObjective-C APIは、`swiftPMImport` プレフィックスで始まり、プロジェクトのGradle名とそのグループ名で終わる名前空間に含まれます。
 
-例えば、Kotlin ビルドスクリプトでグループ名を以下のように指定しているとします。
+例えば、Kotlinのビルドスクリプトでグループ名を次のように指定しているとします。
 
 ```kotlin
 // subproject/build.gradle.kts
 group = "groupName"
 ```
 
-ここで、`groupName` はプロジェクトの Gradle グループ名であり、`subproject` はプロジェクト名です。
-これで、そのモジュールの `iosMain` ソースセットで Firebase API をインポートできます。例：
+ここで、`groupName` はプロジェクトのGradleグループ名で、`subproject` はプロジェクト名です。
+これで、そのモジュールの `iosMain` ソースセットでFirebase APIをインポートできるようになります。例：
 
 ```kotlin
 // subproject/src/iosMain/kotlin/useFirebaseAnalytics.kt
@@ -185,37 +186,41 @@ import swiftPMImport.groupName.subproject.FIRApp
 
 ## 生成される `Package.resolved` ファイル {id="generated-package-resolved-files"}
 
-Swift パッケージに依存するビルドをより安定させるために、SwiftPM インポートツールは `Package.resolved` ファイルによるロックメカニズムを導入しています。これらは初回のパッケージ解決中に、各サブプロジェクトに対して生成されます。
+Swiftパッケージに依存するビルドをより安定させるため、SwiftPMインポートツールは `Package.resolved` ファイルを用いたロック機構を導入しています。これらは初回のパッケージ解決時に各サブプロジェクト向けに生成されます。
 
-デフォルトでは、これらのファイルは単一の `Package.resolved` ファイルにマージされ、`.swiftpm-locks/default/swiftImport` ディレクトリ内の合成パッケージ内に配置されます。この共有ロックファイルはプロジェクトのビルドに使用され、すべてのサブプロジェクトが同じバージョンの Swift パッケージを使用することを保証します。サブプロジェクトをグループ化したり、同期から除外したりすることで、[ロックファイルのマージ動作をカスタマイズ](#customize-aggregation-of-swift-package-versions)できます。
+デフォルトでは、これらのファイルは `.swiftpm-locks/default/swiftImport` ディレクトリ内のシンセティックパッケージ内に配置された単一の `Package.resolved` ファイルにマージされます。
+この共有ロックファイルがプロジェクトのビルドに使用されることで、すべてのサブプロジェクトが同一バージョンのSwiftパッケージを使用するようになります。
+[サブプロジェクトのグループ化や同期からの除外](#customize-aggregation-of-swift-package-versions)によって、ロックファイルのマージ動作をカスタマイズすることも可能です。
 
-すべてのビルドで同じ依存関係が使用されるように、ロックファイルをリポジトリにコミットする必要があります。ファイル管理を簡素化するために、`.swiftpm-locks` ディレクトリ全体をリポジトリにコミットすることもできます。依存関係の同期に不可欠なのは `Package.resolved` ファイルだけですが、ディレクトリ全体を保持することで最初のビルド時の解決プロセスを高速化できます。
+すべてのビルドで同一の依存関係が使用されるようにするため、ロックファイルはリポジトリにコミットする必要があります。
+ファイル管理を簡潔にするため、`.swiftpm-locks` ディレクトリ全体をリポジトリにコミットできます。
+依存関係の同期に不可欠なのは `Package.resolved` ファイルのみですが、ディレクトリ全体が存在することで初回ビルド時の解決処理を高速化できます。
 
-ロックファイルは、ビルドスクリプトで SwiftPM 依存関係のセットやバージョンを変更すると自動的に更新されます。
-また、[手動でロックファイルの更新を強制する](#force-an-update-of-the-lock-file)こともできます。
+ビルドスクリプト内のSwiftPM依存関係のセットやバージョンを変更すると、ロックファイルは自動的に更新されます。
+また、[ロックファイルの更新を手動で強制](#force-an-update-of-the-lock-file)することも可能です。
 
-### Swift パッケージバージョンの集約設定のカスタマイズ {id="customize-aggregation-of-swift-package-versions"}
+### Swiftパッケージバージョンの集約のカスタマイズ {#customize-aggregation-of-swift-package-versions}
 
-すべてのサブプロジェクトに `default` グループを使用する代わりに、カスタムグループを定義して、グループごとに個別の `Package.resolved` ロックファイルを生成できます。
+すべてのサブプロジェクトに `default` グループを使用する代わりに、カスタムグループを定義してグループごとに個別の `Package.resolved` ロックファイルを生成できます。
 
-マージの挙動は、`swiftDependencies {}` ブロックの `packageResolvedSynchronization` オプションで制御されます。
+マージの動作は、`swiftDependencies {}` ブロック内の `packageResolvedSynchronization` オプションで制御します。
 
 ```kotlin
 kotlin {
     swiftDependencies {
         // `packageResolvedSynchronization` に値が設定されていない場合、
-        // サブプロジェクトには以下のように設定された場合と同様に
-        // デフォルトのグループ識別子が割り当てられます：
+        // サブプロジェクトには以下のように設定されたものとして
+        // デフォルトのグループ識別子が割り当てられます。
         // packageResolvedSynchronization = identifier("default")
     }
 }
 ```
 
-マージの挙動をカスタマイズするには、各サブプロジェクトにデフォルト以外のグループ識別子を割り当てます。
-以下の例では、サブプロジェクト `one` と `two` は同じ `custom` パッケージバージョンのセットを使用し、サブプロジェクト `three` はデフォルトのセットを使用します。
+マージ動作をカスタマイズするには、各サブプロジェクトにデフォルト以外のグループ識別子を割り当てます。
+以下の例では、サブプロジェクト `one` と `two` が同一の `custom` パッケージバージョンセットを使用し、サブプロジェクト `three` はデフォルトのセットを使用します。
 
 <Tabs>
-<TabItem title="サブプロジェクト &quot;one&quot;">
+<TabItem title="Subproject &quot;one&quot;">
 
 ```kotlin
 // one/build.gradle.kts
@@ -229,7 +234,7 @@ kotlin {
 ```
 </TabItem>
 
-<TabItem title="サブプロジェクト &quot;two&quot;">
+<TabItem title="Subproject &quot;two&quot;">
 
 ```kotlin
 // two/build.gradle.kts
@@ -244,14 +249,14 @@ kotlin {
 
 </TabItem>
 
-<TabItem title="サブプロジェクト &quot;three&quot;">
+<TabItem title="Subproject &quot;three&quot;">
 
 ```kotlin
 // three/build.gradle.kts
 
 kotlin {
     swiftDependencies {
-        // 以下が設定されている場合と同様に、デフォルトの識別子が使用されます：
+        // デフォルトの識別子が使用されます（以下のように設定された場合と同様）：
         // packageResolvedSynchronization = identifier("default")
         ...
     }
@@ -267,35 +272,35 @@ kotlin {
 ```kotlin
 kotlin {
     swiftDependencies { 
-        // このサブプロジェクトの Package.resolved ファイルは
+        // このサブプロジェクトのPackage.resolvedファイルは
         // 他のファイルとマージされません
         packageResolvedSynchronization = noSynchronization()
     }
 }
 ```
 
-同期が無効化されたサブプロジェクトは、独自の `Package.resolved` ロックファイルを保持し、それはサブプロジェクトディレクトリ内の `build.gradle.kts` ファイルの隣に配置されます。
+同期が無効化されたサブプロジェクトには、それぞれの `Package.resolved` ロックファイルが生成され、サブプロジェクトディレクトリ内の `build.gradle.kts` ファイルの隣に配置されます。
 
-デフォルトの同期の場合と同様に、カスタマイズされたサブプロジェクトのすべての `Package.resolved` ファイルをリポジトリにコミットする必要があります。
+デフォルトの同期と同様に、カスタマイズされたサブプロジェクトのすべての `Package.resolved` ファイルもリポジトリにコミットする必要があります。
 
-### ロックファイルの手動更新 {id="force-an-update-of-the-lock-file"}
+### ロックファイルの更新を強制する {#force-an-update-of-the-lock-file}
 
-ロックファイルを手動で強制的に更新したい場合は：
+手動でロックファイルの更新を強制したい場合：
 
-1. ロックファイルを更新する必要があるすべてのサブプロジェクトの `build` ディレクトリを削除します。
+1. ロックファイルを更新したいすべてのサブプロジェクトの `build` ディレクトリを削除します。
 2. 既存の `Package.resolved` ファイルを削除します。
    * 特定の同期設定がないサブプロジェクトの場合は、`.swiftpm-locks/default/` ディレクトリを削除します。
    * [カスタム同期グループ](#customize-aggregation-of-swift-package-versions)を持つサブプロジェクトの場合は、`.swiftpm-locks/<group-name>/` ディレクトリを探して削除します。
    * `noSynchronization()` が設定されているサブプロジェクトの場合は、サブプロジェクトディレクトリ内の `Package.resolved` ファイルを探して削除します。
-3. 依存関係解決タスクを再度実行します： `./gradlew :yourModuleName:fetchSyntheticImportProjectPackages`。
+3. 依存関係解決タスクを再度実行します：`./gradlew :yourModuleName:fetchSyntheticImportProjectPackages`
 
-## 追加のインポートオプション {id="additional-import-options"}
+## その他のインポートオプション {id="additional-import-options"}
 
-### ローカル Swift パッケージのインポート {id="importing-local-swift-packages"}
+### ローカルSwiftパッケージのインポート {id="importing-local-swift-packages"}
 
-SwiftPM インポートメカニズムでは、ローカルファイルシステムからの Swift パッケージのインポートも可能です。
+SwiftPMインポートメカニズムでは、ローカルファイルシステムからSwiftパッケージをインポートすることも可能です。
 
-`/path/to/ExamplePackage` ディレクトリに配置された、以下のマニフェストを持つ Swift パッケージを考えてみましょう。
+`/path/to/ExamplePackage` ディレクトリに以下のマニフェストを持つSwiftパッケージがあるとします。
 
 ```swift
 // /path/to/ExamplePackage/Package.swift
@@ -309,14 +314,14 @@ let package = Package(
     .package(url: "https://github.com/grpc/grpc-swift.git", exact: "1.27.0",),
   ],
   targets: [
-    // このターゲットは @objc API を持つ Swift または Objective-C で実装可能です
+    // このターゲットはSwift（@objc API付き）またはObjective-Cで実装できます
     .target(name: "ExamplePackage", dependencies: [.product(name: "GRPC", package: "grpc-swift")]),
   ]
 )
 ```
 {collapsible="true" collapsed-title-line-number="3"}
 
-これを Kotlin ビルドスクリプトにインポートするには、`localSwiftPackage` API を使用します。
+これをKotlinのビルドスクリプトにインポートするには、`localSwiftPackage` APIを使用します。
 
 ```kotlin
 // <projectDir>/shared/build.gradle.kts
@@ -330,22 +335,22 @@ kotlin {
 }
 ```
 
-Gradle ファイルを同期して SwiftPM インポートを実行し、インポートされた API を Kotlin コードで使用します。
+Gradleファイルを同期してSwiftPMインポートを実行し、インポートされたAPIをKotlinコードで使用します。
 
 ```kotlin
 // /path/to/shared/src/appleMain/kotlin/useExamplePackage.kt
 
 @OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 fun useExamplePackage() {
-    // Swift パッケージが正常にインポートされている場合、
-    // IDE はクラスの正しいインポートを提案します
+    // Swiftパッケージが正常にインポートされている場合、
+    // IDEがこのクラスに対する正しいインポートを提案します
     HelloFromExamplePackage().hello()
 }
 ```
 
-### 特定のデプロイメントターゲット {id="specific-deployment-versions"}
+### デプロイバージョンの指定 {id="specific-deployment-versions"}
 
-依存関係により高い[デプロイメントバージョン（deployment version）](https://developer.apple.com/documentation/packagedescription/supportedplatform)が必要な場合は、`*MinimumDeploymentTarget` パラメーターで指定します。例えば、iOS の場合は以下のようになります。
+依存関係でより高い[デプロイバージョン（Deployment Version）](https://developer.apple.com/documentation/packagedescription/supportedplatform)が必要な場合は、`*MinimumDeploymentTarget` パラメーターで指定します。例えば、iOSの場合は次のようになります。
 
 ```kotlin
 kotlin {
@@ -355,53 +360,54 @@ kotlin {
 }
 ```
 
-### Swift パッケージの場所とバージョン {id="location-and-version-of-swift-packages"}
+### Swiftパッケージの場所とバージョン {id="location-and-version-of-swift-packages"}
 
-`Package.swift` マニフェストファイルと同様に、`swiftPackage()` 呼び出しで Swift パッケージの場所とバージョンを指定できます。それぞれに、いくつか排他的なオプションがあります。
+`Package.swift` マニフェストファイルと同様に、`swiftPackage()` 呼び出しでSwiftパッケージの場所とバージョンを指定できます。
+それぞれ排他的な複数の指定方法が用意されています。
 
-場所を設定するには、URL または [SwiftPM レジストリ ID](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/usingswiftpackageregistry) を使用できます。
+場所を設定するには、URLまたは[SwiftPMレジストリID](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/usingswiftpackageregistry)を使用できます。
 
 ```kotlin
 swiftPackage(
-    // オプション 1: URL 文字列
-    // パッケージの Git リポジトリを指します
+    // 選択肢1: URL文字列
+    // パッケージのGitリポジトリを指します
     url = url("https://github.com/firebase/firebase-ios-sdk.git")
 
-    // オプション 2: Swift パッケージレジストリ ID
-    // 上記リンクのパッケージレジストリの使用に関する Apple のドキュメントを参照してください  
+    // 選択肢2: Swift Package Registry ID
+    // 上記リンク先のAppleのパッケージレジストリ利用に関するドキュメントを参照してください
     repository = id("...")
 )
 ```
 
-バージョンを指定するには、以下の Gradle スタイルおよび Git スタイルのバージョン指定を使用します。
+バージョンを指定するには、以下のGradle形式およびGit形式のバージョン指定を使用します。
 
 ```kotlin
 swiftPackage(
-    // Gradle の 'require' バージョン制約と同様に、
-    // 指定されたバージョンから開始します
+    // Gradleの 'require' バージョン制約と同様で、
+    // 指定されたバージョン以降に対応します
     version = from("1.0")
 
-    // Gradle の 'strict' バージョン制約と同様に、
-    // 指定されたバージョンと正確に一致させます
+    // Gradleの 'strict' バージョン制約と同様で、
+    // 指定されたバージョンに正確に一致します
     version = exact("2.0")
 
-    // Git 特有のバージョン指定で、
-    // 指定されたブランチまたはリビジョンに一致させます
+    // Git固有のバージョン指定で、
+    // 指定されたブランチまたはリビジョンに一致します
     version = branch("master")
     // または
     version = revision("e74b07278b926c9ec6f9643455ea00d1ce04a021")
 )
 ```
 
-## 動的な Kotlin/Native フレームワークに関する既知の制限 {id="known-limitations-with-dynamic-kotlin-native-frameworks"}
+## ダイナミックKotlin/Nativeフレームワークにおける既知の制限事項 {id="known-limitations-with-dynamic-kotlin-native-frameworks"}
 
-現在、SwiftPM インポート統合は、動的な Kotlin/Native フレームワークを生成する際に発生する可能性のあるすべてのエッジケースをサポートしているわけではありません。Xcode でのビルド中に問題が発生したり、実行時に警告が表示されたりすることがあります。例：
+現在、SwiftPMインポート連携は、ダイナミックKotlin/Nativeフレームワークの生成時に発生し得るすべてのエッジケースをサポートしているわけではありません。Xcodeでのビルド時に問題が発生したり、実行時に警告が表示されたりすることがあります。例：
 
 * `Undefined symbols for architecture ...: "...", referenced from: ld: symbol(s) not found ...`
 * `dyld: Symbol not found: ...`
 * `objc[...]: Class _Foo is implemented in both /path/to/Shared and /path/to/Bar. This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.`
 
-これらの問題の一般的な解決策は、`isStatic` プロパティを `true` に設定してフレームワークのリンクモードを変更することです。
+これらの問題に対する一般的な対処法は、`isStatic` プロパティを `true` に設定してフレームワークのリンケージモードを変更することです。
 
 ```kotlin
 // shared/build.gradle.kts
@@ -420,8 +426,8 @@ kotlin {
 }
 ```
 
-これらの問題のいずれかに遭遇した場合、`isStatic=false` を維持する必要がある場合、またはこのプロパティを変更してもビルドの失敗が解決しなかった場合は、Slack チャンネルでお知らせください。[招待](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)を取得して、[#kmp-swift-package-manager](https://kotlinlang.slack.com/archives/C09TW68099C) に参加してください。
+これらの問題が発生した場合で、`isStatic=false` を維持する必要がある場合や、このプロパティを変更してもビルドエラーが解決しない場合は、Slackチャンネルでお知らせください。[招待](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)を取得して、[#kmp-swift-package-manager](https://kotlinlang.slack.com/archives/C09TW68099C) にご参加ください。
 
 ## 次のステップ {id="what-s-next"}
 
-[KMP プロジェクトで CocoaPods から SwiftPM 依存関係に切り替える方法](multiplatform-cocoapods-spm-migration.md)について詳細を学びましょう。
+[KMPプロジェクトにおけるCocoaPodsからSwiftPM依存関係への移行](multiplatform-cocoapods-spm-migration.md)の詳細を確認してください。

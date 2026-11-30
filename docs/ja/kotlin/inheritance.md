@@ -1,27 +1,28 @@
 [//]: # (title: 継承)
 
-> クラスによる継承階層を作成する前に、[抽象クラス](classes.md#abstract-classes) または [インターフェース](interfaces.md) の使用を検討してください。 
-> 抽象クラスやインターフェースからはデフォルトで継承できます。これらは、他のクラスがそのメンバーを継承して実装できるように設計されています。
+> クラスを用いた継承階層を作成する前に、[抽象クラス](classes.md#abstract-classes) または [インターフェース](interfaces.md) の使用を検討してください。 
+> 抽象クラスやインターフェースはデフォルトで継承可能です。これらは、他のクラスがそのメンバーを継承し、実装できるように設計されています。
 >
 {style="tip"}
 
-Kotlin のすべてのクラスには、共通のスーパークラス `Any` があります。これは、スーパータイプが宣言されていないクラスのデフォルトのスーパークラスです。
+Kotlin のすべてのクラスには共通のスーパークラス `Any` があり、スーパークラスが宣言されていないクラスのデフォルトのスーパークラスとなります。
 
 ```kotlin
-class Example // 暗黙的に Any を継承する
+class Example // 暗黙的に Any を継承
 ```
 
-`Any` には `equals()`、`hashCode()`、`toString()` の3つのメソッドがあります。そのため、これらのメソッドはすべての Kotlin クラスで定義されています。
+`Any` は `equals()`、`hashCode()`、`toString()` の3つのメソッドを持ちます。したがって、これらのメソッドはすべての Kotlin クラスに定義されています。
 
-デフォルトでは、Kotlin のクラスは final であり、継承することはできません。クラスを継承可能にするには、`open` キーワードを付けます。
+デフォルトでは、Kotlin のクラスは final であり、継承できません。クラスを継承可能にするには、`open` キーワードを付与します。
 
 ```kotlin
-open class Base // クラスは継承のために open になっている
+open class Base // 継承のために open にされたクラス
+
 ```
 
-[詳細については、open キーワードを参照してください](#open-keyword)。
+[詳細については、`open` キーワードを参照してください](#open-keyword)。
 
-明示的なスーパータイプを宣言するには、クラスヘッダーのコロンの後にその型を記述します。
+明示的なスーパークラス（スーパータイプ）を宣言するには、クラスヘッダーでコロンの後にその型を記述します。
 
 ```kotlin
 open class Base(p: Int)
@@ -29,9 +30,9 @@ open class Base(p: Int)
 class Derived(p: Int) : Base(p)
 ```
 
-派生クラスにプライマリコンストラクタがある場合、ベースクラスはそのプライマリコンストラクタ内で、そのパラメータに従って初期化されることができます（そして初期化されなければなりません）。
+派生クラスにプライマリコンストラクタがある場合、基底クラスはそのプライマリコンストラクタのパラメータに従って初期化できます（かつ初期化しなければなりません）。
 
-派生クラスにプライマリコンストラクタがない場合、各セカンダリコンストラクタは `super` キーワードを使用してベースタイプを初期化するか、初期化を行う別のコンストラクタに委譲する必要があります。この場合、異なるセカンダリコンストラクタがベースタイプの異なるコンストラクタを呼び出すことができる点に注意してください。
+派生クラスにプライマリコンストラクタがない場合、各セカンダリコンストラクタは `super` キーワードを使用して基底クラスを初期化するか、またはそれを初期化する別のコンストラクタに委任しなければなりません。この場合、異なるセカンダリコンストラクタが基底クラスの異なるコンストラクタを呼び出すことができる点に注意してください。
 
 ```kotlin
 class MyView : View {
@@ -41,15 +42,15 @@ class MyView : View {
 }
 ```
 
-## open キーワード {id="open-keyword"}
+## `open` キーワード {id="open-keyword"}
 
 Kotlin では、`open` キーワードはクラスまたはメンバー（関数やプロパティ）がサブクラスでオーバーライド可能であることを示します。
-デフォルトでは、Kotlin のクラスとそのメンバーは _final_ です。つまり、明示的に `open` とマークしない限り、継承（クラスの場合）やオーバーライド（メンバーの場合）はできません。
+デフォルトでは、Kotlin のクラスとそのメンバーは _final_ であり、明示的に `open` を付与しない限り、継承（クラスの場合）やオーバーライド（メンバーの場合）ができません。
 
 ```kotlin
-// 継承を許可するために open キーワードを付けたベースクラス
+// 継承を許可するために open キーワードを付与した基底クラス
 open class Person(
-    val name: String
+    val name: String,
 ) {
     // サブクラスでオーバーライド可能な open 関数
     open fun introduce() {
@@ -60,7 +61,7 @@ open class Person(
 // Person を継承し、introduce() 関数をオーバーライドするサブクラス
 class Student(
     name: String,
-    val school: String
+    val school: String,
 ) : Person(name) {
     override fun introduce() {
         println("Hi, I'm $name, and I study at $school.")
@@ -68,11 +69,13 @@ class Student(
 }
 ```
 
-ベースクラスのメンバーをオーバーライドした場合、そのオーバーライドしたメンバーもデフォルトで open になります。これを変更し、自クラスのサブクラスがその実装をさらにオーバーライドすることを禁止したい場合は、オーバーライドするメンバーを明示的に `final` とマークします。
+基底クラスのメンバーをオーバーライドした場合、オーバーライドしたメンバー自体もデフォルトで open になります。これを変更し、自クラスのサブクラスがその実装をオーバーライドするのを禁止したい場合は、オーバーライドするメンバーに明示的に `final` を付与できます。
 
 ```kotlin
-// 継承を許可するために open キーワードを付けたベースクラス
-open class Person(val name: String) {
+// 継承を許可するために open キーワードを付与した基底クラス
+open class Person(
+    val name: String,
+) {
     // サブクラスでオーバーライド可能な open 関数
     open fun introduce() {
         println("Hello, my name is $name.")
@@ -80,8 +83,11 @@ open class Person(val name: String) {
 }
 
 // Person を継承し、introduce() 関数をオーバーライドするサブクラス
-class Student(name: String, val school: String) : Person(name) {
-    // final キーワードにより、サブクラスでのさらなるオーバーライドを防ぐ
+class Student(
+    name: String,
+    val school: String,
+) : Person(name) {
+    // final キーワードにより、サブクラスでのさらなるオーバーライドを防止
     final override fun introduce() {
         println("Hi, I'm $name, and I study at $school.")
     }
@@ -90,7 +96,7 @@ class Student(name: String, val school: String) : Person(name) {
 
 ## メソッドのオーバーライド {id="overriding-methods"}
 
-Kotlin では、オーバーライド可能なメンバーとオーバーライド自体に明示的な修飾子が必要です。
+Kotlin では、オーバーライド可能なメンバーおよびオーバーライドに対して、明示的な修飾子が必要です。
 
 ```kotlin
 open class Shape {
@@ -103,9 +109,9 @@ class Circle() : Shape() {
 }
 ```
 
-`Circle.draw()` には `override` 修飾子が必要です。これがないと、コンパイラがエラーを出します。`Shape.fill()` のように関数に `open` 修飾子がない場合、サブクラスで同じシグネチャを持つメソッドを宣言することは、`override` を付けても付けなくても許可されません。`open` 修飾子が指定されていないクラス（final なクラス）のメンバーに `open` 修飾子を付けても、効果はありません。
+`Circle.draw()` には `override` 修飾子が必要です。これが欠けているとコンパイラはエラーを出します。`Shape.fill()` のように関数に `open` 修飾子がない場合、`override` の有無にかかわらず、サブクラスで同じシグネチャを持つメソッドを宣言することは許可されません。final クラス（`open` 修飾子のないクラス）のメンバーに `open` 修飾子を追加しても効果はありません。
 
-`override` とマークされたメンバーはそれ自体が open であるため、サブクラスでオーバーライドされる可能性があります。再オーバーライドを禁止したい場合は、`final` を使用してください。
+`override` を付与されたメンバー自体は open であるため、さらにサブクラスでオーバーライドされる可能性があります。再オーバーライドを禁止したい場合は、`final` を使用します。
 
 ```kotlin
 open class Rectangle() : Shape() {
@@ -115,7 +121,7 @@ open class Rectangle() : Shape() {
 
 ## プロパティのオーバーライド {id="overriding-properties"}
 
-プロパティのオーバーライドの仕組みは、メソッドの場合と同じように機能します。スーパークラスで宣言され、派生クラスで再宣言されるプロパティには、`override` を先頭に付ける必要があり、また互換性のある型である必要があります。各宣言されたプロパティは、初期化子を持つプロパティ、または `get` メソッドを持つプロパティによってオーバーライドできます。
+オーバーライドの仕組みは、メソッドと同様にプロパティにも適用されます。スーパークラスで宣言され、派生クラスで再宣言されるプロパティには `override` を付与する必要があり、かつ互換性のある型を持たなければなりません。宣言された各プロパティは、初期化子を持つプロパティまたは `get` メソッドを持つプロパティによってオーバーライドできます。
 
 ```kotlin
 open class Shape {
@@ -127,25 +133,25 @@ class Rectangle : Shape() {
 }
 ```
 
-`val` プロパティを `var` プロパティでオーバーライドすることもできますが、その逆はできません。これが許可されるのは、`val` プロパティが本質的に `get` メソッドを宣言しており、それを `var` としてオーバーライドすることで、派生クラスにさらに `set` メソッドが宣言されることになるからです。
+`val` プロパティを `var` プロパティでオーバーライドすることもできますが、その逆はできません。これは、`val` プロパティが本質的に `get` メソッドを宣言しているためであり、それを `var` としてオーバーライドすることで派生クラスに追加の `set` メソッドが宣言されるからです。
 
-プライマリコンストラクタのプロパティ宣言の一部として `override` キーワードを使用できることに注意してください。
+プライマリコンストラクタ内のプロパティ宣言の一部として `override` キーワードを使用できることにも注意してください。
 
 ```kotlin
 interface Shape {
     val vertexCount: Int
 }
 
-class Rectangle(override val vertexCount: Int = 4) : Shape // 常に 4 つの頂点を持つ
+class Rectangle(override val vertexCount: Int = 4) : Shape // 常に4つの頂点を持つ
 
 class Polygon : Shape {
-    override var vertexCount: Int = 0  // 後で任意の数に設定可能
+    override var vertexCount: Int = 0  // 後で任意の数値を設定可能
 }
 ```
 
 ## 派生クラスの初期化順序 {id="derived-class-initialization-order"}
 
-派生クラスの新しいインスタンスの構築中、ベースクラスの初期化が最初のステップとして行われます（ベースクラスのコンストラクタの引数の評価のみが先行します）。つまり、派生クラスの初期化ロジックが実行される前に行われます。
+派生クラスの新しいインスタンスを生成する際、基底クラスの初期化が最初のステップとして実行されます（基底クラスのコンストラクタ引数の評価のみが先行します）。つまり、基底クラスの初期化は派生クラスの初期化ロジックが実行される前に行われます。
 
 ```kotlin
 //sampleStart
@@ -176,11 +182,11 @@ fun main() {
 ```
 {kotlin-runnable="true"}
 
-これは、ベースクラスのコンストラクタが実行される際、派生クラスで宣言またはオーバーライドされたプロパティはまだ初期化されていないことを意味します。ベースクラスの初期化ロジック内でこれらのプロパティのいずれかを使用すると（直接的、またはオーバーライドされた別の `open` メンバーの実装を介して間接的に）、誤った動作や実行時エラーにつながる可能性があります。したがって、ベースクラスを設計する際には、コンストラクタ、プロパティ初期化子、または `init` ブロックで `open` メンバーを使用することを避けるべきです。
+これは、基底クラスのコンストラクタが実行される時点では、派生クラスで宣言またはオーバーライドされたプロパティがまだ初期化されていないことを意味します。基底クラスの初期化ロジックでこれらのプロパティを使用すると（直接的、またはオーバーライドされた別の `open` メンバーの実装を介した間接的であれ）、不正な動作や実行時エラーにつながる可能性があります。したがって、基底クラスを設計する際は、コンストラクタ、プロパティ初期化子、または `init` ブロックで `open` なメンバーを使用することを避けるべきです。
 
 ## スーパークラスの実装の呼び出し {id="calling-the-superclass-implementation"}
 
-派生クラスのコードは、`super` キーワードを使用して、そのスーパークラスの関数やプロパティアクセサの実装を呼び出すことができます。
+派生クラスのコードは、`super` キーワードを使用してスーパークラスの関数やプロパティアクセサの実装を呼び出すことができます。
 
 ```kotlin
 open class Rectangle {
@@ -198,7 +204,7 @@ class FilledRectangle : Rectangle() {
 }
 ```
 
-インナークラス内から外部クラスのスーパークラスにアクセスするには、外部クラス名で修飾された `super` キーワード（`super@Outer`）を使用します。
+インナークラスの内部から外部クラスのスーパークラスにアクセスするには、外部クラス名で修飾した `super` キーワード（`super@Outer`）を使用します。
 
 ```kotlin
 open class Rectangle {
@@ -216,9 +222,9 @@ class FilledRectangle: Rectangle() {
     inner class Filler {
         fun fill() { println("Filling") }
         fun drawAndFill() {
-            super@FilledRectangle.draw() // Rectangle の draw() 実装を呼び出す
+            super@FilledRectangle.draw() // Rectangle の draw() の実装を呼び出す
             fill()
-            println("Drawn a filled rectangle with color ${super@FilledRectangle.borderColor}") // Rectangle の borderColor の get() 実装を使用する
+            println("Drawn a filled rectangle with color ${super@FilledRectangle.borderColor}") // Rectangle の borderColor の get() の実装を使用する
         }
     }
 }
@@ -233,9 +239,9 @@ fun main() {
 
 ## オーバーライドの規則 {id="overriding-rules"}
 
-Kotlin では、実装の継承は次のルールによって管理されます。クラスが直近のスーパークラスから同じメンバーの複数の実装を継承する場合、そのクラスはそのメンバーをオーバーライドし、独自の実装（場合によっては継承されたものの1つを使用する）を提供しなければなりません。
+Kotlin では、実装の継承は次の規則によって規定されています。あるクラスが直近のスーパークラスから同一メンバーの複数の実装を継承した場合、そのメンバーをオーバーライドし、自身の実装を提供しなければなりません（継承した実装のいずれかを使用することも可能です）。
 
-継承された実装がどのスーパータイプのものであるかを示すには、アングルブラケット（山括弧）で囲まれたスーパータイプ名で修飾された `super`（例：`super<Base>`）を使用します。
+継承元の実装を取得するスーパータイプを指定するには、山括弧でスーパータイプ名を修飾した `super`（例: `super<Base>`）を使用します。
 
 ```kotlin
 open class Rectangle {
@@ -249,10 +255,10 @@ interface Polygon {
 class Square() : Rectangle(), Polygon {
     // コンパイラは draw() のオーバーライドを要求する:
     override fun draw() {
-        super<Rectangle>.draw() // Rectangle.draw() の呼び出し
-        super<Polygon>.draw() // Polygon.draw() の呼び出し
+        super<Rectangle>.draw() // Rectangle.draw() を呼び出す
+        super<Polygon>.draw() // Polygon.draw() を呼び出す
     }
 }
 ```
 
-`Rectangle` と `Polygon` の両方を継承することは問題ありませんが、どちらも `draw()` の実装を持っているため、曖昧さを排除するために `Square` で `draw()` をオーバーライドし、それに対して個別の実装を提供する必要があります。
+`Rectangle` と `Polygon` の両方を継承することは問題ありませんが、双方が `draw()` の実装を持っているため、曖昧さを排除するために `Square` で `draw()` をオーバーライドし、独自の実装を提供する必要があります。

@@ -2,23 +2,25 @@
 
 <primary-label ref="beta"/> 
 
-このチュートリアルでは、[WebAssembly System Interface (WASI)](https://wasi.dev/) を使用して、さまざまな WebAssembly 仮想マシンでシンプルな [Kotlin/Wasm](wasm-overview.md) アプリケーションを実行する方法を説明します。
+このチュートリアルでは、さまざまな WebAssembly 仮想マシンで [WebAssembly System Interface (WASI)](https://wasi.dev/) を使用してシンプルな [Kotlin/Wasm](wasm-overview.md) アプリケーションを実行する方法を説明します。
 
-[Node.js](https://nodejs.org/en)、[Wasmtime](https://docs.wasmtime.dev)、[Deno](https://deno.com/)、および [WasmEdge](https://wasmedge.org/) 仮想マシンで実行されるアプリケーションの例を紹介します。出力は、標準の WASI API を使用するシンプルなアプリケーションです。
+[Node.js](https://nodejs.org/en)、[Wasmtime](https://docs.wasmtime.dev)、[Deno](https://deno.com/)、および [WasmEdge](https://wasmedge.org/) 仮想マシンで実行されるアプリケーションの例が用意されています。実行結果は、標準の WASI API を使用したシンプルなアプリケーションです。
 
-現在、Kotlin/Wasm は Preview 1 としても知られる WASI 0.1 をサポートしています。WASI 0.2 のサポートは将来のリリースで計画されています。[WASI 0.2 サポートに関する最新情報については、この YouTrack イシューをフォローしてください](https://youtrack.jetbrains.com/issue/KT-64568)。 
+現在、Kotlin/Wasm は Preview 1 としても知られる WASI 0.1 をサポートしています。WASI 0.2 のサポートは将来のリリースで予定されています。
+[WASI 0.2 サポートの最新情報については、この YouTrack 課題をご確認ください](https://youtrack.jetbrains.com/issue/KT-64568)。 
 
-[`wasmWasi`](wasm-overview.md#kotlin-wasm-and-wasi) ターゲットは、[デフォルトで新しい例外処理プロポーザル (exception handling proposal) を使用します](wasm-configuration.md#exception-handling-proposal)。これにより、最新の WebAssembly ランタイムとの互換性が向上します。
+[`wasmWasi`](wasm-overview.md#kotlin-wasm-and-wasi) ターゲットは[デフォルトで新しい例外処理プロポーザル（提案）を使用しており](wasm-configuration.md#exception-handling-proposal)、最新の WebAssembly ランタイムとの優れた互換性を確保しています。
 
-> Kotlin/Wasm ツールチェーンは、Node.js タスク (`wasmWasiNode*`) および Wasmtime タスク (`wasmWasiWasmtime*`) を標準で提供しています。Deno や WasmEdge を利用するものなど、プロジェクト内のその他のタスクバリアントは、カスタムタスクとして含まれています。
+> Kotlin/Wasm ツールチェーンは、Node.js タスク（`wasmWasiNode*`）および Wasmtime タスク（`wasmWasiWasmtime*`）を標準で提供しています。
+> Deno や WasmEdge を利用するものなど、プロジェクト内のその他のタスクバリアントは、カスタムタスクとして含まれています。
 >
 {style="tip"}
 
 ## 始める前に {id="before-you-start"}
 
-1. 最新バージョンの [IntelliJ IDEA](https://www.jetbrains.com/idea/) をダウンロードしてインストールします。
+1. [IntelliJ IDEA](https://www.jetbrains.com/idea/) の最新バージョンをダウンロードしてインストールします。
 
-2. IntelliJ IDEA で **File | New | Project from Version Control** を選択して、[Kotlin/Wasm WASI テンプレートリポジトリ](https://github.com/Kotlin/kotlin-wasm-wasi-template)をクローンします。
+2. IntelliJ IDEA で **File | New | Project from Version Control** を選択し、[Kotlin/Wasm WASI テンプレートリポジトリ](https://github.com/Kotlin/kotlin-wasm-wasi-template) をクローンします。
 
    コマンドラインからクローンすることもできます：
    
@@ -28,48 +30,48 @@
 
 ## アプリケーションの実行 {id="run-the-application"}
 
-1. **View** | **Tool Windows** | **Gradle** を選択して、**Gradle** ツールウィンドウを開きます。 
+1. **View** | **Tool Windows** | **Gradle** を選択して **Gradle** ツールウィンドウを開きます。 
    
-   プロジェクトがロードされると、**Gradle** ツールウィンドウの **kotlin-wasm-wasi-example** の下に Gradle タスクが表示されます。
+   プロジェクトが読み込まれると、**Gradle** ツールウィンドウ内の **kotlin-wasm-wasi-example** の下に Gradle タスクが表示されます。
 
-   > タスクを正常にロードするには、Gradle JVM として少なくとも Java 11 が必要です。
+   > タスクが正常に読み込まれるには、Gradle JVM として少なくとも Java 11 が必要です。
    >
    {style="note"}
 
-2. **kotlin-wasm-wasi-example** | **Tasks** | **kotlin node** から、以下のいずれかの Gradle タスクを選択して実行します：
+2. **kotlin-wasm-wasi-example** | **Tasks** | **kotlin node** から、以下の Gradle タスクのいずれかを選択して実行します：
 
-   * **wasmWasiNodeDevelopmentRun**: アプリケーションを Node.js で実行します。
-   * **wasmWasiWasmtimeDevelopmentRun**: アプリケーションを Wasmtime で実行します。
-   * **wasmWasiDenoDevelopmentRun**: アプリケーションを Deno で実行します。
-   * **wasmWasiWasmEdgeDevelopmentRun**: アプリケーションを WasmEdge で実行します。
+   * Node.js でアプリケーションを実行する場合は **wasmWasiNodeDevelopmentRun**。
+   * Wasmtime でアプリケーションを実行する場合は **wasmWasiWasmtimeDevelopmentRun**。
+   * Deno でアプリケーションを実行する場合は **wasmWasiDenoDevelopmentRun**。
+   * WasmEdge でアプリケーションを実行する場合は **wasmWasiWasmEdgeDevelopmentRun**。
 
-     > Windows プラットフォームで Deno を使用する場合は、`deno.exe` がインストールされていることを確認してください。詳細については、[Deno のインストールドキュメント](https://docs.deno.com/runtime/manual/getting_started/installation)を参照してください。
+     > Windows プラットフォームで Deno を使用する場合は、`deno.exe` がインストールされていることを確認してください。詳細については、[Deno のインストールドキュメント](https://docs.deno.com/runtime/manual/getting_started/installation) を参照してください。
      >
      {style="tip"}
 
    ![Kotlin/Wasm and WASI tasks](wasm-wasi-gradle-task.png){width=600}
    
-または、`kotlin-wasm-wasi-template` ルートディレクトリのターミナルから、以下のいずれかのコマンドを実行します：
+または、ターミナルで ` kotlin-wasm-wasi-template` ルートディレクトリから以下のいずれかのコマンドを実行します：
 
-* アプリケーションを Node.js で実行する場合：
+* Node.js でアプリケーションを実行する場合：
 
   ```bash
   ./gradlew wasmWasiNodeDevelopmentRun
   ```
 
-* アプリケーションを Wasmtime で実行する場合：
+* Wasmtime でアプリケーションを実行する場合：
 
   ```bash
   ./gradlew wasmWasiWasmtimeDevelopmentRun
   ```
 
-* アプリケーションを Deno で実行する場合：
+* Deno でアプリケーションを実行する場合：
 
   ```bash
   ./gradlew wasmWasiDenoDevelopmentRun
   ```
 
-* アプリケーションを WasmEdge で実行する場合：
+* WasmEdge でアプリケーションを実行する場合：
 
   ```bash
   ./gradlew wasmWasiWasmEdgeDevelopmentRun
@@ -81,38 +83,38 @@
 
 ## アプリケーションのテスト {id="test-the-application"}
 
-また、Kotlin/Wasm アプリケーションがさまざまな仮想マシンで正しく動作するかテストすることもできます。
+Kotlin/Wasm アプリケーションがさまざまな仮想マシンで正しく動作するかテストすることもできます。
 
-Gradle ツールウィンドウの **kotlin-wasm-wasi-example** | **Tasks** | **verification** から、以下のいずれかの Gradle タスクを実行します：
+Gradle ツールウィンドウで、**kotlin-wasm-wasi-example** | **Tasks** | **verification** から以下のいずれかの Gradle タスクを実行します：
 
-* **wasmWasiNodeTest**: Node.js でアプリケーションをテストします。
-* **wasmWasiWasmtimeTest**: Wasmtime でアプリケーションをテストします。
-* **wasmWasiDenoTest**: Deno でアプリケーションをテストします。
-* **wasmWasiWasmEdgeTest**: WasmEdge でアプリケーションをテストします。
+* Node.js でアプリケーションをテストする場合は **wasmWasiNodeTest**。
+* Wasmtime でアプリケーションをテストする場合は **wasmWasiWasmtimeTest**。
+* Deno でアプリケーションをテストする場合は **wasmWasiDenoTest**。
+* WasmEdge でアプリケーションをテストする場合は **wasmWasiWasmEdgeTest**。
 
 ![Kotlin/Wasm and WASI test tasks](wasm-wasi-testing-task.png){width=600}
 
-または、`kotlin-wasm-wasi-template` ルートディレクトリのターミナルから、以下のいずれかのコマンドを実行します：
+または、ターミナルで `kotlin-wasm-wasi-template` ルートディレクトリから以下のいずれかのコマンドを実行します：
     
-* アプリケーションを Node.js でテストする場合：
+* Node.js でアプリケーションをテストする場合：
 
   ```bash
   ./gradlew wasmWasiNodeTest
   ```
 
-* アプリケーションを Wasmtime でテストする場合：
+* Wasmtime でアプリケーションをテストする場合：
 
   ```bash
   ./gradlew wasmWasiWasmtimeTest
   ```
    
-* アプリケーションを Deno でテストする場合：
+* Deno でアプリケーションをテストする場合：
    
   ```bash
   ./gradlew wasmWasiDenoTest
   ```
 
-* アプリケーションを WasmEdge でテストする場合：
+* WasmEdge でアプリケーションをテストする場合：
 
   ```bash
   ./gradlew wasmWasiWasmEdgeTest
@@ -122,10 +124,10 @@ Gradle ツールウィンドウの **kotlin-wasm-wasi-example** | **Tasks** | **
 
 Kotlin Slack の Kotlin/Wasm コミュニティに参加しましょう：
 
-<a href="https://slack-chats.kotlinlang.org/c/webassembly" as="button" mode="rock" icon="arrow-right" icon-position="right">Kotlin/Wasm コミュニティに参加する</a>
+<a href="https://slack-chats.kotlinlang.org/c/webassembly" as="button" mode="rock" icon="arrow-right" icon-position="right">Join the Kotlin/Wasm community</a>
 
-他の Kotlin/Wasm の例も試してみてください：
+その他の Kotlin/Wasm サンプルもお試しください：
 
 * [Compose image viewer](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/imageviewer)
-* [Node.js example](https://github.com/Kotlin/kotlin-wasm-nodejs-template)
-* [Compose example](https://github.com/Kotlin/kotlin-wasm-compose-template)
+* [Node.js のサンプル](https://github.com/Kotlin/kotlin-wasm-nodejs-template)
+* [Compose のサンプル](https://github.com/Kotlin/kotlin-wasm-compose-template)

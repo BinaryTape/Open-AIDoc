@@ -1,8 +1,0 @@
-{
-  "topics/compose-multiplatform-entry-points.md": {
-    "langs": [
-      "zh-Hans"
-    ],
-    "reason": "terminology.json gave \"dependency injection\" as \"SQL 注入\" (P3-31)"
-  }
-}

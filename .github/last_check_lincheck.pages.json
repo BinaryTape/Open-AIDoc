@@ -3,6 +3,8 @@
   "lincheck-getting-started.md",
   "lincheck-guide.md",
   "lincheck-how-to-test-data-structures.md",
+  "lincheck-kmp.md",
+  "lincheck-model-checking.md",
   "lincheck-operation-execution-options.md",
   "lincheck-progress-guarantees.md",
   "lincheck-results-validation.md",

@@ -1,112 +1,75 @@
 [//]: # (title: 任意のコードのテスト)
-[//]: # (description: Lincheck の `runConcurrentTest()` 関数を使用して、あらゆる並行処理コードをテストする方法を学びます。)
+[//]: # (description: Lincheckの `runConcurrentTest()` 関数を使用して任意の並行コードをテストする方法を学びます。)
 
-Lincheck は、任意の並行処理（concurrent）コードをテストするための `runConcurrentTest()` 関数を提供しています。
+Lincheckは、任意の並行コードをテストするための `runConcurrentTest()` 関数を提供しています。
 
-`runConcurrentTest()` 関数は、並行処理コードのブロックを複数回実行し、モデル検査（model checking）を使用して潜在的な実行スケジュールを探索します。
+`runConcurrentTest()` 関数は並行コードのブロックを複数回実行し、モデル検査（model checking）を使用して潜在的な実行スケジュールを探索します。
 
-Lincheck で並行処理コードをテストするには：
+Lincheckで並行コードをテストするには：
 
-1. テストクラスを作成します。
-
-   ```kotlin
-   class NewConcurrentTest {
-       // テスト
-   }
-   ```
-
-2. `runConcurrentTest()` を使用して、メンバー関数としてテスト関数を作成します。
+1. テストクラスを作成します：
 
    ```kotlin
-   @Test
-   fun test() = runConcurrentTest(100_000) {
-       // 並行処理コード
-   }
+   ```
+   { src="kotlinx-lincheck/CounterTestWithInvocations.kt" include-lines="8,24" }
+
+2. `runConcurrentTest()` を使用して、メンバー関数としてテスト関数を作成します：
+
+   ```kotlin
+   ```
+   { src="kotlinx-lincheck/CounterTestWithInvocations.kt" include-symbol="CounterTestWithInvocations.test" }
+
+   > 関数のパラメーターは省略可能です。探索する実行スケジュールの数を指定します。
+   > デフォルト値は `10_000` です。
+   >
+   {style="tip"}
+
+3. テストを実行します。テストが失敗した場合、Lincheckは誤った動作を引き起こす実行スケジュールを含むレポートを生成します。
+
+   ```text
+   | ------------------------------------------------------------------------------- |
+   |                   Main Thread                   |   Thread 1    |   Thread 2    |
+   | ------------------------------------------------------------------------------- |
+   | thread(block = Lambda#2): Thread#1              |               |               |
+   | thread(block = Lambda#3): Thread#2              |               |               |
+   | switch (reason: waiting for Thread 1 to finish) |               |               |
+   |                                                 |               | run()         |
+   |                                                 |               |   counter ➜ 0 |
+   |                                                 |               |   switch      |
+   |                                                 | run()         |               |
+   |                                                 |   counter ➜ 0 |               |
+   |                                                 |   counter = 1 |               |
+   |                                                 |               |   counter = 1 |
+   | Thread#1.join()                                 |               |               |
+   | Thread#2.join()                                 |               |               |
+   | counter.element ➜ 1                             |               |               |
+   | assertEquals(2, 1): threw AssertionFailedError  |               |               |
+   | ------------------------------------------------------------------------------- |
    ```
 
-> 関数のパラメータは任意です。これは探索する実行スケジュールの数を指定します。
-> デフォルト値は `10_000` です。
->
-{style="tip"}
+## 例：`ConcurrentHashMap` 関数のテスト {id="example-test-concurrenthashmap-functions"}
 
-3. テストを実行します。テストが失敗した場合、Lincheck は不正な動作につながる実行スケジュールを含むレポートを生成します。
-
-  ```text
-  | ------------------------------------------------------------------------------- |
-  |                   Main Thread                   |   Thread 1    |   Thread 2    |
-  | ------------------------------------------------------------------------------- |
-  | thread(block = Lambda#2): Thread#1              |               |               |
-  | thread(block = Lambda#3): Thread#2              |               |               |
-  | switch (reason: waiting for Thread 1 to finish) |               |               |
-  |                                                 |               | run()         |
-  |                                                 |               |   counter ➜ 0 |
-  |                                                 |               |   switch      |
-  |                                                 | run()         |               |
-  |                                                 |   counter ➜ 0 |               |
-  |                                                 |   counter = 1 |               |
-  |                                                 |               |   counter = 1 |
-  | Thread#1.join()                                 |               |               |
-  | Thread#2.join()                                 |               |               |
-  | counter.element ➜ 1                             |               |               |
-  | assertEquals(2, 1): threw AssertionFailedError  |               |               |
-  | ------------------------------------------------------------------------------- |
-  ```
-
-## 例: ConcurrentHashMap 関数のテスト {id="example-test-concurrenthashmap-functions"}
-
-`ConcurrentHashMap` 関数の以下のテストについて考えてみましょう。
+`ConcurrentHashMap` 関数の以下のテストについて考えてみます：
 
 ```kotlin
-import org.jetbrains.lincheck.*
-import java.util.concurrent.*
-import kotlin.concurrent.*
-import kotlin.test.*
-
-// このテストは、2つのスレッドが逆の順序でネストされた `computeIfAbsent`
-// 呼び出しを実行することによって発生するデッドロックを示しています。
-class ConcurrentHashMapDeadlock {
-   @Test
-   fun test() = Lincheck.runConcurrentTest {
-       val map = ConcurrentHashMap<String, String>()
-       // `key1` をロックしながら `key2` を更新します。
-       val thread1 = thread {
-           map.computeIfAbsent("key1") {
-               map.computeIfAbsent("key2") { "value2" }
-               "value1"
-           }
-       }
-       // `key2` をロックしながら `key1` を更新します。
-       val thread2 = thread {
-           map.computeIfAbsent("key2") {
-               map.computeIfAbsent("key1") { "value1" }
-               "value2"
-           }
-       }
-      
-       // 両方のスレッドが完了するまで待機します。
-       thread1.join()
-       thread2.join()
-   }
-}
 ```
+{ src="kotlinx-lincheck/ConcurrentHashMapDeadlockTest.kt" }
 
-Lincheck がデッドロックにつながる実行スケジュールを発見したため、テストは失敗します。
+Lincheckがデッドロックを引き起こす実行スケジュールを見つけるため、このテストは失敗します：
 
-1. スレッド 2 が `key2` をインデックス 1 のバケット（bucket）にマッピングし、このバケットにロックをかけ、`computeIfAbsent("key1")` の実行を開始します。スレッド 2 が `key1` をマッピングして `key1` のバケットをロックする**前**に、実行がスレッド 2 からスレッド 1 に切り替わります。
-2. スレッド 1 が `key1` をインデックス 0 のバケットにマッピングし、このバケットにロックをかけ、`computeIfAbsent("key2")` の実行を開始します。スレッド 1 は `key2` をインデックス 1 のバケットにマッピングし、そのバケットをロックしようとしますが、すでにスレッド 2 によってロックされています。実行がスレッド 1 からスレッド 2 に切り替わります。
-3. スレッド 2 が `key1` のバケットをロックしようとしますが、すでにスレッド 1 によってロックされています。
+1. スレッド2が `key2` をインデックス1のバケットにマッピングし、このバケットにロックをかけて、`computeIfAbsent("key1")` の実行を開始します。スレッド2が `key1` をマッピングして `key1` のバケットをロックする**前に**、実行がスレッド2からスレッド1へと切り替わります。
+2. スレッド1が `key1` をインデックス0のバケットにマッピングし、このバケットにロックをかけて、`computeIfAbsent("key2")` の実行を開始します。スレッド1は `key2` をインデックス1のバケットにマッピングしてロックを試みますが、そのバケットはすでにスレッド2によってロックされています。実行がスレッド1からスレッド2へと切り替わります。
+3. スレッド2が `key1` のバケットをロックしようとしますが、すでにスレッド1によってロックされています。
 
-両方のスレッドがロックされているため、実行はデッドロックに陥りました。
+両方のスレッドがロックされたため、実行時にデッドロックが発生しました。
 
-![失敗したテストの Lincheck レポートのスクリーンショット。](concurrenthashmapdeadlock.png){thumbnail="true" width=700}
+![失敗したテストのLincheckレポートのスクリーンショット。](concurrenthashmapdeadlock.png){thumbnail="true" width=700}
 
 ## 次のステップ {id="what-s-next"}
 
-[Lincheck を使用したデータ構造のテスト](lincheck-how-to-test-data-structures.md)の方法を学びましょう。
+[Lincheckを使用したデータ構造のテスト方法](lincheck-how-to-test-data-structures.md)を学びましょう。
 
-<!-- TODO: uncomment after the articles are published
-## See also {id="see-also"}
+## 関連項目 {id="see-also"}
 
-* [Model checking in Lincheck](lincheck-model-checking.md)
-* [Lincheck in Kotlin Multiplatform projects](lincheck-kmp.md)
--->
+* [Lincheckにおけるモデル検査](lincheck-model-checking.md)
+* [Kotlin MultiplatformプロジェクトにおけるLincheck](lincheck-kmp.md)

@@ -1,31 +1,31 @@
 [//]: # (title: ブール値)
-<web-summary>宣言、論理演算子、条件分岐など、Kotlin での Boolean 値の使い方を学びます。</web-summary>
+<web-summary>宣言、論理演算子、条件分岐など、KotlinでのBoolean値の使い方を学びます。</web-summary>
 
 <show-structure depth="1"/>
 
 [`Boolean`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/) 型は、論理値である `true` および `false` を表します。
 
-`Boolean` 値は、Yes/No の質問に答える関数や、`while`、`if`、`when` の条件式で使用します。
+Yes/No（真偽）を判定する関数や、`while`、`if`、`when` の条件式で `Boolean` 値を使用します。
 
 ## `Boolean` 変数を宣言する {id="declare-a-boolean-variable"}
 
 `Boolean` 変数を宣言するには、`true` または `false` を代入します。
 
-`Boolean` 型を明示的に指定することも、Kotlin に値から型推論させることもできます：
+`Boolean` 型を明示的に指定することも、Kotlinに値から型推論させることもできます：
 
 ```kotlin
 val isTrue: Boolean = true
-val isFalse = false // Kotlin が Boolean と推論
+val isFalse = false // KotlinがBooleanを型推論します
 ```
 
-値が `null` になり得る場合は、`Boolean?` を使用します：
+値が `null` になる可能性がある場合は、`Boolean?` を使用します：
 
 ```kotlin
 val isEnabled: Boolean? = null
 ```
 
 > `Boolean` 変数に整数値を代入することはできません。
-> Kotlin では、`0` や `1` は `Boolean` 値ではありません。
+> Kotlinでは、`0` や `1` は `Boolean` 値ではありません。
 >
 {style="note"}
 
@@ -37,12 +37,14 @@ val isEnabled: Boolean? = null
 fun main() {
 //sampleStart
     val number = 10
-    val isPositive = number > 0 
-    println(isPositive) // true
+    val isPositive = number > 0
+    println(isPositive)
+    // true
 
     val language = "Kotlin"
-    val isEmpty = language.isEmpty() 
-    println(isEmpty) // false
+    val isEmpty = language.isEmpty()
+    println(isEmpty)
+    // false
 //sampleEnd
 }
 ```
@@ -59,19 +61,19 @@ fun main() {
     if (isPositive) {
         println("The number is positive.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
 
-## `Boolean` 演算 {id="boolean-operations"}
+## `Boolean` の演算 {id="boolean-operations"}
 
-Kotlin は、`Boolean` 値を操作するための演算子や中置関数（infix function）を提供しています。
-これらを使用して、`Boolean` 値を反転させたり、複数の `Boolean` 値を結合して単一の結果にしたりできます。
+Kotlinは、`Boolean` 値を操作するための演算子と中置（infix）関数を提供しています。
+これらを使用して、`Boolean` 値を反転させたり、複数の `Boolean` 値を1つの結果に結合したりできます。
 
-### 否定（NOT） {id="negation-not"}
+### 否定 (NOT) {id="negation-not"}
 
-NOT 演算子は `Boolean` 値を反転させます。
+NOT 演算子は `Boolean` 値を反転します。
 
 NOT を使用するには、`Boolean` 値の前に `!` 演算子を置きます：
 
@@ -80,7 +82,7 @@ val isOn = true
 val isOff = !isOn // isOff は false
 ```
 
-### 論理積（AND） {id="logical-and"}
+### 論理積 (AND) {id="logical-and"}
 
 AND 演算子は、両方のオペランドが `true` の場合にのみ `true` を返します。
 
@@ -93,14 +95,14 @@ val c = true && false // false
 val d = true && true  // true
 ```
 
-> 最初のオペランドが `false` の場合、`&&` 演算子は2番目のオペランドの評価をスキップします。
-> 両方のオペランドを評価するには、代わりに `and` [中置関数](functions.md#infix-notation) を使用してください。
+> 最初のオペランドが `false` の場合、`&&` 演算子は2番目のオペランドの評価をスキップします（短絡評価）。
+> 両方のオペランドを評価したい場合は、代わりに `and` [中置関数](functions.md#infix-notation)を使用してください。
 >
 {style="note"}
 
-### 論理和（OR） {id="logical-or"}
+### 論理和 (OR) {id="logical-or"}
 
-OR 演算子は、少なくとも1つのオペランドが `true` の場合に `true` を返します。
+OR 演算子は、少なくとも一方のオペランドが `true` の場合に `true` を返します。
 
 論理 OR を使用するには、オペランドの間に `||` 演算子を置きます：
 
@@ -111,16 +113,16 @@ val c = true || false  // true
 val d = true || true   // true
 ```
 
-> 最初のオペランドが `true` の場合、`||` 演算子は2番目のオペランドの評価をスキップします。
-> 両方のオペランドを評価するには、代わりに `or` [中置関数](functions.md#infix-notation) を使用してください。
+> 最初のオペランドが `true` の場合、`||` 演算子は2番目のオペランドの評価をスキップします（短絡評価）。
+> 両方のオペランドを評価したい場合は、代わりに `or` [中置関数](functions.md#infix-notation)を使用してください。
 >
 {style="note"}
 
-### 排他的論理和（XOR） {id="exclusive-or-xor"}
+### 排他的論理和 (XOR) {id="exclusive-or-xor"}
 
-排他的論理和（XOR）演算は、オペランドの値が異なる場合に `true` を返します。
+排他的論理和（XOR）演算は、オペランドの値が互いに異なる場合に `true` を返します。
 
-XOR を使用するには、オペランドの間に `xor` と記述します：
+XOR を使用するには、オペランドの間に `xor` を記述します：
 
 ```kotlin
 val a = false xor false // false
@@ -129,15 +131,15 @@ val c = true xor false  // true
 val d = true xor true   // false
 ```
 
-> `xor` は演算子ではなく、[中置関数](functions.md#infix-notation) です。
+> `xor` は演算子ではなく、[中置関数](functions.md#infix-notation)です。
 >
-> `Boolean` 関数の詳細については、[API リファレンス](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/) を参照してください。
+> `Boolean` 関数の詳細については、[API リファレンス](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/)を参照してください。
 >
 {style="note"}
 
 ## 演算子の優先順位 {id="operator-precedence"}
 
-式に複数の論理演算が含まれており、評価順序を指定する括弧がない場合、Kotlin は優先順位の規則を適用します。優先順位の高い演算は、優先順位の低い演算よりも先に評価されます。
+式に複数の論理演算が含まれており、評価順序を指定する括弧がない場合、Kotlinは優先順位のルールを適用します。優先順位の高い演算は、優先順位の低い演算よりも先に評価されます。
 
 このセクションで説明した `Boolean` 演算の優先順位は次のとおりです：
 
@@ -146,33 +148,35 @@ val d = true xor true   // false
 3. `&&`
 4. `||`
 
-次の例では、コンパイラは `||` よりも前に `&&` を評価します：
+以下の例では、コンパイラは `||` よりも前に `&&` を評価します：
 
 ```kotlin
 fun main() {
 //sampleStart
     val result = true || false && false
-    println(result) // true
-//sampleEnd    
+    println(result)
+    // true
+//sampleEnd
 }
 ```
 {kotlin-runnable="true" validate="false"}
 
-評価順序を明示するには、括弧を使用します：
+評価順序を明示的に指定するには、括弧を使用します：
 
 ```kotlin
 fun main() {
 //sampleStart
     val result = (true || false) && false
-    println(result) // false
-//sampleEnd    
+    println(result)
+    // false
+//sampleEnd
 }
 ```
 {kotlin-runnable="true" validate="false"}
 
-## 条件式における `Boolean` {id="boolean-in-conditions"}
+## 条件分岐における `Boolean` {id="boolean-in-conditions"}
 
-[`if`](control-flow.md#if-expression)、[`when`](control-flow.md#when-expressions-and-statements)、および [`while`](control-flow.md#while-loops) は、プログラムの制御フローを導くために `Boolean` 式を評価します。
+[`if`](control-flow.md#if-expression)、[`when`](control-flow.md#when-expressions-and-statements)、および [`while`](control-flow.md#while-loops) は、`Boolean` 式を評価してプログラムのフローを制御します。
 
 ### `if` 式 {id="if-expressions"}
 
@@ -184,12 +188,12 @@ fun main() {
 
     // 条件はすでに `Boolean` 型です
     // `true` や `false` と比較する必要はありません
-    if (isEven) { 
+    if (isEven) {
         println("The number is even.")
     } else {
         println("The number is odd.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
@@ -206,7 +210,7 @@ fun main() {
         number < 0 -> println("The number is negative.")
         else -> println("The number is zero.")
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}
@@ -217,12 +221,12 @@ fun main() {
 fun main() {
 //sampleStart
     var isCalculating = true
-    
+
     while (isCalculating) {
         println("Calculating...")
         isCalculating = false
     }
-//sampleEnd    
+//sampleEnd
 }
 ```
 {kotlin-runnable="true"}

@@ -1,65 +1,65 @@
 [//]: # (title: Kotlin 1.8.20 の新機能)
 
-<web-summary>新しい言語機能、Kotlin Multiplatform、JVM、Native、JS、および Wasm への更新、Gradle と Maven のビルドツールサポートなど、Kotlin 1.8.20 のリリースノートをご覧ください。</web-summary>
+<web-summary>新しい言語機能、Kotlin Multiplatform、JVM、Native、JS、Wasm のアップデート、Gradle および Maven のビルドツールサポートを網羅した Kotlin 1.8.20 リリースノートをお読みください。</web-summary>
 
-_[リリース日: 2023 年 4 月 25 日](releases.md#release-history)_
+_[公開日: 2023年4月25日](releases.md#release-history)_
 
-Kotlin 1.8.20 がリリースされました。主なハイライトは以下の通りです。
+Kotlin 1.8.20 がリリースされました。主なハイライトは以下のとおりです。
 
 * [新しい Kotlin K2 コンパイラのアップデート](#new-kotlin-k2-compiler-updates)
-* [新しい実験的な Kotlin/Wasm ターゲット](#new-kotlin-wasm-target)
+* [実験的な新しい Kotlin/Wasm ターゲット](#new-kotlin-wasm-target)
 * [Gradle における JVM インクリメンタルコンパイルのデフォルト有効化](#new-jvm-incremental-compilation-by-default-in-gradle)
-* [Kotlin/Native ターゲットの更新](#update-for-kotlin-native-targets)
-* [Kotlin Multiplatform における Gradle コンポジットビルドのプレビュー](#preview-of-gradle-composite-builds-support-in-kotlin-multiplatform)
+* [Kotlin/Native ターゲットのアップデート](#update-for-kotlin-native-targets)
+* [Kotlin Multiplatform における Gradle 複合ビルド（composite builds）のプレビュー](#preview-of-gradle-composite-builds-support-in-kotlin-multiplatform)
 * [Xcode における Gradle エラー出力の改善](#improved-output-for-gradle-errors-in-xcode)
 * [標準ライブラリでの AutoCloseable インターフェースの実験的サポート](#support-for-the-autocloseable-interface)
 * [標準ライブラリでの Base64 エンコーディングの実験的サポート](#support-for-base64-encoding)
 
-以下の動画でも、変更点の短い概要をご覧いただけます。
+変更の概要は以下の動画でもご確認いただけます。
 
 <video src="https://www.youtube.com/v/R1JpkpPzyBU" title="What's new in Kotlin 1.8.20"/>
 
-> Kotlin のリリースサイクルに関する情報は、[Kotlin のリリースプロセス](releases.md)を参照してください。
+> Kotlin のリリースサイクルの詳細については、[Kotlin リリースプロセス](releases.md) を参照してください。
 >
 {style="tip"}
 
 ## IDE サポート {id="ide-support"}
 
-1.8.20 をサポートする Kotlin プラグインは、以下の IDE で利用可能です。
+1.8.20 をサポートする Kotlin プラグインは以下で利用可能です。
 
-| IDE            | サポートされているバージョン            |
+| IDE            | サポートされているバージョン  |
 |----------------|-------------------------------|
 | IntelliJ IDEA  | 2022.2.x, 2022.3.x,  2023.1.x |
 | Android Studio | Flamingo (222)                |
 
-> Kotlin のアーティファクトと依存関係を適切にダウンロードするために、Maven Central リポジトリを使用するように [Gradle の設定を構成](#configure-gradle-settings)してください。
+> Kotlin のアーティファクトと依存関係を適切にダウンロードするには、Maven Central リポジトリを使用するように [Gradle 設定を構成](#configure-gradle-settings) してください。
 >
 {style="warning"}
 
 ## 新しい Kotlin K2 コンパイラのアップデート {id="new-kotlin-k2-compiler-updates"}
 
-Kotlin チームは K2 コンパイラの安定化を続けています。[Kotlin 1.7.0 の発表](whatsnew17.md#new-kotlin-k2-compiler-for-the-jvm-in-alpha)で言及したように、K2 コンパイラはまだ **Alpha** 段階です。このリリースでは、[K2 Beta](https://youtrack.jetbrains.com/issue/KT-52604) に向けたさらなる改善が導入されています。
+Kotlin チームは引き続き K2 コンパイラの安定化に取り組んでいます。[Kotlin 1.7.0 のアナウンス](whatsnew17.md#new-kotlin-k2-compiler-for-the-jvm-in-alpha) で触れたとおり、依然として **Alpha** の段階です。本リリースでは、[K2 Beta](https://youtrack.jetbrains.com/issue/KT-52604) に向けたさらなる改善が導入されています。
 
-この 1.8.20 リリースから、Kotlin K2 コンパイラは以下のようになります：
+この 1.8.20 リリースから、Kotlin K2 コンパイラは以下を提供します。
 
-* serialization プラグインのプレビュー版を搭載。
-* [JS IR コンパイラ](js-ir-compiler.md)の Alpha サポートを提供。
-* 将来のリリースである[新しい言語バージョン Kotlin 2.0](https://blog.jetbrains.com/kotlin/2023/02/k2-kotlin-2-0/) を導入。
+* シリアライゼーション（serialization）プラグインのプレビューバージョン。
+* [JS IR コンパイラ](js-ir-compiler.md) の Alpha サポート。
+* 今後リリースされる [新しい言語バージョン、Kotlin 2.0](https://blog.jetbrains.com/kotlin/2023/02/k2-kotlin-2-0/) の導入。
 
-新しいコンパイラとその利点の詳細については、以下の動画をご覧ください：
+新しいコンパイラとその利点の詳細については、以下の動画をご覧ください。
 
 * [What Everyone Must Know About The NEW Kotlin K2 Compiler](https://www.youtube.com/watch?v=iTdJJq_LyoY)
 * [The New Kotlin K2 Compiler: Expert Review](https://www.youtube.com/watch?v=db19VFLZqJM)
 
 ### Kotlin K2 コンパイラを有効にする方法 {id="how-to-enable-the-kotlin-k2-compiler"}
 
-Kotlin K2 コンパイラを有効にしてテストするには、以下のコンパイラオプションを使用して新しい言語バージョンを使用します。
+Kotlin K2 コンパイラを有効にしてテストするには、以下のコンパイラオプションを使用して新しい言語バージョンを指定します。
 
 ```bash
 -language-version 2.0
 ```
 
-`build.gradle(.kts)` ファイルで指定することもできます：
+`build.gradle(.kts)` ファイルで指定できます。
 
 ```kotlin
 kotlin {
@@ -71,37 +71,40 @@ kotlin {
 }
 ```
 
-以前の `-Xuse-k2` コンパイラオプションは非推奨になりました。
+以前の `-Xuse-k2` コンパイラオプションは非推奨（deprecated）になりました。
 
-> 新しい K2 コンパイラの Alpha 版は、JVM および JS IR プロジェクトでのみ動作します。Kotlin/Native やマルチプラットフォームプロジェクトはまだサポートしていません。
+> 新しい K2 コンパイラの Alpha バージョンは JVM および JS IR プロジェクトでのみ動作します。
+> Kotlin/Native やマルチプラットフォームプロジェクトはまだサポートされていません。
 >
 {style="warning"}
 
 ### 新しい K2 コンパイラへのフィードバック {id="leave-your-feedback-on-the-new-k2-compiler"}
 
-皆様からのフィードバックをお待ちしております。
+皆さまからのフィードバックをお待ちしております。
 
-* Kotlin Slack で直接 K2 開発者にフィードバックを提供してください。 — [招待を受ける](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up?_gl=1*ju6cbn*_ga*MTA3MTk5NDkzMC4xNjQ2MDY3MDU4*_ga_9J976DJZ68*MTY1ODMzNzA3OS4xMDAuMS4xNjU4MzQwODEwLjYw) して [#k2-early-adopters](https://kotlinlang.slack.com/archives/C03PK0PE257) チャンネルに参加してください。
-* 新しい K2 コンパイラで直面した問題は、[弊社の課題トラッカー](https://kotl.in/issue)に報告してください。
-* [**使用統計の送信 (Send usage statistics)** オプションを有効](https://www.jetbrains.com/help/idea/settings-usage-statistics.html)にして、JetBrains が K2 の使用に関する匿名データを収集できるようにしてください。
+* Kotlin Slack で K2 開発者に直接フィードバックを提供してください。[招待を受け取り](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up?_gl=1*ju6cbn*_ga*MTA3MTk5NDkzMC4xNjQ2MDY3MDU4*_ga_9J976DJZ68*MTY1ODMzNzA3OS4xMDAuMS4xNjU4MzQwODEwLjYw)、[#k2-early-adopters](https://kotlinlang.slack.com/archives/C03PK0PE257) チャンネルに参加してください。
+* 新しい K2 コンパイラで発生した問題は、[課題トラッカー](https://kotl.in/issue) に報告してください。
+* [**Send usage statistics**（使用統計の送信）オプションを有効](https://www.jetbrains.com/help/idea/settings-usage-statistics.html) にして、JetBrains が K2 の使用に関する匿名データを収集できるようにご協力ください。
 
-## 言語 {id="language"}
+## 言語機能 {id="language"}
 
-Kotlin の進化に伴い、1.8.20 では新しい言語機能のプレビュー版を導入しています：
+Kotlin の進化に伴い、1.8.20 では新しい言語機能のプレビューバージョンを導入しています。
 
-* [Enum クラスの values 関数のモダンでパフォーマンスの高い代替](#a-modern-and-performant-replacement-of-the-enum-class-values-function)
-* [data class との対称性のための data object](#preview-of-data-objects-for-symmetry-with-data-classes)
-* [インラインクラスにおけるボディを持つセカンダリコンストラクタの制限解除](#preview-of-lifting-restriction-on-secondary-constructors-with-bodies-in-inline-classes)
+* [Enum クラスの values 関数のモダンで高パフォーマンスな代替](#a-modern-and-performant-replacement-of-the-enum-class-values-function)
+* [データクラスとの対称性のためのデータオブジェクト](#preview-of-data-objects-for-symmetry-with-data-classes)
+* [インラインクラスにおける本体を持つセカンダリコンストラクタの制限緩和](#preview-of-lifting-restriction-on-secondary-constructors-with-bodies-in-inline-classes)
 
-### Enum クラスの values 関数のモダンでパフォーマンスの高い代替 {id="a-modern-and-performant-replacement-of-the-enum-class-values-function"}
+### Enum クラスの values 関数のモダンで高パフォーマンスな代替 {id="a-modern-and-performant-replacement-of-the-enum-class-values-function"}
 
-> この機能は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> この機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。オプトインが必要です（詳細は後述）。評価目的でのみ使用してください。
+> [YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-Enum クラスには合成関数 `values()` があり、定義された列挙型定数の配列を返します。しかし、配列を使用すると、Kotlin や Java において[隠れたパフォーマンス上の問題](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md#examples-of-performance-issues)が発生する可能性があります。また、ほとんどの API はコレクションを使用するため、最終的に変換が必要になります。これらの問題を解決するために、`values()` 関数の代わりに使用すべき Enum クラスの `entries` プロパティを導入しました。`entries` プロパティを呼び出すと、定義された列挙型定数の、事前に割り当てられた不変のリストが返されます。
+Enum クラスには、定義された enum 定数の配列を返す合成関数 `values()` があります。しかし、配列を使用することは Kotlin および Java において [隠れたパフォーマンスの問題](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md#examples-of-performance-issues) につながる可能性があります。また、ほとんどの API はコレクションを使用するため、最終的な変換が必要になります。これらの問題を解決するため、`values()` 関数の代わりに使用すべき `entries` プロパティを Enum クラスに導入しました。`entries` プロパティが呼び出されると、定義された enum 定数の事前割り当てされた不変リストを返します。
 
-> `values()` 関数は引き続きサポートされますが、代わりに `entries` プロパティを使用することをお勧めします。
+> `values()` 関数は引き続きサポートされますが、代わりに `entries` プロパティを使用することを推奨します。
 >
 {style="tip"}
 
@@ -119,7 +122,7 @@ fun findByRgb(rgb: String): Color? = Color.entries.find { it.rgb == rgb }
 
 #### entries プロパティを有効にする方法 {id="how-to-enable-the-entries-property"}
 
-この機能を試すには、`@OptIn(ExperimentalStdlibApi)` でオプトインし、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで有効にできます。
+この機能を試すには、`@OptIn(ExperimentalStdlibApi)` でオプトインし、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで設定できます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -151,15 +154,15 @@ tasks
 </tab>
 </tabs>
 
-> IntelliJ IDEA 2023.1 以降、この機能をオプトインしている場合、適切な IDE インスペクションが `values()` から `entries` への変換を通知し、クイックフィックスを提供します。
+> IntelliJ IDEA 2023.1 以降では、この機能にオプトインしている場合、適切な IDE インスペクションが `values()` から `entries` への変換を通知し、クイックフィックスを提供します。
 >
 {style="tip"}
 
-提案に関する詳細情報は、[KEEP note](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md) を参照してください。
+プロポーザルの詳細については、[KEEP ノート](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md) を参照してください。
 
-### data class との対称性のための data object {id="preview-of-data-objects-for-symmetry-with-data-classes"}
+### データクラスとの対称性のためのデータオブジェクトのプレビュー {id="preview-of-data-objects-for-symmetry-with-data-classes"}
 
-data object を使用すると、シングルトンセマンティクスとクリーンな `toString()` 表現を持つオブジェクトを宣言できます。次のスニペットでは、オブジェクト宣言に `data` キーワードを追加することで、`toString()` 出力の可読性がどのように向上するかを確認できます。
+データオブジェクト（Data objects）を使用すると、シングルトンセマンティクスとクリーンな `toString()` 表現を持つオブジェクトを宣言できます。このスニペットでは、オブジェクト宣言に `data` キーワードを追加することで、`toString()` の出力の可読性がどのように向上するかを確認できます。
 
 ```kotlin
 package org.example
@@ -172,7 +175,7 @@ fun main() {
 }
 ```
 
-特に `sealed` 階層（`sealed class` や `sealed interface` の階層など）において、`data object` は `data class` 宣言と一緒に便利に使用できるため、非常に適しています。このスニペットでは、`EndOfFile` を単なる `object` ではなく `data object` として宣言することで、手動でオーバーライドしなくてもきれいな `toString` が得られます。これにより、付随する data class の定義との対称性が維持されます。
+特に `sealed` 階層（`sealed class` や `sealed interface` の階層など）において、`data object` は `data class` 宣言と一緒に便利に使用できるため、非常に適しています。このスニペットでは、`EndOfFile` を通常の `object` ではなく `data object` として宣言することで、手動でオーバーライドしなくても適切な `toString` が得られます。これにより、付随するデータクラスの定義との対称性が維持されます。
 
 ```kotlin
 sealed interface ReadResult
@@ -186,13 +189,13 @@ fun main() {
 }
 ```
 
-#### data object のセマンティクス {id="semantics-of-data-objects"}
+#### データオブジェクトのセマンティクス {id="semantics-of-data-objects"}
 
-[Kotlin 1.7.20](whatsnew1720.md#improved-string-representations-for-singletons-and-sealed-class-hierarchies-with-data-objects) での最初のプレビュー版以来、data object のセマンティクスは洗練されてきました。コンパイラは現在、以下のようないくつかの便利な関数を自動的に生成します：
+[Kotlin 1.7.20](whatsnew1720.md#improved-string-representations-for-singletons-and-sealed-class-hierarchies-with-data-objects) での最初のプレビュー版以降、データオブジェクトのセマンティクスは洗練されてきました。コンパイラは、データオブジェクトに対していくつかの便利な関数を自動的に生成するようになりました。
 
 ##### toString {id="tostring"}
 
-data object の `toString()` 関数は、オブジェクトの単純な名前を返します：
+データオブジェクトの `toString()` 関数は、オブジェクトの単純名を返します。
 
 ```kotlin
 data object MyDataObject {
@@ -206,9 +209,9 @@ fun main() {
 
 ##### equals と hashCode {id="equals-and-hashcode"}
 
-`data object` の `equals()` 関数は、その `data object` の型を持つすべてのオブジェクトが等しいと見なされることを保証します。ほとんどの場合、実行時には data object のインスタンスは 1 つだけです（結局のところ、`data object` はシングルトンを宣言するものです）。しかし、実行時に同じ型の別のオブジェクトが生成されるというエッジケース（たとえば、`java.lang.reflect` によるプラットフォームリフレクション、またはこの API を内部で使用する JVM シリアル化ライブラリを使用する場合など）において、オブジェクトが等しいものとして扱われることを保証します。
+`data object` の `equals()` 関数は、その `data object` の型を持つすべてのオブジェクトが等しいと見なされることを保証します。ほとんどの場合、実行時にはデータオブジェクトのインスタンスは1つしか存在しません（結局のところ、`data object` はシングルトンを宣言するものです）。ただし、実行時に同じ型の別のオブジェクトが生成されるようなエッジケース（たとえば、`java.lang.reflect` を介したプラットフォームリフレクション、または内部でこの API を使用する JVM シリアライゼーションライブラリの使用による場合）でも、オブジェクトが等しいものとして扱われます。
 
-`data object` は常に（`==` 演算子を使用して）構造的に比較し、決して（`===` 演算子を使用して）参照で比較しないようにしてください。これにより、実行時に data object のインスタンスが複数存在する場合の落とし穴を避けることができます。次のスニペットは、この特定のエッジケースを示しています。
+`data object` の比較は必ず構造的（`==` 演算子を使用）に行い、参照比較（`===` 演算子）は行わないようにしてください。これにより、実行時にデータオブジェクトの複数のインスタンスが存在する場合の落とし穴を回避できます。以下のスニペットは、この特定のエッジケースを示しています。
 
 ```kotlin
 import java.lang.reflect.Constructor
@@ -221,8 +224,7 @@ fun main() {
     println(MySingleton) // MySingleton
     println(evilTwin) // MySingleton
 
-    // ライブラリが強制的に MySingleton の 2 番目のインスタンスを作成した場合でも、
-    // その `equals` メソッドは true を返します：
+    // ライブラリが強制的に MySingleton の2つ目のインスタンスを作成した場合でも、その `equals` メソッドは true を返します:
     println(MySingleton == evilTwin) // true
 
     // data object を === で比較しないでください。
@@ -230,28 +232,28 @@ fun main() {
 }
 
 fun createInstanceViaReflection(): MySingleton {
-    // Kotlin のリフレクションは data object のインスタンス化を許可しません。
-    // これは "強制的に"（つまり Java プラットフォームのリフレクションによって）新しい MySingleton インスタンスを作成します。
-    // 自分でこれを行わないでください！
+    // Kotlin のリフレクションではデータオブジェクトのインスタンス化は許可されていません。
+    // これは新しい MySingleton インスタンスを「強制的に」（すなわち Java プラットフォームリフレクションで）作成します。
+    // 自分自身ではこのようなコードを書かないでください！
     return (MySingleton.javaClass.declaredConstructors[0].apply { isAccessible = true } as Constructor<MySingleton>).newInstance()
 }
 ```
 
-生成された `hashCode()` 関数の動作は `equals()` 関数の動作と一致しているため、`data object` のすべてのランタイムインスタンスは同じハッシュコードを持ちます。
+生成される `hashCode()` 関数の動作は `equals()` 関数の動作と一貫しており、`data object` のすべての実行時インスタンスが同じハッシュコードを持つようになります。
 
-##### data object には copy 関数と componentN 関数はありません {id="no-copy-and-componentn-functions-for-data-objects"}
+##### データオブジェクトには copy および componentN 関数が生成されない {id="no-copy-and-componentn-functions-for-data-objects"}
 
-`data object` と `data class` 宣言はしばしば一緒に使用され、いくつかの類似点がありますが、`data object` には生成されない関数があります：
+`data object` と `data class` の宣言は併用されることが多く、いくつかの類似点がありますが、`data object` に対して生成されない関数もあります。
 
-`data object` 宣言はシングルトンオブジェクトとして使用されることを意図しているため、`copy()` 関数は生成されません。シングルトンパターンはクラスのインスタンス化を単一のインスタンスに制限するものであり、インスタンスのコピーの作成を許可すると、その制限に違反するためです。
+`data object` 宣言はシングルトンオブジェクトとして使用されることを意図しているため、`copy()` 関数は生成されません。シングルトンパターンはクラスのインスタンス化を単一のインスタンスに制限するものであり、インスタンスのコピーの作成を許可することはその制限に違反するためです。
 
-また、`data class` とは異なり、`data object` にはデータプロパティがありません。そのようなオブジェクトをデストラクト（分解）しようとしても意味がないため、`componentN()` 関数は生成されません。
+また、`data class` とは異なり、`data object` にはデータプロパティがありません。そのようなオブジェクトを分解（デストラクチャリング）することは意味をなさないため、`componentN()` 関数は生成されません。
 
-この機能に関するフィードバックを [YouTrack](https://youtrack.jetbrains.com/issue/KT-4107) でお待ちしております。
+この機能に関するフィードバックは、[YouTrack](https://youtrack.jetbrains.com/issue/KT-4107) までお寄せください。
 
-#### data object プレビューを有効にする方法 {id="how-to-enable-the-data-objects-preview"}
+#### データオブジェクトのプレビューを有効にする方法 {id="how-to-enable-the-data-objects-preview"}
 
-この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで有効にできます。
+この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで設定できます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -283,29 +285,30 @@ tasks
 </tab>
 </tabs>
 
-### インラインクラスにおけるボディを持つセカンダリコンストラクタの制限解除 {id="preview-of-lifting-restriction-on-secondary-constructors-with-bodies-in-inline-classes"}
+### インラインクラスにおける本体を持つセカンダリコンストラクタの制限緩和のプレビュー {id="preview-of-lifting-restriction-on-secondary-constructors-with-bodies-in-inline-classes"}
 
-> この機能は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> この機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。いつでも削除または変更される可能性があります。
+> オプトインが必要です（詳細は後述）。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-Kotlin 1.8.20 では、[インラインクラス](inline-classes.md)におけるボディを持つセカンダリコンストラクタの使用制限が解除されました。
+Kotlin 1.8.20 では、[インラインクラス (inline classes)](inline-classes.md) において本体（body）を持つセカンダリコンストラクタの使用制限が緩和されました。
 
-以前のインラインクラスでは、明確な初期化セマンティクスを維持するために、`init` ブロックのないパブリックなプライマリコンストラクタ、またはセカンダリコンストラクタしか許可されていませんでした。その結果、基礎となる値をカプセル化したり、制限された値を表すインラインクラスを作成したりすることが不可能でした。
+以前のインラインクラスでは、明確な初期化セマンティクスを持たせるため、`init` ブロックやセカンダリコンストラクタのない公開プライマリコンストラクタのみが許可されていました。その結果、基礎となる値をカプセル化したり、何らかの制約された値を表すインラインクラスを作成したりすることができませんでした。
 
-これらの問題は、Kotlin 1.4.30 で `init` ブロックの制限が解除された際に解消されました。今回、さらに一歩進んで、プレビューモードとしてボディを持つセカンダリコンストラクタが許可されるようになりました：
+これらの問題は、Kotlin 1.4.30 で `init` ブロックの制限が緩和されたことで改善されました。今回、さらに一歩進めて、プレビューモードとして本体を持つセカンダリコンストラクタを許可します。
 
 ```kotlin
 @JvmInline
 value class Person(private val fullName: String) {
-    // Kotlin 1.4.30 以降許可されています：
+    // Kotlin 1.4.30 以降で許可:
     init { 
         check(fullName.isNotBlank()) {
             "Full name shouldn't be empty"
         }
     }
 
-    // Kotlin 1.8.20 以降、プレビューとして利用可能：
+    // Kotlin 1.8.20 以降でプレビューとして利用可能:
     constructor(name: String, lastName: String) : this("$name $lastName") {
         check(lastName.isNotBlank()) {
             "Last name shouldn't be empty"
@@ -314,9 +317,9 @@ value class Person(private val fullName: String) {
 }
 ```
 
-#### ボディを持つセカンダリコンストラクタを有効にする方法 {id="how-to-enable-secondary-constructors-with-bodies"}
+#### 本体を持つセカンダリコンストラクタを有効にする方法 {id="how-to-enable-secondary-constructors-with-bodies"}
 
-この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` に以下を追加することで有効にできます。
+この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` に以下を追加することで設定できます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -348,30 +351,31 @@ tasks
 </tab>
 </tabs>
 
-この機能をぜひお試しいただき、Kotlin 1.9.0 でデフォルトにするための助けとなるよう、[YouTrack](https://kotl.in/issue) にレポートをお寄せください。
+ぜひこの機能を試して、Kotlin 1.9.0 でデフォルト化できるよう [YouTrack](https://kotl.in/issue) にすべてのレポートをお寄せください。
 
-Kotlin インラインクラスの開発に関する詳細は、[この KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/inline-classes.md) を参照してください。
+Kotlin のインラインクラスの開発の詳細については、[この KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/inline-classes.md) を参照してください。
 
 ## 新しい Kotlin/Wasm ターゲット {id="new-kotlin-wasm-target"}
 
-Kotlin/Wasm (Kotlin WebAssembly) は、本リリースで[実験的](components-stability.md#stability-levels-explained)となりました。Kotlin チームは [WebAssembly](https://webassembly.org/) を有望なテクノロジーであると考えており、皆様が WebAssembly をより活用し、Kotlin のすべての利点を享受できるような方法を模索しています。
+本リリースでは、Kotlin/Wasm（Kotlin WebAssembly）が [実験的 (Experimental)](components-stability.md#stability-levels-explained) になりました。Kotlin チームは [WebAssembly](https://webassembly.org/) を有望な技術と見なしており、ユーザーがそれを活用して Kotlin のあらゆるメリットを享受できるより良い方法を見つけたいと考えています。
 
-WebAssembly バイナリフォーマットは、独自の仮想マシンを使用して実行されるため、プラットフォームに依存しません。ほぼすべてのモダンブラウザがすでに WebAssembly 1.0 をサポートしています。Kotlin/Wasm ターゲットを実行するための環境をセットアップするには、実験的なガベージコレクションモードを有効にするだけです。詳細な手順についてはこちらを参照してください：[Kotlin/Wasm を有効にする方法](#how-to-enable-kotlin-wasm)。
+WebAssembly のバイナリフォーマットは、独自の仮想マシンを使用して動作するため、プラットフォームに依存しません。ほぼすべての現代のブラウザがすでに WebAssembly 1.0 をサポートしています。WebAssembly を実行する環境をセットアップするには、Kotlin/Wasm がターゲットとする実験的なガベージコレクションモードを有効にするだけです。詳細な手順はこちらをご覧ください: [Kotlin/Wasm を有効にする方法](#how-to-enable-kotlin-wasm)。
 
-新しい Kotlin/Wasm ターゲットの利点として、以下の点を強調したいと思います：
+新しい Kotlin/Wasm ターゲットの以下の利点を強調しておきます。
 
-* Kotlin/Wasm は LLVM を使用する必要がないため、`wasm32` Kotlin/Native ターゲットと比較してコンパイル速度が速い。
-* [Wasm ガベージコレクション](https://github.com/WebAssembly/gc)のおかげで、`wasm32` ターゲットと比較して JS との相互運用が容易で、ブラウザとの統合がスムーズである。
-* Wasm はコンパクトで解析しやすいバイトコードを持つため、Kotlin/JS や JavaScript と比較してアプリケーションの起動が速くなる可能性がある。
-* Wasm は静的型付け言語であるため、Kotlin/JS や JavaScript と比較してアプリケーションの実行時パフォーマンスが向上する。
+* Kotlin/Wasm は LLVM を使用する必要がないため、`wasm32` Kotlin/Native ターゲットと比較してコンパイル速度が高速です。
+* [Wasm ガベージコレクション](https://github.com/WebAssembly/gc) のおかげで、`wasm32` ターゲットと比較して JS との相互運用やブラウザとの統合が容易です。
+* Wasm はコンパクトでパースしやすいバイトコードを持つため、Kotlin/JS や JavaScript と比較してアプリケーションの起動が高速になる可能性があります。
+* Wasm は静的型付け言語であるため、Kotlin/JS や JavaScript と比較してアプリケーションの実行時パフォーマンスが向上します。
 
-1.8.20 リリース以降、実験的なプロジェクトで Kotlin/Wasm を使用できます。Kotlin 標準ライブラリ (`stdlib`) とテストライブラリ (`kotlin.test`) を Kotlin/Wasm 用に最初から提供しています。IDE サポートは将来のリリースで追加される予定です。
+1.8.20 リリース以降、実験的なプロジェクトで Kotlin/Wasm を使用できます。
+Kotlin 標準ライブラリ（`stdlib`）とテストライブラリ（`kotlin.test`）は、最初から Kotlin/Wasm 向けに提供されています。IDE のサポートは将来のリリースで追加される予定です。
 
-[Kotlin/Wasm の詳細については、こちらの YouTube 動画をご覧ください](https://www.youtube.com/watch?v=-pqz9sKXatw)。
+[Kotlin/Wasm の詳細については、この YouTube 動画をご覧ください](https://www.youtube.com/watch?v=-pqz9sKXatw)。
 
 ### Kotlin/Wasm を有効にする方法 {id="how-to-enable-kotlin-wasm"}
 
-Kotlin/Wasm を有効にしてテストするには、`build.gradle.kts` ファイルを更新してください：
+Kotlin/Wasm を有効にしてテストするには、`build.gradle.kts` ファイルを更新します。
 
 ```kotlin
 plugins {
@@ -397,29 +401,29 @@ kotlin {
 }
 ```
 
-> [Kotlin/Wasm の例が含まれた GitHub リポジトリ](https://github.com/Kotlin/kotlin-wasm-examples)をご覧ください。
+> [Kotlin/Wasm サンプルの GitHub リポジトリ](https://github.com/Kotlin/kotlin-wasm-examples) をチェックしてください。
 >
 {style="tip"}
 
-Kotlin/Wasm プロジェクトを実行するには、ターゲット環境の設定を更新する必要があります：
+Kotlin/Wasm プロジェクトを実行するには、ターゲット環境の設定を更新する必要があります。
 
 <tabs>
 <tab title="Chrome">
 
-* バージョン 109 の場合：
+* バージョン 109 の場合:
 
-  `--js-flags=--experimental-wasm-gc` コマンドライン引数を使用してアプリケーションを実行します。
+  `--js-flags=--experimental-wasm-gc` コマンドライン引数を指定してアプリケーションを実行します。
 
-* バージョン 110 以降の場合：
+* バージョン 110 以降の場合:
 
     1. ブラウザで `chrome://flags/#enable-webassembly-garbage-collection` にアクセスします。
-    2. **WebAssembly Garbage Collection** を有効にします。
+    2. **WebAssembly Garbage Collection** を有効（Enable）にします。
     3. ブラウザを再起動します。
 
 </tab>
 <tab title="Firefox">
 
-バージョン 109 以降の場合：
+バージョン 109 以降の場合:
 
 1. ブラウザで `about:config` にアクセスします。
 2. `javascript.options.wasm_function_references` と `javascript.options.wasm_gc` オプションを有効にします。
@@ -428,31 +432,33 @@ Kotlin/Wasm プロジェクトを実行するには、ターゲット環境の�
 </tab>
 <tab title="Edge">
 
-バージョン 109 以降の場合：
+バージョン 109 以降の場合:
 
-`--js-flags=--experimental-wasm-gc` コマンドライン引数を使用してアプリケーションを実行します。
+`--js-flags=--experimental-wasm-gc` コマンドライン引数を指定してアプリケーションを実行します。
 
 </tab>
 </tabs>
 
 ### Kotlin/Wasm へのフィードバック {id="leave-your-feedback-on-kotlin-wasm"}
 
-皆様からのフィードバックをお待ちしております。
+皆さまからのフィードバックをお待ちしております。
 
-* Kotlin Slack で直接開発者にフィードバックを提供してください。 — [招待を受ける](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up?_gl=1*ju6cbn*_ga*MTA3MTk5NDkzMC4xNjQ2MDY3MDU4*_ga_9J976DJZ68*MTY1ODMzNzA3OS4xMDAuMS4xNjU4MzQwODEwLjYw) して [#webassembly](https://kotlinlang.slack.com/archives/CDFP59223) チャンネルに参加してください。
-* Kotlin/Wasm で直面した問題は、[この YouTrack 課題](https://youtrack.jetbrains.com/issue/KT-56492)に報告してください。
+* Kotlin Slack で開発者に直接フィードバックを提供してください。[招待を受け取り](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up?_gl=1*ju6cbn*_ga*MTA3MTk5NDkzMC4xNjQ2MDY3MDU4*_ga_9J976DJZ68*MTY1ODMzNzA3OS4xMDAuMS4xNjU4MzQwODEwLjYw)、[#webassembly](https://kotlinlang.slack.com/archives/CDFP59223) チャンネルに参加してください。
+* Kotlin/Wasm で直面した問題は、[この YouTrack の課題](https://youtrack.jetbrains.com/issue/KT-56492) に報告してください。
 
 ## Kotlin/JVM {id="kotlin-jvm"}
 
-Kotlin 1.8.20 では、[Java 合成プロパティ参照のプレビュー](#preview-of-java-synthetic-property-references)と、[kapt スタブ生成タスクにおける JVM IR バックエンドのデフォルトサポート](#support-for-the-jvm-ir-backend-in-kapt-stub-generating-task-by-default)が導入されています。
+Kotlin 1.8.20 では、[Java 合成プロパティ参照のプレビュー](#preview-of-java-synthetic-property-references) と、[kapt スタブ生成タスクにおける JVM IR バックエンドのデフォルトでのサポート](#support-for-the-jvm-ir-backend-in-kapt-stub-generating-task-by-default) が導入されました。
 
 ### Java 合成プロパティ参照のプレビュー {id="preview-of-java-synthetic-property-references"}
 
-> この機能は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> この機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。評価目的でのみ使用してください。
+> [YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-Kotlin 1.8.20 では、Java の合成プロパティ（synthetic properties）に対する参照を作成できる機能が導入されました。たとえば、以下のような Java コードの場合です：
+Kotlin 1.8.20 では、Java の合成プロパティ（synthetic properties）への参照を作成する機能が導入されました。たとえば、次のような Java コードがある場合です。
 
 ```java
 public class Person {
@@ -474,21 +480,23 @@ public class Person {
 }
 ```
 
-Kotlin では以前から `person.age` と書くことができましたが、ここでの `age` は合成プロパティです。今回から、`Person::age` や `person::age` という参照を作成できるようになりました。`name` についても同様に機能します。
+Kotlin では従来より、合成プロパティとして `person.age` のように記述できました。
+今回から、`Person::age` や `person::age` への参照も作成できるようになりました。`name` についても同様に機能します。
 
 ```kotlin
 val persons = listOf(Person("Jack", 11), Person("Sofie", 12), Person("Peter", 11))
-    persons
-        // Java 合成プロパティへの参照を呼び出す：
-        .sortedBy(Person::age)
-        // Kotlin プロパティ構文を介して Java ゲッターを呼び出す：
-        .forEach { person -> println(person.name) }
+persons
+    // Java 合成プロパティへの参照を呼び出す:
+    .sortedBy(Person::age)
+    // Kotlin プロパティ構文を介して Java のゲッターを呼び出す:
+    .forEach { person -> println(person.name) }
 ```
 {validate="false"}
 
 #### Java 合成プロパティ参照を有効にする方法 {id="how-to-enable-java-synthetic-property-references"}
 
-この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` に以下を追加することで有効にできます。
+この機能を試すには、`-language-version 1.9` コンパイラオプションを有効にします。
+Gradle プロジェクトでは、`build.gradle(.kts)` に以下を追加することで設定できます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -522,25 +530,26 @@ tasks
 
 ### kapt スタブ生成タスクにおける JVM IR バックエンドのデフォルトサポート {id="support-for-the-jvm-ir-backend-in-kapt-stub-generating-task-by-default"}
 
-Kotlin 1.7.20 で、[kapt スタブ生成タスクにおける JVM IR バックエンドのサポート](whatsnew1720.md#support-for-the-jvm-ir-backend-in-kapt-stub-generating-task)を導入しました。本リリースより、このサポートがデフォルトで動作するようになります。有効にするために `gradle.properties` で `kapt.use.jvm.ir=true` を指定する必要はなくなりました。この機能に関するフィードバックを [YouTrack](https://youtrack.jetbrains.com/issue/KT-49682) でお待ちしております。
+Kotlin 1.7.20 では、[kapt スタブ生成タスクにおける JVM IR バックエンドのサポート](whatsnew1720.md#support-for-the-jvm-ir-backend-in-kapt-stub-generating-task) が導入されました。本リリースより、このサポートがデフォルトで動作するようになりました。有効にするために `gradle.properties` で `kapt.use.jvm.ir=true` を指定する必要はもうありません。
+この機能に関するフィードバックは、[YouTrack](https://youtrack.jetbrains.com/issue/KT-49682) までお寄せください。
 
 ## Kotlin/Native {id="kotlin-native"}
 
-Kotlin 1.8.20 には、サポートされる Kotlin/Native ターゲットの変更、Objective-C との相互運用性、CocoaPods Gradle プラグインの改善などのアップデートが含まれています：
+Kotlin 1.8.20 には、サポートされる Kotlin/Native ターゲットの変更、Objective-C との相互運用性、CocoaPods Gradle プラグインの改善などが含まれています。
 
-* [Kotlin/Native ターゲットの更新](#update-for-kotlin-native-targets)
+* [Kotlin/Native ターゲットのアップデート](#update-for-kotlin-native-targets)
 * [レガシーメモリマネージャの非推奨化](#deprecation-of-the-legacy-memory-manager)
-* [@import ディレクティブを含む Objective-C ヘッダーのサポート](#support-for-objective-c-headers-with-import-directives)
+* [@import ディレクティブを持つ Objective-C ヘッダーのサポート](#support-for-objective-c-headers-with-import-directives)
 * [CocoaPods Gradle プラグインにおけるリンク専用モードのサポート](#support-for-the-link-only-mode-in-cocoapods-gradle-plugin)
-* [UIKit におけるクラスメンバーとしての Objective-C エクステンションのインポート](#import-objective-c-extensions-as-class-members-in-uikit)
-* [コンパイラにおけるコンパイラキャッシュ管理の再実装](#reimplementation-of-compiler-cache-management-in-the-compiler)
+* [UIKit で Objective-C エクステンションをクラスメンバーとしてインポート](#import-objective-c-extensions-as-class-members-in-uikit)
+* [コンパイラ内でのコンパイラキャッシュ管理の再実装](#reimplementation-of-compiler-cache-management-in-the-compiler)
 * [CocoaPods Gradle プラグインにおける `useLibraries()` の非推奨化](#deprecation-of-uselibraries-in-cocoapods-gradle-plugin)
   
-### Kotlin/Native ターゲットの更新 {id="update-for-kotlin-native-targets"}
+### Kotlin/Native ターゲットのアップデート {id="update-for-kotlin-native-targets"}
   
-Kotlin チームは、Kotlin/Native でサポートされるターゲットのリストを再検討し、それらをティア（階層）に分け、Kotlin 1.8.20 から一部を非推奨にすることを決定しました。サポートされているターゲットと非推奨のターゲットの全リストについては、[Kotlin/Native ターゲットサポート](native-target-support.md)セクションを参照してください。
+Kotlin チームは、Kotlin/Native でサポートされるターゲットのリストを見直し、それらを層（ティア）に分割し、Kotlin 1.8.20 以降で一部を非推奨にすることを決定しました。サポート対象および非推奨のターゲットの全リストについては、[Kotlin/Native ターゲットサポート](native-target-support.md) セクションを参照してください。
 
-以下のターゲットは Kotlin 1.8.20 で非推奨となり、1.9.20 で削除される予定です：
+以下のターゲットは Kotlin 1.8.20 で非推奨となり、1.9.20 で削除される予定です。
 
 * `iosArm32`
 * `watchosX86`
@@ -550,31 +559,34 @@ Kotlin チームは、Kotlin/Native でサポートされるターゲットの�
 * `linuxMips32`
 * `linuxMipsel32`
 
-残りのターゲットについては、ターゲットが Kotlin/Native コンパイラでどの程度サポートおよびテストされているかに応じて、3 つのサポートティアが設けられました。ターゲットは別のティアに移動される可能性があります。例えば、`iosArm64` は [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/get-started.html) にとって重要であるため、将来的に完全なサポート（ティア 1）を提供できるよう最善を尽くします。
+残りのターゲットについては、Kotlin/Native コンパイラでのサポート状況やテスト状況に応じて、現在3つのサポートティアに分かれています。ターゲットは別のティアに移動することがあります。たとえば、`iosArm64` は [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/get-started.html) にとって重要であるため、将来的に完全なサポートを提供できるよう最善を尽くす予定です。
 
-ライブラリの作者であれば、これらのターゲットティアは CI ツールでどのターゲットをテストし、どれをスキップするかを決定するのに役立ちます。Kotlin チームも、[kotlinx.coroutines](coroutines-guide.md) のような公式 Kotlin ライブラリを開発する際に同様のアプローチを採用します。
+ライブラリの作者であれば、これらのターゲットティアを参考に、CI ツールでテストするターゲットとスキップするターゲットを判断できます。Kotlin チームも、[kotlinx.coroutines](coroutines-guide.md) などの公式 Kotlin ライブラリを開発する際に同様のアプローチを採用します。
 
-これらの変更の理由についての詳細は、[ブログ投稿](https://blog.jetbrains.com/kotlin/2023/02/update-regarding-kotlin-native-targets/)を確認してください。
+これらの変更の理由についての詳細は、[ブログ記事](https://blog.jetbrains.com/kotlin/2023/02/update-regarding-kotlin-native-targets/) をご覧ください。
 
 ### レガシーメモリマネージャの非推奨化 {id="deprecation-of-the-legacy-memory-manager"}
 
-1.8.20 以降、レガシーメモリマネージャは非推奨となり、1.9.20 で削除される予定です。[新しいメモリマネージャ](native-memory-manager.md)は 1.7.20 でデフォルトで有効になっており、さらなる安定性のアップデートとパフォーマンスの向上が行われています。
+1.8.20 より、レガシーメモリマネージャは非推奨となり、1.9.20 で削除される予定です。
+[新しいメモリマネージャ](native-memory-manager.md) は 1.7.20 でデフォルトで有効化され、さらなる安定性の向上とパフォーマンスの改善が行われてきました。
 
-まだレガシーメモリマネージャを使用している場合は、`gradle.properties` から `kotlin.native.binary.memoryModel=strict` オプションを削除し、[移行ガイド](native-migration-guide.md)に従って必要な変更を行ってください。
+まだレガシーメモリマネージャを使用している場合は、`gradle.properties` から `kotlin.native.binary.memoryModel=strict` オプションを削除し、[マイグレーションガイド](native-migration-guide.md) に従って必要な変更を行ってください。
 
-新しいメモリマネージャは `wasm32` ターゲットをサポートしていません。このターゲットも[本リリースより](#update-for-kotlin-native-targets)非推奨となっており、1.9.20 で削除されます。
+新しいメモリマネージャは `wasm32` ターゲットをサポートしていません。このターゲットも [本リリース以降で非推奨](#update-for-kotlin-native-targets) となり、1.9.20 で削除される予定です。
 
-### @import ディレクティブを含む Objective-C ヘッダーのサポート {id="support-for-objective-c-headers-with-import-directives"}
+### @import ディレクティブを持つ Objective-C ヘッダーのサポート {id="support-for-objective-c-headers-with-import-directives"}
 
-> この機能は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> この機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。オプトインが必要です（詳細は後述）。評価目的でのみ使用してください。
+> [YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-Kotlin/Native で `@import` ディレクティブを含む Objective-C ヘッダーをインポートできるようになりました。この機能は、自動生成された Objective-C ヘッダーを持つ Swift ライブラリや、Swift で記述された CocoaPods の依存関係クラスを使用する際に便利です。
+Kotlin/Native で `@import` ディレクティブを含む Objective-C ヘッダーをインポートできるようになりました。この機能は、自動生成された Objective-C ヘッダーを持つ Swift ライブラリや、Swift で書かれた CocoaPods 依存関係のクラスを利用する場合に役立ちます。
 
-以前は、cinterop ツールは `@import` ディレクティブを介して Objective-C モジュールに依存するヘッダーを解析できませんでした。これは `-fmodules` オプションのサポートが不足していたためです。
+従来、cinterop ツールは `@import` ディレクティブを介して Objective-C モジュールに依存するヘッダーの解析に失敗していました。原因は `-fmodules` オプションのサポートが不足していたためです。
 
-Kotlin 1.8.20 以降、`@import` を含む Objective-C ヘッダーを使用できるようになりました。使用するには、定義ファイルで `compilerOpts` として `-fmodules` オプションをコンパイラに渡します。[CocoaPods 統合](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html)を使用している場合は、次のように `pod()` 関数の設定ブロックで cinterop オプションを指定します：
+Kotlin 1.8.20 以降では、`@import` を含む Objective-C ヘッダーを使用できます。これを行うには、定義ファイル内の `compilerOpts` として `-fmodules` オプションをコンパイラに渡します。[CocoaPods 連携](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html) を使用している場合は、以下のように `pod()` 関数の設定ブロックで cinterop オプションを指定します。
 
 ```kotlin
 kotlin {
@@ -593,15 +605,16 @@ kotlin {
 }
 ```
 
-これは[非常に待ち望まれていた機能](https://youtrack.jetbrains.com/issue/KT-39120)であり、将来のリリースでデフォルトにできるよう、[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+これは [非常に待望されていた機能](https://youtrack.jetbrains.com/issue/KT-39120) であり、今後のリリースでデフォルト機能とできるように、[YouTrack](https://kotl.in/issue) でのフィードバックを歓迎します。
 
 ### CocoaPods Gradle プラグインにおけるリンク専用モードのサポート {id="support-for-the-link-only-mode-in-cocoapods-gradle-plugin"}
 
-Kotlin 1.8.20 では、動的フレームワークを持つ Pod の依存関係を、cinterop バインディングを生成せずにリンク専用として使用できるようになりました。これは、cinterop バインディングがすでに生成されている場合に便利です。
+Kotlin 1.8.20 では、動的フレームワークを持つ Pod 依存関係を、cinterop バインディングを生成せずにリンクのみに使用できるようになりました。これは、cinterop バインディングがすでに生成されている場合に便利です。
 
-ライブラリとアプリの 2 つのモジュールを持つプロジェクトを考えてみましょう。ライブラリは Pod に依存していますが、フレームワークは生成せず、`.klib` のみを生成します。アプリはライブラリに依存し、動的フレームワークを生成します。この場合、このフレームワークをライブラリが依存する Pod とリンクさせる必要がありますが、ライブラリ用としてバインディングはすでに生成されているため、cinterop バインディングは必要ありません。
+ライブラリとアプリという2つのモジュールを持つプロジェクトを考えてみましょう。ライブラリは Pod に依存していますが、フレームワークは生成せず、`.klib` のみを生成します。アプリはそのライブラリに依存し、動的フレームワークを生成します。
+この場合、このフレームワークをライブラリが依存している Pod とリンクする必要がありますが、ライブラリ側ですでに生成されているため、cinterop バインディングは不要です。
 
-この機能を有効にするには、Pod への依存関係を追加する際に `linkOnly` オプションまたはビルダープロパティを使用します：
+この機能を有効にするには、Pod への依存関係を追加する際に `linkOnly` オプションまたはビルダープロパティを使用します。
 
 ```kotlin
 cocoapods {
@@ -614,64 +627,66 @@ cocoapods {
 }
 ```
 
-> 静的フレームワークでこのオプションを使用すると、Pod は静的フレームワークのリンクに使用されないため、Pod の依存関係が完全に削除されます。
+> 静的フレームワークでこのオプションを使用すると、静的フレームワークのリンクには Pod が使用されないため、Pod の依存関係が完全に削除されます。
 >
 {style="note"}
 
-### UIKit におけるクラスメンバーとしての Objective-C エクステンションのインポート {id="import-objective-c-extensions-as-class-members-in-uikit"}
+### UIKit で Objective-C エクステンションをクラスメンバーとしてインポート {id="import-objective-c-extensions-as-class-members-in-uikit"}
 
-Xcode 14.1 以降、Objective-C クラスの一部のメソッドがカテゴリーメンバーに移動されました。これにより、以前は異なる Kotlin API が生成され、これらのメソッドがメソッドではなく Kotlin エクステンションとしてインポートされていました。
+Xcode 14.1 以降、Objective-C クラスの一部のメソッドがカテゴリメンバーに移動されました。これにより、異なる Kotlin API が生成されるようになり、これらのメソッドがメソッドではなく Kotlin の拡張関数としてインポートされていました。
 
-これにより、UIKit を使用してメソッドをオーバーライドする際に問題が発生することがありました。例えば、Kotlin で UIView をサブクラス化する際に、`drawRect()` や `layoutSubviews()` メソッドをオーバーライドできなくなっていました。
+そのため、UIKit を使用してメソッドをオーバーライドする際に問題が発生していた可能性があります。たとえば、Kotlin で `UIView` をサブクラス化する際に `drawRect()` や `layoutSubviews()` メソッドをオーバーライドできなくなっていました。
 
-1.8.20 以降、NSView および UIView クラスと同じヘッダーで宣言されているカテゴリーメンバーは、これらのクラスのメンバーとしてインポートされます。つまり、NSView および UIView を継承したメソッドは、他のメソッドと同様に簡単にオーバーライドできるようになります。
+1.8.20 以降、`NSView` および `UIView` クラスと同じヘッダーで宣言されているカテゴリメンバーは、これらのクラスのメンバーとしてインポートされます。これにより、`NSView` や `UIView` をサブクラス化するメソッドを、他のメソッドと同様に簡単にオーバーライドできるようになります。
 
-すべてが順調に進めば、すべての Objective-C クラスに対してこの動作をデフォルトで有効にする予定です。
+問題がなければ、将来的にすべての Objective-C クラスに対してこの動作をデフォルトで有効にする予定です。
 
-### コンパイラにおけるコンパイラキャッシュ管理の再実装 {id="reimplementation-of-compiler-cache-management-in-the-compiler"}
+### コンパイラ内でのコンパイラキャッシュ管理の再実装 {id="reimplementation-of-compiler-cache-management-in-the-compiler"}
 
-コンパイラキャッシュの進化を加速させるため、コンパイラキャッシュの管理を Kotlin Gradle プラグインから Kotlin/Native コンパイラに移動しました。これにより、コンパイル時間やコンパイラキャッシュの柔軟性に関するいくつかの重要な改善への道が開かれました。
+コンパイラキャッシュの進化を加速させるため、コンパイラキャッシュの管理を Kotlin Gradle プラグインから Kotlin/Native コンパイラへと移動しました。これにより、コンパイル時間やコンパイラキャッシュの柔軟性に関するものを含め、いくつかの重要な改善への取り組みが可能になりました。
 
-何か問題が発生し、以前の動作に戻す必要がある場合は、`kotlin.native.cacheOrchestration=gradle` という Gradle プロパティを使用してください。
+何らかの問題が発生し、以前の動作に戻す必要がある場合は、`kotlin.native.cacheOrchestration=gradle` という Gradle プロパティを使用してください。
 
-これに関するフィードバックを [YouTrack](https://kotl.in/issue) でお待ちしております。
+これに関するフィードバックは [YouTrack](https://kotl.in/issue) までお寄せください。
 
 ### CocoaPods Gradle プラグインにおける useLibraries() の非推奨化 {id="deprecation-of-uselibraries-in-cocoapods-gradle-plugin"}
 
-Kotlin 1.8.20 では、静的ライブラリ用の [CocoaPods 統合](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html)で使用される `useLibraries()` 関数の非推奨サイクルが開始されます。
+Kotlin 1.8.20 では、静的ライブラリ用の [CocoaPods 連携](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html) で使用されていた `useLibraries()` 関数の非推奨化サイクルを開始します。
 
-静的ライブラリを含む Pod への依存を許可するために `useLibraries()` 関数を導入しましたが、時間の経過とともにこのケースは非常に稀になりました。ほとんどの Pod はソースで配布されており、バイナリ配布には Objective-C フレームワークまたは XCFramework が一般的です。
+`useLibraries()` 関数は、静的ライブラリを含む Pod への依存を可能にするために導入されました。時が経つにつれ、このケースは非常に稀になりました。ほとんどの Pod はソースコードによって配布され、バイナリ配布には Objective-C フレームワークや XCFramework が一般的です。
 
-この関数はあまり使われておらず、Kotlin CocoaPods Gradle プラグインの開発を複雑にする問題を引き起こしているため、非推奨にすることを決定しました。
+この関数はあまり使われておらず、Kotlin CocoaPods Gradle プラグインの開発を複雑にする問題を引き起こしていたため、非推奨とすることを決定しました。
 
-フレームワークと XCFramework の詳細については、[最終的なネイティブバイナリのビルド](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html)を参照してください。
+フレームワークと XCFramework の詳細については、[ネイティブバイナリのビルド](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html) を参照してください。
 
 ## Kotlin Multiplatform {id="kotlin-multiplatform"}
 
-Kotlin 1.8.20 では、Kotlin Multiplatform の開発体験を向上させるために以下のアップデートが行われました：
+Kotlin 1.8.20 では、開発者体験を向上させるために Kotlin Multiplatform に以下のアップデートが行われました。
 
 * [ソースセット階層をセットアップするための新しいアプローチ](#new-approach-to-source-set-hierarchy)
-* [Kotlin Multiplatform における Gradle コンポジットビルドサポートのプレビュー](#preview-of-gradle-composite-builds-support-in-kotlin-multiplatform)
+* [Kotlin Multiplatform における Gradle 複合ビルドサポートのプレビュー](#preview-of-gradle-composite-builds-support-in-kotlin-multiplatform)
 * [Xcode における Gradle エラー出力の改善](#improved-output-for-gradle-errors-in-xcode)
 
 ### ソースセット階層への新しいアプローチ {id="new-approach-to-source-set-hierarchy"}
 
-> ソースセット階層への新しいアプローチは[実験的](components-stability.md#stability-levels-explained)です。将来の Kotlin リリースで予告なく変更される可能性があります。オプトインが必要です（詳細は以下を参照）。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> ソースセット階層への新しいアプローチは [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> 今後の Kotlin リリースで予告なしに変更される可能性があります。オプトインが必要です（詳細は後述）。
+> [YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-Kotlin 1.8.20 では、マルチプラットフォームプロジェクトでソースセット階層をセットアップする新しい方法である「デフォルトターゲット階層 (default target hierarchy)」が提供されます。この新しいアプローチは、[設計上の欠陥](#why-replace-shortcuts)があった `ios` のようなターゲットショートカットを置き換えることを目的としています。
+Kotlin 1.8.20 では、マルチプラットフォームプロジェクトでソースセット階層をセットアップする新しい方法である、デフォルトターゲット階層（default target hierarchy）が提供されます。新しいアプローチは、[設計上の欠点](#why-replace-shortcuts) があった `ios` のようなターゲットショートカットを置き換えることを目的としています。
 
-デフォルトターゲット階層の背後にある考え方はシンプルです。プロジェクトがコンパイルされるすべてのターゲットを明示的に宣言すると、Kotlin Gradle プラグインが指定されたターゲットに基づいて共有ソースセットを自動的に作成します。
+デフォルトターゲット階層の背後にある考え方はシンプルです。プロジェクトがコンパイルするすべてのターゲットを明示的に宣言すると、Kotlin Gradle プラグインが指定されたターゲットに基づいて共有ソースセットを自動的に作成します。
 
 #### プロジェクトのセットアップ {id="set-up-your-project"}
 
-シンプルなマルチプラットフォームモバイルアプリの例を考えてみましょう：
+シンプルなマルチプラットフォームモバイルアプリの例を考えてみましょう。
 
 ```kotlin
 @OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
-    // デフォルトターゲット階層を有効にする：
+    // デフォルトターゲット階層を有効にする:
     targetHierarchy.default()
 
     android()
@@ -680,129 +695,135 @@ kotlin {
 }
 ```
 
-デフォルトターゲット階層は、考えられるすべてのターゲットとその共有ソースセットのテンプレートのようなものだと考えることができます。コード内で最終的なターゲットである `android`、`iosArm64`、`iosSimulatorArm64` を宣言すると、Kotlin Gradle プラグインはテンプレートから適切な共有ソースセットを見つけ、それらを自動的に作成します。結果として得られる階層は次のようになります：
+デフォルトターゲット階層は、可能性のあるすべてのターゲットとその共有ソースセットのテンプレートと考えることができます。コードで最終ターゲットである `android`、`iosArm64`、`iosSimulatorArm64` を宣言すると、Kotlin Gradle プラグインがテンプレートから適切な共有ソースセットを見つけて作成します。結果として得られる階層は次のようになります。
 
 ![デフォルトターゲット階層の使用例](default-hierarchy-example.svg){thumbnail="true" width="350" thumbnail-same-file="true"}
 
-緑色のソースセットは実際に作成されプロジェクト内に存在しますが、デフォルトテンプレートにある灰色のソースセットは無視されます。ご覧の通り、プロジェクト内に watchOS ターゲットがないため、Kotlin Gradle プラグインは `watchos` ソースセットを作成していません。
+緑色のソースセットは実際に作成されてプロジェクト内に存在しますが、デフォルトテンプレートからの灰色のソースセットは無視されます。ご覧のとおり、プロジェクトに watchOS ターゲットが存在しないため、Kotlin Gradle プラグインはたとえば `watchos` ソースセットを作成していません。
 
-`watchosArm64` などの watchOS ターゲットを追加すると、`watchos` ソースセットが作成され、`apple`、`native`、`common` ソースセットのコードも `watchosArm64` 用にコンパイルされるようになります。
+もし `watchosArm64` のような watchOS ターゲットを追加すると、`watchos` ソースセットが作成され、`apple`、`native`、`common` ソースセットのコードも `watchosArm64` 向けにコンパイルされるようになります。
 
-デフォルトターゲット階層の完全なスキームは[ドキュメント](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html#default-hierarchy-template)で確認できます。
+デフォルトターゲット階層の完全なスキームは、[ドキュメント](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html#default-hierarchy-template) に記載されています。
 
-> この例では、`apple` と `native` ソースセットは `iosArm64` と `iosSimulatorArm64` ターゲットに対してのみコンパイルされます。したがって、その名前に反して、これらはフル iOS API にアクセスできます。`native` などのソースセットの場合、すべてのネイティブターゲットで使用可能な API のみにアクセスできると期待されるかもしれませんが、この動作は将来変更される可能性があります。
+> この例では、`apple` および `native` ソースセットは `iosArm64` と `iosSimulatorArm64` ターゲットに対してのみコンパイルされます。
+> したがって、その名前にかかわらず、それらのソースセットは完全な iOS API にアクセスできます。
+> これは `native` のようなソースセットにとって直感に反するかもしれません（すべてのネイティブターゲットで利用可能な API のみにアクセスできると期待されるかもしれないため）。この動作は将来変更される可能性があります。
 >
 {style="note"}
 
-#### なぜショートカットを置き換えるのか {initial-collapse-state="collapsed" collapsible="true" id="why-replace-shortcuts"}
+#### ショートカットを置き換える理由 {initial-collapse-state="collapsed" collapsible="true" id="why-replace-shortcuts"}
 
-ソースセットの階層を作成するのは冗長になりがちで、間違いやすく、初心者には不親切です。以前の解決策は、階層の一部を作成する `ios` のようなショートカットを導入することでした。しかし、ショートカットを使用してみると、大きな設計上の欠陥があることが判明しました。それは、変更が難しいということです。
+ソースセット階層の作成は冗長になりがちで、エラーが発生しやすく、初心者にとって扱いづらいものでした。以前の解決策は、階層の一部を作成してくれる `ios` のようなショートカットを導入することでした。しかし、ショートカットを運用するうちに、大きな設計上の欠点があることがわかりました。それは「変更が難しい」ということです。
 
-例えば `ios` ショートカットを見てみましょう。これは `iosArm64` と `iosX64` ターゲットのみを作成しますが、これは混乱を招く可能性があり、`iosSimulatorArm64` ターゲットも必要とする M1 ベースのホストで作業する場合に問題を引き起こす可能性があります。しかし、`iosSimulatorArm64` ターゲットを追加することは、ユーザープロジェクトにとって非常に破壊的な変更になる可能性があります：
+たとえば、`ios` ショートカットを取り上げてみましょう。これは `iosArm64` と `iosX64` ターゲットのみを作成するため、`iosSimulatorArm64` ターゲットも必要とする M1 ベースのホストで作業する場合に混乱を招き、問題につながる可能性がありました。しかし、`iosSimulatorArm64` ターゲットを追加することは、ユーザーのプロジェクトにとって非常に破壊的な変更になる可能性があります。
 
-* `iosMain` ソースセットで使用されるすべての依存関係が `iosSimulatorArm64` ターゲットをサポートしている必要があります。そうでなければ、依存関係の解決が失敗します。
-* 新しいターゲットを追加した際に、`iosMain` で使用されていた一部のネイティブ API が消える可能性があります（`iosSimulatorArm64` の場合は可能性は低いですが）。
-* Intel ベースの MacBook で小さなペットプロジェクトを書いている場合など、この変更が全く必要ないケースもあります。
+* `iosMain` ソースセットで使用されているすべての依存関係が `iosSimulatorArm64` ターゲットをサポートしている必要があります。そうでなければ、依存関係の解決に失敗します。
+* 新しいターゲットを追加すると、`iosMain` で使用されていた一部のネイティブ API が利用できなくなる可能性があります（`iosSimulatorArm64` のケースでは可能性は低いです）。
+* Intel ベースの MacBook でちょっとした個人プロジェクトを書いている場合など、状況によってはこの変更がまったく必要ないこともあります。
 
-ショートカットが階層構成の問題を解決していないことは明らかであり、そのため、ある時点から新しいショートカットの追加を中止しました。
+ショートカットでは階層設定の問題を解決できないことが明らかになったため、ある時点から新しいショートカットの追加を停止しました。
 
-デフォルトターゲット階層は一見ショートカットに似ていますが、決定的な違いがあります：**ユーザーがターゲットのセットを明示的に指定しなければならない**という点です。このセットによって、プロジェクトがどのようにコンパイル・公開され、依存関係の解決にどのように参加するかが決まります。このセットは固定されているため、Kotlin Gradle プラグインによるデフォルト構成の変更がエコシステムに与える影響は大幅に少なくなり、ツールによる移行支援も容易になります。
+デフォルトターゲット階層は一見ショートカットと似ているように見えるかもしれませんが、決定的な違いがあります。それは、**ユーザーがターゲットのセットを明示的に指定しなければならない** という点です。このセットによって、プロジェクトがどのようにコンパイルされ、公開され、依存関係の解決に関与するかが定義されます。このセットが固定されているため、Kotlin Gradle プラグインからのデフォルト構成への変更が生態系に与える混乱は大幅に少なくなり、ツールによる移行支援もはるかに容易になります。
 
 #### デフォルト階層を有効にする方法 {id="how-to-enable-the-default-hierarchy"}
 
-この新機能は[実験的](components-stability.md#stability-levels-explained)です。Kotlin Gradle ビルドスクリプトでは、`@OptIn(ExperimentalKotlinGradlePluginApi::class)` でオプトインする必要があります。
+この新機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。Kotlin Gradle ビルドスクリプトでは、`@OptIn(ExperimentalKotlinGradlePluginApi::class)` でオプトインする必要があります。
 
-詳細は [Hierarchical project structure](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html#default-hierarchy-template) を参照してください。
+詳細については、[階層的なプロジェクト構造](https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html#default-hierarchy-template) を参照してください。
 
-#### フィードバックのお願い {id="leave-feedback"}
+#### フィードバックの送信 {id="leave-feedback"}
 
-これはマルチプラットフォームプロジェクトにおける大きな変更です。より良くするために、ぜひ[フィードバック](https://kotl.in/issue)をお寄せください。
+これはマルチプラットフォームプロジェクトに対する大きな変更です。さらに良いものにするため、皆さまからの [フィードバック](https://kotl.in/issue) をお待ちしております。
 
-### Kotlin Multiplatform における Gradle コンポジットビルドサポートのプレビュー {id="preview-of-gradle-composite-builds-support-in-kotlin-multiplatform"}
+### Kotlin Multiplatform における Gradle 複合ビルドサポートのプレビュー {id="preview-of-gradle-composite-builds-support-in-kotlin-multiplatform"}
 
-> この機能は、Kotlin Gradle プラグイン 1.8.20 以降の Gradle ビルドでサポートされています。IDE サポートについては、IntelliJ IDEA 2023.1 Beta 2 (231.8109.2) 以降と、Kotlin Gradle プラグイン 1.8.20 を任意の Kotlin IDE プラグインで使用してください。
+> この機能は Kotlin Gradle プラグイン 1.8.20 から Gradle ビルドでサポートされています。IDE サポートについては、IntelliJ IDEA 2023.1 Beta 2 (231.8109.2) 以降と、任意の Kotlin IDE プラグインを含む Kotlin Gradle プラグイン 1.8.20 を使用してください。
 >
 {style="note"}
 
-1.8.20 以降、Kotlin Multiplatform は [Gradle コンポジットビルド (composite builds)](https://docs.gradle.org/current/userguide/composite_builds.html) をサポートします。コンポジットビルドを使用すると、別々のプロジェクトのビルドや、同じプロジェクトの異なる部分を単一のビルドに含めることができます。
+1.8.20 より、Kotlin Multiplatform は [Gradle 複合ビルド (composite builds)](https://docs.gradle.org/current/userguide/composite_builds.html) をサポートします。複合ビルドを使用すると、別個のプロジェクトのビルドや同じプロジェクトのパーツを単一のビルドに含めることができます。
 
-技術的な課題により、Kotlin Multiplatform での Gradle コンポジットビルドの使用は部分的にしかサポートされていませんでした。Kotlin 1.8.20 には、より多様なプロジェクトで動作する改善されたサポートのプレビューが含まれています。これを試すには、`gradle.properties` に以下のオプションを追加してください：
+技術的な課題により、Kotlin Multiplatform での Gradle 複合ビルドの使用は部分的にしかサポートされていませんでした。Kotlin 1.8.20 には、より多様なプロジェクトで機能する、改善されたサポートのプレビューが含まれています。
+これを試すには、`gradle.properties` に以下のオプションを追加してください。
 
 ```none
 kotlin.mpp.import.enableKgpDependencyResolution=true
 ```
 
-このオプションにより、新しいインポートモードのプレビューが有効になります。コンポジットビルドのサポートに加えて、インポートをより安定させるための主要なバグ修正や改善が含まれており、マルチプラットフォームプロジェクトでのインポート体験がよりスムーズになります。
+このオプションにより、新しいインポートモードのプレビューが有効になります。複合ビルドのサポートに加えて、インポートをより安定させるための主要なバグ修正と改善が含まれているため、マルチプラットフォームプロジェクトでのインポート体験がよりスムーズになります。
 
 #### 既知の問題 {id="known-issues"}
 
-これはまだ安定化が必要なプレビュー版であり、途中でインポートに関する問題が発生する可能性があります。Kotlin 1.8.20 の最終リリースまでに修正を予定している既知の問題は以下の通りです：
+これはまだプレビューバージョンであり、さらなる安定化が必要です。インポートの過程でいくつかの問題が発生する可能性があります。Kotlin 1.8.20 の最終リリースまでに修正を予定している既知の問題は以下のとおりです。
 
-* IntelliJ IDEA 2023.1 EAP 用の Kotlin 1.8.20 プラグインはまだ利用できません。それにもかかわらず、Kotlin Gradle プラグインのバージョンを 1.8.20 に設定すれば、この IDE でコンポジットビルドを試すことができます。
-* プロジェクトに `rootProject.name` が指定されたビルドが含まれている場合、コンポジットビルドで Kotlin メタデータの解決に失敗することがあります。回避策と詳細については、この [Youtrack 課題](https://youtrack.jetbrains.com/issue/KT-56536)を参照してください。
+* IntelliJ IDEA 2023.1 EAP 用の Kotlin 1.8.20 プラグインはまだ利用できません。それにもかかわらず、Kotlin Gradle プラグインのバージョンを 1.8.20 に設定し、この IDE で複合ビルドを試すことは可能です。
+* プロジェクトに `rootProject.name` が指定されたビルドが含まれている場合、複合ビルドが Kotlin メタデータの解決に失敗することがあります。回避策と詳細については、この [YouTrack の課題](https://youtrack.jetbrains.com/issue/KT-56536) を参照してください。
 
-ぜひお試しいただき、Kotlin 1.9.0 でデフォルトにするための助けとなるよう、[YouTrack](https://kotl.in/issue) にレポートをお寄せください。
+ぜひ試してみて、Kotlin 1.9.0 でデフォルト化できるよう [YouTrack](https://kotl.in/issue) にすべてのレポートをお寄せください。
 
 ### Xcode における Gradle エラー出力の改善 {id="improved-output-for-gradle-errors-in-xcode"}
 
-Xcode でマルチプラットフォームプロジェクトをビルドする際に問題が発生した場合、「Command PhaseScriptExecution failed with a nonzero exit code」というエラーに遭遇したことがあるかもしれません。このメッセージは Gradle の呼び出しが失敗したことを示していますが、問題の特定にはあまり役立ちません。
+Xcode でマルチプラットフォームプロジェクトをビルドする際に問題が発生した場合、「Command PhaseScriptExecution failed with a nonzero exit code」というエラーに遭遇したことがあるかもしれません。
+このメッセージは Gradle の呼び出しが失敗したことを示していますが、問題を特定しようとする際にはあまり役立ちません。
 
-Kotlin 1.8.20 以降、Xcode は Kotlin/Native コンパイラからの出力を解析できるようになりました。さらに、Gradle ビルドが失敗した場合には、Xcode 上で根本原因となる例外からの追加エラーメッセージが表示されるようになります。多くの場合、これにより根本的な問題を特定するのに役立ちます。
+Kotlin 1.8.20 以降、Xcode は Kotlin/Native コンパイラからの出力をパースできるようになりました。さらに、Gradle ビルドが失敗した場合は、Xcode に根本原因となった例外からの追加のエラーメッセージが表示されます。ほとんどの場合、これにより根本的な問題を特定しやすくなります。
 
 ![Xcode における Gradle エラー出力の改善](xcode-gradle-output.png){width=700}
 
-新しい動作は、マルチプラットフォームプロジェクトの iOS フレームワークを Xcode の iOS アプリケーションに接続する `embedAndSignAppleFrameworkForXcode` などの Xcode 統合用の標準 Gradle タスクでデフォルトで有効になっています。また、`kotlin.native.useXcodeMessageStyle` Gradle プロパティを使用して有効化（または無効化）することもできます。
+この新しい動作は、マルチプラットフォームプロジェクトの iOS フレームワークを Xcode 内の iOS アプリケーションに接続する `embedAndSignAppleFrameworkForXcode` など、Xcode 統合用の標準 Gradle タスクでデフォルトで有効になっています。また、`kotlin.native.useXcodeMessageStyle` Gradle プロパティを使用して有効（または無効）にすることもできます。
 
 ## Kotlin/JavaScript {id="kotlin-javascript"}
 
-Kotlin 1.8.20 では、TypeScript 定義の生成方法が変更されました。また、デバッグ体験を向上させるための変更も含まれています：
+Kotlin 1.8.20 では、TypeScript 定義の生成方法が変更されました。また、デバッグ体験を向上させるための変更も含まれています。
 
-* [Gradle プラグインからの Dukat 統合の削除](#removal-of-dukat-integration-from-gradle-plugin)
-* [ソースマップにおける Kotlin の変数名と関数名](#kotlin-variable-and-function-names-in-source-maps)
-* [TypeScript 定義ファイル生成のオプトイン制への変更](#opt-in-for-generation-of-typescript-definition-files)
+* [Gradle プラグインからの Dukat 連携の削除](#removal-of-dukat-integration-from-gradle-plugin)
+* [ソースマップ内の Kotlin 変数名および関数名](#kotlin-variable-and-function-names-in-source-maps)
+* [TypeScript 定義ファイル生成のオプトイン化](#opt-in-for-generation-of-typescript-definition-files)
 
-### Gradle プラグインからの Dukat 統合の削除 {id="removal-of-dukat-integration-from-gradle-plugin"}
+### Gradle プラグインからの Dukat 連携の削除 {id="removal-of-dukat-integration-from-gradle-plugin"}
 
-Kotlin 1.8.20 では、[実験的](components-stability.md#stability-levels-explained)であった Dukat 統合を Kotlin/JavaScript Gradle プラグインから削除しました。Dukat 統合は、TypeScript 宣言ファイル (`.d.ts`) から Kotlin の外部宣言への自動変換をサポートしていました。
+Kotlin 1.8.20 では、Kotlin/JavaScript Gradle プラグインから [実験的 (Experimental)](components-stability.md#stability-levels-explained) な Dukat 連携を削除しました。Dukat 連携は、TypeScript 宣言ファイル（`.d.ts`）を Kotlin の外部宣言（external declarations）へ自動変換することをサポートしていました。
 
-TypeScript 宣言ファイル (`.d.ts`) から Kotlin の外部宣言への変換は、引き続き弊社の [Dukat ツール](https://github.com/Kotlin/dukat)を代わりに使用して行うことができます。
+代わりに [Dukat ツール](https://github.com/Kotlin/dukat) を使用することで、引き続き TypeScript 宣言ファイル（`.d.ts`）を Kotlin の外部宣言に変換できます。
 
-> Dukat ツールは[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。
+> Dukat ツールは [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。
 >
 {style="warning"}
 
-### ソースマップにおける Kotlin の変数名と関数名 {id="kotlin-variable-and-function-names-in-source-maps"}
+### ソースマップ内の Kotlin 変数名および関数名 {id="kotlin-variable-and-function-names-in-source-maps"}
 
-デバッグを支援するために、Kotlin コードで宣言した変数名や関数名をソースマップに追加できる機能を導入しました。1.8.20 以前はソースマップでこれらを利用できなかったため、デバッガーでは常に生成された JavaScript の変数名と関数名が表示されていました。
+デバッグを支援するため、Kotlin コードで宣言した変数や関数の名前をソースマップに追加する機能が導入されました。1.8.20 より前はこれらがソースマップに含まれていなかったため、デバッガでは常に生成された JavaScript の変数名と関数名が表示されていました。
 
-Gradle ファイル `build.gradle.kts` の `sourceMapNamesPolicy`、または `-source-map-names-policy` コンパイラオプションを使用して、追加される内容を設定できます。以下の表に可能な設定を示します：
+Gradle ファイル `build.gradle.kts` の `sourceMapNamesPolicy`、またはコンパイラオプション `-source-map-names-policy` を使用して、追加する内容を設定できます。以下の表に設定可能な値を示します。
 
-| 設定                 | 説明                                                   | 出力例                            |
-|-------------------------|-------------------------------------------------------|-----------------------------------|
-| `simple-names`          | 変数名と単純な関数名が追加されます。（デフォルト）       | `main`                            |
-| `fully-qualified-names` | 変数名と完全修飾関数名が追加されます。                 | `com.example.kjs.playground.main` |
-| `no`                    | 変数名や関数名は追加されません。                         | N/A                               |
+| 設定                     | 説明                                                           | 出力例                            |
+|-------------------------|----------------------------------------------------------------|-----------------------------------|
+| `simple-names`          | 変数名と単純関数名が追加されます。（デフォルト）               | `main`                            |
+| `fully-qualified-names` | 変数名と完全修飾関数名が追加されます。                         | `com.example.kjs.playground.main` |
+| `no`                    | 変数名や関数名は追加されません。                               | N/A                               |
 
-`build.gradle.kts` ファイルでの設定例を以下に示します：
+`build.gradle.kts` ファイルでの設定例を以下に示します。
 
 ```kotlin
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.Kotlin2JsCompile>().configureEach {
-    compilercompileOptions.sourceMapNamesPolicy.set(org.jetbrains.kotlin.gradle.dsl.JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_FQ_NAMES) // または SOURCE_MAP_NAMES_POLICY_NO, SOURCE_MAP_NAMES_POLICY_SIMPLE_NAMES
+    compilercompileOptions.sourceMapNamesPolicy.set(org.jetbrains.kotlin.gradle.dsl.JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_FQ_NAMES) // または SOURCE_MAP_NAMES_POLICY_NO、SOURCE_MAP_NAMES_POLICY_SIMPLE_NAMES
 }
 ```
 {validate="false"}
 
-Chromium ベースのブラウザで提供されているようなデバッグツールは、ソースマップからオリジナルの Kotlin 名を取得し、スタックトレースの可読性を向上させることができます。楽しいデバッグを！
+Chromium ベースのブラウザで提供されているようなデバッグツールは、ソースマップから元の Kotlin の名前を取得し、スタックトレースの可読性を向上させることができます。快適なデバッグをお楽しみください！
 
-> ソースマップへの変数名と関数名の追加は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。
+> ソースマップへの変数名および関数名の追加は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。
 >
 {style="warning"}
 
-### TypeScript 定義ファイル生成のオプトイン制への変更 {id="opt-in-for-generation-of-typescript-definition-files"}
+### TypeScript 定義ファイル生成のオプトイン化 {id="opt-in-for-generation-of-typescript-definition-files"}
 
-以前は、実行可能ファイルを生成するプロジェクト (`binaries.executable()`) がある場合、Kotlin/JS IR コンパイラは `@JsExport` でマークされたすべてのトップレベル宣言を収集し、自動的に `.d.ts` ファイルに TypeScript 定義を生成していました。
+以前は、実行可能ファイルを生成するプロジェクト（`binaries.executable()`）がある場合、Kotlin/JS IR コンパイラは `@JsExport` とマークされたすべてのトップレベル宣言を収集し、自動的に `.d.ts` ファイル内に TypeScript 定義を生成していました。
 
-これはすべてのプロジェクトに有用なわけではないため、Kotlin 1.8.20 で動作を変更しました。TypeScript 定義を生成したい場合は、Gradle ビルドファイルで明示的に構成する必要があります。`build.gradle.kts` ファイルの [`js` セクション](js-project-setup.md#execution-environments)に `generateTypeScriptDefinitions()` を追加してください。例：
+これはすべてのプロジェクトにとって有用なわけではないため、Kotlin 1.8.20 で動作を変更しました。TypeScript 定義を生成したい場合は、Gradle ビルドファイルで明示的に設定する必要があります。`build.gradle.kts` ファイルの [`js` セクション](js-project-setup.md#execution-environments) に `generateTypeScriptDefinitions()` を追加してください。例:
 
 ```kotlin
 kotlin {
@@ -816,79 +837,85 @@ kotlin {
 ```
 {validate="false"}
 
-> TypeScript 定義 (`d.ts`) の生成は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。
+> TypeScript 定義（`d.ts`）の生成は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。いつでも削除または変更される可能性があります。
 >
 {style="warning"}
 
 ## Gradle {id="gradle"}
 
-Kotlin 1.8.20 は、[Multiplatform プラグインの一部の特殊なケース](https://youtrack.jetbrains.com/issue/KT-55751)を除き、Gradle 6.8 から 7.6 と完全に互換性があります。最新の Gradle リリースまで使用することも可能ですが、その場合は非推奨の警告が表示されたり、一部の新しい Gradle 機能が動作しない可能性があることに注意してください。
+Kotlin 1.8.20 は、[Multiplatform プラグインの一部の特殊ケース](https://youtrack.jetbrains.com/issue/KT-55751) を除き、Gradle 6.8 から 7.6 までと完全に互換性があります。
+最新の Gradle リリースまでのバージョンも使用できますが、その場合は非推奨の警告が表示されたり、一部の新しい Gradle 機能が動作しなかったりする可能性があることに留意してください。
 
-このバージョンでは以下の変更が行われています：
+本バージョンでは以下の変更が行われています。
 
-* [Gradle プラグインのバージョンの新しいアライメント](#new-gradle-plugins-versions-alignment)
+* [Gradle プラグインのバージョンアライメントの刷新](#new-gradle-plugins-versions-alignment)
 * [Gradle における JVM インクリメンタルコンパイルのデフォルト有効化](#new-jvm-incremental-compilation-by-default-in-gradle)
-* [コンパイルタスクの出力の高精度なバックアップ](#precise-backup-of-compilation-tasks-outputs)
+* [コンパイルタスク出力の精密なバックアップ](#precise-backup-of-compilation-tasks-outputs)
 * [すべての Gradle バージョンにおける Kotlin/JVM タスクの遅延作成](#lazy-kotlin-jvm-tasks-creation-for-all-gradle-versions)
-* [コンパイルタスクの destinationDirectory の非デフォルトの場所](#non-default-location-of-compile-tasks-destinationdirectory)
-* [HTTP 統計サービスへのコンパイラ引数の報告をオプトアウトする機能](#ability-to-opt-out-from-reporting-compiler-arguments-to-an-http-statistics-service)
+* [コンパイルタスクの destinationDirectory の非デフォルトロケーション対応](#non-default-location-of-compile-tasks-destinationdirectory)
+* [HTTP 統計サービスへのコンパイラ引数報告をオプトアウトする機能](#ability-to-opt-out-from-reporting-compiler-arguments-to-an-http-statistics-service)
 
-### Gradle プラグインのバージョンの新しいアライメント {id="new-gradle-plugins-versions-alignment"}
+### Gradle プラグインのバージョンアライメントの刷新 {id="new-gradle-plugins-versions-alignment"}
 
-Gradle には、一緒に動作する必要がある依存関係の[バージョンが常に揃う (aligned)](https://docs.gradle.org/current/userguide/dependency_version_alignment.html#aligning_versions_natively_with_gradle) ようにする方法が提供されています。Kotlin 1.8.20 でもこのアプローチが採用されました。これはデフォルトで動作するため、有効にするために構成を変更したり更新したりする必要はありません。さらに、[Kotlin Gradle プラグインの推移的依存関係を解決するためのこの回避策](whatsnew18.md#resolution-of-kotlin-gradle-plugins-transitive-dependencies)に頼る必要もなくなりました。
+Gradle は、連携して動作する必要がある依存関係の [バージョンが常に一致（アライン）する](https://docs.gradle.org/current/userguide/dependency_version_alignment.html#aligning_versions_natively_with_gradle) ことを保証する方法を提供しています。
+Kotlin 1.8.20 もこのアプローチを採用しました。デフォルトで動作するため、有効にするための設定の変更や更新は必要ありません。また、[Kotlin Gradle プラグインの間接的な依存関係を解決するための回避策](whatsnew18.md#resolution-of-kotlin-gradle-plugins-transitive-dependencies) に頼る必要もなくなりました。
 
-この機能に関するフィードバックを [YouTrack](https://youtrack.jetbrains.com/issue/KT-54691) でお待ちしております。
+この機能に関するフィードバックは、[YouTrack](https://youtrack.jetbrains.com/issue/KT-54691) までお寄せください。
 
 ### Gradle における JVM インクリメンタルコンパイルのデフォルト有効化 {id="new-jvm-incremental-compilation-by-default-in-gradle"}
 
-[Kotlin 1.7.0 から利用可能](whatsnew17.md#a-new-approach-to-incremental-compilation)となっていたインクリメンタルコンパイルの新しいアプローチが、デフォルトで動作するようになりました。有効にするために `gradle.properties` で `kotlin.incremental.useClasspathSnapshot=true` を指定する必要はなくなりました。
+[Kotlin 1.7.0 から利用可能だった](whatsnew17.md#a-new-approach-to-incremental-compilation) インクリメンタルコンパイルへの新しいアプローチが、デフォルトで動作するようになりました。有効にするために `gradle.properties` で `kotlin.incremental.useClasspathSnapshot=true` を指定する必要はもうありません。
 
-これに関するフィードバックをお待ちしております。YouTrack で[課題を報告](https://kotl.in/issue)できます。
+これに関するフィードバックをお待ちしております。YouTrack で [問題を報告](https://kotl.in/issue) できます。
 
-### コンパイルタスクの出力の高精度なバックアップ {id="precise-backup-of-compilation-tasks-outputs"}
+### コンパイルタスク出力の精密なバックアップ {id="precise-backup-of-compilation-tasks-outputs"}
 
-> コンパイルタスクの出力の高精度なバックアップ (Precise backup) は[実験的](components-stability.md#stability-levels-explained)です。使用するには、`gradle.properties` に `kotlin.compiler.preciseCompilationResultsBackup=true` を追加してください。これに関するフィードバックを [YouTrack](https://kotl.in/issue/experimental-ic-optimizations) でお待ちしております。
+> コンパイルタスク出力の精密なバックアップは [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> 使用するには、`gradle.properties` に `kotlin.compiler.preciseCompilationResultsBackup=true` を追加してください。
+> フィードバックは [YouTrack](https://kotl.in/issue/experimental-ic-optimizations) までお寄せください。
 >
 {style="warning"}
 
-Kotlin 1.8.20 以降、高精度なバックアップを有効にできるようになりました。これにより、[インクリメンタルコンパイル](gradle-compilation-and-caches.md#incremental-compilation)で Kotlin が再コンパイルするクラスのみがバックアップされます。フルバックアップと高精度バックアップの両方が、コンパイルエラー後にビルドを再びインクリメンタルに実行するのに役立ちます。高精度バックアップは、フルバックアップと比較してビルド時間も短縮します。フルバックアップは、大規模なプロジェクトや多くのタスクがバックアップを作成している場合、特にプロジェクトが低速な HDD 上にある場合、**顕著な**ビルド時間を要することがあります。
+Kotlin 1.8.20 以降、[インクリメンタルコンパイル](gradle-compilation-and-caches.md#incremental-compilation) において Kotlin が再コンパイルするクラスのみをバックアップする「精密バックアップ（precise backup）」を有効にできます。
+完全バックアップと精密バックアップのどちらも、コンパイルエラーの後に再度インクリメンタルビルドを実行するのに役立ちます。また、精密バックアップは完全バックアップと比較してビルド時間を節約できます。完全バックアップは、大規模なプロジェクトや多くのタスクがバックアップを作成している場合、特にプロジェクトが低速な HDD 上にある場合に、**目に見える** ほどのビルド時間を消費することがあります。
 
-この最適化は実験的です。`gradle.properties` ファイルに `kotlin.compiler.preciseCompilationResultsBackup` Gradle プロパティを追加することで有効にできます：
+この最適化は実験的です。`gradle.properties` ファイルに `kotlin.compiler.preciseCompilationResultsBackup` Gradle プロパティを追加することで有効にできます。
 
 ```none
 kotlin.compiler.preciseCompilationResultsBackup=true
 ```
 
-#### JetBrains における高精度バックアップの使用例 {initial-collapse-state="collapsed" collapsible="true" id="example-of-precise-backup-usage-in-jetbrains"}
+#### JetBrains における精密バックアップの使用例 {initial-collapse-state="collapsed" collapsible="true" id="example-of-precise-backup-usage-in-jetbrains"}
 
-以下のチャートでは、フルバックアップと比較した高精度バックアップの使用例を確認できます：
+以下のグラフは、完全バックアップと比較した精密バックアップの使用例を示しています。
 
-![フルバックアップと高精度バックアップの比較](comparison-of-full-and-precise-backups.png){width=700}
+![完全バックアップと精密バックアップの比較](comparison-of-full-and-precise-backups.png){width=700}
 
-最初の 2 つのチャートは、Kotlin プロジェクトにおいて高精度バックアップが Kotlin Gradle プラグインのビルドにどのように影響するかを示しています。
+1番目と2番目のグラフは、Kotlin プロジェクトにおいて精密バックアップが Kotlin Gradle プラグインのビルドにどのように影響するかを示しています。
 
-1. 多くのモジュールが依存しているモジュールに対して、新しいパブリックメソッドを追加するという小さな [ABI](https://ja.wikipedia.org/wiki/Application_binary_interface) 変更を行った後。
-2. 他のどのモジュールも依存していないモジュールに対して、プライベート関数を追加するという小さな非 ABI 変更を行った後。
+1. 多くのモジュールが依存しているモジュールに対して、小さな [ABI](https://ja.wikipedia.org/wiki/Application_Binary_Interface) 変更（新しいパブリックメソッドの追加）を行った後。
+2. 他のモジュールが依存していないモジュールに対して、小さな非 ABI 変更（プライベート関数の追加）を行った後。
 
-3 番目のチャートは、[Space](https://www.jetbrains.com/space/) プロジェクトにおいて、多くのモジュールが依存している Kotlin/JS モジュールに対してプライベート関数を追加するという小さな非 ABI 変更を行った後、高精度バックアップが Web フロントエンドのビルドにどのように影響するかを示しています。
+3番目のグラフは、[Space](https://www.jetbrains.com/space/) プロジェクトにおいて、多くのモジュールが依存している Kotlin/JS モジュールに対して小さな非 ABI 変更（プライベート関数の追加）を行った後の、Web フロントエンドのビルドへの精密バックアップの影響を示しています。
 
-これらの測定は Apple M1 Max CPU を搭載したコンピュータで行われました。コンピュータが異なれば結果も多少異なります。パフォーマンスに影響を与える要因には、以下が含まれますが、これらに限定されません：
+これらの測定は Apple M1 Max CPU を搭載したコンピュータで実行されました。異なるコンピュータでは多少異なる結果が得られます。パフォーマンスに影響を与える要因には、以下が含まれますがこれらに限定されません。
 
-* [Kotlin デーモン](gradle-compilation-and-caches.md#the-kotlin-daemon-and-how-to-use-it-with-gradle)と [Gradle デーモン](https://docs.gradle.org/current/userguide/gradle_daemon.html)がどの程度ウォームアップされているか。
+* [Kotlin デーモン](gradle-compilation-and-caches.md#the-kotlin-daemon-and-how-to-use-it-with-gradle) および [Gradle デーモン](https://docs.gradle.org/current/userguide/gradle_daemon.html) がどれだけウォームアップされているか。
 * ディスクの速度。
-* CPU のモデルと負荷状況。
+* CPU モデルとその使用率。
 * 変更によって影響を受けるモジュールと、それらのモジュールの大きさ。
 * 変更が ABI か非 ABI か。
 
 #### ビルドレポートによる最適化の評価 {initial-collapse-state="collapsed" collapsible="true" id="evaluating-optimizations-with-build-reports"}
 
-ご自身のプロジェクトやシナリオにおけるコンピュータへの最適化の影響を見積もるには、[Kotlin ビルドレポート](gradle-compilation-and-caches.md#build-reports)を使用できます。`gradle.properties` ファイルに以下のプロパティを追加して、テキストファイル形式のレポートを有効にします：
+自分のコンピュータ上で、自分のプロジェクトやシナリオに対する最適化の影響を見積もるには、[Kotlin ビルドレポート](gradle-compilation-and-caches.md#build-reports) を使用できます。
+`gradle.properties` ファイルに以下のプロパティを追加して、テキストファイル形式のレポートを有効にします。
 
 ```none
 kotlin.build.report.output=file
 ```
 
-以下は、高精度バックアップを有効にする前のレポートの該当部分の例です：
+精密バックアップを有効にする前のレポートの関連部分の例を以下に示します。
 
 ```none
 Task ':kotlin-gradle-plugin:compileCommonKotlin' finished in 0.59 s
@@ -900,7 +927,7 @@ Time metrics:
 <...>
 ```
 
-そして、高精度バックアップを有効にした後のレポートの該当部分の例です：
+そして、精密バックアップを有効にした後のレポートの関連部分の例は以下のとおりです。
 
 ```none
 Task ':kotlin-gradle-plugin:compileCommonKotlin' finished in 0.46 s
@@ -911,23 +938,23 @@ Time metrics:
   Backup output: 0.05 s // 時間が短縮されました
  Run compilation in Gradle worker: 0.32 s
   Clear jar cache: 0.00 s
-  Precise backup output: 0.00 s // 高精度バックアップに関連
-  Cleaning up the backup stash: 0.00 s // 高精度バックアップに関連
+  Precise backup output: 0.00 s // 精密バックアップ関連
+  Cleaning up the backup stash: 0.00 s // 精密バックアップ関連
 <...>
 ```
 
 ### すべての Gradle バージョンにおける Kotlin/JVM タスクの遅延作成 {id="lazy-kotlin-jvm-tasks-creation-for-all-gradle-versions"}
 
-Gradle 7.3+ 上の `org.jetbrains.kotlin.gradle.jvm` プラグインを使用するプロジェクトにおいて、Kotlin Gradle プラグインは `compileKotlin` タスクを先行して (eagerly) 作成および構成しなくなりました。下位の Gradle バージョンでは単にすべてのタスクを登録し、ドライランでは構成しないようになっています。これと同じ動作が Gradle 7.3+ を使用している場合にも適用されます。
+Gradle 7.3 以上で `org.jetbrains.kotlin.gradle.jvm` プラグインを使用しているプロジェクトにおいて、Kotlin Gradle プラグインは `compileKotlin` タスクを即時（eagerly）に作成および構成しなくなりました。下位の Gradle バージョンでは、単にすべてのタスクを登録するだけで、ドライラン時にそれらを構成しません。Gradle 7.3 以上を使用する場合でも、同様の動作が行われるようになりました。
 
-### コンパイルタスクの destinationDirectory の非デフォルトの場所 {id="non-default-location-of-compile-tasks-destinationdirectory"}
+### コンパイルタスクの destinationDirectory の非デフォルトロケーション対応 {id="non-default-location-of-compile-tasks-destinationdirectory"}
 
-以下のいずれかを行っている場合は、ビルドスクリプトにいくつかのコードを追加して更新してください：
+以下のいずれかを行っている場合は、ビルドスクリプトにいくつかのコードを追加して更新してください。
 
 * Kotlin/JVM の `KotlinJvmCompile`/`KotlinCompile` タスクの `destinationDirectory` の場所をオーバーライドしている。
-* 非推奨の Kotlin/JS/Non-IR [バリアント](gradle-plugin-variants.md)を使用し、`Kotlin2JsCompile` タスクの `destinationDirectory` をオーバーライドしている。
+* 非推奨の Kotlin/JS/Non-IR [バリアント](gradle-plugin-variants.md) を使用し、`Kotlin2JsCompile` タスクの `destinationDirectory` をオーバーライドしている。
 
-JAR ファイルの `sourceSets.main.outputs` に `sourceSets.main.kotlin.classesDirectories` を明示的に追加する必要があります：
+JAR ファイル内で `sourceSets.main.kotlin.classesDirectories` を `sourceSets.main.outputs` に明示的に追加する必要があります。
 
 ```groovy
 tasks.jar(type: Jar) {
@@ -936,33 +963,34 @@ tasks.jar(type: Jar) {
 }
 ```
 
-### HTTP 統計サービスへのコンパイラ引数の報告をオプトアウトする機能 {id="ability-to-opt-out-from-reporting-compiler-arguments-to-an-http-statistics-service"}
+### HTTP 統計サービスへのコンパイラ引数報告をオプトアウトする機能 {id="ability-to-opt-out-from-reporting-compiler-arguments-to-an-http-statistics-service"}
 
-Kotlin Gradle プラグインが HTTP [ビルドレポート](gradle-compilation-and-caches.md#build-reports)にコンパイラ引数を含めるかどうかを制御できるようになりました。プラグインがこれらの引数を報告する必要がない場合もあります。プロジェクトに多くのモジュールが含まれている場合、レポート内のコンパイラ引数は非常に重くなり、それほど役立たないことがあります。これを無効にしてメモリを節約する方法ができました。`gradle.properties` または `local.properties` で、`kotlin.build.report.include_compiler_arguments=(true|false)` プロパティを使用してください。
+Kotlin Gradle プラグインが HTTP [ビルドレポート](gradle-compilation-and-caches.md#build-reports) にコンパイラ引数を含めるかどうかを制御できるようになりました。
+プロジェクトに多数のモジュールが含まれている場合、レポート内のコンパイラ引数は非常に肥大化し、それほど役に立たないことがあるため、プラグインがこれらの引数を報告する必要がない場合があります。これを無効にしてメモリを節約できるようになりました。
+`gradle.properties` または `local.properties` で、`kotlin.build.report.include_compiler_arguments=(true|false)` プロパティを使用してください。
 
-この機能に関するフィードバックを [YouTrack](https://youtrack.jetbrains.com/issue/KT-55323/) でお待ちしております。
+この機能に関するフィードバックは [YouTrack](https://youtrack.jetbrains.com/issue/KT-55323/) までお寄せください。
 
 ## 標準ライブラリ {id="standard-library"}
 
-Kotlin 1.8.20 では、特に Kotlin/Native 開発に役立つものを含む、さまざまな新機能が追加されました：
+Kotlin 1.8.20 ではさまざまな新機能が追加されており、その中には Kotlin/Native 開発に特に役立つものも含まれています。
 
 * [AutoCloseable インターフェースのサポート](#support-for-the-autocloseable-interface)
 * [Base64 エンコーディングおよびデコーディングのサポート](#support-for-base64-encoding)
-* [Kotlin/Native における @Volatile のサポート](#support-for-volatile-in-kotlin-native)
-* [Kotlin/Native における正規表現使用時のスタックオーバーフローのバグ修正](#bug-fix-for-stack-overflow-when-using-regex-in-kotlin-native)
+* [Kotlin/Native での @Volatile のサポート](#support-for-volatile-in-kotlin-native)
+* [Kotlin/Native で正規表現使用時のスタックオーバーフローに関するバグ修正](#bug-fix-for-stack-overflow-when-using-regex-in-kotlin-native)
 
 ### AutoCloseable インターフェースのサポート {id="support-for-the-autocloseable-interface"}
 
-> 新しい `AutoCloseable` インターフェースは[実験的](components-stability.md#stability-levels-explained)です。使用するには、`@OptIn(ExperimentalStdlibApi::class)` またはコンパイラ引数 `-opt-in=kotlin.ExperimentalStdlibApi` でオプトインする必要があります。
+> 新しい `AutoCloseable` インターフェースは [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。使用するには `@OptIn(ExperimentalStdlibApi::class)` またはコンパイラ引数 `-opt-in=kotlin.ExperimentalStdlibApi` によるオプトインが必要です。
 >
-
 {style="warning"}
 
-共通標準ライブラリに `AutoCloseable` インターフェースが追加され、すべてのライブラリでリソースを閉じるために 1 つの共通インターフェースを使用できるようになりました。Kotlin/JVM では、`AutoCloseable` インターフェースは [`java.lang.AutoCloseable`](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html) のエイリアスです。
+共通の標準ライブラリに `AutoCloseable` インターフェースが追加され、すべてのライブラリでリソースをクローズするための共通インターフェースを1つ使用できるようになりました。Kotlin/JVM では、`AutoCloseable` インターフェースは [`java.lang.AutoCloseable`](https://docs.oracle.com/javase/8/docs/api/java/lang/AutoCloseable.html) のエイリアスです。
 
-さらに、拡張関数 `use()` が含まれるようになりました。これにより、選択したリソースに対して指定されたブロック関数を実行し、例外がスローされたかどうかに関わらず、その後リソースを正しく閉じることができます。
+さらに、例外がスローされたかどうかに関係なく、選択したリソースに対して指定されたブロック関数を実行し、適切にクローズする拡張関数 `use()` が含まれるようになりました。
 
-共通標準ライブラリには、`AutoCloseable` インターフェースを実装するパブリッククラスはありません。以下の例では、`XMLWriter` インターフェースを定義し、それを実装するリソースがあると仮定します。例えば、このリソースはファイルを開き、XML コンテンツを書き込み、その後閉じるクラスである可能性があります。
+共通標準ライブラリには、`AutoCloseable` インターフェースを実装するパブリッククラスはありません。以下の例では、`XMLWriter` インターフェースを定義し、それを実装するリソースが存在すると仮定しています。たとえば、このリソースはファイルを開き、XML コンテンツを書き込み、クローズするクラスなどが考えられます。
 
 ```kotlin
 interface XMLWriter : AutoCloseable {
@@ -1000,56 +1028,58 @@ fun writeBooksTo(writer: XMLWriter) {
 
 ### Base64 エンコーディングのサポート {id="support-for-base64-encoding"}
 
-> 新しいエンコーディングおよびデコーディング機能は[実験的](components-stability.md#stability-levels-explained)です。使用するには、`@OptIn(ExperimentalEncodingApi::class)` またはコンパイラ引数 `-opt-in=kotlin.io.encoding.ExperimentalEncodingApi` でオプトインする必要があります。
+> 新しいエンコードおよびデコード機能は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。使用するには `@OptIn(ExperimentalEncodingApi::class)` またはコンパイラ引数 `-opt-in=kotlin.io.encoding.ExperimentalEncodingApi` によるオプトインが必要です。
 >
 {style="warning"}
 
-Base64 エンコーディングおよびデコーディングのサポートを追加しました。それぞれ異なるエンコーディングスキームを使用し、異なる動作をする 3 つのクラスインスタンスを提供します。標準的な [Base64 エンコーディングスキーム](https://www.rfc-editor.org/rfc/rfc4648#section-4)には、`Base64.Default` インスタンスを使用してください。
+Base64 のエンコーディングおよびデコーディングのサポートが追加されました。それぞれ異なるエンコーディングスキームを使用し、異なる動作を示す3つのクラスインスタンスを提供しています。標準の [Base64 エンコーディングスキーム](https://www.rfc-editor.org/rfc/rfc4648#section-4) には `Base64.Default` インスタンスを使用してください。
 
-["URL and Filename safe"](https://www.rfc-editor.org/rfc/rfc4648#section-5) エンコーディングスキームには、`Base64.UrlSafe` インスタンスを使用してください。
+["URL and Filename safe"](https://www.rfc-editor.org/rfc/rfc4648#section-5) エンコーディングスキームには `Base64.UrlSafe` インスタンスを使用してください。
 
-[MIME](https://www.rfc-editor.org/rfc/rfc2045#section-6.8) エンコーディングスキームには、`Base64.Mime` インスタンスを使用してください。`Base64.Mime` インスタンスを使用すると、すべてのエンコーディング関数は 76 文字ごとに改行セパレーターを挿入します。デコーディングの場合、不正な文字はスキップされ、例外はスローされません。
+[MIME](https://www.rfc-editor.org/rfc/rfc2045#section-6.8) エンコーディングスキームには `Base64.Mime` インスタンスを使用してください。`Base64.Mime` インスタンスを使用すると、すべてのエンコード関数が76文字ごとに改行セパレータを挿入します。デコードの場合、不正な文字はスキップされ、例外はスローされません。
 
-> `Base64.Default` インスタンスは `Base64` クラスのコンパニオンオブジェクトです。その結果、`Base64.Default.encode()` や `Base64.Default.decode()` の代わりに `Base64.encode()` および `Base64.decode()` を介してその関数を呼び出すことができます。
+> `Base64.Default` インスタンスは `Base64` クラスのコンパニオンオブジェクトです。そのため、`Base64.Default.encode()` や `Base64.Default.decode()` の代わりに `Base64.encode()` および `Base64.decode()` 経由でその関数を呼び出すことができます。
 >
 {style="tip"}
 
 ```kotlin
 val foBytes = "fo".map { it.code.toByte() }.toByteArray()
 Base64.Default.encode(foBytes) // "Zm8="
-// または：
+// または以下のように記述可能:
 // Base64.encode(foBytes)
 
 val foobarBytes = "foobar".map { it.code.toByte() }.toByteArray()
 Base64.UrlSafe.encode(foobarBytes) // "Zm9vYmFy"
 
 Base64.Default.decode("Zm8=") // foBytes
-// または：
+// または以下のように記述可能:
 // Base64.decode("Zm8=")
 
 Base64.UrlSafe.decode("Zm9vYmFy") // foobarBytes
 ```
 {validate="false"}
 
-既存のバッファに対してバイトをエンコードまたはデコードする追加の関数や、提供された `Appendable` 型のオブジェクトにエンコード結果を追加する関数も使用できます。
+既存のバッファへのバイトのエンコード/デコードを行う追加の関数や、提供された `Appendable` 型オブジェクトにエンコード結果を追加する関数も利用できます。
 
-Kotlin/JVM では、入力ストリームおよび出力ストリームを使用して Base64 エンコーディングおよびデコーディングを実行できるように、拡張関数 `encodingWith()` および `decodingWith()` も追加されました。
+Kotlin/JVM では、入力ストリームおよび出力ストリームを使用して Base64 エンコーディングおよびデコーディングを実行できるようにする拡張関数 `encodingWith()` および `decodingWith()` も追加されました。
 
-### Kotlin/Native における @Volatile のサポート {id="support-for-volatile-in-kotlin-native"}
+### Kotlin/Native での @Volatile のサポート {id="support-for-volatile-in-kotlin-native"}
 
-> Kotlin/Native における `@Volatile` は[実験的](components-stability.md#stability-levels-explained)です。いつでも変更または廃止される可能性があります。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
+> Kotlin/Native における `@Volatile` は [実験的 (Experimental)](components-stability.md#stability-levels-explained) です。
+> いつでも削除または変更される可能性があります。オプトインが必要です（詳細は後述）。
+> 評価目的でのみ使用してください。[YouTrack](https://kotl.in/issue) でのフィードバックをお待ちしております。
 >
 {style="warning"}
 
-`var` プロパティを `@Volatile` でアノテートすると、そのバッキングフィールドがマークされ、このフィールドへの読み取りまたは書き込みがアトミックになり、書き込みが常に他のスレッドから見えるようになります。
+`var` プロパティに `@Volatile` をアノテーションすると、バッキングフィールドがマークされ、このフィールドに対する読み取りや書き込みがアトミックになり、書き込みが常に他のスレッドから可視になります。
 
-1.8.20 以前は、[`kotlin.jvm.Volatile` アノテーション](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-volatile/)が共通標準ライブラリで利用可能でした。しかし、このアノテーションは JVM でのみ有効です。これを Kotlin/Native で使用しても無視され、エラーにつながる可能性がありました。
+1.8.20 より前は、共通標準ライブラリで [`kotlin.jvm.Volatile` アノテーション](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-volatile/) が利用可能でした。しかし、このアノテーションは JVM でのみ有効でした。Kotlin/Native で使用しても無視され、エラーにつながる可能性がありました。
 
-1.8.20 では、JVM と Kotlin/Native の両方で使用できる共通のアノテーション `kotlin.concurrent.Volatile` を導入しました。
+1.8.20 では、JVM と Kotlin/Native の両方で使用できる共通アノテーション `kotlin.concurrent.Volatile` を導入しました。
 
 #### 有効にする方法 {id="how-to-enable"}
 
-この機能を試すには、`@OptIn(ExperimentalStdlibApi)` でオプトインし、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで有効にできます。
+この機能を試すには、`@OptIn(ExperimentalStdlibApi)` でオプトインし、`-language-version 1.9` コンパイラオプションを有効にします。Gradle プロジェクトでは、`build.gradle(.kts)` ファイルに以下を追加することで設定できます。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -1081,27 +1111,28 @@ tasks
 </tab>
 </tabs>
 
-### Kotlin/Native における正規表現使用時のスタックオーバーフローのバグ修正 {id="bug-fix-for-stack-overflow-when-using-regex-in-kotlin-native"}
+### Kotlin/Native で正規表現使用時のスタックオーバーフローに関するバグ修正 {id="bug-fix-for-stack-overflow-when-using-regex-in-kotlin-native"}
 
-以前のバージョンの Kotlin では、正規表現パターンが非常にシンプルであっても、正規表現の入力に大量の文字が含まれている場合にクラッシュが発生することがありました。1.8.20 では、この問題は解決されました。詳細については [KT-46211](https://youtrack.jetbrains.com/issue/KT-46211) を参照してください。
+以前のバージョンの Kotlin では、正規表現パターンが非常に単純であっても、正規表現の入力に大量の文字が含まれている場合にクラッシュが発生することがありました。1.8.20 では、この問題が解決されました。
+詳細については、[KT-46211](https://youtrack.jetbrains.com/issue/KT-46211) を参照してください。
 
-## Serialization のアップデート {id="serialization-updates"}
+## シリアライゼーションのアップデート {id="serialization-updates"}
 
-Kotlin 1.8.20 には、[Kotlin K2 コンパイラの Alpha サポート](#prototype-serialization-compiler-plugin-for-kotlin-k2-compiler)が含まれており、[コンパニオンオブジェクトを介したシリアライザーのカスタマイズが禁止](#prohibit-implicit-serializer-customization-via-companion-object)されました。
+Kotlin 1.8.20 には、[Kotlin K2 コンパイラの Alpha サポート](#prototype-serialization-compiler-plugin-for-kotlin-k2-compiler) が付属しており、[コンパニオンオブジェクトを介したシリアライザのカスタマイズが禁止](#prohibit-implicit-serializer-customization-via-companion-object) されます。
 
-### Kotlin K2 コンパイラ用のシリアライゼーションコンパイラプラグインのプロトタイプ {id="prototype-serialization-compiler-plugin-for-kotlin-k2-compiler"}
+### Kotlin K2 コンパイラ向けプロトタイプシリアライゼーションコンパイラプラグイン {id="prototype-serialization-compiler-plugin-for-kotlin-k2-compiler"}
 
-> K2 用の serialization コンパイラプラグインのサポートは [Alpha](components-stability.md#stability-levels-explained) 段階です。使用するには、[Kotlin K2 コンパイラを有効](#how-to-enable-the-kotlin-k2-compiler)にしてください。
+> K2 向けシリアライゼーションコンパイラプラグインのサポートは [Alpha](components-stability.md#stability-levels-explained) です。使用するには、[Kotlin K2 コンパイラを有効](#how-to-enable-the-kotlin-k2-compiler) にしてください。
 >
 {style="warning"}
 
-1.8.20 以降、serialization コンパイラプラグインが Kotlin K2 コンパイラで動作するようになりました。ぜひお試しいただき、[フィードバックをお寄せください](#leave-your-feedback-on-the-new-k2-compiler)。
+1.8.20 より、シリアライゼーションコンパイラプラグインが Kotlin K2 コンパイラで動作するようになりました。ぜひ試してみて、[フィードバックをお寄せください](#leave-your-feedback-on-the-new-k2-compiler)！
 
-### コンパニオンオブジェクトを介した暗黙的なシリアライザーカスタマイズの禁止 {id="prohibit-implicit-serializer-customization-via-companion-object"}
+### コンパニオンオブジェクトを介した暗黙的なシリアライザカスタマイズの禁止 {id="prohibit-implicit-serializer-customization-via-companion-object"}
 
-現在、クラスを `@Serializable` アノテーションでシリアライズ可能として宣言すると同時に、そのコンパニオンオブジェクトに `@Serializer` アノテーションを付けてカスタムシリアライザーを宣言することが可能です。
+現在、クラスを `@Serializable` アノテーションでシリアライズ可能として宣言すると同時に、そのコンパニオンオブジェクトで `@Serializer` アノテーションを使用してカスタムシリアライザを宣言することが可能です。
 
-例：
+例:
 
 ```kotlin
 import kotlinx.serialization.*
@@ -1115,37 +1146,37 @@ class Foo(val a: Int) {
 }
 ```
 
-この場合、どのシリアライザーが使用されているかが `@Serializable` アノテーションから明確ではありません。実際には、クラス `Foo` はカスタムシリアライザーを持っています。
+この場合、`@Serializable` アノテーションからはどのシリアライザが使用されているかが明確ではありません。実際には、クラス `Foo` はカスタムシリアライザを持っています。
 
-このような混乱を防ぐため、Kotlin 1.8.20 では、このシナリオが検出された場合にコンパイラ警告を導入しました。この警告には、この問題を解決するための考えられる移行パスが含まれています。
+このような混乱を防ぐため、Kotlin 1.8.20 ではこのシナリオが検出された場合にコンパイラ警告を導入しました。この警告には、この問題を解決するための移行パスが含まれています。
 
-コード内でこのような構造を使用している場合は、以下のように更新することをお勧めします：
+コードでこのような構造を使用している場合は、以下のように更新することを推奨します。
 
 ```kotlin
 import kotlinx.serialization.*
 
 @Serializable(Foo.Companion::class)
 class Foo(val a: Int) {
-    // @Serializer(Foo::class) を使用するかどうかは関係ありません
+    // @Serializer(Foo::class) を使用しているかどうかは関係ありません
     companion object: KSerializer<Foo> {
         // KSerializer<Foo> のカスタム実装
     }
 }
 ```
 
-このアプローチにより、`Foo` クラスがコンパニオンオブジェクトで宣言されたカスタムシリアライザーを使用していることが明確になります。詳細については、弊社の [YouTrack チケット](https://youtrack.jetbrains.com/issue/KT-54441)を参照してください。
+このアプローチにより、`Foo` クラスがコンパニオンオブジェクトで宣言されたカスタムシリアライザを使用していることが明確になります。詳細については、[YouTrack チケット](https://youtrack.jetbrains.com/issue/KT-54441) を参照してください。
 
-> Kotlin 2.0 では、このコンパイル警告をコンパイルエラーに昇格させる予定です。この警告が表示された場合は、コードを移行することをお勧めします。
+> Kotlin 2.0 では、このコンパイル警告をコンパイルエラーに引き上げる予定です。この警告が表示された場合は、コードを移行することを推奨します。
 >
 {style="tip"}
 
 ## ドキュメントのアップデート {id="documentation-updates"}
 
-Kotlin のドキュメントにいくつかの注目すべき変更が加えられました：
+Kotlin のドキュメントにいくつかの注目すべき変更が加えられました。
 
-* [Spring Boot と Kotlin で始める](jvm-get-started-spring-boot.md) — データベースを使用してシンプルなアプリケーションを作成し、Spring Boot と Kotlin の機能について詳しく学びましょう。
-* [スコープ関数](scope-functions.md) — 標準ライブラリの便利なスコープ関数を使用してコードを簡素化する方法を学びましょう。
-* [CocoaPods 統合](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html) — CocoaPods を使用するための環境をセットアップしましょう。
+* [Spring Boot と Kotlin を使い始める](jvm-get-started-spring-boot.md) – データベースを備えたシンプルなアプリケーションを作成し、Spring Boot と Kotlin の機能について詳しく学びます。
+* [スコープ関数](scope-functions.md) – 標準ライブラリの便利なスコープ関数を使用してコードを簡素化する方法を学びます。
+* [CocoaPods 連携](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html) – CocoaPods で作業するための環境をセットアップします。
 
 ## Kotlin 1.8.20 のインストール {id="install-kotlin-1-8-20"}
 
@@ -1153,13 +1184,13 @@ Kotlin のドキュメントにいくつかの注目すべき変更が加えら�
 
 [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) 2022.2 および 2022.3 は、Kotlin プラグインをバージョン 1.8.20 に更新することを自動的に提案します。IntelliJ IDEA 2023.1 には、Kotlin プラグイン 1.8.20 が組み込まれています。
 
-Android Studio Flamingo (222) および Giraffe (223) は、次のリリースで Kotlin 1.8.20 をサポートする予定です。
+Android Studio Flamingo (222) および Giraffe (223) は、今後のリリースで Kotlin 1.8.20 をサポートする予定です。
 
-新しいコマンドラインコンパイラは、[GitHub のリリースページ](https://github.com/JetBrains/kotlin/releases/tag/v1.8.20)からダウンロードできます。
+新しいコマンドラインコンパイラは、[GitHub のリリースページ](https://github.com/JetBrains/kotlin/releases/tag/v1.8.20) からダウンロードできます。
 
-### Gradle の設定 {id="configure-gradle-settings"}
+### Gradle 設定の構成 {id="configure-gradle-settings"}
 
-Kotlin のアーティファクトと依存関係を適切にダウンロードするために、Maven Central リポジトリを使用するように `settings.gradle(.kts)` ファイルを更新してください：
+Kotlin のアーティファクトと依存関係を適切にダウンロードするには、Maven Central リポジトリを使用するように `settings.gradle(.kts)` ファイルを更新してください。
 
 ```kotlin
 pluginManagement {
@@ -1170,4 +1201,4 @@ pluginManagement {
 }
 ```
 
-リポジトリが指定されていない場合、Gradle は廃止された JCenter リポジトリを使用するため、Kotlin アーティファクトで問題が発生する可能性があります。
+リポジトリが指定されていない場合、Gradle は廃止予定の JCenter リポジトリを使用するため、Kotlin アーティファクトで問題が発生する可能性があります。
