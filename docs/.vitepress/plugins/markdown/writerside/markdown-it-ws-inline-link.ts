@@ -43,7 +43,7 @@ const rewiteOptions: RewriteLinkOptions = {
         currentDir.pop(); // 移除文件名
 
         // 构建相对于当前文件的路径
-        return `/${currentDir.join('/')}/${href}.md`;
+        return `/${currentDir.join('/')}/${withMd(href)}`;
       }
 
       if (href.startsWith('../../')) {
@@ -51,13 +51,13 @@ const rewiteOptions: RewriteLinkOptions = {
       } else if (href.startsWith('../2.x/')) {
         return 'https://sqldelight.github.io/sqldelight/latest/' + href.substring(3)
       } else if (href.startsWith('../')) {
-        href = `${href.substring(2)}.md`
+        href = withMd(href.substring(2))
       } else {
         const currentDir = env.relativePath.split('/');
         currentDir.pop(); // 移除文件名
 
         // 构建相对于当前文件的路径
-        return `/${currentDir.join('/')}/${href}.md`;
+        return `/${currentDir.join('/')}/${withMd(href)}`;
       }
     }
     const locale = parts.find(p => SITE_LOCALES.includes(p))
@@ -66,6 +66,18 @@ const rewiteOptions: RewriteLinkOptions = {
     const docsPath = `/${config.docType}`
     return `${localePath}${docsPath}${href}`
   },
+}
+
+/**
+ * A SQLDelight link to a page, with `.md` on its path: before its query or
+ * hash, and only when it has none. Added at the very end, it went into the
+ * hash (`migrations#code-migrations` → `#code-migrations.md`, which VitePress
+ * made `#code-migrations-md`) or doubled one (`index.md` → `#md`) (P3-33).
+ */
+function withMd(href: string): string {
+  const at = href.search(/[?#]/)
+  const [path, rest] = at < 0 ? [href, ''] : [href.slice(0, at), href.slice(at)]
+  return (path === '' || path.endsWith('.md') ? path : `${path}.md`) + rest
 }
 
 export function markdownItRewriteLinks(md: MarkdownIt) {
