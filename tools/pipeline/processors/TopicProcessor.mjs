@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { codeBlockBodyText } from "../../../shared/writerside-code-block.ts";
+import { includeSymbols } from "../utils/include-symbol.mjs";
 
 export async function replaceAsync(str, regex, asyncReplacer) {
     const matches = [];
@@ -213,9 +214,10 @@ export async function processTopicContentAsync(currentFilePath, docsPath, topicC
             if (inc) {
                 ranges = inc[1].split(',');
             }
+            const symbol = /include-symbol="([^"]+)"/.exec(beforeAttrs + afterAttrs);
 
             const snippetsPath = resolveCodeSnippetsDir(docsPath);
-            let codeText = await fetchSnippet(snippetsPath, srcPath, ranges);
+            let codeText = await fetchSnippet(snippetsPath, srcPath, ranges, symbol?.[1]);
 
             codeText = codeText.replace(/^\s*\n/, '').replace(/\n\s*$/, '');
             const escaped = codeText
@@ -228,6 +230,7 @@ export async function processTopicContentAsync(currentFilePath, docsPath, topicC
             const cleanAttrs = (beforeAttrs + afterAttrs)
                 .replace(/\s+src="[^"]+"/, '')
                 .replace(/\s+include-lines="[^"]+"/, '')
+                .replace(/\s+include-symbol="[^"]+"/, '')
                 .trim();
             const space = cleanAttrs ? ' ' : '';
                 return `<code-block${space}${cleanAttrs} code="${escaped}"/>`;
@@ -247,10 +250,12 @@ export async function processTopicContentAsync(currentFilePath, docsPath, topicC
                 const src = /src="([^"]+)"/.exec(rawAttrs);
                 const include_lines = /include-lines="([^"]+)"/.exec(rawAttrs);
                 const ranges = include_lines ? include_lines[1].split(',') : [];
+                const symbol = /include-symbol="([^"]+)"/.exec(rawAttrs);
                 const snippetsPath = resolveCodeSnippetsDir(docsPath);
-                rawCode = await fetchSnippet(snippetsPath, src[1], ranges);
+                rawCode = await fetchSnippet(snippetsPath, src[1], ranges, symbol?.[1]);
                 rawAttrs = rawAttrs.replace(/\s+src="[^"]+"/, '')
                     .replace(/\s+include-lines="[^"]+"/, '')
+                    .replace(/\s+include-symbol="[^"]+"/, '')
                     .trim();
             } else {
                 rawCode = codeBlockBodyText(inner);
@@ -323,7 +328,14 @@ export function resolveCodeSnippetsDir(topicsOrDocsDir) {
     return path.resolve(topicsOrDocsDir, '..', 'codeSnippets')
 }
 
-export async function fetchSnippet(snippetsPath, srcPath, include_lines) {
+/**
+ * @param {string} snippetsPath - Directory `srcPath` is relative to
+ * @param {string} srcPath - The file, or a URL
+ * @param {string[]} include_lines - Line numbers and ranges ("3", "5-6") to keep
+ * @param {string} [include_symbol] - Declarations to keep instead (see include-symbol.mjs)
+ * @returns {Promise<string>} The code, or "" when the file or a symbol is missing
+ */
+export async function fetchSnippet(snippetsPath, srcPath, include_lines, include_symbol = "") {
     let codeText;
 
     if (srcPath.startsWith('http')) {
@@ -345,6 +357,12 @@ export async function fetchSnippet(snippetsPath, srcPath, include_lines) {
             console.warn('Unable to load snippet from file.', srcPath);
             return '';
         }
+    }
+
+    if (include_symbol) {
+        const code = includeSymbols(codeText, include_symbol);
+        if (!code) console.warn('Symbol not found in snippet.', srcPath, include_symbol);
+        return code;
     }
 
     if (include_lines.length > 0) {

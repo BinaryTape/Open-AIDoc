@@ -1,0 +1,110 @@
+{
+  "docs/lincheck-argument-generation-constraints.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-getting-started.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-guide.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-how-to-test-data-structures.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-kmp.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-model-checking.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-operation-execution-options.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-progress-guarantees.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-results-validation.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-testing-arbitrary-code.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-testing-strategies-options.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  },
+  "docs/lincheck-testing-strategies.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: empty {src} code blocks, snippets of <snippets dir> and include-symbol now expanded (P3-41)"
+  }
+}
