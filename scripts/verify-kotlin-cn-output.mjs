@@ -13,7 +13,8 @@ const repairedRoutes = [
   'docs/language/functions.html',
   'docs/language/control-flow.html',
   'docs/multiplatform/quickstart.html',
-  'docs/koog/a2a-client.html',
+  // under a2a/ since Koog moved it upstream (#74)
+  'docs/koog/a2a/a2a-client.html',
   'docs/koog/agents/graph-based-agents.html',
   'docs/koog/tools/index.html',
   'docs/koog/features/open-telemetry/index.html'
