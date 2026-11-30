@@ -1,0 +1,44 @@
+{
+  "docs/data-analysis-work-with-api.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/inline-classes.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/k2-compiler-migration-guide.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/whatsnew1530.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/whatsnew18.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/whatsnew2020.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  },
+  "docs/whatsnew22.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
+  }
+}
