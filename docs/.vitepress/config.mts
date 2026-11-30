@@ -15,6 +15,7 @@ import { writeRedirectsFile } from './config/redirects.config'
 import { vueCompilerOptions } from './config/vue-template.config'
 import { NOSCRIPT_AOS } from './config/noscript.config'
 import { WS_INLINE_TAGS } from './config/inline-tags.config'
+import { docFrameworkClass } from './doc-frameworks'
 
 // ===== Vite plugins =====
 import liquidIncludePlugin from "./plugins/vite/vite-liquid-include"
@@ -112,6 +113,11 @@ export default defineConfig({
 
   transformPageData(pageData) {
     applySeoMetadata(pageData)
+    // The page's framework on .Layout, for the styles that differ by it (P2-5)
+    const frameworkClass = docFrameworkClass(pageData.relativePath)
+    if (frameworkClass) {
+      pageData.frontmatter.pageClass = [pageData.frontmatter.pageClass, frameworkClass].filter(Boolean).join(' ')
+    }
   },
 
   // Redirects for pages moved upstream (Cloudflare Pages' _redirects)

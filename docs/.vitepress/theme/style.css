@@ -516,6 +516,27 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
     display: block;
 }
 
+/* The arrow after an external link (P2-5). kotlinlang.org and ktor.io put a "↗"
+   after one in the text, in the link's colour and size, 4px from it, and none
+   after a card or a link of a starting page's link group; docs.koog.ai, Coil,
+   SQLDelight (Material) and insert-koin.io (Docusaurus) put none at all, as we
+   did everywhere: VitePress styles an 11px grey arrow there (vp-doc.css,
+   "External links") but gives it content only with themeConfig.externalLinkIcon,
+   which is off. On Writerside pages (the framework's class on .Layout, from
+   transformPageData in config.mts) this gives that ::after the text arrow, with
+   VitePress's selector, and undoes its mask, padding and colour. inline-block
+   keeps our links' underline off the arrow (the official links have none). */
+.Layout.doc-framework--writerside :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:is(.no-icon, svg a, :has(img, svg), .ws-card-link, .ws-link-group a))::after {
+    content: '↗';
+    display: inline-block;
+    margin-left: 4px;
+    padding-left: 0;
+    background: none;
+    color: inherit;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
 /* An image for one colour scheme only (P2-60): Material shows `img.png#only-light`
    in the light scheme and `#only-dark` in the dark one (Koog: predefined-agent-strategies
    and the Langfuse and Weave exporters each have such a pair). */

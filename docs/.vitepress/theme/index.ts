@@ -12,6 +12,7 @@ import { useOpenAnchorTarget } from './open-anchor-target'
 import { useLinkedTabs } from './linked-tabs'
 import { useDarkImages } from './dark-images'
 import { useMkTabControls } from './mk-tab-controls'
+import { startAos, usesAos } from './home-aos'
 import HomeLayout from './layout/Home.vue' // 调整路径，如果它在子目录，例如 './layouts/MyHomeLayout.vue'
 import { createI18n } from '../utils/i18n-utils'
 import Breadcrumbs from "../component/Breadcrumbs.vue";
@@ -45,15 +46,9 @@ export default {
     router.onAfterRouteChange = () => {
       setupInterceptor()
 
-      if (typeof window !== 'undefined') {
-        import('aos').then((AOS) => {
-          AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true
-          });
-        })
-      }
+      // Only the home pages have AOS cards (home-aos.ts). This runs on the
+      // first page too (router.go with initialLoad), once its data is loaded.
+      if (typeof window !== 'undefined' && usesAos(router.route.data.frontmatter)) startAos()
     }
   }
 } satisfies Theme
