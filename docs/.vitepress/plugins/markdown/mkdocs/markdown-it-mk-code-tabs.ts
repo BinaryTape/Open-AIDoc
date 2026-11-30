@@ -73,6 +73,11 @@ export default function markdownItMkCodeTabs(md: any) {
         )
       })
       output.push(`${group.indent}</div>`)
+      // The ‹ › buttons at the ends of a bar that does not fit, as Material's
+      // .tabbed-control (P2-59). Hidden in the page: theme/mk-tab-controls.ts
+      // shows each while the bar can scroll that way, after hydration.
+      output.push(`${group.indent}${tabControl('prev', 'left')}`)
+      output.push(`${group.indent}${tabControl('next', 'right')}`)
       output.push('')
       output.push(`${group.indent}<div class="ws-tabcontents">`)
       output.push('')
@@ -189,6 +194,12 @@ function indentation(line: string): number {
 function groupNamer(): () => string {
   let next = 0
   return () => `ws-tabs-${next++}`
+}
+
+// Out of the tab order and hidden from screen readers, as on docs.koog.ai.
+function tabControl(side: 'prev' | 'next', chevron: 'left' | 'right'): string {
+  return `<div class="mk-tabs-control mk-tabs-control--${side}" hidden>` +
+    `<button class="mk-tabs-button" type="button" tabindex="-1" aria-hidden="true"><span class="vpi-chevron-${chevron}"></span></button></div>`
 }
 
 function escapeAttribute(value: string): string {
