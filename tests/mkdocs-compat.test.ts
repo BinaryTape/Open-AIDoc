@@ -354,6 +354,18 @@ describe('Koog MkDocs content tabs', () => {
     expect(html.indexOf('<input type="radio"')).toBeLessThan(html.indexOf('<div class="ws-tablist">'))
   })
 
+  it('puts a hidden ‹ and › button after the tab bar, out of the tab order (P2-59)', () => {
+    // docs.koog.ai: .tabbed-control--prev / --next at the ends of a bar that does not fit
+    const html = md.render('=== "Kotlin"\n    A.\n=== "Java"\n    B.\n', koogEnv)
+    const bar = html.indexOf('</label>\n</div>')
+    const prev = html.indexOf('<div class="mk-tabs-control mk-tabs-control--prev" hidden><button class="mk-tabs-button" type="button" tabindex="-1" aria-hidden="true"><span class="vpi-chevron-left"></span></button></div>')
+    const next = html.indexOf('<div class="mk-tabs-control mk-tabs-control--next" hidden><button class="mk-tabs-button" type="button" tabindex="-1" aria-hidden="true"><span class="vpi-chevron-right"></span></button></div>')
+    expect(bar).toBeGreaterThan(-1)
+    expect(prev).toBeGreaterThan(bar)
+    expect(next).toBeGreaterThan(prev)
+    expect(next).toBeLessThan(html.indexOf('<div class="ws-tabcontents">'))
+  })
+
   it('keeps Markdown after a tab group outside the generated HTML block', () => {
     const source = [
       '=== "Kotlin"',
@@ -412,6 +424,30 @@ describe('the tab bar of MkDocs content tabs', () => {
     expect(line).toContain('bottom: 0;')
     expect(line).toContain('left: 0;')
     expect(line).toContain('background-color: transparent;')
+  })
+})
+
+// docs.koog.ai (Material's .tabbed-control): 40px over each end of the bar, the background fading
+// towards the tabs, a round 18px button; hidden, it fades out and takes no clicks (P2-59)
+describe('the ‹ › buttons of MkDocs content tabs', () => {
+  const css = readFileSync('docs/.vitepress/theme/style.css', 'utf8').replace(/\r\n/g, '\n')
+  const rule = (selector: string) => css.match(new RegExp(selector.replace(/[.*+?^${}()|[\]\>]/g, '\\$&') + ' \\{([^}]*)\\}'))?.[1] ?? ''
+
+  it('sit over the ends of the bar, the page background fading out towards the tabs', () => {
+    expect(rule('.ws-tabs-static')).toContain('position: relative;')
+    const control = rule('.ws-tabs-static > .mk-tabs-control')
+    for (const decl of ['position: absolute;', 'top: 0;', 'width: 40px;', 'pointer-events: none;', 'transition: opacity 0.125s;']) expect(control).toContain(decl)
+    expect(rule('.ws-tabs-static > .mk-tabs-control--prev')).toContain('background: linear-gradient(to right, var(--vp-c-bg) 60%, transparent);')
+    expect(rule('.ws-tabs-static > .mk-tabs-control--next')).toContain('background: linear-gradient(to left, var(--vp-c-bg) 60%, transparent);')
+  })
+
+  it('fade out when hidden, and take no clicks then', () => {
+    const hidden = rule('.ws-tabs-static > .mk-tabs-control[hidden]')
+    expect(hidden).toContain('display: flex;')
+    expect(hidden).toContain('opacity: 0;')
+    expect(rule('.mk-tabs-control[hidden] > .mk-tabs-button')).toContain('pointer-events: none;')
+    const button = rule('.mk-tabs-control > .mk-tabs-button')
+    for (const decl of ['width: 18px;', 'height: 18px;', 'border-radius: 50%;', 'pointer-events: auto;']) expect(button).toContain(decl)
   })
 })
 

@@ -551,6 +551,72 @@ html.dark .vp-doc img[src$="#only-light"] {
     background-color: transparent;
 }
 
+/* The ‹ › buttons of a bar that does not fit, as Material's .tabbed-control on
+   docs.koog.ai (P2-59): over each end of the tabs, the page background fading
+   out towards them, a round 18px button. theme/mk-tab-controls.ts shows each
+   while the bar can scroll that way; hidden, it fades out and takes no clicks.
+   46px leaves the line under the selected tab (48px tabs, 1px border). */
+.ws-tabs-static {
+    position: relative;
+}
+
+.ws-tabs-static > .mk-tabs-control {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    width: 40px;
+    height: 46px;
+    pointer-events: none;
+    transition: opacity 0.125s;
+}
+
+.ws-tabs-static > .mk-tabs-control[hidden] {
+    display: flex;
+    opacity: 0;
+}
+
+.ws-tabs-static > .mk-tabs-control--prev {
+    left: 0;
+    justify-content: flex-start;
+    background: linear-gradient(to right, var(--vp-c-bg) 60%, transparent);
+}
+
+.ws-tabs-static > .mk-tabs-control--next {
+    right: 0;
+    justify-content: flex-end;
+    background: linear-gradient(to left, var(--vp-c-bg) 60%, transparent);
+}
+
+.mk-tabs-control > .mk-tabs-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--vp-c-text-2);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.mk-tabs-control[hidden] > .mk-tabs-button {
+    pointer-events: none;
+}
+
+.mk-tabs-control > .mk-tabs-button:hover {
+    background-color: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+}
+
+.mk-tabs-control > .mk-tabs-button > span {
+    width: 18px;
+    height: 18px;
+}
+
 /* CSS-only tabs (MkDocs). The radios sit directly inside the container, ahead
    of the tab bar and the bodies, so a plain `~` reaches both. Nine tabs is the
    current maximum (docs/zh-Hant/koog/llm-parameters.md); twelve leaves room. */

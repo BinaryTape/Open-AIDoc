@@ -11,7 +11,9 @@ export function installKotlinCnLinkRewrite(md: MarkdownIt) {
   // the kotlin-cn satellite's directory layout.
   md.core.ruler.push('kotlin-cn-link-rewrite', (state) => {
     for (const token of state.tokens) {
-      if (token.type === 'html_block') {
+      // A line that is a component tag, as <Links href="…">…</Links>, is a
+      // top-level html_inline in VitePress, not an html_block (P3-42)
+      if (token.type === 'html_block' || token.type === 'html_inline') {
         token.content = rewriteHtmlHrefs(token.content)
       }
 
