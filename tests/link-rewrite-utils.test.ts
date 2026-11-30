@@ -147,3 +147,19 @@ describe('docType rewriteHref: external and fragment passthrough', () => {
     }
   )
 })
+
+describe('koogRewriteHref: images', () => {
+  it('publishes an image of docs/docs/img under /koog/, from any directory', () => {
+    // features/open-telemetry/opentelemetry-langfuse-exporter.md since the 11-29 sync:
+    // left relative, the build failed to find ./../../img/… next to the page
+    const env = { relativePath: 'koog/features/open-telemetry/opentelemetry-langfuse-exporter.md' }
+    expect(koogRewriteHref(env, '../../img/opentelemetry-langfuse-exporter-light.png#only-light')).toBe(
+      '/koog/opentelemetry-langfuse-exporter-light.png'
+    )
+    expect(koogRewriteHref(env, '../img/a.png')).toBe('/koog/a.png')
+    expect(koogRewriteHref(env, './img/a.png')).toBe('/koog/a.png')
+    expect(koogRewriteHref({ relativePath: 'koog/predefined-agent-strategies.md' }, 'img/koog-react-diagram-dark.png#only-dark')).toBe(
+      '/koog/koog-react-diagram-dark.png'
+    )
+  })
+})

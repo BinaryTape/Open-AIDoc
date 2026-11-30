@@ -174,13 +174,14 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
 
 /**
  * The snippets directory of a Writerside docs directory: `<snippets src="…"/>`
- * of its writerside.cfg, relative to it. Null when it names none.
+ * (kotlin-web-site) or `<snippets dir="…"/>` (lincheck) of its writerside.cfg,
+ * relative to it. Null when it names none.
  * @param {string} docsPath
  */
 export function snippetsDirOf(docsPath) {
     const cfg = path.join(docsPath, "writerside.cfg");
     if (!fs.pathExistsSync(cfg)) return null;
-    const src = /<snippets\s+src="([^"]+)"/.exec(fs.readFileSync(cfg, "utf-8"));
+    const src = /<snippets\s+(?:src|dir)="([^"]+)"/.exec(fs.readFileSync(cfg, "utf-8"));
     return src ? path.join(docsPath, src[1]) : null;
 }
 

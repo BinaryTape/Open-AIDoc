@@ -36,6 +36,10 @@ export function koogRewriteHref(env: any, href: string): string {
 }
 
 function rewriteAssets(href: string): string {
+    // Koog's images are in docs/docs/img, published flat under /koog/. A page in
+    // a subdirectory reaches them as ../img/ or ../../img/ (features/open-telemetry/):
+    // left relative, the build looks for them next to the page and fails.
+    href = href.replace(/^(?:\.\/|(?:\.\.\/)+)img\//, 'img/');
     if (href.endsWith('.png') || href.endsWith('.svg') || href.endsWith('.jpeg') || href.endsWith('.jpg') || href.endsWith('.gif') || href.startsWith("img/")) {
         return href.replace("img/", "/koog/").replace("#only-light", "").replace("#only-dark", "");
     }
