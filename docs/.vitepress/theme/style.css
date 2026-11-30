@@ -516,6 +516,14 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
     display: block;
 }
 
+/* An image for one colour scheme only (P2-60): Material shows `img.png#only-light`
+   in the light scheme and `#only-dark` in the dark one (Koog: predefined-agent-strategies
+   and the Langfuse and Weave exporters each have such a pair). */
+html:not(.dark) .vp-doc img[src$="#only-dark"],
+html.dark .vp-doc img[src$="#only-light"] {
+    display: none;
+}
+
 /* The tab bar of MkDocs content tabs, as Material's .tabbed-labels on docs.koog.ai
    (P2-19): one line that scrolls sideways when the tabs do not fit (llm-parameters
    has nine), its scroll bar hidden, over a 1px line across the whole bar. The

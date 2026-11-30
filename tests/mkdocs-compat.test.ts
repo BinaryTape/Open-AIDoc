@@ -414,3 +414,14 @@ describe('the tab bar of MkDocs content tabs', () => {
     expect(line).toContain('background-color: transparent;')
   })
 })
+
+// Material: an image whose src ends in #only-light shows in the light scheme only, #only-dark in the dark one (P2-60)
+describe('MkDocs images for one colour scheme', () => {
+  const css = readFileSync('docs/.vitepress/theme/style.css', 'utf8').replace(/\r\n/g, '\n')
+
+  it('hides the image of the other scheme', () => {
+    const hidden = css.match(/([^{}]*)\{\s*display: none;\s*\}/g)?.find((r) => r.includes('#only-'))?.split('{')[0] ?? ''
+    expect(hidden).toContain('html:not(.dark) .vp-doc img[src$="#only-dark"]')
+    expect(hidden).toContain('html.dark .vp-doc img[src$="#only-light"]')
+  })
+})
