@@ -90,7 +90,7 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
     srcDirs = ['src/main/sqldelight']
     ```
 
-#### `srcDirs(vararg objects: Any)` {id="srcdirs-vararg-objects-any"}
+#### `srcDirs(vararg objects: Any)` {id="srcdirsvararg-objects-any"}
 
 プラグインが `.sq` および `.sqm` ファイルを検索するオブジェクトのコレクション。
 

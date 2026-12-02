@@ -111,7 +111,7 @@ SubcomposeAsyncImage(
 
 具體來說，只有當你需要觀察 `AsyncImagePainter.state`，而且無法接受像 `rememberAsyncImagePainter` 那樣在首次組合與第一影格中呈現 `Empty` 狀態時，此函式才有用處。`SubcomposeAsyncImage` 利用子組合來取得圖片的條件約束，因此其 `AsyncImagePainter.state` 可以立即更新為最新狀態。
 
-## 觀察 AsyncImagePainter.state {id="observing-asyncimagepainter-state"}
+## 觀察 AsyncImagePainter.state {id="observing-asyncimagepainterstate"}
 
 ```kotlin
 val painter = rememberAsyncImagePainter("https://example.com/image.jpg")

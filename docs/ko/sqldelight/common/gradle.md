@@ -90,7 +90,7 @@
     srcDirs = ['src/main/sqldelight']
     ```
 
-#### `srcDirs(vararg objects: Any)` {id="srcdirs-vararg-objects-any"}
+#### `srcDirs(vararg objects: Any)` {id="srcdirsvararg-objects-any"}
 
 플러그인이 `.sq` 및 `.sqm` 파일을 찾을 객체 컬렉션입니다.
 

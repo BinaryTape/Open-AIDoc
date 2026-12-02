@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Bedr
 
 歡迎閱讀這份關於使用 Koog 架構整合 AWS Bedrock 建立智慧 AI 代理的綜合指南。在此筆記本中，我們將引導您建置一個功能齊全的代理，它可以透過自然語言指令來控制一個簡單的開關裝置。
 
-## 您將學到什麼 {id="what-you-ll-learn"}
+## 您將學到什麼 {id="what-youll-learn"}
 
 - 如何使用 Kotlin 註解為 AI 代理定義自訂工具
 - 為受 LLM 驅動的代理設定 AWS Bedrock 整合

@@ -225,7 +225,7 @@ YAML/CONF에서 `llm.fallback`을 설정할 때 다음 식별자 형식을 사�
 - OpenAI의 경우 반드시 카테고리(`chat`, `reasoning`, `costoptimized`, `audio`, `embeddings`, `moderation`)를 포함해야 합니다.
 - Ollama의 경우 `ollama.model` 및 `ollama.<maker>.<model>` 형식을 모두 지원합니다.
 
-## MCP 도구 (JVM 전용) {id="mcp-tools-jvm-only"}
+## MCP 도구 (JVM 전용) {id="mcp-tools-jvmonly"}
 
 JVM에서는 MCP 서버의 도구를 에이전트 도구 레지스트리에 추가할 수 있습니다.
 

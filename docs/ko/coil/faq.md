@@ -2,7 +2,7 @@
 
 FAQ에 없는 질문이 있으신가요? [StackOverflow](https://stackoverflow.com/questions/tagged/coil)에서 #coil 태그를 확인하거나 [GitHub Discussions](https://github.com/coil-kt/coil/discussions)에서 검색해 보세요.
 
-## Coil을 Java 프로젝트나 Kotlin/Java 혼합 프로젝트에서 사용할 수 있나요? {id="can-coil-be-used-with-java-projects-or-mixed-kotlin-java-projects"}
+## Coil을 Java 프로젝트나 Kotlin/Java 혼합 프로젝트에서 사용할 수 있나요? {id="can-coil-be-used-with-java-projects-or-mixed-kotlinjava-projects"}
 
 네! [여기에서 자세한 내용을 확인하세요](java_compatibility.md).
 

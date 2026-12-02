@@ -168,7 +168,7 @@ koog.spring.ai.chat.dispatcher.type=AUTO
 
 또는 고유한 `PromptExecutor` 빈을 제공하여 자동 설정된 빈을 완전히 대체할 수 있습니다.
 
-### 설정 속성 (`koog.spring.ai.chat`) {id="configuration-properties-koog-spring-ai-chat"}
+### 설정 속성 (`koog.spring.ai.chat`) {id="configuration-properties-koogspringaichat"}
 
 | 속성 | 타입 | 기본값 | 설명 |
 |---|---|---|---|
@@ -333,7 +333,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 
 또는 고유한 `LLMEmbeddingProvider` 빈을 제공하여 자동 설정된 어댑터를 완전히 대체할 수 있습니다.
 
-### 설정 속성 (`koog.spring.ai.embedding`) {id="configuration-properties-koog-spring-ai-embedding"}
+### 설정 속성 (`koog.spring.ai.embedding`) {id="configuration-properties-koogspringaiembedding"}
 
 | 속성 | 타입 | 기본값 | 설명 |
 |---|---|---|---|
@@ -468,7 +468,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
     }
     ```
 
-### 설정 속성 (`koog.spring.ai.chat-memory`) {id="configuration-properties-koog-spring-ai-chat-memory"}
+### 설정 속성 (`koog.spring.ai.chat-memory`) {id="configuration-properties-koogspringaichat-memory"}
 
 | 속성 | 타입 | 기본값 | 설명 |
 |---|---|---|---|
@@ -599,7 +599,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
     }
     ```
 
-### 설정 속성 (`koog.spring.ai.vectorstore`) {id="configuration-properties-koog-spring-ai-vectorstore"}
+### 설정 속성 (`koog.spring.ai.vectorstore`) {id="configuration-properties-koogspringaivectorstore"}
 
 | 속성 | 타입 | 기본값 | 설명 |
 |---|---|---|---|

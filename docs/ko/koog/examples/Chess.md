@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Ches
 
 이 튜토리얼에서는 Koog 프레임워크를 사용하여 지능형 체스 플레이 에이전트를 구축하는 방법을 보여줍니다. 도구 통합, 에이전트 전략, 메모리 최적화 및 대화형 AI 의사 결정 등 핵심 개념을 살펴보겠습니다.
 
-## 학습 내용 {id="what-you-ll-learn"}
+## 학습 내용 {id="what-youll-learn"}
 
 - 복잡한 게임을 위한 도메인별 데이터 구조 모델링 방법
 - 에이전트가 환경과 상호 작용하기 위해 사용할 수 있는 커스텀 도구 제작

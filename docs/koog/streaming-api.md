@@ -594,7 +594,7 @@ $fullText")
     ```
     <!--- KNIT exampleStreamingApiJava04.java -->
 
-### 将帧转换为 `Message.Response` {id="converting-frames-to-message-response"}
+### 将帧转换为 `Message.Response` {id="converting-frames-to-messageresponse"}
 
 您可以将收集到的帧列表转换为标准消息对象：
 

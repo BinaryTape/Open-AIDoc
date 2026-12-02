@@ -211,7 +211,7 @@ fun main() = runBlocking {
 - **資料處理**：將爬取的資料與其他 Koog 代理結合以進行分析與洞察。
 - **正式環境部署**：將此模式整合到您的應用程式中，以實現自動化網路資料收集。
 
-## 您學到的內容 {id="what-you-ve-learned"}
+## 您學到的內容 {id="what-youve-learned"}
 
 本教學展示了如何：
 - 設定與配置 Bright Data 的 Web MCP

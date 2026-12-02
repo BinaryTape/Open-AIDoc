@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Ches
 
 このチュートリアルでは、Koogフレームワークを使用してインテリジェントなチェス対戦エージェントを構築する方法を説明します。ツールの統合、エージェント戦略、メモリの最適化、およびインタラクティブなAIの意思決定といった主要な概念について学びます。
 
-## 学べること {id="what-you-ll-learn"}
+## 学べること {id="what-youll-learn"}
 
 - 複雑なゲームのためのドメイン固有のデータ構造をモデリングする方法
 - エージェントが環境と対話するために使用できるカスタムツールの作成方法

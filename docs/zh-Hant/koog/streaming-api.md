@@ -594,7 +594,7 @@ Using " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
     ```
     <!--- KNIT exampleStreamingApiJava04.java -->
 
-### 將框架轉換為 `Message.Response` {id="converting-frames-to-message-response"}
+### 將框架轉換為 `Message.Response` {id="converting-frames-to-messageresponse"}
 
 您可以將收集到的框架列表轉換為標準訊息物件：
 

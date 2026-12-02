@@ -386,7 +386,7 @@ Koog 提供預定義的事件類型，可用於自訂訊息處理器。根據其
 
 以下部分包含與追蹤（Tracing）功能相關的常見問題及解答。
 
-### 如何僅追蹤 Agent 執行的特定部分？ {id="how-do-i-trace-only-specific-parts-of-my-agent-s-execution"}
+### 如何僅追蹤 Agent 執行的特定部分？ {id="how-do-i-trace-only-specific-parts-of-my-agents-execution"}
 
 使用 `messageFilter` 屬性來篩選事件。例如，僅追蹤節點執行：
 

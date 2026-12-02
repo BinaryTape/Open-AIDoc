@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Ches
 
 本教程演示了如何使用 Koog 框架构建一个智能国际象棋智能体。我们将探讨关键概念，包括工具集成、智能体策略、内存优化以及交互式 AI 决策。
 
-## 你将学到 {id="what-you-ll-learn"}
+## 你将学到 {id="what-youll-learn"}
 
 - 如何为复杂游戏建模领域专用数据结构
 - 创建智能体可用于与环境交互的自定义工具

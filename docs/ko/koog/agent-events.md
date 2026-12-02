@@ -386,7 +386,7 @@ LLM 스트리밍 호출의 종료를 나타냅니다. 다음 필드를 포함합
 
 다음 섹션에는 트레이싱(Tracing) 기능과 관련된 자주 묻는 질문과 답변이 포함되어 있습니다.
 
-### 에이전트 실행의 특정 부분만 트레이싱하려면 어떻게 해야 하나요? {id="how-do-i-trace-only-specific-parts-of-my-agent-s-execution"}
+### 에이전트 실행의 특정 부분만 트레이싱하려면 어떻게 해야 하나요? {id="how-do-i-trace-only-specific-parts-of-my-agents-execution"}
 
 `messageFilter` 속성을 사용하여 이벤트를 필터링하세요. 예를 들어, 노드 실행만 트레이싱하려면 다음과 같이 합니다:
 

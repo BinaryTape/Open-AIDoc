@@ -496,7 +496,7 @@ Koog 支持一系列遵循 OpenTelemetry [生成式 AI Span 语义约定](https:
 - 对于 `text_completion` 操作，该值为 LLM 提供商 ID（例如 `openai`、`anthropic`）。
 - 对于 `execute_tool` 操作，该值为 `koog`，因为工具执行是在进程内发生的，而不是针对第三方提供商。MCP 工具执行会保留此值，并通过相应 Span 上单独的 `mcp.*` 特性呈现特定于 MCP 的详细信息，从而使工具指标保持低基数。
 
-### error.type {id="error-type"}
+### error.type {id="errortype"}
 
 根据 GenAI 语义约定要求，`error.type` 仅在失败的 `gen_ai.client.operation.duration` 数据点上设置。该值为导致失败的错误的规范 Java 类名，因此它受异常层次结构的限制，可以安全地用作指标维度：
 
@@ -820,7 +820,7 @@ Langfuse 为 LLM/Agent 工作负载提供跟踪可视化和分析。
 
 请阅读有关与 Langfuse 集成的[完整文档](opentelemetry-langfuse-exporter.md)。
 
-## 与 W&B Weave 集成 {id="integration-with-w-b-weave"}
+## 与 W&B Weave 集成 {id="integration-with-wb-weave"}
 
 W&B Weave 为 LLM/Agent 工作负载提供跟踪可视化和分析。可以通过预定义的导出器配置与 W&B Weave 的集成：
 

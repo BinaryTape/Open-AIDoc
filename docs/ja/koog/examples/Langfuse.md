@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Lang
 
 このノートブックでは、OpenTelemetry を使用して Koog エージェントのトレースを Langfuse インスタンスにエクスポートする方法について説明します。環境変数を設定し、シンプルなエージェントを実行して、Langfuse でスパンやトレースを確認します。
 
-## 学習内容 {id="what-you-ll-learn"}
+## 学習内容 {id="what-youll-learn"}
 
 - Koog が OpenTelemetry と連携してトレースを出力する方法
 - 環境変数を使用して Langfuse エクスポーターを構成する方法

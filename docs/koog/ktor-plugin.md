@@ -225,7 +225,7 @@ install(Koog) {
 - 对于 OpenAI，您必须包含类别 (chat, reasoning, costoptimized, audio, embeddings, moderation)。
 - 对于 Ollama，同时支持 `ollama.model` 和 `ollama.<maker>.<model>`。
 
-## MCP 工具（仅限 JVM） {id="mcp-tools-jvm-only"}
+## MCP 工具（仅限 JVM） {id="mcp-tools-jvmonly"}
 
 在 JVM 上，您可以将来自 MCP 服务器的工具添加到您的 Agent 工具注册表中：
 

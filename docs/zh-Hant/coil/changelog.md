@@ -1,19 +1,19 @@
 # 變更日誌
 
-## [3.6.3] - 2026 年 9 月 18 日 {id="3-6-3-september-18-2026"}
+## [3.6.3] - 2026 年 9 月 18 日 {id="363-september-18-2026"}
 
 - 修正使用 Android Gradle Plugin 9.4.0 與 R8 時，因 Kotlin 模組名稱元資料中包含無效字元而導致建置失敗的問題。
 
-## [3.6.2] - 2026 年 9 月 4 日 {id="3-6-2-september-4-2026"}
+## [3.6.2] - 2026 年 9 月 4 日 {id="362-september-4-2026"}
 
 - 修正當等待中的請求被取消時，`DeDupeConcurrentRequestStrategy` 會掛起該索引鍵對應請求的問題。([#3566](https://github.com/coil-kt/coil/pull/3566))
 - 修正使用 Compose Multiplatform 1.13 時出現的 JS/WASM 連結錯誤。([#3568](https://github.com/coil-kt/coil/pull/3568))
 
-## [3.6.1] - 2026 年 9 月 1 日 {id="3-6-1-september-1-2026"}
+## [3.6.1] - 2026 年 9 月 1 日 {id="361-september-1-2026"}
 
 - 修正啟用 ES 模組時 JS 建置失敗的問題。([#3558](https://github.com/coil-kt/coil/pull/3558))
 
-## [3.6.0] - 2026 年 8 月 26 日 {id="3-6-0-august-26-2026"}
+## [3.6.0] - 2026 年 8 月 26 日 {id="360-august-26-2026"}
 
 - **新增**：支援在 JS/WASM 上載入 `blob:` URL（物件 URL）。([#3504](https://github.com/coil-kt/coil/pull/3504))
 - **新增**：新增 `ImageRequest.Builder.allowPartialImage` 與 `ImageLoader.Builder.allowPartialImage`，用於設定 Android 上的 `StaticImageDecoder` 是否接受不完整的圖片。此功能預設啟用，與先前的 Coil 版本行為一致。([#3494](https://github.com/coil-kt/coil/pull/3494))
@@ -30,7 +30,7 @@
 - 更新 Skiko 至 0.150.1。
 - 更新 `kotlinx-io-okio` 至 0.9.1。
 
-## [3.5.0] - 2026 年 6 月 10 日 {id="3-5-0-june-10-2026"}
+## [3.5.0] - 2026 年 6 月 10 日 {id="350-june-10-2026"}
 
 自 `3.4.0` 以來的變更：
 
@@ -57,7 +57,7 @@
 - 更新 Compose 至 1.11.1。
 - 更新 Skiko 至 0.144.6。
 
-## [3.5.0-beta01] - 2026 年 5 月 4 日 {id="3-5-0-beta01-may-4-2026"}
+## [3.5.0-beta01] - 2026 年 5 月 4 日 {id="350-beta01-may-4-2026"}
 
 - 移除 `iosX64` 與 `macosX64` 目標。([#3386](https://github.com/coil-kt/coil/pull/3386))
 - 將 Android 最低 SDK 版本提高至 23。([#3283](https://github.com/coil-kt/coil/pull/3283))
@@ -70,7 +70,7 @@
 - 更新 Skiko 至 0.144.5。
 - 更新 `androidx.annotation` 至 1.10.0。
 
-## [3.4.0] - 2026 年 2 月 24 日 {id="3-4-0-february-24-2026"}
+## [3.4.0] - 2026 年 2 月 24 日 {id="340-february-24-2026"}
 
 - **新增**：新增 `ConcurrentRequestStrategy`，支援將相同索引鍵的傳輸中網路請求合併。([#2995](https://github.com/coil-kt/coil/pull/2995), [#3326](https://github.com/coil-kt/coil/pull/3326))
     - `DeDupeConcurrentRequestStrategy` 啟用了此行為，並允許等待者等待進行中的網路請求結果。
@@ -100,7 +100,7 @@
 - 更新 `androidx.lifecycle` 至 2.9.4。
 - 更新 `androidx.exifinterface` 至 1.4.2。
 
-## [3.3.0] - 2025 年 7 月 22 日 {id="3-3-0-july-22-2025"}
+## [3.3.0] - 2025 年 7 月 22 日 {id="330-july-22-2025"}
 
 - **新增**：引入新 API，可在 Android 應用程式處於背景時限制 `MemoryCache.maxSize`。
     - 若設定了 `ImageLoader.Builder.memoryCacheMaxSizePercentWhileInBackground`，則當應用程式進入背景時，`ImageLoader` 的記憶體快取將被限制為其最大容量的特定百分比。此設定目前預設停用。
@@ -121,7 +121,7 @@
 - 更新 Okio 至 3.15.0。
 - 更新 Skiko 至 0.9.4.2。
 
-## [3.2.0] - 2025 年 5 月 13 日 {id="3-2-0-may-13-2025"}
+## [3.2.0] - 2025 年 5 月 13 日 {id="320-may-13-2025"}
 
 自 `3.1.0` 以來的變更：
 
@@ -147,11 +147,11 @@
 - 更新 Compose 至 1.8.0。
 - 更新 `accompanist-drawablepainter` 至 0.37.3。
 
-## [3.2.0-rc02] - 2025 年 4 月 26 日 {id="3-2-0-rc02-april-26-2025"}
+## [3.2.0-rc02] - 2025 年 4 月 26 日 {id="320-rc02-april-26-2025"}
 
 - 修正非 JVM 目標上使用 `KtorNetworkFetcherFactory` (Ktor 3) 載入圖片時，圖片請求因 `ClosedByteChannelException` 失敗的問題。
 
-## [3.2.0-rc01] - 2025 年 4 月 24 日 {id="3-2-0-rc01-april-24-2025"}
+## [3.2.0-rc01] - 2025 年 4 月 24 日 {id="320-rc01-april-24-2025"}
 
 - **重要**：由於 Compose `1.8.0` 的需求，`coil-compose` 與 `coil-compose-core` 現在需要 Java 11 位元組碼。啟用方式請參閱[此處](https://coil-kt.github.io/coil/faq/#how-do-i-target-java-8-or-java-11)。
 - 修改 `AsyncImagePreviewHandler` 的函式建構函式，使其傳回 `AsyncImagePainter.State.Success` 而非 `AsyncImagePainter.State.Loading`。
@@ -168,7 +168,7 @@
 - 更新 Skiko 至 0.9.4。
 - 更新 Coroutines 至 1.10.2。
 
-## [3.1.0] - 2025 年 2 月 4 日 {id="3-1-0-february-4-2025"}
+## [3.1.0] - 2025 年 2 月 4 日 {id="310-february-4-2025"}
 
 - 提升 `AsyncImage` 效能。
     - 根據可組合項是具現化還是重複使用，執行階段效能提升了 25% 至 40%。記憶體配置也減少了 35% 至 48%。詳情請見[此處](https://github.com/coil-kt/coil/pull/2795)。
@@ -191,7 +191,7 @@
 - 更新 Compose 至 1.7.3。
 - 更新 `androidx.core` 至 1.15.0。
 
-## [3.0.4] - 2024 年 11 月 25 日 {id="3-0-4-november-25-2024"}
+## [3.0.4] - 2024 年 11 月 25 日 {id="304-november-25-2024"}
 
 - 修正向量 Drawable 在 Android Studio 預覽中無法算繪的問題。
 - 修正尺寸超過 `maxBitmapSize` 的請求可能發生記憶體快取未命中的問題。
@@ -204,25 +204,25 @@
 - 若在 Compose 中無法使用 immediate main dispatcher，則回退到 `Dispatchers.Unconfined`。此設定僅用於預覽／測試環境。
 - 更新 Ktor 2 至 `2.3.13`。
 
-## [3.0.3] - 2024 年 11 月 14 日 {id="3-0-3-november-14-2024"}
+## [3.0.3] - 2024 年 11 月 14 日 {id="303-november-14-2024"}
 
 - 修正依據 `ImageView` 的 `ScaleType` 設定 `ImageRequest.scale` 的問題。
 - 修正 `DiskCache` 在刪除檔案後未能追蹤條目移除的邊緣情況。
 - 記錄錯誤時將 throwable 傳遞給 `Logger`。
 - 不再使用 `kotlin-stdlib` 取代 `kotlin-stdlib-jdk7` 與 `kotlin-stdlib-jdk8`。
 
-## [3.0.2] - 2024 年 11 月 9 日 {id="3-0-2-november-9-2024"}
+## [3.0.2] - 2024 年 11 月 9 日 {id="302-november-9-2024"}
 
 - 修正 Android 上使用自訂 `CacheStrategy` 呼叫 `OkHttpNetworkFetcherFactory` 時發生的崩潰。
 - 修正 `CacheControlCacheStrategy` 計算快取條目有效期限不正確的問題。
 - 修正僅在 API >= 28 且為 `ARGB_8888` 或 `HARDWARE` 時才會遵循 `ImageRequest.bitmapConfig` 的問題。
 
-## [3.0.1] - 2024 年 11 月 7 日 {id="3-0-1-november-7-2024"}
+## [3.0.1] - 2024 年 11 月 7 日 {id="301-november-7-2024"}
 
 - 修正使用硬體點陣圖支援的 `BitmapImage` 呼叫 `Image.toBitmap` 時發生的崩潰。
 - 修正 `AsyncImageModelEqualityDelegate.Default` 對非 `ImageRequest` 模型進行相等性比較不正確的問題。
 
-## [3.0.0] - 2024 年 11 月 4 日 {id="3-0-0-november-4-2024"}
+## [3.0.0] - 2024 年 11 月 4 日 {id="300-november-4-2024"}
 
 Coil 3.0.0 是 Coil 的下一個主要版本，完整支援 [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/)。
 
@@ -232,7 +232,7 @@ Coil 3.0.0 是 Coil 的下一個主要版本，完整支援 [Compose Multiplatfo
 
 - 移除剩餘已棄用的方法。
 
-## [3.0.0-rc02] - 2024 年 10 月 28 日 {id="3-0-0-rc02-october-28-2024"}
+## [3.0.0-rc02] - 2024 年 10 月 28 日 {id="300-rc02-october-28-2024"}
 
 [如需 3.x 中改進與重要變更的完整清單，請參閱升級指南](https://coil-kt.github.io/coil/upgrading_to_coil3/)。自 `3.0.0-rc01` 以來的變更：
 
@@ -247,7 +247,7 @@ Coil 3.0.0 是 Coil 的下一個主要版本，完整支援 [Compose Multiplatfo
 - 更新 Ktor 至 `3.0.0`。
 - 更新 `androidx.annotation` 至 `1.9.0`。
 
-## [3.0.0-rc01] - 2024 年 10 月 8 日 {id="3-0-0-rc01-october-8-2024"}
+## [3.0.0-rc01] - 2024 年 10 月 8 日 {id="300-rc01-october-8-2024"}
 
 [如需 3.x 中改進與重要變更的完整清單，請參閱升級指南](https://coil-kt.github.io/coil/upgrading_to_coil3/)。自 `3.0.0-alpha10` 以來的變更：
 
@@ -264,7 +264,7 @@ Coil 3.0.0 是 Coil 的下一個主要版本，完整支援 [Compose Multiplatfo
 - 更新 Kotlin 至 2.0.20。
 - 更新 Okio 至 3.9.1。
 
-## [3.0.0-alpha10] - 2024 年 8 月 7 日 {id="3-0-0-alpha10-august-7-2024"}
+## [3.0.0-alpha10] - 2024 年 8 月 7 日 {id="300-alpha10-august-7-2024"}
 
 - **破壞性變更**：將 `ImageLoader.Builder.networkObserverEnabled` 替換為 `NetworkFetcher` 的 `ConnectivityChecker` 介面。
     - 若要停用網路觀察程式，請將 `ConnectivityChecker.ONLINE` 傳遞給 `KtorNetworkFetcherFactory`/`OkHttpNetworkFetcherFactory` 的建構函式。
@@ -284,14 +284,14 @@ AsyncImage(
 - 從 `Image` API 中移除 `@ExperimentalCoilApi`。
 - 更新 Kotlin 至 2.0.10。
 
-## [3.0.0-alpha09] - 2024 年 7 月 23 日 {id="3-0-0-alpha09-july-23-2024"}
+## [3.0.0-alpha09] - 2024 年 7 月 23 日 {id="300-alpha09-july-23-2024"}
 
 - **破壞性變更**：將 `io.coil-kt.coil3:coil-network-ktor` 構件重新命名為依賴 Ktor 2.x 的 `io.coil-kt.coil3:coil-network-ktor2`。此外，引入依賴 Ktor 3.x 的 `io.coil-kt.coil3:coil-network-ktor3`。`wasmJs` 僅在 Ktor 3.x 中受支援。
 - **新增**：新增 `AsyncImagePainter.restart()` 以手動重新啟動圖片請求。
 - 從 `NetworkClient` 及相關類別中移除 `@ExperimentalCoilApi`。
 - 最佳化 `ImageRequest` 以避免不必要的 `Extras` 與 `Map` 配置。
 
-## [2.7.0] - 2024 年 7 月 17 日 {id="2-7-0-july-17-2024"}
+## [2.7.0] - 2024 年 7 月 17 日 {id="270-july-17-2024"}
 
 - 稍微最佳化內部協同程式的使用，以提升 `ImageLoader.execute`、`AsyncImage`、`SubcomposeAsyncImage` 及 `rememberAsyncImagePainter` 的效能。([#2205](https://github.com/coil-kt/coil/pull/2205))
 - 修正分塊回應（chunked responses）發生重複網路呼叫的問題。([#2363](https://github.com/coil-kt/coil/pull/2363))
@@ -299,13 +299,13 @@ AsyncImage(
 - 更新 Compose UI 至 1.6.8。
 - 更新 Okio 至 3.9.0。
 
-## [3.0.0-alpha08] - 2024 年 7 月 8 日 {id="3-0-0-alpha08-july-8-2024"}
+## [3.0.0-alpha08] - 2024 年 7 月 8 日 {id="300-alpha08-july-8-2024"}
 
 - **破壞性變更**：將 `ImageRequest` 與 `ImageLoader` 的 `dispatcher` 方法重新命名為 `coroutineContext`。例如，`ImageRequest.Builder.dispatcher` 現為 `ImageRequest.Builder.coroutineContext`。此重新命名是因為該方法現在可接受任何 `CoroutineContext`，不再僅限於 `Dispatcher`。
 - 修正：修正可能因競爭條件引起的 `IllegalStateException: Reading a state that was created after the snapshot was taken or in a snapshot that has not yet been applied` 錯誤。
     - 注意：這重新引入了對 `Dispatchers.Main.immediate` 的軟相依性。因此，你應在 JVM 上重新加入對 [`kotlinx-coroutines-swing`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-swing/) 的相依性。若未匯入，`ImageRequest` 將不會立即派發，並且在設定 `ImageRequest.placeholder` 或從記憶體快取解析時會有一畫格的延遲。
 
-## [3.0.0-alpha07] - 2024 年 6 月 26 日 {id="3-0-0-alpha07-june-26-2024"}
+## [3.0.0-alpha07] - 2024 年 6 月 26 日 {id="300-alpha07-june-26-2024"}
 
 - **破壞性變更**：`AsyncImagePainter` 預設不再等待 `onDraw`，而是改為使用 `Size.ORIGINAL`。
     - 這修正了[與 Roborazzi/Paparazzi 的相容性問題](https://github.com/coil-kt/coil/issues/1910)，並整體提升了測試可靠性。
@@ -335,12 +335,12 @@ AsyncImage(
 - 更新 Skiko 至 0.8.4。
 - [如需 3.x 中重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha06] - 2024 年 2 月 29 日 {id="3-0-0-alpha06-february-29-2024"}
+## [3.0.0-alpha06] - 2024 年 2 月 29 日 {id="300-alpha06-february-29-2024"}
 
 - 將 Skiko 降級至 0.7.93。
 - [如需 3.x 中重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha05] - 2024 年 2 月 28 日 {id="3-0-0-alpha05-february-28-2024"}
+## [3.0.0-alpha05] - 2024 年 2 月 28 日 {id="300-alpha05-february-28-2024"}
 
 - **新增**：支援 `wasmJs` 目標。
 - 建立 `DrawablePainter` 與 `DrawableImage`，以支援在非 Android 平台上繪製非以 `Bitmap` 為底層的 `Image`。
@@ -354,7 +354,7 @@ AsyncImage(
 - 更新 Skiko 至 0.7.94。
 - [如需 3.x 中重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [2.6.0] - 2024 年 2 月 23 日 {id="2-6-0-february-23-2024"}
+## [2.6.0] - 2024 年 2 月 23 日 {id="260-february-23-2024"}
 
 - 讓 `rememberAsyncImagePainter`、`AsyncImage` 與 `SubcomposeAsyncImage` 具備[可重新啟動與可略過（restartable and skippable）](https://developer.android.com/jetpack/compose/performance/stability#functions)特性。這避免了在可組合項引數未變更時進行重新組合，從而提升效能。
     - 為 `rememberAsyncImagePainter`、`AsyncImage` 及 `SubcomposeAsyncImage` 新增選用的 `modelEqualityDelegate` 引數，以控制 `model` 是否會觸發重新組合。
@@ -368,7 +368,7 @@ AsyncImage(
 - 更新 `androidx.collection` 至 1.4.0。
 - 更新 `androidx.lifecycle` 至 2.7.0。
 
-## [3.0.0-alpha04] - 2024 年 2 月 1 日 {id="3-0-0-alpha04-february-1-2024"}
+## [3.0.0-alpha04] - 2024 年 2 月 1 日 {id="300-alpha04-february-1-2024"}
 
 - **破壞性變更**：從 `OkHttpNetworkFetcherFactory` 與 `KtorNetworkFetcherFactory` 的公開 API 中移除 `Lazy`。
 - 在 `OkHttpNetworkFetcherFactory` 中公開 `Call.Factory` 而非 `OkHttpClient`。
@@ -376,7 +376,7 @@ AsyncImage(
 - 將 Compose 降級至 1.5.12。
 - [如需重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha03] - 2024 年 1 月 20 日 {id="3-0-0-alpha03-january-20-2024"}
+## [3.0.0-alpha03] - 2024 年 1 月 20 日 {id="300-alpha03-january-20-2024"}
 
 - **破壞性變更**：`coil-network` 已重新命名為 `coil-network-ktor`。此外，新增了依賴 OkHttp 且不需要指定 Ktor 引擎的 `coil-network-okhttp` 構件。
     - 依據你匯入的構件，你可以使用 `KtorNetworkFetcherFactory` 或 `OkHttpNetworkFetcherFactory` 手動參照 `Fetcher.Factory`。
@@ -384,7 +384,7 @@ AsyncImage(
 - 為 `AsyncImage` 新增 `clipToBounds` 參數。
 - [如需重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha02] - 2024 年 1 月 10 日 {id="3-0-0-alpha02-january-10-2024"}
+## [3.0.0-alpha02] - 2024 年 1 月 10 日 {id="300-alpha02-january-10-2024"}
 
 - **破壞性變更**：更新了 `coil-gif`、`coil-network`、`coil-svg` 與 `coil-video` 的套件，使其所有類別分別屬於 `coil.gif`、`coil.network`、`coil.svg` 及 `coil.video`。這有助於避免與其他構件發生類別名稱衝突。
 - **破壞性變更**：`ImageDecoderDecoder` 已重新命名為 `AnimatedImageDecoder`。
@@ -397,14 +397,14 @@ AsyncImage(
 - 修正：多項 `coil3.Uri` 剖析問題修正。
 - [如需重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha01] - 2023 年 12 月 30 日 {id="3-0-0-alpha01-december-30-2023"}
+## [3.0.0-alpha01] - 2023 年 12 月 30 日 {id="300-alpha01-december-30-2023"}
 
 - **新增**：支援 [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)。Coil 現在是一個支援 Android、JVM、iOS、macOS 與 JavaScript 的 Kotlin Multiplatform 程式庫。
 - Coil 的 Maven 座標已更新為 `io.coil-kt.coil3`，且其匯入已更新為 `coil3`。這允許 Coil 3 與 Coil 2 並存，而不會產生二進制相容性問題。例如，`io.coil-kt:coil:[version]` 現已變更為 `io.coil-kt.coil3:coil:[version]`。
 - `coil-base` 與 `coil-compose-base` 構件分別重新命名為 `coil-core` 與 `coil-compose-core`，以符合 Coroutines、Ktor 與 AndroidX 使用的命名慣例。
 - [如需重要變更的完整清單，請參閱升級指南。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [2.5.0] - 2023 年 10 月 30 日 {id="2-5-0-october-30-2023"}
+## [2.5.0] - 2023 年 10 月 30 日 {id="250-october-30-2023"}
 
 - **新增**：新增 `MediaDataSourceFetcher.Factory` 以支援在 `coil-video` 中解碼 `MediaDataSource` 實作。([#1795](https://github.com/coil-kt/coil/pull/1795))
 - 將 `SHIFT6m` 裝置新增至硬體點陣圖黑名單中。([#1812](https://github.com/coil-kt/coil/pull/1812))
@@ -423,7 +423,7 @@ AsyncImage(
 - 更新 `com.squareup.okhttp3` 至 4.12.0。
 - 更新 `com.squareup.okio` 至 3.6.0。
 
-## [2.4.0] - 2023 年 5 月 21 日 {id="2-4-0-may-21-2023"}
+## [2.4.0] - 2023 年 5 月 21 日 {id="240-may-21-2023"}
 
 - 將 `DiskCache` 的 `get`/`edit` 重新命名為 `openSnapshot`/`openEditor`。
 - 在 `AsyncImagePainter` 中不再自動將 `ColorDrawable` 轉換為 `ColorPainter`。
@@ -438,7 +438,7 @@ AsyncImage(
 - 更新 `androidx.profileinstaller:profileinstaller` 至 1.3.1。
 - 更新 `com.squareup.okhttp3` 至 4.11.0。
 
-## [2.3.0] - 2023 年 3 月 25 日 {id="2-3-0-march-25-2023"}
+## [2.3.0] - 2023 年 3 月 25 日 {id="230-march-25-2023"}
 
 - **新增**：引入新的 `coil-test` 構件，其中包含 `FakeImageLoaderEngine`。此類別可用於寫死圖片載入器回應，以確保在測試中獲得一致且同步（來自主執行緒）的回應。詳情請見[此處](https://coil-kt.github.io/coil/testing)。
 - **新增**：為 `coil-base`（`coil` 的子模組）與 `coil-compose-base`（`coil-compose` 的子模組）新增 [基準設定檔 (baseline profiles)](https://developer.android.com/topic/performance/baselineprofiles/overview)。
@@ -457,7 +457,7 @@ AsyncImage(
 - 更新 `androidx.lifecycle` 至 2.6.1。
 - 更新 `okio` 至 3.3.0。
 
-## [2.2.2] - 2022 年 10 月 1 日 {id="2-2-2-october-1-2022"}
+## [2.2.2] - 2022 年 10 月 1 日 {id="222-october-1-2022"}
 
 - 確保圖片載入器在註冊其系統回呼之前已完全初始化。[#1465](https://github.com/coil-kt/coil/pull/1465)
 - 在 API 30+ 上的 `VideoFrameDecoder` 中設定偏好的點陣圖組態以避免色階斷層。[#1487](https://github.com/coil-kt/coil/pull/1487)
@@ -466,14 +466,14 @@ AsyncImage(
 - 修正解碼位於 asset 子資料夾內的影片問題。[#1489](https://github.com/coil-kt/coil/pull/1489)
 - 更新 `androidx.annotation` 至 1.5.0。
 
-## [2.2.1] - 2022 年 9 月 8 日 {id="2-2-1-september-8-2022"}
+## [2.2.1] - 2022 年 9 月 8 日 {id="221-september-8-2022"}
 
 - 修正：`RoundedCornersTransformation` 現在能正確縮放 `input` 點陣圖。
 - 移除對 `kotlin-parcelize` 外掛程式的依賴。
 - 更新 compile SDK 至 33。
 - 將 `androidx.appcompat:appcompat-resources` 降級至 1.4.2 以規避 [#1423](https://github.com/coil-kt/coil/issues/1423)。
 
-## [2.2.0] - 2022 年 8 月 16 日 {id="2-2-0-august-16-2022"}
+## [2.2.0] - 2022 年 8 月 16 日 {id="220-august-16-2022"}
 
 - **新增**：在 `coil-video` 中新增 `ImageRequest.videoFramePercent`，支援將影片畫格指定為影片總時長的百分比。
 - **新增**：新增 `ExifOrientationPolicy` 以設定 `BitmapFactoryDecoder` 如何處理 EXIF 方向資料。
@@ -489,14 +489,14 @@ AsyncImage(
 - 更新 `androidx.appcompat:appcompat-resources` 至 1.5.0。
 - 更新 `androidx.core` 至 1.8.0。
 
-## [2.1.0] - 2022 年 5 月 17 日 {id="2-1-0-may-17-2022"}
+## [2.1.0] - 2022 年 5 月 17 日 {id="210-may-17-2022"}
 
 - **新增**：支援載入 `ByteArray`。([#1202](https://github.com/coil-kt/coil/pull/1202))
 - **新增**：支援使用 `ImageRequest.Builder.css` 為 SVG 設定自訂 CSS 規則。([#1210](https://github.com/coil-kt/coil/pull/1210))
 - 修正：將 `GenericViewTarget` 的 private 方法轉換為 protected。([#1273](https://github.com/coil-kt/coil/pull/1273))
 - 更新 compile SDK 至 32。([#1268](https://github.com/coil-kt/coil/pull/1268))
 
-## [2.0.0] - 2022 年 5 月 10 日 {id="2-0-0-may-10-2022"}
+## [2.0.0] - 2022 年 5 月 10 日 {id="200-may-10-2022"}
 
 Coil 2.0.0 是此程式庫的重大迭代版本，包含破壞性變更。升級方法請參閱[升級指南](https://coil-kt.github.io/coil/upgrading/)。
 
@@ -566,7 +566,7 @@ AsyncImage(
 - 修正優先套用 `ImageView.load` builder 引數而非最後套用的問題。
 - 修正回應未修改（not modified）時未合併 HTTP 標頭的問題。
 
-## [2.0.0-rc03] - 2022 年 4 月 11 日 {id="2-0-0-rc03-april-11-2022"}
+## [2.0.0-rc03] - 2022 年 4 月 11 日 {id="200-rc03-april-11-2022"}
 
 - 移除 `ScaleResolver` 介面。
 - 將 `Size` 建構函式轉換為函式。
@@ -574,14 +574,14 @@ AsyncImage(
 - 防範 `SystemCallbacks.onTrimMemory` 中罕見的崩潰。
 - 更新 Coroutines 至 1.6.1。
 
-## [2.0.0-rc02] - 2022 年 3 月 20 日 {id="2-0-0-rc02-march-20-2022"}
+## [2.0.0-rc02] - 2022 年 3 月 20 日 {id="200-rc02-march-20-2022"}
 
 - 將 `ImageRequest` 的預設大小還原為目前螢幕的大小，而非 `Size.ORIGINAL`。
 - 修正 `DiskCache.Builder` 被標記為實驗性的問題。僅 `DiskCache` 的方法屬於實驗性。
 - 修正將圖片載入到其中一個維度為 `WRAP_CONTENT` 的 `ImageView` 時，會以原始大小載入圖片而非縮放以符合有界限維度的問題。
 - 從 `MemoryCache.Key`、`MemoryCache.Value` 與 `Parameters.Entry` 中移除組件函式（component functions）。
 
-## [2.0.0-rc01] - 2022 年 3 月 2 日 {id="2-0-0-rc01-march-2-2022"}
+## [2.0.0-rc01] - 2022 年 3 月 2 日 {id="200-rc01-march-2-2022"}
 
 自 `1.4.0` 以來的重大變更：
 
@@ -633,7 +633,7 @@ AsyncImage(
 - 更新 Compose 至 1.1.1。
 - 更新 `accompanist-drawablepainter` 至 0.23.1。
 
-## [2.0.0-alpha09] - 2022 年 2 月 16 日 {id="2-0-0-alpha09-february-16-2022"}
+## [2.0.0-alpha09] - 2022 年 2 月 16 日 {id="200-alpha09-february-16-2022"}
 
 - 修正 `AsyncImage` 建立無效條件約束的問題。([#1134](https://github.com/coil-kt/coil/pull/1134))
 - 為 `AsyncImagePainter` 新增 `ContentScale` 引數。([#1144](https://github.com/coil-kt/coil/pull/1144))
@@ -644,11 +644,11 @@ AsyncImage(
 - 更新 `accompanist-drawablepainter` 至 0.23.0。
 - 更新 `androidx.lifecycle` 至 2.4.1。
 
-## [2.0.0-alpha08] - 2022 年 2 月 7 日 {id="2-0-0-alpha08-february-7-2022"}
+## [2.0.0-alpha08] - 2022 年 2 月 7 日 {id="200-alpha08-february-7-2022"}
 
 - 更新 `DiskCache` 與 `ImageSource` 以使用 Okio 的 `FileSystem` API。([#1115](https://github.com/coil-kt/coil/pull/1115))
 
-## [2.0.0-alpha07] - 2022 年 1 月 30 日 {id="2-0-0-alpha07-january-30-2022"}
+## [2.0.0-alpha07] - 2022 年 1 月 30 日 {id="200-alpha07-january-30-2022"}
 
 - 大幅提升 `AsyncImage` 效能，並將 `AsyncImage` 拆分為 `AsyncImage` 與 `SubcomposeAsyncImage`。([#1048](https://github.com/coil-kt/coil/pull/1048))
     - `SubcomposeAsyncImage` 提供 `loading`/`success`/`error`/`content` 插槽（slot）API，並使用效能較差的子組合（subcomposition）。
@@ -667,7 +667,7 @@ AsyncImage(
 - 更新 `accompanist-drawablepainter` 至 0.22.1-rc。
 - 更新 `androidx.appcompat:appcompat-resources` 至 1.4.1。
 
-## [2.0.0-alpha06] - 2021 年 12 月 24 日 {id="2-0-0-alpha06-december-24-2021"}
+## [2.0.0-alpha06] - 2021 年 12 月 24 日 {id="200-alpha06-december-24-2021"}
 
 - 新增 `ImageSource.Metadata`，支援在不需緩衝或暫存檔的情況下，從 asset、resource 和內容 URI 進行解碼。([#1060](https://github.com/coil-kt/coil/pull/1060))
 - 延遲執行圖片請求，直到 `AsyncImage` 具有正值的條件約束。([#1028](https://github.com/coil-kt/coil/pull/1028))
@@ -679,7 +679,7 @@ AsyncImage(
 - 更新 `accompanist-drawablepainter` 至 0.22.0-rc。
 - 更新 `androidx.collection` 至 1.2.0。
 
-## [2.0.0-alpha05] - 2021 年 11 月 28 日 {id="2-0-0-alpha05-november-28-2021"}
+## [2.0.0-alpha05] - 2021 年 11 月 28 日 {id="200-alpha05-november-28-2021"}
 
 - **重要**：重構 `Size` 以支援任一維度使用圖片的原始大小。
     - `Size` 現在由其寬度與高度的兩個 `Dimension` 值組成。`Dimension` 可以是正像素值或 `Dimension.Original`。
@@ -693,7 +693,7 @@ AsyncImage(
 - 改為依賴 `androidx.collection` 而非 `androidx.collection-ktx`。
 - 更新 OkHttp 至 4.9.3。
 
-## [2.0.0-alpha04] - 2021 年 11 月 22 日 {id="2-0-0-alpha04-november-22-2021"}
+## [2.0.0-alpha04] - 2021 年 11 月 22 日 {id="200-alpha04-november-22-2021"}
 
 - **新增**：在 `coil-compose` 中新增 `AsyncImage`。
     - `AsyncImage` 是一個非同步執行 `ImageRequest` 並算繪結果的可組合項。
@@ -754,7 +754,7 @@ AsyncImage(
 - 更新 Compose 至 1.1.0-beta03，並改為依賴 `compose.foundation` 而非 `compose.ui`。
 - 更新 `androidx.appcompat-resources` 至 1.4.0。
 
-## [2.0.0-alpha03] - 2021 年 11 月 12 日 {id="2-0-0-alpha03-november-12-2021"}
+## [2.0.0-alpha03] - 2021 年 11 月 12 日 {id="200-alpha03-november-12-2021"}
 
 - 新增在 Android 29+ 上載入音樂縮圖的功能。([#967](https://github.com/coil-kt/coil/pull/967))
 - 修正：使用 `context.resources` 載入目前套件的資源。([#968](https://github.com/coil-kt/coil/pull/968))
@@ -767,7 +767,7 @@ AsyncImage(
 - 更新 `androidx.lifecycle` 至 2.4.0。
     - 移除對 `lifecycle-common-java8` 的依賴，因為它已合併至 `lifecycle-common`。
 
-## [2.0.0-alpha02] - 2021 年 10 月 24 日 {id="2-0-0-alpha02-october-24-2021"}
+## [2.0.0-alpha02] - 2021 年 10 月 24 日 {id="200-alpha02-october-24-2021"}
 
 - 新增包含[軟體包清單 (Bill of Materials, BOM)](https://docs.gradle.org/7.2/userguide/platforms.html#sub:bom_import) 的新 `coil-bom` 構件。
     - 匯入 `coil-bom` 可讓你在依賴其他 Coil 構件時無需指定版本。
@@ -777,7 +777,7 @@ AsyncImage(
 - 更新 Kotlin 至 1.5.31。
 - 更新 Compose 至 1.0.4。
 
-## [2.0.0-alpha01] - 2021 年 10 月 11 日 {id="2-0-0-alpha01-october-11-2021"}
+## [2.0.0-alpha01] - 2021 年 10 月 11 日 {id="200-alpha01-october-11-2021"}
 
 Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效能改進、API 改進以及多項錯誤修正。在 2.0.0 穩定版發布之前，此版本可能與未來的 Alpha 版本存在二進制／原始碼層級的不相容。
 
@@ -828,7 +828,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 OkHttp 至 4.9.2。
 - 更新 Okio 至 3.0.0-alpha.10。
 
-## [1.4.0] - 2021 年 10 月 6 日 {id="1-4-0-october-6-2021"}
+## [1.4.0] - 2021 年 10 月 6 日 {id="140-october-6-2021"}
 
 - **新增**：在 `ImagePainter.State.Success` 與 `ImagePainter.State.Error` 中新增 `ImageResult`。([#887](https://github.com/coil-kt/coil/pull/887))
     - 這對 `ImagePainter.State.Success` 與 `ImagePainter.State.Error` 的簽章而言屬於二進制不相容變更，但這些 API 原本就被標記為實驗性。
@@ -843,7 +843,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Coroutines 至 1.5.2。
 - 更新 Compose 至 1.0.3。
 
-## [1.3.2] - 2021 年 8 月 4 日 {id="1-3-2-august-4-2021"}
+## [1.3.2] - 2021 年 8 月 4 日 {id="132-august-4-2021"}
 
 - `coil-compose` 現在依賴 `compose.ui` 而非 `compose.foundation`。
     - 由於 `compose.ui` 是 `compose.foundation` 的子集，因此其相依性體積更小。
@@ -852,12 +852,12 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Coroutines 至 1.5.1。
 - 更新 `androidx.exifinterface:exifinterface` 至 1.3.3。
 
-## [1.3.1] - 2021 年 7 月 28 日 {id="1-3-1-july-28-2021"}
+## [1.3.1] - 2021 年 7 月 28 日 {id="131-july-28-2021"}
 
 - 更新 Jetpack Compose 至 `1.0.0`。熱烈祝賀 Compose 團隊推出[穩定版](https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html)！
 - 更新 `androidx.appcompat:appcompat-resources` 至 1.3.1。
 
-## [1.3.0] - 2021 年 7 月 10 日 {id="1-3-0-july-10-2021"}
+## [1.3.0] - 2021 年 7 月 10 日 {id="130-july-10-2021"}
 
 - **新增**：新增對 [Jetpack Compose](https://developer.android.com/jetpack/compose) 的支援。以 [Accompanist](https://github.com/google/accompanist/) 的 Coil 整合為基礎，但進行了許多修改。詳情請參閱[說明文件](https://coil-kt.github.io/coil/compose/)。
 - 新增 `allowConversionToBitmap`，以啟用／停用針對 `Transformation` 的自動點陣圖轉換。([#775](https://github.com/coil-kt/coil/pull/775))
@@ -868,7 +868,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 修正 Licensee 找不到 Coil 授權 URL 的問題。([#774](https://github.com/coil-kt/coil/pull/774))
 - 更新 `androidx.core:core-ktx` 至 1.6.0。
 
-## [1.2.2] - 2021 年 6 月 4 日 {id="1-2-2-june-4-2021"}
+## [1.2.2] - 2021 年 6 月 4 日 {id="122-june-4-2021"}
 
 - 修正將具有共用狀態的 Drawable 轉換為點陣圖時的競爭條件。([#771](https://github.com/coil-kt/coil/pull/771))
 - 修正 `ImageLoader.Builder.fallback` 設定了 `error` drawable 而非 `fallback` drawable 的問題。
@@ -880,11 +880,11 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 `androidx.appcompat:appcompat-resources` 至 1.3.0。
 - 更新 `androidx.core:core-ktx` 至 1.5.0。
 
-## [1.2.1] - 2021 年 4 月 27 日 {id="1-2-1-april-27-2021"}
+## [1.2.1] - 2021 年 4 月 27 日 {id="121-april-27-2021"}
 
 - 修正 `VideoFrameUriFetcher` 嘗試處理 http/https URI 的問題。([#734](https://github.com/coil-kt/coil/pull/734))
 
-## [1.2.0] - 2021 年 4 月 12 日 {id="1-2-0-april-12-2021"}
+## [1.2.0] - 2021 年 4 月 12 日 {id="120-april-12-2021"}
 
 - **重要**：在 `SvgDecoder` 中改用 SVG 的檢視邊界（view bounds）來計算其長寬比。([#688](https://github.com/coil-kt/coil/pull/688))
     - 先前 `SvgDecoder` 使用 SVG 的 `width`/`height` 元素來判斷其長寬比，但這並未正確遵循 SVG 規範。
@@ -912,7 +912,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 OkHttp (3.12.13)。
 - 更新 `androidx.lifecycle:lifecycle-common-java8` 至 2.3.1。
 
-## [1.1.1] - 2021 年 1 月 11 日 {id="1-1-1-january-11-2021"}
+## [1.1.1] - 2021 年 1 月 11 日 {id="111-january-11-2021"}
 
 - 修正 `ViewSizeResolver.size` 因多次恢復（resume）協同程式而可能擲出 `IllegalStateException` 的情況。
 - 修正從主執行緒呼叫時 `HttpFetcher` 會永久阻塞的問題。
@@ -923,7 +923,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Okio (2.10.0)。
 - 更新 `androidx.exifinterface:exifinterface` (1.3.2)。
 
-## [1.1.0] - 2020 年 11 月 24 日 {id="1-1-0-november-24-2020"}
+## [1.1.0] - 2020 年 11 月 24 日 {id="110-november-24-2020"}
 
 - **重要**：將 `ImageView` 的 `CENTER` 與 `MATRIX` 縮放類型解析為 `OriginalSize`。([#587](https://github.com/coil-kt/coil/pull/587))
     - 此變更僅影響未明確指定請求大小時代碼的隱式大小解析演算法。
@@ -943,7 +943,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Kotlin (1.4.20) 並遷移至 `kotlin-parcelize` 外掛程式。
 - 更新 Coroutines (1.4.1)。
 
-## [1.0.0] - 2020 年 10 月 22 日 {id="1-0-0-october-22-2020"}
+## [1.0.0] - 2020 年 10 月 22 日 {id="100-october-22-2020"}
 
 自 `0.13.0` 以來的變更：
 - 新增 `Context.imageLoader` 擴充函式。([#534](https://github.com/coil-kt/coil/pull/534))
@@ -957,7 +957,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Okio 至 2.9.0。
 - 更新 `androidx.exifinterface:exifinterface` 至 1.3.1。
 
-## [1.0.0-rc3] - 2020 年 9 月 21 日 {id="1-0-0-rc3-september-21-2020"}
+## [1.0.0-rc3] - 2020 年 9 月 21 日 {id="100-rc3-september-21-2020"}
 
 - 由於不穩定性，還原使用 [`-Xjvm-default=all`](https://blog.jetbrains.com/kotlin/2020/07/kotlin-1-4-m3-generating-default-methods-in-interfaces/) 編譯器旗標。
     - **相較於先前的 Release Candidate 版本，此變更在原始碼上相容，但在二進制層級不相容。**
@@ -967,13 +967,13 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 AndroidX 相依性：
     - `androidx.exifinterface:exifinterface` -> 1.3.0
 
-## [1.0.0-rc2] - 2020 年 9 月 3 日 {id="1-0-0-rc2-september-3-2020"}
+## [1.0.0-rc2] - 2020 年 9 月 3 日 {id="100-rc2-september-3-2020"}
 
 - **此版本需要 Kotlin 1.4.0 或更高版本。**
 - 包含 [0.13.0](#0130-september-3-2020) 中的所有變更。
 - 改為依賴基礎 Kotlin `stdlib` 而非 `stdlib-jdk8`。
 
-## [0.13.0] - 2020 年 9 月 3 日 {id="0-13-0-september-3-2020"}
+## [0.13.0] - 2020 年 9 月 3 日 {id="0130-september-3-2020"}
 
 - **重要**：預設在主執行緒上啟動攔截器鏈。([#513](https://github.com/coil-kt/coil/pull/513))
     - 這在很大程度上還原了 `0.11.0` 及更低版本的行為，即在主執行緒上同步檢查記憶體快取。
@@ -998,7 +998,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Coroutines 至 1.3.9。
 - 更新 Okio 至 2.8.0。
 
-## [1.0.0-rc1] - 2020 年 8 月 18 日 {id="1-0-0-rc1-august-18-2020"}
+## [1.0.0-rc1] - 2020 年 8 月 18 日 {id="100-rc1-august-18-2020"}
 
 - **此版本需要 Kotlin 1.4.0 或更高版本。**
 - 更新 Kotlin 至 1.4.0 並啟用 [`-Xjvm-default=all`](https://blog.jetbrains.com/kotlin/2020/07/kotlin-1-4-m3-generating-default-methods-in-interfaces/)。
@@ -1007,7 +1007,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 移除 0.12.0 中所有現存的已棄用方法。
 - 更新 Coroutines 至 1.3.9。
 
-## [0.12.0] - 2020 年 8 月 18 日 {id="0-12-0-august-18-2020"}
+## [0.12.0] - 2020 年 8 月 18 日 {id="0120-august-18-2020"}
 
 - **破壞性變更**：`LoadRequest` 與 `GetRequest` 已被 `ImageRequest` 取代：
     - `ImageLoader.execute(LoadRequest)` -> `ImageLoader.enqueue(ImageRequest)`
@@ -1063,7 +1063,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
     - `androidx.appcompat:appcompat-resources` -> 1.2.0
     - `androidx.core:core-ktx` -> 1.3.1
 
-## [0.11.0] - 2020 年 5 月 14 日 {id="0-11-0-may-14-2020"}
+## [0.11.0] - 2020 年 5 月 14 日 {id="0110-may-14-2020"}
 
 - **破壞性變更**：**此版本移除了所有現存的已棄用函式。**
     - 這允許移除 Coil 的 `ContentProvider`，使其在應用程式啟動時不執行任何程式碼。
@@ -1087,7 +1087,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Coroutines 至 1.3.6。
 - 更新 OkHttp 至 3.12.11。
 
-## [0.10.1] - 2020 年 4 月 26 日 {id="0-10-1-april-26-2020"}
+## [0.10.1] - 2020 年 4 月 26 日 {id="0101-april-26-2020"}
 
 - 修正 API 23 及以下版本中解碼大型 PNG 時發生的 OOM。([#372](https://github.com/coil-kt/coil/pull/372))。
     - 這停用了 PNG 檔案的 EXIF 方向解碼。PNG EXIF 方向極少使用，且讀取 PNG EXIF 資料（即使為空）需要將整個檔案緩衝到記憶體中，這對效能不利。
@@ -1097,7 +1097,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 
 - 更新 Okio 至 2.6.0。
 
-## [0.10.0] - 2020 年 4 月 20 日 {id="0-10-0-april-20-2020"}
+## [0.10.0] - 2020 年 4 月 20 日 {id="0100-april-20-2020"}
 
 ### 亮點 {id="highlights"}
 
@@ -1210,7 +1210,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 AndroidX 相依性：
     - `androidx.exifinterface:exifinterface` -> 1.2.0
 
-## [0.9.5] - 2020 年 2 月 6 日 {id="0-9-5-february-6-2020"}
+## [0.9.5] - 2020 年 2 月 6 日 {id="095-february-6-2020"}
 
 - 修正：在檢查 View 是否啟用硬體加速前，先確保其已被連接（attached）。這修正了請求硬體點陣圖時可能遺漏記憶體快取的情況。
 
@@ -1219,7 +1219,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 AndroidX 相依性：
     - `androidx.core:core-ktx` -> 1.2.0
 
-## [0.9.4] - 2020 年 2 月 3 日 {id="0-9-4-february-3-2020"}
+## [0.9.4] - 2020 年 2 月 3 日 {id="094-february-3-2020"}
 
 - 修正：在 ImageDecoderDecoder 中降採樣時遵循長寬比。感謝 @zhanghai。
 
@@ -1228,7 +1228,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 先前只要點陣圖的組態大於或等於請求中指定的組態，就會從記憶體快取中傳回。例如，若請求 `ARGB_8888` 點陣圖，記憶體快取可能會傳回 `RGBA_F16` 點陣圖。現在，快取的組態與請求的組態必須完全一致。
 - 將 `CrossfadeDrawable` 與 `CrossfadeTransition` 中的 `scale` 和 `durationMillis` 設為公開。
 
-## [0.9.3] - 2020 年 2 月 1 日 {id="0-9-3-february-1-2020"}
+## [0.9.3] - 2020 年 2 月 1 日 {id="093-february-1-2020"}
 
 - 修正：平移 `ScaleDrawable` 內部的子 drawable 以確保其置中。
 - 修正：修正 GIF 與 SVG 無法完全填滿邊界的問題。
@@ -1244,7 +1244,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 AndroidX 相依性：
     - `androidx.lifecycle:lifecycle-common-java8` -> 2.2.0
 
-## [0.9.2] - 2020 年 1 月 19 日 {id="0-9-2-january-19-2020"}
+## [0.9.2] - 2020 年 1 月 19 日 {id="092-january-19-2020"}
 
 - 修正：修正 API 19 之前版本解碼 GIF 的問題。感謝 @mario。
 - 修正：修正點陣化向量 Drawable 未被標記為已採樣的問題。
@@ -1266,11 +1266,11 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 
 - 更新 OkHttp 至 3.12.8。
 
-## [0.9.1] - 2019 年 12 月 30 日 {id="0-9-1-december-30-2019"}
+## [0.9.1] - 2019 年 12 月 30 日 {id="091-december-30-2019"}
 
 - 修正：修正呼叫 `LoadRequestBuilder.crossfade(false)` 時發生的崩潰。
 
-## [0.9.0] - 2019 年 12 月 30 日 {id="0-9-0-december-30-2019"}
+## [0.9.0] - 2019 年 12 月 30 日 {id="090-december-30-2019"}
 
 - **破壞性變更**：`Transformation.transform` 現在包含一個 `Size` 參數。這是為了支援根據 `Target` 的大小變更輸出 `Bitmap` 大小的轉換。具有轉換的請求現在也可以免除[圖片採樣](https://coil-kt.github.io/coil/getting_started/#image-sampling)。
 - **破壞性變更**：`Transformation` 現在可套用至任何類型的 `Drawable`。在此之前，若輸入的 `Drawable` 不是 `BitmapDrawable`，轉換將被略過。現在，在套用 `Transformation` 之前，`Drawable` 會先算繪至 `Bitmap`。
@@ -1308,7 +1308,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 AndroidX 相依性：
     - `androidx.exifinterface:exifinterface` -> 1.1.0
 
-## [0.8.0] - 2019 年 10 月 22 日 {id="0-8-0-october-22-2019"}
+## [0.8.0] - 2019 年 10 月 22 日 {id="080-october-22-2019"}
 
 - **破壞性變更**：移除 `SvgDrawable`。改由 `SvgDecoder` 將 SVG 預先算繪為 `BitmapDrawable`。這使得 SVG **在主執行緒上的算繪開銷顯著降低**。此外，`SvgDecoder` 現在在其建構函式中需要傳入 `Context`。
 - **破壞性變更**：`SparseIntArraySet` 擴充函式已移至 `coil.extension` 套件。
@@ -1345,7 +1345,7 @@ Coil 2.0.0 是此程式庫的下一個重大迭代版本，具備新功能、效
 - 更新 Okio 至 2.4.1。
 - 將 `coil-base` 的 `appcompat-resources` 從 `compileOnly` 改為 `implementation`。
 
-## [0.7.0] - 2019 年 9 月 8 日 {id="0-7-0-september-8-2019"}
+## [0.7.0] - 2019 年 9 月 8 日 {id="070-september-8-2019"}
 - **破壞性變更**：`ImageLoaderBuilder.okHttpClient(OkHttpClient.Builder.() -> Unit)` 現已變更為 `ImageLoaderBuilder.okHttpClient(() -> OkHttpClient)`。初始設定式現在也會在背景執行緒上延遲呼叫。**若你設定了自訂的 `OkHttpClient`，你必須設定 `OkHttpClient.cache` 以啟用磁碟快取。** 若未設定自訂的 `OkHttpClient`，Coil 將建立已啟用磁碟快取的預設 `OkHttpClient`。可以使用 `CoilUtils.createDefaultCache(context)` 建立預設的 Coil 快取。例如：
 
 ```kotlin
@@ -1396,12 +1396,12 @@ val imageLoader = ImageLoader(context) {
     - `androidx.lifecycle:lifecycle-common-java8` -> 2.1.0
 - 將 `appcompat` 替換為 `appcompat-resources` 作為選用的 `compileOnly` 相依性。`appcompat-resources` 是體積更小的構件。
 
-## [0.6.1] - 2019 年 8 月 16 日 {id="0-6-1-august-16-2019"}
+## [0.6.1] - 2019 年 8 月 16 日 {id="061-august-16-2019"}
 - 新增：為 RequestBuilder 新增 `transformations(List<Transformation>)`。
 - 修正：將檔案 URI 的最後修改日期新增至快取索引鍵中。
 - 修正：確保 View 的維度至少評估為 1px。
 - 修正：在畫格之間清除 MovieDrawable 的畫布。
 - 修正：正確開啟 assets。
 
-## [0.6.0] - 2019 年 8 月 12 日 {id="0-6-0-august-12-2019"}
+## [0.6.0] - 2019 年 8 月 12 日 {id="060-august-12-2019"}
 - 初始版本。

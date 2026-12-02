@@ -225,7 +225,7 @@ YAML/CONF で `llm.fallback` を設定する際は、以下の識別子形式を
 - OpenAI の場合、カテゴリ（chat, reasoning, costoptimized, audio, embeddings, moderation）を含める必要があります。
 - Ollama の場合、`ollama.model` と `ollama.<maker>.<model>` の両方がサポートされています。
 
-## MCP ツール (JVM 限定) {id="mcp-tools-jvm-only"}
+## MCP ツール (JVM 限定) {id="mcp-tools-jvmonly"}
 
 JVM では、MCP サーバーのツールをエージェントのツールレジストリに追加できます。
 

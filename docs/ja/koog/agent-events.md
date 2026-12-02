@@ -386,7 +386,7 @@ LLMストリーミングコールの終了を表します。以下のフィー�
 
 以下のセクションには、トレース機能に関するよくある質問と回答が含まれています。
 
-### エージェント実行の特定のパートのみをトレースするにはどうすればよいですか？ {id="how-do-i-trace-only-specific-parts-of-my-agent-s-execution"}
+### エージェント実行の特定のパートのみをトレースするにはどうすればよいですか？ {id="how-do-i-trace-only-specific-parts-of-my-agents-execution"}
 
 `messageFilter` プロパティを使用してイベントをフィルタリングします。例えば、ノードの実行のみをトレースするには以下のようにします：
 

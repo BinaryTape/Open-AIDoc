@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Bedr
 
 Koog 프레임워크와 AWS Bedrock 연동을 사용하여 지능형 AI 에이전트를 만드는 종합 가이드에 오신 것을 환영합니다. 이 노트북에서는 자연어 명령을 통해 간단한 스위치 장치를 제어할 수 있는 기능적인 에이전트를 구축하는 과정을 살펴보겠습니다.
 
-## 학습 내용 {id="what-you-ll-learn"}
+## 학습 내용 {id="what-youll-learn"}
 
 - Kotlin 어노테이션(annotation)을 사용하여 AI 에이전트를 위한 커스텀 도구(tool)를 정의하는 방법
 - LLM 기반 에이전트를 위한 AWS Bedrock 연동 설정

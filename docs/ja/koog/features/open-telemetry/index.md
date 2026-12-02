@@ -496,7 +496,7 @@ OpenTelemetry GenAI セマンティック規約に基づき、メッセージコ
 - `text_completion` 操作の場合、値は LLM プロバイダー ID（例: `openai`、`anthropic`）です。
 - `execute_tool` 操作の場合、ツールの実行はサードパーティプロバイダーに対してではなくインプロセスで行われるため、値は `koog` になります。MCP ツールの実行でもこの値が維持され、対応するスパン上の個別の `mcp.*` 属性を通じて MCP 固有の詳細が提示されるため、ツールメトリクスは低カーディナリティに保たれます。
 
-### error.type {id="error-type"}
+### error.type {id="errortype"}
 
 GenAI セマンティック規約の要件に従い、`error.type` は失敗した `gen_ai.client.operation.duration` データポイントにのみ設定されます。値は失敗の原因となったエラーの正規 Java クラス名であるため、例外階層によって範囲が制限され、メトリクスのディメンションとして安全に使用できます。
 
@@ -820,7 +820,7 @@ Langfuse は、LLM／エージェントワークロード向けのトレース�
 
 Langfuse との連携に関する[完全なドキュメント](opentelemetry-langfuse-exporter.md)を参照してください。
 
-## W&B Weave との連携 {id="integration-with-w-b-weave"}
+## W&B Weave との連携 {id="integration-with-wb-weave"}
 
 W&B Weave は、LLM／エージェントワークロード向けのトレースの可視化と分析を提供します。W&B Weave との連携は、事前定義されたエクスポーターを介して設定できます。
 

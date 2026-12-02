@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Lang
 
 本笔记本展示了如何使用 OpenTelemetry 将 Koog 智能体跟踪导出到您的 Langfuse 实例。您将设置环境变量，运行一个简单的智能体，然后在 Langfuse 中检查 span 和跟踪。
 
-## 您将学习到 {id="what-you-ll-learn"}
+## 您将学习到 {id="what-youll-learn"}
 
 - Koog 如何与 OpenTelemetry 集成以发出跟踪
 - 如何通过环境变量配置 Langfuse 导出器

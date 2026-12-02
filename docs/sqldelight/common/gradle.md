@@ -90,7 +90,7 @@
     srcDirs = ['src/main/sqldelight']
     ```
 
-#### `srcDirs(vararg objects: Any)` {id="srcdirs-vararg-objects-any"}
+#### `srcDirs(vararg objects: Any)` {id="srcdirsvararg-objects-any"}
 
 插件将在其中查找 `.sq` 和 `.sqm` 文件的对象集合。
 
