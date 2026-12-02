@@ -30,11 +30,29 @@ const TITLE = [/^\[\/\/\]: # \(title:\s*(.*?)\)\s*$/m, /^---\n[\s\S]*?^title:\s*
 const LATIN_WORD = /[a-z][a-z0-9]+|[0-9]+(?:\.[0-9]+)+/g
 
 /**
- * Derive the anchor an upstream heading would have had. Writerside and MkDocs
- * both lowercase the text and join the remaining word characters with hyphens.
+ * Derive the anchor an upstream heading would have had.
+ *
+ * Writerside lowercases the text and joins its letters and digits with
+ * hyphens. MkDocs (Python-Markdown's toc slugify, which docs.koog.ai, Coil and
+ * SQLDelight keep) drops what is not a letter, digit, underscore, space or
+ * hyphen, then joins with hyphens: "What you'll learn" → `what-youll-learn`,
+ * "Upgrading to 2.0" → `upgrading-to-20`, `begin_transaction` stays (P3-43).
+ *
+ * @param {string} text
+ * @param {string} [framework] - The documentation's, from shared/doc-frameworks.ts ('MKDocs', …)
  */
-export function headingAnchor(text) {
-  return stripInlineMarkup(text)
+export function headingAnchor(text, framework) {
+  const plain = stripInlineMarkup(text)
+  if (framework === 'MKDocs') {
+    return plain
+      .normalize('NFKD')
+      .replace(/[^\x00-\x7f]/g, '') // to ASCII, as slugify does without unicode
+      .replace(/[^\w\s-]/g, '')
+      .trim()
+      .toLowerCase()
+      .replace(/[-\s]+/g, '-')
+  }
+  return plain
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
@@ -111,11 +129,12 @@ export function codeLines(lines) {
  * see pairHeadings: only the headings whose counterpart is certain get an
  * anchor. A wrong anchor is worse than a missing one.
  *
+ * @param {{framework?: string}} [options] - The documentation's framework (headingAnchor)
  * @returns {{content: string, added: number, drift: string | null, unpaired: number}}
  *   `drift` describes how the structures disagree, `unpaired` counts the
  *   translated headings left without a counterpart because of it.
  */
-export function applySourceAnchors(translated, source) {
+export function applySourceAnchors(translated, source, { framework } = {}) {
   const sourceHeadings = listHeadings(source)
   const targetHeadings = listHeadings(translated)
   const { pairs, drift } = pairHeadings(sourceHeadings, targetHeadings)
@@ -124,7 +143,7 @@ export function applySourceAnchors(translated, source) {
   const used = new Set(
     targetHeadings.map((h) => h.attrs?.match(/\bid="([^"]+)"/)?.[1]).filter(Boolean)
   )
-  const titleAnchor = documentTitleAnchor(translated)
+  const titleAnchor = documentTitleAnchor(translated, framework)
   if (titleAnchor) used.add(titleAnchor)
   let added = 0
 
@@ -138,8 +157,8 @@ export function applySourceAnchors(translated, source) {
     if (target.attrs && /(^|\s)(id=|#)/.test(target.attrs)) return
 
     const anchor = from.attrs
-      ? (from.attrs.match(/\bid="([^"]+)"/)?.[1] ?? headingAnchor(from.text))
-      : headingAnchor(from.text)
+      ? (from.attrs.match(/\bid="([^"]+)"/)?.[1] ?? headingAnchor(from.text, framework))
+      : headingAnchor(from.text, framework)
     // A heading with no ASCII word characters (an upstream heading that is
     // itself CJK, say) has no anchor worth preserving.
     if (!anchor) return
@@ -237,10 +256,10 @@ function matchAttrBlock(rest) {
   return tokens.length > 0 && tokens.every((token) => ATTR_TOKEN.test(token)) ? match : null
 }
 
-function documentTitleAnchor(markdown) {
+function documentTitleAnchor(markdown, framework) {
   for (const pattern of TITLE) {
     const match = markdown.match(pattern)
-    if (match) return headingAnchor(match[1])
+    if (match) return headingAnchor(match[1], framework)
   }
   return ''
 }

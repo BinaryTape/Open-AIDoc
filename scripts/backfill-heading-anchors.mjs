@@ -16,6 +16,7 @@ import fs from "fs";
 import { eachTranslatedDoc, prepareClones } from "../tools/pipeline/utils/upstream-pairs.mjs";
 import { applySourceAnchors } from "../tools/pipeline/utils/heading-anchors.mjs";
 import { applySourceLinkAnchors } from "../tools/pipeline/utils/link-anchors.mjs";
+import { DOC_FRAMEWORKS } from "../shared/doc-frameworks.ts";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -44,7 +45,7 @@ for await (const { docType, targetPath, sourcePath, relative } of eachTranslated
 
   const translated = fs.readFileSync(targetPath, "utf8");
   const source = fs.readFileSync(sourcePath, "utf8");
-  const headings = applySourceAnchors(translated, source);
+  const headings = applySourceAnchors(translated, source, { framework: DOC_FRAMEWORKS[docType] });
   if (headings.unpaired > 0) {
     totals.unpaired += headings.unpaired;
     driftReports.push(`${targetPath}: ${headings.unpaired} unpaired, ${headings.drift}`);

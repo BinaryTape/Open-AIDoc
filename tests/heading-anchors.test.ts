@@ -36,6 +36,27 @@ describe('headingAnchor', () => {
     // emphasis is still no part of it
     expect(headingAnchor('An _important_ and __strong__ note')).toBe('an-important-and-strong-note')
   })
+
+  // Python-Markdown's toc slugify, as docs.koog.ai, coil-kt.github.io and sqldelight.github.io have them (P3-43)
+  it.each([
+    ["What you'll learn", 'what-youll-learn'], // docs.koog.ai/examples/Chess/
+    ["How do I trace only specific parts of my agent's execution?", 'how-do-i-trace-only-specific-parts-of-my-agents-execution'],
+    ['[0.13.0] - September 3, 2020', '0130-september-3-2020'], // coil changelog
+    ['Upgrading to 2.0', 'upgrading-to-20'], // sqldelight upgrading-2.0
+    ['Getting started with SQLDelight on Kotlin/JS', 'getting-started-with-sqldelight-on-kotlinjs'],
+    ['`begin_transaction`', 'begin_transaction'], // sqldelight js_sqlite/custom_worker
+  ])('gives an MkDocs heading the anchor MkDocs gives it: %s', (text, anchor) => {
+    expect(headingAnchor(text, 'MKDocs')).toBe(anchor)
+  })
+
+  it('stamps the MkDocs anchor on a translated MkDocs heading, and the Writerside one elsewhere', () => {
+    const { content } = applySourceAnchors('# 象棋\n\n## 你将学到什么', "# Chess\n\n## What you'll learn", { framework: 'MKDocs' })
+    expect(content.split('\n')[2]).toBe('## 你将学到什么 {id="what-youll-learn"}')
+    const writerside = applySourceAnchors('# 升级\n\n## 升级到 2.0', '# Upgrade\n\n## Upgrading to 2.0', { framework: 'Writerside' })
+    expect(writerside.content.split('\n')[2]).toBe('## 升级到 2.0 {id="upgrading-to-2-0"}')
+    expect(headingAnchor('Upgrading to 2.0')).toBe('upgrading-to-2-0')
+    expect(headingAnchor('`begin_transaction`', 'Writerside')).toBe('begin-transaction')
+  })
 })
 
 describe('headings that end in braces of their own', () => {
