@@ -22,7 +22,7 @@ Web worker 驱动程序的消息格式允许 SQLDelight 以一种通用的方式
 }
 ```
 
-### `begin_transaction` {id="begintransaction"}
+### `begin_transaction` {id="begin_transaction"}
 
 告知 worker 应开始一个事务。
 
@@ -34,7 +34,7 @@ Web worker 驱动程序的消息格式允许 SQLDelight 以一种通用的方式
 }
 ```
 
-### `end_transaction` {id="endtransaction"}
+### `end_transaction` {id="end_transaction"}
 
 告知 worker 应结束当前事务。
 
@@ -46,7 +46,7 @@ Web worker 驱动程序的消息格式允许 SQLDelight 以一种通用的方式
 }
 ```
 
-### `rollback_transaction` {id="rollbacktransaction"}
+### `rollback_transaction` {id="rollback_transaction"}
 
 告知 worker 回滚当前事务。
 
