@@ -249,6 +249,10 @@ function stripInlineMarkup(text) {
   return text
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // links and images
     .replace(/`([^`]*)`/g, '$1') // inline code
-    .replace(/[*_]{1,3}/g, '') // emphasis
+    // Emphasis. An underscore inside a word is text, not emphasis (CommonMark):
+    // Writerside joins its sides with a hyphen, `TYPE_USE` → `type-use`, `x86_64`
+    // → `x86-64` (kotlin/whatsnew18, whatsnew2220), where dropping it gave `typeuse`.
+    .replace(/\*{1,3}/g, '')
+    .replace(/(?<![A-Za-z0-9])_{1,3}|_{1,3}(?![A-Za-z0-9])/g, '')
     .trim()
 }

@@ -835,7 +835,7 @@ kotlin {
 
 자세한 내용은 [관련 문서](native-objc-interop.md#provide-documentation-with-kdoc-comments)를 참조하세요.
 
-### `x86_64` Apple 타겟 지원 중단 안내 {id="deprecation-of-x8664-apple-targets"}
+### `x86_64` Apple 타겟 지원 중단 안내 {id="deprecation-of-x86-64-apple-targets"}
 
 Apple은 몇 년 전 Intel 칩이 탑재된 기기 생산을 중단했으며, [최근 발표](https://www.youtube.com/live/51iONeETSng?t=3288s)에 따르면 macOS Tahoe 26이 Intel 기반 아키텍처를 지원하는 마지막 OS 버전이 될 예정입니다.
 

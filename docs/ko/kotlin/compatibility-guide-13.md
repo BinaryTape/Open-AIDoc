@@ -319,7 +319,7 @@ _[언어의 현대성 유지](kotlin-evolution-principles.md)_와 _[편안한 �
 > - 1.3 미만: `Array.copyOfRange` 호출 시 `toIndex`가 배열 크기보다 큰 경우, 범위 내의 누락된 요소가 `null`로 채워져 Kotlin 타입 시스템의 건전성(soundness)을 위반했습니다. 
 > - 1.3 이상: `toIndex`가 배열 범위 내에 있는지 확인하고, 그렇지 않으면 예외를 던집니다.
 
-### Int.MIN_VALUE 및 Long.MIN_VALUE를 step으로 하는 Int 및 Long 수열(Progression)은 금지되며 인스턴스화가 허용되지 않음 {id="progressions-of-ints-and-longs-with-a-step-of-int-minvalue-and-long-minvalue-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
+### Int.MIN_VALUE 및 Long.MIN_VALUE를 step으로 하는 Int 및 Long 수열(Progression)은 금지되며 인스턴스화가 허용되지 않음 {id="progressions-of-ints-and-longs-with-a-step-of-int-min-value-and-long-min-value-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
 
 > **이슈**: [KT-17176](https://youtrack.jetbrains.com/issue/KT-17176)
 >

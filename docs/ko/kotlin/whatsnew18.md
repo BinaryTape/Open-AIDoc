@@ -42,7 +42,7 @@ Kotlin 1.8.0이 출시되었습니다. 주요 하이라이트는 다음과 같�
 * [이전 백엔드 삭제](#removal-of-the-old-backend)
 * [Lombok의 @Builder 어노테이션 지원](#support-for-lombok-s-builder-annotation)
 
-### TYPE_USE 및 TYPE_PARAMETER 어노테이션 타겟 생성 안 함 기능 {id="ability-to-not-generate-typeuse-and-typeparameter-annotation-targets"}
+### TYPE_USE 및 TYPE_PARAMETER 어노테이션 타겟 생성 안 함 기능 {id="ability-to-not-generate-type-use-and-type-parameter-annotation-targets"}
 
 Kotlin 어노테이션의 Kotlin 타겟 중에 `TYPE`이 있는 경우, 해당 어노테이션은 Java 어노테이션 타겟 목록에서 `java.lang.annotation.ElementType.TYPE_USE`에 매핑됩니다. 이는 Kotlin의 `TYPE_PARAMETER` 타겟이 Java의 `java.lang.annotation.ElementType.TYPE_PARAMETER` 타겟에 매핑되는 것과 같습니다. 이는 해당 타겟들이 API에 존재하지 않는 API 레벨 26 미만의 Android 클라이언트에서 문제가 됩니다.
 

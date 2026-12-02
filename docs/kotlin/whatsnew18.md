@@ -41,7 +41,7 @@ Kotlin 1.8.0 已经发布，以下是一些重大亮点：
 * [移除旧后端](#removal-of-the-old-backend)
 * [支持 Lombok 的 @Builder 注解](#support-for-lombok-s-builder-annotation)
 
-### 能够不生成 TYPE_USE 和 TYPE_PARAMETER 注解目标 {id="ability-to-not-generate-typeuse-and-typeparameter-annotation-targets"}
+### 能够不生成 TYPE_USE 和 TYPE_PARAMETER 注解目标 {id="ability-to-not-generate-type-use-and-type-parameter-annotation-targets"}
 
 如果 Kotlin 注解在其 Kotlin 目标中包含 `TYPE`，则该注解会在其 Java 注解目标列表中映射到 `java.lang.annotation.ElementType.TYPE_USE`。这就像 `TYPE_PARAMETER` Kotlin 目标如何映射到 `java.lang.annotation.ElementType.TYPE_PARAMETER` Java 目标一样。对于 API 级别低于 26 的 Android 客户端，这是一个问题，因为它们的 API 中没有这些目标。
 

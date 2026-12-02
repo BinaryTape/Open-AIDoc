@@ -319,7 +319,7 @@
 > - <1.3：如果 `Array.copyOfRange` 调用中的 `toIndex` 大于数组大小，范围内缺失的元素将填充为 `null`，这违反了 Kotlin 类型系统的完善性。
 > - &gt;=1.3：检查 `toIndex` 是否在数组范围内，如果不在则抛出异常
 
-### 禁止实例化步长为 Int.MIN_VALUE 和 Long.MIN_VALUE 的 Int 与 Long 级数 {id="progressions-of-ints-and-longs-with-a-step-of-int-minvalue-and-long-minvalue-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
+### 禁止实例化步长为 Int.MIN_VALUE 和 Long.MIN_VALUE 的 Int 与 Long 级数 {id="progressions-of-ints-and-longs-with-a-step-of-int-min-value-and-long-min-value-are-outlawed-and-won-t-be-allowed-to-be-instantiated"}
 
 > **问题**：[KT-17176](https://youtrack.jetbrains.com/issue/KT-17176)
 >

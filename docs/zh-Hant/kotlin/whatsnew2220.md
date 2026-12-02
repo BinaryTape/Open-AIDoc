@@ -852,7 +852,7 @@ kotlin {
 
 有關更多資訊，請參閱 [我們的文件](native-objc-interop.md#provide-documentation-with-kdoc-comments)。
 
-### 棄用 `x86_64` Apple 目標 {id="deprecation-of-x8664-apple-targets"}
+### 棄用 `x86_64` Apple 目標 {id="deprecation-of-x86-64-apple-targets"}
 
 Apple 幾年前已停止生產搭載 Intel 晶片的裝置，並且 [最近宣布](https://www.youtube.com/live/51iONeETSng?t=3288s) 
 macOS Tahoe 26 將是支援 Intel 架構的最後一個作業系統版本。
