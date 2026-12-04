@@ -37,12 +37,21 @@ const LATIN_WORD = /[a-z][a-z0-9]+|[0-9]+(?:\.[0-9]+)+/g
  * SQLDelight keep) drops what is not a letter, digit, underscore, space or
  * hyphen, then joins with hyphens: "What you'll learn" → `what-youll-learn`,
  * "Upgrading to 2.0" → `upgrading-to-20`, `begin_transaction` stays (P3-43).
+ * Docusaurus (github-slugger, insert-koin.io) also drops the punctuation but
+ * turns each space into a hyphen, without joining them: "4.2.2" → `422`,
+ * "Classes you don't own" → `classes-you-dont-own` (P3-14).
  *
  * @param {string} text
  * @param {string} [framework] - The documentation's, from shared/doc-frameworks.ts ('MKDocs', …)
  */
 export function headingAnchor(text, framework) {
   const plain = stripInlineMarkup(text)
+  if (framework === 'Docusaurus') {
+    return plain
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+      .replace(/ /g, '-')
+  }
   if (framework === 'MKDocs') {
     return plain
       .normalize('NFKD')

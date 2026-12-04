@@ -49,6 +49,22 @@ describe('headingAnchor', () => {
     expect(headingAnchor(text, 'MKDocs')).toBe(anchor)
   })
 
+  // github-slugger, as insert-koin.io (Docusaurus) has them: no hyphens joined (P3-14)
+  it.each([
+    ['4.2.2', '422'], // support/releases
+    ["Classes you don't own", 'classes-you-dont-own'], // reference/koin-core/definitions
+    ['Production & Tooling', 'production--tooling'], // intro
+    ['Non-Android targets (JS / WASM / Native)', 'non-android-targets-js--wasm--native'], // koin-android/r8-proguard
+    ['`@Singleton` / `@Single`', 'singleton--single'],
+  ])('gives a Docusaurus heading the anchor Docusaurus gives it: %s', (text, anchor) => {
+    expect(headingAnchor(text, 'Docusaurus')).toBe(anchor)
+  })
+
+  it('stamps the Docusaurus anchor on a translated Koin heading', () => {
+    const { content } = applySourceAnchors('# 发布\n\n## 4.2.2', '# Releases\n\n## 4.2.2', { framework: 'Docusaurus' })
+    expect(content.split('\n')[2]).toBe('## 4.2.2 {id="422"}')
+  })
+
   it('stamps the MkDocs anchor on a translated MkDocs heading, and the Writerside one elsewhere', () => {
     const { content } = applySourceAnchors('# 象棋\n\n## 你将学到什么', "# Chess\n\n## What you'll learn", { framework: 'MKDocs' })
     expect(content.split('\n')[2]).toBe('## 你将学到什么 {id="what-youll-learn"}')
