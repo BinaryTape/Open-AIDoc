@@ -475,7 +475,6 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
     border-radius: 2px;
     content: "";
     background-color: #BABABA;
-    transition: background-color 0.25s;
 }
 
 .ws-tabs-container .ws-tablist label:hover {
@@ -501,7 +500,9 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
     font-weight: 500;
     color: var(--vp-code-tab-text-color);
     white-space: nowrap;
-    transition: color 0.25s;
+    /* kotlinlang.org and ktor.io: the tab's colour over 0.2s, the line under
+       the selected tab at once (P2-9) */
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ws-tabs-container .ws-tabcontents .ws-tabcontent {
@@ -563,6 +564,8 @@ html.dark .vp-doc img[src$="#only-light"] {
 
 .ws-tabs-static > .ws-tablist > .ws-tab {
     flex-shrink: 0;
+    /* Material: over 0.25s (P2-9) */
+    transition: color 0.25s;
 }
 
 .ws-tabs-static > .ws-tablist > .ws-tab::after {
@@ -570,6 +573,38 @@ html.dark .vp-doc img[src$="#only-light"] {
     bottom: 0;
     left: 0;
     background-color: transparent;
+}
+
+/* Material's selected tab's line slides
+   to the clicked one (.tabbed-labels::before: its width over 0.225s, its place
+   over 0.25s; P2-9). theme/mk-tab-controls.ts puts the selected tab's place
+   and width on the bar, then data-indicator; until then, and without
+   JavaScript, the selected tab's own ::after is the line. The line is not
+   moved on its first placing ("placed"), only once it is "sliding". */
+.ws-tabs-static > .ws-tablist {
+    position: relative;
+}
+
+.ws-tabs-static > .ws-tablist[data-indicator]::before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: var(--mk-indicator-width, 0);
+    height: 2px;
+    border-radius: 2px;
+    content: "";
+    background-color: var(--vp-code-tab-active-bar-color);
+    transform: translateX(var(--mk-indicator-x, 0));
+}
+
+.ws-tabs-static > .ws-tablist[data-indicator="sliding"]::before {
+    transition: width 0.225s, background-color 0.25s, transform 0.25s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ws-tabs-static > .ws-tablist[data-indicator] > .ws-tab::after {
+    display: none;
 }
 
 /* The ‹ › buttons of a bar that does not fit, as Material's .tabbed-control on

@@ -40,7 +40,8 @@
   background-color: var(--vp-c-text-2);
   -webkit-mask: url('../assets/icons/rescui/plus_24.svg') no-repeat center / contain;
   mask: url('../assets/icons/rescui/plus_24.svg') no-repeat center / contain;
-  transition: transform 0.2s, background-color 0.2s;
+  /* kotlinlang.org and ktor.io: .collapse__icon turns over 0.3s (P2-9) */
+  transition: transform 0.3s ease-in-out, background-color 0.3s linear;
 }
 
 /* An h2 has a rule and padding above its text. */

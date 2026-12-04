@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('vitepress', async (original) => ({ ...(await original<object>()), onContentUpdated: () => {} }))
-const { hiddenControls, scrollStep } = await import('../docs/.vitepress/theme/mk-tab-controls')
+const { hiddenControls, indicatorOf, scrollStep } = await import('../docs/.vitepress/theme/mk-tab-controls')
 
 // docs.koog.ai, llm-parameters at 375px: nine tabs, 926px of them in a 375px bar
 describe('the ‹ › buttons of an MkDocs tab bar (P2-59)', () => {
@@ -21,5 +21,18 @@ describe('the ‹ › buttons of an MkDocs tab bar (P2-59)', () => {
   it('move the bar by its own width', () => {
     expect(scrollStep('next', 375)).toBe(375)
     expect(scrollStep('prev', 375)).toBe(-375)
+  })
+})
+
+// docs.koog.ai's .tabbed-labels::before: as wide as the selected tab, under it
+describe('the line under the selected MkDocs tab (P2-9)', () => {
+  it('goes under the tab, as wide as it', () => {
+    expect(indicatorOf({ offsetLeft: 0, offsetWidth: 61 })).toEqual({ x: '0px', width: '61px' })
+    expect(indicatorOf({ offsetLeft: 122, offsetWidth: 87 })).toEqual({ x: '122px', width: '87px' })
+  })
+
+  it('stays where it is while the bar is not shown (a tab in a tab not selected)', () => {
+    expect(indicatorOf({ offsetLeft: 0, offsetWidth: 0 })).toBeNull()
+    expect(indicatorOf(null)).toBeNull()
   })
 })
