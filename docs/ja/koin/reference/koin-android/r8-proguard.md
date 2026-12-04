@@ -6,7 +6,7 @@ title: R8 / ProGuard
 
 このページでは、コード縮小および難読化（R8 / ProGuard）環境下でのKoinの動作、Koinが自動的に保持（keep）するもの、そしてアプリ側で**開発者自身**が保持する必要があるものについて説明します。
 
-## TL;DR {id="tl-dr"}
+## TL;DR {id="tldr"}
 
 - **Koinのコア解決はR8セーフです。** `get<T>()`、`inject<T>()`、および各種 `*Of` ビルダー（`singleOf`、`factoryOf`、`viewModelOf` など）は、依存関係を**コンパイル時**に解決します。これらはreified型（実体化された型）を使用し、Android/JVMでは `Class.getName()` をレジストリのキーとして使用します。**コンストラクタに対する実行時リフレクションは行われない**ため、Koinのために定義やViewModel、またはそれらのコンストラクタをkeepする必要は**ありません**。
 - KoinはAndroid AAR（`koin-android`、`koin-core-viewmodel`、`koin-compose-viewmodel`、`koin-androidx-workmanager`、`koin-androidx-startup`）内に `consumer-rules.pro` を同梱しているため、以下のルールは自動的に適用されます。通常、開発者が設定を追加する必要はありません。
@@ -35,7 +35,7 @@ title: R8 / ProGuard
 -keep class com.example.** implements android.os.Parcelable { *; }
 ```
 
-## ViewModelsとSavedStateHandle (#2044) {id="viewmodels-savedstatehandle-2044"}
+## ViewModelsとSavedStateHandle (#2044) {id="viewmodels--savedstatehandle-2044"}
 
 断続的に発生する `No definition found for SavedStateHandle` によるクラッシュは、R8がKoinのViewModelリフレクションを除去したことが原因であると誤解されがちです。**しかし、そうではありません**。`viewModelOf(::MyViewModel)` はコンパイル時に解決されるため、ViewModelに `-keep` を指定してもKoinの解決動作は変わりません。
 
@@ -60,6 +60,6 @@ startKoin {
 }
 ```
 
-## Android以外のターゲット（JS / WASM / Native） {id="non-android-targets-js-wasm-native"}
+## Android以外のターゲット（JS / WASM / Native） {id="non-android-targets-js--wasm--native"}
 
 Android/JVMでは、Koinはレジストリのキーとして `Class.getName()` を使用し、これはR8環境下でも安定しています。一方、**Kotlin/JS、WASM、Native** では、KoinはKotlinリフレクションの `qualifiedName` / `simpleName` を使用します。これらのターゲットで積極的な名前の難読化（ミニファイ）を行うと型の同一性に影響を与える可能性があるため、Android以外のターゲットを縮小・最適化する場合は、クラス名に依存するのではなく**名前付き修飾子（named qualifier）**（`named("...")`）を優先して使用してください。

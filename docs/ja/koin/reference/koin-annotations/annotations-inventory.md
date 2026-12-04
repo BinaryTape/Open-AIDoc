@@ -41,7 +41,7 @@ title: アノテーションリファレンス
 
 `binds` が空の場合、定義はそのクラス自身およびそのすべてのスーパータイプにバインドされます。特定の型のみにバインドしたい場合は、`binds` に型をリストします。
 
-### @Singleton / @Single {id="singleton-single"}
+### @Singleton / @Single {id="singleton--single"}
 
 ターゲット: `CLASS`, `FUNCTION`
 

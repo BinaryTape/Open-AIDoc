@@ -59,7 +59,7 @@ Activity는 ViewModel에 인사말을 요청합니다. ViewModel은 `UserReposit
 User -> UserRepository -> UserService -> UserViewModel -> MainActivity
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록을 작성하는 것으로 시작합니다:
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자 객체들이 레포지토리에 저장될 데이터입니다.
 
-## 레포지토리 작성하기 {id="let-s-write-the-repository"}
+## 레포지토리 작성하기 {id="lets-write-the-repository"}
 
 레포지토리는 사용자를 메모리에 보관하고 이름으로 사용자를 찾습니다:
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`은 의존성이 없으므로 Koin이 추가 정보 없이도 인스턴스를 생성할 수 있습니다.
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 생성될 때 사용자를 로드하고 인사말 메시지를 준비합니다:
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl`은 `UserRepository`에 의존합니다. Koin이 생성자를 통해 이를 전달합니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참조). 두 컴포넌트를 싱글톤(singleton)으로 선언하고 각각의 인터페이스에 바인딩합니다:
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 이제 `UserService`를 요청하는 모든 컴포넌트는 동일한 `UserServiceImpl` 인스턴스를 받게 됩니다. `single`과 `bind`에 대한 자세한 내용은 [Definitions](/docs/reference/koin-core/definitions)를 참조하세요.
 
-## ViewModel 작성하기 {id="let-s-write-the-viewmodel"}
+## ViewModel 작성하기 {id="lets-write-the-viewmodel"}
 
 ViewModel은 이름을 인사말로 변환합니다:
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 이제 Android ViewModel 메커니즘이 이 인스턴스를 소유합니다. 즉, 구성 변경(configuration changes) 시에도 유지되며 소유자(owner)가 소멸될 때 함께 정리됩니다. 파라미터 및 `SavedStateHandle`에 대한 내용은 [ViewModel](/docs/reference/koin-core/viewmodel)을 참조하세요.
 
-## Activity에 ViewModel 주입하기 {id="let-s-inject-the-viewmodel-in-the-activity"}
+## Activity에 ViewModel 주입하기 {id="lets-inject-the-viewmodel-in-the-activity"}
 
 `MainActivity`에서 `by viewModel()` 대리자(delegate)를 사용합니다:
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()`은 자동으로 ViewModel 팩토리를 생성하고 인스턴스를 Activity의 생명주기(lifecycle)에 바인딩합니다. Fragment를 위한 `activityViewModel()`과 같은 다른 대리자에 대해서는 [Android ViewModel](/docs/reference/koin-android/viewmodel)을 참조하세요.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 `Application` 클래스에서 Koin을 시작하고, `AndroidManifest.xml`에 해당 클래스를 등록합니다:
 

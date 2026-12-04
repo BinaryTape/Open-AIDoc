@@ -34,7 +34,7 @@ title: 版本发布与升级指南
 两条 LTS 分支保持并行维护：面向 Kotlin 1.x 项目的 Koin 3.5.6 以及面向 Kotlin 2.x 项目的 Koin 4.2.x。请选择与您的 Kotlin 基线相匹配的分支。有关支持策略，请参阅[长期支持 (LTS)](/docs/support/#long-term-support-lts)。
 :::
 
-## 4.2.2 {id="4-2-2"}
+## 4.2.2 {id="422"}
 
 Kotlin `2.3.20`。
 
@@ -73,7 +73,7 @@ Kotlin `2.3.20`。
 
 - 在 [Navigation 3 参考指南](/docs/reference/koin-compose/navigation3) 中新增了关于如何将 Koin 与类型化 `entryProvider` 配合使用的指引 (#2336)。
 
-## 4.2.1 {id="4-2-1"}
+## 4.2.1 {id="421"}
 
 Kotlin `2.3.20`。
 
@@ -92,7 +92,7 @@ Kotlin `2.3.20`。
 - 修复了已关闭作用域上的并发问题（volatile 标志），由 @inemtsev 贡献。
 - 为作用域 `ViewModel` 以及带有 `SavedStateHandle` 的 ViewModel 添加了测试。
 
-## 4.2.0 {id="4-2-0"}
+## 4.2.0 {id="420"}
 
 Kotlin `2.3.20`。所有库版本请见 [libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.2.0/projects/gradle/libs.versions.toml)。
 
@@ -168,7 +168,7 @@ Koin 编译器插件是一个原生的 Kotlin 编译器插件。它取代了基�
 
 如需从 `koin-ksp-compiler` 迁移，请参阅[从 KSP 迁移至编译器插件](/docs/migration/from-ksp-to-compiler-plugin)。
 
-### 1.2.1 {id="1-2-1"}
+### 1.2.1 {id="121"}
 
 支持 Kotlin 2.4.20，并修复了在真实 KMP 应用程序中发现的两个问题。
 
@@ -179,7 +179,7 @@ Koin 编译器插件是一个原生的 Kotlin 编译器插件。它取代了基�
 
 参见 [1.2.1 版本说明](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.2.1)。
 
-### 1.2.0 {id="1-2-0"}
+### 1.2.0 {id="120"}
 
 编译时安全性现已覆盖整个 Koin DSL，且跨模块 `includes` 不再隐藏定义。
 
@@ -192,13 +192,13 @@ Koin 编译器插件是一个原生的 Kotlin 编译器插件。它取代了基�
 
 参见 [1.2.0 版本说明](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.2.0)。
 
-### 1.1.0 {id="1-1-0"}
+### 1.1.0 {id="110"}
 
 仅支持完整关系图验证。移除了按模块验证，改为在每个 Koin 入口点（`startKoin`、`koinApplication`、`@KoinApplication`）执行一次完整关系图检查。这消除了真实的跨模块误报。相应权衡是：在其编译期内自身不含入口点的叶模块或库模块，在有其他模块围绕它组装出真实关系图之前，将不会获得编译时安全性诊断。
 
 参见 [1.1.0 版本说明](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.1.0)。
 
-## 4.1.1 {id="4-1-1"}
+## 4.1.1 {id="411"}
 
 Kotlin `2.1.21`。
 
@@ -229,7 +229,7 @@ Kotlin `2.1.21`。
 `koin-build`
 - 修复了 Maven Central 发布问题。
 
-## 4.1.0 {id="4-1-0"}
+## 4.1.0 {id="410"}
 
 Kotlin `2.1.20`。
 
@@ -407,7 +407,7 @@ class ComponentBProvided(@Provided val a: ComponentA)
   - `rememberKoinInject()`：合并至 `koinInject()`。
 - `rememberKoinApplication` 标记为 `@KoinInternalApi`。
 
-## 4.0.4 {id="4-0-4"}
+## 4.0.4 {id="404"}
 
 Kotlin `2.0.21`。
 
@@ -485,7 +485,7 @@ Kotlin `2.0.21`。
 - 移除了延迟 ViewModel API（旧版 `viewModel()`）。
 - 移除了 `rememberStableParametersDefinition()`（内部不再使用）。
 
-## 3.5.6 {id="3-5-6"}
+## 3.5.6 {id="356"}
 
 Kotlin `1.9.22`。
 
@@ -545,7 +545,7 @@ Kotlin `1.9.22`。
 `koin-compose`
 - 移除了 `KoinApplication(moduleList: () -> List<Module>, content: @Composable () -> Unit)`，推荐使用 `KoinContext` 和 `KoinAndroidContext`。
 
-## 3.4.3 {id="3-4-3"}
+## 3.4.3 {id="343"}
 
 Kotlin `1.8.21`。
 

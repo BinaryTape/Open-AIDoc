@@ -71,7 +71,7 @@ Compiler Plugin을 사용하려면 Kotlin 2.3.20 이상이 필요합니다. 최�
 User -> UserRepository -> UserService -> UserViewModel -> MainScreen
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록을 정의하는 것부터 시작합니다:
 
@@ -89,7 +89,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자들은 리포지토리가 저장할 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 사용자를 메모리에 보관하고 이름으로 사용자를 찾습니다:
 
@@ -115,7 +115,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`은 의존성이 없으므로, Koin이 추가 정보 없이도 인스턴스를 생성할 수 있습니다.
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 생성될 때 사용자 목록을 로드하고 인사말 메시지를 준비합니다:
 
@@ -148,7 +148,7 @@ class UserServiceImpl(
 
 `UserServiceImpl`은 `UserRepository`에 의존합니다. Koin은 생성자를 통해 이를 주입합니다.
 
-## ViewModel 작성하기 {id="let-s-write-the-viewmodel"}
+## ViewModel 작성하기 {id="lets-write-the-viewmodel"}
 
 ViewModel은 이름을 받아 인사말로 변환합니다:
 
@@ -167,7 +167,7 @@ class UserViewModel(
 
 다른 컴포넌트와 마찬가지로 생성자를 통해 `UserService`를 전달받습니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참조). 리포지토리와 서비스를 각각의 인터페이스에 바인딩된 싱글톤으로 선언하고, ViewModel은 `viewModel`을 사용해 선언합니다:
 
@@ -186,7 +186,7 @@ val appModule = module {
 
 Compiler Plugin은 각 생성자를 읽어 빌드 타임에 모든 의존성이 선언되어 있는지 검사합니다. 정의 타입에 대한 자세한 내용은 [Definitions](/docs/reference/koin-core/definitions)를 참조하세요.
 
-## 컴포저블에서 ViewModel 주입하기 {id="let-s-inject-the-viewmodel-in-a-composable"}
+## 컴포저블에서 ViewModel 주입하기 {id="lets-inject-the-viewmodel-in-a-composable"}
 
 `ComponentActivity`에서 Compose 콘텐츠를 설정하고, `MainScreen`의 기본 매개변수로 `koinViewModel()`을 사용해 ViewModel을 가져옵니다:
 
@@ -256,7 +256,7 @@ fun MainScreen(
 
 `koinViewModel()`은 Koin에서 ViewModel을 가져와 가장 가까운 `ViewModelStoreOwner`(여기서는 Activity)에 연결합니다. 기본 매개변수로 지정해 두면 프리뷰나 테스트 시 다른 인스턴스를 전달할 수 있습니다. `koinInject()`와 같은 기타 Compose API는 [Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel) 및 [Koin for Compose](/docs/reference/koin-compose/compose)에서 확인할 수 있습니다.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 `Application` 클래스에서 Koin을 시작하고, 이 클래스를 `AndroidManifest.xml`에 등록합니다:
 

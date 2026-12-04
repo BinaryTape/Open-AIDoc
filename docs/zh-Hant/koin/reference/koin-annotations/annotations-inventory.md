@@ -41,7 +41,7 @@ title: 註解參考指南
 
 當 `binds` 為空時，該定義會繫結到其自身類別及其所有超型別。若只想繫結特定型別，請在 `binds` 中列出。
 
-### @Singleton / @Single {id="singleton-single"}
+### @Singleton / @Single {id="singleton--single"}
 
 目標：`CLASS`, `FUNCTION`
 

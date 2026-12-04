@@ -92,7 +92,7 @@ fun main() {
 - [验证您的 Koin 配置](/docs/reference/koin-test/verify)：在单元测试中检查模块。
 - [Android 插桩测试](/docs/reference/koin-android/instrumented-testing)与[测试 Composable](/docs/reference/koin-compose/compose-testing)。
 
-### 生产与工具 {id="production-tooling"}
+### 生产与工具 {id="production--tooling"}
 
 哪些工具可以帮助我编写、检查和运行 Koin 应用程序？
 

@@ -88,7 +88,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 HTTP 통신에는 Ktor를, 데이터 스트림에는 Kotlin Flow를, 라우팅에는 Navigation Compose를 사용합니다. 제목이나 주석에 별도의 언급이 없는 한 코드는 `commonMain`에 작성됩니다.
 
-## 데이터 레이어 작성하기 {id="let-s-write-the-data-layer"}
+## 데이터 레이어 작성하기 {id="lets-write-the-data-layer"}
 
 이 코드는 `data` Gradle 모듈에 작성합니다. `MuseumObject` 데이터 클래스는 API 응답을 매핑합니다.
 
@@ -197,7 +197,7 @@ class MuseumRepository(
 
 Koin은 각 클래스를 해당 상위 타입에 바인딩하므로, `KtorMuseumApi`는 `MuseumApi`에 대한 요청을 처리하게 됩니다. 자세한 내용은 [정의(Definitions)](/docs/reference/koin-core/definitions)를 참조하세요.
 
-## 데이터 모듈 선언하기 {id="let-s-declare-the-data-module"}
+## 데이터 모듈 선언하기 {id="lets-declare-the-data-module"}
 
 `HttpClient`는 직접 소유하지 않은 외부 클래스이므로, 모듈 클래스 내의 함수를 통해 제공합니다.
 
@@ -226,7 +226,7 @@ class DataModule {
 
 `@ComponentScan`은 data 패키지에서 어노테이션이 달린 클래스들을 등록합니다. `@Configuration`은 `DataModule`이 다른 Gradle 모듈에 위치해 있더라도 앱의 진입점에서 검색할 수 있도록 해줍니다. 자세한 내용은 [모듈(Modules)](/docs/reference/koin-core/modules)을 참조하세요.
 
-## ViewModel 작성하기 {id="let-s-write-the-viewmodels"}
+## ViewModel 작성하기 {id="lets-write-the-viewmodels"}
 
 이 코드와 이후의 튜토리얼 내용은 `composeApp` Gradle 모듈에서 진행됩니다. 각 ViewModel에 `@KoinViewModel` 어노테이션을 추가합니다.
 
@@ -257,7 +257,7 @@ class ViewModelModule
 
 인자 없이 `@ComponentScan`을 사용하면 해당 모듈 클래스가 위치한 패키지와 하위 패키지를 스캔합니다. 자세한 내용은 [ViewModel](/docs/reference/koin-core/viewmodel)을 참조하세요.
 
-## 플랫폼별 정의 추가하기 {id="let-s-add-platform-specific-definitions"}
+## 플랫폼별 정의 추가하기 {id="lets-add-platform-specific-definitions"}
 
 이 샘플에서는 플랫폼별로 서로 다른 구현을 제공하는 두 가지 방법을 보여줍니다. 첫 번째 방법은 공용 모듈에서 스캔하는 어노테이션이 적용된 `expect` 클래스를 사용하는 것입니다.
 
@@ -357,7 +357,7 @@ class IOSContextWrapper : ContextWrapper {
 
 공통 코드는 인터페이스를 요청하고, 각 플랫폼에 맞는 적절한 구현체를 주입받습니다. 이러한 패턴은 [KMP 공유 모듈](/docs/reference/koin-core/kmp-shared-modules)에서 자세히 다룹니다.
 
-## 모듈 조립하기 {id="let-s-assemble-the-modules"}
+## 모듈 조립하기 {id="lets-assemble-the-modules"}
 
 포함할 모듈들과 함께 앱 모듈을 선언하고, 진입점 역할을 할 `@KoinApplication` 객체를 선언합니다.
 
@@ -376,7 +376,7 @@ object KoinApp
 
 `KoinApp`은 모든 `@Configuration` 모듈을 수집합니다. 여기에는 포함된 하위 모듈들을 가진 `AppModule`과 `data` Gradle 모듈의 `DataModule`이 포함됩니다. 컴파일러 플러그인은 빌드 타임에 전체 의존성 그래프를 검증합니다.
 
-## Koin 시작 및 ViewModel 주입하기 {id="let-s-start-koin-and-inject-the-viewmodels"}
+## Koin 시작 및 ViewModel 주입하기 {id="lets-start-koin-and-inject-the-viewmodels"}
 
 루트 컴포저블에서 `KoinApplication`과 `koinConfiguration<KoinApp>()`을 사용하여 Koin을 시작합니다.
 

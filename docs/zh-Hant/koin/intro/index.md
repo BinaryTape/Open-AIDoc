@@ -92,7 +92,7 @@ fun main() {
 - [驗證您的 Koin 配置](/docs/reference/koin-test/verify)：在單元測試中檢查模組。
 - [Android 檢測測試](/docs/reference/koin-android/instrumented-testing) 與 [測試 Composable](/docs/reference/koin-compose/compose-testing)。
 
-### 正式環境與工具 {id="production-tooling"}
+### 正式環境與工具 {id="production--tooling"}
 
 有哪些工具可以協助我編寫、檢查與執行 Koin 應用程式？
 

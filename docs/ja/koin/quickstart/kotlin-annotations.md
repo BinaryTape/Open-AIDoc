@@ -65,7 +65,7 @@ Compiler Plugin はアノテーションを処理し、Kotlin 2.3.20 以降を�
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まず、データクラスとデフォルトのユーザーリストを作成します。
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーが、リポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはメモリ内にユーザーを保持します。実装に `@Singleton` アノテーションを付与して、シングルトンとして宣言します。
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin は `UserRepositoryImpl` をそのスーパータイプにバインドするため、`UserRepository` のリクエストに対してこのインスタンスが提供されます。`@Singleton` は `org.koin.core.annotation` のもので、`@Single` と同等です（[定義](/docs/reference/koin-core/definitions) を参照）。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService` はユーザーを読み込み、挨拶メッセージを準備します。これも `@Singleton` です。
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin がコンストラクタを読み取り、`UserRepository` インスタンスを自動的に渡してくれます。
 
-## アプリケーションクラスの作成 {id="let-s-write-the-application-class"}
+## アプリケーションクラスの作成 {id="lets-write-the-application-class"}
 
 `UserApplication` はコンストラクタを介して `UserService` を受け取り、ユーザーを読み込んで挨拶を出力します。
 
@@ -166,7 +166,7 @@ class UserApplication(
 
 これで3つのコンポーネントすべてにアノテーションが付与されました。次に、これらをモジュールにまとめます。
 
-## Koin モジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koin モジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは定義をグループ化します（[コアコンセプト](/docs/intro/core-concepts) を参照）。サンプルパッケージをスキャンするモジュールクラスを宣言します。
 
@@ -183,7 +183,7 @@ class AppModule
 
 `@ComponentScan` は、`org.koin.sample` とそのサブパッケージ内のすべてのアノテーション付きクラスを登録します。`@Configuration` は、モジュールを `@KoinApplication` エントリポイントから検出可能にします。どちらについても [モジュール](/docs/reference/koin-core/modules) で解説されています。
 
-## Koin の起動 {id="let-s-start-koin"}
+## Koin の起動 {id="lets-start-koin"}
 
 `@KoinApplication` オブジェクトを宣言し、型指定された `startKoin<T>()` を使って Koin を起動します。
 

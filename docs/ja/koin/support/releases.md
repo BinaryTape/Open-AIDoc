@@ -34,7 +34,7 @@ title: リリースとアップグレードガイド
 Kotlin 1.xプロジェクト向けのKoin 3.5.6と、Kotlin 2.xプロジェクト向けのKoin 4.2.xという2つのLTSラインが並行して保守されています。プロジェクトのKotlinベースラインに合わせて選択してください。サポートポリシーについては、[長期サポート (LTS)](/docs/support/#long-term-support-lts)を参照してください。
 :::
 
-## 4.2.2 {id="4-2-2"}
+## 4.2.2 {id="422"}
 
 Kotlin `2.3.20`。
 
@@ -73,7 +73,7 @@ Kotlin `2.3.20`。
 
 - [Navigation 3リファレンス](/docs/reference/koin-compose/navigation3)に、型付けされた`entryProvider`でKoinを使用するためのガイダンスを追加（#2336）。
 
-## 4.2.1 {id="4-2-1"}
+## 4.2.1 {id="421"}
 
 Kotlin `2.3.20`。
 
@@ -92,7 +92,7 @@ Kotlin `2.3.20`。
 - クローズされたスコープにおける並行処理の修正（volatileフラグ）（@inemtsevによるコントリビューション）。
 - スコープ付き`ViewModel`および`SavedStateHandle` ViewModelのテストを追加しました。
 
-## 4.2.0 {id="4-2-0"}
+## 4.2.0 {id="420"}
 
 Kotlin `2.3.20`。すべてのライブラリバージョンは[libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.2.0/projects/gradle/libs.versions.toml)に記載されています。
 
@@ -168,7 +168,7 @@ Koin Compiler Pluginは、ネイティブのKotlinコンパイラプラグイン
 
 `koin-ksp-compiler`からの移行については、[Migrating from KSP to the Compiler Plugin](/docs/migration/from-ksp-to-compiler-plugin)を参照してください。
 
-### 1.2.1 {id="1-2-1"}
+### 1.2.1 {id="121"}
 
 Kotlin 2.4.20のサポートに加え、実際のKMPアプリで発見された2つの不具合が修正されました。
 
@@ -179,7 +179,7 @@ Kotlin 2.4.20のサポートに加え、実際のKMPアプリで発見された2
 
 詳細は[1.2.1 リリースノート](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.2.1)を参照してください。
 
-### 1.2.0 {id="1-2-0"}
+### 1.2.0 {id="120"}
 
 コンパイル時の安全性がKoin DSL全体に適用されるようになり、モジュール間の`includes`によって定義が隠蔽されることがなくなりました。
 
@@ -192,13 +192,13 @@ Kotlin 2.4.20のサポートに加え、実際のKMPアプリで発見された2
 
 詳細は[1.2.0 リリースノート](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.2.0)を参照してください。
 
-### 1.1.0 {id="1-1-0"}
+### 1.1.0 {id="110"}
 
 フルグラフ検証のみとなりました。各Koinエントリポイント（`startKoin`、`koinApplication`、`@KoinApplication`）での1回のフルグラフチェックが採用され、モジュールごとの検証は廃止されました。これにより、モジュール間における誤検知が解消されます。その代償として、自身のコンパイル内に独自のエントリポイントを持たないリーフモジュールやライブラリモジュールは、周囲に実際のグラフが組み立てられるまで、コンパイル時安全性の診断を受けられなくなります。
 
 詳細は[1.1.0 リリースノート](https://github.com/InsertKoinIO/koin-compiler-plugin/releases/tag/1.1.0)を参照してください。
 
-## 4.1.1 {id="4-1-1"}
+## 4.1.1 {id="411"}
 
 Kotlin `2.1.21`。
 
@@ -229,7 +229,7 @@ Kotlin `2.1.21`。
 `koin-build`
 - Maven Centralへの公開に関する問題を修正しました。
 
-## 4.1.0 {id="4-1-0"}
+## 4.1.0 {id="410"}
 
 Kotlin `2.1.20`。
 
@@ -407,7 +407,7 @@ class ComponentBProvided(@Provided val a: ComponentA)
   - `rememberKoinInject()`: `koinInject()`に統合されました。
 - `rememberKoinApplication`には`@KoinInternalApi`がマークされました。
 
-## 4.0.4 {id="4-0-4"}
+## 4.0.4 {id="404"}
 
 Kotlin `2.0.21`。
 
@@ -485,7 +485,7 @@ Kotlin `2.0.21`。
 - 遅延ViewModel API（古い`viewModel()`）が削除されました。
 - `rememberStableParametersDefinition()`が削除されました（内部で使用されなくなりました）。
 
-## 3.5.6 {id="3-5-6"}
+## 3.5.6 {id="356"}
 
 Kotlin `1.9.22`。
 
@@ -545,7 +545,7 @@ Kotlin `1.9.22`。
 `koin-compose`
 - `KoinApplication(moduleList: () -> List<Module>, content: @Composable () -> Unit)`が削除され、`KoinContext`および`KoinAndroidContext`の使用が推奨されます。
 
-## 3.4.3 {id="3-4-3"}
+## 3.4.3 {id="343"}
 
 Kotlin `1.8.21`。
 

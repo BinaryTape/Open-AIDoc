@@ -59,7 +59,7 @@ Activity 向 ViewModel 請求問候語。ViewModel 使用 `UserService`，而後
 User -> UserRepository -> UserService -> UserViewModel -> MainActivity
 ```
 
-## 編寫使用者資料 {id="let-s-write-the-user-data"}
+## 編寫使用者資料 {id="lets-write-the-user-data"}
 
 首先建立資料類別以及預設的使用者清單：
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者就是存儲庫所儲存的資料。
 
-## 編寫存儲庫 {id="let-s-write-the-repository"}
+## 編寫存儲庫 {id="lets-write-the-repository"}
 
 存儲庫將使用者保留在記憶體中，並可依姓名尋找使用者：
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 沒有任何相依性，因此 Koin 無需額外資訊即可建立它。
 
-## 編寫服務 {id="let-s-write-the-service"}
+## 編寫服務 {id="lets-write-the-service"}
 
 `UserService` 在建立時載入使用者並準備問候訊息：
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 相依於 `UserRepository`。Koin 會透過建構函式將其傳入。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組是你宣告由 Koin 建立之組建的地方（請參閱 [Core Concepts](/docs/intro/core-concepts)）。將這兩個組建宣告為單例，並繫結至其介面：
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 現在，任何請求 `UserService` 的組建都會獲得同一個 `UserServiceImpl` 執行個體。`single` 和 `bind` 的說明請參閱 [Definitions](/docs/reference/koin-core/definitions)。
 
-## 編寫 ViewModel {id="let-s-write-the-viewmodel"}
+## 編寫 ViewModel {id="lets-write-the-viewmodel"}
 
 ViewModel 將姓名轉換為問候訊息：
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 現在 Android ViewModel 機制擁有了該執行個體：它能在配置變更時保留下來，並隨其擁有者一同清除。有關參數和 `SavedStateHandle`，請參閱 [ViewModel](/docs/reference/koin-core/viewmodel)。
 
-## 在 Activity 中注入 ViewModel {id="let-s-inject-the-viewmodel-in-the-activity"}
+## 在 Activity 中注入 ViewModel {id="lets-inject-the-viewmodel-in-the-activity"}
 
 在 `MainActivity` 中使用 `by viewModel()` 委託：
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()` 會為你建立 ViewModel 工廠，並將執行個體繫結到 Activity 生命週期。其他委託（例如用於 Fragment 的 `activityViewModel()`）請參閱 [Android ViewModel](/docs/reference/koin-android/viewmodel)。
 
-## 啟動 Koin {id="let-s-start-koin"}
+## 啟動 Koin {id="lets-start-koin"}
 
 在你的 `Application` 類別中啟動 Koin，並在 `AndroidManifest.xml` 中註冊該類別：
 

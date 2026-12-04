@@ -156,7 +156,7 @@ actual fun platformModule(): Module = module {
 
 그러면 공통 모듈은 플랫폼을 알 필요 없이 이를 기반으로 빌드할 수 있습니다: `single { AppDatabase(get()) }`, `single { HttpClient(get<HttpClientEngine>()) }`. 직접 소유하지 않은 클래스를 선언하는 다른 방법은 [정의](/docs/reference/koin-core/definitions)를 참고하세요.
 
-## expect/actual 클래스 {id="expect-actual-class"}
+## expect/actual 클래스 {id="expectactual-class"}
 
 클래스가 모든 플랫폼에서 동일한 생성자를 갖는 경우, 공통 코드에 한 번 선언하고 각 플랫폼에서 구현하도록 합니다.
 

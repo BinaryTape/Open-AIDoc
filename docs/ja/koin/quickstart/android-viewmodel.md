@@ -59,7 +59,7 @@ ActivityはViewModelに挨拶メッセージを要求します。ViewModelは`Us
 User -> UserRepository -> UserService -> UserViewModel -> MainActivity
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まずはデータクラスとユーザーのデフォルトリストから作成します。
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーデータが、リポジトリに保存される対象となります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはメモリ上にユーザーを保持し、名前でユーザーを検索します。
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`には依存関係がないため、Koinは追加情報なしでインスタンスを作成できます。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService`は作成時にユーザーを読み込み、挨拶メッセージを準備します。
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl`は`UserRepository`に依存しています。Koinはコンストラクタ経由でこの依存関係を注入します。
 
-## Koinモジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koinモジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは、Koinが作成するコンポーネントを宣言する場所です（[Core Concepts](/docs/intro/core-concepts)を参照）。両方のコンポーネントをそれぞれのインターフェースにバインドされたシングルトンとして宣言します。
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 これで、`UserService`を要求するコンポーネントは常に同じ`UserServiceImpl`インスタンスを取得するようになります。`single`と`bind`の詳細については、[Definitions](/docs/reference/koin-core/definitions)を参照してください。
 
-## ViewModelの作成 {id="let-s-write-the-viewmodel"}
+## ViewModelの作成 {id="lets-write-the-viewmodel"}
 
 ViewModelは名前を受け取って挨拶メッセージに変換します。
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 これで、AndroidのViewModel機構がインスタンスを管理するようになります。画面回転などの設定変更（configuration changes）をまたいでインスタンスが保持され、オーナーが破棄されると同時にクリアされます。パラメータや`SavedStateHandle`の扱いについては、[ViewModel](/docs/reference/koin-core/viewmodel)を参照してください。
 
-## ActivityへのViewModelの注入 {id="let-s-inject-the-viewmodel-in-the-activity"}
+## ActivityへのViewModelの注入 {id="lets-inject-the-viewmodel-in-the-activity"}
 
 `MainActivity`で`by viewModel()`デリゲートを使用します。
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()`は内部でViewModelファクトリを生成し、インスタンスをActivityのライフサイクルにバインドします。Fragment向けの`activityViewModel()`など、その他のデリゲートについては[Android ViewModel](/docs/reference/koin-android/viewmodel)を参照してください。
 
-## Koinの開始 {id="let-s-start-koin"}
+## Koinの開始 {id="lets-start-koin"}
 
 `Application`クラスでKoinを開始し、そのクラスを`AndroidManifest.xml`に登録します。
 

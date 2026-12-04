@@ -59,7 +59,7 @@ Activity 向 presenter 请求问候语。Presenter 使用 `UserService`，而后
 User -> UserRepository -> UserService -> UserPresenter -> MainActivity
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库所存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保存在内存中，并支持按名称查找用户：
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 没有依赖项，因此 Koin 无需额外信息即可创建它。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 在创建时加载用户并准备问候消息：
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 依赖于 `UserRepository`。Koin 会通过构造函数将其传入。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块是你声明 Koin 所创建组件的地方（请参阅 [Core Concepts](/docs/intro/core-concepts)）。将这两个组件声明为单例，并绑定到对应的接口：
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 现在，任何请求 `UserService` 的组件都会获取相同的 `UserServiceImpl` 实例。`single` 和 `bind` 在 [Definitions](/docs/reference/koin-core/definitions) 中进行了说明。
 
-## 编写 presenter {id="let-s-write-the-presenter"}
+## 编写 presenter {id="lets-write-the-presenter"}
 
 Presenter 将用户名转换为问候语：
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 `factory` presenter 的生命周期不会长于使用它的 Activity，从而避免 Activity 泄漏。
 
-## 在 Activity 中注入 presenter {id="let-s-inject-the-presenter-in-the-activity"}
+## 在 Activity 中注入 presenter {id="lets-inject-the-presenter-in-the-activity"}
 
 在 `MainActivity` 中使用 `by inject()` 委托来获取 presenter：
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by inject()` 会在首次使用时惰性解析 presenter。支持该委托的其他 Android 组件已在 [Android Entry Points](/docs/reference/koin-android/entry-points) 中列出。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 在你的 `Application` 类中启动 Koin，并在 `AndroidManifest.xml` 中注册该类：
 

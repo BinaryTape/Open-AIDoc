@@ -72,7 +72,7 @@ LTS 系列是在特定修補版本（Patch level）上指定的，該修補版�
 
 從 Kotlin 1.x 系列升級至 Kotlin 2.x 系列包含在此方案中。Koin 團隊將提供指引，且在遷移期間您目前的系列仍享有完整支援涵蓋。
 
-#### 包含項目 {id="what-s-included"}
+#### 包含項目 {id="whats-included"}
 
 - **維護與相容性**：針對您所執行的 LTS 系列，維護與 Android 及 Kotlin 生態系統的功能相容性。
 - **支援服務**：透過 Slack 和專用電子郵件地址，優先聯繫 Koin 團隊。

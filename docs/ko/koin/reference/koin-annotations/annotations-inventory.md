@@ -41,7 +41,7 @@ title: 어노테이션 레퍼런스
 
 `binds`가 비어 있으면 해당 정의는 클래스 자체 및 모든 상위 타입(supertype)에 바인딩됩니다. 특정 타입에만 바인딩하려면 `binds`에 해당 타입들을 나열하세요.
 
-### @Singleton / @Single {id="singleton-single"}
+### @Singleton / @Single {id="singleton--single"}
 
 타깃: `CLASS`, `FUNCTION`
 

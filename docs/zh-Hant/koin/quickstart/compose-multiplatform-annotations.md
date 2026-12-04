@@ -88,7 +88,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 它使用 Ktor 處理 HTTP、Kotlin Flow 處理資料串流，並使用 Navigation Compose 進行路由。除非標題或註解另有說明，否則程式碼均位於 `commonMain` 中。
 
-## 撰寫資料層 {id="let-s-write-the-data-layer"}
+## 撰寫資料層 {id="lets-write-the-data-layer"}
 
 此程式碼位於 `data` Gradle 模組中。`MuseumObject` 資料類別對應 API 回應：
 
@@ -197,7 +197,7 @@ class MuseumRepository(
 
 Koin 會將每個類別繫結至其超型別，因此 `KtorMuseumApi` 會回應對 `MuseumApi` 的請求。請參閱[定義](/docs/reference/koin-core/definitions)。
 
-## 宣告資料模組 {id="let-s-declare-the-data-module"}
+## 宣告資料模組 {id="lets-declare-the-data-module"}
 
 `HttpClient` 不是由你擁有的類別，因此請從模組類別中的函式提供它：
 
@@ -226,7 +226,7 @@ class DataModule {
 
 `@ComponentScan` 會註冊 data 套件中帶有註解的類別。`@Configuration` 讓 `DataModule` 即使位於另一個 Gradle 模組中，也能被應用程式入口點探索到。請參閱[模組](/docs/reference/koin-core/modules)。
 
-## 撰寫 ViewModel {id="let-s-write-the-viewmodels"}
+## 撰寫 ViewModel {id="lets-write-the-viewmodels"}
 
 此程式碼與本教學的其餘部分均位於 `composeApp` Gradle 模組中。使用 `@KoinViewModel` 為每個 ViewModel 加上註解：
 
@@ -257,7 +257,7 @@ class ViewModelModule
 
 不帶引數的 `@ComponentScan` 會掃描模組類別所在的套件及其子套件。請參閱 [ViewModel](/docs/reference/koin-core/viewmodel)。
 
-## 新增平台專屬定義 {id="let-s-add-platform-specific-definitions"}
+## 新增平台專屬定義 {id="lets-add-platform-specific-definitions"}
 
 此範例展示了為各平台提供不同實作的兩種方式。第一種是帶有註解的 `expect` 類別，由共用模組進行掃描：
 
@@ -357,7 +357,7 @@ class IOSContextWrapper : ContextWrapper {
 
 共用程式碼請求該介面，並在各平台上取得正確的實作。這些模式在 [KMP 共用模組](/docs/reference/koin-core/kmp-shared-modules) 中有詳細介紹。
 
-## 組裝模組 {id="let-s-assemble-the-modules"}
+## 組裝模組 {id="lets-assemble-the-modules"}
 
 宣告包含其 includes 的應用程式模組，並將 `@KoinApplication` 物件作為入口點：
 
@@ -376,7 +376,7 @@ object KoinApp
 
 `KoinApp` 會收集所有 `@Configuration` 模組：`AppModule` 及其包含的模組，以及來自 `data` Gradle 模組的 `DataModule`。編譯器外掛程式會在組建期驗證完整的依賴關係圖。
 
-## 啟動 Koin 並注入 ViewModel {id="let-s-start-koin-and-inject-the-viewmodels"}
+## 啟動 Koin 並注入 ViewModel {id="lets-start-koin-and-inject-the-viewmodels"}
 
 使用 `KoinApplication` 和 `koinConfiguration<KoinApp>()` 從根 composable 啟動 Koin：
 

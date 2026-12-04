@@ -88,7 +88,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 它使用 Ktor 处理 HTTP 请求，使用 Kotlin Flow 处理数据流，并使用 Navigation Compose 进行路由。除非标题或注释另有说明，否则代码均位于 `commonMain` 中。
 
-## 编写数据层 {id="let-s-write-the-data-layer"}
+## 编写数据层 {id="lets-write-the-data-layer"}
 
 这部分代码位于 `data` Gradle 模块中。`MuseumObject` 数据类用于映射 API 响应：
 
@@ -197,7 +197,7 @@ class MuseumRepository(
 
 Koin 会将每个类绑定到其超类型，因此当请求 `MuseumApi` 时会由 `KtorMuseumApi` 响应。请参阅[定义](/docs/reference/koin-core/definitions)。
 
-## 声明数据模块 {id="let-s-declare-the-data-module"}
+## 声明数据模块 {id="lets-declare-the-data-module"}
 
 由于 `HttpClient` 不是由你拥有的类，因此可以通过模块类中的函数来提供它：
 
@@ -226,7 +226,7 @@ class DataModule {
 
 `@ComponentScan` 注册数据包中带有注解的类。`@Configuration` 使得 `DataModule` 即使位于另一个 Gradle 模块中，也能被应用入口点发现。请参阅[模块](/docs/reference/koin-core/modules)。
 
-## 编写 ViewModel {id="let-s-write-the-viewmodels"}
+## 编写 ViewModel {id="lets-write-the-viewmodels"}
 
 这部分代码以及本教程的其余内容均位于 `composeApp` Gradle 模块中。使用 `@KoinViewModel` 为每个 ViewModel 添加注解：
 
@@ -257,7 +257,7 @@ class ViewModelModule
 
 不带实参的 `@ComponentScan` 会扫描该模块类所在的包及其子包。请参阅 [ViewModel](/docs/reference/koin-core/viewmodel)。
 
-## 添加平台特定定义 {id="let-s-add-platform-specific-definitions"}
+## 添加平台特定定义 {id="lets-add-platform-specific-definitions"}
 
 本示例展示了针对每个平台提供不同实现的两种方式。第一种是使用注解修饰的 `expect` 类，并通过共享模块进行扫描：
 
@@ -357,7 +357,7 @@ class IOSContextWrapper : ContextWrapper {
 
 共享代码请求接口，并在各平台上获得对应的实现。这些模式在 [KMP 共享模块](/docs/reference/koin-core/kmp-shared-modules)中有详细介绍。
 
-## 组装模块 {id="let-s-assemble-the-modules"}
+## 组装模块 {id="lets-assemble-the-modules"}
 
 声明包含相应 includes 的应用模块，并将 `@KoinApplication` 对象作为入口点：
 
@@ -376,7 +376,7 @@ object KoinApp
 
 `KoinApp` 会收集所有 `@Configuration` 模块：包括带有 includes 的 `AppModule` 以及来自 `data` Gradle 模块的 `DataModule`。编译器插件会在构建期验证完整的依赖图。
 
-## 启动 Koin 并注入 ViewModel {id="let-s-start-koin-and-inject-the-viewmodels"}
+## 启动 Koin 并注入 ViewModel {id="lets-start-koin-and-inject-the-viewmodels"}
 
 在根 composable 中使用 `KoinApplication` 和 `koinConfiguration<KoinApp>()` 启动 Koin：
 

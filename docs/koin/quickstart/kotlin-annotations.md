@@ -65,7 +65,7 @@ dependencies {
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库所存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 该仓库在内存中保存用户。使用 `@Singleton` 注解其实现类，以将其声明为单例：
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin 会将 `UserRepositoryImpl` 绑定到其超类型，因此对 `UserRepository` 的请求将获取到该实例。`@Singleton` 来自 `org.koin.core.annotation`，等同于 `@Single`（参见[定义](/docs/reference/koin-core/definitions)）。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 负责加载用户并准备问候信息。它同样是一个 `@Singleton`：
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 编译器插件会读取构造函数，并自动为你传递 `UserRepository` 实例。
 
-## 编写应用程序类 {id="let-s-write-the-application-class"}
+## 编写应用程序类 {id="lets-write-the-application-class"}
 
 `UserApplication` 通过其构造函数接收 `UserService`，加载用户并输出问候语：
 
@@ -166,7 +166,7 @@ class UserApplication(
 
 现在所有三个组件均已添加注解。接下来，将它们汇总到一个模块中。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块用于对定义进行分组（参见[核心概念](/docs/intro/core-concepts)）。声明一个扫描示例包的模块类：
 
@@ -183,7 +183,7 @@ class AppModule
 
 `@ComponentScan` 会注册 `org.koin.sample` 及其子包中每一个带有注解的类。`@Configuration` 使该模块能够被 `@KoinApplication` 入口点发现。这两者均在[模块](/docs/reference/koin-core/modules)中进行了说明。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 声明一个 `@KoinApplication` 对象，并使用带类型的 `startKoin<T>()` 启动 Koin：
 

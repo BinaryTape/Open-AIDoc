@@ -34,7 +34,7 @@ Compiler Plugin DSL 需要 [Koin 編譯器外掛程式](/docs/setup/compiler-plu
 | `loadKoinModules(module)` | `org.koin.core.context` | 將模組載入至已啟動的全域容器中 |
 | `unloadKoinModules(module)` | `org.koin.core.context` | 卸載模組並捨棄其執行個體 |
 
-### `startKoin { }` 與 `koinApplication { }` 內部 {id="inside-startkoin-and-koinapplication"}
+### `startKoin { }` 與 `koinApplication { }` 內部 {id="inside-startkoin---and-koinapplication--"}
 
 | 函式 | 功能說明 |
 |----------|--------------|

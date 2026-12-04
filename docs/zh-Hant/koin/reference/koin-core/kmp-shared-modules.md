@@ -156,7 +156,7 @@ actual fun platformModule(): Module = module {
 
 通用模組隨後便可在無須得知具體平台的情況下基於它們進行建構：`single { AppDatabase(get()) }`、`single { HttpClient(get<HttpClientEngine>()) }`。關於宣告非自身擁有的類別之其他方式，請參閱[定義](/docs/reference/koin-core/definitions)。
 
-## expect/actual 類別 {id="expect-actual-class"}
+## expect/actual 類別 {id="expectactual-class"}
 
 當類別在所有平台上具有相同的建構函式時，只需在通用程式碼中宣告一次，並讓各個平台進行實作即可：
 

@@ -65,7 +65,7 @@ Compiler Plugin はアノテーションを処理するため、Kotlin 2.3.20 �
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まずはデータクラスとデフォルトのユーザーリストの定義から始めます。
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーが、リポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはユーザーをメモリ内に保持します。実装クラスに `@Singleton` アノテーションを付与します。
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin は `UserRepositoryImpl` をそのスーパータイプにバインドするため、`UserRepository` が要求されるとこのインスタンスが注入されます。`@Singleton` は `org.koin.core.annotation` パッケージのものであり、`@Single` と同等です（[定義 (Definitions)](/docs/reference/koin-core/definitions) を参照）。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService` はユーザーを読み込み、挨拶メッセージを準備します。これも `@Singleton` です。
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin がコンストラクタを解析し、`UserRepository` インスタンスを自動的に渡します。
 
-## Koin モジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koin モジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは定義をグループ化します（[主要な概念 (Core Concepts)](/docs/intro/core-concepts) を参照）。サンプルのパッケージをスキャンするモジュールクラスを宣言します。
 
@@ -159,7 +159,7 @@ class AppModule
 
 `@ComponentScan` は、`org.koin.sample` およびそのサブパッケージ内のすべてのアノテーション付きクラスを登録します。`@Configuration` は、このモジュールを `@KoinApplication` エントリポイントから検出可能にします。どちらの詳細も [モジュール (Modules)](/docs/reference/koin-core/modules) で解説されています。
 
-## Koin のインストールとルートの作成 {id="let-s-install-koin-and-write-the-route"}
+## Koin のインストールとルートの作成 {id="lets-install-koin-and-write-the-route"}
 
 `@KoinApplication` オブジェクトを宣言します。`Koin` プラグインをインストールし、`withConfiguration<T>()` で設定を読み込んだ後、`/hello` ルートで `UserService` をインジェクトします。
 
@@ -195,7 +195,7 @@ fun Application.main() {
 
 `withConfiguration<KoinUserApplication>()` はすべての `@Configuration` モジュールを読み込むため、手動で `modules()` を呼び出す必要はありません。また、プラグインはビルド時に依存関係グラフ全体を検証します。`slf4jLogger()` は Koin のログを SLF4J に送信します。Ktor 固有の API については、[Koin for Ktor](/docs/reference/koin-ktor/ktor) を参照してください。
 
-## サーバーの起動 {id="let-s-start-the-server"}
+## サーバーの起動 {id="lets-start-the-server"}
 
 アプリケーションモジュールを実行する組み込み Netty サーバーを起動します。
 

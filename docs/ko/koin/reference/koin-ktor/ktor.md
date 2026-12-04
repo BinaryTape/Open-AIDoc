@@ -208,7 +208,7 @@ fun Application.module() {
 
 `KoinApplicationStarted`는 `install(Koin)` 중에 발생합니다. 플러그인을 설치하기 전에 구독해야 하며, 그렇지 않으면 핸들러가 실행되지 않습니다. 각 핸들러는 `KoinApplication`을 전달받습니다.
 
-## Ktor 자체 DI {id="ktor-s-own-di"}
+## Ktor 자체 DI {id="ktors-own-di"}
 
 Ktor 3.4에는 내장 의존성 주입 플러그인이 포함되어 있습니다. Koin은 양방향으로 이 플러그인과 의존성을 공유할 수 있습니다. 자세한 내용은 [Ktor DI Bridge](/docs/reference/koin-ktor/ktor-bridge)를 참고하세요.
 

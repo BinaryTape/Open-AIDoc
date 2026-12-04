@@ -59,7 +59,7 @@ ActivityはViewModelに挨拶を要求します。ViewModelは`UserRepository`�
 User -> UserRepository -> UserService -> UserViewModel (+ UserPresenter) -> MainActivity
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まずはデータクラスとデフォルトのユーザーリストを作成します。
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーが、リポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはユーザーをメモリ内に保持します。実装クラスに`@Singleton`アノテーションを付与します。
 
@@ -106,7 +106,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koinは`UserRepositoryImpl`をそのスーパータイプにバインドするため、`UserRepository`のリクエストに対してこのインスタンスが提供されます。`@Singleton`は`@Single`と同等です（[Definitions](/docs/reference/koin-core/definitions)を参照）。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService`は作成時にユーザーを読み込み、挨拶メッセージを準備します。
 
@@ -140,7 +140,7 @@ class UserServiceImpl(
 
 Compiler Pluginがコンストラクタを読み取り、`UserRepository`インスタンスを自動で渡します。
 
-## PresenterとViewModelの作成 {id="let-s-write-the-presenter-and-the-viewmodel"}
+## PresenterとViewModelの作成 {id="lets-write-the-presenter-and-the-viewmodel"}
 
 Presenterは挨拶をフォーマットします。各ViewModelが独自のインスタンスを取得できるように、`@ViewModelScope`アノテーションを付与します。
 
@@ -183,7 +183,7 @@ class UserViewModel(
 
 PresenterはViewModelと同じ期間生存し、ViewModelが破棄（クリア）されると解放されます。ViewModelスコープについては[ViewModel](/docs/reference/koin-core/viewmodel)で、スコープ全般については[Scopes](/docs/reference/koin-core/scopes)で解説されています。
 
-## Koinモジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koinモジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは定義をグループ化します（[Core Concepts](/docs/intro/core-concepts)を参照）。サンプルのパッケージをスキャンするモジュールクラスを宣言します。
 
@@ -200,7 +200,7 @@ class AppModule
 
 `@ComponentScan`は、`org.koin.sample`とそのサブパッケージ内のすべてのアノテーション付きクラスを登録します。`@Configuration`は、モジュールを`@KoinApplication`エントリポイントから検出可能にします。どちらについても[Modules](/docs/reference/koin-core/modules)で説明されています。
 
-## ActivityへのViewModelの注入 {id="let-s-inject-the-viewmodel-in-the-activity"}
+## ActivityへのViewModelの注入 {id="lets-inject-the-viewmodel-in-the-activity"}
 
 `MainActivity`で`by viewModel()`デリゲートを使用します。
 
@@ -229,7 +229,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()`はViewModelファクトリを自動生成し、インスタンスをActivityのライフサイクルにバインドします。その他のデリゲートについては[Android ViewModel](/docs/reference/koin-android/viewmodel)を参照してください。
 
-## Koinの起動 {id="let-s-start-koin"}
+## Koinの起動 {id="lets-start-koin"}
 
 `Application`クラスに`@KoinApplication`アノテーションを付与し、型付きの`startKoin<T>()`でKoinを起動します。このクラスを`AndroidManifest.xml`に登録してください。
 
@@ -260,7 +260,7 @@ class MainApplication : Application() {
 
 `startKoin<MainApplication>`はすべての`@Configuration`モジュールを読み込むため、`modules()`を呼び出す必要はありません。`viewModelScopeFactory()`は、`@ViewModelScope`に必要なスコープをViewModelごとに作成するようKoinに指示します。これはオプトインAPI（`@KoinViewModelScopeApi`）です。その他のオプションについては[Starting Koin on Android](/docs/reference/koin-android/start)を参照してください。
 
-## ビルド時のグラフ検証 {id="let-s-check-the-graph-at-build-time"}
+## ビルド時のグラフ検証 {id="lets-check-the-graph-at-build-time"}
 
 プロジェクトをビルドします。Compiler Pluginがグラフ全体を検証します。依存関係の不足、クォリファイアの不一致、あるいは未宣言のViewModelに対する`by viewModel()`の呼び出しがある場合、該当するファイルと行番号とともにビルドが失敗します。
 

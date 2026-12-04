@@ -59,7 +59,7 @@ Activity 向 ViewModel 请求一条问候语。ViewModel 使用从 `UserReposito
 User -> UserRepository -> UserService -> UserViewModel -> MainActivity
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是由仓库存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保存在内存中，并支持按姓名查找用户：
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 没有依赖项，因此 Koin 无需额外信息即可创建它。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 在创建时加载用户并准备问候信息：
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 依赖于 `UserRepository`。Koin 会通过构造函数将其传入。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块是你声明 Koin 所创建组件的地方（请参阅[核心概念](/docs/intro/core-concepts)）。将这两个组件都声明为单例，并绑定到它们各自的接口：
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 现在，任何请求 `UserService` 的组件都将获得相同的 `UserServiceImpl` 实例。关于 `single` 和 `bind` 的说明，请参阅[定义](/docs/reference/koin-core/definitions)。
 
-## 编写 ViewModel {id="let-s-write-the-viewmodel"}
+## 编写 ViewModel {id="lets-write-the-viewmodel"}
 
 ViewModel 将姓名转换为问候语：
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 此时 Android ViewModel 机制将接管该实例：它能够在配置变更时保持存活，并随其所有者一同销毁。关于形参和 `SavedStateHandle`，请参阅 [ViewModel](/docs/reference/koin-core/viewmodel)。
 
-## 在 Activity 中注入 ViewModel {id="let-s-inject-the-viewmodel-in-the-activity"}
+## 在 Activity 中注入 ViewModel {id="lets-inject-the-viewmodel-in-the-activity"}
 
 在 `MainActivity` 中使用 `by viewModel()` 委托：
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()` 会为你创建 ViewModel 工厂，并将该实例绑定到 Activity 的生命周期。其他委托（例如针对 Fragment 的 `activityViewModel()`）请参阅 [Android ViewModel](/docs/reference/koin-android/viewmodel)。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 在你的 `Application` 类中启动 Koin，并在 `AndroidManifest.xml` 中注册该类：
 

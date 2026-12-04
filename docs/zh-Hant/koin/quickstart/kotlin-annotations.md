@@ -65,7 +65,7 @@ Compiler Plugin 會處理這些註解，並且需要 Kotlin 2.3.20 或更高版�
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 編寫使用者資料 {id="let-s-write-the-user-data"}
+## 編寫使用者資料 {id="lets-write-the-user-data"}
 
 從資料類別（data class）和預設使用者清單開始：
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者就是存儲庫所儲存的資料。
 
-## 編寫存儲庫 {id="let-s-write-the-repository"}
+## 編寫存儲庫 {id="lets-write-the-repository"}
 
 存儲庫會在記憶體中保存使用者。使用 `@Singleton` 為實作加上註解，將其宣告為單例：
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin 會將 `UserRepositoryImpl` 繫結至其超型別，因此請求 `UserRepository` 時會取得此執行個體。`@Singleton` 來自 `org.koin.core.annotation`，相當於 `@Single`（請參閱[定義](/docs/reference/koin-core/definitions)）。
 
-## 編寫服務 {id="let-s-write-the-service"}
+## 編寫服務 {id="lets-write-the-service"}
 
 `UserService` 負責載入使用者並準備問候語。它也是一個 `@Singleton`：
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin 會讀取建構函式，並為你傳遞 `UserRepository` 執行個體。
 
-## 編寫應用程式類別 {id="let-s-write-the-application-class"}
+## 編寫應用程式類別 {id="lets-write-the-application-class"}
 
 `UserApplication` 透過其建構函式接收 `UserService`，載入使用者並印出問候語：
 
@@ -166,7 +166,7 @@ class UserApplication(
 
 所有三個組建現在都已加上註解。接下來，將它們聚集在一個模組中。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組用於將定義分組（請參閱[核心概念](/docs/intro/core-concepts)）。宣告一個模組類別來掃描範例套件：
 
@@ -183,7 +183,7 @@ class AppModule
 
 `@ComponentScan` 會註冊 `org.koin.sample` 及其子套件中每個帶有註解的類別。`@Configuration` 讓該模組能被 `@KoinApplication` 入口點探索到。兩者的詳細說明請參閱[模組](/docs/reference/koin-core/modules)。
 
-## 啟動 Koin {id="let-s-start-koin"}
+## 啟動 Koin {id="lets-start-koin"}
 
 宣告一個 `@KoinApplication` 物件，並使用具型別的 `startKoin<T>()` 啟動 Koin：
 

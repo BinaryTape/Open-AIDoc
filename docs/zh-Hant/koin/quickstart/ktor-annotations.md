@@ -65,7 +65,7 @@ Compiler Plugin 會處理註解，並需要 Kotlin 2.3.20 或更高版本。`koi
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## 編寫使用者資料 {id="let-s-write-the-user-data"}
+## 編寫使用者資料 {id="lets-write-the-user-data"}
 
 首先建立資料類別與預設的使用者清單：
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者即是存儲庫所儲存的資料。
 
-## 編寫存儲庫 {id="let-s-write-the-repository"}
+## 編寫存儲庫 {id="lets-write-the-repository"}
 
 存儲庫將使用者保留在記憶體中。使用 `@Singleton` 為實作加上註解：
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin 會將 `UserRepositoryImpl` 繫結至其父型別，因此請求 `UserRepository` 時將取得此執行個體。`@Singleton` 來自 `org.koin.core.annotation`，其等同於 `@Single`（請參閱 [定義](/docs/reference/koin-core/definitions)）。
 
-## 編寫服務 {id="let-s-write-the-service"}
+## 編寫服務 {id="lets-write-the-service"}
 
 `UserService` 負責載入使用者並準備問候訊息。它同樣也是一個 `@Singleton`：
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin 會讀取建構函式，並為你傳遞 `UserRepository` 執行個體。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組用於將定義分組（請參閱 [核心概念](/docs/intro/core-concepts)）。宣告一個會掃描範例套件的模組類別：
 
@@ -159,7 +159,7 @@ class AppModule
 
 `@ComponentScan` 會註冊 `org.koin.sample` 及其子套件中所有加上註解的類別。`@Configuration` 讓該模組能被 `@KoinApplication` 入口點探索到。這兩者均在 [模組](/docs/reference/koin-core/modules) 中有詳細說明。
 
-## 安裝 Koin 並編寫路由 {id="let-s-install-koin-and-write-the-route"}
+## 安裝 Koin 並編寫路由 {id="lets-install-koin-and-write-the-route"}
 
 宣告一個 `@KoinApplication` 物件。安裝 `Koin` 外掛程式並使用 `withConfiguration<T>()` 載入配置，接著在 `/hello` 路由中注入 `UserService`：
 
@@ -195,7 +195,7 @@ fun Application.main() {
 
 `withConfiguration<KoinUserApplication>()` 會載入每個 `@Configuration` 模組，因此你不需要呼叫 `modules()`，且外掛程式會在組建期驗證完整的依賴關係圖。`slf4jLogger()` 會將 Koin 記錄傳送至 SLF4J。有關 Ktor 專屬的 API，請參閱 [適用於 Ktor 的 Koin](/docs/reference/koin-ktor/ktor)。
 
-## 啟動伺服器 {id="let-s-start-the-server"}
+## 啟動伺服器 {id="lets-start-the-server"}
 
 啟動執行你應用程式模組的內嵌 Netty 伺服器：
 

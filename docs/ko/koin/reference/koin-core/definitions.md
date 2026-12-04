@@ -204,7 +204,7 @@ val appModule = module {
 </tab>
 </tabs>
 
-## 직접 소유하지 않은 클래스 {id="classes-you-don-t-own"}
+## 직접 소유하지 않은 클래스 {id="classes-you-dont-own"}
 
 라이브러리 클래스(Room, Retrofit, OkHttp)는 애너테이션을 추가할 수 없으며 보통 빌더를 통해 생성됩니다. Koin이 파라미터를 확인하는 함수를 통해 이를 선언할 수 있습니다:
 

@@ -41,7 +41,7 @@ title: 注解参考
 
 当 `binds` 为空时，定义将绑定到其自身类及所有超类型。在 `binds` 中列出具体类型可仅绑定这些类型。
 
-### @Singleton / @Single {id="singleton-single"}
+### @Singleton / @Single {id="singleton--single"}
 
 目标：`CLASS`、`FUNCTION`
 

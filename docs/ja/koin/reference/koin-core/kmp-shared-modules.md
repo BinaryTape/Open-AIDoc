@@ -156,7 +156,7 @@ actual fun platformModule(): Module = module {
 
 これにより、共通モジュールはプラットフォームを意識することなく、それらを基盤として構築できます: `single { AppDatabase(get()) }`、`single { HttpClient(get<HttpClientEngine>()) }`。自身が所有していないクラスを宣言するその他の方法については、[Definitions](/docs/reference/koin-core/definitions) を参照してください。
 
-## expect/actual クラス {id="expect-actual-class"}
+## expect/actual クラス {id="expectactual-class"}
 
 すべてのプラットフォームでクラスが同じコンストラクタを持つ場合は、共通コードで一度宣言し、各プラットフォームでそれを実装させます。
 

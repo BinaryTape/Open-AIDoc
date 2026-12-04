@@ -268,7 +268,7 @@ Package namespace: `acme.koin.*`
 
 ## 故障排除 {id="troubleshooting"}
 
-### 无法解析重定位构件 {id="the-relocated-artifact-can-t-be-resolved"}
+### 无法解析重定位构件 {id="the-relocated-artifact-cant-be-resolved"}
 
 ```
 Could not find io.insert-koin:acme-koin-core:3.5.6

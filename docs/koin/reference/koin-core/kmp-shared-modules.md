@@ -156,7 +156,7 @@ actual fun platformModule(): Module = module {
 
 随后通用模块无需感知具体平台即可基于它们构建：`single { AppDatabase(get()) }`、`single { HttpClient(get<HttpClientEngine>()) }`。有关声明非自有类的其他方式，请参阅[定义](/docs/reference/koin-core/definitions)。
 
-## expect/actual 类 {id="expect-actual-class"}
+## expect/actual 类 {id="expectactual-class"}
 
 当类在每个平台上具有相同的构造函数时，可以在通用代码中声明一次，并让每个平台分别实现它：
 

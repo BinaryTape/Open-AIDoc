@@ -34,7 +34,7 @@ title: DSL 参考
 | `loadKoinModules(module)` | `org.koin.core.context` | 将模块加载到已启动的全局容器中 |
 | `unloadKoinModules(module)` | `org.koin.core.context` | 卸载模块并丢弃它们的实例 |
 
-### 在 `startKoin { }` 和 `koinApplication { }` 内部 {id="inside-startkoin-and-koinapplication"}
+### 在 `startKoin { }` 和 `koinApplication { }` 内部 {id="inside-startkoin---and-koinapplication--"}
 
 | 函数 | 功能说明 |
 |----------|--------------|

@@ -71,7 +71,7 @@ Compiler PluginにはKotlin 2.3.20以降が必要です。最新バージョン�
 User -> UserRepository -> UserService -> UserViewModel -> MainScreen
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まずはデータクラスとデフォルトのユーザーリストから作成します。
 
@@ -89,7 +89,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーが、リポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはユーザーをメモリ上に保持し、名前でユーザーを検索します。
 
@@ -115,7 +115,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` には依存関係がないため、Koinは追加情報なしでインスタンスを作成できます。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService` は作成時にユーザーを読み込み、挨拶メッセージを準備します。
 
@@ -148,7 +148,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` は `UserRepository` に依存しています。Koinはコンストラクタ経由でそれを渡します。
 
-## ViewModelの作成 {id="let-s-write-the-viewmodel"}
+## ViewModelの作成 {id="lets-write-the-viewmodel"}
 
 ViewModelは名前を受け取って挨拶メッセージに変換します。
 
@@ -167,7 +167,7 @@ class UserViewModel(
 
 他のコンポーネントと同様に、コンストラクタを通じて `UserService` を受け取ります。
 
-## Koinモジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koinモジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは、Koinが作成するコンポーネントを宣言する場所です（[Core Concepts](/docs/intro/core-concepts) を参照）。リポジトリとサービスをそれぞれのインターフェースにバインドされたシングルトンとして宣言し、ViewModelは `viewModel` で宣言します。
 
@@ -186,7 +186,7 @@ val appModule = module {
 
 Compiler Pluginは各コンストラクタを読み取り、すべての依存関係が宣言されているかをビルド時に検証します。定義のタイプについては、[Definitions](/docs/reference/koin-core/definitions) で説明されています。
 
-## コンポーザブルへのViewModelの注入 {id="let-s-inject-the-viewmodel-in-a-composable"}
+## コンポーザブルへのViewModelの注入 {id="lets-inject-the-viewmodel-in-a-composable"}
 
 `ComponentActivity` 内でComposeコンテンツを設定し、`MainScreen` のデフォルトパラメータとして `koinViewModel()` を使用してViewModelを取得します。
 
@@ -256,7 +256,7 @@ fun MainScreen(
 
 `koinViewModel()` はKoinからViewModelを取得し、最も近い `ViewModelStoreOwner`（ここではActivity）に紐付けます。デフォルトパラメータとして設定することで、プレビューやテストで別のインスタンスを渡すことが可能になります。`koinInject()` などのその他のCompose APIについては、[Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel) および [Koin for Compose](/docs/reference/koin-compose/compose) を参照してください。
 
-## Koinの開始 {id="let-s-start-koin"}
+## Koinの開始 {id="lets-start-koin"}
 
 `Application` クラスでKoinを開始し、そのクラスを `AndroidManifest.xml` に登録します。
 
