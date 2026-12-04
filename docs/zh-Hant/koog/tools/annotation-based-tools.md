@@ -93,7 +93,7 @@ public annotation class Tool(val customName: String = "")
 `@LLMDescription` 註解向 LLM 提供有關程式碼元素（類別、函式、方法、參數等）的描述性資訊。
 這有助於 LLM 了解這些元素的用途和用法。
 
-### 定義
+### 定義 {id="definition_1"}
 
 ```kotlin
 @Target(
@@ -107,13 +107,13 @@ public annotation class LLMDescription(val description: String)
 ```
 <!--- KNIT example-annotation-based-tools-02.txt -->
 
-### 參數
+### 參數 {id="parameters_1"}
 
 | 名稱 | 必填 | 描述 |
 |---------------|----------|------------------------------------------------|
 | `description` | 是 | 描述受註解元素的字串。 |
 
-### 用法
+### 用法 {id="usage_1"}
 
 `@LLMDescription` 註解可以套用於各個層級。例如：
 

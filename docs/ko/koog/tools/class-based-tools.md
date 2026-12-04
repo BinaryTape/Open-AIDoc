@@ -195,7 +195,7 @@ Java의 경우:
 !!! tip
     LLM이 도구를 제대로 이해하고 사용할 수 있도록 도구에 명확한 설명과 잘 정의된 파라미터 이름을 지정해야 합니다. Kotlin에서는 `descriptor`와 생성자 파라미터를 사용하고, Java에서는 `@Tool` 및 `@LLMDescription` 어노테이션을 사용하세요.
 
-#### 사용 예시 
+#### 사용 예시 {id="usage-example_1"}
 
 다음은 Kotlin에서 `SimpleTool`을 사용한 커스텀 도구 구현 예시입니다.
 

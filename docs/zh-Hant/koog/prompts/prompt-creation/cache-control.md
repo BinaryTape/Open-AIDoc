@@ -299,7 +299,7 @@ Amazon Bedrock 透過 Converse API 使用區塊層級快取模型。
 !!! note
     Bedrock Prompt 快取是僅限 JVM 的功能，因為 Bedrock 用戶端本身僅限 JVM 使用。
 
-### 系統訊息
+### 系統訊息 {id="system-messages_1"}
 
 === "Kotlin"
 
@@ -352,7 +352,7 @@ Amazon Bedrock 透過 Converse API 使用區塊層級快取模型。
     ```
     <!--- KNIT example-cache-control-java-06.java -->
 
-### 使用者與助手訊息
+### 使用者與助手訊息 {id="user-and-assistant-messages_1"}
 
 === "Kotlin"
 
@@ -410,7 +410,7 @@ Amazon Bedrock 透過 Converse API 使用區塊層級快取模型。
     ```
     <!--- KNIT example-cache-control-java-07.java -->
 
-### 工具定義
+### 工具定義 {id="tool-definitions_1"}
 
 === "Kotlin"
 
@@ -456,7 +456,7 @@ Amazon Bedrock 透過 Converse API 使用區塊層級快取模型。
     ```
     <!--- KNIT example-cache-control-java-08.java -->
 
-### 快取 TTL 選項
+### 快取 TTL 選項 {id="cache-ttl-options_1"}
 
 | 選項 | TTL |
 |--------------------------------|-----------|

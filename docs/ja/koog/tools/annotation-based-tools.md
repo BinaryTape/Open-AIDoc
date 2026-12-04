@@ -93,7 +93,7 @@ public annotation class Tool(val customName: String = "")
 `@LLMDescription` アノテーションは、コード要素（クラス、関数、メソッド、パラメータなど）に関する説明情報をLLMに提供します。
 これにより、LLMがこれらの要素の目的と使用方法を理解するのに役立ちます。
 
-### 定義
+### 定義 {id="definition_1"}
 
 ```kotlin
 @Target(
@@ -107,13 +107,13 @@ public annotation class LLMDescription(val description: String)
 ```
 <!--- KNIT example-annotation-based-tools-02.txt -->
 
-### パラメータ
+### パラメータ {id="parameters_1"}
 
 | 名前          | 必須 | 説明                                    |
 |---------------|----------|------------------------------------------------|
 | `description` | はい      | アノテーションされた要素を説明する文字列。 |
 
-### 使用方法
+### 使用方法 {id="usage_1"}
 
 `@LLMDescription` アノテーションは、さまざまなレベルで適用できます。例：
 

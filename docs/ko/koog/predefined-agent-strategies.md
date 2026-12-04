@@ -190,7 +190,7 @@ ai.koog.agents.ext.agent.chatAgentStrategy
 
 ReAct(Reasoning and Acting, 추론 및 실행) 전략은 태스크를 동적으로 처리하고 대규모 언어 모델(LLM)에 출력을 요청하기 위해 추론 단계와 실행 단계를 번갈아 수행하는 AI 에이전트 전략입니다.
 
-### 개요
+### 개요 {id="overview_1"}
 
 ReAct 전략은 에이전트가 다음과 같은 패턴을 따르도록 구현합니다:
 
@@ -208,7 +208,7 @@ ReAct 전략의 흐름도는 다음과 같습니다:
 ![Koog flow diagram](img/koog-react-diagram-light.png#only-light)
 ![Koog flow diagram](img/koog-react-diagram-dark.png#only-dark)
 
-### 설정 및 의존성
+### 설정 및 의존성 {id="setup-and-dependencies_1"}
 
 Koog에서 ReAct 전략은 `reActStrategy` 함수를 통해 구현됩니다.
 
@@ -370,7 +370,7 @@ ReAct 전략은 특히 다음과 같은 경우에 유용합니다:
 - 문제를 더 작은 단계로 나누었을 때 도움이 되는 문제들
 - 분석적 사고와 도구 사용이 모두 필요한 태스크
 
-### 예제
+### 예제 {id="example_1"}
 
 다음은 사전 정의된 ReAct 전략(`reActStrategy`)과 에이전트가 사용할 수 있는 도구를 구현한 AI 에이전트의 코드 샘플입니다:
 

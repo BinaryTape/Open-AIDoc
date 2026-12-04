@@ -298,7 +298,7 @@ Amazon Bedrock 通过 Converse API 使用块级缓存模型。当在消息或工
 !!! note
     Bedrock prompt 缓存是仅限 JVM 的功能，因为 Bedrock 客户端本身仅支持 JVM。
 
-### 系统消息
+### 系统消息 {id="system-messages_1"}
 
 === "Kotlin"
 
@@ -351,7 +351,7 @@ Amazon Bedrock 通过 Converse API 使用块级缓存模型。当在消息或工
     ```
     <!--- KNIT example-cache-control-java-06.java -->
 
-### 用户和助手消息
+### 用户和助手消息 {id="user-and-assistant-messages_1"}
 
 === "Kotlin"
 
@@ -409,7 +409,7 @@ Amazon Bedrock 通过 Converse API 使用块级缓存模型。当在消息或工
     ```
     <!--- KNIT example-cache-control-java-07.java -->
 
-### 工具定义
+### 工具定义 {id="tool-definitions_1"}
 
 === "Kotlin"
 
@@ -455,7 +455,7 @@ Amazon Bedrock 通过 Converse API 使用块级缓存模型。当在消息或工
     ```
     <!--- KNIT example-cache-control-java-08.java -->
 
-### 缓存 TTL 选项
+### 缓存 TTL 选项 {id="cache-ttl-options_1"}
 
 | 选项 | TTL |
 |--------------------------------|-----------|

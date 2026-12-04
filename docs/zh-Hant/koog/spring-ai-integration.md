@@ -210,7 +210,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 ## 嵌入模型 Starter {id="embedding-model-starter"}
 
-### 總覽
+### 總覽 {id="overview_1"}
 
 `koog-spring-ai-starter-model-embedding` starter 橋接了 Spring AI 的嵌入模型抽象與 Koog 代理架構。它會自動配置：
 
@@ -218,7 +218,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 適配器會將 Koog 模型 ID 轉發至 Spring AI `EmbeddingOptions`，以便支援運行時模型選擇的後端能夠遵循該設定。
 
-### 新增相依性
+### 新增相依性 {id="add-dependency_1"}
 
 將此相依性與任何 Spring AI 嵌入模型 starter 一同加入：
 
@@ -253,11 +253,11 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
     </dependencies>
     ```
 
-### 支援的供應商
+### 支援的供應商 {id="available-providers_1"}
 
 此 starter 適用於任何由 Spring AI 建立 `EmbeddingModel` 的供應商，包括：Anthropic, Azure OpenAI, Bedrock, Google GenAI, HuggingFace, Mistral AI, OCI GenAI, Ollama, OpenAI, Transformers, Vertex AI 與 ZhiPu AI。
 
-### 配置
+### 配置 {id="configure_1"}
 
 透過 Spring AI 配置您的嵌入供應商，並視需要新增 Koog 屬性：
 
@@ -272,7 +272,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 
 如果您只有單個 `EmbeddingModel` bean，一切都會自動運作。適配器會將其封裝為 Koog 的 `LLMEmbeddingProvider`。
 
-### 使用範例
+### 使用範例 {id="usage-example_1"}
 
 注入 `LLMEmbeddingProvider` 並用其進行嵌入操作：
 
@@ -331,7 +331,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 | `dispatcher.type` | `AUTO` / `IO` | `AUTO` | 用於阻塞式嵌入呼叫的調度器 |
 | `dispatcher.parallelism` | `Int` | `0` (= 無限制) | `IO` 調度器的最大並行數 |
 
-### 多模型上下文
+### 多模型上下文 {id="multi-model-contexts_1"}
 
 當註冊了多個 `EmbeddingModel` bean 時，請指定要使用哪一個：
 
@@ -341,13 +341,13 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 
 若沒有選擇器，自動配置僅在存在單一候選對象時才會啟動。
 
-### 擴充點
+### 擴充點 {id="extension-points_1"}
 
 - **自訂 `LLMEmbeddingProvider`**：註冊您自己的 bean 來完全覆蓋自動配置的適配器。
 
 ## 聊天記憶體 Starter {id="chat-memory-starter"}
 
-### 總覽
+### 總覽 {id="overview_2"}
 
 `koog-spring-ai-starter-chat-memory` starter 橋接了 Spring AI 的聊天記憶體抽象與 Koog 代理架構。它會自動配置：
 
@@ -366,7 +366,7 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 
 在載入時，Spring AI 的 `TOOL` 列將會被自動跳過。時間戳記、Token 數量、結束原因與自訂元資料等元資料將不會被保留。
 
-### 新增相依性
+### 新增相依性 {id="add-dependency_2"}
 
 將此相依性與 Spring AI 聊天記憶體儲存庫實作一同加入：
 
@@ -401,11 +401,11 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
     </dependencies>
     ```
 
-### 支援的供應商
+### 支援的供應商 {id="available-providers_2"}
 
 此 starter 適用於任何公開 `ChatMemoryRepository` 的 Spring AI 聊天記憶體儲存庫實作，包括基於 JDBC、Redis、Cassandra、Cosmos DB、MongoDB 與 Neo4j 的儲存庫。
 
-### 配置
+### 配置 {id="configure_2"}
 
 通常除了您的 Spring AI 儲存庫設定外，不需要額外的配置：
 
@@ -417,7 +417,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
 
 如果您只有單個 `ChatMemoryRepository` bean，一切都會自動運作。適配器會將其封裝為 Koog 的 `ChatHistoryProvider`。
 
-### 使用範例
+### 使用範例 {id="usage-example_2"}
 
 使用自動配置的 `ChatHistoryProvider` 在您的代理上安裝 `ChatMemory` 功能：
 
@@ -481,7 +481,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 ## 向量儲存 Starter {id="vector-store-starter"}
 
-### 總覽
+### 總覽 {id="overview_3"}
 
 `koog-spring-ai-starter-vector-store` starter 橋接了 Spring AI 向量儲存抽象與 Koog 的 RAG 儲存介面。它會自動配置：
 
@@ -495,7 +495,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 範例通常使用 `DocumentWithMetadata` 作為具體的文件型別。
 
-### 新增相依性
+### 新增相依性 {id="add-dependency_3"}
 
 將此相依性與 Spring AI 向量儲存 starter 一同加入：
 
@@ -524,11 +524,11 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
     </dependencies>
     ```
 
-### 支援的供應商
+### 支援的供應商 {id="available-providers_3"}
 
 此 starter 適用於任何公開了 `VectorStore` 的 Spring AI 實作，包括 PgVector, Azure AI Search, Cassandra, Chroma, Elasticsearch, Milvus, MongoDB Atlas, Neo4j, OpenSearch, Oracle, Pinecone, Qdrant, Redis, Typesense 與 Weaviate。
 
-### 配置
+### 配置 {id="configure_3"}
 
 通常除了您的 Spring AI 向量儲存設定外，不需要額外的 Koog 配置：
 
@@ -540,7 +540,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
 
 如果您只有單個 `VectorStore` bean，一切都會自動運作。適配器會將其封裝為 Koog 的 `KoogVectorStore`。
 
-### 使用範例
+### 使用範例 {id="usage-example_3"}
 
 直接將 `KoogVectorStore` 注入到您的 Spring 組件中：
 
@@ -601,7 +601,7 @@ koog.spring.ai.vectorstore.vector-store-bean-name=pgVectorStore
 
 若沒有選擇器，自動配置僅在存在單一候選對象時才會啟動。
 
-### 目前限制
+### 目前限制 {id="current-limitations_1"}
 
 - Spring AI 的 `VectorStore` 契約僅公開相似度搜尋
 - 更新是透過 `delete(ids)` 後接 `add(documents)` 實作的，因此非交易式

@@ -1125,7 +1125,7 @@ Jaeger에서 사용할 텔레메트리 데이터를 내보내기 위해 이 예�
 
 Koog는 [MCP를 위한 공식 OpenTelemetry 시맨틱 컨벤션](https://github.com/open-telemetry/semantic-conventions/pull/2083)에 따라 MCP 작업에 대한 종합적인 OpenTelemetry 계측을 제공합니다.
 
-### 개요
+### 개요 {id="overview_1"}
 
 MCP 텔레메트리 지원에는 다음이 포함됩니다.
 

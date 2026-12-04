@@ -300,7 +300,7 @@ Amazon Bedrockは、Converse APIを介したブロック・レベル・キャッ
 !!! note
     Bedrockのプロンプト・キャッシングは、Bedrockクライアント自体がJVM専用であるため、JVM専用の機能です。
 
-### システムメッセージ
+### システムメッセージ {id="system-messages_1"}
 
 === "Kotlin"
 
@@ -353,7 +353,7 @@ Amazon Bedrockは、Converse APIを介したブロック・レベル・キャッ
     ```
     <!--- KNIT example-cache-control-java-06.java -->
 
-### ユーザーおよびアシスタントメッセージ
+### ユーザーおよびアシスタントメッセージ {id="user-and-assistant-messages_1"}
 
 === "Kotlin"
 
@@ -411,7 +411,7 @@ Amazon Bedrockは、Converse APIを介したブロック・レベル・キャッ
     ```
     <!--- KNIT example-cache-control-java-07.java -->
 
-### ツール定義
+### ツール定義 {id="tool-definitions_1"}
 
 === "Kotlin"
 
@@ -457,7 +457,7 @@ Amazon Bedrockは、Converse APIを介したブロック・レベル・キャッ
     ```
     <!--- KNIT example-cache-control-java-08.java -->
 
-### キャッシュTTLオプション
+### キャッシュTTLオプション {id="cache-ttl-options_1"}
 
 | オプション | TTL |
 | :--- | :--- |

@@ -1123,7 +1123,7 @@ services:
 
 Koog 遵循[官方 MCP 的 OpenTelemetry 語意慣例](https://github.com/open-telemetry/semantic-conventions/pull/2083)，為 MCP 操作提供全方位的 OpenTelemetry 檢測。
 
-### 概述
+### 概述 {id="overview_1"}
 
 MCP 遙測支援包括：
 

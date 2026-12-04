@@ -195,7 +195,7 @@ Javaの場合：
 !!! tip
     LLMがツールを正しく理解し使用できるように、ツールには明確な説明と適切に定義されたパラメータ名を付けるようにしてください。Kotlinでは `descriptor` とコンストラクタパラメータを使用し、Javaでは `@Tool` および `@LLMDescription` アノテーションを使用します。
 
-#### 使用例 
+#### 使用例 {id="usage-example_1"}
 
 以下は、Kotlinで `SimpleTool` を使用したカスタムツールの実装例です。
 
