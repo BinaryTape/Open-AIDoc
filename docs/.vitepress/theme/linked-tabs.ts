@@ -42,8 +42,11 @@ const optionOf = (label: HTMLLabelElement) => ({ key: label.dataset.key, title: 
 function select(label: HTMLLabelElement) {
   const input = document.getElementById(label.htmlFor) as HTMLInputElement | null
   if (!input || input.checked) return
-  if (label.closest('.ws-tabs-static')) input.checked = true
-  else label.click()
+  if (label.closest('.ws-tabs-static')) {
+    input.checked = true
+    // As a click on the tab would: the line under it follows (mk-tab-controls.ts)
+    input.dispatchEvent(new Event('change', { bubbles: true }))
+  } else label.click()
 }
 
 function withoutLinking(run: () => void) {
