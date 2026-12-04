@@ -63,7 +63,7 @@ Compiler PluginにはKotlin 2.3.20以降が必要です。最新のバージョ�
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まず、データクラスとデフォルトのユーザーリストを作成します。
 
@@ -81,7 +81,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーがリポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはメモリ上にユーザーを保持し、名前でユーザーを検索します。
 
@@ -107,7 +107,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` には依存関係がないため、Koinは追加情報なしで作成できます。
 
-## Koinモジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koinモジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは、Koinが作成するコンポーネントを宣言する場所です（[Core Concepts](/docs/intro/core-concepts)を参照）。`UserRepositoryImpl` をシングルトンとして宣言し、`UserRepository` として利用できるようにします。
 
@@ -123,7 +123,7 @@ val appModule = module {
 
 これで、`UserRepository` を要求するコンポーネントは同じ `UserRepositoryImpl` インスタンスを取得するようになります。`single` と `bind` については [Definitions](/docs/reference/koin-core/definitions) で解説されています。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService` はユーザーを読み込み、挨拶メッセージを準備します。
 
@@ -161,7 +161,7 @@ val appModule = module {
 
 `UserServiceImpl` はコンストラクタで `UserRepository` を受け取ります。Compiler Pluginがそのコンストラクタを読み取り、`UserRepositoryImpl` のインスタンスを自動的に渡します。
 
-## アプリケーションクラスの作成 {id="let-s-write-the-application-class"}
+## アプリケーションクラスの作成 {id="lets-write-the-application-class"}
 
 `UserApplication` はコンストラクタ経由で `UserService` を受け取り、ユーザーを読み込んで挨拶を出力します。
 
@@ -194,7 +194,7 @@ val appModule = module {
 
 これで3つのコンポーネントがすべてモジュールに含まれました。プラグインは、各コンストラクタのパラメータに対応する定義が存在することをビルド時に検証します。
 
-## Koinの起動 {id="let-s-start-koin"}
+## Koinの起動 {id="lets-start-koin"}
 
 `main()` 内でモジュールを指定してKoinを起動し、コンテナから `UserApplication` を取得します。
 

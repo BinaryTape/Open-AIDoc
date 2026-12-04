@@ -208,7 +208,7 @@ fun Application.module() {
 
 `KoinApplicationStarted` は `install(Koin)` の実行中に発生します。プラグインをインストールする前にサブスクライブ（購読）してください。そうしないとハンドラーは実行されません。各ハンドラーは `KoinApplication` を受け取ります。
 
-## Ktor 独自の DI {id="ktor-s-own-di"}
+## Ktor 独自の DI {id="ktors-own-di"}
 
 Ktor 3.4 には組み込みの依存関係注入プラグインがあります。Koin はこれと双方向で依存関係を共有できます。[Ktor DI Bridge](/docs/reference/koin-ktor/ktor-bridge) を参照してください。
 

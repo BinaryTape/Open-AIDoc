@@ -63,7 +63,7 @@ Compiler Plugin을 사용하려면 Kotlin 2.3.20 이상이 필요합니다. 최�
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록부터 시작합니다:
 
@@ -81,7 +81,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자 데이터는 리포지토리가 저장할 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 사용자를 메모리에 유지하고 이름으로 사용자를 찾습니다:
 
@@ -107,7 +107,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`은 의존성이 없으므로, Koin이 별도의 추가 정보 없이 생성할 수 있습니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참고). `UserRepositoryImpl`을 싱글톤으로 선언하고 `UserRepository`로 바인딩하여 사용할 수 있도록 합니다:
 
@@ -123,7 +123,7 @@ val appModule = module {
 
 이제 `UserRepository`를 요청하는 모든 컴포넌트는 동일한 `UserRepositoryImpl` 인스턴스를 받게 됩니다. `single`과 `bind`에 대한 자세한 내용은 [Definitions](/docs/reference/koin-core/definitions)에 설명되어 있습니다.
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 사용자를 불러오고 인사말을 준비합니다:
 
@@ -161,7 +161,7 @@ val appModule = module {
 
 `UserServiceImpl`은 생성자에서 `UserRepository`를 받습니다. Compiler Plugin이 이 생성자를 분석하여 `UserRepositoryImpl` 인스턴스를 자동으로 전달해 줍니다.
 
-## 애플리케이션 클래스 작성하기 {id="let-s-write-the-application-class"}
+## 애플리케이션 클래스 작성하기 {id="lets-write-the-application-class"}
 
 `UserApplication`은 생성자를 통해 `UserService`를 주입받고, 사용자를 불러온 뒤 인사말을 출력합니다:
 
@@ -194,7 +194,7 @@ val appModule = module {
 
 이제 세 개의 컴포넌트가 모두 모듈에 등록되었습니다. 플러그인은 빌드 시점에 각 생성자 매개변수에 대한 정의가 존재하는지 검사합니다.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 `main()`에서 모듈과 함께 Koin을 시작한 다음 컨테이너에서 `UserApplication`을 가져옵니다:
 

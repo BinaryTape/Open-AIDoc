@@ -65,7 +65,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 HTTP 통신에는 Ktor를, 데이터 스트림에는 Kotlin Flow를, 라우팅에는 Navigation Compose를 사용합니다. 제목에 별도의 언급이 없는 한 이 튜토리얼의 모든 코드는 `commonMain`에 작성됩니다.
 
-## 데이터 레이어 작성하기 {id="let-s-write-the-data-layer"}
+## 데이터 레이어 작성하기 {id="lets-write-the-data-layer"}
 
 `MuseumObject` 데이터 클래스는 API 응답을 매핑합니다.
 
@@ -169,7 +169,7 @@ class MuseumRepository(
 
 각 클래스는 필요한 의존성을 생성자를 통해 주입받으므로 Koin이 이들을 모두 연결(wire)할 수 있습니다.
 
-## 데이터 모듈 선언하기 {id="let-s-declare-the-data-module"}
+## 데이터 모듈 선언하기 {id="lets-declare-the-data-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참조). `dataModule`에 데이터 레이어를 선언합니다.
 
@@ -200,7 +200,7 @@ private fun buildClient(): HttpClient {
 
 `create(::buildClient)`를 사용하면 여기의 `HttpClient`처럼 직접 소유하지 않은 클래스에 대해 Koin이 빌더 함수를 호출하도록 할 수 있습니다. `createdAtStart()`는 Koin이 시작될 때 `MuseumRepository`를 즉시 생성하므로 데이터 가져오기가 바로 시작됩니다. 두 가지 모두 [Definitions](/docs/reference/koin-core/definitions)에 자세히 설명되어 있습니다.
 
-## ViewModel 작성하기 {id="let-s-write-the-viewmodels"}
+## ViewModel 작성하기 {id="lets-write-the-viewmodels"}
 
 목록 화면과 상세 화면에는 각각 ViewModel이 필요합니다.
 
@@ -230,7 +230,7 @@ val viewModelModule = module {
 
 Koin은 멀티플랫폼 ViewModel API를 통해 각 ViewModel을 생성하므로 Android와 iOS 모두에서 동일한 선언이 동작합니다. [ViewModel](/docs/reference/koin-core/viewmodel)을 참조하세요.
 
-## 플랫폼별 정의 추가하기 {id="let-s-add-platform-specific-definitions"}
+## 플랫폼별 정의 추가하기 {id="lets-add-platform-specific-definitions"}
 
 이 샘플에서는 플랫폼마다 서로 다른 구현을 제공하는 두 가지 방법을 보여줍니다. 첫 번째 방법은 공유 모듈에 한 번 선언하는 `expect` 클래스입니다.
 
@@ -294,7 +294,7 @@ actual fun platformModule(): Module = module {
 
 공유 코드는 `NativeComponent`나 `PlatformComponent`를 요청하고 각 플랫폼에 맞는 구현체를 얻습니다. 이러한 패턴은 [KMP shared modules](/docs/reference/koin-core/kmp-shared-modules)에서 다룹니다.
 
-## 모듈 결합하기 {id="let-s-assemble-the-modules"}
+## 모듈 결합하기 {id="lets-assemble-the-modules"}
 
 `includes()`를 사용하여 모든 모듈을 `appModule`에 모읍니다.
 
@@ -306,7 +306,7 @@ val appModule = module {
 
 이제 시작 시 단 하나의 모듈만 로드하면 다른 모듈도 함께 로드됩니다. [Modules](/docs/reference/koin-core/modules)를 참조하세요.
 
-## Compose에서 ViewModel 주입하기 {id="let-s-inject-the-viewmodels-in-compose"}
+## Compose에서 ViewModel 주입하기 {id="lets-inject-the-viewmodels-in-compose"}
 
 각 화면은 `koinViewModel()`을 기본 파라미터로 사용하여 ViewModel을 가져옵니다.
 
@@ -369,7 +369,7 @@ fun App() {
 
 `NavHost` 목적지 내부에서 `koinViewModel()`은 ViewModel을 해당 내비게이션 엔트리에 바인딩하므로, 각 화면은 고유한 인스턴스를 유지합니다. [Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel)을 참조하세요.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 두 플랫폼 모두에서 호출하는 공유 함수 `initKoin()`을 작성합니다. 플랫폼별 설정을 위한 선택적 configuration을 파라미터로 받습니다.
 

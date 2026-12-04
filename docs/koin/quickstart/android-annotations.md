@@ -59,7 +59,7 @@ Activity 向 ViewModel 请求问候语。ViewModel 使用 `UserService`（从 `U
 User -> UserRepository -> UserService -> UserViewModel (+ UserPresenter) -> MainActivity
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库所存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保存在内存中。使用 `@Singleton` 注解其实现：
 
@@ -106,7 +106,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin 会将 `UserRepositoryImpl` 绑定到其超类型，因此对 `UserRepository` 的请求将获得该实例。`@Singleton` 等同于 `@Single`（请参阅[定义](/docs/reference/koin-core/definitions)）。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 在创建时加载用户并准备问候信息：
 
@@ -140,7 +140,7 @@ class UserServiceImpl(
 
 编译器插件会读取构造函数并为你传入 `UserRepository` 实例。
 
-## 编写 Presenter 和 ViewModel {id="let-s-write-the-presenter-and-the-viewmodel"}
+## 编写 Presenter 和 ViewModel {id="lets-write-the-presenter-and-the-viewmodel"}
 
 Presenter 负责格式化问候语。为其添加 `@ViewModelScope` 注解，使每个 ViewModel 都能获得自己的专属实例：
 
@@ -183,7 +183,7 @@ class UserViewModel(
 
 Presenter 的生命周期与 ViewModel 相同，并在 ViewModel 被清除时释放。ViewModel 作用域在 [ViewModel](/docs/reference/koin-core/viewmodel) 中有详细介绍，常规作用域请参阅[作用域](/docs/reference/koin-core/scopes)。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块用于对定义进行分组（请参阅[核心概念](/docs/intro/core-concepts)）。声明一个扫描示例包的模块类：
 
@@ -200,7 +200,7 @@ class AppModule
 
 `@ComponentScan` 会注册 `org.koin.sample` 及其子包中的所有带注解类。`@Configuration` 使该模块能够被 `@KoinApplication` 入口点发现。这两者均在[模块](/docs/reference/koin-core/modules)中进行了说明。
 
-## 在 Activity 中注入 ViewModel {id="let-s-inject-the-viewmodel-in-the-activity"}
+## 在 Activity 中注入 ViewModel {id="lets-inject-the-viewmodel-in-the-activity"}
 
 在 `MainActivity` 中使用 `by viewModel()` 委托：
 
@@ -229,7 +229,7 @@ class MainActivity : AppCompatActivity() {
 
 `by viewModel()` 会为你创建 ViewModel 工厂并将该实例绑定到 Activity 生命周期。其他委托见 [Android ViewModel](/docs/reference/koin-android/viewmodel)。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 为你的 `Application` 类添加 `@KoinApplication` 注解，并通过带类型的 `startKoin<T>()` 启动 Koin。在 `AndroidManifest.xml` 中注册该类：
 
@@ -260,7 +260,7 @@ class MainApplication : Application() {
 
 `startKoin<MainApplication>` 会加载所有 `@Configuration` 模块，因此无需手动调用 `modules()`。`viewModelScopeFactory()` 告知 Koin 为每个 ViewModel 创建一个作用域，这正是 `@ViewModelScope` 所需要的。这是一个需要显式选择加入的 API（`@KoinViewModelScopeApi`）。关于其他选项，请参阅[在 Android 上启动 Koin](/docs/reference/koin-android/start)。
 
-## 在构建时检查依赖图 {id="let-s-check-the-graph-at-build-time"}
+## 在构建时检查依赖图 {id="lets-check-the-graph-at-build-time"}
 
 构建项目。编译器插件会验证完整的依赖图：如果存在缺失的依赖项、限定符不匹配，或者在未声明的 ViewModel 上调用了 `by viewModel()`，构建都将失败并指出具体的文件和行号。
 

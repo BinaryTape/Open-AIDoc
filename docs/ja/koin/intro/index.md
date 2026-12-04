@@ -92,7 +92,7 @@ Koinを使用するコードのテストや、Koin設定自体のテストを行
 - [Koin設定の検証](/docs/reference/koin-test/verify): 単体テストでのモジュールのチェック。
 - [Android計装テスト](/docs/reference/koin-android/instrumented-testing) および [Composableのテスト](/docs/reference/koin-compose/compose-testing)。
 
-### 本番運用とツール {id="production-tooling"}
+### 本番運用とツール {id="production--tooling"}
 
 Koinアプリの作成、検証、実行を支援するツールは？
 

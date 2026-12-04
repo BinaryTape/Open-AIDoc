@@ -88,7 +88,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 HTTP クライアントには Ktor、データストリームには Kotlin Flow、ルーティングには Navigation Compose を使用します。見出しやコメントで特に断りがない限り、コードは `commonMain` に配置されます。
 
-## データ層を作成する {id="let-s-write-the-data-layer"}
+## データ層を作成する {id="lets-write-the-data-layer"}
 
 このコードは `data` Gradle モジュールに配置します。`MuseumObject` データクラスは API レスポンスをマッピングします。
 
@@ -197,7 +197,7 @@ class MuseumRepository(
 
 Koin は各クラスをそのスーパータイプにバインドするため、`KtorMuseumApi` は `MuseumApi` の要求を解決します。[Definitions](/docs/reference/koin-core/definitions) を参照してください。
 
-## データモジュールを宣言する {id="let-s-declare-the-data-module"}
+## データモジュールを宣言する {id="lets-declare-the-data-module"}
 
 `HttpClient` は外部のクラスであるため、モジュールクラスの関数から提供します。
 
@@ -226,7 +226,7 @@ class DataModule {
 
 `@ComponentScan` は data パッケージのアノテーションが付与されたクラスを登録します。`@Configuration` を指定することで、別の Gradle モジュールにあってもアプリのエントリポイントから `DataModule` を検出できるようになります。[Modules](/docs/reference/koin-core/modules) を参照してください。
 
-## ViewModel を作成する {id="let-s-write-the-viewmodels"}
+## ViewModel を作成する {id="lets-write-the-viewmodels"}
 
 このコードおよびチュートリアルの残りの部分は `composeApp` Gradle モジュールに配置します。各 ViewModel に `@KoinViewModel` アノテーションを付与します。
 
@@ -257,7 +257,7 @@ class ViewModelModule
 
 引数を指定しない `@ComponentScan` は、そのモジュールクラスのパッケージおよびサブパッケージをスキャンします。[ViewModel](/docs/reference/koin-core/viewmodel) を参照してください。
 
-## プラットフォーム固有の定義を追加する {id="let-s-add-platform-specific-definitions"}
+## プラットフォーム固有の定義を追加する {id="lets-add-platform-specific-definitions"}
 
 このサンプルでは、プラットフォームごとに異なる実装を提供するための 2 つの方法を示しています。1 つ目は、共有モジュールによってスキャンされる、アノテーションが付与された `expect` クラスです。
 
@@ -357,7 +357,7 @@ class IOSContextWrapper : ContextWrapper {
 
 共通コードはインターフェースを要求し、各プラットフォームで適切な実装を取得します。これらのパターンは [KMP shared modules](/docs/reference/koin-core/kmp-shared-modules) で詳しく解説されています。
 
-## モジュールを組み立てる {id="let-s-assemble-the-modules"}
+## モジュールを組み立てる {id="lets-assemble-the-modules"}
 
 インクルードするモジュールを指定してアプリモジュールを宣言し、エントリポイントとして `@KoinApplication` オブジェクトを宣言します。
 
@@ -376,7 +376,7 @@ object KoinApp
 
 `KoinApp` はすべての `@Configuration` モジュール（インクルードを含む `AppModule`、および `data` Gradle モジュールの `DataModule`）を収集します。Compiler Plugin はビルド時にグラフ全体を検証します。
 
-## Koin を起動して ViewModel をインジェクトする {id="let-s-start-koin-and-inject-the-viewmodels"}
+## Koin を起動して ViewModel をインジェクトする {id="lets-start-koin-and-inject-the-viewmodels"}
 
 ルート Composable から `KoinApplication` と `koinConfiguration<KoinApp>()` を使用して Koin を起動します。
 

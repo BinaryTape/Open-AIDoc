@@ -268,7 +268,7 @@ Package namespace: `acme.koin.*`
 
 ## 문제 해결 (Troubleshooting) {id="troubleshooting"}
 
-### 재배치된 아티팩트를 찾을 수 없는 경우 {id="the-relocated-artifact-can-t-be-resolved"}
+### 재배치된 아티팩트를 찾을 수 없는 경우 {id="the-relocated-artifact-cant-be-resolved"}
 
 ```
 Could not find io.insert-koin:acme-koin-core:3.5.6

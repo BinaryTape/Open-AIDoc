@@ -204,7 +204,7 @@ val appModule = module {
 </tab>
 </tabs>
 
-## 非自有的類別 {id="classes-you-don-t-own"}
+## 非自有的類別 {id="classes-you-dont-own"}
 
 來自程式庫（Room、Retrofit、OkHttp）的類別無法加上註解，且通常由 builder 建立。請使用由 Koin 解析其參數的函式來宣告它們：
 

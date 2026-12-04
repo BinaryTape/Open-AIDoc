@@ -65,7 +65,7 @@ Compiler Plugin은 어노테이션을 처리하며 Kotlin 2.3.20 이상이 필�
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록부터 시작합니다:
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자들이 리포지토리에 저장될 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 메모리에 사용자를 유지합니다. 구현체에 `@Singleton` 어노테이션을 붙여 싱글톤으로 선언합니다:
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin은 `UserRepositoryImpl`을 상위 타입에 바인딩하므로, `UserRepository`를 요청하면 이 인스턴스를 가져옵니다. `@Singleton`은 `org.koin.core.annotation` 패키지에서 제공되며 `@Single`과 동일합니다([정의(Definitions)](/docs/reference/koin-core/definitions) 참조).
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 사용자를 불러오고 인사말을 준비합니다. 이 클래스 역시 `@Singleton`으로 선언합니다:
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin이 생성자를 분석하여 `UserRepository` 인스턴스를 알아서 전달해 줍니다.
 
-## 애플리케이션 클래스 작성하기 {id="let-s-write-the-application-class"}
+## 애플리케이션 클래스 작성하기 {id="lets-write-the-application-class"}
 
 `UserApplication`은 생성자를 통해 `UserService`를 주입받아 사용자를 불러오고 인사말을 출력합니다:
 
@@ -166,7 +166,7 @@ class UserApplication(
 
 이제 세 컴포넌트 모두에 어노테이션을 추가했습니다. 다음으로 이들을 모듈로 묶어보겠습니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 정의들을 그룹화합니다([핵심 개념(Core Concepts)](/docs/intro/core-concepts) 참조). 샘플 패키지를 스캔하는 모듈 클래스를 선언합니다:
 
@@ -183,7 +183,7 @@ class AppModule
 
 `@ComponentScan`은 `org.koin.sample` 및 하위 패키지에 있는 어노테이션이 달린 모든 클래스를 등록합니다. `@Configuration`은 이 모듈을 `@KoinApplication` 진입점에서 감지할 수 있도록 만듭니다. 두 어노테이션에 대한 자세한 내용은 [모듈(Modules)](/docs/reference/koin-core/modules)을 참고하세요.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 `@KoinApplication` 객체를 선언하고 타입 지정 함수인 `startKoin<T>()`로 Koin을 시작합니다:
 

@@ -65,7 +65,7 @@ Compiler Plugin 会处理这些注解，并且需要 Kotlin 2.3.20 或更高版�
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保存在内存中。使用 `@Singleton` 注解该实现类：
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin 会将 `UserRepositoryImpl` 绑定到其超类型，因此对 `UserRepository` 的请求将获取该实例。`@Singleton` 来自 `org.koin.core.annotation`，与 `@Single` 等效（请参阅[定义](/docs/reference/koin-core/definitions)）。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 负责加载用户并准备问候消息。它也是一个 `@Singleton`：
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin 会读取构造函数并为你传入 `UserRepository` 实例。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块用于对定义进行分组（请参阅[核心概念](/docs/intro/core-concepts)）。声明一个扫描示例包的模块类：
 
@@ -159,7 +159,7 @@ class AppModule
 
 `@ComponentScan` 会注册 `org.koin.sample` 及其子包中的所有带注解的类。`@Configuration` 使该模块可被 `@KoinApplication` 入口点发现。这两者均在[模块](/docs/reference/koin-core/modules)中进行了说明。
 
-## 安装 Koin 并编写路由 {id="let-s-install-koin-and-write-the-route"}
+## 安装 Koin 并编写路由 {id="lets-install-koin-and-write-the-route"}
 
 声明一个 `@KoinApplication` 对象。安装 `Koin` 插件并使用 `withConfiguration<T>()` 加载配置，然后在 `/hello` 路由中注入 `UserService`：
 
@@ -195,7 +195,7 @@ fun Application.main() {
 
 `withConfiguration<KoinUserApplication>()` 会加载每个 `@Configuration` 模块，因此你无需调用 `modules()`，并且插件会在构建时验证完整的依赖图。`slf4jLogger()` 将 Koin 日志发送到 SLF4J。有关特定于 Ktor 的 API，请参阅 [Koin for Ktor](/docs/reference/koin-ktor/ktor)。
 
-## 启动服务器 {id="let-s-start-the-server"}
+## 启动服务器 {id="lets-start-the-server"}
 
 启动运行应用程序模块的嵌入式 Netty 服务器：
 

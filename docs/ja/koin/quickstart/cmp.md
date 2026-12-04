@@ -65,7 +65,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 HTTP クライアントには Ktor、データストリームには Kotlin Flow、ルーティングには Navigation Compose を使用しています。このチュートリアルのすべてのコードは、見出しで特に指定がない限り `commonMain` に配置されます。
 
-## データレイヤーを作成する {id="let-s-write-the-data-layer"}
+## データレイヤーを作成する {id="lets-write-the-data-layer"}
 
 `MuseumObject` データクラスは、API レスポンスをマッピングします。
 
@@ -169,7 +169,7 @@ class MuseumRepository(
 
 各クラスはコンストラクタで依存関係を受け取るため、Koin がそれらすべてを連携させることができます。
 
-## データモジュールを宣言する {id="let-s-declare-the-data-module"}
+## データモジュールを宣言する {id="lets-declare-the-data-module"}
 
 モジュールとは、Koin が生成するコンポーネントを宣言する場所です（[Core Concepts](/docs/intro/core-concepts) を参照）。`dataModule` でデータレイヤーを宣言します。
 
@@ -200,7 +200,7 @@ private fun buildClient(): HttpClient {
 
 `create(::buildClient)` を使用すると、自身が所有していないクラス（ここでは `HttpClient`）のビルダー関数を Koin に呼び出させることができます。`createdAtStart()` は、Koin の起動時に `MuseumRepository` を生成するため、データの取得が即座に開始されます。どちらについても [Definitions](/docs/reference/koin-core/definitions) で解説されています。
 
-## ViewModel を作成する {id="let-s-write-the-viewmodels"}
+## ViewModel を作成する {id="lets-write-the-viewmodels"}
 
 一覧画面と詳細画面のそれぞれに対応する ViewModel を作成します。
 
@@ -230,7 +230,7 @@ val viewModelModule = module {
 
 Koin はマルチプラットフォームの ViewModel API を通じて各 ViewModel を生成するため、同じ宣言が Android と iOS の両方で機能します。詳細は [ViewModel](/docs/reference/koin-core/viewmodel) を参照してください。
 
-## プラットフォーム固有の定義を追加する {id="let-s-add-platform-specific-definitions"}
+## プラットフォーム固有の定義を追加する {id="lets-add-platform-specific-definitions"}
 
 このサンプルでは、プラットフォームごとに異なる実装を提供するための2つの方法を示しています。1つ目は、共有モジュール内で一度宣言される `expect` クラスです。
 
@@ -294,7 +294,7 @@ actual fun platformModule(): Module = module {
 
 共有コードは `NativeComponent` または `PlatformComponent` を要求し、各プラットフォームで適切な実装を取得します。これらのパターンは [KMP shared modules](/docs/reference/koin-core/kmp-shared-modules) で解説されています。
 
-## モジュールをまとめる {id="let-s-assemble-the-modules"}
+## モジュールをまとめる {id="lets-assemble-the-modules"}
 
 `includes()` を使用して、すべてのモジュールを `appModule` に集約します。
 
@@ -306,7 +306,7 @@ val appModule = module {
 
 これで、起動時に単一のモジュールをロードするだけで、他のすべてのモジュールも取り込まれるようになります。[Modules](/docs/reference/koin-core/modules) を参照してください。
 
-## Compose で ViewModel をインジェクトする {id="let-s-inject-the-viewmodels-in-compose"}
+## Compose で ViewModel をインジェクトする {id="lets-inject-the-viewmodels-in-compose"}
 
 各画面は、デフォルト引数として `koinViewModel()` を使用して ViewModel を取得します。
 
@@ -369,7 +369,7 @@ fun App() {
 
 `NavHost` のデスティネーション内部では、`koinViewModel()` が ViewModel をそのナビゲーションエントリに紐付けるため、画面ごとに独自のインスタンスが保持されます。[Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel) を参照してください。
 
-## Koin を起動する {id="let-s-start-koin"}
+## Koin を起動する {id="lets-start-koin"}
 
 両方のプラットフォームから呼び出す共有の `initKoin()` 関数を作成します。この関数は、プラットフォーム固有のセットアップを行うための任意の構成を受け取ります。
 

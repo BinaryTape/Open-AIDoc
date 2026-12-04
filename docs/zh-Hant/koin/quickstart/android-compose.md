@@ -71,7 +71,7 @@ dependencies {
 User -> UserRepository -> UserService -> UserViewModel -> MainScreen
 ```
 
-## 編寫使用者資料 {id="let-s-write-the-user-data"}
+## 編寫使用者資料 {id="lets-write-the-user-data"}
 
 首先從資料類別 (data class) 和預設的使用者清單開始：
 
@@ -89,7 +89,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者就是存儲庫所儲存的資料。
 
-## 編寫存儲庫 {id="let-s-write-the-repository"}
+## 編寫存儲庫 {id="lets-write-the-repository"}
 
 此存儲庫將使用者保留在記憶體中，並依名稱查詢使用者：
 
@@ -115,7 +115,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 沒有相依項，因此 Koin 無需額外資訊即可建立它。
 
-## 編寫服務 {id="let-s-write-the-service"}
+## 編寫服務 {id="lets-write-the-service"}
 
 `UserService` 在建立時會載入使用者並準備問候訊息：
 
@@ -148,7 +148,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 相依於 `UserRepository`。Koin 會透過建構函式傳遞它。
 
-## 編寫 ViewModel {id="let-s-write-the-viewmodel"}
+## 編寫 ViewModel {id="lets-write-the-viewmodel"}
 
 ViewModel 將名稱轉換為問候訊息：
 
@@ -167,7 +167,7 @@ class UserViewModel(
 
 與其他組建一樣，它透過其建構函式接收 `UserService`。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組是宣告 Koin 所建立組建的地方（請參閱 [Core Concepts](/docs/intro/core-concepts)）。將存儲庫和服務宣告為繫結至其介面的單例 (singleton)，並使用 `viewModel` 宣告 ViewModel：
 
@@ -186,7 +186,7 @@ val appModule = module {
 
 編譯器外掛程式會讀取每個建構函式，並在組建時期檢查每個相依項是否皆已宣告。定義型別請參閱 [Definitions](/docs/reference/koin-core/definitions)。
 
-## 在 composable 中注入 ViewModel {id="let-s-inject-the-viewmodel-in-a-composable"}
+## 在 composable 中注入 ViewModel {id="lets-inject-the-viewmodel-in-a-composable"}
 
 在 `ComponentActivity` 中設定 Compose 內容，並在 `MainScreen` 的預設參數中使用 `koinViewModel()` 取得 ViewModel：
 
@@ -256,7 +256,7 @@ fun MainScreen(
 
 `koinViewModel()` 會從 Koin 取得 ViewModel 並將其繫結至最近的 `ViewModelStoreOwner`（此處為 Activity）。作為預設參數，它讓你在預覽和測試時可以傳入另一個執行個體。其他 Compose API（如 `koinInject()`）請參閱 [Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel) 與 [Koin for Compose](/docs/reference/koin-compose/compose)。
 
-## 啟動 Koin {id="let-s-start-koin"}
+## 啟動 Koin {id="lets-start-koin"}
 
 在你的 `Application` 類別中啟動 Koin，並在 `AndroidManifest.xml` 中註冊該類別：
 

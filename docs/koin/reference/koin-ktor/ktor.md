@@ -208,7 +208,7 @@ fun Application.module() {
 
 `KoinApplicationStarted` 会在 `install(Koin)` 期间引发。请在安装插件之前进行订阅，否则处理程序将永远不会执行。每个处理程序都会接收到 `KoinApplication`。
 
-## Ktor 自带的 DI {id="ktor-s-own-di"}
+## Ktor 自带的 DI {id="ktors-own-di"}
 
 Ktor 3.4 具有内置的依赖项注入插件。Koin 可以与它进行双向依赖共享：请参阅 [Ktor DI Bridge](/docs/reference/koin-ktor/ktor-bridge)。
 

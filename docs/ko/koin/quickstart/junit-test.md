@@ -57,7 +57,7 @@ val appModule = module {
 
 각 테스트는 이 모듈을 사용하여 Koin을 시작하므로, 앱과 동일한 그래프를 대상으로 실행됩니다.
 
-## 모듈 검증하기 {id="let-s-verify-the-module"}
+## 모듈 검증하기 {id="lets-verify-the-module"}
 
 `verify()`는 인스턴스를 생성하지 않고도 모듈 내 모든 생성자 매개변수에 대한 정의가 존재하는지 확인합니다:
 
@@ -76,7 +76,7 @@ class ModuleVerificationTest : AutoCloseKoinTest() {
 
 정의가 누락되었거나 유효하지 않은 경우 테스트가 실패합니다. 컴파일러 플러그인이 이미 빌드 시점에 이 검사를 실행하므로, `verify()`는 플러그인이 커버하지 않는 모듈에서 가장 유용합니다. 이 기능이 필요한지 판단하려면 [Verifying your Configuration](/docs/reference/koin-test/verify)을 참조하세요.
 
-## 테스트에서 Koin 시작하기 {id="let-s-start-koin-in-a-test"}
+## 테스트에서 Koin 시작하기 {id="lets-start-koin-in-a-test"}
 
 `KoinTest`를 구현하고 `KoinTestRule`을 추가합니다. 이 규칙(rule)은 각 테스트 전에 Koin을 시작하고 테스트 후에 중지합니다:
 
@@ -95,7 +95,7 @@ class HelloMockTest : KoinTest {
 
 `KoinTest`는 테스트 클래스에 `get()` 및 `by inject()`(예: `val userService: UserService by inject()`)를 제공합니다. 테스트마다 새로운 컨테이너를 시작하면 테스트 간에 인스턴스가 누출되는 것을 방지할 수 있습니다.
 
-## 의존성 모킹하기 {id="let-s-mock-a-dependency"}
+## 의존성 모킹하기 {id="lets-mock-a-dependency"}
 
 `MockProviderRule`을 추가하여 Koin에 모의 객체(mock)를 생성하는 방법을 알려준 다음, `declareMock`을 사용해 `UserRepository`를 대체합니다:
 

@@ -67,7 +67,7 @@ dependencies {
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## 撰寫使用者資料 {id="let-s-write-the-user-data"}
+## 撰寫使用者資料 {id="lets-write-the-user-data"}
 
 首先建立資料類別（data class）與預設的使用者清單：
 
@@ -85,7 +85,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者就是存儲庫所儲存的資料。
 
-## 撰寫存儲庫 {id="let-s-write-the-repository"}
+## 撰寫存儲庫 {id="lets-write-the-repository"}
 
 存儲庫將使用者保留在記憶體中，並能依名稱尋找使用者：
 
@@ -111,7 +111,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 沒有任何相依性，因此 Koin 不需要額外資訊即可建立它。
 
-## 撰寫服務 {id="let-s-write-the-service"}
+## 撰寫服務 {id="lets-write-the-service"}
 
 `UserService` 負責載入使用者並準備問候訊息：
 
@@ -140,7 +140,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 相依於 `UserRepository`。Koin 會透過建構函式將其傳入。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組是你宣告 Koin 所建立組建的地方（請參閱 [Core Concepts](/docs/intro/core-concepts)）。將這兩個組建宣告為單例（singleton），並繫結至它們的介面：
 
@@ -157,7 +157,7 @@ val appModule = module {
 
 現在任何請求 `UserService` 的組建都會取得相同的 `UserServiceImpl` 執行個體。關於 `single` 與 `bind` 的說明，請參閱 [Definitions](/docs/reference/koin-core/definitions)。
 
-## 安裝 Koin 並撰寫路由 {id="let-s-install-koin-and-write-the-route"}
+## 安裝 Koin 並撰寫路由 {id="lets-install-koin-and-write-the-route"}
 
 在你的 Ktor 應用程式中安裝帶有該模組的 `Koin` 外掛程式，接著注入 `UserService` 並在 `/hello` 路由中使用它：
 
@@ -186,7 +186,7 @@ fun Application.main() {
 
 `install(Koin)` 會隨 Ktor 應用程式一同啟動 Koin，而 `inject()` 則可在 `Application`、`Route` 以及 `ApplicationCall` 上使用。若要將 Koin 記錄傳送至 SLF4J，請在 `install(Koin)` 內部加入 `slf4jLogger()`。有關 Ktor 專屬的 API，請參閱 [Koin for Ktor](/docs/reference/koin-ktor/ktor)。
 
-## 啟動伺服器 {id="let-s-start-the-server"}
+## 啟動伺服器 {id="lets-start-the-server"}
 
 啟動內嵌的 Netty 伺服器來執行你的應用程式模組：
 

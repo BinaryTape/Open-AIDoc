@@ -204,7 +204,7 @@ val appModule = module {
 </tab>
 </tabs>
 
-## 非你所有的类 {id="classes-you-don-t-own"}
+## 非你所有的类 {id="classes-you-dont-own"}
 
 来自库（Room、Retrofit、OkHttp）的类无法添加注解，且通常由构建器创建。可以通过一个由 Koin 解析其形参的函数来声明它们：
 

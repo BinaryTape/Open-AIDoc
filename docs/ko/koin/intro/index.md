@@ -92,7 +92,7 @@ Koin을 사용하는 코드를 테스트하고, 구성 자체를 테스트하려
 - [Koin 구성 검증하기](/docs/reference/koin-test/verify): 단위 테스트에서 모듈 검증.
 - [Android 계측 테스트(Instrumented Testing)](/docs/reference/koin-android/instrumented-testing) 및 [Composable 테스트](/docs/reference/koin-compose/compose-testing).
 
-### 프로덕션 및 도구 {id="production-tooling"}
+### 프로덕션 및 도구 {id="production--tooling"}
 
 Koin 앱을 작성, 검사, 실행하는 데 도움이 되는 도구는 무엇이 있을까요?
 

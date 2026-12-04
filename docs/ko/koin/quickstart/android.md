@@ -59,7 +59,7 @@ Activity는 프레젠터에 인사말을 요청합니다. 프레젠터는 `UserR
 User -> UserRepository -> UserService -> UserPresenter -> MainActivity
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록부터 시작합니다.
 
@@ -77,7 +77,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자 목록은 리포지토리가 저장할 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 메모리에 사용자를 보관하고 이름으로 사용자를 찾습니다.
 
@@ -103,7 +103,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`은 의존성이 없으므로, Koin은 추가 정보 없이도 이를 생성할 수 있습니다.
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 생성될 때 사용자를 불러오고 인사말을 준비합니다.
 
@@ -136,7 +136,7 @@ class UserServiceImpl(
 
 `UserServiceImpl`은 `UserRepository`에 의존합니다. Koin은 생성자를 통해 이를 전달합니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참고). 두 컴포넌트를 싱글톤(singleton)으로 선언하고 각각의 인터페이스에 바인딩합니다.
 
@@ -153,7 +153,7 @@ val appModule = module {
 
 이제 `UserService`를 요청하는 모든 컴포넌트는 동일한 `UserServiceImpl` 인스턴스를 받게 됩니다. `single`과 `bind`에 대한 자세한 내용은 [Definitions](/docs/reference/koin-core/definitions)를 참고하세요.
 
-## 프레젠터 작성하기 {id="let-s-write-the-presenter"}
+## 프레젠터 작성하기 {id="lets-write-the-presenter"}
 
 프레젠터는 이름을 받아 인사말로 변환합니다.
 
@@ -184,7 +184,7 @@ val appModule = module {
 
 `factory`로 생성된 프레젠터는 이를 사용하는 Activity보다 더 오래 살아남을 수 없으므로, Activity 메모리 누수(leak)를 방지할 수 있습니다.
 
-## Activity에 프레젠터 주입하기 {id="let-s-inject-the-presenter-in-the-activity"}
+## Activity에 프레젠터 주입하기 {id="lets-inject-the-presenter-in-the-activity"}
 
 `MainActivity`에서 프레젠터를 가져오려면 `by inject()` 위임 프로퍼티를 사용합니다.
 
@@ -213,7 +213,7 @@ class MainActivity : AppCompatActivity() {
 
 `by inject()`는 프레젠터를 처음 사용할 때 지연(lazy) 방식으로 의존성을 해결합니다. 이를 지원하는 다른 Android 컴포넌트 목록은 [Android Entry Points](/docs/reference/koin-android/entry-points)에서 확인할 수 있습니다.
 
-## Koin 시작하기 {id="let-s-start-koin"}
+## Koin 시작하기 {id="lets-start-koin"}
 
 `Application` 클래스에서 Koin을 시작하고, 해당 클래스를 `AndroidManifest.xml`에 등록합니다.
 

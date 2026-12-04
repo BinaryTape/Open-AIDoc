@@ -204,7 +204,7 @@ val appModule = module {
 </tab>
 </tabs>
 
-## 自身が所有していないクラス {id="classes-you-don-t-own"}
+## 自身が所有していないクラス {id="classes-you-dont-own"}
 
 ライブラリのクラス（Room、Retrofit、OkHttpなど）にはアノテーションを付与できず、多くはビルダーから生成されます。これらは、Koinがパラメータを解決する関数を使用して宣言します。
 

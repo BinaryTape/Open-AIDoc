@@ -63,7 +63,7 @@ dependencies {
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先创建数据类和默认用户列表：
 
@@ -81,7 +81,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库中存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保存在内存中，并根据名称查找用户：
 
@@ -107,7 +107,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 没有依赖项，因此 Koin 无需额外信息即可创建它。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块用于声明由 Koin 创建的组件（请参阅[核心概念](/docs/intro/core-concepts)）。将 `UserRepositoryImpl` 声明为单例，并作为 `UserRepository` 提供：
 
@@ -123,7 +123,7 @@ val appModule = module {
 
 现在，任何请求 `UserRepository` 的组件都会获得同一个 `UserRepositoryImpl` 实例。有关 `single` 和 `bind` 的说明，请参阅[定义](/docs/reference/koin-core/definitions)。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 负责加载用户并准备问候信息：
 
@@ -161,7 +161,7 @@ val appModule = module {
 
 `UserServiceImpl` 在其构造函数中接收一个 `UserRepository`。编译器插件会读取该构造函数，并自动为你传入 `UserRepositoryImpl` 实例。
 
-## 编写应用程序类 {id="let-s-write-the-application-class"}
+## 编写应用程序类 {id="lets-write-the-application-class"}
 
 `UserApplication` 通过构造函数接收 `UserService`，加载用户并输出问候语：
 
@@ -194,7 +194,7 @@ val appModule = module {
 
 现在所有三个组件都已包含在模块中。插件会在构建时检查每个构造函数形参是否都存在对应的定义。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 在 `main()` 中使用你的模块启动 Koin，然后从容器中获取 `UserApplication`：
 

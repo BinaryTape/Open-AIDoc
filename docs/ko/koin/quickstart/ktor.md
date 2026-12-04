@@ -67,7 +67,7 @@ Compiler Plugin은 Kotlin 2.3.20 이상이 필요합니다. 최신 버전과 BOM
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록 작성부터 시작합니다:
 
@@ -85,7 +85,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자 데이터는 리포지토리에 저장되는 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 사용자를 메모리에 유지하고 이름으로 사용자를 찾습니다:
 
@@ -111,7 +111,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl`은 의존성이 없으므로, Koin이 추가 정보 없이 생성할 수 있습니다.
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 사용자를 불러오고 인사말 메시지를 준비합니다:
 
@@ -140,7 +140,7 @@ class UserServiceImpl(
 
 `UserServiceImpl`은 `UserRepository`에 의존합니다. Koin은 이를 생성자를 통해 전달합니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 Koin이 생성할 컴포넌트를 선언하는 곳입니다([Core Concepts](/docs/intro/core-concepts) 참조). 두 컴포넌트를 모두 싱글톤(singleton)으로 선언하고 해당 인터페이스에 바인딩합니다:
 
@@ -157,7 +157,7 @@ val appModule = module {
 
 이제 `UserService`를 요청하는 모든 컴포넌트는 동일한 `UserServiceImpl` 인스턴스를 받게 됩니다. `single`과 `bind`에 대한 설명은 [Definitions](/docs/reference/koin-core/definitions)를 참조하세요.
 
-## Koin 설치 및 라우트 작성하기 {id="let-s-install-koin-and-write-the-route"}
+## Koin 설치 및 라우트 작성하기 {id="lets-install-koin-and-write-the-route"}
 
 Ktor 애플리케이션에 작성한 모듈과 함께 `Koin` 플러그인을 설치한 다음, `UserService`를 주입하여 `/hello` 라우트에서 사용합니다:
 
@@ -186,7 +186,7 @@ fun Application.main() {
 
 `install(Koin)`은 Ktor 애플리케이션과 함께 Koin을 시작하며, `inject()`는 `Application`, `Route`, `ApplicationCall`에서 사용할 수 있습니다. Koin 로그를 SLF4J로 보내려면 `install(Koin)` 내부에 `slf4jLogger()`를 추가하세요. Ktor 전용 API에 대한 자세한 내용은 [Koin for Ktor](/docs/reference/koin-ktor/ktor)를 참조하세요.
 
-## 서버 시작하기 {id="let-s-start-the-server"}
+## 서버 시작하기 {id="lets-start-the-server"}
 
 애플리케이션 모듈을 실행하는 임베디드 Netty 서버를 시작합니다:
 

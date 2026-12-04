@@ -65,7 +65,7 @@ Compiler Plugin은 어노테이션을 처리하며 Kotlin 2.3.20 이상이 필�
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## 사용자 데이터 작성하기 {id="let-s-write-the-user-data"}
+## 사용자 데이터 작성하기 {id="lets-write-the-user-data"}
 
 데이터 클래스와 기본 사용자 목록부터 시작합니다.
 
@@ -83,7 +83,7 @@ val DEFAULT_USERS = listOf(
 
 이 사용자들은 리포지토리가 저장할 데이터입니다.
 
-## 리포지토리 작성하기 {id="let-s-write-the-repository"}
+## 리포지토리 작성하기 {id="lets-write-the-repository"}
 
 리포지토리는 사용자를 메모리에 유지합니다. 구현체에 `@Singleton` 어노테이션을 지정합니다.
 
@@ -112,7 +112,7 @@ class UserRepositoryImpl : UserRepository {
 
 Koin은 `UserRepositoryImpl`을 상위 타입에 바인딩하므로, `UserRepository`를 요청하면 이 인스턴스를 가져옵니다. `@Singleton`은 `org.koin.core.annotation`에서 제공되며 `@Single`과 동일합니다([Definitions](/docs/reference/koin-core/definitions) 참고).
 
-## 서비스 작성하기 {id="let-s-write-the-service"}
+## 서비스 작성하기 {id="lets-write-the-service"}
 
 `UserService`는 사용자를 로드하고 인사 메시지를 준비합니다. 이 역시 `@Singleton`입니다.
 
@@ -142,7 +142,7 @@ class UserServiceImpl(
 
 Compiler Plugin이 생성자를 읽고 `UserRepository` 인스턴스를 자동으로 전달합니다.
 
-## Koin 모듈 선언하기 {id="let-s-declare-the-koin-module"}
+## Koin 모듈 선언하기 {id="lets-declare-the-koin-module"}
 
 모듈은 정의(definitions)들을 그룹화합니다([Core Concepts](/docs/intro/core-concepts) 참고). 샘플 패키지를 스캔하는 모듈 클래스를 선언합니다.
 
@@ -159,7 +159,7 @@ class AppModule
 
 `@ComponentScan`은 `org.koin.sample` 및 그 하위 패키지에 있는 모든 어노테이션 지정 클래스를 등록합니다. `@Configuration`은 모듈을 `@KoinApplication` 진입점(entry point)에서 검색할 수 있도록 해줍니다. 둘 다 [Modules](/docs/reference/koin-core/modules)에 설명되어 있습니다.
 
-## Koin 설치 및 라우트 작성하기 {id="let-s-install-koin-and-write-the-route"}
+## Koin 설치 및 라우트 작성하기 {id="lets-install-koin-and-write-the-route"}
 
 `@KoinApplication` 객체를 선언합니다. `Koin` 플러그인을 설치하고 `withConfiguration<T>()`로 구성을 로드한 다음, `/hello` 라우트에서 `UserService`를 주입합니다.
 
@@ -195,7 +195,7 @@ fun Application.main() {
 
 `withConfiguration<KoinUserApplication>()`은 모든 `@Configuration` 모듈을 로드하므로 `modules()`를 호출할 필요가 없으며, 플러그인이 빌드 시점에 전체 그래프를 검증합니다. `slf4jLogger()`는 Koin 로그를 SLF4J로 전송합니다. Ktor 전용 API에 대한 자세한 내용은 [Koin for Ktor](/docs/reference/koin-ktor/ktor)를 참고하세요.
 
-## 서버 시작하기 {id="let-s-start-the-server"}
+## 서버 시작하기 {id="lets-start-the-server"}
 
 애플리케이션 모듈을 실행하는 임베디드 Netty 서버를 시작합니다.
 

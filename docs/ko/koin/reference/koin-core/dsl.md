@@ -34,7 +34,7 @@ Koin 컨테이너를 생성하고 시작하는 함수입니다. [Koin 시작하�
 | `loadKoinModules(module)` | `org.koin.core.context` | 시작된 글로벌 컨테이너에 모듈을 로드합니다 |
 | `unloadKoinModules(module)` | `org.koin.core.context` | 모듈을 언로드하고 해당 인스턴스를 제거합니다 |
 
-### `startKoin { }` 및 `koinApplication { }` 내부 {id="inside-startkoin-and-koinapplication"}
+### `startKoin { }` 및 `koinApplication { }` 내부 {id="inside-startkoin---and-koinapplication--"}
 
 | 함수 | 기능 설명 |
 |----------|--------------|

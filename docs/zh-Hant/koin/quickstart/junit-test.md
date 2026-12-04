@@ -57,7 +57,7 @@ val appModule = module {
 
 每個測試都會使用此模組啟動 Koin，因此它會在與應用程式相同的圖（graph）中執行。
 
-## 驗證模組 {id="let-s-verify-the-module"}
+## 驗證模組 {id="lets-verify-the-module"}
 
 `verify()` 會檢查模組中的每個建構函式參數是否都有定義，而無需建立任何執行個體：
 
@@ -76,7 +76,7 @@ class ModuleVerificationTest : AutoCloseKoinTest() {
 
 若缺少定義或定義無效，測試將會失敗。Compiler 外掛程式在組建期就已經執行了這項檢查，因此 `verify()` 主要適用於該外掛程式未涵蓋的模組。請參閱[驗證你的配置](/docs/reference/koin-test/verify)以決定是否需要它。
 
-## 在測試中啟動 Koin {id="let-s-start-koin-in-a-test"}
+## 在測試中啟動 Koin {id="lets-start-koin-in-a-test"}
 
 實作 `KoinTest` 並新增 `KoinTestRule`。該規則會在每個測試之前啟動 Koin，並在測試之後將其停止：
 
@@ -95,7 +95,7 @@ class HelloMockTest : KoinTest {
 
 `KoinTest` 為測試類別提供了 `get()` 和 `by inject()`，例如 `val userService: UserService by inject()`。為每個測試啟動全新的容器可防止執行個體在測試之間洩漏。
 
-## Mock 相依項 {id="let-s-mock-a-dependency"}
+## Mock 相依項 {id="lets-mock-a-dependency"}
 
 新增 `MockProviderRule` 以告知 Koin 如何建立 mock，接著使用 `declareMock` 替換 `UserRepository`：
 

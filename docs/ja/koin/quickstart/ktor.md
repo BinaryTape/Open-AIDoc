@@ -67,7 +67,7 @@ Compiler PluginにはKotlin 2.3.20以降が必要です。現在のバージョ�
 User -> UserRepository -> UserService -> /hello route
 ```
 
-## ユーザーデータの作成 {id="let-s-write-the-user-data"}
+## ユーザーデータの作成 {id="lets-write-the-user-data"}
 
 まず、データクラスとデフォルトのユーザーリストを作成します。
 
@@ -85,7 +85,7 @@ val DEFAULT_USERS = listOf(
 
 これらのユーザーが、リポジトリに保存されるデータとなります。
 
-## リポジトリの作成 {id="let-s-write-the-repository"}
+## リポジトリの作成 {id="lets-write-the-repository"}
 
 リポジトリはメモリ上にユーザーを保持し、名前によってユーザーを検索します。
 
@@ -111,7 +111,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` には依存関係がないため、Koinは追加情報なしでインスタンスを作成できます。
 
-## サービスの作成 {id="let-s-write-the-service"}
+## サービスの作成 {id="lets-write-the-service"}
 
 `UserService` はユーザーをロードし、挨拶メッセージを準備します。
 
@@ -140,7 +140,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` は `UserRepository` に依存しています。Koinはコンストラクタ経由でそれを渡します。
 
-## Koinモジュールの宣言 {id="let-s-declare-the-koin-module"}
+## Koinモジュールの宣言 {id="lets-declare-the-koin-module"}
 
 モジュールは、Koinが作成するコンポーネントを宣言する場所です（[Core Concepts](/docs/intro/core-concepts) を参照）。両方のコンポーネントを、それぞれのインターフェースにバインドされたシングルトンとして宣言します。
 
@@ -157,7 +157,7 @@ val appModule = module {
 
 これで、`UserService` を要求するコンポーネントはすべて同じ `UserServiceImpl` インスタンスを取得するようになります。`single` と `bind` については [Definitions](/docs/reference/koin-core/definitions) で説明されています。
 
-## Koinのインストールとルートの作成 {id="let-s-install-koin-and-write-the-route"}
+## Koinのインストールとルートの作成 {id="lets-install-koin-and-write-the-route"}
 
 モジュールを指定してKtorアプリケーションに `Koin` プラグインをインストールし、`UserService` をインジェクトして `/hello` ルートで使用します。
 
@@ -186,7 +186,7 @@ fun Application.main() {
 
 `install(Koin)` はKtorアプリケーションとともにKoinを起動し、`inject()` は `Application`、`Route`、および `ApplicationCall` で利用可能になります。KoinのログをSLF4Jに出力するには、`install(Koin)` の内部に `slf4jLogger()` を追加します。Ktor固有のAPIについては [Koin for Ktor](/docs/reference/koin-ktor/ktor) を参照してください。
 
-## サーバーの起動 {id="let-s-start-the-server"}
+## サーバーの起動 {id="lets-start-the-server"}
 
 アプリケーションモジュールを実行する組み込みNettyサーバーを起動します。
 

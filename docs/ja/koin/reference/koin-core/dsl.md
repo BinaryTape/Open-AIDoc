@@ -34,7 +34,7 @@ Koinコンテナを作成して起動する関数です。[Starting Koin](/docs/
 | `loadKoinModules(module)` | `org.koin.core.context` | 起動しているグローバルコンテナにモジュールをロードします |
 | `unloadKoinModules(module)` | `org.koin.core.context` | モジュールをアンロードし、そのインスタンスを破棄します |
 
-### `startKoin { }` および `koinApplication { }` の内部 {id="inside-startkoin-and-koinapplication"}
+### `startKoin { }` および `koinApplication { }` の内部 {id="inside-startkoin---and-koinapplication--"}
 
 | 関数 | 説明 |
 |----------|--------------|

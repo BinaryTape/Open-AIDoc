@@ -65,7 +65,7 @@ MuseumApi -> MuseumStorage -> MuseumRepository -> ListViewModel / DetailViewMode
 
 它使用 Ktor 處理 HTTP、使用 Kotlin Flow 處理資料串流，並使用 Navigation Compose 處理路由。除非標題另有說明，否則本教學中的所有程式碼都位於 `commonMain` 中。
 
-## 開始編寫資料層 {id="let-s-write-the-data-layer"}
+## 開始編寫資料層 {id="lets-write-the-data-layer"}
 
 `MuseumObject` 資料類別對應 API 回應：
 
@@ -169,7 +169,7 @@ class MuseumRepository(
 
 每個類別都在其建構函式中接收其相依性，因此 Koin 可以將它們全部連接起來。
 
-## 開始宣告資料模組 {id="let-s-declare-the-data-module"}
+## 開始宣告資料模組 {id="lets-declare-the-data-module"}
 
 模組是你宣告 Koin 所建立組件的地方（請參閱[核心概念](/docs/intro/core-concepts)）。在 `dataModule` 中宣告資料層：
 
@@ -200,7 +200,7 @@ private fun buildClient(): HttpClient {
 
 `create(::buildClient)` 允許 Koin 為非你擁有的類別呼叫建構函式，此處為 `HttpClient`。`createdAtStart()` 會在 Koin 啟動時建立 `MuseumRepository`，因此資料擷取會立即開始。兩者都在[定義](/docs/reference/koin-core/definitions)中進行了說明。
 
-## 開始編寫 ViewModel {id="let-s-write-the-viewmodels"}
+## 開始編寫 ViewModel {id="lets-write-the-viewmodels"}
 
 清單畫面和詳細資料畫面各自取得一個 ViewModel：
 
@@ -230,7 +230,7 @@ val viewModelModule = module {
 
 Koin 透過多平台 ViewModel API 建立每個 ViewModel，因此相同的宣告適用於 Android 和 iOS。請參閱 [ViewModel](/docs/reference/koin-core/viewmodel)。
 
-## 開始新增平台專屬定義 {id="let-s-add-platform-specific-definitions"}
+## 開始新增平台專屬定義 {id="lets-add-platform-specific-definitions"}
 
 此範例展示了為每個平台提供不同實作的兩種方法。第一種是 `expect` 類別，在共用模組中宣告一次：
 
@@ -294,7 +294,7 @@ actual fun platformModule(): Module = module {
 
 共用程式碼請求 `NativeComponent` 或 `PlatformComponent`，並在每個平台上取得正確的實作。這些模式在 [KMP 共用模組](/docs/reference/koin-core/kmp-shared-modules)中有詳細說明。
 
-## 開始組裝模組 {id="let-s-assemble-the-modules"}
+## 開始組裝模組 {id="lets-assemble-the-modules"}
 
 使用 `includes()` 將所有模組收集到 `appModule` 中：
 
@@ -306,7 +306,7 @@ val appModule = module {
 
 現在你在啟動時只需載入單一模組，它會引入其他所有模組。請參閱[模組](/docs/reference/koin-core/modules)。
 
-## 開始在 Compose 中注入 ViewModel {id="let-s-inject-the-viewmodels-in-compose"}
+## 開始在 Compose 中注入 ViewModel {id="lets-inject-the-viewmodels-in-compose"}
 
 每個畫面都使用 `koinViewModel()` 作為預設參數來取得其 ViewModel：
 
@@ -369,7 +369,7 @@ fun App() {
 
 在 `NavHost` 目的地內部，`koinViewModel()` 會將 ViewModel 繫結至該導覽項目，因此每個畫面都會保留自己的執行個體。請參閱 [Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel)。
 
-## 開始啟動 Koin {id="let-s-start-koin"}
+## 開始啟動 Koin {id="lets-start-koin"}
 
 編寫一個兩個平台皆會呼叫的共用 `initKoin()` 函式。它接受一個可選的組態來進行平台專屬設定：
 

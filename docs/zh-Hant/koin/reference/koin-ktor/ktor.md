@@ -208,7 +208,7 @@ fun Application.module() {
 
 `KoinApplicationStarted` 是在 `install(Koin)` 期間引發的。請在安裝外掛程式前完成訂閱，否則處理常式永遠不會執行。每個處理常式都會接收到 `KoinApplication`。
 
-## Ktor 自帶的 DI {id="ktor-s-own-di"}
+## Ktor 自帶的 DI {id="ktors-own-di"}
 
 Ktor 3.4 具有內建的相依性注入外掛程式。Koin 可以與之雙向共享相依性：請參閱 [Ktor DI 橋接](/docs/reference/koin-ktor/ktor-bridge)。
 

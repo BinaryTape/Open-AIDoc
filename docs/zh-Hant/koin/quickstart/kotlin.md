@@ -63,7 +63,7 @@ dependencies {
 User -> UserRepository -> UserService -> UserApplication
 ```
 
-## 編寫使用者資料 {id="let-s-write-the-user-data"}
+## 編寫使用者資料 {id="lets-write-the-user-data"}
 
 首先從資料類別 (data class) 和預設使用者清單開始：
 
@@ -81,7 +81,7 @@ val DEFAULT_USERS = listOf(
 
 這些使用者即為存儲庫所儲存的資料。
 
-## 編寫存儲庫 {id="let-s-write-the-repository"}
+## 編寫存儲庫 {id="lets-write-the-repository"}
 
 存儲庫將使用者保留在記憶體中，並可依姓名尋找使用者：
 
@@ -107,7 +107,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 沒有任何相依性，因此 Koin 無需額外資訊即可建立它。
 
-## 宣告 Koin 模組 {id="let-s-declare-the-koin-module"}
+## 宣告 Koin 模組 {id="lets-declare-the-koin-module"}
 
 模組是宣告 Koin 所建立組建的地方（請參閱 [Core Concepts](/docs/intro/core-concepts)）。將 `UserRepositoryImpl` 宣告為單例 (singleton)，並以 `UserRepository` 的形式提供：
 
@@ -123,7 +123,7 @@ val appModule = module {
 
 現在任何請求 `UserRepository` 的組建都會取得同一個 `UserRepositoryImpl` 執行個體。`single` 與 `bind` 在 [Definitions](/docs/reference/koin-core/definitions) 中有詳細說明。
 
-## 編寫服務 {id="let-s-write-the-service"}
+## 編寫服務 {id="lets-write-the-service"}
 
 `UserService` 負責載入使用者並準備問候訊息：
 
@@ -161,7 +161,7 @@ val appModule = module {
 
 `UserServiceImpl` 在其建構函式中接受一個 `UserRepository`。編譯器外掛程式會讀取該建構函式，並為你傳遞 `UserRepositoryImpl` 執行個體。
 
-## 編寫應用程式類別 {id="let-s-write-the-application-class"}
+## 編寫應用程式類別 {id="lets-write-the-application-class"}
 
 `UserApplication` 透過其建構函式接收 `UserService`，載入使用者並列印問候語：
 
@@ -194,7 +194,7 @@ val appModule = module {
 
 現在三個組建都已包含在模組中。外掛程式會在組建階段檢查每個建構函式參數是否都有對應的定義。
 
-## 啟動 Koin {id="let-s-start-koin"}
+## 啟動 Koin {id="lets-start-koin"}
 
 在 `main()` 中使用你的模組啟動 Koin，然後從容器中取得 `UserApplication`：
 

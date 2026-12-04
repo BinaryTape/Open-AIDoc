@@ -71,7 +71,7 @@ dependencies {
 User -> UserRepository -> UserService -> UserViewModel -> MainScreen
 ```
 
-## 编写用户数据 {id="let-s-write-the-user-data"}
+## 编写用户数据 {id="lets-write-the-user-data"}
 
 首先从数据类和默认用户列表开始：
 
@@ -89,7 +89,7 @@ val DEFAULT_USERS = listOf(
 
 这些用户就是仓库所存储的数据。
 
-## 编写仓库 {id="let-s-write-the-repository"}
+## 编写仓库 {id="lets-write-the-repository"}
 
 仓库将用户保留在内存中，并按名称查找用户：
 
@@ -115,7 +115,7 @@ class UserRepositoryImpl : UserRepository {
 
 `UserRepositoryImpl` 没有依赖项，因此 Koin 无需额外信息即可创建它。
 
-## 编写服务 {id="let-s-write-the-service"}
+## 编写服务 {id="lets-write-the-service"}
 
 `UserService` 在创建时加载用户并准备问候语：
 
@@ -148,7 +148,7 @@ class UserServiceImpl(
 
 `UserServiceImpl` 依赖于 `UserRepository`。Koin 会通过构造函数将其传入。
 
-## 编写 ViewModel {id="let-s-write-the-viewmodel"}
+## 编写 ViewModel {id="lets-write-the-viewmodel"}
 
 ViewModel 将名称转换为问候语：
 
@@ -167,7 +167,7 @@ class UserViewModel(
 
 与其他组件一样，它通过其构造函数接收 `UserService`。
 
-## 声明 Koin 模块 {id="let-s-declare-the-koin-module"}
+## 声明 Koin 模块 {id="lets-declare-the-koin-module"}
 
 模块是您声明由 Koin 创建的组件的地方（请参阅 [Core Concepts](/docs/intro/core-concepts)）。将仓库和服务声明为绑定到其接口的单例，并使用 `viewModel` 声明 ViewModel：
 
@@ -186,7 +186,7 @@ val appModule = module {
 
 编译器插件会读取每个构造函数，并在构建时检查每个依赖项是否均已声明。定义类型在 [Definitions](/docs/reference/koin-core/definitions) 中进行了说明。
 
-## 在可组合项中注入 ViewModel {id="let-s-inject-the-viewmodel-in-a-composable"}
+## 在可组合项中注入 ViewModel {id="lets-inject-the-viewmodel-in-a-composable"}
 
 在 `ComponentActivity` 中设置 Compose 内容，并在 `MainScreen` 的默认形参中使用 `koinViewModel()` 获取 ViewModel：
 
@@ -256,7 +256,7 @@ fun MainScreen(
 
 `koinViewModel()` 从 Koin 获取 ViewModel，并将其绑定到最近的 `ViewModelStoreOwner`（在此处为 Activity）。将其作为默认形参，允许您在预览和测试中传入其他实例。其他 Compose API（例如 `koinInject()`）请参阅 [Compose ViewModel](/docs/reference/koin-compose/compose-viewmodel) 和 [Koin for Compose](/docs/reference/koin-compose/compose)。
 
-## 启动 Koin {id="let-s-start-koin"}
+## 启动 Koin {id="lets-start-koin"}
 
 在您的 `Application` 类中启动 Koin，并在 `AndroidManifest.xml` 中注册该类：
 
