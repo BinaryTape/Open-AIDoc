@@ -79,12 +79,12 @@ Kotlin `2.3.20`。
 
 4.2.0に対するパッチリリース: スコープ解決の修正、ABIの復元、および診断機能の向上。
 
-### 新機能
+### 新機能 {id="new-1"}
 
 `koin-core`
 - スコープ解決のエラーメッセージがより明確になりました。
 
-### バグ修正
+### バグ修正 {id="bug-fixes-1"}
 
 `koin-core`
 - #2387の修正: `CoreResolverV2`において、リンクされたスコープでスタックされたパラメータの検索が失われていた問題を修正しました。
@@ -96,7 +96,7 @@ Kotlin `2.3.20`。
 
 Kotlin `2.3.20`。すべてのライブラリバージョンは[libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.2.0/projects/gradle/libs.versions.toml)に記載されています。
 
-### 新機能
+### 新機能 {id="new-2"}
 
 `koin-core`
 - 新しい`CoreResolverV2`: スタックされたパラメータへのアクセス高速化、子スコープおよびViewModelスコープ解決の改善、スコープごとの`ThreadLocal`読み込みの最適化。
@@ -202,7 +202,7 @@ Kotlin 2.4.20のサポートに加え、実際のKMPアプリで発見された2
 
 Kotlin `2.1.21`。
 
-### 新機能
+### 新機能 {id="new-3"}
 
 `koin-compose-viewmodel-navigation`
 - `sharedKoinViewModel`に、Compose Navigation用のオプションパラメータ`navGraphRoute`が追加されました。
@@ -220,7 +220,7 @@ Kotlin `2.1.21`。
 - テスト: Robolectric 4.15.1、Benchmark 0.4.14
 - ビルド: Binary Validator 0.18.1、NMCP 1.1.0
 
-### バグ修正
+### バグ修正 {id="bug-fixes-2"}
 
 `koin-core`
 - 互換性エラーの原因となっていたロガーの制約を元に戻しました。
@@ -233,7 +233,7 @@ Kotlin `2.1.21`。
 
 Kotlin `2.1.20`。
 
-### 新機能
+### 新機能 {id="new-4"}
 
 `koin-core`
 - Koin設定をラップするための`KoinConfiguration` API。
@@ -329,7 +329,7 @@ conf.verify(extraTypes = androidTypes)
 `koin-core-annotations`
 - `@InjectedParam`および`@Provided`により、プロパティをインジェクトされたパラメータまたは動的に提供されるものとしてマークします。現時点では`Verify` APIによって使用されます。
 
-### 実験的機能
+### 実験的機能 {id="experimental-1"}
 
 `koin-core`
 - Wasm: Kotlin 2.1.20のUUID生成を使用します。
@@ -373,7 +373,7 @@ class ComponentBParam(@InjectedParam val a: ComponentA)
 class ComponentBProvided(@Provided val a: ComponentA)
 ```
 
-### 非推奨
+### 非推奨 {id="deprecated-1"}
 
 `koin-android`
 - `ScopeViewModel`は非推奨となりました。`koin-core-viewmodel`の`ScopeViewModel`クラスを使用してください。
@@ -393,7 +393,7 @@ class ComponentBProvided(@Provided val a: ComponentA)
 `koin-ktor`
 - `Application.koin`は非推奨となり、`Application.koinModules`および`Application.koinModule`の使用が推奨されます。
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-1"}
 
 `koin-android`
 - 古い状態対応のViewModel APIが削除されました:
@@ -413,7 +413,7 @@ Kotlin `2.0.21`。
 
 すべてのライブラリバージョンは[libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.0.4/projects/gradle/libs.versions.toml)に記載されています。
 
-### 新機能
+### 新機能 {id="new-5"}
 
 `koin-core`
 - `KoinPlatformTools.generateId()`がKotlinの`kotlin.uuid` APIを使用するようになり、すべてのプラットフォームで実際のUUIDを生成するようになりました。
@@ -431,7 +431,7 @@ Kotlin `2.0.21`。
 - `lazyModule()`
 - `KoinPlatformCoroutinesTools`
 
-### 実験的機能
+### 実験的機能 {id="experimental-2"}
 
 `koin-test`
 - `ParameterTypeInjection`: `Verify` API用の動的パラメータインジェクションを宣言します。
@@ -444,7 +444,7 @@ Kotlin `2.0.21`。
 - `rememberKoinScope`: `@Composable`を使用してKoinスコープをロードおよびアンロードします。
 - `KoinScope`: すべての子コンポーザブルに対してKoinスコープをロードします。
 
-### 非推奨
+### 非推奨 {id="deprecated-2"}
 
 `koin-test`
 - `checkModules` API全体。`Verify` APIへ移行してください。
@@ -465,7 +465,7 @@ Kotlin `2.0.21`。
 - `koin-core`内の共有DSLへの移行に伴い、ViewModel DSLは非推奨となりました。
 - `koinNavViewModel`は非推奨となり、`koinViewModel`の使用が推奨されます。
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-2"}
 
 前回のマイルストーンで非推奨となった以下のAPIが削除されました。`@KoinReflectAPI`が付与されたすべてのAPIも削除されています。
 
@@ -491,7 +491,7 @@ Kotlin `1.9.22`。
 
 すべてのライブラリバージョンは[libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/3.5.6/projects/gradle/libs.versions.toml)に記載されています。
 
-### 新機能
+### 新機能 {id="new-6"}
 
 `koin-core`
 - `KoinContext`に新しい関数が追加されました:
@@ -516,7 +516,7 @@ Kotlin `1.9.22`。
 - Koin Ktorプラグインに新しいモニタリング機能を追加。
 - インスタンスをKtorリクエストにスコープするための`RequestScope`。
 
-### 実験的機能
+### 実験的機能 {id="experimental-3"}
 
 `koin-android`
 - `ViewModelScope`: ViewModelスコープ向けの実験的API。
@@ -524,7 +524,7 @@ Kotlin `1.9.22`。
 `koin-core-coroutines`
 - バックグラウンドでモジュールをロードするための新しいAPI。
 
-### 非推奨
+### 非推奨 {id="deprecated-3"}
 
 `koin-android`
 - `getLazyViewModelForClass()`: 処理が複雑でデフォルトのグローバルコンテキストを呼び出します。ActivityおよびFragment APIを使用してください。
@@ -535,7 +535,7 @@ Kotlin `1.9.22`。
 - `getViewModel()`は非推奨となり、`koinViewModel()`の使用が推奨されます。
 - `rememberKoinInject()`は非推奨となり、`koinInject()`の使用が推奨されます。
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-3"}
 
 `koin-core`
 - `Koin.loadModules(modules: List<Module>, allowOverride: Boolean = true)`が`Koin.loadModules(modules: List<Module>, allowOverride: Boolean = true, createEagerInstances: Boolean = false)`に置き換わりました。
@@ -549,7 +549,7 @@ Kotlin `1.9.22`。
 
 Kotlin `1.8.21`。
 
-### 新機能
+### 新機能 {id="new-7"}
 
 `koin-core`
 - Koin用の拡張エンジンを作成するための`ExtensionManager` API（`ExtensionManager`および`KoinExtension`）。
@@ -577,19 +577,19 @@ Kotlin `1.8.21`。
 - `koinInject`および`rememberKoinInject`。
 - `KoinApplication`。
 
-### 実験的機能
+### 実験的機能 {id="experimental-4"}
 
 `koin-compose`
 - `rememberKoinModules`。
 - `KoinScope`および`rememberKoinScope`。
 
-### 非推奨
+### 非推奨 {id="deprecated-4"}
 
 `koin-compose`
 - 遅延関数を避けるため、`inject()`は非推奨となり`get()`の使用が推奨されます。
 - 遅延関数を避けるため、`viewModel()`は非推奨となり`getViewModel()`の使用が推奨されます。
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-4"}
 
 `koin-android`
 - `LifecycleScopeDelegate`が削除されました。

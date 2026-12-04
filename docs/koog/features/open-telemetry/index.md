@@ -1125,7 +1125,7 @@ services:
 
 Koog 遵循[官方 MCP OpenTelemetry 语义约定](https://github.com/open-telemetry/semantic-conventions/pull/2083)，为 MCP 操作提供全面的 OpenTelemetry 插桩支持。
 
-### 概述
+### 概述 {id="overview_1"}
 
 MCP 遥测支持包括：
 

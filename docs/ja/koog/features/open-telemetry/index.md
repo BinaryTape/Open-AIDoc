@@ -1123,7 +1123,7 @@ Jaeger で使用するためのテレメトリデータをエクスポートす�
 
 Koog は、[MCP 向けの公式 OpenTelemetry セマンティック規約](https://github.com/open-telemetry/semantic-conventions/pull/2083) に準拠した、MCP 操作向けの包括的な OpenTelemetry インストルメンテーションを提供します。
 
-### 概要
+### 概要 {id="overview_1"}
 
 MCP テレメトリサポートには以下が含まれます。
 

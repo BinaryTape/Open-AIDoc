@@ -93,7 +93,7 @@ public annotation class Tool(val customName: String = "")
 `@LLMDescription` 어노테이션은 코드 요소(클래스, 함수, 메서드, 파라미터 등)에 대한 설명 정보를 LLM에 제공합니다.
 이를 통해 LLM이 이러한 요소의 목적과 사용법을 이해하도록 돕습니다.
 
-### 정의
+### 정의 {id="definition_1"}
 
 ```kotlin
 @Target(
@@ -107,13 +107,13 @@ public annotation class LLMDescription(val description: String)
 ```
 <!--- KNIT example-annotation-based-tools-02.txt -->
 
-### 파라미터
+### 파라미터 {id="parameters_1"}
 
 | 이름 | 필수 여부 | 설명 |
 |---------------|----------|------------------------------------------------|
 | `description` | 예 | 어노테이션이 지정된 요소를 설명하는 문자열입니다. |
 
-### 사용법
+### 사용법 {id="usage_1"}
 
 `@LLMDescription` 어노테이션은 다양한 수준에서 적용할 수 있습니다. 예를 들면 다음과 같습니다.
 

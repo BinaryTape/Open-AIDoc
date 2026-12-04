@@ -20,16 +20,16 @@
 ## [2.4.1] - 2026-10-06 {id="241-2026-10-06"}
 [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
 
-### 新增
+### 新增 {id="added_1"}
 
 - [Documentation] 新增 Android SQLite 交易相關文件 (#6381 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_1"}
 
 - [Gradle Plugin] 在整個程式碼產生任務期間將解析後的 `.sq` 檔案保留在記憶體中，使其在垃圾收集後不會被再次解析。這可以加快大型專案中的程式碼產生速度 (#6374 由 @C2H6O 貢獻)
 - [IntelliJ Plugin] 崩潰報告現在會回報給 JetBrains Marketplace，而不是自訂的 Bugsnag 執行個體 (#6376 由 @JakeWharton 貢獻)
 
-### 修正
+### 修正 {id="fixed_1"}
 
 - [IntelliJ Plugin] 透過更改 IntelliJ API 的使用方式來修正外掛程式發布違規問題 (#6366 #6368 由 @griffio 貢獻)
 - [Intellij Plugin] 透過攔截未處理的錯誤來改善輸入時的穩定性。(#6355 由 @griffio 貢獻)
@@ -37,7 +37,7 @@
 ## [2.4.0] - 2026-09-17 {id="240-2026-09-17"}
 [2.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0
 
-### 新增
+### 新增 {id="added_2"}
 - [Native Driver] 在 `inMemoryDriver` 中新增 `extendedConfig` 參數 (#5539 由 @GuilhE 貢獻)
 - [PostgreSQL Dialect] 為隱式定義的系統資料欄 (System Columns) 新增查詢支援 (#5834 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 新增基礎 Array 常值支援 (#5997 由 @griffio 貢獻)
@@ -52,14 +52,14 @@
 - [SQLite Dialect] 新增 SQLite 3.39 對 RIGHT JOIN 和 FULL JOIN 的支援 (#6273 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 在觸發器函式中新增對 `RAISE` 陳述式和 `FOUND` 變數的支援 (#6297 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_2"}
 - [PostgreSQL Dialect] 將 arrayIntermediateType 的可見性更改為 public (#5835 由 @griffio 貢獻)
 - [Gradle Plugin] 實作更嚴格的 MigrationFile 版本控制 (#5730 由 @madisp 貢獻)
 - [Gradle Plugin] 將最低支援的 Gradle 版本提升至 8.2.1 (#6217 由 @maxsav 貢獻)
 - [Gradle Plugin] 支援 Gradle 隔離專案 (isolated projects) (#6217 由 @maxsav 貢獻)
 - [IntelliJ Plugin] 最低版本需求為 2023.3 / Android Studio Jellyfish
 
-### 修正
+### 修正 {id="fixed_2"}
 - [Gradle Plugin] 在 JDK 24+ 上抑制編譯器 worker 發出的 `sun.misc.Unsafe` 棄用警告 (#6321)
 - [Compiler] 抑制產生的程式碼中額外的 Kotlin 警告 (#6208 由 @eyupcanakman 貢獻)
 - [Compiler] 非分組聚合結果集中的其他資料欄一律為可 null (nullable)
@@ -89,7 +89,7 @@
 ## [2.4.0-rc2] - 2026-09-14 {id="240-rc2-2026-09-14"}
 [2.4.0-rc2]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc2
 
-### 修正
+### 修正 {id="fixed_3"}
 
 - [PostgreSQL Dialect] 修正 `string_agg` 函式為可 null (#6340 由 @griffio 貢獻)
 - [SQLite Dialect] 修正使用 `GROUP BY` 的 SQLite 3.44 聚合函式問題 (#6343 由 @griffio 貢獻)
@@ -98,7 +98,7 @@
 ## [2.4.0-rc1] - 2026-09-01 {id="240-rc1-2026-09-01"}
 [2.4.0-rc1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc1
 
-### 新增
+### 新增 {id="added_3"}
 - [Native Driver] 在 `inMemoryDriver` 中新增 `extendedConfig` 參數 (#5539 由 @GuilhE 貢獻)
 - [PostgreSQL Dialect] 為隱式定義的系統資料欄 (System Columns) 新增查詢支援 (#5834 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 新增基礎 Array 常值支援 (#5997 由 @griffio 貢獻)
@@ -113,14 +113,14 @@
 - [SQLite Dialect] 新增 SQLite 3.39 對 RIGHT JOIN 和 FULL JOIN 的支援 (#6273 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 在觸發器函式中新增對 `RAISE` 陳述式和 `FOUND` 變數的支援 (#6297 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_3"}
 - [PostgreSQL Dialect] 將 arrayIntermediateType 的可見性更改為 public (#5835 由 @griffio 貢獻)
 - [Gradle Plugin] 實作更嚴格的 MigrationFile 版本控制 (#5730 由 @madisp 貢獻)
 - [Gradle Plugin] 將最低支援的 Gradle 版本提升至 8.2.1 (#6217 由 @maxsav 貢獻)
 - [Gradle Plugin] 支援 Gradle 隔離專案 (isolated projects) (#6217 由 @maxsav 貢獻)
 - [IntelliJ Plugin] 最低版本需求為 2023.3 / Android Studio Jellyfish
 
-### 修正
+### 修正 {id="fixed_4"}
 - [Gradle Plugin] 在 JDK 24+ 上抑制編譯器 worker 發出的 `sun.misc.Unsafe` 棄用警告 (#6321)
 - [Compiler] 抑制產生的程式碼中額外的 Kotlin 警告 (#6208 由 @eyupcanakman 貢獻)
 - [Compiler] 非分組聚合結果集中的其他資料欄一律為可 null
@@ -147,7 +147,7 @@
 ## [2.3.2] - 2026-03-16 {id="232-2026-03-16"}
 [2.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.2
 
-### 新增
+### 新增 {id="added_4"}
 - [PostgreSQL Dialect] 改進對 ALTER TABLE ALTER TYPE USING 運算式的支援 (#6116 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 新增對 DROP COLUMN IF EXISTS 的支援 (#6112 由 @griffio 貢獻)
 - [Gradle Plugin] 新增 expandSelectStar 旗標以關閉 Select 萬用字元展開 (#5813 由 @griffio 貢獻)
@@ -163,14 +163,14 @@
 - [PostgreSQL Dialect] 支援 PostgreSql CREATE TABLE 儲存參數 (#6148 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 修正 PostgreSql unique 資料表條件約束可 null 的結果資料欄問題 (#6167 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_4"}
 - [Compiler] 將編譯器輸出型別從 java.lang.Void 改為 kotlin.Nothing (#6099 由 @griffio 貢獻)
 - [Compiler] 允許套件名稱中使用底線。以往底線會被清理掉，導致非預期的行為 (#6027 由 @BierDav 貢獻)
 - [Paging Extension] 切換至 AndroidX Paging (#5910 由 @jeffdgr8 貢獻)
 - [Android Driver] 將 Android minSdk 提升至 23 (#6141)
 - [Paging Extension] 升級至 paging 3.4.1，並移除 X64 Apple 目標 (#6166)
 
-### 修正
+### 修正 {id="fixed_5"}
 - [IntelliJ Plugin] 修正 VFS 重新整理事件期間在 EDT 上封鎖檔案型別偵測所導致的 IDE 凍結問題。
 - [SQLite Dialect] 修正使用 Json 路徑運算子時的 Sqlite 3.38 編譯錯誤 (#6070 由 @griffio 貢獻)
 - [SQLite Dialect] 當使用自訂資料欄型別時，group_concat 函式使用 String 型別 (#6082 由 @griffio 貢獻)
@@ -191,7 +191,7 @@
 ## [2.2.1] - 2025-11-13 {id="221-2025-11-13"}
 [2.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.1
 
-### 新增
+### 新增 {id="added_5"}
 - [PostgreSQL Dialect] 修正 Postgres numeric/integer/biginteger 型別對應 (#5994 由 @griffio 貢獻)
 - [Compiler] 改進編譯器錯誤訊息，在需要 CAST 時包含原始程式檔位置 (#5979 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 新增對 Postgres JSON 運算子路徑擷取的支援 (#5971 由 @griffio 貢獻)
@@ -206,11 +206,11 @@
 - [PostgreSql Dialect] 新增對 TSQUERY 資料型別的支援 (#5779 由 @griffio 貢獻)
 - [Gradle Plugin] 新增模組時支援版本目錄 (version catalogs) (#5755 由 @DRSchlaubi 貢獻)
 
-### 變更
+### 變更 {id="changed_5"}
 - 開發中的快照 (snapshots) 現在發布至 Central Portal Snapshots 存儲庫：https://central.sonatype.com/repository/maven-snapshots/。
 - [Compiler] 使用建構函式參照簡化預設產生的查詢 (#5814 由 @jonapoul 貢獻)
 
-### 修正
+### 修正 {id="fixed_6"}
 - [Compiler] 修正使用包含通用資料表運算式的檢視表 (View) 時的堆疊溢位問題 (#5928 由 @griffio 貢獻)
 - [Gradle Plugin] 修正開啟 SqlDelight 工具視窗新增「New Connection」時的崩潰問題 (#5906 由 @griffio 貢獻)
 - [IntelliJ Plugin] 避免 copy-to-sqlite 邊欄操作中與執行緒相關的崩潰 (#5901 由 @griffio 貢獻)
@@ -230,7 +230,7 @@
 ## [2.1.0] - 2025-05-16 {id="210-2025-05-16"}
 [2.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.1.0
 
-### 新增
+### 新增 {id="added_6"}
 - [WASM Driver] 為 Web Worker 驅動程式新增 wasmJs 支援 (#5534 由 @IlyaGulya 貢獻)
 - [PostgreSQL Dialect] 支援 PostgreSql 將 Array 展開 (UnNest) 為列 (#5673 由 @griffio 貢獻)
 - [PostgreSQL Dialect] PostgreSql TSRANGE/TSTZRANGE 支援 (#5297 由 @griffio 貢獻)
@@ -250,13 +250,13 @@
 - [MySQL Dialect] 支援 MySql 方言的 RENAME INDEX (#5212 由 @orenkislev-faire 貢獻)
 - [JSON Extension] 為 JSON 資料表函式新增別名 (#5372 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_6"}
 - [Compiler] 產生的查詢檔案會為簡易變更操作回傳影響列數 (#4578 由 @MariusVolkhart 貢獻)
 - [Native Driver] 更新 NativeSqlDatabase.kt 以變更 DELETE、INSERT 和 UPDATE 陳述式的唯讀旗標 (#5680 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 將 PgInterval 更改為 String (#5403 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 支援使用 SqlDelight 模組實作 PostgreSql 擴充功能 (#5677 由 @griffio 貢獻)
 
-### 修正
+### 修正 {id="fixed_7"}
 - [Compiler] 修正：執行具有結果的群組陳述式時通知查詢 (#5006 由 @vitorhugods 貢獻)
 - [Compiler] 修正 SqlDelightModule 型別解析器 (#5625 由 @griffio 貢獻)
 - [Compiler] 修正 5501 插入物件逸出資料欄 (#5503 由 @griffio 貢獻)
@@ -289,7 +289,7 @@
 ## [2.0.2] - 2024-04-05 {id="202-2024-04-05"}
 [2.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.2
 
-### 新增
+### 新增 {id="added_7"}
 - [PostgreSQL Dialect] 新增 PostgreSQL STRING_AGG 函式 (#4950 由 @anddani 貢獻)
 - [PostgreSQL Dialect] 在 pg 方言中新增 SET 陳述式 (#4927 由 @de-luca 貢獻)
 - [PostgreSQL Dialect] 新增 PostgreSql alter column 序列參數 (#4916 由 @griffio 貢獻)
@@ -298,7 +298,7 @@
 - [PostgreSQL Dialect] 新增 Postgres 正規表示式函式定義 (#5025 由 @MariusVolkhart 貢獻)
 - [PostgreSQL Dialect] 新增 GIN 語法 (#5027 由 @griffio 貢獻)
 
-### 變更
+### 變更 {id="changed_7"}
 - [IDE Plugin] 最低版本需求為 2023.1 / Android Studio Iguana
 - [Compiler] 允許在 encapsulatingType 中覆寫型別可 null 性 (#4882 由 @eygraber 貢獻)
 - [Compiler] 內嵌 SELECT * 的資料欄名稱
@@ -306,7 +306,7 @@
 - [Android Runtime] 將 Android minSDK 提升至 21 (#5094 由 @hfhbd 貢獻)
 - [Drivers] 為方言編寫者公開更多 JDBC/R2DBC 陳述式方法 (#5098 由 @hfhbd 貢獻)
 
-### 修正
+### 修正 {id="fixed_8"}
 - [PostgreSQL Dialect] 修正 postgresql alter table alter column (#4868 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 修正 4448 資料表模型缺少匯入的問題 (#4885 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 修正 4932 postgresql 預設條件約束函式 (#4934 由 @griffio 貢獻)
@@ -329,7 +329,7 @@
 ## [2.0.1] - 2023-12-01 {id="201-2023-12-01"}
 [2.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.1
 
-### 新增
+### 新增 {id="added_8"}
 - [Compiler] 在進行 SELECT 時支援多欄運算式 (multi-column-expr) (#4453 由 @Adriel-M 貢獻)
 - [PostgreSQL Dialect] 新增對 PostgreSQL CREATE INDEX CONCURRENTLY 的支援 (#4531 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 允許 PostgreSQL CTE 輔助陳述式互相參照 (#4493 由 @griffio 貢獻)
@@ -347,7 +347,7 @@
 - [Android Driver] 在 AndroidSqliteDriver 中新增 windowSizeBytes 參數 (#4804 由 @BoD 貢獻)
 - [Paging3 Extension] 功能：為 OffsetQueryPagingSource 新增 initialOffset (#4802 由 @MohamadJaara 貢獻)
 
-### 變更
+### 變更 {id="changed_8"}
 - [Compiler] 在適當情況下優先使用 Kotlin 型別 (#4517 由 @eygraber 貢獻)
 - [Compiler] 進行值型別插入時一律包含資料欄名稱 (#4864)
 - [PostgreSQL Dialect] 移除 PostgreSQL 方言的實驗性狀態 (#4443 由 @hfhbd 貢獻)
@@ -357,7 +357,7 @@
 ### 移除 {id="removed"}
 - [SQLite Javascript Driver] 移除 sqljs-driver (#4613, #4670 由 @dellisd 貢獻)
 
-### 修正
+### 修正 {id="fixed_9"}
 - [Compiler] 修正帶有回傳值且無參數之群組陳述式的編譯問題 (#4699 由 @griffio 貢獻)
 - [Compiler] 使用 SqlBinaryExpr 繫結引數 (#4604 由 @griffio 貢獻)
 - [IDE Plugin] 若有設定則使用 IDEA 專案 JDK (#4689 由 @griffio 貢獻)
@@ -379,17 +379,17 @@
 ## [2.0.0] - 2023-07-26 {id="200-2023-07-26"}
 [2.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0
 
-### 新增
+### 新增 {id="added_9"}
 - [MySQL Dialect] MySQL：在 IF 運算式中支援 timestamp/bigint (#4329 由 @shellderp 貢獻)
 - [MySQL Dialect] MySQL：新增 now (#4431 由 @hfhbd 貢獻)
 - [Web Driver] 啟用 NPM 套件發布 (#4364)
 - [IDE Plugin] 允許使用者在 Gradle 工具連線失敗時顯示堆疊追蹤 (#4383)
 
-### 變更
+### 變更 {id="changed_9"}
 - [Sqlite Driver] 簡化 JdbcSqliteDriver 的 schema 遷移使用方式 (#3737 由 @morki 貢獻)
 - [R2DBC Driver] 真正的非同步 R2DBC 游標 (#4387 由 @hfhbd 貢獻)
 
-### 修正
+### 修正 {id="fixed_10"}
 - [IDE Plugin] 在需要之前不要具現化資料庫專案服務 (#4382)
 - [IDE Plugin] 處理尋找用法期間的處理程序取消 (#4340)
 - [IDE Plugin] 修正 IDE 產生非同步程式碼的問題 (#4406)
@@ -403,7 +403,7 @@
 ## [2.0.0-rc02] - 2023-06-27 {id="200-rc02-2023-06-27"}
 [2.0.0-rc02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc02
 
-### 新增
+### 新增 {id="added_10"}
 - [MySQL Dialect] 支援小寫日期型別以及日期型別上的 min 與 max (#4243 由 @shellderp 貢獻)
 - [MySQL Dialect] 為二元運算式和 sum 支援 MySQL 型別 (#4254 由 @shellderp 貢獻)
 - [MySQL Dialect] 支援不帶顯示寬度的無正負號整數 (#4306 由 @shellderp 貢獻)
@@ -413,20 +413,20 @@
 - [Runtime] 為 runtime 新增 linuxArm64、androidNative 與 watchosDeviceArm 目標 (#4258 由 @hfhbd 貢獻)
 - [Paging Extension] 為分頁擴充套件新增 linux 與 mingw x64 目標 (#4280 由 @chippman 貢獻)
 
-### 變更
+### 變更 {id="changed_10"}
 - [Gradle Plugin] 為 Android API 34 新增自動方言支援 (#4251)
 - [Paging Extension] 在 QueryPagingSource 中新增對 SuspendingTransacter 的支援 (#4292 由 @daio 貢獻)
 - [Runtime] 改進 addListener API (#4244 由 @hfhbd 貢獻)
 - [Runtime] 使用 Long 作為遷移版本 (#4297 由 @hfhbd 貢獻)
 
-### 修正
+### 修正 {id="fixed_11"}
 - [Gradle Plugin] 為產生的原始碼使用穩定的輸出路徑 (#4269 由 @joshfriend 貢獻)
 - [Gradle Plugin] Gradle 微調 (#4222 由 @3flex 貢獻)
 
 ## [2.0.0-rc01] - 2023-05-29 {id="200-rc01-2023-05-29"}
 [2.0.0-rc01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc01
 
-### 新增
+### 新增 {id="added_11"}
 - [Paging] 為分頁擴充套件新增 JS 瀏覽器目標 (#3843 由 @sproctor 貢獻)
 - [Paging] 為 androidx-paging3 擴充套件新增 iosSimulatorArm64 目標 (#4117)
 - [PostgreSQL Dialect] 新增對 gen_random_uuid() 的支援與測試 (#3855 由 @davidwheeler123 貢獻)
@@ -445,7 +445,7 @@
 - [IDE Plugin] 針對 DELETE 或 UPDATE 中遺失 WHERE 發出警告 (#4058 由 @aperfilyev 貢獻)
 - [Gradle Plugin] 啟用型別安全的專案存取器 (typesafe project accessors) (#4005 由 @hfhbd 貢獻)
 
-### 變更
+### 變更 {id="changed_11"}
 - [Gradle Plugin] 允許透過 ServiceLoader 機制為 VerifyMigrationTask 註冊 DriverInitializer (#3986 由 @C2H6O 貢獻)
 - [Gradle Plugin] 建立明確的編譯器環境 (#4079 由 @hfhbd 貢獻)
 - [JS Driver] 將 Web Worker 驅動程式拆分為獨立的構件
@@ -456,7 +456,7 @@
 - [Runtime] 移除已棄用的目標 (#4149 由 @hfhbd 貢獻)
 - [Runtime] 移除對舊記憶體模型 (MM) 的支援 (#4148 由 @hfhbd 貢獻)
 
-### 修正
+### 修正 {id="fixed_12"}
 - [R2DBC Driver] R2DBC：等待關閉驅動程式 (#4139 由 @hfhbd 貢獻)
 - [Compiler] 在 database create(SqlDriver) 中包含遷移的 PRAGMA (#3845 由 @MariusVolkhart 貢獻)
 - [Compiler] 修正 RETURNING 子句的程式碼產生 (#3872 由 @MariusVolkhart 貢獻)
@@ -478,20 +478,20 @@
 ## [2.0.0-alpha05] - 2023-01-20 {id="200-alpha05-2023-01-20"}
 [2.0.0-alpha05]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha05
 
-### 新增
+### 新增 {id="added_12"}
 - [Paging] 多平台分頁擴充套件 (由 @jeffdgr8 貢獻)
 - [Runtime] 為 Listener 介面新增 fun 修飾詞。
 - [SQLite Dialect] 新增 SQLite 3.33 支援 (UPDATE FROM) (由 @eygraber 貢獻)
 - [PostgreSQL Dialect] 在 PostgreSQL 中支援 UPDATE FROM (由 @eygraber 貢獻)
 
-### 變更
+### 變更 {id="changed_12"}
 - [RDBC Driver] 公開連線 (由 @hfhbd 貢獻)
 - [Runtime] 將遷移回呼函式移入主要 `migrate` 函式中
 - [Gradle Plugin] 對下游專案隱藏 Configurations
 - [Gradle Plugin] 僅遮蔽 (shade) IntelliJ (由 @hfhbd 貢獻)
 - [Gradle Plugin] 支援 Kotlin 1.8.0-Beta 並新增多版本 Kotlin 測試 (由 @hfhbd 貢獻)
 
-### 修正
+### 修正 {id="fixed_13"}
 - [RDBC Driver] 改用 javaObjectType (由 @hfhbd 貢獻)
 - [RDBC Driver] 修正 bindStatement 中的基底 null 值 (由 @hfhbd 貢獻)
 - [RDBC Driver] 支援 R2DBC 1.0 (由 @hfhbd 貢獻)
@@ -521,7 +521,7 @@
 - 協同程式擴充套件現在必須傳入調度器 (dispatcher)，不再提供預設值。
 - 方言與驅動程式類別現在為 final，請改用委派 (delegation)。
 
-### 新增
+### 新增 {id="added_13"}
 - [HSQL Dialect] Hsql：在 Insert 中支援對產生的資料欄使用 DEFAULT (#3372 由 @hfhbd 貢獻)
 - [PostgreSQL Dialect] PostgreSQL：在 INSERT 中支援對產生的資料欄使用 DEFAULT (#3373 由 @hfhbd 貢獻)
 - [PostgreSQL Dialect] 在 PostgreSQL 中新增 NOW() (#3403 由 @hfhbd 貢獻)
@@ -530,13 +530,13 @@
 - [Gradle Plugin] 為方言新增更好的版本目錄支援 (#3435)
 - [Native Driver] 新增掛鉤至 NativeSqliteDriver 的 DatabaseConfiguration 建立流程的回呼函式 (#3512 由 @svenjacobs 貢獻)
 
-### 變更
+### 變更 {id="changed_13"}
 - [Paging] 為以 KeyedQueryPagingSource 為基礎的 QueryPagingSource 函式新增預設調度器 (#3385)
 - [Paging] 使 OffsetQueryPagingSource 僅能與 Int 搭配使用 (#3386)
 - [Async Runtime] 將 await* 移至上層類別 ExecutableQuery (#3524 由 @hfhbd 貢獻)
 - [Coroutines Extensions] 移除 Flow 擴充套件的預設參數 (#3489)
 
-### 修正
+### 修正 {id="fixed_14"}
 - [Gradle Plugin] 更新至 Kotlin 1.7.20 (#3542 由 @zacsweers 貢獻)
 - [R2DBC Driver] 採用不一定會傳送數值的 R2DBC 變更 (#3525 由 @hfhbd 貢獻)
 - [HSQL Dialect] 修正使用 Hsql 時失敗的 SQLite VerifyMigrationTask (#3380 由 @hfhbd 貢獻)
@@ -565,7 +565,7 @@
 ## [2.0.0-alpha03] - 2022-06-17 {id="200-alpha03-2022-06-17"}
 [2.0.0-alpha03]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha03
 
-### 重大變更 (Breaking Changes)
+### 重大變更 (Breaking Changes) {id="breaking-changes_1"}
 
 - 方言現在如同實際的 Gradle 相依性一樣被參照。
 ```groovy
@@ -579,7 +579,7 @@ sqldelight {
 - `Schema` 型別不再是 `SqlDriver` 的子型別。
 - `PreparedStatement` API 現在使用以 0 為基準的索引進行呼叫。
 
-### 新增
+### 新增 {id="added_14"}
 - [IDE Plugin] 新增對執行中資料庫執行 SQLite、MySQL 與 PostgreSQL 指令的支援 (#2718 由 @aperfilyev 貢獻)
 - [IDE Plugin] 新增對 Android Studio DB Inspector 的支援 (#3107 由 @aperfilyev 貢獻)
 - [Runtime] 新增對非同步驅動程式的支援 (#3168 由 @dellisd 貢獻)
@@ -593,7 +593,7 @@ sqldelight {
 - [PostgreSQL Dialect] 新增 date_trunc (#3295 由 @hfhbd 貢獻)
 - [JSON Extensions] 支援 JSON 資料表函式 (#3090)
 
-### 變更
+### 變更 {id="changed_14"}
 - [Runtime] 移除不帶驅動程式的 AfterVersion 型別 (#3091)
 - [Runtime] 將 Schema 型別移至最上層
 - [Runtime] 開放方言與解析器以支援第三方實作 (#3232 由 @hfhbd 貢獻)
@@ -603,7 +603,7 @@ sqldelight {
 - [Gradle Plugin] 讓方言成為正確的 Gradle 相依性而非字串 (#3085)
 - [Gradle Plugin] Gradle 驗證任務：遺失資料庫檔案時拋出例外。(#3126 由 @vanniktech 貢獻)
 
-### 修正
+### 修正 {id="fixed_15"}
 - [Gradle Plugin] Gradle 外掛程式的小幅清理與微調 (#3171 由 @3flex 貢獻)
 - [Gradle Plugin] 產生目錄不要使用 AGP 字串
 - [Gradle Plugin] 使用 AGP namespace 屬性 (#3220)
@@ -632,11 +632,11 @@ sqldelight {
 ## [2.0.0-alpha02] - 2022-04-13 {id="200-alpha02-2022-04-13"}
 [2.0.0-alpha02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha02
 
-### 重大變更 (Breaking Changes)
+### 重大變更 (Breaking Changes) {id="breaking-changes_2"}
 
 - 你需要將所有出現的 `app.cash.sqldelight.runtime.rx` 替換為 `app.cash.sqldelight.rx2`
 
-### 新增
+### 新增 {id="added_15"}
 - [Compiler] 支援在群組陳述式的結尾回傳
 - [Compiler] 透過方言模組支援編譯器擴充套件，並新增 SQLite JSON 擴充功能 (#1379, #2087)
 - [Compiler] 支援回傳數值的 PRAGMA 陳述式 (#1106)
@@ -668,7 +668,7 @@ sqldelight {
 - [SQLite] 支援 GENERATED 子句
 - [SQLite] 新增對 Sqlite 3.38 方言的支援 (由 @eygraber 貢獻)
 
-### 變更
+### 變更 {id="changed_15"}
 - [Compiler] 稍微整理產生的程式碼
 - [Compiler] 禁止在群組陳述式中使用資料表參數 (#1822)
 - [Compiler] 將群組查詢置於交易中 (#2785)
@@ -678,7 +678,7 @@ sqldelight {
 - [PostgreSQL] 禁止 PG 使用雙引號
 - [MySQL] 在 MySQL 中使用 == 時報錯 (#2673)
 
-### 修正
+### 修正 {id="fixed_16"}
 - [Compiler] 來自不同資料表的相同配接器型別在 2.0 alpha 中導致編譯錯誤
 - [Compiler] 編譯 upsert 陳述式時的問題 (#2791)
 - [Compiler] 若存在多個相符項目，查詢結果應使用 select 中的資料表 (#1874, #2313)
@@ -702,7 +702,7 @@ sqldelight {
 
 這是 2.0 的第一個 Alpha 發布版本，並包含一些重大變更。我們預計後續還會有更多 ABI 重大變更，因此請勿發布任何依賴此版本的程式庫（應用程式使用則無妨）。
 
-### 重大變更 (Breaking Changes)
+### 重大變更 (Breaking Changes) {id="breaking-changes_3"}
 
 - 首先，你必須將所有出現的 `com.squareup.sqldelight` 替換為 `app.cash.sqldelight`
 - 其次，你必須將所有出現的 `app.cash.sqldelight.android` 替換為 `app.cash.sqldelight.driver.android`
@@ -724,7 +724,7 @@ sqldelight {
 
 - 基本型別 (Primitive types) 現在必須明確匯入（例如 `INTEGER AS Boolean` 必須 `import kotlin.Boolean`），某些先前支援的型別現在需要配接器。大多數轉換的基底配接器可在 `app.cash.sqldelight:primitive-adapters:2.0.0-alpha01` 中找到（例如用於 `Integer AS kotlin.Int` 的 `IntColumnAdapter`）。
 
-### 新增
+### 新增 {id="added_16"}
 - [IDE Plugin] 基礎建議遷移 (由 @aperfilyev 貢獻)
 - [IDE Plugin] 新增匯入提示操作 (by @aperfilyev)
 - [IDE Plugin] 新增 Kotlin 類別補全 (by @aperfilyev)
@@ -739,7 +739,7 @@ sqldelight {
 - [HSQL] 新增對 HSQL 具名參數的支援 (由 @MariusVolkhart 貢獻)
 - [HSQL] 自訂 HSQL insert 查詢 (由 @MariusVolkhart 貢獻)
 
-### 變更
+### 變更 {id="changed_16"}
 - [全部] 套件名稱已從 com.squareup.sqldelight 變更為 app.cash.sqldelight。
 - [Runtime] 將方言移至各自獨立的 Gradle 模組
 - [Runtime] 切換至由驅動程式實作的查詢通知。
@@ -751,7 +751,7 @@ sqldelight {
 - [IDE Plugin] 在 SQLDelight 同步時新增編輯器橫幅 (#2511)
 - [IDE Plugin] 最低支援的 IntelliJ 版本為 2021.1
 
-### 修正
+### 修正 {id="fixed_17"}
 - [Runtime] 扁平化接聽程式清單以減少記憶體配置與指標追蹤。(由 @andersio 貢獻)
 - [IDE Plugin] 修正錯誤訊息以允許跳轉至錯誤處 (由 @hfhbd 貢獻)
 - [IDE Plugin] 新增遺漏的檢查描述 (#2768 由 @aperfilyev 貢獻)
@@ -780,16 +780,16 @@ sqldelight {
 ## [1.5.3] - 2021-11-23 {id="153-2021-11-23"}
 [1.5.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.3
 
-### 新增
+### 新增 {id="added_17"}
 - [JDBC Driver] 開放 JdbcDriver 以供第三方驅動程式實作 (#2672 由 @hfhbd 貢獻)
 - [MySQL Dialect] 新增時間遞增遺漏的函式 (#2671 由 @sdoward 貢獻)
 - [Coroutines Extension] 為 coroutines-extensions 新增 M1 目標 (由 @PhilipDukhov 貢獻)
 
-### 變更
+### 變更 {id="changed_17"}
 - [Paging3 Extension] 將 sqldelight-android-paging3 作為 JAR 而非 AAR 發布 (#2634 由 @julioromano 貢獻)
 - 同時為軟關鍵字的屬性名稱現在將加上底線後綴。例如 `value` 將公開為 `value_`
 
-### 修正
+### 修正 {id="fixed_18"}
 - [Compiler] 不要為重複的陣列參數擷取變數 (由 @aperfilyev 貢獻)
 - [Gradle Plugin] 新增 kotlin.mpp.enableCompatibilityMetadataVariant。(#2628 由 @martinbonnin 貢獻)
 - [IDE Plugin] 尋找用法處理程序需要讀取操作 (read action)
@@ -797,7 +797,7 @@ sqldelight {
 ## [1.5.2] - 2021-10-12 {id="152-2021-10-12"}
 [1.5.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.2
 
-### 新增
+### 新增 {id="added_18"}
 - [Gradle Plugin] HMPP 支援 (#2548 由 @martinbonnin 貢獻)
 - [IDE Plugin] 新增 NULL 比較檢查 (由 @aperfilyev 貢獻)
 - [IDE Plugin] 新增檢查抑制器 (by @aperfilyev)
@@ -812,13 +812,13 @@ sqldelight {
 - [PostgreSQL Dialect] 新增 PostgreSQL GENERATED 資料欄語法
 - [Runtime] 為 AfterVersion 提供 SqlDriver 作為參數 (#2534, 2614 由 @ahmedre 貢獻)
 
-### 變更
+### 變更 {id="changed_18"}
 - [Gradle Plugin] 明確要求 Gradle 7.0 (#2572 由 @martinbonnin 貢獻)
 - [Gradle Plugin] 使 VerifyMigrationTask 支援 Gradle 的最新狀態檢查 (up-to-date checks) (#2533 由 @3flex 貢獻)
 - [IDE Plugin] 當可 null 型別與非可 null 型別進行 join 時，不要發出「Join compares two columns of different types」警告 (#2550 由 @pchmielowski 貢獻)
 - [IDE Plugin] 釐清資料欄型別中小寫 'as' 的錯誤訊息 (由 @aperfilyev 貢獻)
 
-### 修正
+### 修正 {id="fixed_19"}
 - [IDE Plugin] 若專案已處置，不要在新的方言下重新解析 (#2609)
 - [IDE Plugin] 若關聯的虛擬檔案為 null，則模組為 null (#2607)
 - [IDE Plugin] 避免在未使用的查詢檢查期間崩潰 (#2610)
@@ -845,7 +845,7 @@ sqldelight {
 ## [1.5.1] - 2021-07-16 {id="151-2021-07-16"}
 [1.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.1
 
-### 新增
+### 新增 {id="added_19"}
 - [PostgreSQL Dialect] PostgreSQL JSONB 與 ON Conflict Do Nothing (由 @satook 貢獻)
 - [PostgreSQL Dialect] 新增對 PostgreSQL ON CONFLICT (column, ...) DO UPDATE 的支援 (由 @satook 貢獻)
 - [MySQL Dialect] 支援 MySQL 產生的資料欄 (由 @JGulbronson 貢獻)
@@ -863,12 +863,12 @@ sqldelight {
 - [IDE Plugin] 限定資料欄名稱意圖操作 (由 @aperfilyev 貢獻)
 - [IDE Plugin] Kotlin 屬性的前往宣告 (by @aperfilyev)
 
-### 變更
+### 變更 {id="changed_19"}
 - [Native Driver] 盡可能避免凍結 (freezing) 和可共享資料結構，以改進原生交易效能 (由 @andersio 貢獻)
 - [Paging 3] 將 Paging3 版本提升至 3.0.0 穩定版
 - [JS Driver] 將 sql.js 升級至 1.5.0
 
-### 修正
+### 修正 {id="fixed_20"}
 - [JDBC SQLite Driver] 清除 ThreadLocal 之前先在連線上呼叫 close() (#2444 由 @hannesstruss 貢獻)
 - [RX extensions] 修正訂閱/處置競爭洩漏問題 (#2403 由 @pyricau 貢獻)
 - [Coroutines extension] 確保在發出通知之前已註冊查詢接聽程式
@@ -884,7 +884,7 @@ sqldelight {
 ## [1.5.0] - 2021-04-23 {id="150-2021-04-23"}
 [1.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.0
 
-### 新增
+### 新增 {id="added_20"}
 - [SQLite Javascript Driver] 啟用 sqljs-driver 發布 (#1667 由 @dellisd 貢獻)
 - [Paging3 Extension] 適用於 Android Paging 3 程式庫的擴充套件 (#1786 由 @kevincianfarini 貢獻)
 - [MySQL Dialect] 新增對 MySQL ON DUPLICATE KEY UPDATE 衝突解決的支援。(由 @rharter 貢獻)
@@ -899,7 +899,7 @@ sqldelight {
 - [IDE Plugin] 內嵌參數提示 (由 @aperfilyev 貢獻)
 - [Runtime] 在 runtime 中包含一個用於執行帶有回呼函式之遷移的 API (#1844)
 
-### 變更
+### 變更 {id="changed_20"}
 - [Compiler] 智慧型轉換 "IS NOT NULL" 查詢 (#867)
 - [Compiler] 防範會在執行階段失敗的關鍵字 (#1471, #1629)
 - [Gradle Plugin] 將 Gradle 外掛程式大小從 60mb 減少至 13mb。
@@ -907,7 +907,7 @@ sqldelight {
 - [Gradle Plugin] 根據 minsdk 挑選最低 SQLite 版本 (#1684)
 - [Native Driver] 原生驅動程式連線池與效能更新
 
-### 修正
+### 修正 {id="fixed_21"}
 - [Compiler] Lambda 前的 NBSP (由 @oldergod 貢獻)
 - [Compiler] 修正產生的 bind* 與 cursor.get* 陳述式中不相容的型別問題
 - [Compiler] SQL 子句應保留配接後的型別 (#2067)
@@ -950,16 +950,16 @@ sqldelight {
 ## [1.4.4] - 2020-10-08 {id="144-2020-10-08"}
 [1.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.4
 
-### 新增
+### 新增 {id="added_21"}
 - [PostgreSQL Dialect] 在 WITH 中支援資料修改陳述式
 - [PostgreSQL Dialect] 支援 substring 函式
 - [Gradle Plugin] 新增 verifyMigrations 旗標，用於在 SQLDelight 編譯期間驗證遷移 (#1872)
 
-### 變更
+### 變更 {id="changed_21"}
 - [Compiler] 在非 SQLite 方言中將 SQLite 特定函式標記為未知
 - [Gradle Plugin] 套用 sqldelight 外掛程式但未設定資料庫時發出警告 (#1421)
 
-### 修正
+### 修正 {id="fixed_22"}
 - [Compiler] 在 ORDER BY 子句中繫結資料欄名稱時回報錯誤 (#1187 由 @eygraber 貢獻)
 - [Compiler] 產生資料庫介面時出現 Registry 警告 (#1792)
 - [Compiler] Case 陳述式不正確的型別推論 (#1811)
@@ -984,12 +984,12 @@ sqldelight {
 ## [1.4.3] - 2020-09-04 {id="143-2020-09-04"}
 [1.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.3
 
-### 新增
+### 新增 {id="added_22"}
 - [MySQL Dialect] 新增對 MySQL last_insert_id 函式的支援 (由 @lawkai 貢獻)
 - [PostgreSQL Dialect] 支援 SERIAL 資料型別 (由 @veyndan 與 @felipecsl 貢獻)
 - [PostgreSQL Dialect] 支援 PostgreSQL RETURNING (由 @veyndan 貢獻)
 
-### 修正
+### 修正 {id="fixed_23"}
 - [MySQL Dialect] 將 MySQL AUTO_INCREMENT 視為具有預設值 (#1823)
 - [Compiler] 修正 Upsert 陳述式編譯器錯誤 (#1809 由 @eygraber 貢獻)
 - [Compiler] 修正產生無效 Kotlin 程式碼的問題 (#1925 由 @eygraber 貢獻)
@@ -1006,12 +1006,12 @@ sqldelight {
 ## [1.4.2] - 2020-08-27 {id="142-2020-08-27"}
 [1.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.2
 
-### 新增
+### 新增 {id="added_23"}
 - [Runtime] 支援新的 JS IR 後端
 - [Gradle Plugin] 新增 generateSqlDelightInterface Gradle 任務。(由 @vanniktech 貢獻)
 - [Gradle Plugin] 新增 verifySqlDelightMigration Gradle 任務。(由 @vanniktech 貢獻)
 
-### 修正
+### 修正 {id="fixed_24"}
 - [IDE Plugin] 使用 Gradle 工具 API 促進 IDE 與 Gradle 之間的資料共用
 - [IDE Plugin] Schema 推導預設為 false
 - [IDE Plugin] 正確擷取 commonMain 原始碼集
@@ -1020,13 +1020,13 @@ sqldelight {
 ## [1.4.1] - 2020-08-21 {id="141-2020-08-21"}
 [1.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.1
 
-### 新增
+### 新增 {id="added_24"}
 - [Runtime] 支援 Kotlin 1.4.0 (#1859)
 
-### 變更
+### 變更 {id="changed_22"}
 - [Gradle Plugin] 將 AGP 相依性設為 compileOnly (#1362)
 
-### 修正
+### 修正 {id="fixed_25"}
 - [Compiler] 為資料欄定義規則與資料表介面產生器新增可選的 Javadoc (#1224 由 @endanke 貢獻)
 - [SQLite Dialect] 新增對 SQLite fts5 輔助函式 highlight、snippet 與 bm25 的支援 (由 @drampelt 貢獻)
 - [MySQL Dialect] 支援 MySQL bit 資料型別
@@ -1039,7 +1039,7 @@ sqldelight {
 ## [1.4.0] - 2020-06-22 {id="140-2020-06-22"}
 [1.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.0
 
-### 新增
+### 新增 {id="added_25"}
 - [MySQL Dialect] MySQL 支援 (由 @JGulbronson 與 @veyndan 貢獻)
 - [PostgreSQL Dialect] 實驗性 PostgreSQL 支援 (由 @veyndan 貢獻)
 - [HSQL Dialect] 實驗性 H2 支援 (由 @MariusVolkhart 貢獻)
@@ -1053,13 +1053,13 @@ sqldelight {
 - [Compiler] 支援從遷移檔案產生 schema
 - [Gradle Plugin] 新增將遷移檔案輸出為有效 SQL 的任務
 
-### 變更
+### 變更 {id="changed_23"}
 - [Documentation] 徹底重構文件網站 (由 @saket 貢獻)
 - [Gradle Plugin] 改進不支援方言的錯誤訊息 (由 @veyndan 貢獻)
 - [IDE] 根據方言動態變更檔案圖示 (由 @veyndan 貢獻)
 - [JDBC Driver] 從 javax.sql.DataSource 公開 JdbcDriver 建構函式 (#1614)
 
-### 修正
+### 修正 {id="fixed_26"}
 - [Compiler] 支援資料表上的 Javadoc 並修正單一檔案中多個 Javadoc 的問題 (#1224)
 - [Compiler] 允許為合成欄插入數值 (#1351)
 - [Compiler] 修正目錄名稱清理的不一致問題 (由 @ZacSweers 貢獻)

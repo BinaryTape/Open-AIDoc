@@ -217,7 +217,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 ## Embedding Model Starter {id="embedding-model-starter"}
 
-### 개요
+### 개요 {id="overview_1"}
 
 `koog-spring-ai-starter-model-embedding` 스타터는 Spring AI의 임베딩 모델 추상화와 Koog 에이전트 프레임워크를 연결합니다.
 다음을 자동으로 설정합니다:
@@ -226,7 +226,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 어댑터는 Koog 모델 ID를 Spring AI `EmbeddingOptions`로 전달하므로, 런타임 모델 선택을 지원하는 백엔드에서 이를 활용할 수 있습니다.
 
-### 의존성 추가
+### 의존성 추가 {id="add-dependency_1"}
 
 Spring AI 임베딩 모델 스타터와 함께 의존성을 추가합니다:
 
@@ -261,13 +261,13 @@ Spring AI 임베딩 모델 스타터와 함께 의존성을 추가합니다:
     </dependencies>
     ```
 
-### 지원되는 제공자
+### 지원되는 제공자 {id="available-providers_1"}
 
 이 스타터는 Spring AI가 `EmbeddingModel`을 생성하는 모든 제공자와 함께 작동하며, 다음을 포함합니다:
 Anthropic, Azure OpenAI, Bedrock, Google GenAI, HuggingFace, Mistral AI, OCI GenAI,
 Ollama, OpenAI, Transformers, Vertex AI, ZhiPu AI.
 
-### 설정
+### 설정 {id="configure_1"}
 
 Spring AI를 통해 임베딩 제공자를 설정한 다음, 필요한 경우 Koog 속성을 추가하세요:
 
@@ -283,7 +283,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 단일 `EmbeddingModel` 빈이 있는 경우 모든 것이 자동으로 작동합니다.
 어댑터가 이를 Koog `LLMEmbeddingProvider`로 감싸줍니다.
 
-### 사용 예시
+### 사용 예시 {id="usage-example_1"}
 
 `LLMEmbeddingProvider`를 주입받아 임베딩 작업에 사용하세요:
 
@@ -342,7 +342,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 | `dispatcher.type` | `AUTO` / `IO` | `AUTO` | 블로킹 임베딩 호출을 위한 디스패처 |
 | `dispatcher.parallelism` | `Int` | `0` (= 제한 없음) | `IO` 디스패처의 최대 동시성 |
 
-### 다중 모델 컨텍스트
+### 다중 모델 컨텍스트 {id="multi-model-contexts_1"}
 
 여러 개의 `EmbeddingModel` 빈이 등록된 경우, 사용할 빈을 지정하세요:
 
@@ -352,13 +352,13 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 
 선택자가 없으면 자동 설정은 후보가 하나만 존재할 때만 활성화됩니다.
 
-### 확장 포인트
+### 확장 포인트 {id="extension-points_1"}
 
 - **커스텀 `LLMEmbeddingProvider`**: 고유한 빈을 등록하여 자동 설정된 어댑터를 완전히 대체할 수 있습니다.
 
 ## Chat Memory 스타터 {id="chat-memory-starter"}
 
-### 개요
+### 개요 {id="overview_2"}
 
 `koog-spring-ai-starter-chat-memory` 스타터는 Spring AI의 채팅 메모리 추상화와 Koog 에이전트 프레임워크를 연결합니다.
 다음을 자동으로 설정합니다:
@@ -380,7 +380,7 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 로드 시 Spring AI `TOOL` 행은 자동으로 무시됩니다.
 타임스탬프, 토큰 수, 종료 사유(finish reason) 및 커스텀 메타데이터와 같은 메타데이터는 유지되지 않습니다.
 
-### 의존성 추가
+### 의존성 추가 {id="add-dependency_2"}
 
 Spring AI 채팅 메모리 리포지토리 구현체와 함께 의존성을 추가합니다:
 
@@ -415,11 +415,11 @@ Spring AI 채팅 메모리 리포지토리 구현체와 함께 의존성을 추�
     </dependencies>
     ```
 
-### 지원되는 제공자
+### 지원되는 제공자 {id="available-providers_2"}
 
 이 스타터는 JDBC, Redis, Cassandra, Cosmos DB, MongoDB, Neo4j 기반 리포지토리를 포함하여 `ChatMemoryRepository`를 노출하는 모든 Spring AI 채팅 메모리 리포지토리 구현체와 함께 작동합니다.
 
-### 설정
+### 설정 {id="configure_2"}
 
 일반적으로 Spring AI 리포지토리 설정 외에 추가 설정은 필요하지 않습니다:
 
@@ -432,7 +432,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
 단일 `ChatMemoryRepository` 빈이 있는 경우 모든 것이 자동으로 작동합니다.
 어댑터가 이를 Koog `ChatHistoryProvider`로 감싸줍니다.
 
-### 사용 예시
+### 사용 예시 {id="usage-example_2"}
 
 자동 설정된 `ChatHistoryProvider`를 사용하여 에이전트에 `ChatMemory` 기능을 설치하세요:
 
@@ -496,7 +496,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 ## Vector Store 스타터 {id="vector-store-starter"}
 
-### 개요
+### 개요 {id="overview_3"}
 
 `koog-spring-ai-starter-vector-store` 스타터는 Spring AI 벡터 저장소 추상화와 Koog의 RAG 저장소 인터페이스를 연결합니다.
 다음을 자동으로 설정합니다:
@@ -511,7 +511,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 예제에서는 일반적으로 `DocumentWithMetadata`를 구체적인 문서 타입으로 사용합니다.
 
-### 의존성 추가
+### 의존성 추가 {id="add-dependency_3"}
 
 Spring AI 벡터 저장소 스타터와 함께 의존성을 추가합니다:
 
@@ -540,11 +540,11 @@ Spring AI 벡터 저장소 스타터와 함께 의존성을 추가합니다:
     </dependencies>
     ```
 
-### 지원되는 제공자
+### 지원되는 제공자 {id="available-providers_3"}
 
 이 스타터는 PgVector, Azure AI Search, Cassandra, Chroma, Elasticsearch, Milvus, MongoDB Atlas, Neo4j, OpenSearch, Oracle, Pinecone, Qdrant, Redis, Typesense, Weaviate 등을 포함하여 `VectorStore`를 노출하는 모든 Spring AI 구현체와 함께 작동합니다.
 
-### 설정
+### 설정 {id="configure_3"}
 
 일반적으로 Spring AI 벡터 저장소 설정 외에 추가적인 Koog 설정은 필요하지 않습니다:
 
@@ -557,7 +557,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
 단일 `VectorStore` 빈이 있는 경우 모든 것이 자동으로 작동합니다.
 어댑터가 이를 Koog `KoogVectorStore`로 감싸줍니다.
 
-### 사용 예시
+### 사용 예시 {id="usage-example_3"}
 
 `KoogVectorStore`를 Spring 컴포넌트에 직접 주입하세요:
 
@@ -618,7 +618,7 @@ koog.spring.ai.vectorstore.vector-store-bean-name=pgVectorStore
 
 선택자가 없으면 자동 설정은 후보가 하나만 존재할 때만 활성화됩니다.
 
-### 현재 제한 사항
+### 현재 제한 사항 {id="current-limitations_1"}
 
 - Spring AI의 `VectorStore` 규약은 유사도 검색(similarity search)만 노출합니다.
 - 업데이트는 `delete(ids)` 이후 `add(documents)`를 수행하는 방식으로 구현되어 있으므로 트랜잭션이 보장되지 않습니다.

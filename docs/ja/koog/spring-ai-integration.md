@@ -216,7 +216,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 ## エンベディングモデルスターター (Embedding Model Starter) {id="embedding-model-starter"}
 
-### 概要
+### 概要 {id="overview_1"}
 
 `koog-spring-ai-starter-model-embedding` スターターは、Spring AIのエンベディングモデル抽象化とKoogエージェントフレームワークを橋渡しします。
 以下の内容を自動構成します：
@@ -225,7 +225,7 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
 
 アダプターはKoogのモデルIDをSpring AIの `EmbeddingOptions` に転送するため、実行時のモデル選択をサポートするバックエンドはそれを尊重できます。
 
-### 依存関係の追加
+### 依存関係の追加 {id="add-dependency_1"}
 
 任意のSpring AIエンベディングモデルスターターと一緒に依存関係を追加します：
 
@@ -260,12 +260,12 @@ koog.spring.ai.chat.moderation-model-bean-name=openAiModerationModel
     </dependencies>
     ```
 
-### 利用可能なプロバイダー
+### 利用可能なプロバイダー {id="available-providers_1"}
 
 このスターターは、Spring AIが `EmbeddingModel` を作成するすべてのプロバイダーで動作します。これには以下が含まれます：
 Anthropic, Azure OpenAI, Bedrock, Google GenAI, HuggingFace, Mistral AI, OCI GenAI, Ollama, OpenAI, Transformers, Vertex AI, ZhiPu AI。
 
-### 設定
+### 設定 {id="configure_1"}
 
 Spring AIを介してエンベディングプロバイダーを構成し、必要に応じてKoogのプロパティを追加します：
 
@@ -281,7 +281,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 単一の `EmbeddingModel` Beanが存在する場合、すべてが自動的に動作します。
 アダプターがそれをKoogの `LLMEmbeddingProvider` でラップします。
 
-### 使用例
+### 使用例 {id="usage-example_1"}
 
 `LLMEmbeddingProvider` をインジェクトし、エンベディング操作に使用します：
 
@@ -340,7 +340,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 | `dispatcher.type` | `AUTO` / `IO` | `AUTO` | ブロッキングエンベディング呼び出し用のディスパッチャー |
 | `dispatcher.parallelism` | `Int` | `0` (= 無制限) | `IO` ディスパッチャーの最大並行数 |
 
-### マルチモデルコンテキスト
+### マルチモデルコンテキスト {id="multi-model-contexts_1"}
 
 複数の `EmbeddingModel` Beanが登録されている場合は、使用するものを指定します：
 
@@ -350,13 +350,13 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 
 セレクターがない場合、自動構成は候補が1つだけ存在する場合にのみ有効になります。
 
-### 拡張ポイント
+### 拡張ポイント {id="extension-points_1"}
 
 - **カスタム `LLMEmbeddingProvider`**: 独自のBeanを登録して、自動構成されたアダプターを完全に上書きします。
 
 ## チャットメモリスターター (Chat Memory Starter) {id="chat-memory-starter"}
 
-### 概要
+### 概要 {id="overview_2"}
 
 `koog-spring-ai-starter-chat-memory` スターターは、Spring AIのチャットメモリ抽象化とKoogエージェントフレームワークを橋渡しします。
 以下の内容を自動構成します：
@@ -378,7 +378,7 @@ koog.spring.ai.embedding.embedding-model-bean-name=openAiEmbeddingModel
 読み込み時、Spring AIの `TOOL` 行は黙ってスキップされます。
 タイムスタンプ、トークン数、終了理由、カスタムメタデータなどのメタデータは保持されません。
 
-### 依存関係の追加
+### 依存関係の追加 {id="add-dependency_2"}
 
 Spring AIチャットメモリリポジトリの実装と一緒に依存関係を追加します：
 
@@ -413,11 +413,11 @@ Spring AIチャットメモリリポジトリの実装と一緒に依存関係�
     </dependencies>
     ```
 
-### 利用可能なプロバイダー
+### 利用可能なプロバイダー {id="available-providers_2"}
 
 このスターターは、JDBC、Redis、Cassandra、Cosmos DB、MongoDB、および Neo4j ベースのリポジトリを含む、`ChatMemoryRepository` を公開するすべての Spring AI チャットメモリリポジトリ実装で動作します。
 
-### 設定
+### 設定 {id="configure_2"}
 
 通常、Spring AI リポジトリの設定以外に特別な構成は必要ありません：
 
@@ -430,7 +430,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
 単一の `ChatMemoryRepository` Beanが存在する場合、すべてが自動的に動作します。
 アダプターがそれをKoogの `ChatHistoryProvider` でラップします。
 
-### 使用例
+### 使用例 {id="usage-example_2"}
 
 自動構成された `ChatHistoryProvider` を使用して、エージェントに `ChatMemory` 機能をインストールします：
 
@@ -494,7 +494,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 ## ベクトルストアスターター (Vector Store Starter) {id="vector-store-starter"}
 
-### 概要
+### 概要 {id="overview_3"}
 
 `koog-spring-ai-starter-vector-store` スターターは、Spring AIのベクトルストア抽象化とKoogのRAGストレージインターフェースを橋渡しします。
 以下の内容を自動構成します：
@@ -509,7 +509,7 @@ koog.spring.ai.chat-memory.chat-memory-repository-bean-name=jdbcChatMemoryReposi
 
 例では通常、具体的なドキュメント型として `DocumentWithMetadata` を使用します。
 
-### 依存関係の追加
+### 依存関係の追加 {id="add-dependency_3"}
 
 Spring AIベクトルストアスターターと一緒に依存関係を追加します：
 
@@ -538,11 +538,11 @@ Spring AIベクトルストアスターターと一緒に依存関係を追加�
     </dependencies>
     ```
 
-### 利用可能なプロバイダー
+### 利用可能なプロバイダー {id="available-providers_3"}
 
 このスターターは、PgVector, Azure AI Search, Cassandra, Chroma, Elasticsearch, Milvus, MongoDB Atlas, Neo4j, OpenSearch, Oracle, Pinecone, Qdrant, Redis, Typesense, および Weaviate を含む、`VectorStore` を公開するすべての Spring AI 実装で動作します。
 
-### 設定
+### 設定 {id="configure_3"}
 
 通常、Spring AI ベクトルストアの設定以外に特別な Koog 構成は必要ありません：
 
@@ -555,7 +555,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
 単一の `VectorStore` Beanが存在する場合、すべてが自動的に動作します。
 アダプターがそれをKoogの `KoogVectorStore` でラップします。
 
-### 使用例
+### 使用例 {id="usage-example_3"}
 
 `KoogVectorStore` を Spring コンポーネントに直接インジェクトします：
 
@@ -616,7 +616,7 @@ koog.spring.ai.vectorstore.vector-store-bean-name=pgVectorStore
 
 セレクターがない場合、自動構成は候補が1つだけ存在する場合にのみ有効になります。
 
-### 現在の制限事項
+### 現在の制限事項 {id="current-limitations_1"}
 
 - Spring AIの `VectorStore` コントラクトは類似性検索（similarity search）のみを公開しています
 - 更新（Update）は `delete(ids)` の後に `add(documents)` を行う形式で実装されているため、トランザクションではありません

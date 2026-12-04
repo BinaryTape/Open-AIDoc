@@ -20,16 +20,16 @@
 ## [2.4.1] - 2026-10-06 {id="241-2026-10-06"}
 [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_1"}
 
 - [Documentation] Android SQLite 트랜잭션 관련 추가 문서를 작성했습니다. (@griffio 작성, #6381)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_1"}
 
 - [Gradle Plugin] 전체 코드 생성 태스크 동안 파싱된 `.sq` 파일을 메모리에 유지하여 가비지 컬렉션 후에 다시 파싱되지 않도록 했습니다. 이를 통해 대규모 프로젝트에서 코드 생성 속도를 높일 수 있습니다. (@C2H6O 작성, #6374)
 - [IntelliJ Plugin] 크래시 보고가 커스텀 Bugsnag 인스턴스 대신 JetBrains Marketplace로 전송되도록 변경되었습니다. (@JakeWharton 작성, #6376)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_1"}
 
 - [IntelliJ Plugin] IntelliJ API 사용 방식을 변경하여 플러그인 게시 위반 사항을 수정했습니다. (@griffio 작성, #6366, #6368)
 - [Intellij Plugin] 처리되지 않은 오류를 트랩(trap)하여 입력 시 안정성을 향상했습니다. (@griffio 작성, #6355)
@@ -37,7 +37,7 @@
 ## [2.4.0] - 2026-09-17 {id="240-2026-09-17"}
 [2.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_2"}
 - [Native Driver] `inMemoryDriver`에 `extendedConfig` 파라미터를 추가했습니다. (@GuilhE 작성, #5539)
 - [PostgreSQL Dialect] 암시적으로 정의된 시스템 열(System Columns)에 대한 쿼리 지원을 추가했습니다. (@griffio 작성, #5834)
 - [PostgreSQL Dialect] 기본적인 배열 리터럴(Array literal) 지원을 추가했습니다. (@griffio 작성, #5997)
@@ -52,14 +52,14 @@
 - [SQLite Dialect] SQLite 3.39의 RIGHT JOIN 및 FULL JOIN 지원을 추가했습니다. (@griffio 작성, #6273)
 - [PostgreSQL Dialect] 트리거 함수에서 `RAISE` 문과 `FOUND` 변수 지원을 추가했습니다. (@griffio 작성, #6297)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_2"}
 - [PostgreSQL Dialect] `arrayIntermediateType`의 가시성을 public으로 변경했습니다. (@griffio 작성, #5835)
 - [Gradle Plugin] 더욱 엄격한 MigrationFile 버전 관리를 적용했습니다. (@madisp 작성, #5730)
 - [Gradle Plugin] 지원하는 최소 Gradle 버전을 8.2.1로 상향했습니다. (@maxsav 작성, #6217)
 - [Gradle Plugin] Gradle isolated projects를 지원합니다. (@maxsav 작성, #6217)
 - [IntelliJ Plugin] 최소 지원 버전이 2023.3 / Android Studio Jellyfish로 변경되었습니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_2"}
 - [Gradle Plugin] JDK 24+ 환경의 컴파일러 워커에서 발생하는 `sun.misc.Unsafe` 지원 중단 경고를 억제했습니다. (#6321)
 - [Compiler] 생성된 코드에서 불필요한 Kotlin 추가 경고를 억제했습니다. (@eyupcanakman 작성, #6208)
 - [Compiler] 그룹화되지 않은 집계 결과 집합의 다른 열들이 항상 nullable이 되도록 수정했습니다.
@@ -89,7 +89,7 @@
 ## [2.4.0-rc2] - 2026-09-14 {id="240-rc2-2026-09-14"}
 [2.4.0-rc2]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc2
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_3"}
 
 - [PostgreSQL Dialect] `string_agg` 함수가 nullable이 되도록 수정했습니다. (@griffio 작성, #6340)
 - [SQLite Dialect] `GROUP BY`를 사용하는 SQLite 3.44 집계 함수 오류를 수정했습니다. (@griffio 작성, #6343)
@@ -98,7 +98,7 @@
 ## [2.4.0-rc1] - 2026-09-01 {id="240-rc1-2026-09-01"}
 [2.4.0-rc1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_3"}
 - [Native Driver] `inMemoryDriver`에 `extendedConfig` 파라미터를 추가했습니다. (@GuilhE 작성, #5539)
 - [PostgreSQL Dialect] 암시적으로 정의된 시스템 열에 대한 쿼리 지원을 추가했습니다. (@griffio 작성, #5834)
 - [PostgreSQL Dialect] 기본적인 배열 리터럴 지원을 추가했습니다. (@griffio 작성, #5997)
@@ -113,14 +113,14 @@
 - [SQLite Dialect] SQLite 3.39의 RIGHT JOIN 및 FULL JOIN 지원을 추가했습니다. (@griffio 작성, #6273)
 - [PostgreSQL Dialect] 트리거 함수에서 `RAISE` 문과 `FOUND` 변수 지원을 추가했습니다. (@griffio 작성, #6297)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_3"}
 - [PostgreSQL Dialect] `arrayIntermediateType`의 가시성을 public으로 변경했습니다. (@griffio 작성, #5835)
 - [Gradle Plugin] 더욱 엄격한 MigrationFile 버전 관리를 적용했습니다. (@madisp 작성, #5730)
 - [Gradle Plugin] 지원하는 최소 Gradle 버전을 8.2.1로 상향했습니다. (@maxsav 작성, #6217)
 - [Gradle Plugin] Gradle isolated projects를 지원합니다. (@maxsav 작성, #6217)
 - [IntelliJ Plugin] 최소 지원 버전이 2023.3 / Android Studio Jellyfish로 변경되었습니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_4"}
 - [Gradle Plugin] JDK 24+ 환경의 컴파일러 워커에서 발생하는 `sun.misc.Unsafe` 지원 중단 경고를 억제했습니다. (#6321)
 - [Compiler] 생성된 코드에서 불필요한 Kotlin 추가 경고를 억제했습니다. (@eyupcanakman 작성, #6208)
 - [Compiler] 그룹화되지 않은 집계 결과 집합의 다른 열들이 항상 nullable이 되도록 수정했습니다.
@@ -147,7 +147,7 @@
 ## [2.3.2] - 2026-03-16 {id="232-2026-03-16"}
 [2.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.2
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_4"}
 - [PostgreSQL Dialect] ALTER TABLE ALTER TYPE USING 표현식에 대한 지원을 개선했습니다. (@griffio 작성, #6116)
 - [PostgreSQL Dialect] DROP COLUMN IF EXISTS 지원을 추가했습니다. (@griffio 작성, #6112)
 - [Gradle Plugin] Select 와일드카드 확장을 끌 수 있는 expandSelectStar 플래그를 추가했습니다. (@griffio 작성, #5813)
@@ -163,14 +163,14 @@
 - [PostgreSQL Dialect] PostgreSQL CREATE TABLE 저장소 파라미터(storage parameters)를 지원합니다. (@griffio 작성, #6148)
 - [PostgreSQL Dialect] PostgreSQL 고유 테이블 제약 조건의 nullable 결과 열을 수정했습니다. (@griffio 작성, #6167)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_4"}
 - [Compiler] 컴파일러 출력 타입을 java.lang.Void에서 kotlin.Nothing으로 변경했습니다. (@griffio 작성, #6099)
 - [Compiler] 패키지 이름에 밑줄(_) 사용을 허용했습니다. 이전에는 밑줄이 정리(sanitize)되어 예기치 않은 동작이 발생했습니다. (@BierDav 작성, #6027)
 - [Paging Extension] AndroidX Paging으로 전환했습니다. (@jeffdgr8 작성, #5910)
 - [Android Driver] Android minSdk를 23으로 상향했습니다. (#6141)
 - [Paging Extension] Paging 3.4.1로 업그레이드하고 X64 Apple 타깃을 제거했습니다. (#6166)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_5"}
 - [IntelliJ Plugin] VFS 새로고침 이벤트 중에 EDT에서 파일 형식 감지가 차단되어 IDE가 멈추던 현상을 수정했습니다.
 - [SQLite Dialect] Json 경로 연산자 사용 시 SQLite 3.38 컴파일 오류를 수정했습니다. (@griffio 작성, #6070)
 - [SQLite Dialect] 커스텀 열 타입을 사용할 때 group_concat 함수에 String 타입을 사용하도록 수정했습니다. (@griffio 작성, #6082)
@@ -191,7 +191,7 @@
 ## [2.2.1] - 2025-11-13 {id="221-2025-11-13"}
 [2.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_5"}
 - [PostgreSQL Dialect] Postgres numeric/integer/biginteger 타입 매핑을 수정했습니다. (@griffio 작성, #5994)
 - [Compiler] CAST가 필요할 때 소스 파일 위치를 포함하도록 컴파일러 오류 메시지를 개선했습니다. (@griffio 작성, #5979)
 - [PostgreSQL Dialect] Postgres JSON 연산자 경로 추출 지원을 추가했습니다. (@griffio 작성, #5971)
@@ -206,11 +206,11 @@
 - [PostgreSql Dialect] TSQUERY 데이터 타입 지원을 추가했습니다. (@griffio 작성, #5779)
 - [Gradle Plugin] 모듈 추가 시 버전 카탈로그(version catalogs) 지원을 추가했습니다. (@DRSchlaubi 작성, #5755)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_5"}
 - 개발 중인 스냅샷이 이제 https://central.sonatype.com/repository/maven-snapshots/ 의 Central Portal Snapshots 저장소에 게시됩니다.
 - [Compiler] 생성자 참조(constructor references)를 사용하여 기본 생성 쿼리를 단순화했습니다. (@jonapoul 작성, #5814)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_6"}
 - [Compiler] 공통 테이블 표현식(CTE)이 포함된 뷰를 사용할 때 발생하는 스택 오버플로를 수정했습니다. (@griffio 작성, #5928)
 - [Gradle Plugin] "New Connection"을 추가하기 위해 SqlDelight 툴 윈도우를 열 때 발생하던 크래시를 수정했습니다. (@griffio 작성, #5906)
 - [IntelliJ Plugin] copy-to-sqlite 거터(gutter) 액션에서 스레딩 관련 크래시를 방지했습니다. (@griffio 작성, #5901)
@@ -230,7 +230,7 @@
 ## [2.1.0] - 2025-05-16 {id="210-2025-05-16"}
 [2.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.1.0
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_6"}
 - [WASM Driver] 웹 워커 드라이버에 wasmJs 지원을 추가했습니다. (@IlyaGulya 작성, #5534)
 - [PostgreSQL Dialect] PostgreSQL UnNest Array를 행으로 변환하는 기능을 지원합니다. (@griffio 작성, #5673)
 - [PostgreSQL Dialect] PostgreSQL TSRANGE/TSTZRANGE 지원을 추가했습니다. (@griffio 작성, #5297)
@@ -250,13 +250,13 @@
 - [MySQL Dialect] MySQL dialect를 위한 RENAME INDEX를 지원합니다. (@orenkislev-faire 작성, #5212)
 - [JSON Extension] json 테이블 함수에 별칭(alias)을 추가했습니다. (@griffio 작성, #5372)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_6"}
 - [Compiler] 생성된 쿼리 파일이 단순 mutator에 대해 행 수를 반환하도록 변경했습니다. (@MariusVolkhart 작성, #4578)
 - [Native Driver] NativeSqlDatabase.kt를 업데이트하여 DELETE, INSERT 및 UPDATE 문에 대한 readonly 플래그를 변경했습니다. (@griffio 작성, #5680)
 - [PostgreSQL Dialect] PgInterval을 String으로 변경했습니다. (@griffio 작성, #5403)
 - [PostgreSQL Dialect] SqlDelight 모듈이 PostgreSQL 확장을 구현하도록 지원합니다. (@griffio 작성, #5677)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_7"}
 - [Compiler] 결과가 있는 그룹 문을 실행할 때 쿼리에 알림이 가도록 수정했습니다. (@vitorhugods 작성, #5006)
 - [Compiler] SqlDelightModule 타입 리졸버를 수정했습니다. (@griffio 작성, #5625)
 - [Compiler] 5501 이스케이프된 열 객체 삽입 문제를 수정했습니다. (@griffio 작성, #5503)
@@ -289,7 +289,7 @@
 ## [2.0.2] - 2024-04-05 {id="202-2024-04-05"}
 [2.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.2
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_7"}
 - [PostgreSQL Dialect] PostgreSQL STRING_AGG 함수를 추가했습니다. (@anddani 작성, #4950)
 - [PostgreSQL Dialect] pg dialect에 SET 문을 추가했습니다. (@de-luca 작성, #4927)
 - [PostgreSQL Dialect] PostgreSQL alter column 시퀀스 파라미터를 추가했습니다. (@griffio 작성, #4916)
@@ -298,7 +298,7 @@
 - [PostgreSQL Dialect] Postgres 정규식 함수 정의를 추가했습니다. (@MariusVolkhart 작성, #5025)
 - [PostgreSQL Dialect] GIN 문법을 추가했습니다. (@griffio 작성, #5027)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_7"}
 - [IDE Plugin] 최소 지원 버전이 2023.1 / Android Studio Iguana로 상향되었습니다.
 - [Compiler] `encapsulatingType`에서 타입 nullability 재정의를 허용했습니다. (@eygraber 작성, #4882)
 - [Compiler] SELECT *에 대해 열 이름을 인라인화했습니다.
@@ -306,7 +306,7 @@
 - [Android Runtime] Android minSDK를 21로 상향했습니다. (@hfhbd 작성, #5094)
 - [Drivers] dialect 작성자를 위해 더 많은 JDBC/R2DBC statement 메서드를 노출했습니다. (@hfhbd 작성, #5098)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_8"}
 - [PostgreSQL Dialect] PostgreSQL alter table alter column 오류를 수정했습니다. (@griffio 작성, #4868)
 - [PostgreSQL Dialect] 4448 테이블 모델의 누락된 임포트를 수정했습니다. (@griffio 작성, #4885)
 - [PostgreSQL Dialect] 4932 PostgreSQL 기본 제약 조건 함수 관련 문제를 수정했습니다. (@griffio 작성, #4934)
@@ -329,7 +329,7 @@
 ## [2.0.1] - 2023-12-01 {id="201-2023-12-01"}
 [2.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_8"}
 - [Compiler] SELECT 수행 시 다중 열 표현식(multi-column-expr) 지원을 추가했습니다. (@Adriel-M 작성, #4453)
 - [PostgreSQL Dialect] PostgreSQL CREATE INDEX CONCURRENTLY 지원을 추가했습니다. (@griffio 작성, #4531)
 - [PostgreSQL Dialect] PostgreSQL CTE 보조 문(auxiliary statements)이 서로를 참조할 수 있도록 허용했습니다. (@griffio 작성, #4493)
@@ -347,7 +347,7 @@
 - [Android Driver] AndroidSqliteDriver에 `windowSizeBytes` 파라미터를 추가했습니다. (@BoD 작성, #4804)
 - [Paging3 Extension] OffsetQueryPagingSource에 initialOffset을 추가했습니다. (@MohamadJaara 작성, #4802)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_8"}
 - [Compiler] 적절한 경우 Kotlin 타입을 우선하도록 변경했습니다. (@eygraber 작성, #4517)
 - [Compiler] 값 타입 삽입(value type insert) 시 항상 열 이름을 포함하도록 했습니다. (#4864)
 - [PostgreSQL Dialect] PostgreSQL dialect의 실험적(experimental) 상태를 해제했습니다. (@hfhbd 작성, #4443)
@@ -357,7 +357,7 @@
 ### 제거됨 (Removed) {id="removed"}
 - [SQLite Javascript Driver] sqljs-driver를 제거했습니다. (@dellisd 작성, #4613, #4670)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_9"}
 - [Compiler] 반환값이 있고 파라미터가 없는 그룹화된 문의 컴파일을 수정했습니다. (@griffio 작성, #4699)
 - [Compiler] SqlBinaryExpr로 인자를 바인딩하도록 수정했습니다. (@griffio 작성, #4604)
 - [IDE Plugin] 설정된 경우 IDEA 프로젝트 JDK를 사용하도록 수정했습니다. (@griffio 작성, #4689)
@@ -379,17 +379,17 @@
 ## [2.0.0] - 2023-07-26 {id="200-2023-07-26"}
 [2.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_9"}
 - [MySQL Dialect] MySQL: IF 표현식에서 timestamp/bigint를 지원합니다. (@shellderp 작성, #4329)
 - [MySQL Dialect] MySQL: now 함수를 추가했습니다. (@hfhbd 작성, #4431)
 - [Web Driver] NPM 패키지 게시를 활성화했습니다. (#4364)
 - [IDE Plugin] Gradle 툴링 연결이 실패했을 때 사용자가 스택 트레이스를 볼 수 있도록 허용했습니다. (#4383)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_9"}
 - [Sqlite Driver] JdbcSqliteDriver에 대한 스키마 마이그레이션 사용법을 단순화했습니다. (@morki 작성, #3737)
 - [R2DBC Driver] 진정한 비동기 R2DBC 커서를 지원합니다. (@hfhbd 작성, #4387)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_10"}
 - [IDE Plugin] 필요할 때까지 데이터베이스 프로젝트 서비스를 인스턴스화하지 않도록 변경했습니다. (#4382)
 - [IDE Plugin] Find Usages 수행 중 프로세스 취소를 처리하도록 수정했습니다. (#4340)
 - [IDE Plugin] 비동기 코드의 IDE 생성을 수정했습니다. (#4406)
@@ -403,7 +403,7 @@
 ## [2.0.0-rc02] - 2023-06-27 {id="200-rc02-2023-06-27"}
 [2.0.0-rc02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc02
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_10"}
 - [MySQL Dialect] 소문자 날짜 타입 및 날짜 타입에 대한 min, max를 지원합니다. (@shellderp 작성, #4243)
 - [MySQL Dialect] 이항 표현식 및 sum에 대한 MySQL 타입을 지원합니다. (@shellderp 작성, #4254)
 - [MySQL Dialect] 디스플레이 너비가 없는 부호 없는 정수(unsigned ints)를 지원합니다. (@shellderp 작성, #4306)
@@ -413,20 +413,20 @@
 - [Runtime] 런타임에 linuxArm64, androidNative 및 watchosDeviceArm 타깃을 추가했습니다. (@hfhbd 작성, #4258)
 - [Paging Extension] 페이징 확장에 linux 및 mingw x64 타깃을 추가했습니다. (@chippman 작성, #4280)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_10"}
 - [Gradle Plugin] Android API 34에 대한 자동 dialect 지원을 추가했습니다. (#4251)
 - [Paging Extension] QueryPagingSource에서 SuspendingTransacter 지원을 추가했습니다. (@daio 작성, #4292)
 - [Runtime] addListener API를 개선했습니다. (@hfhbd 작성, #4244)
 - [Runtime] 마이그레이션 버전에 Long을 사용합니다. (@hfhbd 작성, #4297)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_11"}
 - [Gradle Plugin] 생성된 소스에 안정적인 출력 경로를 사용하도록 수정했습니다. (@joshfriend 작성, #4269)
 - [Gradle Plugin] Gradle 관련 사소한 사항을 조정했습니다. (@3flex 작성, #4222)
 
 ## [2.0.0-rc01] - 2023-05-29 {id="200-rc01-2023-05-29"}
 [2.0.0-rc01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc01
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_11"}
 - [Paging] 페이징 확장에 js browser 타깃을 추가했습니다. (@sproctor 작성, #3843)
 - [Paging] androidx-paging3 확장에 iosSimulatorArm64 타깃을 추가했습니다. (#4117)
 - [PostgreSQL Dialect] `gen_random_uuid()`에 대한 지원 및 테스트를 추가했습니다. (@davidwheeler123 작성, #3855)
@@ -445,7 +445,7 @@
 - [IDE Plugin] DELETE 또는 UPDATE 내에서 WHERE 절 누락 시 경고를 표시합니다. (@aperfilyev 작성, #4058)
 - [Gradle Plugin] 타입 안전 프로젝트 접근자(typesafe project accessors)를 활성화했습니다. (@hfhbd 작성, #4005)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_11"}
 - [Gradle Plugin] ServiceLoader 메커니즘을 통해 VerifyMigrationTask에 DriverInitializer를 등록할 수 있도록 허용했습니다. (@C2H6O 작성, #3986)
 - [Gradle Plugin] 명시적인 컴파일러 환경을 생성하도록 변경했습니다. (@hfhbd 작성, #4079)
 - [JS Driver] 웹 워커 드라이버를 별도의 아티팩트로 분리했습니다.
@@ -456,7 +456,7 @@
 - [Runtime] 더 이상 사용되지 않는 지원 중단 타깃들을 제거했습니다. (@hfhbd 작성, #4149)
 - [Runtime] 구형 메모리 모델(old MM) 지원을 제거했습니다. (@hfhbd 작성, #4148)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_12"}
 - [R2DBC Driver] R2DBC: 드라이버 닫기(closing) 비동기 대기 처리를 수정했습니다. (@hfhbd 작성, #4139)
 - [Compiler] 마이그레이션의 PRAGMA를 데이터베이스 `create(SqlDriver)`에 포함하도록 수정했습니다. (@MariusVolkhart 작성, #3845)
 - [Compiler] RETURNING 절에 대한 코드 생성을 수정했습니다. (@MariusVolkhart 작성, #3872)
@@ -478,20 +478,20 @@
 ## [2.0.0-alpha05] - 2023-01-20 {id="200-alpha05-2023-01-20"}
 [2.0.0-alpha05]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha05
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_12"}
 - [Paging] 멀티플랫폼 페이징 확장 (작성자: @jeffdgr8)
 - [Runtime] Listener 인터페이스에 `fun` 수식어를 추가했습니다.
 - [SQLite Dialect] SQLite 3.33 지원 (UPDATE FROM) 추가 (작성자: @eygraber)
 - [PostgreSQL Dialect] PostgreSQL에서 UPDATE FROM 지원 (작성자: @eygraber)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_12"}
 - [RDBC Driver] 커넥션을 노출하도록 변경 (작성자: @hfhbd)
 - [Runtime] 마이그레이션 콜백을 메인 `migrate` 함수로 이동했습니다.
 - [Gradle Plugin] 다운스트림 프로젝트로부터 설정을 숨기도록 처리했습니다.
 - [Gradle Plugin] IntelliJ 의존성만 셰이딩(shade)하도록 변경 (작성자: @hfhbd)
 - [Gradle Plugin] Kotlin 1.8.0-Beta를 지원하고 다중 버전 Kotlin 테스트를 추가했습니다. (작성자: @hfhbd)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_13"}
 - [RDBC Driver] 대신 javaObjectType을 사용하도록 수정 (작성자: @hfhbd)
 - [RDBC Driver] `bindStatement`의 원시형(primitive) null 값을 수정했습니다. (작성자: @hfhbd)
 - [RDBC Driver] R2DBC 1.0을 지원합니다. (작성자: @hfhbd)
@@ -521,7 +521,7 @@
 - 코루틴 확장은 이제 기본 디스패처 대신 명시적으로 디스패처를 전달받아야 합니다.
 - Dialect 및 Driver 클래스가 final로 지정되었으므로 상속 대신 위임(delegation)을 사용하세요.
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_13"}
 - [HSQL Dialect] Hsql: Insert 시 생성된 열에 DEFAULT 사용을 지원합니다. (@hfhbd 작성, #3372)
 - [PostgreSQL Dialect] PostgreSQL: INSERT 시 생성된 열에 DEFAULT 사용을 지원합니다. (@hfhbd 작성, #3373)
 - [PostgreSQL Dialect] PostgreSQL에 NOW()를 추가했습니다. (@hfhbd 작성, #3403)
@@ -530,13 +530,13 @@
 - [Gradle Plugin] dialect에 대한 더 나은 버전 카탈로그 지원을 추가했습니다. (#3435)
 - [Native Driver] NativeSqliteDriver의 DatabaseConfiguration 생성에 훅을 걸 수 있는 콜백을 추가했습니다. (@svenjacobs 작성, #3512)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_13"}
 - [Paging] KeyedQueryPagingSource 기반 QueryPagingSource 함수에 기본 디스패처를 추가했습니다. (#3385)
 - [Paging] OffsetQueryPagingSource가 Int에서만 작동하도록 변경했습니다. (#3386)
 - [Async Runtime] `await*`를 상위 클래스인 ExecutableQuery로 이동했습니다. (@hfhbd 작성, #3524)
 - [Coroutines Extensions] Flow 확장의 기본 파라미터를 제거했습니다. (#3489)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_14"}
 - [Gradle Plugin] Kotlin 1.7.20으로 업데이트했습니다. (@zacsweers 작성, #3542)
 - [R2DBC Driver] 항상 값을 보내지 않는 R2DBC 변경 사항을 반영했습니다. (@hfhbd 작성, #3525)
 - [HSQL Dialect] Hsql 사용 시 실패하던 SQLite VerifyMigrationTask를 수정했습니다. (@hfhbd 작성, #3380)
@@ -565,7 +565,7 @@
 ## [2.0.0-alpha03] - 2022-06-17 {id="200-alpha03-2022-06-17"}
 [2.0.0-alpha03]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha03
 
-### 주요 변경 사항 (Breaking Changes)
+### 주요 변경 사항 (Breaking Changes) {id="breaking-changes_1"}
 
 - Dialect는 이제 실제 Gradle 의존성처럼 참조됩니다.
 ```groovy
@@ -579,7 +579,7 @@ sqldelight {
 - `Schema` 타입은 더 이상 `SqlDriver`의 하위 타입이 아닙니다.
 - `PreparedStatement` API는 이제 0부터 시작하는 인덱스(zero-based index)로 호출됩니다.
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_14"}
 - [IDE Plugin] 실행 중인 데이터베이스에 대해 SQLite, MySQL 및 PostgreSQL 명령을 실행할 수 있는 지원을 추가했습니다. (@aperfilyev 작성, #2718)
 - [IDE Plugin] Android Studio DB inspector 지원을 추가했습니다. (@aperfilyev 작성, #3107)
 - [Runtime] 비동기 드라이버 지원을 추가했습니다. (@dellisd 작성, #3168)
@@ -593,7 +593,7 @@ sqldelight {
 - [PostgreSQL Dialect] `date_trunc`를 추가했습니다. (@hfhbd 작성, #3295)
 - [JSON Extensions] JSON 테이블 함수를 지원합니다. (#3090)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_14"}
 - [Runtime] 드라이버가 없는 AfterVersion 타입을 제거했습니다. (#3091)
 - [Runtime] Schema 타입을 최상위(top-level)로 이동했습니다.
 - [Runtime] 서드파티 구현을 지원하기 위해 dialect 및 resolver를 개방(open)했습니다. (@hfhbd 작성, #3232)
@@ -603,7 +603,7 @@ sqldelight {
 - [Gradle Plugin] 문자열 대신 dialect를 올바른 Gradle 종속성으로 지정하도록 개선했습니다. (#3085)
 - [Gradle Plugin] Gradle Verify Task: 데이터베이스 파일이 누락된 경우 예외를 발생시키도록 했습니다. (@vanniktech 작성, #3126)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_15"}
 - [Gradle Plugin] Gradle 플러그인의 사소한 정리 및 개선 작업을 진행했습니다. (@3flex 작성, #3171)
 - [Gradle Plugin] 생성된 디렉터리에 AGP 문자열을 사용하지 않도록 수정했습니다.
 - [Gradle Plugin] AGP 네임스페이스 속성을 사용하도록 수정했습니다. (#3220)
@@ -632,11 +632,11 @@ sqldelight {
 ## [2.0.0-alpha02] - 2022-04-13 {id="200-alpha02-2022-04-13"}
 [2.0.0-alpha02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha02
 
-### 주요 변경 사항 (Breaking Changes)
+### 주요 변경 사항 (Breaking Changes) {id="breaking-changes_2"}
 
 - `app.cash.sqldelight.runtime.rx`의 모든 항목을 `app.cash.sqldelight.rx2`로 변경해야 합니다.
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_15"}
 - [Compiler] 그룹화된 문의 끝에서 반환하는 기능을 지원합니다.
 - [Compiler] dialect 모듈을 통한 컴파일러 확장을 지원하고 SQLite JSON 확장을 추가했습니다. (#1379, #2087)
 - [Compiler] 값을 반환하는 PRAGMA 문을 지원합니다. (#1106)
@@ -668,7 +668,7 @@ sqldelight {
 - [SQLite] GENERATED 절을 지원합니다.
 - [SQLite] SQLite 3.38 dialect 지원을 추가했습니다. (작성자: @eygraber)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_15"}
 - [Compiler] 생성된 코드를 다듬었습니다.
 - [Compiler] 그룹화된 문에서 테이블 파라미터 사용을 금지했습니다. (#1822)
 - [Compiler] 그룹화된 쿼리를 트랜잭션 내부에 배치하도록 변경했습니다. (#2785)
@@ -678,7 +678,7 @@ sqldelight {
 - [PostgreSQL] PG에서 큰따옴표 사용을 금지했습니다.
 - [MySQL] MySQL에서 == 사용 시 오류를 발생시키도록 변경했습니다. (#2673)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_16"}
 - [Compiler] 2.0 alpha에서 서로 다른 테이블의 동일한 어댑터 타입으로 인해 발생하던 컴파일 오류를 수정했습니다.
 - [Compiler] upsert 문 컴파일 문제를 수정했습니다. (#2791)
 - [Compiler] 매치되는 대상이 여러 개일 때 쿼리 결과가 select 내의 테이블을 사용하도록 수정했습니다. (#1874, #2313)
@@ -702,7 +702,7 @@ sqldelight {
 
 이 릴리스는 2.0의 첫 번째 알파 릴리스이며 몇 가지 호환성이 깨지는 변경 사항(breaking changes)이 포함되어 있습니다. 향후 더 많은 ABI 변경 사항이 있을 것으로 예상되므로, 이 릴리스에 의존성을 가진 라이브러리를 게시하지 마세요(일반 애플리케이션 개발에는 문제가 없습니다).
 
-### 주요 변경 사항 (Breaking Changes)
+### 주요 변경 사항 (Breaking Changes) {id="breaking-changes_3"}
 
 - 첫째, `com.squareup.sqldelight`의 모든 항목을 `app.cash.sqldelight`로 변경해야 합니다.
 - 둘째, `app.cash.sqldelight.android`의 모든 항목을 `app.cash.sqldelight.driver.android`로 변경해야 합니다.
@@ -724,7 +724,7 @@ sqldelight {
 
 - 원시형(Primitive) 타입은 이제 명시적으로 import해야 하며(예: `INTEGER AS Boolean`의 경우 `import kotlin.Boolean` 필요), 이전에 지원되던 일부 타입은 이제 어댑터가 필요합니다. 기본 어댑터는 대부분의 변환(`Integer AS kotlin.Int`를 위한 `IntColumnAdapter` 등)을 지원하도록 `app.cash.sqldelight:primitive-adapters:2.0.0-alpha01`에서 제공됩니다.
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_16"}
 - [IDE Plugin] 기본적인 마이그레이션 제안 기능 (작성자: @aperfilyev)
 - [IDE Plugin] 임포트 힌트 액션 추가 (작성자: @aperfilyev)
 - [IDE Plugin] Kotlin 클래스 자동 완성 추가 (작성자: @aperfilyev)
@@ -739,7 +739,7 @@ sqldelight {
 - [HSQL] HSQL에서 명명된 파라미터(named parameters) 지원 추가 (작성자: @MariusVolkhart)
 - [HSQL] HSQL 삽입 쿼리 커스터마이징 (작성자: @MariusVolkhart)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_16"}
 - [전체] 패키지 이름이 `com.squareup.sqldelight`에서 `app.cash.sqldelight`로 변경되었습니다.
 - [Runtime] dialect들을 격리된 별도의 Gradle 모듈로 이동했습니다.
 - [Runtime] 드라이버가 구현하는 쿼리 알림 방식으로 전환했습니다.
@@ -751,7 +751,7 @@ sqldelight {
 - [IDE Plugin] SQLDelight 동기화 중 에디터 배너를 표시하도록 추가했습니다. (#2511)
 - [IDE Plugin] 최소 지원 IntelliJ 버전은 2021.1입니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_17"}
 - [Runtime] 할당 및 포인터 체이싱을 줄이기 위해 리스너 목록을 평탄화(flatten)했습니다. (작성자: @andersio)
 - [IDE Plugin] 오류 위치로 이동할 수 있도록 오류 메시지를 수정했습니다. (작성자: @hfhbd)
 - [IDE Plugin] 누락된 검사 설명을 추가했습니다. (@aperfilyev 작성, #2768)
@@ -780,16 +780,16 @@ sqldelight {
 ## [1.5.3] - 2021-11-23 {id="153-2021-11-23"}
 [1.5.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.3
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_17"}
 - [JDBC Driver] 서드파티 드라이버 구현을 위해 JdbcDriver를 개방했습니다. (@hfhbd 작성, #2672)
 - [MySQL Dialect] 시간 증분을 위한 누락된 함수들을 추가했습니다. (@sdoward 작성, #2671)
 - [Coroutines Extension] coroutines-extensions에 M1 타깃을 추가했습니다. (작성자: @PhilipDukhov)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_17"}
 - [Paging3 Extension] sqldelight-android-paging3을 AAR 대신 JAR로 배포하도록 변경했습니다. (@julioromano 작성, #2634)
 - 소프트 키워드(soft keywords)이기도 한 프로퍼티 이름 뒤에는 밑줄이 추가됩니다. 예를 들어 `value`는 `value_`로 노출됩니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_18"}
 - [Compiler] 중복 배열 파라미터에 대해 변수를 추출하지 않도록 수정했습니다. (작성자: @aperfilyev)
 - [Gradle Plugin] `kotlin.mpp.enableCompatibilityMetadataVariant`를 추가했습니다. (@martinbonnin 작성, #2628)
 - [IDE Plugin] Find Usages 처리에 읽기 액션(read action)이 필요하도록 수정했습니다.
@@ -797,7 +797,7 @@ sqldelight {
 ## [1.5.2] - 2021-10-12 {id="152-2021-10-12"}
 [1.5.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.2
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_18"}
 - [Gradle Plugin] HMPP 지원 (@martinbonnin 작성, #2548)
 - [IDE Plugin] NULL 비교 검사 추가 (작성자: @aperfilyev)
 - [IDE Plugin] 검사 억제기(inspection suppressor) 추가 (작성자: @aperfilyev)
@@ -812,13 +812,13 @@ sqldelight {
 - [PostgreSQL Dialect] PostgreSQL GENERATED 열에 대한 문법 추가
 - [Runtime] AfterVersion에 SqlDriver를 파라미터로 제공 (@ahmedre 작성, #2534, #2614)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_18"}
 - [Gradle Plugin] Gradle 7.0을 명시적으로 요구하도록 변경 (@martinbonnin 작성, #2572)
 - [Gradle Plugin] VerifyMigrationTask가 Gradle의 최신 상태 검사(up-to-date checks)를 지원하도록 개선 (@3flex 작성, #2533)
 - [IDE Plugin] nullable 타입과 non-nullable 타입을 조인할 때 "Join compares two columns of different types" 경고가 발생하지 않도록 수정 (@pchmielowski 작성, #2550)
 - [IDE Plugin] 열 타입에서 소문자 'as'에 대한 오류 설명 명확화 (작성자: @aperfilyev)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_19"}
 - [IDE Plugin] 프로젝트가 이미 폐기(disposed)된 경우 새로운 dialect로 다시 파싱하지 않도록 수정 (#2609)
 - [IDE Plugin] 연결된 가상 파일이 null인 경우 모듈도 null로 처리하도록 수정 (#2607)
 - [IDE Plugin] 사용되지 않는 쿼리 검사 중 크래시가 발생하지 않도록 방지 (#2610)
@@ -845,7 +845,7 @@ sqldelight {
 ## [1.5.1] - 2021-07-16 {id="151-2021-07-16"}
 [1.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_19"}
 - [PostgreSQL Dialect] PostgreSQL JSONB 및 ON Conflict Do Nothing 추가 (작성자: @satook)
 - [PostgreSQL Dialect] PostgreSQL ON CONFLICT (column, ...) DO UPDATE 지원 추가 (작성자: @satook)
 - [MySQL Dialect] MySQL 생성 열(generated columns) 지원 (작성자: @JGulbronson)
@@ -863,12 +863,12 @@ sqldelight {
 - [IDE Plugin] 열 이름 한정(qualify) 의도 액션 추가 (작성자: @aperfilyev)
 - [IDE Plugin] Kotlin 프로퍼티 선언으로 이동(Go to declaration) 지원 (작성자: @aperfilyev)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_19"}
 - [Native Driver] 가능한 경우 동결(freezing) 및 공유 가능한 데이터 구조를 방지하여 네이티브 트랜잭션 성능을 개선했습니다. (작성자: @andersio)
 - [Paging 3] Paging3 버전을 3.0.0 안정화 버전으로 상향했습니다.
 - [JS Driver] sql.js를 1.5.0으로 업그레이드했습니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_20"}
 - [JDBC SQLite Driver] ThreadLocal을 지우기 전에 커넥션의 `close()`를 호출하도록 수정했습니다. (@hannesstruss 작성, #2444)
 - [RX extensions] 구독 / 폐기 간의 경쟁 누수(race leak)를 수정했습니다. (@pyricau 작성, #2403)
 - [Coroutines extension] 알림을 보내기 전에 쿼리 리스너를 먼저 등록하도록 보장했습니다.
@@ -884,7 +884,7 @@ sqldelight {
 ## [1.5.0] - 2021-04-23 {id="150-2021-04-23"}
 [1.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.0
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_20"}
 - [SQLite Javascript Driver] sqljs-driver 게시를 활성화했습니다. (@dellisd 작성, #1667)
 - [Paging3 Extension] Android Paging 3 라이브러리를 위한 확장을 추가했습니다. (@kevincianfarini 작성, #1786)
 - [MySQL Dialect] MySQL의 ON DUPLICATE KEY UPDATE 충돌 해결을 지원합니다. (작성자: @rharter)
@@ -899,7 +899,7 @@ sqldelight {
 - [IDE Plugin] 인라인 파라미터 힌트를 추가했습니다. (작성자: @aperfilyev)
 - [Runtime] 콜백을 통해 마이그레이션을 실행하는 API를 런타임에 포함했습니다. (#1844)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_20"}
 - [Compiler] "IS NOT NULL" 쿼리에 대해 스마트 캐스트를 적용합니다. (#867)
 - [Compiler] 런타임에 실패할 수 있는 키워드에 대한 보호 조치를 추가했습니다. (#1471, #1629)
 - [Gradle Plugin] Gradle 플러그인 크기를 60MB에서 13MB로 축소했습니다.
@@ -907,7 +907,7 @@ sqldelight {
 - [Gradle Plugin] minsdk를 기반으로 최소 SQLite 버전을 선택하도록 했습니다. (#1684)
 - [Native Driver] 네이티브 드라이버 커넥션 풀 및 성능 업데이트를 진행했습니다.
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_21"}
 - [Compiler] 람다 앞의 NBSP(줄 바꿈 없는 공백) 문제를 수정했습니다. (작성자: @oldergod)
 - [Compiler] 생성된 bind* 및 cursor.get* 문에서 호환되지 않는 타입 문제를 수정했습니다.
 - [Compiler] SQL 절이 어댑터된 타입을 유지하도록 수정했습니다. (#2067)
@@ -950,16 +950,16 @@ sqldelight {
 ## [1.4.4] - 2020-10-08 {id="144-2020-10-08"}
 [1.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.4
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_21"}
 - [PostgreSQL Dialect] WITH 절에서 데이터 수정 문(data-modifying statements)을 지원합니다.
 - [PostgreSQL Dialect] substring 함수를 지원합니다.
 - [Gradle Plugin] SQLDelight 컴파일 중 마이그레이션 유효성을 검증하기 위한 verifyMigrations 플래그를 추가했습니다. (#1872)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_21"}
 - [Compiler] SQLite가 아닌 dialect에서는 SQLite 고유 함수를 알 수 없는 함수로 표시하도록 변경했습니다.
 - [Gradle Plugin] sqldelight 플러그인이 적용되었지만 데이터베이스가 구성되지 않은 경우 경고를 표시하도록 했습니다. (#1421)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_22"}
 - [Compiler] ORDER BY 절에서 열 이름을 바인딩할 때 오류를 보고하도록 수정했습니다. (@eygraber 작성, #1187)
 - [Compiler] DB 인터페이스를 생성할 때 레지스트리 경고가 나타나던 문제를 수정했습니다. (#1792)
 - [Compiler] case 문의 부정확한 타입 추론을 수정했습니다. (#1811)
@@ -984,12 +984,12 @@ sqldelight {
 ## [1.4.3] - 2020-09-04 {id="143-2020-09-04"}
 [1.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.3
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_22"}
 - [MySQL Dialect] MySQL `last_insert_id` 함수 지원을 추가했습니다. (작성자: @lawkai)
 - [PostgreSQL Dialect] SERIAL 데이터 타입을 지원합니다. (작성자: @veyndan & @felipecsl)
 - [PostgreSQL Dialect] PostgreSQL RETURNING을 지원합니다. (작성자: @veyndan)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_23"}
 - [MySQL Dialect] MySQL AUTO_INCREMENT를 기본값이 있는 것으로 처리하도록 수정했습니다. (#1823)
 - [Compiler] Upsert 문 컴파일러 오류를 수정했습니다. (@eygraber 작성, #1809)
 - [Compiler] 잘못된 Kotlin 코드가 생성되던 문제를 수정했습니다. (@eygraber 작성, #1925)
@@ -1006,12 +1006,12 @@ sqldelight {
 ## [1.4.2] - 2020-08-27 {id="142-2020-08-27"}
 [1.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.2
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_23"}
 - [Runtime] 새로운 JS IR 백엔드를 지원합니다.
 - [Gradle Plugin] `generateSqlDelightInterface` Gradle 태스크를 추가했습니다. (작성자: @vanniktech)
 - [Gradle Plugin] `verifySqlDelightMigration` Gradle 태스크를 추가했습니다. (작성자: @vanniktech)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_24"}
 - [IDE Plugin] IDE와 Gradle 간 데이터 공유를 용이하게 하기 위해 Gradle tooling API를 사용하도록 개선했습니다.
 - [IDE Plugin] 스키마 도출(schema derivation)의 기본값을 false로 변경했습니다.
 - [IDE Plugin] commonMain 소스 세트를 올바르게 가져오도록 수정했습니다.
@@ -1020,13 +1020,13 @@ sqldelight {
 ## [1.4.1] - 2020-08-21 {id="141-2020-08-21"}
 [1.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.1
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_24"}
 - [Runtime] Kotlin 1.4.0 지원 (#1859)
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_22"}
 - [Gradle Plugin] AGP 종속성을 `compileOnly`로 변경했습니다. (#1362)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_25"}
 - [Compiler] 열 정의 규칙 및 테이블 인터페이스 생성기에 선택적 javadoc을 추가했습니다. (@endanke 작성, #1224)
 - [SQLite Dialect] SQLite FTS5 보조 함수인 highlight, snippet, bm25 지원을 추가했습니다. (작성자: @drampelt)
 - [MySQL Dialect] MySQL bit 데이터 타입을 지원합니다.
@@ -1039,7 +1039,7 @@ sqldelight {
 ## [1.4.0] - 2020-06-22 {id="140-2020-06-22"}
 [1.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.0
 
-### 추가됨 (Added)
+### 추가됨 (Added) {id="added_25"}
 - [MySQL Dialect] MySQL 지원 (작성자: @JGulbronson & @veyndan)
 - [PostgreSQL Dialect] 실험적 PostgreSQL 지원 (작성자: @veyndan)
 - [HSQL Dialect] 실험적 H2 지원 (작성자: @MariusVolkhart)
@@ -1053,13 +1053,13 @@ sqldelight {
 - [Compiler] 마이그레이션 파일로부터 스키마 생성 지원
 - [Gradle Plugin] 마이그레이션 파일을 유효한 SQL로 출력하는 태스크 추가
 
-### 변경됨 (Changed)
+### 변경됨 (Changed) {id="changed_23"}
 - [Documentation] 문서 웹사이트 개편 (작성자: @saket)
 - [Gradle Plugin] 지원되지 않는 dialect에 대한 오류 메시지 개선 (작성자: @veyndan)
 - [IDE] dialect에 따라 파일 아이콘을 동적으로 변경하도록 개선 (작성자: @veyndan)
 - [JDBC Driver] `javax.sql.DataSource` 기반의 JdbcDriver 생성자를 노출했습니다. (#1614)
 
-### 수정됨 (Fixed)
+### 수정됨 (Fixed) {id="fixed_26"}
 - [Compiler] 테이블에서의 Javadoc 지원 및 단일 파일 내 다중 Javadoc 문제를 수정했습니다. (#1224)
 - [Compiler] 합성 열(synthesized columns)에 대한 값 삽입을 지원하도록 수정했습니다. (#1351)
 - [Compiler] 디렉터리 이름 정리(sanitizing) 시 불일치하던 문제를 수정했습니다. (작성자: @ZacSweers)

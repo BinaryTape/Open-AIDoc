@@ -300,7 +300,7 @@ Amazon Bedrock은 Converse API를 통해 블록 수준 캐싱 모델을 사용�
 !!! note
     Bedrock 프롬프트 캐싱은 Bedrock 클라이언트 자체가 JVM 전용이므로 JVM 전용 기능입니다.
 
-### 시스템 메시지
+### 시스템 메시지 {id="system-messages_1"}
 
 === "Kotlin"
 
@@ -353,7 +353,7 @@ Amazon Bedrock은 Converse API를 통해 블록 수준 캐싱 모델을 사용�
     ```
     <!--- KNIT example-cache-control-java-06.java -->
 
-### 사용자 및 어시스턴트 메시지
+### 사용자 및 어시스턴트 메시지 {id="user-and-assistant-messages_1"}
 
 === "Kotlin"
 
@@ -411,7 +411,7 @@ Amazon Bedrock은 Converse API를 통해 블록 수준 캐싱 모델을 사용�
     ```
     <!--- KNIT example-cache-control-java-07.java -->
 
-### 도구 정의
+### 도구 정의 {id="tool-definitions_1"}
 
 === "Kotlin"
 
@@ -457,7 +457,7 @@ Amazon Bedrock은 Converse API를 통해 블록 수준 캐싱 모델을 사용�
     ```
     <!--- KNIT example-cache-control-java-08.java -->
 
-### 캐시 TTL 옵션
+### 캐시 TTL 옵션 {id="cache-ttl-options_1"}
 
 | 옵션 | TTL |
 |--------------------------------|-----------|

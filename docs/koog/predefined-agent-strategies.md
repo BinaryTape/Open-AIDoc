@@ -190,7 +190,7 @@ ai.koog.agents.ext.agent.chatAgentStrategy
 
 ReAct (Reasoning and Acting) 策略是一种 AI 代理策略，它在推理和执行阶段之间交替，以动态处理任务并请求大语言模型 (LLM) 的输出。
 
-### 概览
+### 概览 {id="overview_1"}
 
 ReAct 策略实现了一种模式，在此模式下代理执行以下操作：
 
@@ -208,7 +208,7 @@ ReAct 策略实现了一种模式，在此模式下代理执行以下操作：
 ![Koog 流程图](img/koog-react-diagram-light.png#only-light)
 ![Koog 流程图](img/koog-react-diagram-dark.png#only-dark)
 
-### 设置与依赖项
+### 设置与依赖项 {id="setup-and-dependencies_1"}
 
 Koog 中 ReAct 策略的实现是通过 `reActStrategy` 函数完成的。
 
@@ -370,7 +370,7 @@ ReAct 策略特别适用于：
 - 适合分解为更小步骤的问题
 - 同时需要分析性思维和工具使用的任务
 
-### 示例
+### 示例 {id="example_1"}
 
 以下是一个实现预定义 ReAct 策略 (`reActStrategy`) 以及代理可能使用的工具的 AI 代理代码示例：
 

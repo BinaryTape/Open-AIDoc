@@ -19,5 +19,5 @@ describe('kotlin-cn sidebars', () => {
     const multiplatform = docs.find((d) => d.key === 'multiplatform')!
     expect(hrefs(multiplatform.sidebar)).toContain('rewritten:/kotlin/wasm-get-started')
     expect(docs.flatMap((d) => hrefs(d.sidebar)).filter((h) => !h.startsWith('rewritten:'))).toEqual([])
-  })
+  }, 30_000) // loads the whole site configuration: 1.6s alone, near the 5s default under the full suite (P3-47)
 })
