@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Lang
 
 이 노트북은 OpenTelemetry를 사용하여 Koog 에이전트 트레이스(trace)를 Langfuse 인스턴스로 내보내는 방법을 보여줍니다. 환경 변수를 설정하고, 간단한 에이전트를 실행한 다음, Langfuse에서 스팬(span)과 트레이스를 확인해 보겠습니다.
 
-## 학습 내용 {id="what-you-ll-learn"}
+## 학습 내용 {id="what-youll-learn"}
 
 - Koog가 트레이스를 생성하기 위해 OpenTelemetry와 통합되는 방식
 - 환경 변수를 통해 Langfuse 익스포터(exporter)를 구성하는 방법

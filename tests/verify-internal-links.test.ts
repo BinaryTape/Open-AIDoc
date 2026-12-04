@@ -57,4 +57,14 @@ describe('verify-internal-links', () => {
     expect(out).toContain('- //server-native (1 source page(s)')
     expect(out).not.toContain('cdn.example.com')
   })
+
+  it('reports a link to a page at its .md as dead, and leaves other files alone', () => {
+    // SQLDelight's `…/gradle.md` links, 404s the gate skipped (P3-45)
+    page('ktor/server-plugins.html', '<a href="/ktor/server-native.md">Native</a> <a href="/ktor/server-native.md#setup">Setup</a> <a href="/ktor/logo.svg">Logo</a> <a href="https://github.com/ktorio/ktor/blob/main/README.md">README</a>')
+    const { code, out } = run()
+    expect(code).toBe(1)
+    expect(out).toContain('- /ktor/server-native.md (1 source page(s)')
+    expect(out).not.toContain('logo.svg')
+    expect(out).not.toContain('README.md')
+  })
 })

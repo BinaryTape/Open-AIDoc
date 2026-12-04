@@ -386,7 +386,7 @@ Koog 提供了可在自定义消息处理器中使用的预定义事件类型。
 
 以下部分包含了与跟踪（Tracing）特性相关的常见问题及解答。
 
-### 我该如何仅跟踪 Agent 执行的特定部分？ {id="how-do-i-trace-only-specific-parts-of-my-agent-s-execution"}
+### 我该如何仅跟踪 Agent 执行的特定部分？ {id="how-do-i-trace-only-specific-parts-of-my-agents-execution"}
 
 使用 `messageFilter` 属性来过滤事件。例如，要仅跟踪节点执行：
 

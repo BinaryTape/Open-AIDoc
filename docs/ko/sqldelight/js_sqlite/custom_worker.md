@@ -22,7 +22,7 @@ SQLDelight 웹 워커(web worker)는 웹 워커 드라이버(web worker driver)�
 }
 ```
 
-### `begin_transaction` {id="begintransaction"}
+### `begin_transaction` {id="begin_transaction"}
 
 워커에게 트랜잭션을 시작하도록 지시합니다.
 
@@ -34,7 +34,7 @@ SQLDelight 웹 워커(web worker)는 웹 워커 드라이버(web worker driver)�
 }
 ```
 
-### `end_transaction` {id="endtransaction"}
+### `end_transaction` {id="end_transaction"}
 
 워커에게 현재 트랜잭션을 종료하도록 지시합니다.
 
@@ -46,7 +46,7 @@ SQLDelight 웹 워커(web worker)는 웹 워커 드라이버(web worker driver)�
 }
 ```
 
-### `rollback_transaction` {id="rollbacktransaction"}
+### `rollback_transaction` {id="rollback_transaction"}
 
 워커에게 현재 트랜잭션을 롤백하도록 지시합니다.
 

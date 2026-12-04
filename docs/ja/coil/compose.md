@@ -111,7 +111,7 @@ SubcomposeAsyncImage(
 
 具体的には、この関数は `AsyncImagePainter.state` を監視する必要があり、かつ `rememberAsyncImagePainter` のように初回コンポジションおよび初回フレームで `Empty` になってほしくない場合にのみ有用です。`SubcomposeAsyncImage` はサブコンポジションを使用して画像の制約を取得するため、`AsyncImagePainter.state` が即座に最新の状態になります。
 
-## Observing AsyncImagePainter.state {id="observing-asyncimagepainter-state"}
+## Observing AsyncImagePainter.state {id="observing-asyncimagepainterstate"}
 
 ```kotlin
 val painter = rememberAsyncImagePainter("https://example.com/image.jpg")

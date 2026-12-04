@@ -211,7 +211,7 @@ fun main() = runBlocking {
 - **数据处理**：将抓取的数据与其他 Koog 智能体结合进行分析和洞察。
 - **生产部署**：将此模式集成到您的应用程序中，以实现自动化网页数据采集。
 
-## 您学到的内容 {id="what-you-ve-learned"}
+## 您学到的内容 {id="what-youve-learned"}
 
 本教程演示了如何：
 - 设置并配置 Bright Data 的 Web MCP

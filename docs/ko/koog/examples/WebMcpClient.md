@@ -211,7 +211,7 @@ fun main() = runBlocking {
 - **데이터 처리**: 스크래핑된 데이터를 다른 Koog 에이전트와 결합하여 분석 및 통찰력을 도출해 보세요.
 - **프로덕션 배포**: 자동화된 웹 데이터 수집을 위해 이 패턴을 애플리케이션에 통합해 보세요.
 
-## 배운 내용 {id="what-you-ve-learned"}
+## 배운 내용 {id="what-youve-learned"}
 
 이 튜토리얼에서는 다음 내용을 시연했습니다:
 - Bright Data의 The Web MCP 설정 및 구성 방법

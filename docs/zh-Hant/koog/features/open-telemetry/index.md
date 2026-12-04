@@ -489,14 +489,14 @@ Koog 支援一系列預先定義的屬性，這些屬性遵循 OpenTelemetry 的
 - `gen_ai.client.token.usage`：`[1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864]`
 - `gen_ai.client.operation.duration`：`[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]`
 
-### gen_ai.provider.name {id="genai-provider-name"}
+### gen_ai.provider.name {id="gen_aiprovidername"}
 
 每個資料點都攜帶一個 `gen_ai.provider.name` 屬性：
 
 - 對於 `text_completion` 操作，其值為 LLM 提供者 ID（例如 `openai`、`anthropic`）。
 - 對於 `execute_tool` 操作，其值為 `koog`，因為工具執行是在處理程序內部進行，而非針對第三方提供者。MCP 工具執行會保留此值，並透過相應 span 上的獨立 `mcp.*` 屬性呈現 MCP 專用詳細資訊，從而使工具指標保持低基數。
 
-### error.type {id="error-type"}
+### error.type {id="errortype"}
 
 根據 GenAI semconv 的要求，`error.type` 僅設定在失敗的 `gen_ai.client.operation.duration` 資料點上。該值是導致失敗的錯誤的標準 Java 類別名稱，因此它受限於例外階層結構，可以安全地用作指標維度：
 
@@ -819,7 +819,7 @@ Langfuse 為 LLM/代理工作負載提供追蹤視覺化與分析。
 
 請閱讀有關與 Langfuse 整合的[完整文件](opentelemetry-langfuse-exporter.md)。
 
-## 與 W&B Weave 整合 {id="integration-with-w-b-weave"}
+## 與 W&B Weave 整合 {id="integration-with-wb-weave"}
 
 W&B Weave 為 LLM/代理工作負載提供追蹤視覺化與分析。可透過預先定義的匯出器配置與 W&B Weave 的整合：
 

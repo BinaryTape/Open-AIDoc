@@ -17,7 +17,7 @@
 - [IntelliJ Plugin] 修正 join 檢查出現誤報 (false positive) 的問題 (#6398 由 @griffio 貢獻)
 - [JDBC Driver] 修正 commit/rollback 失敗時連線洩漏的問題 (#6401 由 @tKe 貢獻)
 
-## [2.4.1] - 2026-10-06 {id="2-4-1-2026-10-06"}
+## [2.4.1] - 2026-10-06 {id="241-2026-10-06"}
 [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
 
 ### 新增
@@ -34,7 +34,7 @@
 - [IntelliJ Plugin] 透過更改 IntelliJ API 的使用方式來修正外掛程式發布違規問題 (#6366 #6368 由 @griffio 貢獻)
 - [Intellij Plugin] 透過攔截未處理的錯誤來改善輸入時的穩定性。(#6355 由 @griffio 貢獻)
 
-## [2.4.0] - 2026-09-17 {id="2-4-0-2026-09-17"}
+## [2.4.0] - 2026-09-17 {id="240-2026-09-17"}
 [2.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0
 
 ### 新增
@@ -86,7 +86,7 @@
 - [SQLite Dialect] 修正使用 `GROUP BY` 的 SQLite 3.44 聚合函式問題 (#6343 由 @griffio 貢獻)
 - [Gradle Plugin] 避免在組態階段解析資料庫相依性 (#6353 由 @joshfriend 貢獻)
 
-## [2.4.0-rc2] - 2026-09-14 {id="2-4-0-rc2-2026-09-14"}
+## [2.4.0-rc2] - 2026-09-14 {id="240-rc2-2026-09-14"}
 [2.4.0-rc2]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc2
 
 ### 修正
@@ -95,7 +95,7 @@
 - [SQLite Dialect] 修正使用 `GROUP BY` 的 SQLite 3.44 聚合函式問題 (#6343 由 @griffio 貢獻)
 - [Gradle Plugin] 避免在組態階段解析資料庫相依性 (#6353 由 @joshfriend 貢獻)
 
-## [2.4.0-rc1] - 2026-09-01 {id="2-4-0-rc1-2026-09-01"}
+## [2.4.0-rc1] - 2026-09-01 {id="240-rc1-2026-09-01"}
 [2.4.0-rc1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc1
 
 ### 新增
@@ -144,7 +144,7 @@
 - [Compiler] 修正當模組名稱大寫時，產生的程式碼套件名稱也會被大寫的問題 (#6316 由 @griffio 貢獻)
 - [PostgreSQL Dialect] 允許日期資料型別不區分大小寫 (#6328 由 @griffio 貢獻)
 
-## [2.3.2] - 2026-03-16 {id="2-3-2-2026-03-16"}
+## [2.3.2] - 2026-03-16 {id="232-2026-03-16"}
 [2.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.2
 
 ### 新增
@@ -178,17 +178,17 @@
 - [Intellij Plugin] 修正外掛程式初始化例外狀況並更新已棄用的方法 (#6040 由 @griffio 貢獻)
 - [Gradle Plugin] 修正與 Android Gradle Plugin 內建 Kotlin 的相容性 (#6139)
 
-## [2.3.1] - 2025-03-12 {id="2-3-1-2025-03-12"}
+## [2.3.1] - 2025-03-12 {id="231-2025-03-12"}
 [2.3.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.1
 
 失敗的發行版本。請使用 2.3.2！
 
-## [2.3.0] - 2025-03-12 {id="2-3-0-2025-03-12"}
+## [2.3.0] - 2025-03-12 {id="230-2025-03-12"}
 [2.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.0
 
 失敗的發行版本。請使用 2.3.2！
 
-## [2.2.1] - 2025-11-13 {id="2-2-1-2025-11-13"}
+## [2.2.1] - 2025-11-13 {id="221-2025-11-13"}
 [2.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.1
 
 ### 新增
@@ -222,12 +222,12 @@
 - [Compiler] 將 SQL 參數繫結從 O(n²) 最佳化至 O(n) 複雜度 (#5898 由 @chenf7 貢獻)
 - [SQLite Dialect] 修正 Sqlite 3.18 遺失函式的問題 (#5759 由 @griffio 貢獻)
 
-## [2.2.0] - 2025-11-13 {id="2-2-0-2025-11-13"}
+## [2.2.0] - 2025-11-13 {id="220-2025-11-13"}
 [2.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.0
 
 構件部分發布的失敗版本。請使用 2.2.1！
 
-## [2.1.0] - 2025-05-16 {id="2-1-0-2025-05-16"}
+## [2.1.0] - 2025-05-16 {id="210-2025-05-16"}
 [2.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.1.0
 
 ### 新增
@@ -286,7 +286,7 @@
 - [Paging Extension] 新增 macOS 原生目標 (#5324 由 @vitorhugods 貢獻)
 - [IntelliJ Plugin] K2 支援
 
-## [2.0.2] - 2024-04-05 {id="2-0-2-2024-04-05"}
+## [2.0.2] - 2024-04-05 {id="202-2024-04-05"}
 [2.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.2
 
 ### 新增
@@ -326,7 +326,7 @@
 - [IDE Plugin] 不將 kotlin 程式庫打包進 intellij 外掛程式中，因為它已是外掛程式相依性 (#5126)
 - [IDE Plugin] 使用擴充套件陣列而非 stream (#5127)
 
-## [2.0.1] - 2023-12-01 {id="2-0-1-2023-12-01"}
+## [2.0.1] - 2023-12-01 {id="201-2023-12-01"}
 [2.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.1
 
 ### 新增
@@ -376,7 +376,7 @@
 - [JDBC Driver] 修正 ConnectionManager 中的連線洩漏問題 (#4589 由 @MariusVolkhart 貢獻)
 - [JDBC Driver] 修正選擇 ConnectionManager 型別時 JdbcSqliteDriver url 解析的問題 (#4656 由 @05nelsonm 貢獻)
 
-## [2.0.0] - 2023-07-26 {id="2-0-0-2023-07-26"}
+## [2.0.0] - 2023-07-26 {id="200-2023-07-26"}
 [2.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0
 
 ### 新增
@@ -400,7 +400,7 @@
 - [Compiler] 修正群組陳述式的結果運算式 (#4378)
 - [Compiler] 不要使用虛擬資料表作為介面型別 (#4427 由 @hfhbd 貢獻)
 
-## [2.0.0-rc02] - 2023-06-27 {id="2-0-0-rc02-2023-06-27"}
+## [2.0.0-rc02] - 2023-06-27 {id="200-rc02-2023-06-27"}
 [2.0.0-rc02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc02
 
 ### 新增
@@ -423,7 +423,7 @@
 - [Gradle Plugin] 為產生的原始碼使用穩定的輸出路徑 (#4269 由 @joshfriend 貢獻)
 - [Gradle Plugin] Gradle 微調 (#4222 由 @3flex 貢獻)
 
-## [2.0.0-rc01] - 2023-05-29 {id="2-0-0-rc01-2023-05-29"}
+## [2.0.0-rc01] - 2023-05-29 {id="200-rc01-2023-05-29"}
 [2.0.0-rc01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc01
 
 ### 新增
@@ -475,7 +475,7 @@
 - [IDE Plugin] 在遷移檔案中停用 SchemaNeedsMigrationInspection (#4106 由 @aperfilyev 貢獻)
 - [IDE Plugin] 產生遷移時使用 SQL 資料欄名稱而非型別名稱 (#4112 由 @aperfilyev 貢獻)
 
-## [2.0.0-alpha05] - 2023-01-20 {id="2-0-0-alpha05-2023-01-20"}
+## [2.0.0-alpha05] - 2023-01-20 {id="200-alpha05-2023-01-20"}
 [2.0.0-alpha05]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha05
 
 ### 新增
@@ -502,17 +502,17 @@
 - [Compiler] 修正 SelectQueryGenerator 以支援不帶圓括號的繫結運算式 (由 @bellatoris 貢獻)
 - [Compiler] 修正使用交易時重複產生 ${name}Indexes 變數的問題 (由 @sachera 貢獻)
 
-## [1.5.5] - 2023-01-20 {id="1-5-5-2023-01-20"}
+## [1.5.5] - 2023-01-20 {id="155-2023-01-20"}
 [1.5.5]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.5
 
 此版本為 Kotlin 1.8 與 IntelliJ 2021+ 的相容性發行版本，支援 JDK 17。
 
-## [1.5.4] - 2022-10-06 {id="1-5-4-2022-10-06"}
+## [1.5.4] - 2022-10-06 {id="154-2022-10-06"}
 [1.5.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.4
 
 此版本為 Kotlin 1.7.20 與 AGP 7.3.0 的相容性更新。
 
-## [2.0.0-alpha04] - 2022-10-03 {id="2-0-0-alpha04-2022-10-03"}
+## [2.0.0-alpha04] - 2022-10-03 {id="200-alpha04-2022-10-03"}
 [2.0.0-alpha04]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha04
 
 ### 重大變更 (Breaking Changes) {id="breaking-changes"}
@@ -562,7 +562,7 @@
 - [Paging] 允許使用 Long 建構 OffsetQueryPagingSource (#3409)
 - [Paging] 不靜態置換 Dispatchers.Main (#3428)
 
-## [2.0.0-alpha03] - 2022-06-17 {id="2-0-0-alpha03-2022-06-17"}
+## [2.0.0-alpha03] - 2022-06-17 {id="200-alpha03-2022-06-17"}
 [2.0.0-alpha03]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha03
 
 ### 重大變更 (Breaking Changes)
@@ -629,7 +629,7 @@ sqldelight {
 - [PostgreSQL Dialect] 修正多個資料表中同名複製的問題 (#3297 由 @hfhbd 貢獻)
 - [SQLite 3.35 Dialect] 僅在從被修改的資料表中卸除已建立索引的資料欄時才顯示錯誤 (#3158 由 @eygraber 貢獻)
 
-## [2.0.0-alpha02] - 2022-04-13 {id="2-0-0-alpha02-2022-04-13"}
+## [2.0.0-alpha02] - 2022-04-13 {id="200-alpha02-2022-04-13"}
 [2.0.0-alpha02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha02
 
 ### 重大變更 (Breaking Changes)
@@ -697,7 +697,7 @@ sqldelight {
 - [IDE Plugin] 確保傳遞產生的程式碼也會在 IDE 中更新 (#1837)
 - [IDE Plugin] 更新方言時使索引失效
 
-## [2.0.0-alpha01] - 2022-03-31 {id="2-0-0-alpha01-2022-03-31"}
+## [2.0.0-alpha01] - 2022-03-31 {id="200-alpha01-2022-03-31"}
 [2.0.0-alpha01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha01
 
 這是 2.0 的第一個 Alpha 發布版本，並包含一些重大變更。我們預計後續還會有更多 ABI 重大變更，因此請勿發布任何依賴此版本的程式庫（應用程式使用則無妨）。
@@ -777,7 +777,7 @@ sqldelight {
 - [Compiler] 在屬性上發出註解而非型別上 (#2798 由 @aperfilyev 貢獻)
 - [Compiler] 將引數傳遞給 Query 子型別之前先進行排序 (#2379 由 @aperfilyev 貢獻)
 
-## [1.5.3] - 2021-11-23 {id="1-5-3-2021-11-23"}
+## [1.5.3] - 2021-11-23 {id="153-2021-11-23"}
 [1.5.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.3
 
 ### 新增
@@ -794,7 +794,7 @@ sqldelight {
 - [Gradle Plugin] 新增 kotlin.mpp.enableCompatibilityMetadataVariant。(#2628 由 @martinbonnin 貢獻)
 - [IDE Plugin] 尋找用法處理程序需要讀取操作 (read action)
 
-## [1.5.2] - 2021-10-12 {id="1-5-2-2021-10-12"}
+## [1.5.2] - 2021-10-12 {id="152-2021-10-12"}
 [1.5.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.2
 
 ### 新增
@@ -842,7 +842,7 @@ sqldelight {
 - [Compiler] 停止在目錄上叫用 `forDatabaseFiles` 回呼函式 (#2532)
 - [Gradle Plugin] 將 generateDatabaseInterface 任務相依性傳遞給潛在使用者 (#2518 由 @martinbonnin 貢獻)
 
-## [1.5.1] - 2021-07-16 {id="1-5-1-2021-07-16"}
+## [1.5.1] - 2021-07-16 {id="151-2021-07-16"}
 [1.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.1
 
 ### 新增
@@ -881,7 +881,7 @@ sqldelight {
 - [IDE Plugin] 修正 InlayParameterHintsProvider 中的崩潰問題 (#2359 由 @aperfilyev 貢獻)
 - [IDE Plugin] 修正將任何文字複製貼上至建表陳述式時插入空白行的問題 (#2431 由 @aperfilyev 貢獻)
 
-## [1.5.0] - 2021-04-23 {id="1-5-0-2021-04-23"}
+## [1.5.0] - 2021-04-23 {id="150-2021-04-23"}
 [1.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.0
 
 ### 新增
@@ -947,7 +947,7 @@ sqldelight {
 
 同時特別感謝 @3flex 在此發布版本中為改善 SQLDelight 基礎架構所付出的諸多努力。
 
-## [1.4.4] - 2020-10-08 {id="1-4-4-2020-10-08"}
+## [1.4.4] - 2020-10-08 {id="144-2020-10-08"}
 [1.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.4
 
 ### 新增
@@ -981,7 +981,7 @@ sqldelight {
 - [SQLite JDBC Driver] SQLException: database in auto-commit mode (#1832)
 - [Coroutines Extension] 修正 coroutines-extensions 的 IR 後端 (#1918 由 @dellisd 貢獻)
 
-## [1.4.3] - 2020-09-04 {id="1-4-3-2020-09-04"}
+## [1.4.3] - 2020-09-04 {id="143-2020-09-04"}
 [1.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.3
 
 ### 新增
@@ -1003,7 +1003,7 @@ sqldelight {
 - [IDE Plugin] 僅將有效元素加入查詢 (#1909)
 - [IDE Plugin] Parent 可以為 null (#1857)
 
-## [1.4.2] - 2020-08-27 {id="1-4-2-2020-08-27"}
+## [1.4.2] - 2020-08-27 {id="142-2020-08-27"}
 [1.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.2
 
 ### 新增
@@ -1017,7 +1017,7 @@ sqldelight {
 - [IDE Plugin] 正確擷取 commonMain 原始碼集
 - [MySQL Dialect] 在 mySqlFunctionType() 中新增 minute (由 @maaxgr 貢獻)
 
-## [1.4.1] - 2020-08-21 {id="1-4-1-2020-08-21"}
+## [1.4.1] - 2020-08-21 {id="141-2020-08-21"}
 [1.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.1
 
 ### 新增
@@ -1036,7 +1036,7 @@ sqldelight {
 - [PostgreSQL Dialect] 新增 NULL 資料欄條件約束 (由 @veyndan 貢獻)
 - [HSQL Dialect] 為 HSQL 新增 `AUTO_INCREMENT` 支援 (由 @rharter 貢獻)
 
-## [1.4.0] - 2020-06-22 {id="1-4-0-2020-06-22"}
+## [1.4.0] - 2020-06-22 {id="140-2020-06-22"}
 [1.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.0
 
 ### 新增
@@ -1078,7 +1078,7 @@ sqldelight {
 - [Gradle Plugin] 若存在間隙則遷移驗證失敗
 - [Gradle Plugin] 明確使用我們設定的檔案索引 (#1644)
 
-## [1.3.0] - 2020-04-03 {id="1-3-0-2020-04-03"}
+## [1.3.0] - 2020-04-03 {id="130-2020-04-03"}
 [1.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.3.0
 
 * 新功能：[Gradle] Dialect 屬性，用於指定要編譯的 SQL 方言。
@@ -1089,7 +1089,7 @@ sqldelight {
 * 修正：[Compiler] #1610 修正 avg() 的回傳型別為可 null。
 * 修正：[IntelliJ] #1594 修正路徑分隔符號處理問題，該問題曾導致 Windows 上的 Goto 和 Find Usages 損壞。
 
-## [1.2.2] - 2020-01-22 {id="1-2-2-2020-01-22"}
+## [1.2.2] - 2020-01-22 {id="122-2020-01-22"}
 [1.2.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.2
 
 * 新功能：[Runtime] 支援 Windows (mingw)、tvOS、watchOS 與 macOS 架構。
@@ -1100,7 +1100,7 @@ sqldelight {
 * 改進：[Gradle] 將 GenerateSchemaTask 轉換為使用 Gradle worker。
 * 注意：sqldelight-runtime 構件已重新命名為 runtime。
 
-## [1.2.1] - 2019-12-11 {id="1-2-1-2019-12-11"}
+## [1.2.1] - 2019-12-11 {id="121-2019-12-11"}
 [1.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.1
 
 * 修正：[Gradle] Kotlin Native 1.3.60 支援。
@@ -1109,7 +1109,7 @@ sqldelight {
 * 修正：[JVM Driver] 修正記憶體洩漏。
 * 注意：協同程式擴充套件構件要求在您的 buildscript 中新增 kotlinx bintray maven 存儲庫。
 
-## [1.2.0] - 2019-08-30 {id="1-2-0-2019-08-30"}
+## [1.2.0] - 2019-08-30 {id="120-2019-08-30"}
 [1.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.0
 
 * 新功能：[Runtime] 穩定的 Flow API。
@@ -1119,7 +1119,7 @@ sqldelight {
 * 修正：[Compile] #1405 若查詢包含 join FTS 資料表則無法建置專案。
 * 修正：[Gradle] #1266 具有多個資料庫模組時偶發 Gradle 建置失敗。
 
-## [1.1.4] - 2019-07-11 {id="1-1-4-2019-07-11"}
+## [1.1.4] - 2019-07-11 {id="114-2019-07-11"}
 [1.1.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.4
 
 * 新功能：[Runtime] 實驗性 Kotlin Flow API。
@@ -1132,12 +1132,12 @@ sqldelight {
 * 修正：[Compiler] 僅在交易完成時通知接聽查詢。
 * 修正：[JVM Driver] #1370 強制 JdbcSqliteDriver 使用者提供資料庫 URL。
 
-## [1.1.3] - 2019-04-14 {id="1-1-3-2019-04-14"}
+## [1.1.3] - 2019-04-14 {id="113-2019-04-14"}
 [1.1.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.3
 
 * Gradle Metadata 1.0 發布。
 
-## [1.1.2] - 2019-04-14 {id="1-1-2-2019-04-14"}
+## [1.1.2] - 2019-04-14 {id="112-2019-04-14"}
 [1.1.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.2
 
 * 新功能：[Runtime] #1267 記錄驅動程式裝飾器。
@@ -1146,14 +1146,14 @@ sqldelight {
 * 修正：[IDE] #1290 CopyAsSqliteAction.kt:43 中的 kotlin.KotlinNullPointerException。
 * 修正：[Gradle] #1268 在近期的版本中執行 linkDebugFrameworkIos* 任務失敗。
 
-## [1.1.1] - 2019-03-01 {id="1-1-1-2019-03-01"}
+## [1.1.1] - 2019-03-01 {id="111-2019-03-01"}
 [1.1.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.1
 
 * 修正：[Gradle] 修正 Android 專案的模組相依性編譯。
 * 修正：[Gradle] #1246 在 afterEvaluate 中設定 API 相依性。
 * 修正：[Compiler] 正確印出陣列型別。
 
-## [1.1.0] - 2019-02-27 {id="1-1-0-2019-02-27"}
+## [1.1.0] - 2019-02-27 {id="110-2019-02-27"}
 [1.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.0
 
 * 新功能：[Gradle] #502 允許指定 schema 模組相依性。
@@ -1161,19 +1161,19 @@ sqldelight {
 * 修正：[Compiler] #1225 為 REAL 常值回傳正確的型別。
 * 修正：[Compiler] #1218 docid 透過觸發器傳播。
 
-## [1.0.3] - 2019-01-30 {id="1-0-3-2019-01-30"}
+## [1.0.3] - 2019-01-30 {id="103-2019-01-30"}
 [1.0.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.3
 
 * 改進：[Runtime] #1195 原生驅動程式/Runtime Arm32。
 * 改進：[Runtime] #1190 從 Query 型別公開對應器 (mapper)。
 
-## [1.0.2] - 2019-01-26 {id="1-0-2-2019-01-26"}
+## [1.0.2] - 2019-01-26 {id="102-2019-01-26"}
 [1.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.2
 
 * 修正：[Gradle Plugin] 更新至 Kotlin 1.3.20。
 * 修正：[Runtime] 交易不再吞掉例外狀況。
 
-## [1.0.1] - 2019-01-21 {id="1-0-1-2019-01-21"}
+## [1.0.1] - 2019-01-21 {id="101-2019-01-21"}
 [1.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.1
 
 * 改進：[Native Driver] 允許將目錄名稱傳遞給 DatabaseConfiguration。
@@ -1183,7 +1183,7 @@ sqldelight {
 * 修正：[IDE] #1166 重新命名資料表時因 NPE 失敗。
 * 修正：[Compiler] #1167 嘗試解析包含 UNION 與 SELECT 的複雜 SQL 陳述式時拋出例外。
 
-## [1.0.0] - 2019-01-08 {id="1-0-0-2019-01-08"}
+## [1.0.0] - 2019-01-08 {id="100-2019-01-08"}
 [1.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.0
 
 * 新功能：全面重構產生的程式碼，現為 Kotlin。
@@ -1193,7 +1193,7 @@ sqldelight {
 * 新功能：Android、iOS 與 JVM SQLite 驅動程式構件。
 * 新功能：交易 API。
 
-## [0.7.0] - 2018-02-12 {id="0-7-0-2018-02-12"}
+## [0.7.0] - 2018-02-12 {id="070-2018-02-12"}
 [0.7.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.7.0
 
  * 新功能：產生的程式碼已更新為僅使用 Support SQLite 程式庫。所有查詢現在皆產生陳述式物件而非原始字串。
@@ -1203,7 +1203,7 @@ sqldelight {
  * 修正：修正 'avg' SQL 函式型別對應為 REAL。
  * 修正：正確偵測 'julianday' SQL 函式。
 
-## [0.6.1] - 2017-03-22 {id="0-6-1-2017-03-22"}
+## [0.6.1] - 2017-03-22 {id="061-2017-03-22"}
 [0.6.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.6.1
 
  * 新功能：不帶引數的 Delete、Update 與 Insert 陳述式會產生編譯後的陳述式。
@@ -1211,7 +1211,7 @@ sqldelight {
  * 修正：移除產生的 Mapper 上重複的型別。
  * 修正：子查詢可用於比對引數的運算式中。
 
-## [0.6.0] - 2017-03-06 {id="0-6-0-2017-03-06"}
+## [0.6.0] - 2017-03-06 {id="060-2017-03-06"}
 [0.6.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.6.0
 
  * 新功能：Select 查詢現在公開為 `SqlDelightStatement` 工廠而非字串常數。
@@ -1222,7 +1222,7 @@ sqldelight {
  * 修正：正確編碼在 where 子句中使用的 blob 常值。
  * 此版本需要 Gradle 3.3 或更新版本。
 
-## [0.5.1] - 2016-10-24 {id="0-5-1-2016-10-24"}
+## [0.5.1] - 2016-10-24 {id="051-2016-10-24"}
 [0.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.5.1
 
  * 新功能：編譯後的陳述式繼承抽象型別。
@@ -1230,7 +1230,7 @@ sqldelight {
  * 修正：繫結引數所需的所有工廠皆存在於工廠方法中。
  * 修正：逸出的資料欄名稱已正確編組。
 
-## [0.5.0] - 2016-10-19 {id="0-5-0-2016-10-19"}
+## [0.5.0] - 2016-10-19 {id="050-2016-10-19"}
 [0.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.5.0
 
  * 新功能：SQLite 引數可透過工廠以型別安全的方式傳遞
@@ -1240,7 +1240,7 @@ sqldelight {
  * 修正：若從 Cursor 擷取逸出資料欄名稱，不再拋出 RuntimeException。
  * 修正：Gradle 外掛程式嘗試印出例外狀況時不再崩潰。
 
-## [0.4.4] - 2016-07-20 {id="0-4-4-2016-07-20"}
+## [0.4.4] - 2016-07-20 {id="044-2016-07-20"}
 [0.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.4
 
  * 新功能：原生支援 short 作為資料欄 Java 型別
@@ -1249,7 +1249,7 @@ sqldelight {
  * 修正：與 Android Studio 2.2-alpha 的相容性
  * 修正：WITH RECURSIVE 不再導致外掛程式崩潰
 
-## [0.4.3] - 2016-07-07 {id="0-4-3-2016-07-07"}
+## [0.4.3] - 2016-07-07 {id="043-2016-07-07"}
 [0.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.3
 
  * 新功能：編譯錯誤連結至原始程式檔。
@@ -1262,20 +1262,20 @@ sqldelight {
  * 修正：CREATE TABLE 陳述式中的自動補全。
  * 修正：SQLite 關鍵字可用於套件中。
 
-## [0.4.2] - 2016-06-16 {id="0-4-2-2016-06-16"}
+## [0.4.2] - 2016-06-16 {id="042-2016-06-16"}
 [0.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.2
 
  * 新功能：可從工廠建立 Marshal。
  * 修正：IntelliJ 外掛程式以正確的泛型順序產生工廠方法。
  * 修正：函式名稱可使用任意大小寫。
 
-## [0.4.1] - 2016-06-14 {id="0-4-1-2016-06-14"}
+## [0.4.1] - 2016-06-14 {id="041-2016-06-14"}
 [0.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.1
 
  * 修正：IntelliJ 外掛程式以正確的泛型順序產生類別。
  * 修正：資料欄定義可使用任意大小寫。
 
-## [0.4.0] - 2016-06-14 {id="0-4-0-2016-06-14"}
+## [0.4.0] - 2016-06-14 {id="040-2016-06-14"}
 [0.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.0
 
  * 新功能：對應器按每個查詢產生，而非按每個資料表。
@@ -1284,7 +1284,7 @@ sqldelight {
  * 修正：移除重複的錯誤。
  * 修正：大寫資料欄名稱與 Java 關鍵字資料欄名稱不會報錯。
 
-## [0.3.2] - 2016-05-14 {id="0-3-2-2016-05-14"}
+## [0.3.2] - 2016-05-14 {id="032-2016-05-14"}
 [0.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.2
 
  * 新功能：自動補全與尋找用法現在適用於檢視表與別名。
@@ -1292,13 +1292,13 @@ sqldelight {
  * 修正：支援僅宣告預設值的 insert 陳述式。
  * 修正：匯入未使用 SQLDelight 的專案時，外掛程式不再崩潰。
 
-## [0.3.1] - 2016-04-27 {id="0-3-1-2016-04-27"}
+## [0.3.1] - 2016-04-27 {id="031-2016-04-27"}
 [0.3.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.1
 
   * 修正：介面可見性改回 public，以避免來自方法參照的 Illegal Access 執行時期例外。
   * 修正：子運算式已正確求值。
 
-## [0.3.0] - 2016-04-26 {id="0-3-0-2016-04-26"}
+## [0.3.0] - 2016-04-26 {id="030-2016-04-26"}
 [0.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.0
 
   * 新功能：資料欄定義使用 SQLite 型別，並可包含額外的「AS」條件約束以指定 Java 型別。
@@ -1307,20 +1307,20 @@ sqldelight {
   * 修正：編輯 .sq 檔案時 SQLDelight 模型檔案會更新。
   * 移除：不再支援附加的資料庫 (Attached databases)。
 
-## [0.2.2] - 2016-03-07 {id="0-2-2-2016-03-07"}
+## [0.2.2] - 2016-03-07 {id="022-2016-03-07"}
 [0.2.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.2
 
  * 新功能：對 insert、update、delete、index 及 trigger 陳述式所使用的資料欄進行編譯期驗證。
  * 修正：在檔案移動/建立時 IDE 外掛程式不崩潰。
 
-## [0.2.1] - 2016-03-07 {id="0-2-1-2016-03-07"}
+## [0.2.1] - 2016-03-07 {id="021-2016-03-07"}
 [0.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.1
 
  * 新功能：Ctrl+`/`（OSX 上為 Cmd+`/`）切換所選行的註解。
  * 新功能：對 SQL 查詢所使用的資料欄進行編譯期驗證。
  * 修正：在 IDE 與 Gradle 外掛程式中皆支援 Windows 路徑。
 
-## [0.2.0] - 2016-02-29 {id="0-2-0-2016-02-29"}
+## [0.2.0] - 2016-02-29 {id="020-2016-02-29"}
 [0.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.0
 
  * 新功能：為 Marshal 類別新增複製建構函式。
@@ -1330,18 +1330,18 @@ sqldelight {
  * 修正：確保 IDE 外掛程式無論是否開啟 `.sq` 檔案都會立即產生模型類別。
  * 修正：在 IDE 與 Gradle 外掛程式中皆支援 Windows 路徑。
 
-## [0.1.2] - 2016-02-13 {id="0-1-2-2016-02-13"}
+## [0.1.2] - 2016-02-13 {id="012-2016-02-13"}
 [0.1.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.2
 
  * 修正：移除阻止 Gradle 外掛程式在大多數專案中使用的程式碼。
  * 修正：新增編譯器對 Antlr runtime 遺失的相依性。
 
-## [0.1.1] - 2016-02-12 {id="0-1-1-2016-02-12"}
+## [0.1.1] - 2016-02-12 {id="011-2016-02-12"}
 [0.1.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.1
 
  * 修正：確保 Gradle 外掛程式指向與其自身相同版本的 runtime。
 
-## [0.1.0] - 2016-02-12 {id="0-1-0-2016-02-12"}
+## [0.1.0] - 2016-02-12 {id="010-2016-02-12"}
 [0.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.0
 
 初始發行版本。

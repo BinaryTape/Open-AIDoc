@@ -17,7 +17,7 @@
 - [IntelliJ Plugin] 조인 검사(join inspection)에서 거짓 양성(false positive)이 나타나는 문제를 수정했습니다. (@griffio 작성, #6398)
 - [JDBC Driver] 커밋/롤백 실패 시 연결(connection)이 누수되는 문제를 수정했습니다. (@tKe 작성, #6401)
 
-## [2.4.1] - 2026-10-06 {id="2-4-1-2026-10-06"}
+## [2.4.1] - 2026-10-06 {id="241-2026-10-06"}
 [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
 
 ### 추가됨 (Added)
@@ -34,7 +34,7 @@
 - [IntelliJ Plugin] IntelliJ API 사용 방식을 변경하여 플러그인 게시 위반 사항을 수정했습니다. (@griffio 작성, #6366, #6368)
 - [Intellij Plugin] 처리되지 않은 오류를 트랩(trap)하여 입력 시 안정성을 향상했습니다. (@griffio 작성, #6355)
 
-## [2.4.0] - 2026-09-17 {id="2-4-0-2026-09-17"}
+## [2.4.0] - 2026-09-17 {id="240-2026-09-17"}
 [2.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0
 
 ### 추가됨 (Added)
@@ -86,7 +86,7 @@
 - [SQLite Dialect] `GROUP BY`를 사용하는 SQLite 3.44 집계 함수 오류를 수정했습니다. (@griffio 작성, #6343)
 - [Gradle Plugin] 구성 시점(configuration time)에 데이터베이스 의존성을 확인(resolve)하지 않도록 수정했습니다. (@joshfriend 작성, #6353)
 
-## [2.4.0-rc2] - 2026-09-14 {id="2-4-0-rc2-2026-09-14"}
+## [2.4.0-rc2] - 2026-09-14 {id="240-rc2-2026-09-14"}
 [2.4.0-rc2]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc2
 
 ### 수정됨 (Fixed)
@@ -95,7 +95,7 @@
 - [SQLite Dialect] `GROUP BY`를 사용하는 SQLite 3.44 집계 함수 오류를 수정했습니다. (@griffio 작성, #6343)
 - [Gradle Plugin] 구성 시점에 데이터베이스 의존성을 확인하지 않도록 수정했습니다. (@joshfriend 작성, #6353)
 
-## [2.4.0-rc1] - 2026-09-01 {id="2-4-0-rc1-2026-09-01"}
+## [2.4.0-rc1] - 2026-09-01 {id="240-rc1-2026-09-01"}
 [2.4.0-rc1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc1
 
 ### 추가됨 (Added)
@@ -144,7 +144,7 @@
 - [Compiler] 모듈 이름이 대문자로 시작할 때 생성된 코드의 패키지 이름도 대문자로 표기되던 문제를 수정했습니다. (@griffio 작성, #6316)
 - [PostgreSQL Dialect] 날짜 데이터 유형의 대소문자를 구분하지 않도록 허용했습니다. (@griffio 작성, #6328)
 
-## [2.3.2] - 2026-03-16 {id="2-3-2-2026-03-16"}
+## [2.3.2] - 2026-03-16 {id="232-2026-03-16"}
 [2.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.2
 
 ### 추가됨 (Added)
@@ -178,17 +178,17 @@
 - [Intellij Plugin] 플러그인 초기화 예외를 수정하고 지원 중단된 메서드를 업데이트했습니다. (@griffio 작성, #6040)
 - [Gradle Plugin] Android Gradle Plugin에 내장된 Kotlin과의 호환성 문제를 해결했습니다. (#6139)
 
-## [2.3.1] - 2025-03-12 {id="2-3-1-2025-03-12"}
+## [2.3.1] - 2025-03-12 {id="231-2025-03-12"}
 [2.3.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.1
 
 릴리스에 실패했습니다. 2.3.2를 사용하세요!
 
-## [2.3.0] - 2025-03-12 {id="2-3-0-2025-03-12"}
+## [2.3.0] - 2025-03-12 {id="230-2025-03-12"}
 [2.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.0
 
 릴리스에 실패했습니다. 2.3.2를 사용하세요!
 
-## [2.2.1] - 2025-11-13 {id="2-2-1-2025-11-13"}
+## [2.2.1] - 2025-11-13 {id="221-2025-11-13"}
 [2.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.1
 
 ### 추가됨 (Added)
@@ -222,12 +222,12 @@
 - [Compiler] SQL 파라미터 바인딩 복잡도를 O(n²)에서 O(n)으로 최적화했습니다. (@chenf7 작성, #5898)
 - [SQLite Dialect] SQLite 3.18의 누락된 함수들을 수정했습니다. (@griffio 작성, #5759)
 
-## [2.2.0] - 2025-11-13 {id="2-2-0-2025-11-13"}
+## [2.2.0] - 2025-11-13 {id="220-2025-11-13"}
 [2.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.0
 
 아티팩트가 일부만 게시되어 릴리스에 실패했습니다. 2.2.1을 사용하세요!
 
-## [2.1.0] - 2025-05-16 {id="2-1-0-2025-05-16"}
+## [2.1.0] - 2025-05-16 {id="210-2025-05-16"}
 [2.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.1.0
 
 ### 추가됨 (Added)
@@ -286,7 +286,7 @@
 - [Paging Extension] macOS 네이티브 타깃을 추가했습니다. (@vitorhugods 작성, #5324)
 - [IntelliJ Plugin] K2를 지원합니다.
 
-## [2.0.2] - 2024-04-05 {id="2-0-2-2024-04-05"}
+## [2.0.2] - 2024-04-05 {id="202-2024-04-05"}
 [2.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.2
 
 ### 추가됨 (Added)
@@ -326,7 +326,7 @@
 - [IDE Plugin] Kotlin 라이브러리가 이미 플러그인 종속성으로 존재하므로 IntelliJ 플러그인에 번들링하지 않도록 수정했습니다. (#5126)
 - [IDE Plugin] stream 대신 extensions 배열을 사용하도록 변경했습니다. (#5127)
 
-## [2.0.1] - 2023-12-01 {id="2-0-1-2023-12-01"}
+## [2.0.1] - 2023-12-01 {id="201-2023-12-01"}
 [2.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.1
 
 ### 추가됨 (Added)
@@ -376,7 +376,7 @@
 - [JDBC Driver] ConnectionManager의 연결 누수를 수정했습니다. (@MariusVolkhart 작성, #4589)
 - [JDBC Driver] ConnectionManager 유형을 선택할 때 JdbcSqliteDriver url 파싱 오류를 수정했습니다. (@05nelsonm 작성, #4656)
 
-## [2.0.0] - 2023-07-26 {id="2-0-0-2023-07-26"}
+## [2.0.0] - 2023-07-26 {id="200-2023-07-26"}
 [2.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0
 
 ### 추가됨 (Added)
@@ -400,7 +400,7 @@
 - [Compiler] 그룹화된 문의 결과 표현식을 수정했습니다. (#4378)
 - [Compiler] 가상 테이블을 인터페이스 타입으로 사용하지 않도록 수정했습니다. (@hfhbd 작성, #4427)
 
-## [2.0.0-rc02] - 2023-06-27 {id="2-0-0-rc02-2023-06-27"}
+## [2.0.0-rc02] - 2023-06-27 {id="200-rc02-2023-06-27"}
 [2.0.0-rc02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc02
 
 ### 추가됨 (Added)
@@ -423,7 +423,7 @@
 - [Gradle Plugin] 생성된 소스에 안정적인 출력 경로를 사용하도록 수정했습니다. (@joshfriend 작성, #4269)
 - [Gradle Plugin] Gradle 관련 사소한 사항을 조정했습니다. (@3flex 작성, #4222)
 
-## [2.0.0-rc01] - 2023-05-29 {id="2-0-0-rc01-2023-05-29"}
+## [2.0.0-rc01] - 2023-05-29 {id="200-rc01-2023-05-29"}
 [2.0.0-rc01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc01
 
 ### 추가됨 (Added)
@@ -475,7 +475,7 @@
 - [IDE Plugin] 마이그레이션 파일에서 SchemaNeedsMigrationInspection을 비활성화했습니다. (@aperfilyev 작성, #4106)
 - [IDE Plugin] 마이그레이션 생성 시 타입 이름 대신 SQL 열 이름을 사용하도록 수정했습니다. (@aperfilyev 작성, #4112)
 
-## [2.0.0-alpha05] - 2023-01-20 {id="2-0-0-alpha05-2023-01-20"}
+## [2.0.0-alpha05] - 2023-01-20 {id="200-alpha05-2023-01-20"}
 [2.0.0-alpha05]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha05
 
 ### 추가됨 (Added)
@@ -502,17 +502,17 @@
 - [Compiler] 괄호가 없는 바인드 표현식을 지원하도록 SelectQueryGenerator를 수정했습니다. (작성자: @bellatoris)
 - [Compiler] 트랜잭션 사용 시 `${name}Indexes` 변수가 중복 생성되던 문제를 수정했습니다. (작성자: @sachera)
 
-## [1.5.5] - 2023-01-20 {id="1-5-5-2023-01-20"}
+## [1.5.5] - 2023-01-20 {id="155-2023-01-20"}
 [1.5.5]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.5
 
 이 버전은 Kotlin 1.8 및 IntelliJ 2021+ 호환성 릴리스이며, JDK 17을 지원합니다.
 
-## [1.5.4] - 2022-10-06 {id="1-5-4-2022-10-06"}
+## [1.5.4] - 2022-10-06 {id="154-2022-10-06"}
 [1.5.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.4
 
 이 버전은 Kotlin 1.7.20 및 AGP 7.3.0 호환성 업데이트입니다.
 
-## [2.0.0-alpha04] - 2022-10-03 {id="2-0-0-alpha04-2022-10-03"}
+## [2.0.0-alpha04] - 2022-10-03 {id="200-alpha04-2022-10-03"}
 [2.0.0-alpha04]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha04
 
 ### 주요 변경 사항 (Breaking Changes) {id="breaking-changes"}
@@ -562,7 +562,7 @@
 - [Paging] Long을 사용한 OffsetQueryPagingSource 생성을 허용했습니다. (#3409)
 - [Paging] Dispatchers.Main을 정적으로 교체하지 않도록 수정했습니다. (#3428)
 
-## [2.0.0-alpha03] - 2022-06-17 {id="2-0-0-alpha03-2022-06-17"}
+## [2.0.0-alpha03] - 2022-06-17 {id="200-alpha03-2022-06-17"}
 [2.0.0-alpha03]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha03
 
 ### 주요 변경 사항 (Breaking Changes)
@@ -629,7 +629,7 @@ sqldelight {
 - [PostgreSQL Dialect] 여러 테이블에서 동일한 이름을 복사할 때 발생하는 문제를 수정했습니다. (@hfhbd 작성, #3297)
 - [SQLite 3.35 Dialect] 변경된 테이블에서 인덱싱된 열을 삭제할 때만 오류를 표시하도록 수정했습니다. (@eygraber 작성, #3158)
 
-## [2.0.0-alpha02] - 2022-04-13 {id="2-0-0-alpha02-2022-04-13"}
+## [2.0.0-alpha02] - 2022-04-13 {id="200-alpha02-2022-04-13"}
 [2.0.0-alpha02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha02
 
 ### 주요 변경 사항 (Breaking Changes)
@@ -697,7 +697,7 @@ sqldelight {
 - [IDE Plugin] 전이적으로 생성된 코드도 IDE에서 업데이트되도록 보장했습니다. (#1837)
 - [IDE Plugin] dialect를 업데이트할 때 인덱스를 무효화하도록 수정했습니다.
 
-## [2.0.0-alpha01] - 2022-03-31 {id="2-0-0-alpha01-2022-03-31"}
+## [2.0.0-alpha01] - 2022-03-31 {id="200-alpha01-2022-03-31"}
 [2.0.0-alpha01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha01
 
 이 릴리스는 2.0의 첫 번째 알파 릴리스이며 몇 가지 호환성이 깨지는 변경 사항(breaking changes)이 포함되어 있습니다. 향후 더 많은 ABI 변경 사항이 있을 것으로 예상되므로, 이 릴리스에 의존성을 가진 라이브러리를 게시하지 마세요(일반 애플리케이션 개발에는 문제가 없습니다).
@@ -777,7 +777,7 @@ sqldelight {
 - [Compiler] 타입 대신 프로퍼티에 어노테이션을 생성하도록 변경했습니다. (@aperfilyev 작성, #2798)
 - [Compiler] Query 하위 타입으로 전달하기 전에 인자를 정렬하도록 했습니다. (@aperfilyev 작성, #2379)
 
-## [1.5.3] - 2021-11-23 {id="1-5-3-2021-11-23"}
+## [1.5.3] - 2021-11-23 {id="153-2021-11-23"}
 [1.5.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.3
 
 ### 추가됨 (Added)
@@ -794,7 +794,7 @@ sqldelight {
 - [Gradle Plugin] `kotlin.mpp.enableCompatibilityMetadataVariant`를 추가했습니다. (@martinbonnin 작성, #2628)
 - [IDE Plugin] Find Usages 처리에 읽기 액션(read action)이 필요하도록 수정했습니다.
 
-## [1.5.2] - 2021-10-12 {id="1-5-2-2021-10-12"}
+## [1.5.2] - 2021-10-12 {id="152-2021-10-12"}
 [1.5.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.2
 
 ### 추가됨 (Added)
@@ -842,7 +842,7 @@ sqldelight {
 - [Compiler] 디렉터리에 대해 `forDatabaseFiles` 콜백 호출을 중단 (#2532)
 - [Gradle Plugin] generateDatabaseInterface 태스크 의존성을 잠재적 컨슈머에게 전파하도록 수정 (@martinbonnin 작성, #2518)
 
-## [1.5.1] - 2021-07-16 {id="1-5-1-2021-07-16"}
+## [1.5.1] - 2021-07-16 {id="151-2021-07-16"}
 [1.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.1
 
 ### 추가됨 (Added)
@@ -881,7 +881,7 @@ sqldelight {
 - [IDE Plugin] InlayParameterHintsProvider의 크래시를 수정했습니다. (@aperfilyev 작성, #2359)
 - [IDE Plugin] create table 문에 텍스트를 복사하여 붙여넣을 때 빈 줄이 삽입되던 현상을 수정했습니다. (@aperfilyev 작성, #2431)
 
-## [1.5.0] - 2021-04-23 {id="1-5-0-2021-04-23"}
+## [1.5.0] - 2021-04-23 {id="150-2021-04-23"}
 [1.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.0
 
 ### 추가됨 (Added)
@@ -947,7 +947,7 @@ sqldelight {
 
 이번 릴리스에서 SQLDelight 인프라 개선에 많은 도움을 준 @3flex 님께 감사의 뜻을 전합니다.
 
-## [1.4.4] - 2020-10-08 {id="1-4-4-2020-10-08"}
+## [1.4.4] - 2020-10-08 {id="144-2020-10-08"}
 [1.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.4
 
 ### 추가됨 (Added)
@@ -981,7 +981,7 @@ sqldelight {
 - [SQLite JDBC Driver] `SQLException: database in auto-commit mode` 오류를 수정했습니다. (#1832)
 - [Coroutines Extension] coroutines-extensions의 IR 백엔드를 수정했습니다. (@dellisd 작성, #1918)
 
-## [1.4.3] - 2020-09-04 {id="1-4-3-2020-09-04"}
+## [1.4.3] - 2020-09-04 {id="143-2020-09-04"}
 [1.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.3
 
 ### 추가됨 (Added)
@@ -1003,7 +1003,7 @@ sqldelight {
 - [IDE Plugin] 유효한 요소만 룩업에 추가하도록 수정했습니다. (#1909)
 - [IDE Plugin] 부모(Parent)가 null일 수 있는 상황을 처리했습니다. (#1857)
 
-## [1.4.2] - 2020-08-27 {id="1-4-2-2020-08-27"}
+## [1.4.2] - 2020-08-27 {id="142-2020-08-27"}
 [1.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.2
 
 ### 추가됨 (Added)
@@ -1017,7 +1017,7 @@ sqldelight {
 - [IDE Plugin] commonMain 소스 세트를 올바르게 가져오도록 수정했습니다.
 - [MySQL Dialect] `mySqlFunctionType()`에 분(minute) 단위를 추가했습니다. (작성자: @maaxgr)
 
-## [1.4.1] - 2020-08-21 {id="1-4-1-2020-08-21"}
+## [1.4.1] - 2020-08-21 {id="141-2020-08-21"}
 [1.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.1
 
 ### 추가됨 (Added)
@@ -1036,7 +1036,7 @@ sqldelight {
 - [PostgreSQL Dialect] NULL 열 제약 조건을 추가했습니다. (작성자: @veyndan)
 - [HSQL Dialect] HSQL에 `AUTO_INCREMENT` 지원을 추가했습니다. (작성자: @rharter)
 
-## [1.4.0] - 2020-06-22 {id="1-4-0-2020-06-22"}
+## [1.4.0] - 2020-06-22 {id="140-2020-06-22"}
 [1.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.0
 
 ### 추가됨 (Added)
@@ -1078,7 +1078,7 @@ sqldelight {
 - [Gradle Plugin] 간격(gaps)이 있는 경우 마이그레이션 유효성 검사가 실패하도록 처리했습니다.
 - [Gradle Plugin] 설정한 파일 인덱스를 명시적으로 사용하도록 수정했습니다. (#1644)
 
-## [1.3.0] - 2020-04-03 {id="1-3-0-2020-04-03"}
+## [1.3.0] - 2020-04-03 {id="130-2020-04-03"}
 [1.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.3.0
 
 * 신규: [Gradle] 컴파일 대상 SQL dialect를 지정할 수 있는 Dialect 프로퍼티 추가.
@@ -1089,7 +1089,7 @@ sqldelight {
 * 수정: [Compiler] #1610 `avg()`의 반환 타입을 nullable로 수정.
 * 수정: [IntelliJ] #1594 Windows에서 Goto 및 Find Usages를 오동작하게 만들던 경로 구분자 처리 수정.
 
-## [1.2.2] - 2020-01-22 {id="1-2-2-2020-01-22"}
+## [1.2.2] - 2020-01-22 {id="122-2020-01-22"}
 [1.2.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.2
 
 * 신규: [Runtime] Windows(mingw), tvOS, watchOS, macOS 아키텍처 지원.
@@ -1100,7 +1100,7 @@ sqldelight {
 * 개선: [Gradle] GenerateSchemaTask가 Gradle worker를 사용하도록 변환.
 * 참고: sqldelight-runtime 아티팩트의 이름이 runtime으로 변경되었습니다.
 
-## [1.2.1] - 2019-12-11 {id="1-2-1-2019-12-11"}
+## [1.2.1] - 2019-12-11 {id="121-2019-12-11"}
 [1.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.1
 
 * 수정: [Gradle] Kotlin Native 1.3.60 지원.
@@ -1109,7 +1109,7 @@ sqldelight {
 * 수정: [JVM Driver] 메모리 누수 수정.
 * 참고: 코루틴 확장 아티팩트를 사용하려면 buildscript에 kotlinx bintray maven 저장소를 추가해야 합니다.
 
-## [1.2.0] - 2019-08-30 {id="1-2-0-2019-08-30"}
+## [1.2.0] - 2019-08-30 {id="120-2019-08-30"}
 [1.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.2.0
 
 * 신규: [Runtime] 안정화된 Flow API.
@@ -1119,7 +1119,7 @@ sqldelight {
 * 수정: [Compile] #1405 쿼리에 조인된 FTS 테이블이 포함된 경우 프로젝트를 빌드할 수 없던 문제 수정.
 * 수정: [Gradle] #1266 여러 데이터베이스 모듈이 있을 때 간헐적으로 발생하던 Gradle 빌드 실패 수정.
 
-## [1.1.4] - 2019-07-11 {id="1-1-4-2019-07-11"}
+## [1.1.4] - 2019-07-11 {id="114-2019-07-11"}
 [1.1.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.4
 
 * 신규: [Runtime] 실험적 Kotlin Flow API.
@@ -1132,12 +1132,12 @@ sqldelight {
 * 수정: [Compiler] 트랜잭션이 완료되었을 때만 대기 중인 쿼리에 알림을 보내도록 수정.
 * 수정: [JVM Driver] #1370 JdbcSqliteDriver 사용 시 DB URL을 반드시 제공하도록 강제.
 
-## [1.1.3] - 2019-04-14 {id="1-1-3-2019-04-14"}
+## [1.1.3] - 2019-04-14 {id="113-2019-04-14"}
 [1.1.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.3
 
 * Gradle Metadata 1.0 릴리스.
 
-## [1.1.2] - 2019-04-14 {id="1-1-2-2019-04-14"}
+## [1.1.2] - 2019-04-14 {id="112-2019-04-14"}
 [1.1.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.2
 
 * 신규: [Runtime] #1267 로깅 드라이버 데코레이터.
@@ -1146,14 +1146,14 @@ sqldelight {
 * 수정: [IDE] #1290 CopyAsSqliteAction.kt:43의 kotlin.KotlinNullPointerException 수정.
 * 수정: [Gradle] #1268 최근 버전에서 `linkDebugFrameworkIos*` 태스크 실행이 실패하던 문제 수정.
 
-## [1.1.1] - 2019-03-01 {id="1-1-1-2019-03-01"}
+## [1.1.1] - 2019-03-01 {id="111-2019-03-01"}
 [1.1.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.1
 
 * 수정: [Gradle] Android 프로젝트의 모듈 종속성 컴파일 수정.
 * 수정: [Gradle] #1246 afterEvaluate에서 API 종속성을 설정하도록 수정.
 * 수정: [Compiler] 배열 타입이 올바르게 출력되도록 수정.
 
-## [1.1.0] - 2019-02-27 {id="1-1-0-2019-02-27"}
+## [1.1.0] - 2019-02-27 {id="110-2019-02-27"}
 [1.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.1.0
 
 * 신규: [Gradle] #502 스키마 모듈 종속성 지정 허용.
@@ -1161,19 +1161,19 @@ sqldelight {
 * 수정: [Compiler] #1225 REAL 리터럴에 대해 올바른 타입을 반환하도록 수정.
 * 수정: [Compiler] #1218 트리거를 통해 docid가 전파되도록 수정.
 
-## [1.0.3] - 2019-01-30 {id="1-0-3-2019-01-30"}
+## [1.0.3] - 2019-01-30 {id="103-2019-01-30"}
 [1.0.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.3
 
 * 개선: [Runtime] #1195 Native Driver/Runtime Arm32 지원.
 * 개선: [Runtime] #1190 Query 타입에서 매퍼를 노출.
 
-## [1.0.2] - 2019-01-26 {id="1-0-2-2019-01-26"}
+## [1.0.2] - 2019-01-26 {id="102-2019-01-26"}
 [1.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.2
 
 * 수정: [Gradle Plugin] Kotlin 1.3.20으로 업데이트.
 * 수정: [Runtime] 트랜잭션이 더 이상 예외를 삼키지(swallow) 않도록 수정.
 
-## [1.0.1] - 2019-01-21 {id="1-0-1-2019-01-21"}
+## [1.0.1] - 2019-01-21 {id="101-2019-01-21"}
 [1.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.1
 
 * 개선: [Native Driver] DatabaseConfiguration에 디렉터리 이름을 전달할 수 있도록 허용.
@@ -1183,7 +1183,7 @@ sqldelight {
 * 수정: [IDE] #1166 테이블 이름 변경 시 NPE로 실패하던 문제 수정.
 * 수정: [Compiler] #1167 UNION 및 SELECT가 포함된 복잡한 SQL 문을 파싱하려고 할 때 예외가 발생하던 문제 수정.
 
-## [1.0.0] - 2019-01-08 {id="1-0-0-2019-01-08"}
+## [1.0.0] - 2019-01-08 {id="100-2019-01-08"}
 [1.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.0.0
 
 * 신규: 생성된 코드를 완전히 전면 개편하여 이제 Kotlin으로 작성됩니다.
@@ -1193,7 +1193,7 @@ sqldelight {
 * 신규: Android, iOS 및 JVM SQLite 드라이버 아티팩트.
 * 신규: 트랜잭션 API.
 
-## [0.7.0] - 2018-02-12 {id="0-7-0-2018-02-12"}
+## [0.7.0] - 2018-02-12 {id="070-2018-02-12"}
 [0.7.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.7.0
 
  * 신규: 생성된 코드가 Support SQLite 라이브러리만 사용하도록 업데이트되었습니다. 이제 모든 쿼리가 원시 문자열 대신 문(statement) 객체를 생성합니다.
@@ -1203,7 +1203,7 @@ sqldelight {
  * 수정: 'avg' SQL 함수 타입 매핑이 REAL이 되도록 바로잡았습니다.
  * 수정: 'julianday' SQL 함수를 올바르게 감지하도록 수정했습니다.
 
-## [0.6.1] - 2017-03-22 {id="0-6-1-2017-03-22"}
+## [0.6.1] - 2017-03-22 {id="061-2017-03-22"}
 [0.6.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.6.1
 
  * 신규: 인자가 없는 Delete, Update, Insert 문에 대해 컴파일된 문이 생성됩니다.
@@ -1211,7 +1211,7 @@ sqldelight {
  * 수정: 생성된 Mapper에서 중복 타입들을 제거했습니다.
  * 수정: 인자를 대상으로 확인하는 표현식에 서브쿼리를 사용할 수 있도록 수정했습니다.
 
-## [0.6.0] - 2017-03-06 {id="0-6-0-2017-03-06"}
+## [0.6.0] - 2017-03-06 {id="060-2017-03-06"}
 [0.6.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.6.0
 
  * 신규: Select 쿼리가 이제 문자열 상수 대신 `SqlDelightStatement` 팩토리로 노출됩니다.
@@ -1222,7 +1222,7 @@ sqldelight {
  * 수정: where 절에 사용된 blob 리터럴을 올바르게 인코딩하도록 수정했습니다.
  * 이번 릴리스에는 Gradle 3.3 이상이 필요합니다.
 
-## [0.5.1] - 2016-10-24 {id="0-5-1-2016-10-24"}
+## [0.5.1] - 2016-10-24 {id="051-2016-10-24"}
 [0.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.5.1
 
  * 신규: 컴파일된 문이 추상 타입을 상속합니다.
@@ -1230,7 +1230,7 @@ sqldelight {
  * 수정: 바인드 인자에 필요한 모든 팩토리가 팩토리 메서드에 포함되도록 수정했습니다.
  * 수정: 이스케이프된 열 이름이 올바르게 마샬링되도록 수정했습니다.
 
-## [0.5.0] - 2016-10-19 {id="0-5-0-2016-10-19"}
+## [0.5.0] - 2016-10-19 {id="050-2016-10-19"}
 [0.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.5.0
 
  * 신규: SQLite 인자를 Factory를 통해 타입 안전하게 전달할 수 있습니다.
@@ -1240,7 +1240,7 @@ sqldelight {
  * 수정: Cursor에서 가져올 때 이스케이프된 열 이름이 더 이상 RuntimeException을 발생시키지 않습니다.
  * 수정: Gradle 플러그인이 예외를 출력하려고 할 때 크래시가 발생하던 문제를 수정했습니다.
 
-## [0.4.4] - 2016-07-20 {id="0-4-4-2016-07-20"}
+## [0.4.4] - 2016-07-20 {id="044-2016-07-20"}
 [0.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.4
 
  * 신규: 열의 Java 타입으로 Short 기본 지원.
@@ -1249,7 +1249,7 @@ sqldelight {
  * 수정: Android Studio 2.2-alpha 호환성 수정.
  * 수정: WITH RECURSIVE가 더 이상 플러그인 크래시를 유발하지 않도록 수정했습니다.
 
-## [0.4.3] - 2016-07-07 {id="0-4-3-2016-07-07"}
+## [0.4.3] - 2016-07-07 {id="043-2016-07-07"}
 [0.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.3
 
  * 신규: 컴파일 오류 시 소스 파일 링크 제공.
@@ -1262,20 +1262,20 @@ sqldelight {
  * 수정: CREATE TABLE 문에서 자동 완성 기능 수정.
  * 수정: 패키지에 SQLite 키워드를 사용할 수 있도록 수정했습니다.
 
-## [0.4.2] - 2016-06-16 {id="0-4-2-2016-06-16"}
+## [0.4.2] - 2016-06-16 {id="042-2016-06-16"}
 [0.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.2
 
  * 신규: 팩토리로부터 Marshal을 생성할 수 있습니다.
  * 수정: IntelliJ 플러그인이 올바른 제네릭 순서로 팩토리 메서드를 생성하도록 수정했습니다.
  * 수정: 함수 이름에 대소문자를 자유롭게 사용할 수 있도록 수정했습니다.
 
-## [0.4.1] - 2016-06-14 {id="0-4-1-2016-06-14"}
+## [0.4.1] - 2016-06-14 {id="041-2016-06-14"}
 [0.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.1
 
  * 수정: IntelliJ 플러그인이 올바른 제네릭 순서로 클래스를 생성하도록 수정했습니다.
  * 수정: 열 정의에 대소문자를 자유롭게 사용할 수 있도록 수정했습니다.
 
-## [0.4.0] - 2016-06-14 {id="0-4-0-2016-06-14"}
+## [0.4.0] - 2016-06-14 {id="040-2016-06-14"}
 [0.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.4.0
 
  * 신규: 테이블별이 아닌 쿼리별로 매퍼가 생성됩니다.
@@ -1284,7 +1284,7 @@ sqldelight {
  * 수정: 중복 오류를 제거했습니다.
  * 수정: 대문자 열 이름 및 Java 키워드 열 이름이 오류를 발생시키지 않도록 수정했습니다.
 
-## [0.3.2] - 2016-05-14 {id="0-3-2-2016-05-14"}
+## [0.3.2] - 2016-05-14 {id="032-2016-05-14"}
 [0.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.2
 
  * 신규: 뷰 및 별칭에 대해 자동 완성 및 Find Usages가 동작합니다.
@@ -1292,13 +1292,13 @@ sqldelight {
  * 수정: 기본값만 선언하는 insert 문을 지원합니다.
  * 수정: SQLDelight를 사용하지 않는 프로젝트를 가져올 때 플러그인이 더 이상 크래시를 내지 않도록 수정했습니다.
 
-## [0.3.1] - 2016-04-27 {id="0-3-1-2016-04-27"}
+## [0.3.1] - 2016-04-27 {id="031-2016-04-27"}
 [0.3.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.1
 
   * 수정: 메서드 참조로 인한 Illegal Access 런타임 예외를 방지하기 위해 인터페이스 가시성을 다시 public으로 변경했습니다.
   * 수정: 서브표현식(subexpressions)이 올바르게 평가되도록 수정했습니다.
 
-## [0.3.0] - 2016-04-26 {id="0-3-0-2016-04-26"}
+## [0.3.0] - 2016-04-26 {id="030-2016-04-26"}
 [0.3.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.3.0
 
   * 신규: 열 정의에 SQLite 타입을 사용하며 Java 타입을 지정하기 위해 추가 'AS' 제약 조건을 가질 수 있습니다.
@@ -1307,20 +1307,20 @@ sqldelight {
   * 수정: .sq 파일 편집 시 SQLDelight 모델 파일이 업데이트되도록 수정했습니다.
   * 제거됨: Attach된 데이터베이스는 더 이상 지원되지 않습니다.
 
-## [0.2.2] - 2016-03-07 {id="0-2-2-2016-03-07"}
+## [0.2.2] - 2016-03-07 {id="022-2016-03-07"}
 [0.2.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.2
 
  * 신규: insert, update, delete, index 및 trigger 문에서 사용되는 열에 대한 컴파일 시점 유효성 검사.
  * 수정: 파일 이동/생성 시 IDE 플러그인이 비정상 종료되지 않도록 수정했습니다.
 
-## [0.2.1] - 2016-03-07 {id="0-2-1-2016-03-07"}
+## [0.2.1] - 2016-03-07 {id="021-2016-03-07"}
 [0.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.1
 
  * 신규: Ctrl+`/` (macOS에서는 Cmd+`/`)를 눌러 선택한 줄의 주석을 토글할 수 있습니다.
  * 신규: SQL 쿼리에서 사용되는 열에 대한 컴파일 시점 유효성 검사.
  * 수정: IDE와 Gradle 플러그인 모두에서 Windows 경로를 지원합니다.
 
-## [0.2.0] - 2016-02-29 {id="0-2-0-2016-02-29"}
+## [0.2.0] - 2016-02-29 {id="020-2016-02-29"}
 [0.2.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.2.0
 
  * 신규: Marshal 클래스에 복사 생성자를 추가했습니다.
@@ -1330,18 +1330,18 @@ sqldelight {
  * 수정: `.sq` 파일의 열림 여부와 관계없이 IDE 플러그인이 모델 클래스를 즉시 생성하도록 보장했습니다.
  * 수정: IDE와 Gradle 플러그인 모두에서 Windows 경로를 지원합니다.
 
-## [0.1.2] - 2016-02-13 {id="0-1-2-2016-02-13"}
+## [0.1.2] - 2016-02-13 {id="012-2016-02-13"}
 [0.1.2]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.2
 
  * 수정: 대부분의 프로젝트에서 Gradle 플러그인을 사용할 수 없게 만들던 코드를 제거했습니다.
  * 수정: Antlr 런타임에 대한 컴파일러 누락 의존성을 추가했습니다.
 
-## [0.1.1] - 2016-02-12 {id="0-1-1-2016-02-12"}
+## [0.1.1] - 2016-02-12 {id="011-2016-02-12"}
 [0.1.1]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.1
 
  * 수정: Gradle 플러그인이 자신과 동일한 버전의 런타임을 가리키도록 보장했습니다.
 
-## [0.1.0] - 2016-02-12 {id="0-1-0-2016-02-12"}
+## [0.1.0] - 2016-02-12 {id="010-2016-02-12"}
 [0.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/0.1.0
 
 최초 릴리스.

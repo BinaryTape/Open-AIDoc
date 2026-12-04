@@ -22,7 +22,7 @@ Web 背景工作執行緒驅動程式訊息格式允許 SQLDelight 以通用方�
 }
 ```
 
-### `begin_transaction` {id="begintransaction"}
+### `begin_transaction` {id="begin_transaction"}
 
 告知背景工作執行緒應開始一個交易。
 
@@ -34,7 +34,7 @@ Web 背景工作執行緒驅動程式訊息格式允許 SQLDelight 以通用方�
 }
 ```
 
-### `end_transaction` {id="endtransaction"}
+### `end_transaction` {id="end_transaction"}
 
 告知背景工作執行緒應結束當前交易。
 
@@ -46,7 +46,7 @@ Web 背景工作執行緒驅動程式訊息格式允許 SQLDelight 以通用方�
 }
 ```
 
-### `rollback_transaction` {id="rollbacktransaction"}
+### `rollback_transaction` {id="rollback_transaction"}
 
 告知背景工作執行緒回復當前交易。
 

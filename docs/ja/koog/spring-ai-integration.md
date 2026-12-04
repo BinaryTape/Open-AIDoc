@@ -167,7 +167,7 @@ koog.spring.ai.chat.dispatcher.type=AUTO
 
 または、独自の `PromptExecutor` Beanを提供して、自動構成されたものを完全に上書きすることもできます。
 
-### 設定プロパティ (`koog.spring.ai.chat`) {id="configuration-properties-koog-spring-ai-chat"}
+### 設定プロパティ (`koog.spring.ai.chat`) {id="configuration-properties-koogspringaichat"}
 
 | プロパティ | 型 | デフォルト値 | 説明 |
 |---|---|---|---|
@@ -331,7 +331,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 
 または、独自の `LLMEmbeddingProvider` Beanを提供して、自動構成されたアダプターを完全に上書きすることもできます。
 
-### 設定プロパティ (`koog.spring.ai.embedding`) {id="configuration-properties-koog-spring-ai-embedding"}
+### 設定プロパティ (`koog.spring.ai.embedding`) {id="configuration-properties-koogspringaiembedding"}
 
 | プロパティ | 型 | デフォルト値 | 説明 |
 |---|---|---|---|
@@ -466,7 +466,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
     }
     ```
 
-### 設定プロパティ (`koog.spring.ai.chat-memory`) {id="configuration-properties-koog-spring-ai-chat-memory"}
+### 設定プロパティ (`koog.spring.ai.chat-memory`) {id="configuration-properties-koogspringaichat-memory"}
 
 | プロパティ | 型 | デフォルト値 | 説明 |
 |---|---|---|---|
@@ -597,7 +597,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
     }
     ```
 
-### 設定プロパティ (`koog.spring.ai.vectorstore`) {id="configuration-properties-koog-spring-ai-vectorstore"}
+### 設定プロパティ (`koog.spring.ai.vectorstore`) {id="configuration-properties-koogspringaivectorstore"}
 
 | プロパティ | 型 | デフォルト値 | 説明 |
 |---|---|---|---|

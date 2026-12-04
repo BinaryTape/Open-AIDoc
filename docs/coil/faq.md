@@ -2,7 +2,7 @@
 
 遇到常见问题解答中未包含的问题？请在 [StackOverflow](https://stackoverflow.com/questions/tagged/coil) 上查看带有 #coil 标签的内容，或搜索 [Github discussions](https://github.com/coil-kt/coil/discussions)。
 
-## Coil 可以用于 Java 项目或 Kotlin/Java 混合项目吗？ {id="can-coil-be-used-with-java-projects-or-mixed-kotlin-java-projects"}
+## Coil 可以用于 Java 项目或 Kotlin/Java 混合项目吗？ {id="can-coil-be-used-with-java-projects-or-mixed-kotlinjava-projects"}
 
 可以！[点击此处阅读](java_compatibility.md)。
 

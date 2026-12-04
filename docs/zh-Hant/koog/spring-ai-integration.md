@@ -161,7 +161,7 @@ koog.spring.ai.chat.dispatcher.type=AUTO
 
 或者提供您自己的 `PromptExecutor` bean 來完全覆蓋自動配置的 bean。
 
-### 配置屬性 (`koog.spring.ai.chat`) {id="configuration-properties-koog-spring-ai-chat"}
+### 配置屬性 (`koog.spring.ai.chat`) {id="configuration-properties-koogspringaichat"}
 
 | 屬性 | 型別 | 預設值 | 說明 |
 |---|---|---|---|
@@ -322,7 +322,7 @@ koog.spring.ai.embedding.dispatcher.type=AUTO
 
 或者提供您自己的 `LLMEmbeddingProvider` bean 來完全覆蓋自動配置的適配器。
 
-### 配置屬性 (`koog.spring.ai.embedding`) {id="configuration-properties-koog-spring-ai-embedding"}
+### 配置屬性 (`koog.spring.ai.embedding`) {id="configuration-properties-koogspringaiembedding"}
 
 | 屬性 | 型別 | 預設值 | 說明 |
 |---|---|---|---|
@@ -453,7 +453,7 @@ koog.spring.ai.chat-memory.dispatcher.type=AUTO
     }
     ```
 
-### 配置屬性 (`koog.spring.ai.chat-memory`) {id="configuration-properties-koog-spring-ai-chat-memory"}
+### 配置屬性 (`koog.spring.ai.chat-memory`) {id="configuration-properties-koogspringaichat-memory"}
 
 | 屬性 | 型別 | 預設值 | 說明 |
 |---|---|---|---|
@@ -582,7 +582,7 @@ koog.spring.ai.vectorstore.dispatcher.type=AUTO
     }
     ```
 
-### 配置屬性 (`koog.spring.ai.vectorstore`) {id="configuration-properties-koog-spring-ai-vectorstore"}
+### 配置屬性 (`koog.spring.ai.vectorstore`) {id="configuration-properties-koogspringaivectorstore"}
 
 | 屬性 | 型別 | 預設值 | 說明 |
 |---|---|---|---|

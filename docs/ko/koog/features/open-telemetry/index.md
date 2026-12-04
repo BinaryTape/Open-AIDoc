@@ -489,14 +489,14 @@ OpenTelemetry GenAI 시맨틱 컨벤션에 따라 메시지 콘텐츠는 메시�
 - `gen_ai.client.token.usage`: `[1, 4, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864]`
 - `gen_ai.client.operation.duration`: `[0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28, 2.56, 5.12, 10.24, 20.48, 40.96, 81.92]`
 
-### gen_ai.provider.name {id="genai-provider-name"}
+### gen_ai.provider.name {id="gen_aiprovidername"}
 
 모든 데이터 포인트에는 `gen_ai.provider.name` 속성이 포함됩니다.
 
 - `text_completion` 작업의 경우 값은 LLM 제공자 ID(예: `openai`, `anthropic`)입니다.
 - `execute_tool` 작업의 경우 도구 실행이 서드파티 제공자가 아닌 프로세스 내부에서 이루어지므로 값은 `koog`입니다. MCP 도구 실행도 이 값을 유지하며 해당 스팬의 별도 `mcp.*` 속성을 통해 MCP 관련 세부 정보를 표시하므로 도구 메트릭의 카디널리티를 낮게 유지할 수 있습니다.
 
-### error.type {id="error-type"}
+### error.type {id="errortype"}
 
 `error.type`은 GenAI 시맨틱 컨벤션 요구사항에 따라 실패한 `gen_ai.client.operation.duration` 데이터 포인트에만 설정됩니다. 값은 실패를 유발한 오류의 표준 Java 클래스 이름이므로 예외 계층 구조로 제한되어 메트릭 차원으로 사용하기에 안전합니다.
 
@@ -820,7 +820,7 @@ Langfuse는 LLM/에이전트 워크로드에 대한 트레이스 시각화 및 �
 
 Langfuse 연동에 대한 자세한 내용은 [전체 문서](opentelemetry-langfuse-exporter.md)를 참조하세요.
 
-## W&B Weave 연동 {id="integration-with-w-b-weave"}
+## W&B Weave 연동 {id="integration-with-wb-weave"}
 
 W&B Weave는 LLM/에이전트 워크로드에 대한 트레이스 시각화 및 분석을 제공합니다. 사전 정의된 익스포터를 통해 W&B Weave와의 연동을 구성할 수 있습니다.
 

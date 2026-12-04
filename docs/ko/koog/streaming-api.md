@@ -593,7 +593,7 @@ Using " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
     ```
     <!--- KNIT exampleStreamingApiJava04.java -->
 
-### 프레임을 `Message.Response`로 변환하기 (Converting frames to `Message.Response`) {id="converting-frames-to-message-response"}
+### 프레임을 `Message.Response`로 변환하기 (Converting frames to `Message.Response`) {id="converting-frames-to-messageresponse"}
 
 수집된 프레임 리스트를 표준 메시지 객체로 변환할 수 있습니다:
 

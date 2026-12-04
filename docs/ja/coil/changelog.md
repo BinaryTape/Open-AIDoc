@@ -1,19 +1,19 @@
 # 変更履歴
 
-## [3.6.3] - 2026年9月18日 {id="3-6-3-september-18-2026"}
+## [3.6.3] - 2026年9月18日 {id="363-september-18-2026"}
 
 - Kotlin モジュール名のメタデータに含まれる無効な文字が原因で、Android Gradle Plugin 9.4.0 および R8 を使用したビルドが失敗する問題を修正しました。
 
-## [3.6.2] - 2026年9月4日 {id="3-6-2-september-4-2026"}
+## [3.6.2] - 2026年9月4日 {id="362-september-4-2026"}
 
 - 待機中のリクエストがキャンセルされた場合に、`DeDupeConcurrentRequestStrategy` が特定のキーに対するリクエストをハングさせてしまう問題を修正しました。([#3566](https://github.com/coil-kt/coil/pull/3566))
 - Compose Multiplatform 1.13 使用時における JS/WASM のリンケージエラーを修正しました。([#3568](https://github.com/coil-kt/coil/pull/3568))
 
-## [3.6.1] - 2026年9月1日 {id="3-6-1-september-1-2026"}
+## [3.6.1] - 2026年9月1日 {id="361-september-1-2026"}
 
 - ES modules が有効になっている場合に JS ビルドが失敗する問題を修正しました。([#3558](https://github.com/coil-kt/coil/pull/3558))
 
-## [3.6.0] - 2026年8月26日 {id="3-6-0-august-26-2026"}
+## [3.6.0] - 2026年8月26日 {id="360-august-26-2026"}
 
 - **新機能**: JS/WASM における `blob:` URL（オブジェクト URL）の読み込みサポートを追加しました。([#3504](https://github.com/coil-kt/coil/pull/3504))
 - **新機能**: Android 上の `StaticImageDecoder` が不完全な画像（partial images）を受け入れるかどうかを設定するための `ImageRequest.Builder.allowPartialImage` および `ImageLoader.Builder.allowPartialImage` を追加しました。これはデフォルトで有効になっており、以前の Coil リリースと同じ動作です。([#3494](https://github.com/coil-kt/coil/pull/3494))
@@ -30,7 +30,7 @@
 - Skiko を 0.150.1 に更新しました。
 - `kotlinx-io-okio` を 0.9.1 に更新しました。
 
-## [3.5.0] - 2026年6月10日 {id="3-5-0-june-10-2026"}
+## [3.5.0] - 2026年6月10日 {id="350-june-10-2026"}
 
 `3.4.0` からの変更点:
 
@@ -57,7 +57,7 @@
 - Compose を 1.11.1 に更新しました。
 - Skiko を 0.144.6 に更新しました。
 
-## [3.5.0-beta01] - 2026年5月4日 {id="3-5-0-beta01-may-4-2026"}
+## [3.5.0-beta01] - 2026年5月4日 {id="350-beta01-may-4-2026"}
 
 - `iosX64` および `macosX64` ターゲットを削除しました。([#3386](https://github.com/coil-kt/coil/pull/3386))
 - Android の最小 SDK バージョンを 23 に引き上げました。([#3283](https://github.com/coil-kt/coil/pull/3283))
@@ -70,7 +70,7 @@
 - Skiko を 0.144.5 に更新しました。
 - `androidx.annotation` を 1.10.0 に更新しました。
 
-## [3.4.0] - 2026年2月24日 {id="3-4-0-february-24-2026"}
+## [3.4.0] - 2026年2月24日 {id="340-february-24-2026"}
 
 - **新機能**: 同一キーに対する処理中のネットワークリクエストの結合をサポートする `ConcurrentRequestStrategy` を追加しました。([#2995](https://github.com/coil-kt/coil/pull/2995)、[#3326](https://github.com/coil-kt/coil/pull/3326))
     - `DeDupeConcurrentRequestStrategy` はこの動作を有効化し、待機側が処理中のネットワークリクエストの結果を待てるようにします。
@@ -100,7 +100,7 @@
 - `androidx.lifecycle` を 2.9.4 に更新しました。
 - `androidx.exifinterface` を 1.4.2 に更新しました。
 
-## [3.3.0] - 2025年7月22日 {id="3-3-0-july-22-2025"}
+## [3.3.0] - 2025年7月22日 {id="330-july-22-2025"}
 
 - **新機能**: アプリがバックグラウンドにある間、Android 上で `MemoryCache.maxSize` を制限する新しい API を導入しました。
     - `ImageLoader.Builder.memoryCacheMaxSizePercentWhileInBackground` が設定されている場合、アプリがバックグラウンドにある間、`ImageLoader` のメモリキャッシュはその最大サイズの一定割合に制限されます。この設定は現在、デフォルトで無効になっています。
@@ -121,7 +121,7 @@
 - Okio を 3.15.0 に更新しました。
 - Skiko を 0.9.4.2 に更新しました。
 
-## [3.2.0] - 2025年5月13日 {id="3-2-0-may-13-2025"}
+## [3.2.0] - 2025年5月13日 {id="320-may-13-2025"}
 
 `3.1.0` からの変更点:
 
@@ -147,11 +147,11 @@
 - Compose を 1.8.0 に更新しました。
 - `accompanist-drawablepainter` を 0.37.3 に更新しました。
 
-## [3.2.0-rc02] - 2025年4月26日 {id="3-2-0-rc02-april-26-2025"}
+## [3.2.0-rc02] - 2025年4月26日 {id="320-rc02-april-26-2025"}
 
 - JVM 以外のターゲットで `KtorNetworkFetcherFactory` (Ktor 3) を使用して画像を読み込む際に、画像リクエストが `ClosedByteChannelException` で失敗する問題を修正しました。
 
-## [3.2.0-rc01] - 2025年4月24日 {id="3-2-0-rc01-april-24-2025"}
+## [3.2.0-rc01] - 2025年4月24日 {id="320-rc01-april-24-2025"}
 
 - **重要**: Compose `1.8.0` で必要とされているため、`coil-compose` および `coil-compose-core` で Java 11 バイトコードが必要になりました。有効化する方法については[こちら](https://coil-kt.github.io/coil/faq/#how-do-i-target-java-8-or-java-11)を参照してください。
 - `AsyncImagePreviewHandler` の関数型コンストラクタが、`AsyncImagePainter.State.Loading` ではなく `AsyncImagePainter.State.Success` を返すように変更しました。
@@ -168,7 +168,7 @@
 - Skiko を 0.9.4 に更新しました。
 - Coroutines を 1.10.2 に更新しました。
 
-## [3.1.0] - 2025年2月4日 {id="3-1-0-february-4-2025"}
+## [3.1.0] - 2025年2月4日 {id="310-february-4-2025"}
 
 - `AsyncImage` のパフォーマンスを改善しました。
     - コンポーザブルがインスタンス化されるか再利用されるかに応じて、実行時パフォーマンスが 25% から 40% 向上しました。メモリ割り当て（allocations）も 35% から 48% 削減されました。詳細情報は[こちら](https://github.com/coil-kt/coil/pull/2795)を参照してください。
@@ -191,7 +191,7 @@
 - Compose を 1.7.3 に更新しました。
 - `androidx.core` を 1.15.0 に更新しました。
 
-## [3.0.4] - 2024年11月25日 {id="3-0-4-november-25-2024"}
+## [3.0.4] - 2024年11月25日 {id="304-november-25-2024"}
 
 - Android Studio のプレビューでベクター Drawable がレンダリングされない問題を修正しました。
 - サイズが `maxBitmapSize` を超えるリクエストにおける潜在的なメモリキャッシュミスを修正しました。
@@ -204,25 +204,25 @@
 - 即時メインディスパッチャー（immediate main dispatcher）が利用できない場合、Compose では `Dispatchers.Unconfined` にフォールバックするようにしました。これはプレビュー/テスト環境でのみ使用されます。
 - Ktor 2 を `2.3.13` に更新しました。
 
-## [3.0.3] - 2024年11月14日 {id="3-0-3-november-14-2024"}
+## [3.0.3] - 2024年11月14日 {id="303-november-14-2024"}
 
 - `ImageView` の `ScaleType` に基づく `ImageRequest.scale` の設定を修正しました。
 - ファイルを削除した後に、`DiskCache` がエントリの削除を追跡しないエッジケースを修正しました。
 - エラーのログ出力時に、スロー可能オブジェクト（throwable）を `Logger` に渡すようにしました。
 - `kotlin-stdlib-jdk7` および `kotlin-stdlib-jdk8` を `kotlin-stdlib` で置き換えないようにしました。
 
-## [3.0.2] - 2024年11月9日 {id="3-0-2-november-9-2024"}
+## [3.0.2] - 2024年11月9日 {id="302-november-9-2024"}
 
 - Android 上でカスタム `CacheStrategy` を指定して `OkHttpNetworkFetcherFactory` を呼び出した際のクラッシュを修正しました。
 - `CacheControlCacheStrategy` がキャッシュエントリの保持期間（age）を誤って計算する問題を修正しました。
 - API 28 以上において、`ARGB_8888` または `HARDWARE` の場合にのみ `ImageRequest.bitmapConfig` が尊重されていた問題を修正しました。
 
-## [3.0.1] - 2024年11月7日 {id="3-0-1-november-7-2024"}
+## [3.0.1] - 2024年11月7日 {id="301-november-7-2024"}
 
 - ハードウェアビットマップベースの `BitmapImage` で `Image.toBitmap` を呼び出した際のクラッシュを修正しました。
 - `ImageRequest` 以外のモデルに対して、`AsyncImageModelEqualityDelegate.Default` が同等性を誤って比較する問題を修正しました。
 
-## [3.0.0] - 2024年11月4日 {id="3-0-0-november-4-2024"}
+## [3.0.0] - 2024年11月4日 {id="300-november-4-2024"}
 
 Coil 3.0.0 は、[Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/) を完全にサポートした Coil の次のメジャーリリースです。
 
@@ -232,7 +232,7 @@ Coil 3.0.0 は、[Compose Multiplatform](https://www.jetbrains.com/compose-multi
 
 - 残っていた非推奨のメソッドを削除しました。
 
-## [3.0.0-rc02] - 2024年10月28日 {id="3-0-0-rc02-october-28-2024"}
+## [3.0.0-rc02] - 2024年10月28日 {id="300-rc02-october-28-2024"}
 
 [3.x における改善点と重要な変更点の完全なリストについては、アップグレードガイドを確認してください](https://coil-kt.github.io/coil/upgrading_to_coil3/)。`3.0.0-rc01` からの変更点:
 
@@ -247,7 +247,7 @@ Coil 3.0.0 は、[Compose Multiplatform](https://www.jetbrains.com/compose-multi
 - Ktor を `3.0.0` に更新しました。
 - `androidx.annotation` を `1.9.0` に更新しました。
 
-## [3.0.0-rc01] - 2024年10月8日 {id="3-0-0-rc01-october-8-2024"}
+## [3.0.0-rc01] - 2024年10月8日 {id="300-rc01-october-8-2024"}
 
 [3.x における改善点と重要な変更点の完全なリストについては、アップグレードガイドを確認してください](https://coil-kt.github.io/coil/upgrading_to_coil3/)。`3.0.0-alpha10` からの変更点:
 
@@ -264,7 +264,7 @@ Coil 3.0.0 は、[Compose Multiplatform](https://www.jetbrains.com/compose-multi
 - Kotlin を 2.0.20 に更新しました。
 - Okio を 3.9.1 に更新しました。
 
-## [3.0.0-alpha10] - 2024年8月7日 {id="3-0-0-alpha10-august-7-2024"}
+## [3.0.0-alpha10] - 2024年8月7日 {id="300-alpha10-august-7-2024"}
 
 - **破壊的変更**: `ImageLoader.Builder.networkObserverEnabled` を、`NetworkFetcher` 用の `ConnectivityChecker` インターフェースに置き換えました。
     - ネットワークオブザーバーを無効にするには、`KtorNetworkFetcherFactory`/`OkHttpNetworkFetcherFactory` のコンストラクタに `ConnectivityChecker.ONLINE` を渡します。
@@ -284,14 +284,14 @@ AsyncImage(
 - `Image` API から `@ExperimentalCoilApi` を削除しました。
 - Kotlin を 2.0.10 に更新しました。
 
-## [3.0.0-alpha09] - 2024年7月23日 {id="3-0-0-alpha09-july-23-2024"}
+## [3.0.0-alpha09] - 2024年7月23日 {id="300-alpha09-july-23-2024"}
 
 - **破壊的変更**: Ktor 2.x に依存する `io.coil-kt.coil3:coil-network-ktor` アーティファクトの名前を `io.coil-kt.coil3:coil-network-ktor2` に変更しました。さらに、Ktor 3.x に依存する `io.coil-kt.coil3:coil-network-ktor3` を導入しました。`wasmJs` のサポートは Ktor 3.x でのみ利用可能です。
 - **新機能**: 画像リクエストを手動で再開するための `AsyncImagePainter.restart()` を追加しました。
 - `NetworkClient` および関連クラスから `@ExperimentalCoilApi` を削除しました。
 - 不要な `Extras` や `Map` のメモリ割り当てを回避するために `ImageRequest` を最適化しました。
 
-## [2.7.0] - 2024年7月17日 {id="2-7-0-july-17-2024"}
+## [2.7.0] - 2024年7月17日 {id="270-july-17-2024"}
 
 - `ImageLoader.execute`、`AsyncImage`、`SubcomposeAsyncImage`、および `rememberAsyncImagePainter` のパフォーマンスを向上させるため、内部のコルーチン使用方法をわずかに最適化しました。([#2205](https://github.com/coil-kt/coil/pull/2205))
 - チャンク化されたレスポンス（chunked responses）に対してネットワーク呼び出しが重複する問題を修正しました。([#2363](https://github.com/coil-kt/coil/pull/2363))
@@ -299,13 +299,13 @@ AsyncImage(
 - Compose UI を 1.6.8 に更新しました。
 - Okio を 3.9.0 に更新しました。
 
-## [3.0.0-alpha08] - 2024年7月8日 {id="3-0-0-alpha08-july-8-2024"}
+## [3.0.0-alpha08] - 2024年7月8日 {id="300-alpha08-july-8-2024"}
 
 - **破壊的変更**: `ImageRequest` および `ImageLoader` の `dispatcher` メソッドの名前を `coroutineContext` に変更しました。たとえば、`ImageRequest.Builder.dispatcher` は `ImageRequest.Builder.coroutineContext` になりました。このメソッドが任意の `CoroutineContext` を受け入れるようになり、`Dispatcher` を必須としなくなったため、名前が変更されました。
 - 修正: 競合状態により発生する可能性があった `IllegalStateException: Reading a state that was created after the snapshot was taken or in a snapshot that has not yet been applied` を修正しました。
     - 注意: これにより、`Dispatchers.Main.immediate` へのソフトな依存関係が再導入されます。そのため、JVM 上では [`kotlinx-coroutines-swing`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-swing/) への依存関係を再度追加する必要があります。これがインポートされていない場合、`ImageRequest` は即座にディスパッチされず、`ImageRequest.placeholder` の設定やメモリキャッシュからの解決までに 1 フレームの遅延が発生します。
 
-## [3.0.0-alpha07] - 2024年6月26日 {id="3-0-0-alpha07-june-26-2024"}
+## [3.0.0-alpha07] - 2024年6月26日 {id="300-alpha07-june-26-2024"}
 
 - **破壊的変更**: `AsyncImagePainter` はデフォルトで `onDraw` を待機しなくなり、代わりに `Size.ORIGINAL` を使用するようになりました。
     - これにより、[Roborazzi/Paparazzi との互換性の問題](https://github.com/coil-kt/coil/issues/1910)が修正され、テストの信頼性が全体的に向上します。
@@ -335,12 +335,12 @@ AsyncImage(
 - Skiko を 0.8.4 に更新しました。
 - [3.x における重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha06] - 2024年2月29日 {id="3-0-0-alpha06-february-29-2024"}
+## [3.0.0-alpha06] - 2024年2月29日 {id="300-alpha06-february-29-2024"}
 
 - Skiko を 0.7.93 にダウングレードしました。
 - [3.x における重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha05] - 2024年2月28日 {id="3-0-0-alpha05-february-28-2024"}
+## [3.0.0-alpha05] - 2024年2月28日 {id="300-alpha05-february-28-2024"}
 
 - **新機能**: `wasmJs` ターゲットをサポートしました。
 - Android 以外のプラットフォームで `Bitmap` ベースではない `Image` の描画をサポートするため、`DrawablePainter` と `DrawableImage` を作成しました。
@@ -354,7 +354,7 @@ AsyncImage(
 - Skiko を 0.7.94 に更新しました。
 - [3.x における重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [2.6.0] - 2024年2月23日 {id="2-6-0-february-23-2024"}
+## [2.6.0] - 2024年2月23日 {id="260-february-23-2024"}
 
 - `rememberAsyncImagePainter`、`AsyncImage`、および `SubcomposeAsyncImage` を[再起動可能かつスキップ可能（restartable and skippable）](https://developer.android.com/jetpack/compose/performance/stability#functions)にしました。これにより、コンポーザブルの引数のいずれかが変更されない限り再コンポジションを回避できるため、パフォーマンスが向上します。
     - `model` が再コンポジションをトリガーするかどうかを制御するため、オプションの `modelEqualityDelegate` 引数を `rememberAsyncImagePainter`、`AsyncImage`、および `SubcomposeAsyncImage` に追加しました。
@@ -368,7 +368,7 @@ AsyncImage(
 - `androidx.collection` を 1.4.0 に更新しました。
 - `androidx.lifecycle` を 2.7.0 に更新しました。
 
-## [3.0.0-alpha04] - 2024年2月1日 {id="3-0-0-alpha04-february-1-2024"}
+## [3.0.0-alpha04] - 2024年2月1日 {id="300-alpha04-february-1-2024"}
 
 - **破壊的変更**: `OkHttpNetworkFetcherFactory` および `KtorNetworkFetcherFactory` のパブリック API から `Lazy` を削除しました。
 - `OkHttpNetworkFetcherFactory` で `OkHttpClient` の代わりに `Call.Factory` を公開するようにしました。
@@ -376,7 +376,7 @@ AsyncImage(
 - Compose を 1.5.12 にダウングレードしました。
 - [重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha03] - 2024年1月20日 {id="3-0-0-alpha03-january-20-2024"}
+## [3.0.0-alpha03] - 2024年1月20日 {id="300-alpha03-january-20-2024"}
 
 - **破壊的変更**: `coil-network` の名前を `coil-network-ktor` に変更しました。さらに、OkHttp に依存し、Ktor エンジンの指定を必要としない新しい `coil-network-okhttp` アーティファクトを追加しました。
     - インポートするアーティファクトに応じて、`KtorNetworkFetcherFactory` または `OkHttpNetworkFetcherFactory` を使用して `Fetcher.Factory` を手動で参照できます。
@@ -384,7 +384,7 @@ AsyncImage(
 - `AsyncImage` に `clipToBounds` パラメータを追加しました。
 - [重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha02] - 2024年1月10日 {id="3-0-0-alpha02-january-10-2024"}
+## [3.0.0-alpha02] - 2024年1月10日 {id="300-alpha02-january-10-2024"}
 
 - **破壊的変更**: `coil-gif`、`coil-network`、`coil-svg`、および `coil-video` のパッケージが更新され、すべてのクラスがそれぞれ `coil.gif`、`coil.network`、`coil.svg`、`coil.video` の一部になりました。これにより、他のアーティファクトとのクラス名の競合を回避できます。
 - **破壊的変更**: `ImageDecoderDecoder` の名前を `AnimatedImageDecoder` に変更しました。
@@ -397,14 +397,14 @@ AsyncImage(
 - 修正: `coil3.Uri` 解析に関する複数の修正を行いました。
 - [重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [3.0.0-alpha01] - 2023年12月30日 {id="3-0-0-alpha01-december-30-2023"}
+## [3.0.0-alpha01] - 2023年12月30日 {id="300-alpha01-december-30-2023"}
 
 - **新機能**: [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) のサポート。Coil は、Android、JVM、iOS、macOS、および Javascript をサポートする Kotlin Multiplatform ライブラリになりました。
 - Coil の Maven 座標が `io.coil-kt.coil3` に更新され、インポートが `coil3` に更新されました。これにより、バイナリ互換性の問題なしに Coil 3 と Coil 2 を共存させることができます。たとえば、`io.coil-kt:coil:[version]` は `io.coil-kt.coil3:coil:[version]` になりました。
 - Coroutines、Ktor、および AndroidX で使用されている命名規則に合わせて、`coil-base` アーティファクトと `coil-compose-base` アーティファクトの名前がそれぞれ `coil-core` と `coil-compose-core` に変更されました。
 - [重要な変更点の完全なリストについては、アップグレードガイドを確認してください。](https://coil-kt.github.io/coil/upgrading_to_coil3/)
 
-## [2.5.0] - 2023年10月30日 {id="2-5-0-october-30-2023"}
+## [2.5.0] - 2023年10月30日 {id="250-october-30-2023"}
 
 - **新機能**: `coil-video` で `MediaDataSource` の実装のデコードをサポートするため、`MediaDataSourceFetcher.Factory` を追加しました。([#1795](https://github.com/coil-kt/coil/pull/1795))
 - ハードウェアビットマップのブロックリストに `SHIFT6m` デバイスを追加しました。([#1812](https://github.com/coil-kt/coil/pull/1812))
@@ -423,7 +423,7 @@ AsyncImage(
 - `com.squareup.okhttp3` を 4.12.0 に更新しました。
 - `com.squareup.okio` を 3.6.0 に更新しました。
 
-## [2.4.0] - 2023年5月21日 {id="2-4-0-may-21-2023"}
+## [2.4.0] - 2023年5月21日 {id="240-may-21-2023"}
 
 - `DiskCache` の `get`/`edit` の名前を `openSnapshot`/`openEditor` に変更しました。
 - `AsyncImagePainter` で `ColorDrawable` を `ColorPainter` に自動変換しないようにしました。
@@ -438,7 +438,7 @@ AsyncImage(
 - `androidx.profileinstaller:profileinstaller` を 1.3.1 に更新しました。
 - `com.squareup.okhttp3` を 4.11.0 に更新しました。
 
-## [2.3.0] - 2023年3月25日 {id="2-3-0-march-25-2023"}
+## [2.3.0] - 2023年3月25日 {id="230-march-25-2023"}
 
 - **新機能**: `FakeImageLoaderEngine` を含む新しい `coil-test` アーティファクトを導入しました。このクラスは、テストにおいて一貫性のある同期的な（メインスレッドからの）レスポンスを確保するために、イメージローダーのレスポンスをハードコードするのに便利です。詳細については[こちら](https://coil-kt.github.io/coil/testing)を参照してください。
 - **新機能**: `coil-base`（`coil` の子モジュール）および `coil-compose-base`（`coil-compose` の子モジュール）に[ベースラインプロファイル](https://developer.android.com/topic/performance/baselineprofiles/overview)を追加しました。
@@ -457,7 +457,7 @@ AsyncImage(
 - `androidx.lifecycle` を 2.6.1 に更新しました。
 - `okio` を 3.3.0 に更新しました。
 
-## [2.2.2] - 2022年10月1日 {id="2-2-2-october-1-2022"}
+## [2.2.2] - 2022年10月1日 {id="222-october-1-2022"}
 
 - システムコールバックを登録する前に、イメージローダーが完全に初期化されていることを確認するようにしました。[#1465](https://github.com/coil-kt/coil/pull/1465)
 - バンディングを防ぐため、API 30 以上では `VideoFrameDecoder` で優先されるビットマップ設定を指定するようにしました。[#1487](https://github.com/coil-kt/coil/pull/1487)
@@ -466,14 +466,14 @@ AsyncImage(
 - アセットのサブフォルダ内にある動画のデコードを修正しました。[#1489](https://github.com/coil-kt/coil/pull/1489)
 - `androidx.annotation` を 1.5.0 に更新しました。
 
-## [2.2.1] - 2022年9月8日 {id="2-2-1-september-8-2022"}
+## [2.2.1] - 2022年9月8日 {id="221-september-8-2022"}
 
 - 修正: `RoundedCornersTransformation` が `input` ビットマップを適切にスケーリングするようになりました。
 - `kotlin-parcelize` プラグインへの依存関係を削除しました。
 - コンパイル SDK を 33 に更新しました。
 - [#1423](https://github.com/coil-kt/coil/issues/1423) を回避するため、`androidx.appcompat:appcompat-resources` を 1.4.2 にダウングレードしました。
 
-## [2.2.0] - 2022年8月16日 {id="2-2-0-august-16-2022"}
+## [2.2.0] - 2022年8月16日 {id="220-august-16-2022"}
 
 - **新機能**: 動画の再生時間に対するパーセンテージとして動画フレームを指定できるようにするため、`coil-video` に `ImageRequest.videoFramePercent` を追加しました。
 - **新機能**: `BitmapFactoryDecoder` が EXIF の向きデータをどのように扱うかを設定するための `ExifOrientationPolicy` を追加しました。
@@ -489,14 +489,14 @@ AsyncImage(
 - `androidx.appcompat:appcompat-resources` を 1.5.0 に更新しました。
 - `androidx.core` を 1.8.0 に更新しました。
 
-## [2.1.0] - 2022年5月17日 {id="2-1-0-may-17-2022"}
+## [2.1.0] - 2022年5月17日 {id="210-may-17-2022"}
 
 - **新機能**: `ByteArray` の読み込みをサポートしました。([#1202](https://github.com/coil-kt/coil/pull/1202))
 - **新機能**: `ImageRequest.Builder.css` を使用した SVG へのカスタム CSS ルールの設定をサポートしました。([#1210](https://github.com/coil-kt/coil/pull/1210))
 - 修正: `GenericViewTarget` のプライベートメソッドを protected に変更しました。([#1273](https://github.com/coil-kt/coil/pull/1273))
 - コンパイル SDK を 32 に更新しました。([#1268](https://github.com/coil-kt/coil/pull/1268))
 
-## [2.0.0] - 2022年5月10日 {id="2-0-0-may-10-2022"}
+## [2.0.0] - 2022年5月10日 {id="200-may-10-2022"}
 
 Coil 2.0.0 は本ライブラリのメジャーイテレーションであり、破壊的変更が含まれています。アップグレード方法については[アップグレードガイド](https://coil-kt.github.io/coil/upgrading/)を確認してください。
 
@@ -566,7 +566,7 @@ AsyncImage(
 - `ImageView.load` のビルダー引数が最後ではなく最初に適用されていた問題を修正しました。
 - レスポンスが変更されていない場合（304）に HTTP ヘッダーが結合されない問題を修正しました。
 
-## [2.0.0-rc03] - 2022年4月11日 {id="2-0-0-rc03-april-11-2022"}
+## [2.0.0-rc03] - 2022年4月11日 {id="200-rc03-april-11-2022"}
 
 - `ScaleResolver` インターフェースを削除しました。
 - `Size` のコンストラクタを関数に変更しました。
@@ -574,14 +574,14 @@ AsyncImage(
 - `SystemCallbacks.onTrimMemory` における稀なクラッシュに対する保護を追加しました。
 - Coroutines を 1.6.1 に更新しました。
 
-## [2.0.0-rc02] - 2022年3月20日 {id="2-0-0-rc02-march-20-2022"}
+## [2.0.0-rc02] - 2022年3月20日 {id="200-rc02-march-20-2022"}
 
 - `ImageRequest` のデフォルトサイズを、`Size.ORIGINAL` ではなく現在のディスプレイのサイズに戻しました。
 - `DiskCache.Builder` が誤って実験的としてマークされていた問題を修正しました。`DiskCache` のメソッドのみが実験的です。
 - いずれかの寸法が `WRAP_CONTENT` である `ImageView` に画像を読み込む際、制限された寸法に画像を合わせるのではなく、元のサイズで読み込んでしまうケースを修正しました。
 - `MemoryCache.Key`、`MemoryCache.Value`、および `Parameters.Entry` からコンポーネント関数（component functions）を削除しました。
 
-## [2.0.0-rc01] - 2022年3月2日 {id="2-0-0-rc01-march-2-2022"}
+## [2.0.0-rc01] - 2022年3月2日 {id="200-rc01-march-2-2022"}
 
 `1.4.0` からの重要な変更点:
 
@@ -633,7 +633,7 @@ AsyncImage(
 - Compose を 1.1.1 に更新しました。
 - `accompanist-drawablepainter` を 0.23.1 に更新しました。
 
-## [2.0.0-alpha09] - 2022年2月16日 {id="2-0-0-alpha09-february-16-2022"}
+## [2.0.0-alpha09] - 2022年2月16日 {id="200-alpha09-february-16-2022"}
 
 - `AsyncImage` が無効な制約を生成する問題を修正しました。([#1134](https://github.com/coil-kt/coil/pull/1134))
 - `AsyncImagePainter` に `ContentScale` 引数を追加しました。([#1144](https://github.com/coil-kt/coil/pull/1144))
@@ -644,11 +644,11 @@ AsyncImage(
 - `accompanist-drawablepainter` を 0.23.0 に更新しました。
 - `androidx.lifecycle` を 2.4.1 に更新しました。
 
-## [2.0.0-alpha08] - 2022年2月7日 {id="2-0-0-alpha08-february-7-2022"}
+## [2.0.0-alpha08] - 2022年2月7日 {id="200-alpha08-february-7-2022"}
 
 - Okio の `FileSystem` API を使用するように `DiskCache` と `ImageSource` を更新しました。([#1115](https://github.com/coil-kt/coil/pull/1115))
 
-## [2.0.0-alpha07] - 2022年1月30日 {id="2-0-0-alpha07-january-30-2022"}
+## [2.0.0-alpha07] - 2022年1月30日 {id="200-alpha07-january-30-2022"}
 
 - `AsyncImage` のパフォーマンスを大幅に向上させ、`AsyncImage` を `AsyncImage` と `SubcomposeAsyncImage` に分割しました。([#1048](https://github.com/coil-kt/coil/pull/1048))
     - `SubcomposeAsyncImage` は `loading`/`success`/`error`/`content` スロット API を提供し、パフォーマンスが劣るサブコンポジションを使用します。
@@ -667,7 +667,7 @@ AsyncImage(
 - `accompanist-drawablepainter` を 0.22.1-rc に更新しました。
 - `androidx.appcompat:appcompat-resources` を 1.4.1 に更新しました。
 
-## [2.0.0-alpha06] - 2021年12月24日 {id="2-0-0-alpha06-december-24-2021"}
+## [2.0.0-alpha06] - 2021年12月24日 {id="200-alpha06-december-24-2021"}
 
 - バッファリングや一時ファイルなしで、アセット、リソース、およびコンテンツ URI からのデコードをサポートする `ImageSource.Metadata` を追加しました。([#1060](https://github.com/coil-kt/coil/pull/1060))
 - `AsyncImage` が正の制約を持つまで画像リクエストの実行を遅延させるようにしました。([#1028](https://github.com/coil-kt/coil/pull/1028))
@@ -679,7 +679,7 @@ AsyncImage(
 - `accompanist-drawablepainter` を 0.22.0-rc に更新しました。
 - `androidx.collection` を 1.2.0 に更新しました。
 
-## [2.0.0-alpha05] - 2021年11月28日 {id="2-0-0-alpha05-november-28-2021"}
+## [2.0.0-alpha05] - 2021年11月28日 {id="200-alpha05-november-28-2021"}
 
 - **重要**: いずれかの寸法に対して画像の元のサイズを使用できるように `Size` をリファクタリングしました。
     - `Size` は、幅と高さを表す 2 つの `Dimension` 値で構成されるようになりました。`Dimension` は正のピクセル値または `Dimension.Original` のいずれかになります。
@@ -693,7 +693,7 @@ AsyncImage(
 - `androidx.collection-ktx` の代わりに `androidx.collection` に依存するようにしました。
 - OkHttp を 4.9.3 に更新しました。
 
-## [2.0.0-alpha04] - 2021年11月22日 {id="2-0-0-alpha04-november-22-2021"}
+## [2.0.0-alpha04] - 2021年11月22日 {id="200-alpha04-november-22-2021"}
 
 - **新機能**: `coil-compose` に `AsyncImage` を追加しました。
     - `AsyncImage` は、`ImageRequest` を非同期に実行して結果をレンダリングするコンポーザブルです。
@@ -754,7 +754,7 @@ AsyncImage(
 - Compose を 1.1.0-beta03 に更新し、`compose.ui` ではなく `compose.foundation` に依存するようにしました。
 - `androidx.appcompat-resources` を 1.4.0 に更新しました。
 
-## [2.0.0-alpha03] - 2021年11月12日 {id="2-0-0-alpha03-november-12-2021"}
+## [2.0.0-alpha03] - 2021年11月12日 {id="200-alpha03-november-12-2021"}
 
 - Android 29 以上で音楽のサムネイルを読み込む機能を追加しました。([#967](https://github.com/coil-kt/coil/pull/967))
 - 修正: 現在のパッケージのリソースを読み込むために `context.resources` を使用するようにしました。([#968](https://github.com/coil-kt/coil/pull/968))
@@ -767,7 +767,7 @@ AsyncImage(
 - `androidx.lifecycle` を 2.4.0 に更新しました。
     - `lifecycle-common` に統合されたため、`lifecycle-common-java8` への依存関係を削除しました。
 
-## [2.0.0-alpha02] - 2021年10月24日 {id="2-0-0-alpha02-october-24-2021"}
+## [2.0.0-alpha02] - 2021年10月24日 {id="200-alpha02-october-24-2021"}
 
 - [部品表（BOM: Bill of Materials）](https://docs.gradle.org/7.2/userguide/platforms.html#sub:bom_import)を含む新しい `coil-bom` アーティファクトを追加しました。
     - `coil-bom` をインポートすることで、バージョンを指定せずに他の Coil アーティファクトに依存できるようになります。
@@ -777,7 +777,7 @@ AsyncImage(
 - Kotlin を 1.5.31 に更新しました。
 - Compose を 1.0.4 に更新しました。
 
-## [2.0.0-alpha01] - 2021年10月11日 {id="2-0-0-alpha01-october-11-2021"}
+## [2.0.0-alpha01] - 2021年10月11日 {id="200-alpha01-october-11-2021"}
 
 Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであり、新機能、パフォーマンスの向上、API の改善、およびさまざまなバグ修正が含まれています。このリリースは、2.0.0 の安定版リリースまで、将来のアルファリリースとのバイナリ/ソース互換性がない可能性があります。
 
@@ -828,7 +828,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - OkHttp を 4.9.2 に更新しました。
 - Okio を 3.0.0-alpha.10 に更新しました。
 
-## [1.4.0] - 2021年10月6日 {id="1-4-0-october-6-2021"}
+## [1.4.0] - 2021年10月6日 {id="140-october-6-2021"}
 
 - **新機能**: `ImagePainter.State.Success` および `ImagePainter.State.Error` に `ImageResult` を追加しました。([#887](https://github.com/coil-kt/coil/pull/887))
     - これは `ImagePainter.State.Success` および `ImagePainter.State.Error` のシグネチャに対するバイナリ非互換の変更ですが、これらの API は実験的としてマークされています。
@@ -843,7 +843,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Coroutines を 1.5.2 に更新しました。
 - Compose を 1.0.3 に更新しました。
 
-## [1.3.2] - 2021年8月4日 {id="1-3-2-august-4-2021"}
+## [1.3.2] - 2021年8月4日 {id="132-august-4-2021"}
 
 - `coil-compose` が `compose.foundation` ではなく `compose.ui` に依存するようになりました。
     - `compose.ui` は `compose.foundation` のサブセットであるため、より軽量な依存関係です。
@@ -852,12 +852,12 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Coroutines を 1.5.1 に更新しました。
 - `androidx.exifinterface:exifinterface` を 1.3.3 に更新しました。
 
-## [1.3.1] - 2021年7月28日 {id="1-3-1-july-28-2021"}
+## [1.3.1] - 2021年7月28日 {id="131-july-28-2021"}
 
 - Jetpack Compose を `1.0.0` に更新しました。[安定版リリース](https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html)を迎えた Compose チームに心よりお祝い申し上げます！
 - `androidx.appcompat:appcompat-resources` を 1.3.1 に更新しました。
 
-## [1.3.0] - 2021年7月10日 {id="1-3-0-july-10-2021"}
+## [1.3.0] - 2021年7月10日 {id="130-july-10-2021"}
 
 - **新機能**: [Jetpack Compose](https://developer.android.com/jetpack/compose) のサポートを追加しました。[Accompanist](https://github.com/google/accompanist/) の Coil 統合に基づていますが、いくつかの変更が加えられています。詳細については[ドキュメント](https://coil-kt.github.io/coil/compose/)を確認してください。
 - `Transformation` のビットマップ自動変換を有効/無効にする `allowConversionToBitmap` を追加しました。([#775](https://github.com/coil-kt/coil/pull/775))
@@ -868,7 +868,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Licensee が Coil のライセンス URL を見つけられない問題を修正しました。([#774](https://github.com/coil-kt/coil/pull/774))
 - `androidx.core:core-ktx` を 1.6.0 に更新しました。
 
-## [1.2.2] - 2021年6月4日 {id="1-2-2-june-4-2021"}
+## [1.2.2] - 2021年6月4日 {id="122-june-4-2021"}
 
 - 共有状態を持つ Drawable をビットマップに変換する際の競合状態を修正しました。([#771](https://github.com/coil-kt/coil/pull/771))
 - `ImageLoader.Builder.fallback` が `fallback` Drawable ではなく `error` Drawable を設定してしまう問題を修正しました。
@@ -880,11 +880,11 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - `androidx.appcompat:appcompat-resources` を 1.3.0 に更新しました。
 - `androidx.core:core-ktx` を 1.5.0 に更新しました。
 
-## [1.2.1] - 2021年4月27日 {id="1-2-1-april-27-2021"}
+## [1.2.1] - 2021年4月27日 {id="121-april-27-2021"}
 
 - `VideoFrameUriFetcher` が http/https URI を処理しようとする問題を修正しました。([#734](https://github.com/coil-kt/coil/pull/734))
 
-## [1.2.0] - 2021年4月12日 {id="1-2-0-april-12-2021"}
+## [1.2.0] - 2021年4月12日 {id="120-april-12-2021"}
 
 - **重要**: `SvgDecoder` でアスペクト比を計算するために、SVG のビュー境界（view bounds）を使用するようにしました。([#688](https://github.com/coil-kt/coil/pull/688))
     - 以前は、`SvgDecoder` はアスペクト比を決定するために SVG の `width`/`height` 要素を使用していましたが、これは SVG 仕様に正しく準拠していませんでした。
@@ -912,7 +912,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - OkHttp を更新しました (3.12.13)。
 - `androidx.lifecycle:lifecycle-common-java8` を 2.3.1 に更新しました。
 
-## [1.1.1] - 2021年1月11日 {id="1-1-1-january-11-2021"}
+## [1.1.1] - 2021年1月11日 {id="111-january-11-2021"}
 
 - コルーチンが複数回再開されることにより、`ViewSizeResolver.size` が `IllegalStateException` をスローする可能性があったケースを修正しました。
 - メインスレッドから呼び出された場合に `HttpFetcher` が永久にブロックされる問題を修正しました。
@@ -923,7 +923,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Okio を更新しました (2.10.0)。
 - `androidx.exifinterface:exifinterface` を更新しました (1.3.2)。
 
-## [1.1.0] - 2020年11月24日 {id="1-1-0-november-24-2020"}
+## [1.1.0] - 2020年11月24日 {id="110-november-24-2020"}
 
 - **重要**: `ImageView` のスケールタイプ `CENTER` および `MATRIX` が `OriginalSize` に解決されるように変更しました。([#587](https://github.com/coil-kt/coil/pull/587))
     - この変更は、リクエストのサイズが明示的に指定されていない場合の暗黙的なサイズ解決アルゴリズムにのみ影響します。
@@ -943,7 +943,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Kotlin を更新し (1.4.20)、`kotlin-parcelize` プラグインに移行しました。
 - Coroutines を更新しました (1.4.1)。
 
-## [1.0.0] - 2020年10月22日 {id="1-0-0-october-22-2020"}
+## [1.0.0] - 2020年10月22日 {id="100-october-22-2020"}
 
 `0.13.0` からの変更点:
 - `Context.imageLoader` 拡張関数を追加しました。([#534](https://github.com/coil-kt/coil/pull/534))
@@ -957,7 +957,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Okio を 2.9.0 に更新しました。
 - `androidx.exifinterface:exifinterface` を 1.3.1 に更新しました。
 
-## [1.0.0-rc3] - 2020年9月21日 {id="1-0-0-rc3-september-21-2020"}
+## [1.0.0-rc3] - 2020年9月21日 {id="100-rc3-september-21-2020"}
 
 - 不安定性を理由に、[`-Xjvm-default=all`](https://blog.jetbrains.com/kotlin/2020/07/kotlin-1-4-m3-generating-default-methods-in-interfaces/) コンパイラフラグの使用を元に戻しました。
     - **これは以前のリリース候補版とソース互換性がありますが、バイナリ非互換の変更です。**
@@ -967,13 +967,13 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - AndroidX の依存関係を更新しました:
     - `androidx.exifinterface:exifinterface` -> 1.3.0
 
-## [1.0.0-rc2] - 2020年9月3日 {id="1-0-0-rc2-september-3-2020"}
+## [1.0.0-rc2] - 2020年9月3日 {id="100-rc2-september-3-2020"}
 
 - **このリリースには Kotlin 1.4.0 以上が必要です。**
 - [0.13.0](#0130-september-3-2020) に存在するすべての変更が含まれます。
 - `stdlib-jdk8` ではなくベースの Kotlin `stdlib` に依存するようにしました。
 
-## [0.13.0] - 2020年9月3日 {id="0-13-0-september-3-2020"}
+## [0.13.0] - 2020年9月3日 {id="0130-september-3-2020"}
 
 - **重要**: デフォルトで Interceptor チェーンをメインスレッドで起動するようにしました。([#513](https://github.com/coil-kt/coil/pull/513))
     - これにより、メモリキャッシュがメインスレッド上で同期的にチェックされていた `0.11.0` 以前の動作がほぼ復元されます。
@@ -998,7 +998,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Coroutines を 1.3.9 に更新しました。
 - Okio を 2.8.0 に更新しました。
 
-## [1.0.0-rc1] - 2020年8月18日 {id="1-0-0-rc1-august-18-2020"}
+## [1.0.0-rc1] - 2020年8月18日 {id="100-rc1-august-18-2020"}
 
 - **このリリースには Kotlin 1.4.0 以上が必要です。**
 - Kotlin を 1.4.0 に更新し、[`-Xjvm-default=all`](https://blog.jetbrains.com/kotlin/2020/07/kotlin-1-4-m3-generating-default-methods-in-interfaces/) を有効にしました。
@@ -1007,7 +1007,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - 0.12.0 に存在していたすべての非推奨メソッドを削除しました。
 - Coroutines を 1.3.9 に更新しました。
 
-## [0.12.0] - 2020年8月18日 {id="0-12-0-august-18-2020"}
+## [0.12.0] - 2020年8月18日 {id="0120-august-18-2020"}
 
 - **破壊的変更**: `LoadRequest` と `GetRequest` は `ImageRequest` に置き換えられました:
     - `ImageLoader.execute(LoadRequest)` -> `ImageLoader.enqueue(ImageRequest)`
@@ -1063,7 +1063,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
     - `androidx.appcompat:appcompat-resources` -> 1.2.0
     - `androidx.core:core-ktx` -> 1.3.1
 
-## [0.11.0] - 2020年5月14日 {id="0-11-0-may-14-2020"}
+## [0.11.0] - 2020年5月14日 {id="0110-may-14-2020"}
 
 - **破壊的変更**: **このバージョンでは、既存のすべての非推奨関数が削除されます。**
     - これにより、アプリ起動時にコードを実行しないよう、Coil の `ContentProvider` を削除できるようになります。
@@ -1087,7 +1087,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Coroutines を 1.3.6 に更新しました。
 - OkHttp を 3.12.11 に更新しました。
 
-## [0.10.1] - 2020年4月26日 {id="0-10-1-april-26-2020"}
+## [0.10.1] - 2020年4月26日 {id="0101-april-26-2020"}
 
 - API 23 以下で大きな PNG をデコードする際の OOM（メモリ不足）を修正しました。([#372](https://github.com/coil-kt/coil/pull/372))
     - これにより、PNG ファイルに対する EXIF の向きのデコードが無効になります。PNG の EXIF の向きはめったに使用されず、PNG の EXIF データの読み取り（空の場合でも）はファイル全体をメモリにバッファリングする必要があるため、パフォーマンスに悪影響を与えます。
@@ -1097,7 +1097,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 
 - Okio を 2.6.0 に更新しました。
 
-## [0.10.0] - 2020年4月20日 {id="0-10-0-april-20-2020"}
+## [0.10.0] - 2020年4月20日 {id="0100-april-20-2020"}
 
 ### ハイライト {id="highlights"}
 
@@ -1210,7 +1210,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - AndroidX の依存関係を更新しました:
     - `androidx.exifinterface:exifinterface` -> 1.2.0
 
-## [0.9.5] - 2020年2月6日 {id="0-9-5-february-6-2020"}
+## [0.9.5] - 2020年2月6日 {id="095-february-6-2020"}
 
 - 修正: ハードウェアアクセラレーションが有効かどうかを確認する前に、ビューがアタッチされていることを確認するようにしました。これにより、ハードウェアビットマップを要求したときにメモリキャッシュをミスするケースが修正されます。
 
@@ -1219,7 +1219,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - AndroidX の依存関係を更新しました:
     - `androidx.core:core-ktx` -> 1.2.0
 
-## [0.9.4] - 2020年2月3日 {id="0-9-4-february-3-2020"}
+## [0.9.4] - 2020年2月3日 {id="094-february-3-2020"}
 
 - 修正: ImageDecoderDecoder でダウンサンプリングする際のアスペクト比を尊重するようにしました。@zhanghai に感謝します。
 
@@ -1228,7 +1228,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - 以前は、キャッシュされたビットマップの設定（config）がリクエストで指定された設定以上であれば、メモリキャッシュから返されていました。たとえば、`ARGB_8888` のビットマップを要求した場合、メモリキャッシュから `RGBA_F16` のビットマップが返される可能性がありました。今後は、キャッシュされた設定と要求された設定が等しい必要があります。
 - `CrossfadeDrawable` および `CrossfadeTransition` の `scale` と `durationMillis` をパブリックにしました。
 
-## [0.9.3] - 2020年2月1日 {id="0-9-3-february-1-2020"}
+## [0.9.3] - 2020年2月1日 {id="093-february-1-2020"}
 
 - 修正: `ScaleDrawable` 内の子 Drawable を確実に中央揃えにするよう平行移動（translate）するようにしました。
 - 修正: GIF および SVG が境界を完全に埋めないケースを修正しました。
@@ -1244,7 +1244,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - AndroidX の依存関係を更新しました:
     - `androidx.lifecycle:lifecycle-common-java8` -> 2.2.0
 
-## [0.9.2] - 2020年1月19日 {id="0-9-2-january-19-2020"}
+## [0.9.2] - 2020年1月19日 {id="092-january-19-2020"}
 
 - 修正: API 19 未満での GIF のデコードを修正しました。@mario に感謝します。
 - 修正: ラスター化されたベクター Drawable がサンプリング済みとしてマークされない問題を修正しました。
@@ -1266,11 +1266,11 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 
 - OkHttp を 3.12.8 に更新しました。
 
-## [0.9.1] - 2019年12月30日 {id="0-9-1-december-30-2019"}
+## [0.9.1] - 2019年12月30日 {id="091-december-30-2019"}
 
 - 修正: `LoadRequestBuilder.crossfade(false)` を呼び出した際のクラッシュを修正しました。
 
-## [0.9.0] - 2019年12月30日 {id="0-9-0-december-30-2019"}
+## [0.9.0] - 2019年12月30日 {id="090-december-30-2019"}
 
 - **破壊的変更**: `Transformation.transform` に `Size` パラメータが含まれるようになりました。これは、`Target` のサイズに基づいて出力 `Bitmap` のサイズを変更する transformation をサポートするためです。また、transformation を含むリクエストは[画像サンプリング](https://coil-kt.github.io/coil/getting_started/#image-sampling)の対象外となります。
 - **破壊的変更**: `Transformation` があらゆるタイプの `Drawable` に適用されるようになりました。以前は、入力 `Drawable` が `BitmapDrawable` でない場合、`Transformation` はスキップされていました。今後は、`Transformation` を適用する前に `Drawable` が `Bitmap` にレンダリングされます。
@@ -1308,7 +1308,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - AndroidX の依存関係を更新しました:
     - `androidx.exifinterface:exifinterface` -> 1.1.0
 
-## [0.8.0] - 2019年10月22日 {id="0-8-0-october-22-2019"}
+## [0.8.0] - 2019年10月22日 {id="080-october-22-2019"}
 
 - **破壊的変更**: `SvgDrawable` は削除されました。代わりに、SVG は `SvgDecoder` によって `BitmapDrawable` に事前レンダリングされるようになりました。これにより、SVG の**メインスレッドでのレンダリング負荷が大幅に軽減されます**。また、`SvgDecoder` のコンストラクタに `Context` が必要になりました。
 - **破壊的変更**: `SparseIntArraySet` 拡張関数が `coil.extension` パッケージに移動しました。
@@ -1345,7 +1345,7 @@ Coil 2.0.0 は本ライブラリの次のメジャーイテレーションであ
 - Okio を 2.4.1 に更新しました。
 - `coil-base` における `appcompat-resources` の依存関係を `compileOnly` から `implementation` に変更しました。
 
-## [0.7.0] - 2019年9月8日 {id="0-7-0-september-8-2019"}
+## [0.7.0] - 2019年9月8日 {id="070-september-8-2019"}
 - **破壊的変更**: `ImageLoaderBuilder.okHttpClient(OkHttpClient.Builder.() -> Unit)` は `ImageLoaderBuilder.okHttpClient(() -> OkHttpClient)` になりました。また、初期化処理はバックグラウンドスレッドで遅延呼び出しされるようになりました。**カスタムの `OkHttpClient` を設定する場合は、ディスクキャッシュを有効にするために `OkHttpClient.cache` を設定する必要があります。** カスタムの `OkHttpClient` を設定しない場合、Coil はディスクキャッシュが有効化されたデフォルトの `OkHttpClient` を作成します。Coil のデフォルトのキャッシュは、`CoilUtils.createDefaultCache(context)` を使用して作成できます。例:
 
 ```kotlin
@@ -1396,12 +1396,12 @@ val imageLoader = ImageLoader(context) {
     - `androidx.lifecycle:lifecycle-common-java8` -> 2.1.0
 - `appcompat` をオプションの `compileOnly` 依存関係として `appcompat-resources` に置き換えました。`appcompat-resources` ははるかに小さなアーティファクトです。
 
-## [0.6.1] - 2019年8月16日 {id="0-6-1-august-16-2019"}
+## [0.6.1] - 2019年8月16日 {id="061-august-16-2019"}
 - 新機能: RequestBuilder に `transformations(List<Transformation>)` を追加しました。
 - 修正: ファイル URI のキャッシュキーに最終更新日時を追加しました。
 - 修正: View の寸法が少なくとも 1px として評価されることを保証するようにしました。
 - 修正: フレーム間で MovieDrawable のキャンバスをクリアするようにしました。
 - 修正: アセットが正しく開かれるようにしました。
 
-## [0.6.0] - 2019年8月12日 {id="0-6-0-august-12-2019"}
+## [0.6.0] - 2019年8月12日 {id="060-august-12-2019"}
 - 初回リリース。

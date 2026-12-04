@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Bedr
 
 KoogフレームワークとAWS Bedrockの統合を使用して、インテリジェントなAIエージェントを作成するための包括的なガイドへようこそ。このノートブックでは、自然言語のコマンドを通じてシンプルなスイッチデバイスを制御できる、実用的なエージェントの構築手順を説明します。
 
-## 学習内容 {id="what-you-ll-learn"}
+## 学習内容 {id="what-youll-learn"}
 
 - Kotlinのアノテーションを使用してAIエージェント用のカスタムツールを定義する方法
 - LLM駆動型エージェントのためのAWS Bedrock統合の設定

@@ -47,8 +47,10 @@ export default defineConfig({
   ignoreDeadLinks: 'localhostLinks',
   // Koog's snippets are parts of pages (--8<--, expanded from these files by
   // plugins/vite/mkdocs-snippets.ts), not pages: its mkdocs.yml has
-  // `exclude_docs: /snippets/`.
-  srcExclude: ['koog/snippets/**', '*/koog/snippets/**'],
+  // `exclude_docs: /snippets/`. So are SQLDelight's common/ files, which its
+  // pages include ({% include 'common/…' %}, plugins/vite/vite-liquid-include):
+  // sqldelight.github.io has no page of them (P3-44).
+  srcExclude: ['koog/snippets/**', '*/koog/snippets/**', 'sqldelight/common/**', '*/sqldelight/common/**'],
   metaChunk: true,
   buildConcurrency: resolveBuildConcurrency(),
   // Default content locale is zh-Hans (root; no URL prefix). See shared/locales.ts.

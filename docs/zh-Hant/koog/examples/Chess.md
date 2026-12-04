@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Ches
 
 本教學示範如何使用 Koog 架構建置一個智慧西洋棋下棋代理程式。我們將探索關鍵概念，包括工具整合、代理程式策略、記憶體優化以及互動式 AI 決策。
 
-## 你將學到什麼 {id="what-you-ll-learn"}
+## 你將學到什麼 {id="what-youll-learn"}
 
 - 如何為複雜遊戲建立領域特定的資料結構模型
 - 建立自訂工具，讓代理程式可用於與環境互動

@@ -4,6 +4,7 @@ import { GoogleGenAI } from "@google/genai";
 import { fileURLToPath } from "url";
 import pLimit from "p-limit";
 import { toContentRelPath } from "../../shared/content-paths.ts";
+import { DOC_FRAMEWORKS } from "../../shared/doc-frameworks.ts";
 import { loadPageCheck } from "./utils/page-check.mjs";
 import { applySourceAnchors } from "./utils/heading-anchors.mjs";
 import { applySourceLinkAnchors } from "./utils/link-anchors.mjs";
@@ -431,7 +432,7 @@ function summarizeProblems(problems) {
 }
 
 // Translate one file into one language and write the result
-async function translateUnit(filePath, targetLang, source, pageCheck = null) {
+async function translateUnit(filePath, targetLang, source, pageCheck = null, framework = undefined) {
   const prompt = prepareTranslationPrompt(source, targetLang);
   let translated = cleanupTranslation(await callGemini(prompt, targetLang), source);
 
@@ -451,8 +452,9 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null) {
   const targetPath = getTargetPath(filePath, targetLang);
 
   // Translating a heading changes the anchor generated from it, which
-  // would break every upstream `page.md#anchor` link pointing at it.
-  const anchored = applySourceAnchors(translated, source);
+  // would break every upstream `page.md#anchor` link pointing at it. The
+  // anchor is the one the documentation's own tool gives (P3-43).
+  const anchored = applySourceAnchors(translated, source, { framework });
   if (anchored.unpaired > 0) {
     console.warn(
       `⚠️ ${anchored.unpaired} heading(s) of ${targetPath} keep no upstream anchor: ${anchored.drift}`
@@ -644,7 +646,7 @@ export async function translateFiles(repoConfig, work, { pageCheck = undefined }
     for (const lang of langs) {
       jobs.push(limit(async () => {
         try {
-          translatedPaths.push(await withRetry(() => translateUnit(file, lang, source, pageCheck), {
+          translatedPaths.push(await withRetry(() => translateUnit(file, lang, source, pageCheck, DOC_FRAMEWORKS[repoConfig.docType]), {
             label: `${file} → ${lang}`,
           }));
         } catch (error) {

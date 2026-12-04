@@ -22,7 +22,7 @@ Webワーカードライバーのメッセージ形式により、SQLDelightは�
 }
 ```
 
-### `begin_transaction` {id="begintransaction"}
+### `begin_transaction` {id="begin_transaction"}
 
 ワーカーにトランザクションを開始するように指示します。
 
@@ -34,7 +34,7 @@ Webワーカードライバーのメッセージ形式により、SQLDelightは�
 }
 ```
 
-### `end_transaction` {id="endtransaction"}
+### `end_transaction` {id="end_transaction"}
 
 ワーカーに現在のトランザクションを終了するように指示します。
 
@@ -46,7 +46,7 @@ Webワーカードライバーのメッセージ形式により、SQLDelightは�
 }
 ```
 
-### `rollback_transaction` {id="rollbacktransaction"}
+### `rollback_transaction` {id="rollback_transaction"}
 
 ワーカーに現在のトランザクションをロールバックするように指示します。
 

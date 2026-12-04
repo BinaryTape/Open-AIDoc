@@ -192,7 +192,12 @@ function resolveInternalPage(fromUrl, href) {
   if (!pathOnly) return null
 
   const lastSeg = pathOnly.split('/').pop() || ''
-  // Static assets and leftover .md refs are not page routes for this gate.
+  // No page is served at its .md: such a link is a 404 (SQLDelight had 40,
+  // `…/gradle.md`, until the link rewrite was fixed: P3-45).
+  if (lastSeg.endsWith('.md')) {
+    return { path: href, candidates: [] }
+  }
+  // Static assets are not page routes for this gate.
   if (lastSeg.includes('.') && !lastSeg.endsWith('.html')) {
     return null
   }

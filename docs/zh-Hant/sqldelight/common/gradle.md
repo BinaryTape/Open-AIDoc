@@ -90,7 +90,7 @@
     srcDirs = ['src/main/sqldelight']
     ```
 
-#### `srcDirs(vararg objects: Any)` {id="srcdirs-vararg-objects-any"}
+#### `srcDirs(vararg objects: Any)` {id="srcdirsvararg-objects-any"}
 
 外掛程式將在其中尋找您的 `.sq` 和 `.sqm` 檔案的物件集合。
 

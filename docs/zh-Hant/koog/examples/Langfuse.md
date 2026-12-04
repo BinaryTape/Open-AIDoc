@@ -9,7 +9,7 @@ https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/Lang
 
 此筆記本展示如何使用 OpenTelemetry 將 Koog Agent 追蹤匯出至您的 Langfuse 執行個體。您將設定環境變數、執行一個簡單的 Agent，然後在 Langfuse 中檢查 span 和追蹤。
 
-## 您將學到什麼 {id="what-you-ll-learn"}
+## 您將學到什麼 {id="what-youll-learn"}
 
 - Koog 如何與 OpenTelemetry 整合以發送追蹤
 - 如何透過環境變數配置 Langfuse 匯出器
