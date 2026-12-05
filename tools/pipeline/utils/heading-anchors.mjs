@@ -68,6 +68,55 @@ export function headingAnchor(text, framework) {
 }
 
 /**
+ * The anchor each upstream heading has on the published page, in order.
+ *
+ * Headings that slug alike are told apart the way each generator does it:
+ * Python-Markdown's toc appends `_1`, `_2` (sqldelight.github.io changelog:
+ * `added`, `added_1`) and counts every id already on the page, explicit ones
+ * included; github-slugger appends `-1`, `-2` (insert-koin.io releases: `new`,
+ * `new-1`) and counts the slugs it handed out. Writerside's published pages have
+ * no such headings to go by, so its repeats keep the plain anchor (P3-46).
+ *
+ * @param {{text: string, attrs: string | null}[]} headings - listHeadings of the source
+ * @param {string} [framework]
+ * @returns {string[]}
+ */
+export function upstreamAnchors(headings, framework) {
+  const explicit = headings.map((h) => h.attrs?.match(/\bid="([^"]+)"|(?:^|\s)#([\w-]+)/))
+  const explicitId = (m) => m && (m[1] ?? m[2])
+  if (framework === 'MKDocs') {
+    const used = new Set(explicit.map(explicitId).filter(Boolean))
+    return headings.map((h, i) => {
+      const own = explicitId(explicit[i])
+      if (own) return own
+      let id = headingAnchor(h.text, framework)
+      while (used.has(id) || !id) {
+        const counted = id.match(/^(.*)_([0-9]+)$/)
+        id = counted ? `${counted[1]}_${Number(counted[2]) + 1}` : `${id}_1`
+      }
+      used.add(id)
+      return id
+    })
+  }
+  if (framework === 'Docusaurus') {
+    const occurrences = new Map()
+    return headings.map((h, i) => {
+      const own = explicitId(explicit[i])
+      if (own) return own
+      const base = headingAnchor(h.text, framework)
+      let id = base
+      while (occurrences.has(id)) {
+        occurrences.set(base, occurrences.get(base) + 1)
+        id = `${base}-${occurrences.get(base)}`
+      }
+      occurrences.set(id, 0)
+      return id
+    })
+  }
+  return headings.map((h, i) => explicitId(explicit[i]) ?? headingAnchor(h.text, framework))
+}
+
+/**
  * Heading lines outside fenced code blocks, in document order.
  * `attrs` is the trailing `{...}` block, if the heading carries one.
  */
@@ -154,6 +203,22 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
   )
   const titleAnchor = documentTitleAnchor(translated, framework)
   if (titleAnchor) used.add(titleAnchor)
+  const anchors = new Map(
+    upstreamAnchors(sourceHeadings, framework).map((anchor, i) => [sourceHeadings[i], anchor])
+  )
+  // Our H1 never carries its upstream anchor (see below), so that anchor is free
+  // on the page, and a link to it would land nowhere. The first heading upstream
+  // numbered away from it takes it back: Koog's agent-events has the H1 "Agent
+  // events" (`agent-events`) and an H2 of the same name (`agent-events_1`), and
+  // links `#agent-events`. Later repeats keep upstream's numbers.
+  sourceHeadings.forEach((h1, i) => {
+    if (h1.level !== 1) return
+    const plain = headingAnchor(h1.text, framework)
+    const repeat = sourceHeadings.slice(i + 1).find(
+      (h) => h.level > 1 && !(h.attrs && /\bid=|(^|\s)#/.test(h.attrs)) && headingAnchor(h.text, framework) === plain
+    )
+    if (repeat && plain && anchors.get(h1) === plain) anchors.set(repeat, plain)
+  })
   let added = 0
 
   targetHeadings.forEach((target, i) => {
@@ -165,15 +230,13 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
     if (target.level === 1) return
     if (target.attrs && /(^|\s)(id=|#)/.test(target.attrs)) return
 
-    const anchor = from.attrs
-      ? (from.attrs.match(/\bid="([^"]+)"/)?.[1] ?? headingAnchor(from.text, framework))
-      : headingAnchor(from.text, framework)
+    const anchor = anchors.get(from)
     // A heading with no ASCII word characters (an upstream heading that is
     // itself CJK, say) has no anchor worth preserving.
     if (!anchor) return
-    // Two headings can share a slug; upstream links then point at the first.
-    // Leave the later ones to VitePress rather than inventing a suffix — ids
-    // have to stay unique within a page or the build fails.
+    // Ids have to stay unique within a page or the build fails. Where upstream
+    // repeats a slug (Writerside) or the translation already holds it, leave the
+    // heading to VitePress rather than inventing a suffix upstream lacks.
     if (used.has(anchor)) return
     used.add(anchor)
 

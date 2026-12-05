@@ -79,12 +79,12 @@ Kotlin `2.3.20`。
 
 基于 4.2.0 的补丁版本：作用域解析修复、ABI 恢复以及更完善的诊断信息。
 
-### 新增
+### 新增 {id="new-1"}
 
 `koin-core`
 - 更清晰的作用域解析错误信息。
 
-### 错误修复
+### 错误修复 {id="bug-fixes-1"}
 
 `koin-core`
 - 修复 #2387：`CoreResolverV2` 在链接作用域上丢失了堆叠形参查找的问题。
@@ -96,7 +96,7 @@ Kotlin `2.3.20`。
 
 Kotlin `2.3.20`。所有库版本请见 [libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.2.0/projects/gradle/libs.versions.toml)。
 
-### 新增
+### 新增 {id="new-2"}
 
 `koin-core`
 - 全新 `CoreResolverV2`：更快地访问堆叠形参、子作用域与 ViewModel 作用域解析、针对每个作用域优化了 `ThreadLocal` 加载。
@@ -202,7 +202,7 @@ Koin 编译器插件是一个原生的 Kotlin 编译器插件。它取代了基�
 
 Kotlin `2.1.21`。
 
-### 新增
+### 新增 {id="new-3"}
 
 `koin-compose-viewmodel-navigation`
 - `sharedKoinViewModel` 增加了可选的 `navGraphRoute` 形参，适用于 Compose Navigation。
@@ -220,7 +220,7 @@ Kotlin `2.1.21`。
 - 测试：Robolectric 4.15.1、Benchmark 0.4.14
 - 构建：Binary Validator 0.18.1、NMCP 1.1.0
 
-### 错误修复
+### 错误修复 {id="bug-fixes-2"}
 
 `koin-core`
 - 还原了导致兼容性错误的日志记录器约束。
@@ -233,7 +233,7 @@ Kotlin `2.1.21`。
 
 Kotlin `2.1.20`。
 
-### 新增
+### 新增 {id="new-4"}
 
 `koin-core`
 - `KoinConfiguration` API，用于包装 Koin 配置。
@@ -329,7 +329,7 @@ conf.verify(extraTypes = androidTypes)
 `koin-core-annotations`
 - `@InjectedParam` 和 `@Provided` 将属性标记为注入形参或动态提供的依赖项。目前供 `Verify` API 使用。
 
-### 实验性功能
+### 实验性功能 {id="experimental-1"}
 
 `koin-core`
 - Wasm：使用 Kotlin 2.1.20 的 UUID 生成。
@@ -373,7 +373,7 @@ class ComponentBParam(@InjectedParam val a: ComponentA)
 class ComponentBProvided(@Provided val a: ComponentA)
 ```
 
-### 弃用
+### 弃用 {id="deprecated-1"}
 
 `koin-android`
 - `ScopeViewModel` 已弃用。请使用来自 `koin-core-viewmodel` 的 `ScopeViewModel` 类。
@@ -393,7 +393,7 @@ class ComponentBProvided(@Provided val a: ComponentA)
 `koin-ktor`
 - `Application.koin` 已弃用，推荐使用 `Application.koinModules` 和 `Application.koinModule`。
 
-### 破坏性变更
+### 破坏性变更 {id="breaking-1"}
 
 `koin-android`
 - 移除了旧的状态 ViewModel API：
@@ -413,7 +413,7 @@ Kotlin `2.0.21`。
 
 所有库版本请见 [libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/4.0.4/projects/gradle/libs.versions.toml)。
 
-### 新增
+### 新增 {id="new-5"}
 
 `koin-core`
 - `KoinPlatformTools.generateId()` 现在使用 Kotlin 的 `kotlin.uuid` API，可在所有平台上生成真实的 UUID。
@@ -431,7 +431,7 @@ Kotlin `2.0.21`。
 - `lazyModule()`
 - `KoinPlatformCoroutinesTools`
 
-### 实验性功能
+### 实验性功能 {id="experimental-2"}
 
 `koin-test`
 - `ParameterTypeInjection`：为 `Verify` API 声明动态形参注入。
@@ -444,7 +444,7 @@ Kotlin `2.0.21`。
 - `rememberKoinScope`：通过 `@Composable` 加载和卸载 Koin 作用域。
 - `KoinScope`：为所有子可组合项加载 Koin 作用域。
 
-### 弃用
+### 弃用 {id="deprecated-2"}
 
 `koin-test`
 - 整个 `checkModules` API。请迁移至 `Verify` API。
@@ -465,7 +465,7 @@ Kotlin `2.0.21`。
 - ViewModel DSL 已弃用，推荐使用 `koin-core` 中的共享 DSL。
 - `koinNavViewModel` 已弃用，推荐使用 `koinViewModel`。
 
-### 破坏性变更
+### 破坏性变更 {id="breaking-2"}
 
 在上一里程碑中弃用后，以下 API 现已移除。所有带有 `@KoinReflectAPI` 注解的 API 也已移除。
 
@@ -491,7 +491,7 @@ Kotlin `1.9.22`。
 
 所有库版本请见 [libs.versions.toml](https://github.com/InsertKoinIO/koin/blob/3.5.6/projects/gradle/libs.versions.toml)。
 
-### 新增
+### 新增 {id="new-6"}
 
 `koin-core`
 - `KoinContext` 新增了以下函数：
@@ -516,7 +516,7 @@ Kotlin `1.9.22`。
 - Koin Ktor 插件中新增了监控功能。
 - `RequestScope`：用于将实例的作用域限定在 Ktor 请求中。
 
-### 实验性功能
+### 实验性功能 {id="experimental-3"}
 
 `koin-android`
 - `ViewModelScope`：用于 ViewModel 作用域的实验性 API。
@@ -524,7 +524,7 @@ Kotlin `1.9.22`。
 `koin-core-coroutines`
 - 用于在后台加载模块的新 API。
 
-### 弃用
+### 弃用 {id="deprecated-3"}
 
 `koin-android`
 - `getLazyViewModelForClass()`：使用复杂且会调用默认全局上下文。请使用 Activity 和 Fragment API。
@@ -535,7 +535,7 @@ Kotlin `1.9.22`。
 - `getViewModel()` 已弃用，推荐使用 `koinViewModel()`。
 - `rememberKoinInject()` 已弃用，推荐使用 `koinInject()`。
 
-### 破坏性变更
+### 破坏性变更 {id="breaking-3"}
 
 `koin-core`
 - 由 `Koin.loadModules(modules: List<Module>, allowOverride: Boolean = true, createEagerInstances: Boolean = false)` 取代 `Koin.loadModules(modules: List<Module>, allowOverride: Boolean = true)`。
@@ -549,7 +549,7 @@ Kotlin `1.9.22`。
 
 Kotlin `1.8.21`。
 
-### 新增
+### 新增 {id="new-7"}
 
 `koin-core`
 - `ExtensionManager` API：用于为 Koin 编写扩展引擎（`ExtensionManager` 和 `KoinExtension`）。
@@ -577,19 +577,19 @@ Kotlin `1.8.21`。
 - `koinInject` 与 `rememberKoinInject`。
 - `KoinApplication`。
 
-### 实验性功能
+### 实验性功能 {id="experimental-4"}
 
 `koin-compose`
 - `rememberKoinModules`。
 - `KoinScope` 与 `rememberKoinScope`。
 
-### 弃用
+### 弃用 {id="deprecated-4"}
 
 `koin-compose`
 - `inject()` 已弃用，推荐使用 `get()`，以避免使用延迟函数。
 - `viewModel()` 已弃用，推荐使用 `getViewModel()`，以避免使用延迟函数。
 
-### 破坏性变更
+### 破坏性变更 {id="breaking-4"}
 
 `koin-android`
 - 移除了 `LifecycleScopeDelegate`。

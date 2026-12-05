@@ -190,7 +190,7 @@ Chat agent 策略特別適用於：
 
 ReAct (Reasoning and Acting，推理與行動) 策略是一種 AI agent 策略，它在推理與執行階段之間交替進行，以動態處理任務並要求大型語言模型 (LLM) 輸出。
 
-### 概覽
+### 概覽 {id="overview_1"}
 
 ReAct 策略實作了一套模式，其中 agent 會：
 
@@ -208,7 +208,7 @@ ReAct 策略實作了一套模式，其中 agent 會：
 ![Koog flow diagram](img/koog-react-diagram-light.png#only-light)
 ![Koog flow diagram](img/koog-react-diagram-dark.png#only-dark)
 
-### 設定與相依性
+### 設定與相依性 {id="setup-and-dependencies_1"}
 
 Koog 中的 ReAct 策略是透過 `reActStrategy` 函式實作的。
 
@@ -370,7 +370,7 @@ ReAct 策略特別適用於：
 - 有利於拆解為較小步驟的問題
 - 同時需要分析性思考與工具使用的任務
 
-### 範例
+### 範例 {id="example_1"}
 
 以下是實作預定義 ReAct 策略 (`reActStrategy`) 的 AI agent 以及 agent 可能使用的工具之程式碼範例：
 

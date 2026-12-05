@@ -195,7 +195,7 @@ Koog 架構提供以下實作工具的方法：
 !!! tip
     確保您的工具有清楚的描述與定義良好的參數名稱，以便讓 LLM 更容易理解並正確使用它們。在 Kotlin 中使用 `descriptor` 與建構函式參數；在 Java 中使用 `@Tool` 與 `@LLMDescription` 註解。
 
-#### 使用範例 
+#### 使用範例 {id="usage-example_1"}
 
 以下是在 Kotlin 中使用 `SimpleTool` 實作自定義工具的範例：
 

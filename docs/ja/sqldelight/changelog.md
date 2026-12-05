@@ -20,16 +20,16 @@
 ## [2.4.1] - 2026-10-06 {id="241-2026-10-06"}
 [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
 
-### 追加
+### 追加 {id="added_1"}
 
 - [Documentation] Android SQLite トランザクションに関するドキュメントを追加 (#6381 by @griffio)
 
-### 変更
+### 変更 {id="changed_1"}
 
 - [Gradle Plugin] パース済みの `.sq` ファイルをコード生成タスク全体を通じてメモリ上に保持し、ガベージコレクション後に再パースされないように変更。これにより大規模プロジェクトでのコード生成が高速化されます (#6374 by @C2H6O)
 - [IntelliJ Plugin] クラッシュレポートの送信先をカスタム Bugsnag インスタンスから JetBrains Marketplace に変更 (#6376 by @JakeWharton)
 
-### 修正
+### 修正 {id="fixed_1"}
 
 - [IntelliJ Plugin] IntelliJ API の利用方法を変更し、プラグイン公開規約違反を修正 (#6366 #6368 by @griffio)
 - [IntelliJ Plugin] 未処理のエラーをトラップすることで、タイピング時の安定性を向上 (#6355 by @griffio)
@@ -37,7 +37,7 @@
 ## [2.4.0] - 2026-09-17 {id="240-2026-09-17"}
 [2.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0
 
-### 追加
+### 追加 {id="added_2"}
 - [Native Driver] `inMemoryDriver` に `extendedConfig` パラメータを追加 (#5539 by @GuilhE)
 - [PostgreSQL Dialect] 暗黙的に定義されたシステム列（System Columns）のクエリサポートを追加 (#5834 by @griffio)
 - [PostgreSQL Dialect] 基本的な配列リテラルのサポートを追加 (#5997 by @griffio)
@@ -52,14 +52,14 @@
 - [SQLite Dialect] SQLite 3.39 の RIGHT JOIN および FULL JOIN のサポートを追加 (#6273 by @griffio)
 - [PostgreSQL Dialect] トリガー関数内での `RAISE` 文および `FOUND` 変数のサポートを追加 (#6297 by @griffio)
 
-### 変更
+### 変更 {id="changed_2"}
 - [PostgreSQL Dialect] arrayIntermediateType の可視性を public に変更 (#5835 by @griffio)
 - [Gradle Plugin] より厳格な MigrationFile バージョニングを実装 (#5730 by @madisp)
 - [Gradle Plugin] サポートする最小 Gradle バージョンを 8.2.1 に引き上げ (#6217 by @maxsav)
 - [Gradle Plugin] Gradle の Isolated Projects をサポート (#6217 by @maxsav)
 - [IntelliJ Plugin] 最小サポートバージョンを 2023.3 / Android Studio Jellyfish に変更
 
-### 修正
+### 修正 {id="fixed_2"}
 - [Gradle Plugin] JDK 24+ 上でコンパイラワーカーから発生する `sun.misc.Unsafe` の非推奨警告を抑制 (#6321)
 - [Compiler] 生成コード内の Kotlin 余分な警告を抑制 (#6208 by @eyupcanakman)
 - [Compiler] 非グループ化集約結果セット内のその他の列が常に null 許容になるよう修正
@@ -89,7 +89,7 @@
 ## [2.4.0-rc2] - 2026-09-14 {id="240-rc2-2026-09-14"}
 [2.4.0-rc2]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc2
 
-### 修正
+### 修正 {id="fixed_3"}
 
 - [PostgreSQL Dialect] `string_agg` 関数が null 許容になるよう修正 (#6340 by @griffio)
 - [SQLite Dialect] `GROUP BY` を使用する SQLite 3.44 集約関数を修正 (#6343 by @griffio)
@@ -98,7 +98,7 @@
 ## [2.4.0-rc1] - 2026-09-01 {id="240-rc1-2026-09-01"}
 [2.4.0-rc1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.0-rc1
 
-### 追加
+### 追加 {id="added_3"}
 - [Native Driver] `inMemoryDriver` に `extendedConfig` パラメータを追加 (#5539 by @GuilhE)
 - [PostgreSQL Dialect] 暗黙的に定義されたシステム列（System Columns）のクエリサポートを追加 (#5834 by @griffio)
 - [PostgreSQL Dialect] 基本的な配列リテラルのサポートを追加 (#5997 by @griffio)
@@ -113,14 +113,14 @@
 - [SQLite Dialect] SQLite 3.39 の RIGHT JOIN および FULL JOIN のサポートを追加 (#6273 by @griffio)
 - [PostgreSQL Dialect] トリガー関数内での `RAISE` 文および `FOUND` 変数のサポートを追加 (#6297 by @griffio)
 
-### 変更
+### 変更 {id="changed_3"}
 - [PostgreSQL Dialect] arrayIntermediateType の可視性を public に変更 (#5835 by @griffio)
 - [Gradle Plugin] より厳格な MigrationFile バージョニングを実装 (#5730 by @madisp)
 - [Gradle Plugin] サポートする最小 Gradle バージョンを 8.2.1 に引き上げ (#6217 by @maxsav)
 - [Gradle Plugin] Gradle の Isolated Projects をサポート (#6217 by @maxsav)
 - [IntelliJ Plugin] 最小サポートバージョンを 2023.3 / Android Studio Jellyfish に変更
 
-### 修正
+### 修正 {id="fixed_4"}
 - [Gradle Plugin] JDK 24+ 上でコンパイラワーカーから発生する `sun.misc.Unsafe` の非推奨警告を抑制 (#6321)
 - [Compiler] 生成コード内の Kotlin 余分な警告を抑制 (#6208 by @eyupcanakman)
 - [Compiler] 非グループ化集約結果セット内のその他の列が常に null 許容になるよう修正
@@ -147,7 +147,7 @@
 ## [2.3.2] - 2026-03-16 {id="232-2026-03-16"}
 [2.3.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.3.2
 
-### 追加
+### 追加 {id="added_4"}
 - [PostgreSQL Dialect] ALTER TABLE ALTER TYPE USING 式のサポートを改善 (#6116 by @griffio)
 - [PostgreSQL Dialect] DROP COLUMN IF EXISTS のサポートを追加 (#6112 by @griffio)
 - [Gradle Plugin] SELECT ワイルドカードの展開を無効化するための expandSelectStar フラグを追加 (#5813 by @griffio)
@@ -163,14 +163,14 @@
 - [PostgreSQL Dialect] PostgreSQL CREATE TABLE のストレージパラメータをサポート (#6148 by @griffio)
 - [PostgreSQL Dialect] PostgreSQL の一意テーブル制約における null 許容結果列を修正 (#6167 by @griffio)
 
-### 変更
+### 変更 {id="changed_4"}
 - [Compiler] コンパイラの出力型を java.lang.Void から kotlin.Nothing に変更 (#6099 by @griffio)
 - [Compiler] パッケージ名にアンダースコアを使用できるように変更。以前はアンダースコアがサニタイズされ予期しない挙動を引き起こしていました (#6027 by @BierDav)
 - [Paging Extension] AndroidX Paging に切り替え (#5910 by @jeffdgr8)
 - [Android Driver] Android の minSdk を 23 に引き上げ (#6141)
 - [Paging Extension] Paging 3.4.1 にアップグレードし、X64 Apple ターゲットを削除 (#6166)
 
-### 修正
+### 修正 {id="fixed_5"}
 - [IntelliJ Plugin] VFS リフレッシュイベント中に EDT 上でブロッキングなファイルタイプ検出が行われ、IDE がフリーズする問題を修正
 - [SQLite Dialect] JSON パス演算子を使用する際の SQLite 3.38 コンパイルエラーを修正 (#6070 by @griffio)
 - [SQLite Dialect] カスタム列型を使用する際の group_concat 関数に String 型を使用するように修正 (#6082 by @griffio)
@@ -191,7 +191,7 @@
 ## [2.2.1] - 2025-11-13 {id="221-2025-11-13"}
 [2.2.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.2.1
 
-### 追加
+### 追加 {id="added_5"}
 - [PostgreSQL Dialect] Postgres の numeric/integer/biginteger 型マッピングを修正 (#5994 by @griffio)
 - [Compiler] CAST が必要な際、エラーメッセージにソースファイルの場所を含めるようコンパイラエラーメッセージを改善 (#5979 by @griffio)
 - [PostgreSQL Dialect] Postgres JSON 演算子パス抽出のサポートを追加 (#5971 by @griffio)
@@ -206,11 +206,11 @@
 - [PostgreSQL Dialect] TSQUERY データ型のサポートを追加 (#5779 by @griffio)
 - [Gradle Plugin] モジュール追加時のバージョンカタログサポートを追加 (#5755 by @DRSchlaubi)
 
-### 変更
+### 変更 {id="changed_5"}
 - 開発中スナップショットの公開先を https://central.sonatype.com/repository/maven-snapshots/ の Central Portal Snapshots リポジトリに変更
 - [Compiler] コンストラクタ参照を使用してデフォルトの生成クエリを簡素化 (#5814 by @jonapoul)
 
-### 修正
+### 修正 {id="fixed_6"}
 - [Compiler] 共通テーブル式を含む View を使用した際のスタックオーバーフローを修正 (#5928 by @griffio)
 - [Gradle Plugin] SqlDelight ツールウィンドウを開いて「New Connection」を追加する際のクラッシュを修正 (#5906 by @griffio)
 - [IntelliJ Plugin] copy-to-sqlite ガターアクションにおけるスレッド関連のクラッシュを回避 (#5901 by @griffio)
@@ -230,7 +230,7 @@
 ## [2.1.0] - 2025-05-16 {id="210-2025-05-16"}
 [2.1.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.1.0
 
-### 追加
+### 追加 {id="added_6"}
 - [WASM Driver] Web Worker ドライバーへの wasmJs サポートを追加 (#5534 by @IlyaGulya)
 - [PostgreSQL Dialect] PostgreSQL の配列を行に展開する UNNEST のサポート (#5673 by @griffio)
 - [PostgreSQL Dialect] PostgreSQL TSRANGE/TSTZRANGE のサポート (#5297 by @griffio)
@@ -250,13 +250,13 @@
 - [MySQL Dialect] MySQL ダイアレクトでの RENAME INDEX のサポート (#5212 by @orenkislev-faire)
 - [JSON Extension] json_table 関数にエイリアスを追加 (#5372 by @griffio)
 
-### 変更
+### 変更 {id="changed_6"}
 - [Compiler] 生成されたクエリファイルが、単純なミューテーターに対して更新行数を返すように変更 (#4578 by @MariusVolkhart)
 - [Native Driver] NativeSqlDatabase.kt を更新し、DELETE、INSERT、UPDATE 文の readonly フラグを変更 (#5680 by @griffio)
 - [PostgreSQL Dialect] PgInterval を String に変更 (#5403 by @griffio)
 - [PostgreSQL Dialect] PostgreSQL 拡張機能を実装するための SqlDelight モジュールをサポート (#5677 by @griffio)
 
-### 修正
+### 修正 {id="fixed_7"}
 - [Compiler] 修正: 結果を伴うグループ文を実行した際にクエリリスナーへ通知するよう修正 (#5006 by @vitorhugods)
 - [Compiler] SqlDelightModule 型リゾルバーを修正 (#5625 by @griffio)
 - [Compiler] 5501 エスケープされた列でのオブジェクト挿入を修正 (#5503 by @griffio)
@@ -289,7 +289,7 @@
 ## [2.0.2] - 2024-04-05 {id="202-2024-04-05"}
 [2.0.2]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.2
 
-### 追加
+### 追加 {id="added_7"}
 - [PostgreSQL Dialect] PostgreSQL STRING_AGG 関数を追加 (#4950 by @anddani)
 - [PostgreSQL Dialect] PG ダイアレクトに SET 文を追加 (#4927 by @de-luca)
 - [PostgreSQL Dialect] PostgreSQL ALTER COLUMN シーケンスパラメータを追加 (#4916 by @griffio)
@@ -298,7 +298,7 @@
 - [PostgreSQL Dialect] Postgres 正規表現関数の定義を追加 (#5025 by @MariusVolkhart)
 - [PostgreSQL Dialect] GIN の文法を追加 (#5027 by @griffio)
 
-### 変更
+### 変更 {id="changed_7"}
 - [IDE Plugin] 最小サポートバージョンを 2023.1 / Android Studio Iguana に変更
 - [Compiler] encapsulatingType で型の null 許容性をオーバーライドできるように変更 (#4882 by @eygraber)
 - [Compiler] SELECT * の列名をインライン化
@@ -306,7 +306,7 @@
 - [Android Runtime] Android の minSDK を 21 に引き上げ (#5094 by @hfhbd)
 - [Drivers] ダイアレクト作成者向けに、より多くの JDBC/R2DBC ステートメントメソッドを公開 (#5098 by @hfhbd)
 
-### 修正
+### 修正 {id="fixed_8"}
 - [PostgreSQL Dialect] PostgreSQL ALTER TABLE ALTER COLUMN を修正 (#4868 by @griffio)
 - [PostgreSQL Dialect] 4448 テーブルモデルのインポート漏れを修正 (#4885 by @griffio)
 - [PostgreSQL Dialect] 4932 PostgreSQL デフォルト制約関数を修正 (#4934 by @griffio)
@@ -329,7 +329,7 @@
 ## [2.0.1] - 2023-12-01 {id="201-2023-12-01"}
 [2.0.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.1
 
-### 追加
+### 追加 {id="added_8"}
 - [Compiler] SELECT 実行時の複数列式（multi-column-expr）のサポートを追加 (#4453 by @Adriel-M)
 - [PostgreSQL Dialect] PostgreSQL CREATE INDEX CONCURRENTLY のサポートを追加 (#4531 by @griffio)
 - [PostgreSQL Dialect] PostgreSQL CTE の補助文が相互参照できるように対応 (#4493 by @griffio)
@@ -347,7 +347,7 @@
 - [Android Driver] AndroidSqliteDriver に windowSizeBytes パラメータを追加 (#4804 by @BoD)
 - [Paging3 Extension] feat: OffsetQueryPagingSource に initialOffset を追加 (#4802 by @MohamadJaara)
 
-### 変更
+### 変更 {id="changed_8"}
 - [Compiler] 適切な箇所で Kotlin の型を優先するように変更 (#4517 by @eygraber)
 - [Compiler] 値型での insert を行う際、常に列名を含めるように変更 (#4864)
 - [PostgreSQL Dialect] PostgreSQL ダイアレクトから実験的（experimental）ステータスを削除 (#4443 by @hfhbd)
@@ -357,7 +357,7 @@
 ### 削除 {id="removed"}
 - [SQLite Javascript Driver] sqljs-driver を削除 (#4613, #4670 by @dellisd)
 
-### 修正
+### 修正 {id="fixed_9"}
 - [Compiler] 戻り値がありパラメータのないグループ化された文のコンパイルを修正 (#4699 by @griffio)
 - [Compiler] SqlBinaryExpr を使用した引数のバインドを修正 (#4604 by @griffio)
 - [IDE Plugin] 設定されている場合は IDEA Project JDK を使用するように修正 (#4689 by @griffio)
@@ -379,17 +379,17 @@
 ## [2.0.0] - 2023-07-26 {id="200-2023-07-26"}
 [2.0.0]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0
 
-### 追加
+### 追加 {id="added_9"}
 - [MySQL Dialect] MySQL: IF 式内での timestamp/bigint をサポート (#4329 by @shellderp)
 - [MySQL Dialect] MySQL: now を追加 (#4431 by @hfhbd)
 - [Web Driver] NPM パッケージの公開を有効化 (#4364)
 - [IDE Plugin] Gradle ツーリング接続失敗時にスタックトレースを表示できるように変更 (#4383)
 
-### 変更
+### 変更 {id="changed_9"}
 - [Sqlite Driver] JdbcSqliteDriver のスキーママイグレーション利用を簡素化 (#3737 by @morki)
 - [R2DBC Driver] 真の非同期 R2DBC カーソルに対応 (#4387 by @hfhbd)
 
-### 修正
+### 修正 {id="fixed_10"}
 - [IDE Plugin] 必要になるまでデータベースプロジェクトサービスをインスタンス化しないように修正 (#4382)
 - [IDE Plugin] 使用箇所の検索（find usages）中のプロセスキャンセルを適切に処理 (#4340)
 - [IDE Plugin] 非同期コードの IDE 生成を修正 (#4406)
@@ -403,7 +403,7 @@
 ## [2.0.0-rc02] - 2023-06-27 {id="200-rc02-2023-06-27"}
 [2.0.0-rc02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc02
 
-### 追加
+### 追加 {id="added_10"}
 - [MySQL Dialect] 小文字の日付型、および日付型に対する min と max をサポート (#4243 by @shellderp)
 - [MySQL Dialect] 二項式および SUM に対する MySQL 型のサポート (#4254 by @shellderp)
 - [MySQL Dialect] 表示幅なしの符号なし整数（unsigned ints）をサポート (#4306 by @shellderp)
@@ -413,20 +413,20 @@
 - [Runtime] runtime に linuxArm64、androidNative、watchosDeviceArm ターゲットを追加 (#4258 by @hfhbd)
 - [Paging Extension] paging extension に linux および mingw x64 ターゲットを追加 (#4280 by @chippman)
 
-### 変更
+### 変更 {id="changed_10"}
 - [Gradle Plugin] Android API 34 の自動ダイアレクトサポートを追加 (#4251)
 - [Paging Extension] QueryPagingSource で SuspendingTransacter のサポートを追加 (#4292 by @daio)
 - [Runtime] addListener API を改善 (#4244 by @hfhbd)
 - [Runtime] マイグレーションバージョンとして Long を使用するように変更 (#4297 by @hfhbd)
 
-### 修正
+### 修正 {id="fixed_11"}
 - [Gradle Plugin] 生成されるソースに対して安定した出力パスを使用するように修正 (#4269 by @joshfriend)
 - [Gradle Plugin] Gradle の微調整 (#4222 by @3flex)
 
 ## [2.0.0-rc01] - 2023-05-29 {id="200-rc01-2023-05-29"}
 [2.0.0-rc01]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-rc01
 
-### 追加
+### 追加 {id="added_11"}
 - [Paging] paging extensions に JS ブラウザターゲットを追加 (#3843 by @sproctor)
 - [Paging] androidx-paging3 extension に iosSimulatorArm64 ターゲットを追加 (#4117)
 - [PostgreSQL Dialect] gen_random_uuid() のサポートとテストを追加 (#3855 by @davidwheeler123)
@@ -445,7 +445,7 @@
 - [IDE Plugin] DELETE または UPDATE 内での WHERE 句の欠落に関する警告を追加 (#4058 by @aperfilyev)
 - [Gradle Plugin] タイプセーフなプロジェクトアクセサーを有効化 (#4005 by @hfhbd)
 
-### 変更
+### 変更 {id="changed_11"}
 - [Gradle Plugin] ServiceLoader メカニズムを使用して VerifyMigrationTask に DriverInitializer を登録できるように変更 (#3986 by @C2H6O)
 - [Gradle Plugin] 明示的なコンパイラ環境を作成 (#4079 by @hfhbd)
 - [JS Driver] Web Worker ドライバーを別個のアーティファクトに分割
@@ -456,7 +456,7 @@
 - [Runtime] 非推奨ターゲットを削除 (#4149 by @hfhbd)
 - [Runtime] 旧メモリモデル（Old MM）のサポートを削除 (#4148 by @hfhbd)
 
-### 修正
+### 修正 {id="fixed_12"}
 - [R2DBC Driver] R2DBC: ドライバーのクローズを await するように修正 (#4139 by @hfhbd)
 - [Compiler] database create(SqlDriver) においてマイグレーションの PRAGMA を含めるように修正 (#3845 by @MariusVolkhart)
 - [Compiler] RETURNING 句のコード生成を修正 (#3872 by @MariusVolkhart)
@@ -478,20 +478,20 @@
 ## [2.0.0-alpha05] - 2023-01-20 {id="200-alpha05-2023-01-20"}
 [2.0.0-alpha05]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha05
 
-### 追加
+### 追加 {id="added_12"}
 - [Paging] マルチプラットフォーム向け Paging 拡張 (by @jeffdgr8)
 - [Runtime] Listener インターフェースに fun 修飾子を追加
 - [SQLite Dialect] SQLite 3.33 のサポート（UPDATE FROM）を追加 (by @eygraber)
 - [PostgreSQL Dialect] PostgreSQL での UPDATE FROM をサポート (by @eygraber)
 
-### 変更
+### 変更 {id="changed_12"}
 - [RDBC Driver] 接続を公開 (by @hfhbd)
 - [Runtime] マイグレーションコールバックをメインの `migrate` 関数内に移動
 - [Gradle Plugin] 下流プロジェクトから Configurations を非表示に設定
 - [Gradle Plugin] IntelliJ のみを shade するよう変更 (by @hfhbd)
 - [Gradle Plugin] Kotlin 1.8.0-Beta をサポートし、複数バージョンの Kotlin テストを追加 (by @hfhbd)
 
-### 修正
+### 修正 {id="fixed_13"}
 - [RDBC Driver] 代わりに javaObjectType を使用するように修正 (by @hfhbd)
 - [RDBC Driver] bindStatement でのプリミティブ null 値を修正 (by @hfhbd)
 - [RDBC Driver] R2DBC 1.0 をサポート (by @hfhbd)
@@ -521,7 +521,7 @@
 - coroutines 拡張において、ディスパッチャのデフォルト値がなくなり、明示的な受け渡しが必須になりました。
 - Dialect クラスおよび Driver クラスが final になったため、継承の代わりに委譲（delegation）を使用してください。
 
-### 追加
+### 追加 {id="added_13"}
 - [HSQL Dialect] Hsql: INSERT 内の生成列に対して DEFAULT の使用をサポート (#3372 by @hfhbd)
 - [PostgreSQL Dialect] PostgreSQL: INSERT 内の生成列に対して DEFAULT の使用をサポート (#3373 by @hfhbd)
 - [PostgreSQL Dialect] PostgreSQL に NOW() を追加 (#3403 by @hfhbd)
@@ -530,13 +530,13 @@
 - [Gradle Plugin] ダイアレクトに対するバージョンカタログサポートを改善 (#3435)
 - [Native Driver] NativeSqliteDriver の DatabaseConfiguration 作成にフックするコールバックを追加 (#3512 by @svenjacobs)
 
-### 変更
+### 変更 {id="changed_13"}
 - [Paging] KeyedQueryPagingSource をベースとした QueryPagingSource 関数にデフォルトディスパッチャを追加 (#3385)
 - [Paging] OffsetQueryPagingSource が Int のみで動作するように変更 (#3386)
 - [Async Runtime] await* を上位クラス ExecutableQuery に移動 (#3524 by @hfhbd)
 - [Coroutines Extensions] flow 拡張からデフォルトパラメータを削除 (#3489)
 
-### 修正
+### 修正 {id="fixed_14"}
 - [Gradle Plugin] Kotlin 1.7.20 にアップデート (#3542 by @zacsweers)
 - [R2DBC Driver] 常に値が送信されるとは限らない R2DBC の変更に対応 (#3525 by @hfhbd)
 - [HSQL Dialect] Hsql を使用した SQLite の VerifyMigrationTask の失敗を修正 (#3380 by @hfhbd)
@@ -565,7 +565,7 @@
 ## [2.0.0-alpha03] - 2022-06-17 {id="200-alpha03-2022-06-17"}
 [2.0.0-alpha03]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha03
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-changes_1"}
 
 - ダイアレクトは通常の Gradle 依存関係のように参照されるようになりました。
 ```groovy
@@ -579,7 +579,7 @@ sqldelight {
 - `Schema` 型は `SqlDriver` のサブタイプではなくなりました。
 - `PreparedStatement` API は 0 始まりのインデックス（zero-based indexes）で呼び出されるようになりました。
 
-### 追加
+### 追加 {id="added_14"}
 - [IDE Plugin] 実行中のデータベースに対して SQLite、MySQL、PostgreSQL コマンドを実行するサポートを追加 (#2718 by @aperfilyev)
 - [IDE Plugin] Android Studio の Database Inspector のサポートを追加 (#3107 by @aperfilyev)
 - [Runtime] 非同期ドライバーのサポートを追加 (#3168 by @dellisd)
@@ -593,7 +593,7 @@ sqldelight {
 - [PostgreSQL Dialect] date_trunc を追加 (#3295 by @hfhbd)
 - [JSON Extensions] JSON テーブル関数をサポート (#3090)
 
-### 変更
+### 変更 {id="changed_14"}
 - [Runtime] ドライバーを持たない AfterVersion 型を削除 (#3091)
 - [Runtime] Schema 型をトップレベルに移動
 - [Runtime] サードパーティの実装をサポートするため dialect および resolver をオープン化 (#3232 by @hfhbd)
@@ -603,7 +603,7 @@ sqldelight {
 - [Gradle Plugin] ダイアレクトを文字列ではなく正式な Gradle 依存関係として指定できるように変更 (#3085)
 - [Gradle Plugin] Gradle Verify Task: データベースファイルが存在しない場合に例外をスロー (#3126 by @vanniktech)
 
-### 修正
+### 修正 {id="fixed_15"}
 - [Gradle Plugin] Gradle プラグインの細かなクリーンアップと調整 (#3171 by @3flex)
 - [Gradle Plugin] 生成ディレクトリに AGP 文字列を使用しないように修正
 - [Gradle Plugin] AGP の namespace 属性を使用するように修正 (#3220)
@@ -632,11 +632,11 @@ sqldelight {
 ## [2.0.0-alpha02] - 2022-04-13 {id="200-alpha02-2022-04-13"}
 [2.0.0-alpha02]: https://github.com/sqldelight/sqldelight/releases/tag/2.0.0-alpha02
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-changes_2"}
 
 - すべての `app.cash.sqldelight.runtime.rx` を `app.cash.sqldelight.rx2` に置換する必要があります。
 
-### 追加
+### 追加 {id="added_15"}
 - [Compiler] グループ化された文の末尾での RETURNING をサポート
 - [Compiler] ダイアレクトモジュールによるコンパイラ拡張をサポートし、SQLite JSON 拡張を追加 (#1379, #2087)
 - [Compiler] 値を返す PRAGMA 文のサポート (#1106)
@@ -668,7 +668,7 @@ sqldelight {
 - [SQLite] GENERATED 句をサポート
 - [SQLite] SQLite 3.38 ダイアレクトのサポートを追加 (by @eygraber)
 
-### 変更
+### 変更 {id="changed_15"}
 - [Compiler] 生成コードを整理
 - [Compiler] グループ化された文内でのテーブルパラメータの使用を禁止 (#1822)
 - [Compiler] グループ化されたクエリをトランザクション内に配置 (#2785)
@@ -678,7 +678,7 @@ sqldelight {
 - [PostgreSQL] PG での二重引用符（ダブルクォート）を不許可に設定
 - [MySQL] MySQL での == の使用に対してエラーを表示 (#2673)
 
-### 修正
+### 修正 {id="fixed_16"}
 - [Compiler] 異なるテーブルの同一アダプター型が 2.0 alpha でコンパイルエラーを引き起こす問題を修正
 - [Compiler] UPSERT 文のコンパイルに関する問題を修正 (#2791)
 - [Compiler] 複数の一致がある場合、SELECT 内のテーブルをクエリ結果に使用するように修正 (#1874, #2313)
@@ -702,7 +702,7 @@ sqldelight {
 
 これは 2.0 の最初のアルファリリースであり、いくつかの破壊的変更が含まれています。今後も ABI の破壊的変更が予定されているため、このリリースに依存するライブラリは公開しないでください（アプリケーションでの利用は問題ありません）。
 
-### 破壊的変更
+### 破壊的変更 {id="breaking-changes_3"}
 
 - まず、すべての `com.squareup.sqldelight` を `app.cash.sqldelight` に置換する必要があります。
 - 次に、すべての `app.cash.sqldelight.android` を `app.cash.sqldelight.driver.android` に置換する必要があります。
@@ -724,7 +724,7 @@ sqldelight {
 
 - プリミティブ型は明示的にインポートする必要があります（例えば `INTEGER AS Boolean` の場合、`import kotlin.Boolean` が必要です）。以前サポートされていた一部の型にはアダプターが必要になりました。大部分の変換に対応するプリミティブアダプターが `app.cash.sqldelight:primitive-adapters:2.0.0-alpha01` で利用可能です（`Integer AS kotlin.Int` を行うための `IntColumnAdapter` など）。
 
-### 追加
+### 追加 {id="added_16"}
 - [IDE Plugin] 基本的な推奨マイグレーションの提示 (by @aperfilyev)
 - [IDE Plugin] インポートヒントアクションを追加 (by @aperfilyev)
 - [IDE Plugin] Kotlin クラスの補完を追加 (by @aperfilyev)
@@ -739,7 +739,7 @@ sqldelight {
 - [HSQL] HSQL での名前付きパラメータのサポートを追加 (by @MariusVolkhart)
 - [HSQL] HSQL INSERT クエリをカスタマイズ (by @MariusVolkhart)
 
-### 変更
+### 変更 {id="changed_16"}
 - [全体] パッケージ名が com.squareup.sqldelight から app.cash.sqldelight に変更されました。
 - [Runtime] ダイアレクトをそれぞれ独立した Gradle モジュールに分離
 - [Runtime] ドライバー実装によるクエリ通知に切り替え
@@ -751,7 +751,7 @@ sqldelight {
 - [IDE Plugin] SQLDelight 同期中のエディタバナーを追加 (#2511)
 - [IDE Plugin] サポートする最小 IntelliJ バージョンは 2021.1
 
-### 修正
+### 修正 {id="fixed_17"}
 - [Runtime] アロケーションとポインタチェイスを削減するためリスナーリストをフラット化 (by @andersio)
 - [IDE Plugin] エラーへジャンプできるようエラーメッセージを修正 (by @hfhbd)
 - [IDE Plugin] 不足していたインスペクションの説明を追加 (#2768 by @aperfilyev)
@@ -780,16 +780,16 @@ sqldelight {
 ## [1.5.3] - 2021-11-23 {id="153-2021-11-23"}
 [1.5.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.3
 
-### 追加
+### 追加 {id="added_17"}
 - [JDBC Driver] サードパーティのドライバー実装向けに JdbcDriver をオープン化 (#2672 by @hfhbd)
 - [MySQL Dialect] 時間加算用の不足していた関数を追加 (#2671 by @sdoward)
 - [Coroutines Extension] coroutines-extensions に M1 ターゲットを追加 (by @PhilipDukhov)
 
-### 変更
+### 変更 {id="changed_17"}
 - [Paging3 Extension] sqldelight-android-paging3 を AAR ではなく JAR として配布 (#2634 by @julioromano)
 - 予約語（soft keywords）でもあるプロパティ名には末尾にアンダースコアが付加されるようになりました（例: `value` は `value_` として公開されます）。
 
-### 修正
+### 修正 {id="fixed_18"}
 - [Compiler] 重複する配列パラメータに対して変数を抽出しないように修正 (by @aperfilyev)
 - [Gradle Plugin] kotlin.mpp.enableCompatibilityMetadataVariant を追加 (#2628 by @martinbonnin)
 - [IDE Plugin] 使用箇所の検索処理に Read Action を要求するように修正
@@ -797,7 +797,7 @@ sqldelight {
 ## [1.5.2] - 2021-10-12 {id="152-2021-10-12"}
 [1.5.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.2
 
-### 追加
+### 追加 {id="added_18"}
 - [Gradle Plugin] HMPP をサポート (#2548 by @martinbonnin)
 - [IDE Plugin] NULL 比較インスペクションを追加 (by @aperfilyev)
 - [IDE Plugin] インスペクション抑止機能（suppressor）を追加 (#2519 by @aperfilyev)
@@ -812,13 +812,13 @@ sqldelight {
 - [PostgreSQL Dialect] PostgreSQL GENERATED 列の文法を追加
 - [Runtime] AfterVersion へのパラメータとして SqlDriver を提供 (#2534, 2614 by @ahmedre)
 
-### 変更
+### 変更 {id="changed_18"}
 - [Gradle Plugin] Gradle 7.0 を明示的に要求 (#2572 by @martinbonnin)
 - [Gradle Plugin] VerifyMigrationTask が Gradle の最新性チェック（up-to-date checks）をサポートするように変更 (#2533 by @3flex)
 - [IDE Plugin] null 許容型と非 null 型を結合する際、「Join compares two columns of different types（JOIN が異なる型の2つの列を比較しています）」という警告を出さないように変更 (#2550 by @pchmielowski)
 - [IDE Plugin] 列型での小文字 'as' に対するエラーメッセージを明確化 (by @aperfilyev)
 
-### 修正
+### 修正 {id="fixed_19"}
 - [IDE Plugin] プロジェクトがすでに破棄（dispose）されている場合は新しいダイアレクトで再パースしないように修正 (#2609)
 - [IDE Plugin] 関連付けられた仮想ファイルが null の場合、モジュールも null になるよう修正 (#2607)
 - [IDE Plugin] 未使用クエリのインスペクション中のクラッシュを回避 (#2610)
@@ -845,7 +845,7 @@ sqldelight {
 ## [1.5.1] - 2021-07-16 {id="151-2021-07-16"}
 [1.5.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.1
 
-### 追加
+### 追加 {id="added_19"}
 - [PostgreSQL Dialect] PostgreSQL JSONB および ON CONFLICT DO NOTHING (by @satook)
 - [PostgreSQL Dialect] PostgreSQL ON CONFLICT (column, ...) DO UPDATE のサポートを追加 (by @satook)
 - [MySQL Dialect] MySQL 生成列をサポート (by @JGulbronson)
@@ -863,12 +863,12 @@ sqldelight {
 - [IDE Plugin] 列名の修飾（Qualify）インテンション (by @aperfilyev)
 - [IDE Plugin] Kotlin プロパティへの宣言へのジャンプ (by @aperfilyev)
 
-### 変更
+### 変更 {id="changed_19"}
 - [Native Driver] 可能な場合はフリーズ（freezing）および共有可能データ構造を回避し、ネイティブトランザクションのパフォーマンスを改善 (by @andersio)
 - [Paging 3] Paging3 のバージョンを 3.0.0 stable に引き上げ
 - [JS Driver] sql.js を 1.5.0 にアップグレード
 
-### 修正
+### 修正 {id="fixed_20"}
 - [JDBC SQLite Driver] ThreadLocal をクリアする前に接続で close() を呼び出すように修正 (#2444 by @hannesstruss)
 - [RX extensions] 購読/破棄（subscription / disposal）の競合によるリークを修正 (#2403 by @pyricau)
 - [Coroutines extension] 通知前にクエリリスナーが確実に登録されるように修正
@@ -884,7 +884,7 @@ sqldelight {
 ## [1.5.0] - 2021-04-23 {id="150-2021-04-23"}
 [1.5.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.5.0
 
-### 追加
+### 追加 {id="added_20"}
 - [SQLite Javascript Driver] sqljs-driver の公開を有効化 (#1667 by @dellisd)
 - [Paging3 Extension] Android Paging 3 ライブラリ向け拡張 (#1786 by @kevincianfarini)
 - [MySQL Dialect] MySQL の ON DUPLICATE KEY UPDATE 競合解決のサポートを追加 (by @rharter)
@@ -899,7 +899,7 @@ sqldelight {
 - [IDE Plugin] インラインパラメータヒント (by @aperfilyev)
 - [Runtime] コールバック付きでマイグレーションを実行するための API をランタイムに追加 (#1844)
 
-### 変更
+### 変更 {id="changed_20"}
 - [Compiler] "IS NOT NULL" クエリをスマートキャスト (#867)
 - [Compiler] ランタイムで失敗するキーワードに対する保護を追加 (#1471, #1629)
 - [Gradle Plugin] Gradle プラグインのサイズを 60MB から 13MB に削減
@@ -907,7 +907,7 @@ sqldelight {
 - [Gradle Plugin] minsdk に基づいて最小 SQLite バージョンを選択するように変更 (#1684)
 - [Native Driver] ネイティブドライバーの接続プールおよびパフォーマンスアップデート
 
-### 修正
+### 修正 {id="fixed_21"}
 - [Compiler] ラムダ前の NBSP（ノーブレークスペース）を修正 (by @oldergod)
 - [Compiler] 生成された bind* および cursor.get* 文における非互換な型を修正
 - [Compiler] SQL 節で適合された型（adapted type）が保持されるよう修正 (#2067)
@@ -950,16 +950,16 @@ sqldelight {
 ## [1.4.4] - 2020-10-08 {id="144-2020-10-08"}
 [1.4.4]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.4
 
-### 追加
+### 追加 {id="added_21"}
 - [PostgreSQL Dialect] WITH 内でのデータ変更文をサポート
 - [PostgreSQL Dialect] substring 関数をサポート
 - [Gradle Plugin] SQLDelight コンパイル中にマイグレーションを検証するための verifyMigrations フラグを追加 (#1872)
 
-### 変更
+### 変更 {id="changed_21"}
 - [Compiler] SQLite 固有の関数を非 SQLite ダイアレクトにおいて未知（unknown）としてフラグ付け
 - [Gradle Plugin] sqldelight プラグインが適用されているにもかかわらずデータベースが設定されていない場合に警告を表示 (#1421)
 
-### 修正
+### 修正 {id="fixed_22"}
 - [Compiler] ORDER BY 句内で列名をバインドした際にエラーを報告するように修正 (#1187 by @eygraber)
 - [Compiler] DB インターフェース生成時にレジストリの警告が表示される問題を修正 (#1792)
 - [Compiler] CASE 文に対する不適切な型推論を修正 (#1811)
@@ -984,12 +984,12 @@ sqldelight {
 ## [1.4.3] - 2020-09-04 {id="143-2020-09-04"}
 [1.4.3]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.3
 
-### 追加
+### 追加 {id="added_22"}
 - [MySQL Dialect] MySQL の last_insert_id 関数のサポートを追加 (by @lawkai)
 - [PostgreSQL Dialect] SERIAL データ型をサポート (by @veyndan & @felipecsl)
 - [PostgreSQL Dialect] PostgreSQL RETURNING をサポート (by @veyndan)
 
-### 修正
+### 修正 {id="fixed_23"}
 - [MySQL Dialect] MySQL の AUTO_INCREMENT をデフォルト値を持つものとして扱うよう修正 (#1823)
 - [Compiler] Upsert 文のコンパイラエラーを修正 (#1809 by @eygraber)
 - [Compiler] 無効な Kotlin コードが生成される問題を修正 (#1925 by @eygraber)
@@ -1006,12 +1006,12 @@ sqldelight {
 ## [1.4.2] - 2020-08-27 {id="142-2020-08-27"}
 [1.4.2]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.2
 
-### 追加
+### 追加 {id="added_23"}
 - [Runtime] 新しい JS IR バックエンドをサポート
 - [Gradle Plugin] generateSqlDelightInterface Gradle タスクを追加 (by @vanniktech)
 - [Gradle Plugin] verifySqlDelightMigration Gradle タスクを追加 (by @vanniktech)
 
-### 修正
+### 修正 {id="fixed_24"}
 - [IDE Plugin] IDE と Gradle 間のデータ共有を促進するために Gradle tooling API を使用するように修正
 - [IDE Plugin] スキーマ導出のデフォルトを false に変更
 - [IDE Plugin] commonMain ソースセットを適切に取得するように修正
@@ -1020,13 +1020,13 @@ sqldelight {
 ## [1.4.1] - 2020-08-21 {id="141-2020-08-21"}
 [1.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.1
 
-### 追加
+### 追加 {id="added_24"}
 - [Runtime] Kotlin 1.4.0 をサポート (#1859)
 
-### 変更
+### 変更 {id="changed_22"}
 - [Gradle Plugin] AGP の依存関係を compileOnly に変更 (#1362)
 
-### 修正
+### 修正 {id="fixed_25"}
 - [Compiler] 列定義ルールおよびテーブルインターフェースジェネレーターに任意の Javadoc を追加 (#1224 by @endanke)
 - [SQLite Dialect] SQLite FTS5 補助関数 highlight、snippet、bm25 のサポートを追加 (by @drampelt)
 - [MySQL Dialect] MySQL の BIT データ型をサポート
@@ -1039,7 +1039,7 @@ sqldelight {
 ## [1.4.0] - 2020-06-22 {id="140-2020-06-22"}
 [1.4.0]: https://github.com/sqldelight/sqldelight/releases/tag/1.4.0
 
-### 追加
+### 追加 {id="added_25"}
 - [MySQL Dialect] MySQL のサポート (by @JGulbronson & @veyndan)
 - [PostgreSQL Dialect] 実験的な PostgreSQL のサポート (by @veyndan)
 - [HSQL Dialect] 実験的な H2 のサポート (by @MariusVolkhart)
@@ -1053,13 +1053,13 @@ sqldelight {
 - [Compiler] マイグレーションファイルからのスキーマ生成をサポート
 - [Gradle Plugin] マイグレーションファイルを有効な SQL として出力するタスクを追加
 
-### 変更
+### 変更 {id="changed_23"}
 - [Documentation] ドキュメント Web サイトの刷新 (by @saket)
 - [Gradle Plugin] サポートされていないダイアレクトのエラーメッセージを改善 (by @veyndan)
 - [IDE] ダイアレクトに基づいて動的にファイルアイコンを変更 (by @veyndan)
 - [JDBC Driver] javax.sql.DataSource から JdbcDriver コンストラクタを公開 (#1614)
 
-### 修正
+### 修正 {id="fixed_26"}
 - [Compiler] テーブルでの Javadoc をサポートし、1つのファイルに複数の Javadoc がある場合の問題を修正 (#1224)
 - [Compiler] 合成列（synthesized columns）への値の挿入を有効化 (#1351)
 - [Compiler] ディレクトリ名のサニタイズにおける不整合を修正 (by @ZacSweers)

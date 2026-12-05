@@ -195,7 +195,7 @@ Koog 框架提供了以下实现工具的方法：
 !!! tip
     确保您的工具有清晰的描述和定义良好的形参名称，以便 LLM 更容易理解并正确使用它们向。在 Kotlin 中使用 `descriptor` 和构造函数形参；在 Java 中使用 `@Tool` 和 `@LLMDescription` 注解。
 
-#### 使用示例
+#### 使用示例 {id="usage-example_1"}
 
 以下是在 Kotlin 中使用 `SimpleTool` 实现自定义工具的示例：
 

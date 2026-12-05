@@ -75,6 +75,53 @@ describe('headingAnchor', () => {
   })
 })
 
+describe('headings that share a slug (P3-46)', () => {
+  const ids = (content: string) => listHeadings(content).map((h) => h.attrs)
+
+  it('numbers repeated Docusaurus headings as insert-koin.io does: new, new-1, new-2', () => {
+    // insert-koin.io/docs/support/releases: h3 `new`, `bug-fixes`, …, `new-1`, `bug-fixes-1`, `new-2`
+    const source = '# Releases\n\n## 4.2.2\n\n### New\n\n### Bug fixes\n\n## 4.2.1\n\n### New\n\n### Bug fixes\n\n## 4.2.0\n\n### New'
+    const translated = '# 发布\n\n## 4.2.2\n\n### 新增\n\n### 错误修复\n\n## 4.2.1\n\n### 新增\n\n### 错误修复\n\n## 4.2.0\n\n### 新增'
+    expect(ids(applySourceAnchors(translated, source, { framework: 'Docusaurus' }).content)).toEqual([
+      null, 'id="422"', 'id="new"', 'id="bug-fixes"', 'id="421"', 'id="new-1"', 'id="bug-fixes-1"', 'id="420"', 'id="new-2"',
+    ])
+  })
+
+  it('numbers repeated MkDocs headings as Python-Markdown does: added, added_1', () => {
+    // sqldelight.github.io/changelog: `added`, `changed`, …, `added_1`
+    const source = '# Change Log\n\n## [2.1.0]\n\n### Added\n\n### Changed\n\n## [2.0.2]\n\n### Added'
+    const translated = '# 更新日志\n\n## [2.1.0]\n\n### 新增\n\n### 变更\n\n## [2.0.2]\n\n### 新增'
+    expect(ids(applySourceAnchors(translated, source, { framework: 'MKDocs' }).content)).toEqual([
+      null, 'id="210"', 'id="added"', 'id="changed"', 'id="202"', 'id="added_1"',
+    ])
+  })
+
+  it('counts the ids upstream pinned by hand, as Python-Markdown does', () => {
+    // An explicit `added_1` above pushes the repeat on to `added_2`.
+    const source = '# Log\n\n## Added\n\n## Notes {#added_1}\n\n## Added'
+    const translated = '# 日志\n\n## 新增\n\n## 说明\n\n## 新增'
+    expect(ids(applySourceAnchors(translated, source, { framework: 'MKDocs' }).content)).toEqual([
+      null, 'id="added"', 'id="added_1"', 'id="added_2"',
+    ])
+  })
+
+  it('gives the H1 anchor, which our H1 never carries, to the first heading of the same name', () => {
+    // docs.koog.ai/agent-events: H1 `agent-events`, H2 `agent-events_1`; the page links `#agent-events`.
+    const source = '# Agent events\n\n## Agent events\n\n[x](#agent-events)\n\n## Agent events'
+    const translated = '# Agent 事件\n\n## Agent 事件\n\n[x](#agent-events)\n\n## Agent 事件'
+    expect(ids(applySourceAnchors(translated, source, { framework: 'MKDocs' }).content)).toEqual([
+      null, 'id="agent-events"', 'id="agent-events_2"',
+    ])
+  })
+
+  it('leaves a Writerside repeat to VitePress, and never doubles an id the translation holds', () => {
+    const writerside = applySourceAnchors('# 甲\n\n## 类型\n\n## 类型', '# A\n\n## Types\n\n## Types')
+    expect(ids(writerside.content)).toEqual([null, 'id="types"', null])
+    const pinned = applySourceAnchors('# 发布\n\n## 新增 {id="new-1"}\n\n## 新增', '# Releases\n\n## New\n\n## New', { framework: 'Docusaurus' })
+    expect(ids(pinned.content)).toEqual([null, 'id="new-1"', null])
+  })
+})
+
 describe('headings that end in braces of their own', () => {
   it.each([
     '-target {es5|es2015|es2020}',

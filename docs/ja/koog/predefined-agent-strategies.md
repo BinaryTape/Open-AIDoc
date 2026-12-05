@@ -190,7 +190,7 @@ ai.koog.agents.ext.agent.chatAgentStrategy
 
 ReAct（Reasoning and Acting：推論と実行）戦略は、推論ステージと実行ステージを交互に繰り返すことで、タスクを動的に処理し、大規模言語モデル（LLM）に出力を要求するAIエージェント戦略です。
 
-### 概要
+### 概要 {id="overview_1"}
 
 ReAct戦略は、エージェントが以下を行うパターンを実装します。
 
@@ -208,7 +208,7 @@ ReAct戦略のフロー図は以下の通りです。
 ![Koog flow diagram](img/koog-react-diagram-light.png#only-light)
 ![Koog flow diagram](img/koog-react-diagram-dark.png#only-dark)
 
-### セットアップと依存関係
+### セットアップと依存関係 {id="setup-and-dependencies_1"}
 
 KoogにおけるReAct戦略の実装は `reActStrategy` 関数を通じて行われます。
 
@@ -370,7 +370,7 @@ ReAct戦略は、特に以下の場合に役立ちます。
 - 小さなステップに分解することで解決しやすくなる問題
 - 分析的思考とツールの使用の両方を必要とするタスク
 
-### 例
+### 例 {id="example_1"}
 
 以下は、事前定義されたReAct戦略（`reActStrategy`）と、エージェントが使用するツールの実装例です。
 
