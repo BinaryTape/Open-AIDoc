@@ -28,8 +28,8 @@ export default function markdownItWsCollapsibleCode(md) {
     const id = attrs.id ? ` id="${md.utils.escapeHtml(attrs.id)}"` : ''
     // v-pre: the summary is code-like text, `{{` in it is not a Vue interpolation.
     return `<details class="ws-code-collapse"${id}${expanded ? ' open' : ''}>` +
-      `<summary class="ws-code-collapse__summary" v-pre>${md.utils.escapeHtml(synopsis(tokens[idx].content, attrs))}` +
-      `<span class="ws-code-collapse__ending"> {...}</span></summary>` +
+      `<summary class="ws-code-collapse__summary" v-pre><span class="ws-code-collapse__synopsis">` +
+      `${md.utils.escapeHtml(synopsis(tokens[idx].content, attrs))}<span class="ws-code-collapse__ending"> {...}</span></span></summary>` +
       `${html}</details>\n`
   }
 }

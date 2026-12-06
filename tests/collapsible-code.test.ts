@@ -52,7 +52,7 @@ describe('collapsible code blocks', () => {
   it('folds the example solution of an exercise', async () => {
     // Was shown in full right under the exercise.
     const html = await render(block('{initial-collapse-state="collapsed" collapsible="true" collapsed-title="参考解答" id="solution"}'))
-    expect(html).toMatch(/^<details class="ws-code-collapse" id="solution"><summary class="ws-code-collapse__summary" v-pre>参考解答<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary><div class="language-kotlin/)
+    expect(html).toMatch(/^<details class="ws-code-collapse" id="solution"><summary class="ws-code-collapse__summary" v-pre><span class="ws-code-collapse__synopsis">参考解答<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/span><\/summary><div class="language-kotlin/)
     expect(html).not.toContain(' open')
     expect(html).toContain('</div></details>')
   })
@@ -67,7 +67,7 @@ describe('collapsible code blocks', () => {
 
   it('escapes the summary and keeps Vue off it', async () => {
     const html = await render(block('{collapsible="true"}', 'val s = "{{ name }}" + "<b>"'))
-    expect(html).toContain('<summary class="ws-code-collapse__summary" v-pre>val s = &quot;{{ name }}&quot; + &quot;&lt;b&gt;&quot;<span class="ws-code-collapse__ending"> {...}</span></summary>')
+    expect(html).toContain('<summary class="ws-code-collapse__summary" v-pre><span class="ws-code-collapse__synopsis">val s = &quot;{{ name }}&quot; + &quot;&lt;b&gt;&quot;<span class="ws-code-collapse__ending"> {...}</span></span></summary>')
     expect(parse(`<template><div>${html}</div></template>`).errors).toEqual([])
   })
 
@@ -79,14 +79,14 @@ describe('collapsible code blocks', () => {
   it('reads a collapsed title holding braces', async () => {
     // Was cut at the first "}": the rest of the line, `.semantics(…)"}`, showed as a paragraph.
     const html = await render(block('{initial-collapse-state="collapsed" collapsible="true" collapsed-title=".clickable { count += 1 } .semantics(mergeDescendants = true)"}'))
-    expect(html).toContain('>.clickable { count += 1 } .semantics(mergeDescendants = true)<span class="ws-code-collapse__ending"> {...}</span></summary>')
+    expect(html).toContain('ws-code-collapse__synopsis">.clickable { count += 1 } .semantics(mergeDescendants = true)<span class="ws-code-collapse__ending"> {...}</span></span></summary>')
     expect(html).not.toContain('<p>')
   })
 
   it('reads the attribute line after a blank line, as kotlinlang.org does', async () => {
     // Was shown as a paragraph: {initial-collapse-state="collapsed" …}.
     const html = await render(block('\n{initial-collapse-state="collapsed" collapsible="true" collapsed-title="InterTypography()"}'))
-    expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*>InterTypography\(\)<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary>/)
+    expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*><span class="ws-code-collapse__synopsis">InterTypography\(\)<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/span><\/summary>/)
     expect(html).not.toContain('<p>')
     // A brace line that is not attributes stays as it was (markdown-it-attrs reads it).
     const other = await render('```kotlin\nx\n```\n\n{ not attributes }\n')
@@ -98,7 +98,7 @@ describe('collapsible code blocks', () => {
     // Was an empty <p kotlin-runnable="true" …></p>, and the sample did not run.
     for (const gap of ['', '\n']) {
       const html = await render(`\`\`\`kotlin\nx\n\`\`\`  \n${gap}{collapsible="true" collapsed-title="T"}\n`)
-      expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*>T<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary>/)
+      expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*><span class="ws-code-collapse__synopsis">T<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/span><\/summary>/)
       expect(html).not.toMatch(/<p[ >]/)
     }
   })
@@ -136,7 +136,14 @@ describe('collapsible code block layout', () => {
     const summary = rule('.vp-doc .ws-code-collapse__summary')
     expect(summary).toContain('padding: 12px 16px 12px 28px;')
     expect(summary).toContain('line-height: 24px;')
+    expect(summary).toContain('color: var(--vp-c-text-1);')
     expect(rule('.vp-doc .ws-code-collapse__ending')).toContain('color: var(--vp-c-text-3);')
+  })
+
+  it('cuts long text inside the summary, not the icon sticking out of it', () => {
+    // The summary itself was overflow: hidden, which cut the folded icon in half.
+    expect(rule('.vp-doc .ws-code-collapse__summary')).not.toContain('overflow')
+    expect(rule('.vp-doc .ws-code-collapse__synopsis')).toMatch(/overflow: hidden;\s+white-space: nowrap;\s+text-overflow: ellipsis;/)
   })
 
   it('puts the icon on the left edge, also when open', () => {

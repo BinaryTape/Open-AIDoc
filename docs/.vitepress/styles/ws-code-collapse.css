@@ -30,13 +30,19 @@
   padding: 12px 16px 12px 28px;
   list-style: none;
   cursor: pointer;
-  overflow: hidden;
   font-family: var(--vp-font-family-mono);
   /* The size of code in a code block (0.875em of the 16px page), also
      inside 14px containers such as exercises. */
   font-size: 0.875rem;
   line-height: 24px;
-  color: var(--vp-code-block-color);
+  color: var(--vp-c-text-1);
+}
+
+/* The text is cut with an ellipsis here, not on the summary, whose icon
+   sticks out to the left. */
+.vp-doc .ws-code-collapse__synopsis {
+  display: block;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -85,7 +91,6 @@
   width: 40px;
   height: 48px;
   padding: 0;
-  overflow: visible;
   font-size: 0;
 }
 
