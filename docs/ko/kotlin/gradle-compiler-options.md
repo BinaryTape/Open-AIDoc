@@ -1,48 +1,47 @@
 [//]: # (title: Kotlin Gradle 플러그인의 컴파일러 옵션)
 
-Kotlin의 각 릴리스에는 지원되는 타깃을 위한 컴파일러가 포함되어 있습니다:
-JVM, JavaScript, 그리고 [지원되는 플랫폼](native-overview.md#target-platforms)을 위한 네이티브 바이너리.
+각 Kotlin 릴리스에는 지원되는 타깃(target)인 JVM, JavaScript 및 [지원 플랫폼](native-overview.md#target-platforms)을 위한 네이티브 바이너리용 컴파일러가 포함되어 있습니다.
 
-이러한 컴파일러는 다음 환경에서 사용됩니다:
-* Kotlin 프로젝트에서 __Compile__ 또는 __Run__ 버튼을 클릭할 때 IDE에 의해 사용됩니다.
-* 콘솔이나 IDE에서 `gradle build`를 호출할 때 Gradle에 의해 사용됩니다.
-* 콘솔이나 IDE에서 `mvn compile` 또는 `mvn test-compile`을 호출할 때 Maven에 의해 사용됩니다.
+이 컴파일러들은 다음과 같은 상황에서 사용됩니다.
+* IDE에서 Kotlin 프로젝트의 __Compile__ 또는 __Run__ 버튼을 클릭할 때.
+* 콘솔이나 IDE에서 `gradle build`를 호출할 때.
+* 콘솔이나 IDE에서 `mvn compile` 또는 `mvn test-compile`을 호출할 때.
 
-[명령줄 컴파일러 사용하기](command-line.md) 튜토리얼에 설명된 대로 명령줄에서 Kotlin 컴파일러를 직접 실행할 수도 있습니다.
+또한 [명령줄 컴파일러 사용하기](command-line.md) 튜토리얼에 설명된 대로 명령줄에서 직접 Kotlin 컴파일러를 수동으로 실행할 수도 있습니다.
 
-## 옵션 정의 방법 {id="how-to-define-options"}
+## 옵션을 정의하는 방법 {id="how-to-define-options"}
 
-Kotlin 컴파일러에는 컴파일 프로세스를 맞춤 설정할 수 있는 다양한 옵션이 있습니다.
+Kotlin 컴파일러에는 컴파일 프로세스를 세부 조정할 수 있는 다양한 옵션이 있습니다.
 
-Gradle DSL을 사용하면 컴파일러 옵션을 포괄적으로 설정할 수 있습니다. 이는 [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html#compiler-options) 및 [JVM/Android](#target-the-jvm) 프로젝트에서 사용할 수 있습니다.
+Gradle DSL을 사용하면 컴파일러 옵션을 종합적으로 구성할 수 있습니다. 이 기능은 [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html#compiler-options) 및 [JVM/Android](#target-the-jvm) 프로젝트에서 사용할 수 있습니다.
 
-Gradle DSL을 사용하면 빌드 스크립트 내에서 세 가지 수준으로 컴파일러 옵션을 구성할 수 있습니다:
-* **[확장(Extension) 수준](#extension-level)**: 모든 타깃 및 공유 소스 세트를 위한 `kotlin {}` 블록.
-* **[타깃(Target) 수준](#target-level)**: 특정 타깃을 위한 블록.
-* **[컴파일 단위(Compilation unit) 수준](#compilation-unit-level)**: 일반적으로 특정 컴파일 태스크 내부.
+Gradle DSL을 사용하면 빌드 스크립트 내에서 세 가지 수준으로 컴파일러 옵션을 구성할 수 있습니다.
+* **[확장(Extension) 수준](#extension-level)**: 모든 타깃과 공유 소스 세트를 위한 `kotlin {}` 블록 내부.
+* **[타깃(Target) 수준](#target-level)**: 특정 타깃을 위한 블록 내부.
+* **[컴파일 단위(Compilation unit) 수준](#compilation-unit-level)**: 대개 특정 컴파일 작업(task) 내부.
 
 ![Kotlin 컴파일러 옵션 수준](compiler-options-levels.svg){width=700}
 
-상위 수준의 설정은 하위 수준의 규칙(기본값)으로 사용됩니다:
+상위 수준의 설정은 하위 수준의 컨벤션(기본값)으로 사용됩니다.
 
 * 확장 수준에서 설정된 컴파일러 옵션은 `commonMain`, `nativeMain`, `commonTest`와 같은 공유 소스 세트를 포함하여 타깃 수준 옵션의 기본값이 됩니다.
-* 타깃 수준에서 설정된 컴파일러 옵션은 `compileKotlinJvm` 및 `compileTestKotlinJvm` 태스크와 같은 컴파일 단위(태스크) 수준 옵션의 기본값이 됩니다.
+* 타깃 수준에서 설정된 컴파일러 옵션은 `compileKotlinJvm` 및 `compileTestKotlinJvm` 작업과 같은 컴파일 단위(작업) 수준 옵션의 기본값이 됩니다.
 
-반대로 하위 수준에서 지정된 구성은 상위 수준의 관련 설정을 재정의(override)합니다:
+반대로 하위 수준에서 지정된 구성은 상위 수준의 관련 설정을 재정의(override)합니다.
 
-* 태스크 수준의 컴파일러 옵션은 타깃 또는 확장 수준의 관련 구성을 재정의합니다.
+* 작업 수준의 컴파일러 옵션은 타깃 또는 확장 수준의 관련 구성을 재정의합니다.
 * 타깃 수준의 컴파일러 옵션은 확장 수준의 관련 구성을 재정의합니다.
 
 컴파일에 어떤 수준의 컴파일러 인수가 적용되었는지 확인하려면 Gradle [로깅](https://docs.gradle.org/current/userguide/logging.html)의 `DEBUG` 레벨을 사용하세요.
-JVM 및 JS/WASM 태스크의 경우 로그 내에서 `"Kotlin compiler args:"` 문자열을 검색하고, Native 태스크의 경우 `"Arguments ="` 문자열을 검색하세요.
+JVM 및 JS/WASM 작업의 경우 로그에서 `"Kotlin compiler args:"` 문자열을 검색하고, Native 작업의 경우 `"Arguments ="` 문자열을 검색하세요.
 
-> 서드파티 플러그인 작성자라면 재정의 문제를 방지하기 위해 프로젝트 수준에서 구성을 적용하는 것이 가장 좋습니다. 이를 위해 새로운 [Kotlin 플러그인 DSL 확장 타입](whatsnew21.md#new-api-for-kotlin-gradle-plugin-extensions)을 사용할 수 있습니다. 이 구성을 플러그인 문서에 명시적으로 기록해 두는 것을 권장합니다.
+> 서드파티 플러그인 작성자라면 재정의 문제를 방지하기 위해 프로젝트 수준에서 구성을 적용하는 것이 가장 좋습니다. 이를 위해 새로운 [Kotlin 플러그인 DSL 확장 타입](whatsnew21.md#new-api-for-kotlin-gradle-plugin-extensions)을 사용할 수 있습니다. 해당 구성을 플러그인 문서에 명시적으로 안내하는 것을 권장합니다.
 >
 {style="tip"}
 
 ### 확장 수준 {id="extension-level"}
 
-최상위 레벨의 `compilerOptions {}` 블록에서 모든 타깃 및 공유 소스 세트에 대한 공통 컴파일러 옵션을 구성할 수 있습니다:
+최상위 수준의 `compilerOptions {}` 블록에서 모든 타깃과 공유 소스 세트에 대한 공통 컴파일러 옵션을 구성할 수 있습니다.
 
 ```kotlin
 kotlin {
@@ -54,7 +53,7 @@ kotlin {
 
 ### 타깃 수준 {id="target-level"}
 
-`target {}` 블록 내부의 `compilerOptions {}` 블록에서 JVM/Android 타깃에 대한 컴파일러 옵션을 구성할 수 있습니다:
+`target {}` 블록 내부의 `compilerOptions {}` 블록에서 JVM/Android 타깃을 위한 컴파일러 옵션을 구성할 수 있습니다.
 
 ```kotlin
 kotlin {
@@ -66,11 +65,11 @@ kotlin {
 }
 ```
 
-Kotlin Multiplatform 프로젝트에서는 특정 타깃 내부에서 컴파일러 옵션을 구성할 수 있습니다. 예를 들어, `jvm { compilerOptions {}}`와 같습니다. 자세한 내용은 [Multiplatform Gradle DSL 레퍼런스](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)를 참조하세요.
+Kotlin Multiplatform 프로젝트에서는 특정 타깃 내부에서 컴파일러 옵션을 구성할 수 있습니다. 예를 들어 `jvm { compilerOptions {}}`와 같이 작성합니다. 자세한 내용은 [Multiplatform Gradle DSL 레퍼런스](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)를 참고하세요.
 
 ### 컴파일 단위 수준 {id="compilation-unit-level"}
 
-태스크 구성 내부의 `compilerOptions {}` 블록에서 특정 컴파일 단위 또는 태스크에 대한 컴파일러 옵션을 구성할 수 있습니다:
+작업 구성 내부의 `compilerOptions {}` 블록에서 특정 컴파일 단위 또는 작업을 위한 컴파일러 옵션을 구성할 수 있습니다.
 
 ```kotlin
 tasks.named<KotlinJvmCompile>("compileKotlin") {
@@ -80,7 +79,7 @@ tasks.named<KotlinJvmCompile>("compileKotlin") {
 }
 ```
 
-`KotlinCompilation`을 통해 컴파일 단위 수준에서 컴파일러 옵션에 접근하고 구성할 수도 있습니다:
+또한 `KotlinCompilation`을 통해 컴파일 단위 수준에서 컴파일러 옵션에 접근하고 이를 구성할 수도 있습니다.
 
 ```kotlin
 kotlin {
@@ -96,7 +95,7 @@ kotlin {
 }
 ```
 
-JVM/Android 및 [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)과 다른 타깃의 플러그인을 구성하려면 해당 Kotlin 컴파일 태스크의 `compilerOptions {}` 속성을 사용하세요. 다음 예제는 Kotlin 및 Groovy DSL 모두에서 이 구성을 설정하는 방법을 보여줍니다:
+JVM/Android 및 [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)과 다른 타깃의 플러그인을 구성하려면 해당 Kotlin 컴파일 작업의 `compilerOptions {}` 프로퍼티를 사용하세요. 다음 예제는 Kotlin 및 Groovy DSL 모두에서 이 구성을 설정하는 방법을 보여줍니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -125,17 +124,17 @@ tasks.named('compileKotlin', org.jetbrains.kotlin.gradle.tasks.KotlinCompilation
 
 ### `kotlinOptions {}`에서 `compilerOptions {}`로 마이그레이션 {initial-collapse-state="collapsed" collapsible="true" id="migrate-from-kotlinoptions-to-compileroptions"}
 
-Kotlin 2.2.0 이전에는 `kotlinOptions {}` 블록을 사용하여 컴파일러 옵션을 구성할 수 있었습니다. Kotlin 2.0.0부터 `kotlinOptions {}` 블록이 지원 중단(deprecated)되었으므로, 이 섹션에서는 대신 `compilerOptions {}` 블록을 사용하도록 빌드 스크립트를 마이그레이션하는 방법과 권장 사항을 안내합니다:
+Kotlin 2.2.0 이전에는 `kotlinOptions {}` 블록을 사용하여 컴파일러 옵션을 구성할 수 있었습니다. `kotlinOptions {}` 블록은 Kotlin 2.0.0부터 지원 중단(deprecated)되었으므로, 이 섹션에서는 빌드 스크립트를 대신 `compilerOptions {}` 블록을 사용하도록 마이그레이션하기 위한 가이드와 권장 사항을 제공합니다.
 
-* [컴파일러 옵션 중앙 집중화 및 타입 사용](#centralize-compiler-options-and-use-types)
+* [컴파일러 옵션 중앙화 및 타입 사용](#centralize-compiler-options-and-use-types)
 * [`android.kotlinOptions`에서 마이그레이션](#migrate-away-from-android-kotlinoptions)
 * [`freeCompilerArgs` 마이그레이션](#migrate-freecompilerargs)
 
-#### 컴파일러 옵션 중앙 집중화 및 타입 사용 {id="centralize-compiler-options-and-use-types"}
+#### 컴파일러 옵션 중앙화 및 타입 사용 {id="centralize-compiler-options-and-use-types"}
 
-가능한 한 [확장 수준](#extension-level)에서 컴파일러 옵션을 구성하고, 특정 태스크에 대해서는 [컴파일 단위 수준](#compilation-unit-level)에서 재정의하세요.
+가능하다면 [확장 수준](#extension-level)에서 컴파일러 옵션을 구성하고, 특정 작업에 대해서는 [컴파일 단위 수준](#compilation-unit-level)에서 재정의하세요.
 
-`compilerOptions {}` 블록에서는 일반 문자열(raw string)을 사용할 수 없으므로 타입이 지정된 값(typed value)으로 변환해야 합니다. 예를 들어 다음과 같은 코드가 있다면:
+`compilerOptions {}` 블록에서는 원시 문자열(raw string)을 사용할 수 없으므로 타입이 지정된 값으로 변환해야 합니다. 예를 들어 다음과 같은 코드가 있다면:
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -174,7 +173,7 @@ tasks.withType(KotlinCompile).configureEach {
 </tab>
 </tabs>
 
-마이그레이션 후에는 다음과 같아야 합니다:
+마이그레이션 후에는 다음과 같이 작성해야 합니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -237,9 +236,9 @@ tasks.named("compileKotlin", KotlinJvmCompile).configure {
 
 #### `android.kotlinOptions`에서 마이그레이션 {id="migrate-away-from-android-kotlinoptions"}
 
-빌드 스크립트에서 이전에 `android.kotlinOptions`를 사용했다면 확장 수준 또는 타깃 수준에서 `kotlin.compilerOptions`로 마이그레이션하세요.
+이전에 빌드 스크립트에서 `android.kotlinOptions`를 사용했다면 확장 수준이나 타깃 수준의 `kotlin.compilerOptions`로 마이그레이션하세요.
 
-예를 들어 Android 프로젝트의 경우:
+예를 들어 다음과 같은 Android 프로젝트가 있다면:
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -275,7 +274,7 @@ android {
 </tab>
 </tabs>
 
-다음과 같이 업데이트합니다:
+다음과 같이 업데이트합니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -312,7 +311,7 @@ kotlin {
 </tab>
 </tabs>
 
-Android 타깃이 있는 Kotlin Multiplatform 프로젝트의 경우:
+또 다른 예로, Android 타깃이 포함된 Kotlin Multiplatform 프로젝트가 있다면:
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -355,7 +354,7 @@ kotlin {
 </tab>
 </tabs>
 
-다음과 같이 업데이트합니다:
+다음과 같이 업데이트합니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -398,16 +397,16 @@ kotlin {
 
 #### `freeCompilerArgs` 마이그레이션 {id="migrate-freecompilerargs"}
 
-* 모든 `+=` 연산을 `add()` 또는 `addAll()` 함수로 바꿉니다.
-* `-opt-in` 컴파일러 옵션을 사용하는 경우 [KGP API 레퍼런스](https://kotlinlang.org/api/kotlin-gradle-plugin/kotlin-gradle-plugin-api/)에서 전용 DSL이 이미 제공되는지 확인하고 대신 그것을 사용하세요.
-* `-progressive` 컴파일러 옵션의 모든 사용을 전용 DSL인 `progressiveMode.set(true)`를 사용하도록 마이그레이션합니다.
-* `-Xjvm-default` 컴파일러 옵션의 모든 사용을 [전용 DSL 사용](gradle-compiler-options.md#attributes-specific-to-jvm)(`jvmDefault.set()`)으로 마이그레이션합니다. 옵션에 다음 매핑을 사용하세요:
+* 모든 `+=` 연산을 `add()` 또는 `addAll()` 함수로 대체하세요.
+* `-opt-in` 컴파일러 옵션을 사용하는 경우, [KGP API 레퍼런스](https://kotlinlang.org/api/kotlin-gradle-plugin/kotlin-gradle-plugin-api/)에서 전용 DSL이 이미 제공되는지 확인하고 대신 해당 DSL을 사용하세요.
+* `-progressive` 컴파일러 옵션을 사용 중이라면 전용 DSL인 `progressiveMode.set(true)`를 사용하도록 마이그레이션하세요.
+* `-Xjvm-default` 컴파일러 옵션을 사용 중이라면 [전용 DSL 사용하기](gradle-compiler-options.md#attributes-specific-to-jvm)를 참조하여 `jvmDefault.set()`을 사용하도록 마이그레이션하세요. 옵션에는 다음 매핑을 사용합니다.
 
-  | 이전 | 이후 |
-  |---|---|
-  | `-Xjvm-default=all-compatibility` | `jvmDefault.set(JvmDefaultMode.ENABLE)` |
-  | `-Xjvm-default=all` | `jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)` | 
-  | `-Xjvm-default=disable` | `jvmDefault.set(JvmDefaultMode.DISABLE)` |
+  | 이전                                | 이후                                              |
+  |-----------------------------------|---------------------------------------------------|
+  | `-Xjvm-default=all-compatibility` | `jvmDefault.set(JvmDefaultMode.ENABLE)`           |
+  | `-Xjvm-default=all`               | `jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)` | 
+  | `-Xjvm-default=disable`           | `jvmDefault.set(JvmDefaultMode.DISABLE)`          |
 
 예를 들어 다음과 같은 코드가 있다면:
 
@@ -417,7 +416,7 @@ kotlin {
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += listOf("-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
+    freeCompilerArgs += listOf("-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all")
 }
 ```
 
@@ -427,14 +426,14 @@ kotlinOptions {
 ```kotlin
 kotlinOptions {
     freeCompilerArgs += "-opt-in=kotlin.RequiresOptIn"
-    freeCompilerArgs += ["-Xcontext-receivers", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
+    freeCompilerArgs += ["-Xcontext-parameters", "-Xinline-classes", "-progressive", "-Xjvm-default=all"]
 }
 ```
 
 </tab>
 </tabs>
 
-다음과 같이 마이그레이션합니다:
+다음과 같이 마이그레이션합니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -443,7 +442,7 @@ kotlinOptions {
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(listOf("-Xcontext-receivers", "-Xinline-classes"))
+        freeCompilerArgs.addAll(listOf("-Xcontext-parameters", "-Xinline-classes"))
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -457,7 +456,7 @@ kotlin {
 kotlin {
     compilerOptions {
         optIn.add("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll(["-Xcontext-receivers", "-Xinline-classes"])
+        freeCompilerArgs.addAll(["-Xcontext-parameters", "-Xinline-classes"])
         progressiveMode.set(true)
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
     }
@@ -467,24 +466,24 @@ kotlin {
 </tab>
 </tabs>
 
-## JVM 타깃 설정 {id="target-the-jvm"}
+## JVM 타깃 지정 {id="target-the-jvm"}
 
-[앞서 설명했듯이](#how-to-define-options), 확장, 타깃, 컴파일 단위 수준(태스크)에서 JVM/Android 프로젝트의 컴파일러 옵션을 정의할 수 있습니다.
+[앞서 설명한 바와 같이](#how-to-define-options), JVM/Android 프로젝트의 컴파일러 옵션은 확장, 타깃, 컴파일 단위 수준(작업)에서 정의할 수 있습니다.
 
-기본 JVM 컴파일 태스크는 프로덕션 코드의 경우 `compileKotlin`, 테스트 코드의 경우 `compileTestKotlin`이라고 부릅니다. 커스텀 소스 세트의 태스크는 `compile<Name>Kotlin` 패턴에 따라 이름이 지정됩니다.
+기본 JVM 컴파일 작업 이름은 프로덕션 코드의 경우 `compileKotlin`, 테스트 코드의 경우 `compileTestKotlin`입니다. 커스텀 소스 세트의 작업 이름은 `compile<Name>Kotlin` 패턴에 따라 지정됩니다.
 
-터미널에서 `gradlew tasks --all` 명령을 실행하고 `Other tasks` 그룹에서 `compile*Kotlin` 태스크 이름을 검색하여 Android 컴파일 태스크 목록을 확인할 수 있습니다.
+터미널에서 `gradlew tasks --all` 명령을 실행하고 `Other tasks` 그룹에서 `compile*Kotlin` 작업 이름을 검색하면 Android 컴파일 작업 목록을 확인할 수 있습니다.
 
-알아두어야 할 중요한 세부 사항:
+주의해야 할 몇 가지 중요한 세부 사항은 다음과 같습니다.
 
-* `kotlin.compilerOptions`는 프로젝트의 모든 Kotlin 컴파일 태스크를 구성합니다.
-* `tasks.named<KotlinJvmCompile>("compileKotlin") { }`(또는 `tasks.withType<KotlinJvmCompile>().configureEach { }`) 방식을 사용하여 `kotlin.compilerOptions` DSL에 의해 적용된 구성을 재정의할 수 있습니다.
+* `kotlin.compilerOptions`는 프로젝트의 모든 Kotlin 컴파일 작업을 구성합니다.
+* `tasks.named<KotlinJvmCompile>("compileKotlin") { }` (또는 `tasks.withType<KotlinJvmCompile>().configureEach { }`) 방식을 사용하여 `kotlin.compilerOptions` DSL로 적용된 구성을 재정의할 수 있습니다.
 
-## JavaScript 타깃 설정 {id="target-javascript"}
+## JavaScript 타깃 지정 {id="target-javascript"}
 
-JavaScript 컴파일 태스크는 프로덕션 코드의 경우 `compileKotlinJs`, 테스트 코드의 경우 `compileTestKotlinJs`, 커스텀 소스 세트의 경우 `compile<Name>KotlinJs`라고 부릅니다.
+JavaScript 컴파일 작업 이름은 프로덕션 코드의 경우 `compileKotlinJs`, 테스트 코드의 경우 `compileTestKotlinJs`, 커스텀 소스 세트의 경우 `compile<Name>KotlinJs`입니다.
 
-단일 태스크를 구성하려면 태스크 이름을 사용합니다:
+단일 작업을 구성하려면 작업 이름을 사용하세요.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -515,15 +514,15 @@ tasks.named('compileKotlin', KotlinCompilationTask) {
 </tab>
 </tabs>
 
-Gradle Kotlin DSL에서는 먼저 프로젝트의 `tasks`에서 태스크를 가져와야 합니다.
+Gradle Kotlin DSL에서는 프로젝트의 `tasks`에서 작업을 먼저 가져와야 한다는 점에 유의하세요.
 
-JS 및 공통 타깃에는 각각 `Kotlin2JsCompile` 및 `KotlinCompileCommon` 타입을 사용하세요.
+JS 및 공통(common) 타깃에는 각각 `Kotlin2JsCompile` 및 `KotlinCompileCommon` 타입을 사용하세요.
 
-터미널에서 `gradlew tasks --all` 명령을 실행하고 `Other tasks` 그룹에서 `compile*KotlinJS` 태스크 이름을 검색하여 JavaScript 컴파일 태스크 목록을 확인할 수 있습니다.
+터미널에서 `gradlew tasks --all` 명령을 실행하고 `Other tasks` 그룹에서 `compile*KotlinJS` 작업 이름을 검색하면 JavaScript 컴파일 작업 목록을 확인할 수 있습니다.
 
-## 모든 Kotlin 컴파일 태스크 설정 {id="all-kotlin-compilation-tasks"}
+## 모든 Kotlin 컴파일 작업 구성 {id="all-kotlin-compilation-tasks"}
 
-프로젝트의 모든 Kotlin 컴파일 태스크를 구성하는 것도 가능합니다:
+프로젝트의 모든 Kotlin 컴파일 작업을 구성하는 것도 가능합니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -554,30 +553,30 @@ tasks.named('compileKotlin', KotlinCompilationTask) {
 
 ## 모든 컴파일러 옵션 {id="all-compiler-options"}
 
-다음은 Kotlin Gradle 플러그인을 통해 사용할 수 있는 Kotlin 컴파일러 옵션의 전체 목록입니다:
+Kotlin Gradle 플러그인을 통해 사용할 수 있는 Kotlin 컴파일러 옵션의 전체 목록은 다음과 같습니다.
 
 ### 공통 속성 {id="common-attributes"}
 
 | 이름 | 설명 | 가능한 값 | 기본값 |
-|---|---|---|---|
-| `allWarningsAsErrors` | 경고가 발생할 경우 오류로 보고 | | false |
-| `apiVersion` | 코드에서 사용할 수 있는 Kotlin API를 제어합니다. 자세한 내용은 [`-api-version`](compiler-reference.md#api-version-version)을 참조하세요. | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (실험적 기능) | |
-| `extraWarnings` | true인 경우 경고를 내보내는 [추가 선언, 표현식 및 타입 컴파일러 검사](whatsnew21.md#extra-compiler-checks)를 활성화합니다. | `true`, `false` | `false` |
-| `freeCompilerArgs` | 추가 컴파일러 인수 목록입니다. 여기에서 실험적인 `-X` 인수도 사용할 수 있습니다. [예시](#example-of-additional-arguments-usage-via-freecompilerargs)를 참조하세요. | | [] |
-| `languageVersion` | 컴파일 중에 사용할 수 있는 Kotlin 언어 기능 및 문법을 제어합니다. 자세한 내용은 [`-language-version`](compiler-reference.md#language-version-version)을 참조하세요. | "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (실험적 기능) | |
-| `optIn` | [Opt-in 컴파일러 인수](opt-in-requirements.md) 목록을 구성하기 위한 속성입니다. | `listOf( /* opt-ins */ )` | `emptyList()` |
-| `progressiveMode` | [점진적 컴파일러 모드(Progressive compiler mode)](whatsnew13.md#progressive-mode)를 활성화합니다. | `true`, `false` | `false` |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|---------------|
+| `allWarningsAsErrors` | 경고가 발생하면 오류로 보고합니다. | | false |
+| `apiVersion` | 코드에서 사용할 수 있는 Kotlin API를 제어합니다. 자세한 내용은 [`-api-version`](compiler-reference.md#api-version-version)을 참고하세요. | "2.2", "2.3", "2.4", "2.5", "2.6" (실험적 기능) | |
+| `extraWarnings` | true인 경우 경고를 발생시키는 [추가 선언, 표현식 및 타입 컴파일러 검사](whatsnew21.md#extra-compiler-checks)를 활성화합니다. | `true`, `false` | `false` |
+| `freeCompilerArgs` | 추가 컴파일러 인수 목록입니다. 실험적인 `-X` 인수도 여기서 사용할 수 있습니다. [예제](#example-of-additional-arguments-usage-via-freecompilerargs)를 참고하세요. | | [] |
+| `languageVersion` | 컴파일 중에 사용할 수 있는 Kotlin 언어 기능 및 구문을 제어합니다. 자세한 내용은 [`-language-version`](compiler-reference.md#language-version-version)을 참고하세요. | "2.2", "2.3", "2.4", "2.5", "2.6" (실험적 기능) | |
+| `optIn` | [옵트인 컴파일러 인수](opt-in-requirements.md) 목록을 구성하기 위한 프로퍼티입니다. | `listOf( /* opt-ins */ )` | `emptyList()` |
+| `progressiveMode` | [점진적 컴파일러 모드(progressive compiler mode)](whatsnew13.md#progressive-mode)를 활성화합니다. | `true`, `false` | `false` |
 | `suppressWarnings` | 경고를 생성하지 않습니다. | | false |
-| `verbose` | 상세 로깅 출력을 활성화합니다. [Gradle 디버그 로그 레벨이 활성화](https://docs.gradle.org/current/userguide/logging.html)된 경우에만 작동합니다. | | false |
+| `verbose` | 상세 로깅 출력을 활성화합니다. [Gradle 디버그 로그 레벨이 활성화된](https://docs.gradle.org/current/userguide/logging.html) 경우에만 작동합니다. | | false |
 
-> 향후 릴리스에서 `freeCompilerArgs` 속성을 지원 중단할 예정입니다. Kotlin Gradle DSL에서 필요한 옵션이 없다면 [이슈를 등록](https://youtrack.jetbrains.com/newissue?project=kt)해 주세요.
+> 향후 릴리스에서 `freeCompilerArgs` 속성을 지원 중단할 예정입니다. Kotlin Gradle DSL에서 누락된 옵션이 있다면 [이슈를 등록](https://youtrack.jetbrains.com/newissue?project=kt)해 주세요.
 >
 {style="warning"}
 
 #### freeCompilerArgs를 통한 추가 인수 사용 예시 {initial-collapse-state="collapsed" collapsible="true" id="example-of-additional-arguments-usage-via-freecompilerargs"}
 
-`freeCompilerArgs` 속성을 사용하여 추가 컴파일러 인수(실험적 인수 포함)를 제공할 수 있습니다.
-이 속성에 단일 인수를 추가하거나 인수 목록을 추가할 수 있습니다:
+추가(실험적 인수 포함) 컴파일러 인수를 전달하려면 `freeCompilerArgs` 속성을 사용하세요.
+이 속성에 단일 인수를 추가하거나 인수 목록을 추가할 수 있습니다.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -588,7 +587,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 kotlin {
     compilerOptions {
-        // Kotlin API의 버전과 JVM 타깃을 지정
+        // Kotlin API 버전 및 JVM 타깃 지정
         apiVersion.set(KotlinVersion.%gradleLanguageVersion%)
         jvmTarget.set(JvmTarget.JVM_1_8)
         
@@ -621,14 +620,14 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 tasks.named('compileKotlin', KotlinCompilationTask) {
     compilerOptions {
-        // Kotlin API의 버전과 JVM 타깃을 지정
+        // Kotlin API 버전 및 JVM 타깃 지정
         apiVersion = KotlinVersion.%gradleLanguageVersion%
         jvmTarget = JvmTarget.JVM_1_8
         
         // 단일 실험적 인수
         freeCompilerArgs.add("-Xexport-kdoc")
         
-        // 단일 추가 인수, 키-값 쌍 형태 가능
+        // 단일 추가 인수 (키-값 쌍 형태 가능)
         freeCompilerArgs.add("-Xno-param-assertions")
         
         // 모듈 경로에서 추가 루트 모듈 확인
@@ -643,13 +642,13 @@ tasks.named('compileKotlin', KotlinCompilationTask) {
 </tab>
 </tabs>
 
-> `freeCompilerArgs` 속성은 [확장](#extension-level), [타깃](#target-level), [컴파일 단위(태스크)](#compilation-unit-level) 수준에서 사용할 수 있습니다.
+> `freeCompilerArgs` 속성은 [확장](#extension-level), [타깃](#target-level), [컴파일 단위(작업)](#compilation-unit-level) 수준에서 사용할 수 있습니다.
 >
 {style="tip"}
 
 #### languageVersion 설정 예시 {initial-collapse-state="collapsed" collapsible="true" id="example-of-setting-languageversion"}
 
-언어 버전을 설정하려면 다음 구문을 사용합니다:
+언어 버전을 설정하려면 다음 구문을 사용하세요.
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -677,39 +676,39 @@ tasks
 </tab>
 </tabs>
 
-일부 속성은 커스텀 타입을 사용합니다. 자세한 내용은 [컴파일러 옵션용 타입](#types-for-compiler-options)을 참조하세요.
+일부 속성은 커스텀 타입을 사용합니다. 자세한 내용은 [컴파일러 옵션의 타입](#types-for-compiler-options)을 참고하세요.
 
-### JVM 관련 속성 {id="attributes-specific-to-jvm"}
+### JVM 전용 속성 {id="attributes-specific-to-jvm"}
 
 | 이름 | 설명 | 가능한 값 | 기본값 |
-|---|---|---|---|
-| `javaParameters` | 메서드 매개변수에 대한 Java 1.8 리플렉션용 메타데이터를 생성합니다. | | false |
-| `jvmTarget` | 생성된 JVM 바이트코드의 타깃 버전입니다. | "1.8", "9", "10", ..., "25", 26". 또한 [컴파일러 옵션용 타입](#types-for-compiler-options)을 참조하세요. | "%defaultJvmTargetVersion%" |
-| `jvmTargetValidationMode` | <list><li>Kotlin과 Java 간의 [JVM 타깃 호환성](gradle-configure-project.md#check-for-jvm-target-compatibility-of-related-compile-tasks) 검증</li><li>`KotlinCompile` 타입의 태스크를 위한 속성입니다.</li></list> | `WARNING`, `ERROR`, `IGNORE` | `ERROR` |
-| `jvmDefault` | 인터페이스에 선언된 함수가 JVM에서 기본 메서드(default method)로 컴파일되는 방식을 제어합니다. | `ENABLE`, `NO_COMPATIBILITY`, `DISABLE` | `ENABLE` |
+|---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|
+| `javaParameters` | 메서드 매개변수에 대한 Java 1.8 리플렉션 메타데이터를 생성합니다. | | false |
+| `jvmTarget` | 생성되는 JVM 바이트코드의 타깃 버전입니다. | "1.8", "9", "10", ..., "25", 26". 또한 [컴파일러 옵션의 타입](#types-for-compiler-options)을 참고하세요. | "%defaultJvmTargetVersion%" |
+| `jvmTargetValidationMode` | <list><li>Kotlin과 Java 간의 [JVM 타깃 호환성](gradle-configure-project.md#check-for-jvm-target-compatibility-of-related-compile-tasks) 검증 모드입니다.</li><li>`KotlinCompile` 타입 작업에 적용되는 프로퍼티입니다.</li></list> | `WARNING`, `ERROR`, `IGNORE` | `ERROR` |
+| `jvmDefault` | 인터페이스에 선언된 함수가 JVM 기본(default) 메서드로 컴파일되는 방식을 제어합니다. | `ENABLE`, `NO_COMPATIBILITY`, `DISABLE` | `ENABLE` |
 | `noJdk` | 클래스패스에 Java 런타임을 자동으로 포함하지 않습니다. | | false |
-| `-Xadd-modules` | (실험적 기능) 초기 모듈 외에 지정된 루트 모듈을 확인합니다. 모듈 경로의 모든 모듈을 확인하려면 `ALL-MODULE-PATH` 값을 설정하세요. | [`freeCompilerArgs`](#example-of-additional-arguments-usage-via-freecompilerargs)를 통해 전달되는 쉼표로 구분된 모듈 이름 또는 `ALL-MODULE-PATH` | |
+| `-Xadd-modules` | (실험적 기능) 초기 모듈 외에 지정된 루트 모듈을 추가로 확인(resolve)합니다. 모듈 경로의 모든 모듈을 확인하려면 `ALL-MODULE-PATH` 값을 설정하세요. | [`freeCompilerArgs`](#example-of-additional-arguments-usage-via-freecompilerargs)를 통해 전달되는 쉼표로 구분된 모듈 이름 또는 `ALL-MODULE-PATH` | |
 
-### JavaScript 관련 속성 {id="attributes-specific-to-javascript"}
+### JavaScript 전용 속성 {id="attributes-specific-to-javascript"}
 
 | 이름 | 설명 | 가능한 값 | 기본값 |
-|---|---|---|---|
-| `friendModulesDisabled` | internal 선언 내보내기를 비활성화합니다. | | `false` |
+|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------|
+| `friendModulesDisabled` | internal 선언 내보내기(export)를 비활성화합니다. | | `false` |
 | `main` | 실행 시 `main` 함수를 호출해야 하는지 여부를 지정합니다. | `JsMainFunctionExecutionMode.CALL`, `JsMainFunctionExecutionMode.NO_CALL` | `JsMainFunctionExecutionMode.CALL` |
-| `moduleKind` | 컴파일러에서 생성되는 JS 모듈의 종류입니다. | `JsModuleKind.MODULE_AMD`, `JsModuleKind.MODULE_PLAIN`, `JsModuleKind.MODULE_ES`, `JsModuleKind.MODULE_COMMONJS`, `JsModuleKind.MODULE_UMD` | `null` |
-| `sourceMap` | 소스 맵을 생성합니다. | | `false` |
-| `sourceMapEmbedSources` | 소스 맵에 소스 파일을 포함합니다. | `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_INLINING`, `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_NEVER`, `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_ALWAYS` | `null` |
-| `sourceMapNamesPolicy` | Kotlin 코드에 선언한 변수 및 함수 이름을 소스 맵에 추가합니다. 동작에 대한 자세한 내용은 [컴파일러 레퍼런스](compiler-reference.md#source-map-names-policy-simple-names-fully-qualified-names-no)를 참조하세요. | `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_FQ_NAMES`, `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_SIMPLE_NAMES`, `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_NO` | `null` |
+| `moduleKind` | 컴파일러가 생성하는 JS 모듈 종류입니다. | `JsModuleKind.MODULE_AMD`, `JsModuleKind.MODULE_PLAIN`, `JsModuleKind.MODULE_ES`, `JsModuleKind.MODULE_COMMONJS`, `JsModuleKind.MODULE_UMD` | `null` |
+| `sourceMap` | 소스 맵(source map)을 생성합니다. | | `false` |
+| `sourceMapEmbedSources` | 소스 파일을 소스 맵에 포함(임베드)합니다. | `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_INLINING`, `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_NEVER`, `JsSourceMapEmbedMode.SOURCE_MAP_SOURCE_CONTENT_ALWAYS` | `null` |
+| `sourceMapNamesPolicy` | Kotlin 코드에서 선언한 변수 및 함수 이름을 소스 맵에 추가합니다. 동작에 대한 자세한 내용은 [컴파일러 레퍼런스](compiler-reference.md#source-map-names-policy-simple-names-fully-qualified-names-no)를 참고하세요. | `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_FQ_NAMES`, `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_SIMPLE_NAMES`, `JsSourceMapNamesPolicy.SOURCE_MAP_NAMES_POLICY_NO` | `null` |
 | `sourceMapPrefix` | 소스 맵의 경로에 지정된 접두사를 추가합니다. | | `null` |
-| `target` | 특정 ECMA 버전에 맞는 JS 파일을 생성합니다. | `"es5"`, `"es2015"`, `"es2020"` | `"es5"` |
-| `useEsClasses` | 생성된 JavaScript 코드가 ES2015 클래스를 사용하도록 합니다. ES2015 및 ES2020 타깃 사용 시 기본적으로 활성화됩니다. | | `null` |
+| `target` | 특정 ECMA 버전을 위한 JS 파일을 생성합니다. | `"es5"`, `"es2015"`, `"es2020"` | `"es5"` |
+| `useEsClasses` | 생성된 JavaScript 코드에서 ES2015 클래스를 사용하도록 합니다. ES2015 및 ES2020 타깃 사용 시 기본적으로 활성화됩니다. | | `null` |
 
-### 컴파일러 옵션용 타입 {id="types-for-compiler-options"}
+### 컴파일러 옵션의 타입 {id="types-for-compiler-options"}
 
-일부 `compilerOptions`는 `String` 타입 대신 커스텀 타입을 사용합니다:
+일부 `compilerOptions`는 `String` 타입 대신 커스텀 타입을 사용합니다.
 
 | 옵션 | 타입 | 예시 |
-|---|---|---|
+|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
 | `apiVersion` 및 `languageVersion` | [`KotlinVersion`](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-compiler-types/src/generated/kotlin/org/jetbrains/kotlin/gradle/dsl/KotlinVersion.kt) | `compilerOptions.languageVersion.set(KotlinVersion.%gradleLanguageVersion%)` |
 | `jvmTarget` | [`JvmTarget`](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-compiler-types/src/generated/kotlin/org/jetbrains/kotlin/gradle/dsl/JvmTarget.kt) | `compilerOptions.jvmTarget.set(JvmTarget.JVM_11)` |
 | `main` | [`JsMainFunctionExecutionMode`](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-compiler-types/src/generated/kotlin/org/jetbrains/kotlin/gradle/dsl/JsMainFunctionExecutionMode.kt) | `compilerOptions.main.set(JsMainFunctionExecutionMode.NO_CALL)` |
@@ -719,8 +718,8 @@ tasks
 
 ## 다음 단계 {id="what-s-next"}
 
-다음에 대해 자세히 알아보세요:
+다음에 대해 자세히 알아보세요.
 * [Kotlin Multiplatform DSL 레퍼런스](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)
-* [증분 컴파일, 캐시 지원, 빌드 리포트 및 Kotlin 데몬](gradle-compilation-and-caches.md)
-* [Gradle 기본 및 세부 사항](https://docs.gradle.org/current/userguide/userguide.html)
-* [Gradle 플러그인 변형 지원](gradle-plugin-variants.md)
+* [증분 컴파일, 캐시 지원, 빌드 보고서 및 Kotlin 데몬](gradle-compilation-and-caches.md)
+* [Gradle 기초 및 세부 사항](https://docs.gradle.org/current/userguide/userguide.html)
+* [Gradle 플러그인 변형(variants) 지원](gradle-plugin-variants.md)

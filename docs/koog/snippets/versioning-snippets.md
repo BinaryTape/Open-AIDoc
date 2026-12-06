@@ -5,6 +5,6 @@ search:
 
 # --8<-- [start:beta]
 !!! beta "Beta"
-    此功能属于 Beta 模块 (`1.3.0-beta`)，其 API 可能在后续版本中发生变化。
-    有关详细信息，请参阅[模块版本控制](/module-versioning.md)。
+    此功能是 Beta 模块（`1.4.0-beta`）的一部分。API 可能会在未来的版本中发生变更。
+    详情请参阅[模块版本控制](/module-versioning.md)。
 # --8<-- [start:beta]

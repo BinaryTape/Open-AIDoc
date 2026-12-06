@@ -1,20 +1,22 @@
-[//]: # (title: 将数据库与 Kotlin、Ktor 和 Exposed 集成)
+[//]: # (title: 使用 Kotlin、Ktor 和 Exposed 集成数据库)
 
 <show-structure for="chapter" depth="2"/>
 
 <tldr>
 <var name="example_name" value="tutorial-server-db-integration"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-<b>所用插件</b>：<Links href="server-static-content.md" summary="Learn how to serve static content, such as stylesheets, scripts, images, and so on.">Static Content</Links>、
-<Links href="server-serialization.md" summary="The ContentNegotiation plugin serves two primary purposes: negotiating media types between the client and server and serializing/deserializing the content in a specific format.">Content Negotiation</Links>、<Links href="server-status-pages.md" summary="%plugin_name% allows Ktor applications to respond appropriately to any failure state based on a thrown exception or status code.">Status Pages</Links>、
-<Links href="server-serialization.md" summary="The ContentNegotiation plugin serves two primary purposes: negotiating media types between the client and server and serializing/deserializing the content in a specific format.">kotlinx.serialization</Links>、
-<Links href="server-dependency-injection.md" summary="Required dependencies: io.ktor:ktor-server-di Code example: %example_name%">Dependency Injection</Links>、
+<b>使用的插件</b>：<Links href="server-static-content.md" summary="了解如何提供静态内容，例如样式表、脚本、图像等。">Static Content</Links>、
+<Links href="server-serialization.md" summary="ContentNegotiation 插件有两个主要用途：在客户端与服务器之间协商媒体类型，以及以特定格式序列化/反序列化内容。">Content Negotiation</Links>、<Links href="server-status-pages.md" summary="%plugin_name% 允许 Ktor 应用程序根据抛出的异常或状态代码对任何失败状态作出适当的响应。">Status Pages</Links>、
+<Links href="server-serialization.md" summary="ContentNegotiation 插件有两个主要用途：在客户端与服务器之间协商媒体类型，以及以特定格式序列化/反序列化内容。">kotlinx.serialization</Links>、
+<Links href="server-dependency-injection.md" summary="所需依赖项：io.ktor:ktor-server-di 代码示例：%example_name%">Dependency Injection</Links>、
 <a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-exposed">Exposed</a>、
 <a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-postgres">PostgreSQL</a>
 </p>
@@ -29,63 +31,62 @@
 </link-summary>
 
 <web-summary>
-了解如何使用 Kotlin 和 Ktor 构建单页应用程序 (SPA)，其中 RESTful 服务连接到数据库仓库。它使用 Exposed SQL 库，并允许你伪造仓库以进行测试。
+了解如何使用 Kotlin 和 Ktor 构建单页应用程序 (SPA)，其中 RESTful 服务链接到数据库仓库。它使用 Exposed SQL 库，并允许你伪造仓库以进行测试。
 </web-summary>
 
-在本文中，你将学习如何使用适用于 Kotlin 的 SQL 库 [Exposed](https://www.jetbrains.com/exposed/)，将 Ktor 服务与关系型数据库相集成。
+在本文中，你将学习如何使用适用于 Kotlin 的 SQL 库 [Exposed](https://www.jetbrains.com/exposed/) 将你的 Ktor 服务与关系型数据库相集成。
 
 完成本教程后，你将学会如何执行以下操作：
 
 * 创建使用 JSON 序列化的 RESTful 服务。
 * 将不同的仓库注入到这些服务中。
-* 使用内存仓库为服务创建单元测试。
+* 使用内存仓库为你的服务创建单元测试。
 * 使用 Exposed 和依赖注入 (DI) 构建可用的仓库。
 * 部署访问外部数据库的服务。
 
-在先前的教程中，我们使用任务管理器示例介绍了基础知识，例如[处理请求](server-requests-and-responses.topic)、[创建 RESTful API](server-create-restful-apis.topic) 或[使用 Thymeleaf 模板构建 Web 应用](server-create-website.topic)。
+在之前的教程中，我们使用任务管理器示例介绍了基础知识，例如[处理请求](server-requests-and-responses.topic)、[创建 RESTful API](server-create-restful-apis.topic)，或[使用 Thymeleaf 模板构建 Web 应用程序](server-create-website.topic)。
 
-虽然这些教程侧重于使用简单的内存版 `TaskRepository` 实现前端功能，但本指南将重点转向展示 Ktor 服务如何通过 Exposed SQL 库与关系型数据库进行交互。
+虽然这些教程侧重于使用简单的内存版 `TaskRepository` 实现前端功能，但本指南将重点转向展示你的 Ktor 服务如何通过 Exposed SQL 库与关系型数据库进行交互。
 
-尽管本指南篇幅更长、更复杂，你仍然可以快速生成可运行的代码，并逐步引入新功能。
+尽管本指南篇幅更长、更复杂，你仍然能够快速编写出可运行的代码，并逐步引入新功能。
 
 本指南由两部分组成：
 
 1. [使用内存仓库创建应用程序。](#create-restful-service-and-repository)
 2. [将内存仓库替换为使用 PostgreSQL 的仓库。](#add-postgresql-repository)
 
-## 前提条件 {id="prerequisites"}
+## 先决条件 {id="prerequisites"}
 
-你可以独立完成本教程，但是，我们建议你先完成[创建 RESTful API](server-create-restful-apis.topic) 教程，以熟悉内容协商和 REST。
+你可以独立完成本教程，但我们建议你先完成[创建 RESTful API](server-create-restful-apis.topic) 教程，以熟悉内容协商和 REST。
 
-我们建议安装 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)，但也可以使用你选择的其他 IDE。
+我们建议你安装 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)，但你也可以使用你喜欢的其他 IDE。
 
 ## 创建 RESTful 服务和内存仓库 {id="create-restful-service-and-repository"}
 
-首先，你将重新创建任务管理器的 RESTful 服务。起初，你将使用内存仓库，但你会构建一种能以极小代价将其替换的设计结构。
+首先，你将重新创建任务管理器的 RESTful 服务。最初你将使用内存仓库，但会构建一个便于后续以极小代价进行替换的架构设计。
 
 你将分六个阶段完成此操作：
 
 1. [创建初始项目。](#create-project)
-2. [添加起始代码。](#add-starter-code)
+2. [添加入门代码。](#add-starter-code)
 3. [添加 CRUD 路由。](#add-routes)
 4. [添加单页应用程序 (SPA)。](#add-client-page)
 5. [手动测试应用程序。](#test-manually)
 6. [添加自动化测试。](#add-automated-tests)
 
-### 使用插件创建新项目 {id="create-project"}
+### 创建包含插件的新项目 {id="create-project"}
 
-要使用 Ktor 项目生成器创建新项目，请按照以下步骤操作：
+要使用 Ktor Project Generator 创建新项目，请按照以下步骤操作：
 
 <procedure id="create-project-procedure">
 
 1. <p>
-       访问
-       <a href="https://start.ktor.io/">Ktor 项目生成器 (Ktor Project Generator)</a>
-       。
+       前往
+       <a href="https://start.ktor.io/">Ktor Project Generator</a>。
    </p>
 2. 在 **Project artifact** 字段中，输入 `com.example.ktor-exposed-task-app` 作为项目工件的名称。
 
-   ![在 Ktor 项目生成器中命名项目工件](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
+   ![在 Ktor Project Generator 中命名项目工件](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
 3. 在插件部分，通过点击 **Add** 按钮搜索并添加以下插件：
    * Content Negotiation
    * kotlinx.serialization
@@ -95,11 +96,11 @@
    * Exposed
    * PostgreSQL
 
-   ![在 Ktor 项目生成器中添加插件](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
+   ![在 Ktor Project Generator 中添加插件](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
 4. 添加插件后，点击插件部分右上角的 **7 plugins** 按钮以查看已添加的插件。
 
-   随后你将看到将添加到项目中的所有插件的列表：
-   ![Ktor 项目生成器中的插件下拉列表](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
+   随后你将看到添加到项目中的所有插件的列表：
+   ![Ktor Project Generator 中的插件下拉列表](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
 5. <p>
        点击
        <control>Download</control>
@@ -107,14 +108,14 @@
    </p>
 6. 在 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html) 或你选择的其他 IDE 中打开生成的项目。
 7. 转到 <Path>src/main/kotlin</Path> 并删除 <Path>CitySchema.kt</Path>、<Path>UsersService.kt</Path>、<Path>GreetingService.kt</Path> 和 <Path>Postgres.kt</Path> 文件。
-8. 打开 <Path>Exposed.kt</Path> 文件并移除 `.configureExposed()` 函数的内容：{id="delete-function"}
+8. 打开 <Path>Exposed.kt</Path> 文件并清空 `.configureExposed()` 函数的内容：{id="delete-function"}
 
    ```kotlin
    suspend fun Application.configureExposed() {
    }
    ```
 
-   移除此功能的原因是 Ktor 项目生成器添加了示例代码，用于展示如何将用户和城市的数据持久化到 HSQLDB 或 PostgreSQL。在本教程中不需要该示例代码。
+   移除此功能的原因是 Ktor Project Generator 添加了示例代码，用于展示如何将用户和城市的数据持久化到 HSQLDB 或 PostgreSQL。本教程中不需要这些示例代码。
 9. 打开 <Path>gradle/libs.versions.toml</Path> 文件并确保指定了最新的 Exposed 版本：
 
    ```kotlin
@@ -125,7 +126,7 @@
 
 </procedure>
 
-### 添加起始代码 {id="add-starter-code"}
+### 添加入门代码 {id="add-starter-code"}
 
 <procedure id="add-starter-code-procedure">
 
@@ -150,9 +151,9 @@
    )
    ```
 
-   `Task` 类使用了来自 [`kotlinx.serialization`](server-serialization.md) 库的 `Serializable` 类型进行注解。
+   `Task` 类添加了来自 [`kotlinx.serialization`](server-serialization.md) 库的 `Serializable` 注解。
 
-   与先前的教程一样，你将创建一个内存仓库。不过，这次仓库将实现一个接口，以便稍后可以轻松替换它。
+   与之前的教程一样，你将创建一个内存仓库。不过这次该仓库将实现一个接口，以便稍后轻松替换。
 4. 在 <Path>model</Path> 子包中，创建一个新的 <Path>TaskRepository.kt</Path> 文件。
 5. 打开 <Path>TaskRepository.kt</Path> 并添加以下接口：
 
@@ -306,11 +307,11 @@
    }
    ```
 
-   这与你在[创建 RESTful API](server-create-restful-apis.topic) 教程中实现的路由相同，不同之处在于你现在从 Ktor 的依赖注入容器中解析仓库。由于依赖项的类型是一个接口 (`interface`)，因此可以注入许多不同的实现。
+   这与你在[创建 RESTful API](server-create-restful-apis.topic) 教程中实现的路由相同，不同之处在于你现在是从 Ktor 的依赖注入容器中解析仓库。由于依赖项的类型是一个 `interface`，因此可以注入多种不同的实现。
 
-   由于 `dependencies.resolve()` 是一个挂起函数，因此 `.configureSerialization()` 也必须声明为 suspend。
+   因为 `dependencies.resolve()` 是一个挂起函数，所以 `.configureSerialization()` 也必须声明为 suspend。
 
-   现在你已为 `.configureSerialization()` 添加了依赖项，现有的调用将无法再编译。幸运的是，该函数只被调用一次。
+   向 `.configureSerialization()` 添加依赖项后，现有的调用将无法再通过编译。好在这个函数只被调用了一次。
 3. 打开 <Path>src/main/kotlin</Path> 中的 <Path>DI.kt</Path> 文件。
 4. 将 `.configureDependencyInjection()` 函数的内容替换为以下实现：
 
@@ -329,7 +330,7 @@
    ```
 
    你现在将 `FakeTaskRepository` 注册为 `TaskRepository` 的实现。长期目标是能够将其替换为 `PostgresTaskRepository`。
-5. 打开位于 <Path>src/main/resources</Path> 文件夹中的 <Path>application.yaml</Path> 文件，并确保 `.configureDependencyInjection()` 函数列在 `.configureSerialization()` 之前：
+5. 打开位于 <Path>src/main/resources</Path> 文件夹下的 <Path>application.yaml</Path> 文件，并确保 `.configureDependencyInjection()` 函数列在 `.configureSerialization()` 之前：
 
    ```yaml
    ktor:
@@ -566,7 +567,7 @@
    </html>
    ```
 
-   这是先前教程中使用的同一个 SPA。因为它是用 JavaScript 编写的，并且只使用浏览器中可用的库，所以你不必担心客户端依赖项。
+   这与先前教程中使用的 SPA 相同。由于它是用 JavaScript 编写的，且仅使用浏览器自带的库，因此无需担心客户端依赖项。
 
 </procedure>
 
@@ -579,12 +580,12 @@
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        以启动应用程序。</p>
-2. 在浏览器中访问 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。你应该会看到由三个表单和一个显示过滤结果的表格组成的客户端页面。
+2. 在浏览器中访问 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。你应当能看到包含三个表单和一个显示筛选结果表格的客户端页面。
 
-   ![显示任务管理器客户端的浏览器窗口](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
-3. 通过使用 **Go** 按钮填写并提交表单来测试应用程序。对表格项使用 **View** 和 **Delete** 按钮。
+   ![显示 Task Manager Client 的浏览器窗口](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
+3. 通过填写表单并点击 **Go** 按钮提交来测试应用程序。点击表格项上的 **View** 和 **Delete** 按钮进行测试。
 
-   ![显示任务管理器客户端的浏览器窗口](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
+   ![显示 Task Manager Client 的浏览器窗口](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
 
 </procedure>
 
@@ -707,17 +708,17 @@
        testImplementation(ktorLibs.client.contentNegotiation)
    }
    ```
-3. <p>在 IntelliJ IDEA 中，点击编辑器右侧的 Gradle 通知图标
+3. <p>在 IntelliJ IDEA 中，点击编辑器右侧的 Gradle 图标通知
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
        以加载 Gradle 更改。</p>
-4. <p>在 IntelliJ IDEA 中，点击测试类定义旁边的运行按钮
+4. <p>在 IntelliJ IDEA 中，点击测试类定义旁的运行按钮
        (<img src="intellij_idea_gutter_icon.svg"
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        以运行测试。</p>
 
-   然后，你应该会在 **Run** 窗格中看到测试已成功运行：
+   随后你将在 **Run** 窗格中看到测试成功运行：
 
    ![IntelliJ IDEA 的 Run 窗格中显示的成功测试结果](tutorial_server_db_integration_test_results.png){width="706" border-effect="line"}
 
@@ -725,12 +726,12 @@
 
 ## 添加 PostgreSQL 仓库 {id="add-postgresql-repository"}
 
-现在你已经有了一个使用内存数据的可用应用程序，下一步是将数据存储外部化到 PostgreSQL 数据库。
+现在你已拥有一个使用内存数据的可用应用程序，下一步是将数据存储外部化到 PostgreSQL 数据库中。
 
-你将通过执行以下操作来实现这一点：
+你将通过执行以下操作来实现此目标：
 
 1. [在 PostgreSQL 中创建数据库架构。](#create-schema)
-2. [改造 `TaskRepository` 以支持异步访问。](#adapt-repo)
+2. [调整 `TaskRepository` 以支持异步访问。](#adapt-repo)
 3. [在应用程序中配置数据库连接。](#config-db-connection)
 4. [将 `Task` 类型映射到关联的数据库表。](#create-mapping)
 5. [基于该映射创建新仓库。](#create-new-repo)
@@ -740,14 +741,14 @@
 
 <procedure id="create-schema-procedure">
 
-1. 使用你选择的数据库管理工具，在 PostgreSQL 中创建一个新数据库。名称无关紧要，只要你记住它即可。在此示例中，我们将使用 `ktor_tutorial_db`。
+1. 使用你喜欢的数据库管理工具，在 PostgreSQL 中创建一个新数据库。名称可以随意，只要记住即可。在本例中，我们将使用 `ktor_tutorial_db`。
 
    > 有关 PostgreSQL 的更多信息，请参阅[官方文档](https://www.postgresql.org/docs/current/)。
    >
-   > 在 IntelliJ IDEA 中，你可以使用 Database Tools 来[连接并管理你的 PostgreSQL 数据库](https://www.jetbrains.com/help/idea/postgresql.html)。
+   > 在 IntelliJ IDEA 中，你可以使用 Database Tools 来[连接和管理你的 PostgreSQL 数据库](https://www.jetbrains.com/help/idea/postgresql.html)。
    >
    {style="tip"}
-2. 对数据库运行以下 SQL 命令。这些命令将创建并填充数据库架构：
+2. 对你的数据库运行以下 SQL 命令。这些命令将创建并填充数据库架构：
 
    ```sql
    DROP TABLE IF EXISTS task;
@@ -762,15 +763,15 @@
    ```
 
    请注意以下几点：
-   * 你正在创建一个名为 `task` 的单独表，其中包含 `name`、`description` 和 `priority` 列。这些列需要映射到 `Task` 类的属性。
-   * 如果该表已存在，你将重新创建它，因此你可以重复运行该脚本。
-   * 还有一个名为 `id` 的额外列，类型为 `SERIAL`。这将是一个整数值，用作每行的主键。这些值将由数据库代表你分配。
+   * 你创建了一张名为 `task` 的单独表，包含 `name`、`description` 和 `priority` 列。这些列需要映射到 `Task` 类的各个属性。
+   * 如果该表已存在则会重新创建，以便你可以重复运行此脚本。
+   * 还有一个名为 `id` 的额外列，类型为 `SERIAL`。它是一个整数值，用作每行的主键。这些值将由数据库代为分配。
 
 </procedure>
 
-### 改造现有仓库 {id="adapt-repo"}
+### 调整现有的仓库 {id="adapt-repo"}
 
-在对数据库执行查询时，最好异步运行它们，以避免阻塞处理 HTTP 请求的线程。在 Kotlin 中，这最好通过[协程](https://kotlinlang.org/docs/coroutines-overview.html)来管理。
+对数据库执行查询时，最好以异步方式运行，以避免阻塞处理 HTTP 请求的线程。在 Kotlin 中，这可以通过[协程](https://kotlinlang.org/docs/coroutines-overview.html)进行最佳管理。
 
 <procedure id="adapt-repo-procedure">
 
@@ -787,9 +788,9 @@
    }
    ```
 
-   这将允许接口方法的实现将工作任务调度在不同的协程调度器上启动。
+   这样接口方法的实现便能够在不同的协程调度程序上启动工作任务。
 
-   现在你需要调整 `FakeTaskRepository` 的方法以与之匹配，尽管在该实现中不需要切换调度器。
+   现在你需要相应地调整 `FakeTaskRepository` 的方法以保持一致，不过在该实现中无需切换调度程序。
 3. 打开 <Path>FakeTaskRepository.kt</Path> 文件并为所有方法添加 `suspend` 关键字：
 
    ```kotlin
@@ -816,15 +817,15 @@
    }
    ```
 
-   到目前为止，你还没有引入任何新功能。相反，你已经为创建将对数据库异步运行查询的 `PostgresTaskRepository` 奠定了基础。
+   到目前为止，你尚未引入任何新功能。相反，你已经为创建能够异步对数据库运行查询的 `PostgresTaskRepository` 打好了基础。
 
 </procedure>
 
 ### 配置数据库连接 {id="config-db-connection"}
 
-在[本教程的第一部分](#delete-function)中，你删除了 <Path>Exposed.kt</Path> 中 `.configureExposed()` 函数内的示例代码。现在你已准备好添加自己的实现。
+在[本教程的第一部分](#delete-function)中，你删除了 <Path>Exposed.kt</Path> 中 `.configureExposed()` 函数内的示例代码。现在可以添加你自己的实现了。
 
-Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要在 Gradle 构建文件中添加相关依赖项。
+Ktor Project Generator 尚未添加对 DAO 类型的支持，因此你首先需要在 Gradle 构建文件中添加相关依赖项。
 
 <procedure id="config-db-connection-procedure">
 
@@ -836,7 +837,7 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposed" }
    ```
 
-   这将允许你使用 Exposed 数据访问对象 (DAO) 模式。
+   这将使你能够使用 Exposed 的数据访问对象 (DAO) 模式。
 2. 在你的 <Path>build.gradle.kts</Path> 文件中，添加以下依赖项：
 
    ```kotlin
@@ -846,15 +847,15 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
        implementation(libs.exposed.dao)
    }
    ```
-   > 你只需要一个传输模块 – `exposed-jdbc` 或 `exposed-r2dbc`。如果 Ktor 项目生成器添加了 `exposed-r2dbc` 依赖项，请在继续之前将其移除。
+   > 你只需要一个传输模块 —— `exposed-jdbc` 或 `exposed-r2dbc`。如果 Ktor 项目生成器添加了 `exposed-r2dbc` 依赖项，请在继续之前将其移除。
    >
    {style="note"}
-3. <p>在 IntelliJ IDEA 中，点击编辑器右侧的 Gradle 通知图标
+3. <p>在 IntelliJ IDEA 中，点击编辑器右侧的 Gradle 图标通知
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
        以加载 Gradle 更改。</p>
 4. 打开 <Path>src/main/kotlin</Path> 中的 <Path>Exposed.kt</Path> 文件。
-5. 使用 `Database.connect()` 函数连接到你的数据库，根据你的环境调整设置的值：
+5. 使用 `Database.connect()` 函数连接到你的数据库，根据你的实际环境调整设置的值：
 
    ```kotlin
    suspend fun Application.configureExposed() {
@@ -866,11 +867,11 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    }
    ```
 
-   请注意，`url` 包含以下组件：
-   * `localhost:5432` 是 PostgreSQL 数据库运行所在的主机和端口。
-   * `ktor_tutorial_db` 是运行服务时创建的数据库的名称。
+   请注意，`url` 包含以下组成部分：
+   * `localhost:5432` 是运行 PostgreSQL 数据库的主机和端口。
+   * `ktor_tutorial_db` 是运行服务时创建的数据库名称。
 
-   > 有关更多信息，请参阅 [Exposed 中的数据库操作](https://www.jetbrains.com/help/exposed/working-with-database.html)。
+   > 有关更多信息，请参阅[在 Exposed 中使用数据库](https://www.jetbrains.com/help/exposed/working-with-database.html)。
    >
    {style="tip"}
 
@@ -907,37 +908,10 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    }
    ```
 
-   这些类型使用 Exposed 库将 `Task` 类型中的属性映射到数据库中 `task` 表的列。`TaskTable` 类型定义了基本映射，而 `TaskDAO` 类型添加了创建、查找、更新和删除任务的帮助程序方法。
+   这些类型使用 Exposed 库将 `Task` 类型中的属性映射到数据库 `task` 表中的列。`TaskTable` 类型定义了基本映射，而 `TaskDAO` 类型则添加了用于创建、查找、更新和删除任务的帮助程序方法。
 4. 在同一个 <Path>mapping.kt</Path> 文件中，添加以下帮助程序函数：
 
    ```kotlin
-   package com.example.db
-   
-   import com.example.model.Priority
-   import com.example.model.Task
-   import kotlinx.coroutines.Dispatchers
-   import kotlinx.coroutines.withContext
-   import org.jetbrains.exposed.v1.core.dao.id.EntityID
-   import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
-   import org.jetbrains.exposed.v1.dao.IntEntity
-   import org.jetbrains.exposed.v1.dao.IntEntityClass
-   import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
-   import org.jetbrains.exposed.v1.jdbc.transactions.inTopLevelSuspendTransaction
-   
-   object TaskTable : IntIdTable("task") {
-       val name = varchar("name", 50)
-       val description = varchar("description", 50)
-       val priority = varchar("priority", 50)
-   }
-   
-   class TaskDAO(id: EntityID<Int>) : IntEntity(id) {
-       companion object : IntEntityClass<TaskDAO>(TaskTable)
-   
-       var name by TaskTable.name
-       var description by TaskTable.description
-       var priority by TaskTable.priority
-   }
-   
    suspend fun <T> withTransaction(block: suspend JdbcTransaction.() -> T): T = withContext(Dispatchers.IO) {
        inTopLevelSuspendTransaction { block() }
    }
@@ -949,7 +923,7 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    )
    ```
 
-   * `withTransaction()` 函数在新的顶级数据库事务中运行挂起代码块。协程上下文被切换到 `Dispatchers.IO`，以便阻塞式 JDBC 操作在针对 IO 任务优化的线程池上运行。
+   * `withTransaction()` 函数在一个新的顶级数据库事务中运行挂起代码块。协程上下文被切换到 `Dispatchers.IO`，从而让阻塞的 JDBC 操作在针对 IO 任务优化的线程池上运行。
    * `daoToModel()` 函数将 `TaskDAO` 类型的实例转换为 `Task` 对象。
 5. 添加以下缺失的导入：
 
@@ -966,7 +940,7 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
 
 ### 编写新仓库 {id="create-new-repo"}
 
-你现在拥有创建特定于数据库的仓库所需的所有资源。
+现在你已具备创建特定于数据库的仓库所需的所有资源。
 
 <procedure id="create-new-repo-procedure">
 
@@ -1019,13 +993,13 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    }
    ```
 
-   在此实现中，你使用 `TaskDAO` 和 `TaskTable` 类型的帮助程序方法与数据库进行交互。创建此新仓库后，剩下的唯一任务就是在路由中切换为使用它。
+   在此实现中，你使用了 `TaskDAO` 和 `TaskTable` 类型的帮助程序方法来与数据库交互。创建好这个新仓库后，剩下的唯一步骤就是在路由中切换为使用它。
 
 </procedure>
 
 ### 切换到新仓库 {id="switch-repo"}
 
-要切换到外部数据库，只需更改仓库类型。
+要切换到外部数据库，只需更改仓库类型即可。
 
 <procedure id="switch-repo-procedure">
 
@@ -1047,22 +1021,23 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
    }
    ```
 
-   因为你通过接口注入依赖项，所以实现的切换对于管理路由的代码是透明的。
+   由于你是通过接口注入依赖项，因此实现的切换对于管理路由的代码是完全透明的。
 3. <p>
-       在 IntelliJ IDEA 中，点击重新运行按钮 (<img src="intellij_idea_rerun_icon.svg"
+       在 IntelliJ IDEA 中，点击重新运行按钮（<img src="intellij_idea_rerun_icon.svg"
                                                       style="inline" height="16" width="16"
-                                                      alt="intelliJ IDEA rerun icon"/>) 以重启应用程序。
+                                                      alt="intelliJ IDEA rerun icon"/>）以重新启动
+       应用程序。
    </p>
-4. 导航到 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。UI 保持不变，但现在从数据库中获取数据。
-5. 要验证这一点，请使用表单添加新任务，并查询 PostgreSQL 中 tasks 表中保存的数据。
+4. 访问 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。UI 保持不变，但现在它从数据库中获取数据。
+5. 为了验证这一点，可以使用表单添加一个新任务，并在 PostgreSQL 中查询 tasks 表中保存的数据。
 
-   > 在 IntelliJ IDEA 中，可以使用[查询控制台](https://www.jetbrains.com/help/idea/query-consoles.html#create_console)和 `SELECT` SQL 语句来查询表格数据：
+   > 在 IntelliJ IDEA 中，你可以使用[查询控制台](https://www.jetbrains.com/help/idea/query-consoles.html#create_console)和 `SELECT` SQL 语句来查询表数据：
    >
    > ```sql
    > SELECT * FROM task;
    > ```
    >
-   > 查询后，数据应显示在 **Service** 窗格中，包括新任务：
+   > 查询完成后，数据应显示在 **Service** 窗格中，其中包括新任务：
    >
    > ![IntelliJ IDEA 的 Service 窗格中显示的任务表](tutorial_server_db_integration_task_table.png){width="706" border-effect="line"}
    >
@@ -1070,9 +1045,9 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
 
 </procedure>
 
-至此，你已成功将数据库集成到应用程序中。
+至此，你已成功完成将数据库集成到应用程序中的操作。
 
-由于生产代码中不再需要 `FakeTaskRepository` 类型，因此可以将其移动到 <Path>src/test</Path> 中的测试源集中。
+由于生产代码中不再需要 `FakeTaskRepository` 类型，你可以将其移动到 <Path>src/test</Path> 中的测试源集中。
 
 最终的项目结构应类似于：
 
@@ -1080,6 +1055,6 @@ Ktor 项目生成器尚未添加对 DAO 类型的支持，因此你首先需要�
 
 ## 后续步骤 {id="next-steps"}
 
-现在，你拥有了一个与 Ktor RESTful 服务通信的应用程序。该服务反过来使用通过 [Exposed](https://github.com/JetBrains/Exposed) 编写的仓库来访问 [PostgreSQL](https://www.postgresql.org/docs/)。你还拥有[一套测试套件](#add-automated-tests)，可在不需要 Web 服务器或数据库的情况下验证核心功能。
+现在你已拥有一个与 Ktor RESTful 服务通信的应用程序。该服务又使用由 [Exposed](https://github.com/JetBrains/Exposed) 编写的仓库来访问 [PostgreSQL](https://www.postgresql.org/docs/)。你还拥有一套[测试套件](#add-automated-tests)，无需 Web 服务器或数据库即可验证核心功能。
 
-可以根据需要扩展此结构以支持任意功能，但是，你可能希望先考虑设计的非功能性方面，例如容错性、安全性和可扩展性。你可以首先[将数据库连接设置提取](docker-compose.topic#extract-db-settings)到[配置文件](server-configuration-file.topic)。
+该结构可以根据需要进行扩展以支持任意功能，但你可能希望先考虑设计的非功能性方面，例如容错性、安全性和可扩展性。你可以从[将数据库连接设置提取](docker-compose.topic#extract-db-settings)到[配置文件](server-configuration-file.topic)开始。

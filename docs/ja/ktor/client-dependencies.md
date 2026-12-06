@@ -1,28 +1,29 @@
-[//]: # (title: クライアントの依存関係の追加)
+[//]: # (title: クライアント依存関係の追加)
 
 <show-structure for="chapter" depth="2"/>
 
 <link-summary>既存のプロジェクトにクライアントの依存関係を追加する方法を学びます。</link-summary>
 
-プロジェクトで Ktor HTTP クライアントを使用するには、[リポジトリを設定](#repositories)し、以下の依存関係を追加する必要があります:
+プロジェクトで Ktor HTTP クライアントを使用するには、[リポジトリを設定](#repositories)し、以下の依存関係を追加する必要があります。
 
 - **[ktor-client-core](#client-dependency)**
 
-  `ktor-client-core` には Ktor クライアントのコア機能が含まれています。
+  `ktor-client-core` には、Ktor クライアントのコア機能が含まれています。
 - **[エンジンの依存関係](#engine-dependency)**
 
-  エンジンはネットワークリクエストを処理するために使用されます。[特定のプラットフォーム](client-supported-platforms.md)では、ネットワークリクエストを処理するために特定のエンジンが必要になる場合があることに注意してください。
-- (任意) **[ロギングの依存関係](#logging-dependency)**
+  エンジンはネットワークリクエストを処理するために使用されます。
+  [特定のプラットフォーム](client-supported-platforms.md)では、ネットワークリクエストを処理するために特定のエンジンが必要になる場合があることに注意してください。
+- （オプション）**[ロギングの依存関係](#logging-dependency)**
 
-  構造化された柔軟なロギング機能を実現するためのロギングフレームワークを提供します。
+  構造化された柔軟なロギング機能を有効にするためのロギングフレームワークを提供します。
 
-- (任意) **[プラグインの依存関係](#plugin-dependency)**
+- （オプション）**[プラグインの依存関係](#plugin-dependency)**
 
   プラグインは、特定の機能でクライアントを拡張するために使用されます。
 
 <chapter title="リポジトリの設定" id="repositories">
         <p>
-            Ktor の依存関係を追加する前に、このプロジェクト用のリポジトリを設定する必要があります:
+            Ktor の依存関係を追加する前に、このプロジェクトのリポジトリを設定する必要があります。
         </p>
         <list>
             <li>
@@ -30,7 +31,8 @@
                     <control>プロダクション</control>
                 </p>
                 <p>
-                    Ktor のプロダクションリリースは Maven Central リポジトリで提供されています。ビルドスクリプトでこのリポジトリを次のように宣言できます:
+                    Ktor の製品版リリースは Maven Central リポジトリで入手できます。
+                    ビルドスクリプトで次のようにこのリポジトリを宣言できます。
                 </p>
                 <Tabs group="languages">
                     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -50,10 +52,10 @@
             </li>
             <li>
                 <p>
-                    <control>Early Access Program (EAP)</control>
+                    <control>早期アクセスプログラム（EAP）</control>
                 </p>
                 <p>
-                    Ktor の <a href="https://ktor.io/eap/">EAP</a> バージョンにアクセスするには、<a href="https://redirector.kotlinlang.org/maven/ktor-eap/io/ktor/">Space リポジトリ</a>を参照する必要があります:
+                    Ktor の <a href="https://ktor.io/eap/">EAP</a> バージョンにアクセスするには、<a href="https://redirector.kotlinlang.org/maven/ktor-eap/io/ktor/">Space リポジトリ</a>を参照する必要があります。
                 </p>
                 <Tabs group="languages">
                     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -67,7 +69,7 @@
                     </TabItem>
                 </Tabs>
                 <p>
-                    Ktor の EAP では <a href="https://redirector.kotlinlang.org/maven/dev">Kotlin dev リポジトリ</a>が必要になる場合があることに注意してください:
+                    Ktor EAP には <a href="https://redirector.kotlinlang.org/maven/dev">Kotlin dev リポジトリ</a>が必要になる場合があることに注意してください。
                 </p>
                 <Tabs group="languages">
                     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -86,29 +88,28 @@
 
 ## 依存関係の追加 {id="add-ktor-dependencies"}
 
-> Ktor は[さまざまなプラットフォーム](client-supported-platforms.md)向けに、`-jvm` や `-js` などのサフィックスが付いたプラットフォーム固有のアーティファクト（例: `ktor-client-core-jvm`）を提供しています。Gradle は特定のプラットフォームに適したアーティファクトを自動的に解決しますが、Maven はこの機能をサポートしていないことに注意してください。これは、Maven の場合はプラットフォーム固有のサフィックスを手動で追加する必要があることを意味します。
+> [異なるプラットフォーム](client-supported-platforms.md)向けに、Ktor は `ktor-client-core-jvm` のように `-jvm` や `-js` などのサフィックスが付いたプラットフォーム固有のアーティファクトを提供しています。Gradle は特定のプラットフォームに適したアーティファクトを自動的に解決しますが、Maven はこの機能をサポートしていません。つまり、Maven の場合はプラットフォーム固有のサフィックスを手動で追加する必要があります。
 >
 {type="tip"}
 
 ### クライアントの依存関係 {id="client-dependency"}
 
-メインのクライアント機能は `ktor-client-core` アーティファクトで提供されています。ビルドシステムに応じて、次のように追加できます:
+主要なクライアント機能は `ktor-client-core` アーティファクトで提供されています。ビルドシステムに応じて、以下の方法で追加できます。
 
 <var name="artifact_name" value="ktor-client-core"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.core"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -118,17 +119,17 @@
 
 #### マルチプラットフォーム {id="client-dependency-multiplatform"}
 
-マルチプラットフォームプロジェクトの場合は、<Path>settings.gradle.kts</Path> ファイルに Ktor バージョンカタログをインポートします:
+マルチプラットフォームプロジェクトの場合は、<Path>settings.gradle.kts</Path> ファイルで Ktor バージョンカタログをインポートします。
 
 ```kotlin
 dependencyResolutionManagement {
     versionCatalogs {
-        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.1")
+        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.2")
     }
 }
 ```
 
-次に、`ktor-client-core` を依存関係として `commonMain` ソースセットに追加します:
+次に、`commonMain` ソースセットに依存関係として `ktor-client-core` を追加します。
 
 ```kotlin
 kotlin {
@@ -146,23 +147,22 @@ kotlin {
 
 [エンジン](client-engines.md)はネットワークリクエストの処理を担当します。Ktor はプラットフォームごとに異なるクライアントエンジンを提供しています。
 
-例えば、`CIO` エンジンは次のように追加できます:
+たとえば、`CIO` エンジンは次のように追加できます。
 
 <var name="artifact_name" value="ktor-client-cio"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.cio"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -174,9 +174,9 @@ kotlin {
 
 ##### デフォルトエンジンの使用 {id="use-default-engines"}
 
-マルチプラットフォームプロジェクトでは、`ktor-client-engine-defaults` アーティファクトを使用して、各ターゲットプラットフォームに適したクライアントエンジンを提供できます。
+マルチプラットフォームプロジェクトでは、`ktor-client-engine-defaults` アーティファクトを使用して、各ターゲットプラットフォームに厳選されたクライアントエンジンを提供できます。
 
-このアーティファクトの依存関係を `commonMain` ソースセットに追加します:
+`commonMain` ソースセットにアーティファクトの依存関係を追加します。
 
 ```kotlin
 kotlin {
@@ -189,14 +189,14 @@ kotlin {
     }
 }
 ```
+
 <note>
-    上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-    Ktor バージョンカタログ</a>を使用しています。
+    上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
 </note>
 
 ##### 特定のエンジンの使用 {id="kmp-specific-engine"}
 
-特定のエンジンが必要な場合は、代わりに該当するプラットフォームのソースセットにその依存関係を追加します。例えば、Android で `OkHttp` を使用するには、`androidMain` ソースセットに `ktorLibs.client.okhttp` を追加します:
+特定のエンジンが必要な場合は、代わりに該当するプラットフォームのソースセットにその依存関係を追加します。たとえば、Android で `OkHttp` を使用するには、`androidMain` ソースセットに `ktorLibs.client.okhttp` を追加します。
 
 ```kotlin
 sourceSets {
@@ -207,8 +207,7 @@ sourceSets {
 ```
 
 <note>
-    上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-    Ktor バージョンカタログ</a>を使用しています。
+    上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
 </note>
 
 > 各エンジンに必要な依存関係については、[エンジンの依存関係の追加](client-engines.md#dependencies)を参照してください。
@@ -218,13 +217,11 @@ sourceSets {
 ### ロギングの依存関係 {id="logging-dependency"}
 
 <p>
-  <a href="client-engines.md#jvm">JVM</a> では、Ktor はロギングの抽象化レイヤーとして Simple Logging Facade for Java
-  (<a href="http://www.slf4j.org/">SLF4J</a>) を使用します。SLF4J はロギング API を基盤となるロギング実装から切り離すため、アプリケーションの要件に最も適したロギングフレームワークを統合できます。一般的な選択肢には <a href="https://logback.qos.ch/">Logback</a> や 
-  <a href="https://logging.apache.org/log4j">Log4j</a> があります。フレームワークが提供されていない場合、SLF4J はデフォルトで無操作 (NOP) 実装になり、実質的にロギングが無効になります。
+  <a href="client-engines.md#jvm">JVM</a> では、Ktor はロギングの抽象化レイヤーとして Simple Logging Facade for Java（<a href="https://www.slf4j.org/">SLF4J</a>）を使用します。SLF4J はロギング API を基盤となるロギング実装から切り離すため、アプリケーションの要件に最も適したロギングフレームワークを統合できます。一般的な選択肢には <a href="https://logback.qos.ch/">Logback</a> や <a href="https://logging.apache.org/log4j">Log4j</a> があります。フレームワークが提供されていない場合、SLF4J はデフォルトで無操作（NOP）実装を使用し、実質的にロギングが無効になります。
 </p>
 
 <p>
-  ロギングを有効にするには、<a href="https://logback.qos.ch/">Logback</a> などの必要な SLF4J 実装を含むアーティファクトを追加します:
+  デフォルトのロガーを使用する場合は、ログ出力を確認するために <a href="https://logback.qos.ch/">Logback</a> などの SLF4J 実装を含むアーティファクトを追加してください。
 </p>
 <var name="group_id" value="ch.qos.logback"/>
 <var name="artifact_name" value="logback-classic"/>
@@ -241,21 +238,21 @@ sourceSets {
     </TabItem>
 </Tabs>
 
-Ktor でのロギングの詳細については、[Ktor Client のロギング](client-logging.md)を参照してください。
+Ktor でのロギングの詳細については、[Ktor クライアントでのロギング](client-logging.md)を参照してください。
 
 ### プラグインの依存関係 {id="plugin-dependency"}
 
-Ktor では、認証やシリアライズなど、デフォルトでは利用できない追加のクライアント機能（[プラグイン](client-plugins.md)）を使用できます。一部のプラグインは個別のアーティファクトで提供されています。必要な依存関係については、該当するプラグインのトピックで確認できます。
+Ktor では、認可やシリアライゼーションなど、デフォルトでは利用できない追加のクライアント機能（[プラグイン](client-plugins.md)）を利用できます。その一部は個別のアーティファクトで提供されています。必要な依存関係については、対象プラグインのトピックで確認できます。
 
 > マルチプラットフォームプロジェクトの場合、プラグインの依存関係は `commonMain` ソースセットに追加する必要があります。一部のプラグインには特定のプラットフォームに対する[制限事項](client-engines.md#limitations)がある場合があることに注意してください。
 
-## Ktor のバージョンの一貫性を確保する {id="ensure-ktor-version-consistency"}
+## Ktor バージョンの整合性を確保する {id="ensure-ktor-version-consistency"}
 
-<chapter title="Ktor BOM の依存関係を使用する">
+<chapter title="Ktor BOM 依存関係の使用">
 
-Ktor BOM を使用すると、依存関係ごとにバージョンを個別に指定することなく、すべての Ktor モジュールで同一の一貫したバージョンを使用できるようになります。
+Ktor BOM を使用すると、依存関係ごとにバージョンを個別に指定することなく、すべての Ktor モジュールで一貫した同一のバージョンを使用できるようになります。
 
-Ktor BOM の依存関係を追加するには、ビルドスクリプトで次のように宣言します:
+Ktor BOM の依存関係を追加するには、ビルドスクリプトで次のように宣言します。
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -271,9 +268,11 @@ Ktor BOM の依存関係を追加するには、ビルドスクリプトで次�
 </chapter>
 
 <var name="target_module" value="client"/>
-<chapter id="using-version-catalog" title="公開されているバージョンカタログを使用する">
+
+<chapter id="using-version-catalog" title="公開されたバージョンカタログの使用">
             <p>
-                公開されているバージョンカタログを使用して、Ktor の依存関係宣言を一元化することもできます。このアプローチには以下の利点があります:
+                公開されているバージョンカタログを使用して、Ktor の依存関係の宣言を一元管理することもできます。
+                このアプローチには次のような利点があります。
             </p>
             <list id="published-version-catalog-benefits">
                 <li>
@@ -284,11 +283,11 @@ Ktor BOM の依存関係を追加するには、ビルドスクリプトで次�
                 </li>
             </list>
             <p>
-                カタログを宣言するには、<Path>settings.gradle.kts</Path> で任意の名前を付けてバージョンカタログを作成します:
+                カタログを宣言するには、<Path>settings.gradle.kts</Path> で任意の名前を指定してバージョンカタログを作成します。
             </p>
             <code-block lang="kotlin" code="                dependencyResolutionManagement {&#10;                    versionCatalogs {&#10;                        create(&quot;ktorLibs&quot;) {&#10;                            from(&quot;io.ktor:ktor-version-catalog:%ktor_version%&quot;)&#10;                        }&#10;                    }&#10;                }"/>
             <p>
-                その後、カタログ名を参照してモジュールの <Path>build.gradle.kts</Path> に依存関係を追加できます:
+                その後、モジュールの <Path>build.gradle.kts</Path> でカタログ名を参照して依存関係を追加できます。
             </p>
             <code-block lang="kotlin" code="                dependencies {&#10;                    implementation(ktorLibs.%target_module%.core)&#10;                    // ...&#10;                }"/>
         </chapter>

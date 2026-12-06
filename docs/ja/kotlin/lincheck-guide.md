@@ -1,20 +1,35 @@
 [//]: # (title: 概要)
-[//]: # (description: LincheckはJVM上で並行処理コードをテストするためのフレームワークです。Lincheckはコード内の潜在的な) 
-[//]: # (スレッドのインターリーブを探索し、誤った動作につながるものを検出します。)
+[//]: # (description: Lincheck は JVM 上で並行コードをテストするためのフレームワークです。Lincheck はコード内の潜在的なスレッドのインターリーブを探索し、不正な動作を引き起こすものを検出します。)
 
-Lincheckは、JVM上で並行処理コードをテストするためのフレームワークです。テスト実行時、Lincheckはプログラムの潜在的なスレッドのインターリーブ（thread interleaving）を探索し、誤った動作を引き起こすものを報告します。
+Lincheck は、JVM 上で並行コードをテストするためのフレームワークです。テストを実行すると、Lincheck はプログラムの潜在的なスレッドのインターリーブ（thread interleaving）を探索し、不正な動作を引き起こすものをレポートします。
 
-> [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/get-started.html)プロジェクトでは、Lincheckを使用してテストできるのはJVM上のコードのみです。
+> [Kotlin Multiplatform](https://kotlinlang.org/docs/multiplatform/get-started.html) プロジェクトでは、Lincheck を使用して JVM 上のコードのみをテストできます。
 > 
 {style="note"}
 
-Lincheckでの並行処理テストでは、各スレッドに対する操作と期待されるアサーションをリストアップするだけで十分です。残りの処理はLincheckが自動で行います。
+Lincheck による並行性テストでは、各スレッドの操作と期待されるアサーションをリストアップするだけで済みます。残りの処理は Lincheck が行います。
 
 ```kotlin
-```
-{ src="kotlinx-lincheck/CounterTest.kt" include-symbol="CounterTest" }
+class CounterTest {
+    @Test // テスト関数の宣言
+    fun test() = Lincheck.runConcurrentTest {
+        var counter = 0
 
-テストが失敗した場合、Lincheckはエラーにつながったスレッドのインターリーブとスレッド切り替えポイント（thread switch points）を提示します。
+        // カウンターを並行してインクリメント
+        val t1 = thread { counter++ }
+        val t2 = thread { counter++ }
+
+        // スレッドの終了を待機
+        t1.join()
+        t2.join()
+
+        // 両方のインクリメントが適用されたことを確認
+        assertEquals(2, counter)
+    }
+}
+```
+
+テストが失敗した場合、Lincheck はエラーを引き起こしたスレッドのインターリーブとスレッド切り替えポイントを提供します。
 
 ```text
 | ------------------------------------------------------------------------------- |
@@ -37,30 +52,30 @@ Lincheckでの並行処理テストでは、各スレッドに対する操作と
 | ------------------------------------------------------------------------------- |
 ```
 
-## Lincheckの仕組み {id="how-lincheck-works"}
+## Lincheck の仕組み {id="how-lincheck-works"}
 
-JVMが並行処理コードを実行するたびに、スレッド間での操作の実行順序が変わる可能性があります。
-たとえば、ある操作が別のスレッドの操作によって割り込まれることがあります。これ自体はエラーではありませんが、コードに並行処理のバグがある場合はエラーにつながる可能性があります。
+JVM が並行コードを実行する際、スレッド間での操作の実行順序が変化する可能性があります。
+例えば、あるスレッドの操作が別のスレッドの操作によって割り込まれることがあります。これ自体はエラーではありませんが、コードに並行処理のバグが存在する場合、エラーにつながる可能性があります。
 
-![プログラムの実行シナリオを実行スケジュールと比較した図。最初の実行スケジュールでは、操作が順番に実行されます。2番目の実行スケジュールでは、最初の操作が2番目の操作によって割り込まれます。](scenario-vs-schedule.png){ width="700" }
+![プログラムの実行シナリオと実行スケジュールを比較した図。1つ目の実行スケジュールでは、操作が順番に実行されます。2つ目の実行スケジュールでは、1つ目の操作が2つ目の操作によって割り込まれます。](scenario-vs-schedule.png){ width="700" }
 
-> _実行シナリオ（execution scenario）_ は、操作が各スレッドにどのように分散されるか、および各スレッド内での実行順序を定義します。
+> **実行シナリオ（execution scenario）**は、操作がスレッド間でどのように分散されるか、および各スレッド内での実行順序を定義します。
 > 
-> _実行スケジュール（execution schedule）_（_スレッドのインターリーブ（thread interleaving）_ とも呼ばれます）は、すべてのスレッドにわたるすべての操作の実行順序を定義します。
+> **実行スケジュール（execution schedule）**（**スレッドのインターリーブ**とも呼ばれます）は、すべてのスレッドにおけるすべての操作の実行順序を定義します。
 >
 {style="tip"}
 
-Lincheckは、誤った動作につながる実行スケジュールを見つけるために、2つのテスト戦略を実装しています。
-* **モデル検査（Model checking）**：Lincheckは、プログラムに明示的なスレッド切り替え命令を挿入することでスケジューリングを制御します。これらの命令は、同期ポイントや共有メモリアクセスに配置されます。モデル検査により、Lincheckはエラーにつながる正確な実行トレースを生成できます。
-* **ストレステスト（Stress testing）**：オペレーティングシステムがスケジューリングを制御します。Lincheckは各シナリオを複数回実行し、エラーが見つかる可能性を高めます。
+Lincheck は、不正な動作を引き起こす実行スケジュールを見つけるために、2つのテスト戦略を実装しています。
+* **モデル検査（Model checking）**: Lincheck はプログラムに明示的なスレッド切り替え命令を挿入することでスケジューリングを制御します。これらの命令は、同期ポイントや共有メモリアクセスに配置されます。モデル検査により、Lincheck はエラーにつながる正確な実行トレースを生成できます。
+* **ストレステスト（Stress testing）**: オペレーティングシステムがスケジューリングを制御します。Lincheck は各シナリオを複数回実行し、エラーを発見する確率を高めます。
 
-## Lincheckをさらに詳しく {id="explore-lincheck"}
+## Lincheck を詳しく調べる {id="explore-lincheck"}
 
-* [Lincheck入門](lincheck-getting-started.md)で、Lincheckの機能をステップバイステップで学びます。
-* Lincheckにおける[並行データ構造をテストするための宣言的アプローチ](lincheck-how-to-test-data-structures.md)について学びます。
+* [Lincheck 入門](lincheck-getting-started.md)で、Lincheck の機能をステップバイステップで学びます。
+* Lincheck における[並行データ構造をテストするための宣言的アプローチ](lincheck-how-to-test-data-structures.md)について学びます。
 
-## 関連情報 {id="learn-more"}
+## 詳細情報 {id="learn-more"}
 
-* Nikita Koval による「How we test concurrent algorithms in Kotlin Coroutines」: [動画](https://youtu.be/jZqkWfa11Js)。KotlinConf 2023
-* Maria Sokolova によるワークショップ「Lincheck: Testing concurrency on the JVM」: [Part 1](https://www.youtube.com/watch?v=YNtUK9GK4pA)、[Part 2](https://www.youtube.com/watch?v=EW7mkAOErWw)。Hydra 2021
-* Nikita Koval 他による「Lincheck: A Practical Framework for Testing Concurrent Data Structures on JVM」: [論文](https://nikitakoval.org/publications/cav23-lincheck.pdf)。2023
+* Nikita Koval による「How we test concurrent algorithms in Kotlin Coroutines」: [動画](https://youtu.be/jZqkWfa11Js)（KotlinConf 2023）
+* Maria Sokolova によるワークショップ「Lincheck: Testing concurrency on the JVM」: [パート 1](https://www.youtube.com/watch?v=YNtUK9GK4pA)、[パート 2](https://www.youtube.com/watch?v=EW7mkAOErWw)（Hydra 2021）
+* Nikita Koval らによる「Lincheck: A Practical Framework for Testing Concurrent Data Structures on JVM」: [論文](https://nikitakoval.org/publications/cav23-lincheck.pdf)（2023年）

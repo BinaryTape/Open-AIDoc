@@ -1,44 +1,44 @@
-[//]: # (title: Kotlin/Native を始める)
+[//]: # (title: Kotlin/Native を使い始める)
 
-このチュートリアルでは、Kotlin/Native アプリケーションの作成方法を学びます。自分に最適なツールを選択し、以下のいずれかを使用してアプリを作成してください。
+このチュートリアルでは、Kotlin/Native アプリケーションの作成方法について学びます。ご自身に最適なツールを選択し、以下のいずれかを使用してアプリを作成してください。
 
-* **[IDE](#in-ide)**：バージョン管理システムからプロジェクトテンプレートをクローンし、IntelliJ IDEA で使用します。
-* **[Gradle ビルドシステム](#using-gradle)**：内部の仕組みをより深く理解するために、プロジェクトのビルドファイルを手動で作成します。
-* **[コマンドラインツール](#using-the-command-line-compiler)**：標準の Kotlin ディストリビューションの一部として提供されている Kotlin/Native コンパイラを使用し、コマンドラインツールで直接アプリを作成します。
+* **[IDE](#in-ide)**: バージョン管理システムからプロジェクトテンプレートをクローンし、IntelliJ IDEA で利用できます。
+* **[Gradle ビルドシステム](#using-gradle)**: 内部でどのように動作しているかをより深く理解するため、プロジェクト用のビルドファイルを手動で作成します。
+* **[コマンドラインツール](#using-the-command-line-compiler)**: Kotlin の標準ディストリビューションの一部として提供されている Kotlin/Native コンパイラを使用し、コマンドラインツールで直接アプリを作成できます。
 
-コンソールでのコンパイルは簡単で分かりやすく思えるかもしれませんが、数百のファイルやライブラリを持つ大規模なプロジェクトには向きません。そのようなプロジェクトでは、IDE またはビルドシステムの使用をお勧めします。
+  コンソールでのコンパイルは簡単で分かりやすく思えるかもしれませんが、何百ものファイルやライブラリを抱える大規模なプロジェクトにはスケールしません。そのようなプロジェクトには、IDE またはビルドシステムを使用することをお勧めします。
 
-Kotlin/Native を使用すると、Linux、macOS、Windows を含む[さまざまなターゲット](native-target-support.md)向けにコンパイルできます。クロスプラットフォームコンパイル（あるプラットフォームを使用して別のプラットフォーム向けにコンパイルすること）も可能ですが、このチュートリアルでは、コンパイルを実行しているのと同じプラットフォームをターゲットにします。
+Kotlin/Native を使用すると、Linux、macOS、Windows などの[さまざまなターゲット](native-target-support.md)向けにコンパイルできます。あるプラットフォームを使用して別のプラットフォーム向けにコンパイルするクロスプラットフォームコンパイルも可能ですが、このチュートリアルでは、コンパイルを実行しているプラットフォームと同じプラットフォームをターゲットにします。
 
-> Mac を使用しており、macOS やその他の Apple ターゲット向けのアプリケーションを作成・実行したい場合は、まず [Xcode Command Line Tools](https://developer.apple.com/download/) をインストールして起動し、ライセンス条項に同意する必要があります。
+> Mac を使用しており、macOS やその他の Apple ターゲット向けのアプリケーションを作成・実行したい場合は、事前に [Xcode Command Line Tools](https://developer.apple.com/download/) をインストールし、起動してライセンス条項に同意しておく必要があります。
 >
 {style="note"}
 
-## IDE で作成する {id="in-ide"}
+## IDE を使用する {id="in-ide"}
 
-このセクションでは、IntelliJ IDEA を使用して Kotlin/Native アプリケーションを作成する方法を学びます。
+このセクションでは、IntelliJ IDEA を使用して Kotlin/Native アプリケーションを作成する方法について学びます。
 
 ### プロジェクトの作成 {id="create-the-project"}
 
 1. 最新バージョンの [IntelliJ IDEA](https://www.jetbrains.com/idea/) をダウンロードしてインストールします。
-2. IntelliJ IDEA で **File** | **New** | **Project from Version Control** を選択し、以下の URL を使用して [プロジェクトテンプレート](https://github.com/Kotlin/kmp-native-wizard) をクローンします。
+2. IntelliJ IDEA で **File** | **New** | **Project from Version Control** を選択し、次の URL を使用して[プロジェクトテンプレート](https://github.com/Kotlin/kmp-native-wizard)をクローンします。
 
    ```none
    https://github.com/Kotlin/kmp-native-wizard
    ```   
 
-3. プロジェクトの依存関係のバージョンカタログである `gradle/libs.versions.toml` ファイルを開きます。Kotlin/Native アプリケーションを作成するには、Kotlin と同じバージョンの Kotlin マルチプラットフォーム Gradle プラグインが必要です。最新の Kotlin バージョンを使用していることを確認してください。
+3. プロジェクト依存関係のバージョンカタログである `gradle/libs.versions.toml` ファイルを開きます。Kotlin/Native アプリケーションを作成するには、Kotlin と同じバージョンの Kotlin Multiplatform Gradle プラグインが必要です。最新の Kotlin バージョンが使用されていることを確認してください。
 
    ```toml
    [versions]
    kotlin = "%kotlinVersion%"
    ```
 
-4. 提案に従って Gradle ファイルをリロードします。
+4. 表示される案内に従って、Gradle ファイルを再読み込みします。
 
-   ![Gradle の変更をロードするボタン](load-gradle-changes.png){width=295}
+   ![Gradle の変更を読み込むボタン](load-gradle-changes.png){width=295}
 
-これらの設定に関する詳細は、[マルチプラットフォーム Gradle DSL リファレンス](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)を参照してください。
+これらの設定の詳細については、[Multiplatform Gradle DSL リファレンス](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)を参照してください。
 
 ### アプリケーションのビルドと実行 {id="build-and-run-the-application"}
 
@@ -47,43 +47,43 @@ Kotlin/Native を使用すると、Linux、macOS、Windows を含む[さまざ�
 * `src` ディレクトリには Kotlin ソースファイルが含まれています。
 * `Main.kt` ファイルには、[`println()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/println.html) 関数を使用して "Hello, Kotlin/Native!" を出力するコードが含まれています。
 
-ガター（エディタの左端）にある緑色のアイコンを押してコードを実行します。
+ガター（エディタ左端の行番号領域）にある緑色のアイコンをクリックしてコードを実行します。
 
-![アプリケーションを実行する](native-run-gutter.png){width=450}
+![アプリケーションの実行](native-run-gutter.png){width=450}
 
-IntelliJ IDEA は Gradle タスクを使用してコードを実行し、その結果を **Run** タブに出力します。
+IntelliJ IDEA は Gradle タスクを使用してコードを実行し、結果を **Run** タブに出力します。
 
 ![アプリケーションの出力](native-output-gutter-1.png){width=450}
 
-初回実行後、IDE は上部にガターに対応する実行構成を作成します。
+初回実行後、IDE の上部に対応する実行構成（Run Configuration）が作成されます。
 
 ![Gradle 実行構成](native-run-config.png){width=500}
 
-> IntelliJ IDEA Ultimate のユーザーは、[Native Debugging Support](https://plugins.jetbrains.com/plugin/12775-native-debugging-support) プラグインをインストールできます。これにより、コンパイルされたネイティブ実行ファイルのデバッグが可能になり、インポートされた Kotlin/Native プロジェクトの実行構成も自動的に作成されます。
+> IntelliJ IDEA Ultimate のサブスクリプションをお持ちのユーザーは、コンパイルされたネイティブ実行ファイルのデバッグを可能にし、インポートされた Kotlin/Native プロジェクトの実行構成を自動的に作成する [Native Debugging Support](https://plugins.jetbrains.com/plugin/12775-native-debugging-support) プラグインをインストールできます。
 
-プロジェクトを自動的にビルドするように [IntelliJ IDEA を設定](https://www.jetbrains.com/help/idea/compiling-applications.html#auto-build) することもできます。
+プロジェクトが自動的にビルドされるように [IntelliJ IDEA を設定](https://www.jetbrains.com/help/idea/compiling-applications.html#auto-build) することもできます。
 
 1. **Settings | Build, Execution, Deployment | Compiler** に移動します。
-2. **Compiler** ページで **Build project automatically** を選択します。
+2. **Compiler** ページで、**Build project automatically** を選択します。
 3. 変更を適用します。
 
-これで、クラスファイルを変更したりファイルを保存（<shortcut>Ctrl + S</shortcut>/<shortcut>Cmd + S</shortcut>）したりすると、IntelliJ IDEA は自動的にプロジェクトの増分ビルドを実行します。
+これで、クラスファイルに変更を加えたりファイルを保存（<shortcut>Ctrl + S</shortcut>/<shortcut>Cmd + S</shortcut>）したりすると、IntelliJ IDEA がプロジェクトのインクリメンタルビルドを自動的に実行するようになります。
 
 ### アプリケーションの更新 {id="update-the-application"}
 
-アプリケーションに、名前の文字数をカウントする機能を追加してみましょう。
+アプリケーションに、入力された名前の文字数をカウントする機能を追加してみましょう。
 
-1. `Main.kt` ファイルに、入力を読み取るコードを追加します。[`readln()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/readln.html) 関数を使用して入力値を読み取り、それを `name` 変数に代入します。
+1. `Main.kt` ファイルに入力を読み取るコードを追加します。[`readln()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/readln.html) 関数を使用して入力値を読み取り、`name` 変数に代入します。
 
    ```kotlin
    fun main() {
-       // 入力値を読み取る
+       // 入力値を読み取ります。
        println("Hello, enter your name:")
        val name = readln()
    }
    ```
 
-2. Gradle を使用してこのアプリを実行するには、`build.gradle.kts` ファイルで使用する入力として `System.in` を指定し、Gradle の変更をロードします。
+2. このアプリを Gradle で実行するために、`build.gradle.kts` ファイルで使用する入力として `System.in` を指定し、Gradle の変更を再読み込みします。
 
    ```kotlin
    kotlin {
@@ -101,18 +101,18 @@ IntelliJ IDEA は Gradle タスクを使用してコードを実行し、その�
    ```
    {initial-collapse-state="collapsed" collapsible="true" collapsed-title="runTaskProvider?.configure { standardInput = System.`in` }"}
 
-3. 空白を取り除き、文字数をカウントします。
+3. 空白文字を取り除き、文字数をカウントします。
 
-   * [`replace()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/replace.html) 関数を使用して、名前の中の空スペースを削除します。
-   * スコープ関数 [`let`](scope-functions.md#let) を使用して、オブジェクトのコンテキスト内で関数を実行します。
-   * [文字列テンプレート](strings.md#string-templates)を使用して、ドル記号と波括弧で囲むことで `${it.length}` 名前の長さを文字列に挿入します。`it` は[ラムダパラメータ](coding-conventions.md#lambda-parameters)のデフォルト名です。
+   * [`replace()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/replace.html) 関数を使用して、名前の中の空白を取り除きます。
+   * スコープ関数 [`let`](scope-functions.md#let) を使用して、オブジェクトのコンテキスト内で処理を実行します。
+   * ドル記号 `$` を付け、波括弧で囲むことで（`${it.length}`）、[文字列テンプレート](strings.md#string-templates)を使用して名前の長さを文字列に挿入します。`it` は[ラムダパラメータ](coding-conventions.md#lambda-parameters)のデフォルト名です。
 
    ```kotlin
    fun main() {
-       // 入力値を読み取る
+       // 入力値を読み取ります。
        println("Hello, enter your name:")
        val name = readln()
-       // 名前の文字数をカウントする
+       // 名前の文字数をカウントします。
        name.replace(" ", "").let {
            println("Your name contains ${it.length} letters")
        }
@@ -120,60 +120,60 @@ IntelliJ IDEA は Gradle タスクを使用してコードを実行し、その�
    ```
 
 4. アプリケーションを実行します。
-5. 名前を入力して結果を確認します。
+5. 自分の名前を入力し、結果を確認します。
 
    ![アプリケーションの出力](native-output-gutter-2.png){width=500}
 
-次に、名前の中のユニークな（重複しない）文字だけをカウントしてみましょう。
+次に、名前の中の重複しない文字（ユニークな文字）のみをカウントしてみましょう。
 
 1. `Main.kt` ファイルで、`String` に対する新しい[拡張関数](extensions.md#extension-functions) `.countDistinctCharacters()` を宣言します。
 
-   * [`.lowercase()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/lowercase.html) 関数を使用して名前を小文字に変換します。
+   * [`.lowercase()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/lowercase.html) 関数を使用して、名前を小文字に変換します。
    * [`toList()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-list.html) 関数を使用して、入力文字列を文字のリストに変換します。
-   * [`distinct()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/distinct.html) 関数を使用して、名前の中の重複しない文字のみを選択します。
-   * [`count()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/count.html) 関数を使用して、重複しない文字をカウントします。
+   * [`distinct()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/distinct.html) 関数を使用して、名前の中の重複のない文字だけを抽出します。
+   * [`count()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/count.html) 関数を使用して、重複のない文字の数をカウントします。
 
    ```kotlin
    fun String.countDistinctCharacters() = lowercase().toList().distinct().count()
    ```
 
-2. `.countDistinctCharacters()` 関数を使用して、名前の中のユニークな文字数をカウントします。
+2. `.countDistinctCharacters()` 関数を使用して、名前の中の重複しない文字数をカウントします。
 
    ```kotlin
    fun String.countDistinctCharacters() = lowercase().toList().distinct().count()
 
    fun main() {
-       // 入力値を読み取る
+       // 入力値を読み取ります。
        println("Hello, enter your name:")
        val name = readln()
-       // 名前の文字数をカウントする
+       // 名前の文字数をカウントします。
        name.replace(" ", "").let {
            println("Your name contains ${it.length} letters")
-           // ユニークな文字数を出力する
+           // 重複のない文字数を出力します。
            println("Your name contains ${it.countDistinctCharacters()} unique letters")
        }
    }
    ```
 
 3. アプリケーションを実行します。
-4. 名前を入力して結果を確認します。
+4. 自分の名前を入力し、結果を確認します。
 
-   ![アプリケーション의 出力](native-output-gutter-3.png){width=500}
+   ![アプリケーションの出力](native-output-gutter-3.png){width=500}
 
 ## Gradle を使用する {id="using-gradle"}
 
-このセクションでは、[Gradle](https://gradle.org) を使用して手動で Kotlin/Native アプリケーションを作成する方法を学びます。Gradle は Kotlin/Native および Kotlin マルチプラットフォームプロジェクトのデフォルトのビルドシステムであり、Java、Android、その他のエコシステムでも一般的に使用されています。
+このセクションでは、[Gradle](https://gradle.org) を使用して Kotlin/Native アプリケーションを手動で作成する方法について学びます。Gradle は Kotlin/Native および Kotlin Multiplatform プロジェクトのデフォルトのビルドシステムであり、Java や Android などの他のエコシステムでも広く使用されています。
 
-Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグインは以下のアーティファクトをダウンロードします。
+Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグインは次のアーティファクトをダウンロードします。
 
-* メインの Kotlin/Native バンドル。これには `konanc`、`cinterop`、`jsinterop` などのさまざまなツールが含まれています。デフォルトでは、Kotlin/Native バンドルは単純な Gradle 依存関係として [Maven Central](https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/) リポジトリからダウンロードされます。
+* `konanc`、`cinterop`、`jsinterop` などのさまざまなツールを含むメインの Kotlin/Native バンドル。デフォルトでは、Kotlin/Native バンドルは通常の Gradle 依存関係として [Maven Central](https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-native-prebuilt/) リポジトリからダウンロードされます。
 * `llvm` など、`konanc` 自体に必要な依存関係。これらはカスタムロジックを使用して JetBrains の CDN からダウンロードされます。
 
-メインバンドルのダウンロードソースは、Gradle ビルドスクリプトの `repositories {}` ブロックで変更できます。
+メインバンドルのダウンロード元は、Gradle ビルドスクリプトの `repositories {}` ブロックで変更できます。
 
 ### プロジェクトファイルの作成 {id="create-project-files"}
 
-1. まず、互換性のあるバージョンの [Gradle](https://gradle.org/install/) をインストールします。利用可能な Gradle バージョンと Kotlin Gradle プラグイン (KGP) の互換性を確認するには、[互換性表](gradle-configure-project.md#apply-the-plugin)を参照してください。
+1. まず、互換性のあるバージョンの [Gradle](https://gradle.org/install/) をインストールします。利用可能な Gradle バージョンと Kotlin Gradle プラグイン（KGP）の互換性を確認するには、[互換性テーブル](gradle-configure-project.md#apply-the-plugin)を参照してください。
 2. 空のプロジェクトディレクトリを作成します。その中に、以下の内容で `build.gradle(.kts)` ファイルを作成します。
 
    <tabs group="build-script">
@@ -188,8 +188,8 @@ Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグ�
    }
 
    repositories {
-       // メインバンドルをダウンロードするソースを指定
-       // デフォルトでは Maven Central が使用される
+       // メインバンドルをダウンロードするソースを指定します
+       // デフォルトでは Maven Central が使用されます
        mavenCentral()
    }
 
@@ -223,8 +223,8 @@ Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグ�
    }
 
    repositories {
-       // メインバンドルをダウンロードするソースを指定
-       // デフォルトでは Maven Central が使用される
+       // メインバンドルをダウンロードするソースを指定します
+       // デフォルトでは Maven Central が使用されます
        mavenCentral()
    }
 
@@ -249,11 +249,10 @@ Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグ�
    </tab>
    </tabs>
 
-   コードをコンパイルするターゲットを定義するために、`macosArm64`、`iosArm64`、`linuxArm64`、`mingwX64` などの異なる[ターゲット名](native-target-support.md)を使用できます。
-   ターゲット名は、プロジェクト内のソースパスやタスク名を生成するために使用されます。
+   コードをコンパイルするターゲットを定義するために、`macosArm64`、`iosArm64`、`linuxArm64`、`mingwX64` などのさまざまな[ターゲット名](native-target-support.md)を使用できます。ターゲット名は、プロジェクト内のソースパスやタスク名を生成するために使用されます。
 
-3. プロジェクトディレクトリに空の `settings.gradle(.kts)` ファイルを作成します。
-4. `src/nativeMain/kotlin` ディレクトリを作成し、その中に以下の内容の `hello.kt` ファイルを作成します。
+3. プロジェクトディレクトリ内に空の `settings.gradle(.kts)` ファイルを作成します。
+4. `src/nativeMain/kotlin` ディレクトリを作成し、その中に以下の内容で `hello.kt` ファイルを配置します。
 
    ```kotlin
    fun main() {
@@ -261,62 +260,61 @@ Kotlin/Native プロジェクトをビルドする際、Kotlin Gradle プラグ�
    }
    ```
 
-慣例により、すべてのソースは `src/<platform name>[Main|Test]/kotlin` ディレクトリに配置されます。ここで `Main` はソースコード用、`Test` はテスト用です。この場合、`<platform name>` は `native` です。
+慣例として、すべてのソースは `src/<プラットフォーム名>[Main|Test]/kotlin` ディレクトリに配置されます。ここで `Main` はソースコード用、`Test` はテスト用です。この場合、`<プラットフォーム名>` は `native` になります。
 
 ### プロジェクトのビルドと実行 {id="build-and-run-the-project"}
 
-1. プロジェクトのルートディレクトリから、使用するターゲットの `<yourTargetName>Binaries` ビルドコマンドを実行します。例えば：
+1. プロジェクトのルートディレクトリから、対象ターゲット向けの `<yourTargetName>Binaries` ビルドコマンドを実行します。例：
 
    ```bash
    ./gradlew macosArm64Binaries
    ```
 
-   このコマンドは、`build/bin/<yourTargetName>` ディレクトリを作成し、その中に `debugExecutable` と `releaseExecutable` の 2 つのディレクトリを作成します。これらには対応するバイナリファイルが含まれています。
+   このコマンドを実行すると、`build/bin/<yourTargetName>` ディレクトリが作成され、その中に `debugExecutable` と `releaseExecutable` という 2 つのディレクトリが生成されます。これらには対応するバイナリファイルが含まれています。
 
-   デフォルトでは、バイナリファイルの名前はプロジェクトディレクトリと同じになります。
+   デフォルトでは、バイナリファイルの名前はプロジェクトディレクトリ名と同じになります。
 
-2. プロジェクトを実行するには、使用するターゲットの `build/bin/<yourTargetName>/debugExecutable/<project_name>.kexe` コマンドを実行します。例えば：
+2. プロジェクトを実行するには、対象ターゲット向けの `build/bin/<yourTargetName>/debugExecutable/<project_name>.kexe` コマンドを実行します。例：
 
    ```bash
    build/bin/macosArm64/DebugExecutable/hello.kexe
    ```
 
-ターミナルに "Hello, Kotlin/Native!" と表示されます。
+ターミナルに「Hello, Kotlin/Native!」と出力されます。
 
 ### IDE でプロジェクトを開く {id="open-the-project-in-ide"}
 
 これで、Gradle をサポートする任意の IDE でプロジェクトを開くことができます。IntelliJ IDEA を使用する場合：
 
 1. **File** | **Open** を選択します。
-2. プロジェクトディレクトリを選択して **Open** をクリックします。
-   IntelliJ IDEA は、それが Kotlin/Native プロジェクトであるかどうかを自動的に検出します。
+2. プロジェクトディレクトリを選択し、**Open** をクリックします。IntelliJ IDEA は、それが Kotlin/Native プロジェクトであるかどうかを自動的に検出します。
 
-プロジェクトに問題が発生した場合、IntelliJ IDEA は **Build** タブにエラーメッセージを表示します。
+プロジェクトで問題が発生した場合、IntelliJ IDEA は **Build** タブにエラーメッセージを表示します。
 
 ## コマンドラインコンパイラを使用する {id="using-the-command-line-compiler"}
 
-このセクションでは、コマンドラインツールの Kotlin コンパイラを使用して Kotlin/Native アプリケーションを作成する方法を学びます。
+このセクションでは、コマンドラインツールで Kotlin コンパイラを使用して Kotlin/Native アプリケーションを作成する方法について学びます。
 
 ### コンパイラのダウンロードとインストール {id="download-and-install-the-compiler"}
 
 コンパイラをインストールするには：
 
-1. Kotlin の [GitHub リリース](%kotlinLatestUrl%) ページに移動し、**Assets** セクションまでスクロールします。
-2. 名前に `kotlin-native` が含まれているファイルを探し、使用しているオペレーティングシステムに適したものをダウンロードします（例：`kotlin-native-prebuilt-linux-x86_64-%kotlinVersion%.tar.gz`）。
-3. アーカイブを任意のディレクトリに展開します。
-4. シェルのプロファイルを開き、コンパイラの `/bin` ディレクトリへのパスを `PATH` 環境変数に追加します。
+1. Kotlin の [GitHub リリース](%kotlinLatestUrl%)ページにアクセスし、**Assets** セクションまで下にスクロールします。
+2. ファイル名に `kotlin-native` が含まれるファイルを探し、使用しているオペレーティングシステムに適したファイル（例: `kotlin-native-prebuilt-linux-x86_64-%kotlinVersion%.tar.gz`）をダウンロードします。
+3. 任意のディレクトリにアーカイブを展開します。
+4. シェルプロファイルを開き、コンパイラの `/bin` ディレクトリへのパスを `PATH` 環境変数に追加します。
 
    ```bash
    export PATH="/<path to the compiler>/kotlin-native/bin:$PATH"
    ```
 
-> コンパイラの出力には依存関係や仮想マシンの要件はありませんが、コンパイラ自体には Java 1.8 以上のランタイムが必要です。[JDK 8 (JAVA SE 8) 以降のバージョン](https://www.oracle.com/java/technologies/downloads/)でサポートされています。
+> Kotlin/Native は、Java ランタイムや JVM を必要としないネイティブバイナリを生成します。ただし、コンパイラ自体を実行するには [JDK 17 以降](https://www.oracle.com/java/technologies/downloads/) が必要です。
 >
 {style="note"}
 
 ### プログラムの作成 {id="create-the-program"}
 
-作業ディレクトリを選択し、`hello.kt` という名前のファイルを作成します。以下のコードで更新してください。
+作業ディレクトリを選択し、`hello.kt` という名前のファイルを作成します。以下のコードを記述します。
 
 ```kotlin
 fun main() {
@@ -324,7 +322,7 @@ fun main() {
 }
 ```
 
-### コンソールからのコードのコンパイル {id="compile-the-code-from-the-console"}
+### コンソールからコードをコンパイルする {id="compile-the-code-from-the-console"}
 
 アプリケーションをコンパイルするには、ダウンロードしたコンパイラを使用して次のコマンドを実行します。
 
@@ -332,9 +330,9 @@ fun main() {
 kotlinc-native hello.kt -o hello
 ```
 
-`-o` オプションの値は出力ファイルの名前を指定します。そのため、この呼び出しは macOS および Linux では `hello.kexe` バイナリファイルを（Windows では `hello.exe` を）生成します。
+`-o` オプションの値は出力ファイルの名前を指定するため、この呼び出しによって macOS および Linux では `hello.kexe` バイナリファイルが（Windows では `hello.exe` が）生成されます。
 
-利用可能なオプションの全リストについては、[Kotlin コンパイラオプション](compiler-reference.md)を参照してください。
+利用可能なすべてのオプションについては、[Kotlin コンパイラオプション](compiler-reference.md)を参照してください。
 
 ### プログラムの実行 {id="run-the-program"}
 
@@ -357,10 +355,10 @@ kotlinc-native hello.kt -o hello
 </tab>
 </tabs>
 
-アプリケーションが標準出力に "Hello, Kotlin/Native" を出力します。
+アプリケーションによって標準出力に「Hello, Kotlin/Native」が出力されます。
 
 ## 次のステップ {id="what-s-next"}
 
-* ネイティブ HTTP クライアントを作成し C ライブラリと相互運用する方法を説明した [C 相互運用と libcurl を使用したアプリの作成](native-app-with-c-and-libcurl.md) チュートリアルを完了してください。
-* [実際の Kotlin/Native プロジェクト向けに Gradle ビルドスクリプトを作成する方法](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)について学んでください。
-* [ドキュメント](gradle.md)で Gradle ビルドシステムについてさらに詳しく読んでください。
+* ネイティブ HTTP クライアントの作成方法と C ライブラリとの相互運用について説明している[C interop と libcurl を使用したアプリの作成](native-app-with-c-and-libcurl.md)チュートリアルを完了してください。
+* [実践的な Kotlin/Native プロジェクト用の Gradle ビルドスクリプトの作成方法](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html)について学びましょう。
+* Gradle ビルドシステムの詳細については、[ドキュメント](gradle.md)をお読みください。

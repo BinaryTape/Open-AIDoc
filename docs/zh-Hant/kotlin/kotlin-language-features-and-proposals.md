@@ -1,13 +1,14 @@
 [//]: # (title: Kotlin 語言特性與提案)
 
-<web-summary>了解 Kotlin 特性的生命週期。此頁面包含 Kotlin 語言特性與設計提案的完整清單。</web-summary>
+<web-summary>了解 Kotlin 特性的生命週期。本頁面包含 Kotlin 語言特性和設計提案的完整清單。</web-summary>
 
-JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，以實務設計為導向來發展 Kotlin 語言。
+JetBrains 依據以實用設計為導向的 [Kotlin 語言演進原則](kotlin-evolution-principles.md)來發展 Kotlin 語言。
 
-> 自 Kotlin 1.7.0 起列出語言特性提案。
->
-> 請參閱 [Kotlin 演進原則文件](kotlin-evolution-principles.md#pre-stable-features) 中關於語言特性狀態的說明。
->
+> 語言特性提案自 Kotlin 1.7.0 起列出。 
+> 
+> 有關語言特性狀態的說明，請參閱 
+> [Kotlin 演進原則文件](kotlin-evolution-principles.md#pre-stable-features)。
+> 
 {style="note"}
 
 <tabs>
@@ -50,23 +51,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**改進編譯期常數**
-
-* KEEP 提案：[improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
-* YouTrack 問題：[KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**`CoroutineContext` 作為上下文參數**
+**`CoroutineContext` 作為 context 參數**
 
 * KEEP 提案：[CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
 * YouTrack 問題：[KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
@@ -98,57 +83,10 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**Kotlin static 與 static 擴充**
-
-* KEEP 提案：[companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
-* YouTrack 問題：[KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**集合常值 (Collection literals)**
-
-* KEEP 提案：[collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
-* YouTrack 問題：[KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**版本多載 (Version overloading)**
-
-* KEEP 提案：[version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
 **精簡 KDoc 歧義連結**
 
 * KEEP 提案：[streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
-* GitHub 問題：[dokka/#3451](https://github.com/Kotlin/dokka/issues/3451), [dokka/#3179](https://github.com/Kotlin/dokka/issues/3179), [dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
+* GitHub 問題：[dokka/#3451](https://github.com/Kotlin/dokka/issues/3451)、[dokka/#3179](https://github.com/Kotlin/dokka/issues/3179)、[dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
 
 </td>
 </tr>
@@ -181,30 +119,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**基於名稱的解構 (Name-based destructuring)**
+**Kotlin companion 區塊與擴充 (statics)**
 
-* KEEP 提案：[name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
-* YouTrack 問題：[KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.20
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td width="200">
-
-**預覽中**
-
-</td>
-<td>
-
-**明確支援欄位 (Explicit backing fields)**
-
-* KEEP 提案：[explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
-* YouTrack 問題：[KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.0
+* KEEP 提案：[companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
+* YouTrack 問題：[KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
 
 </td>
 </tr>
@@ -217,30 +137,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**上下文參數 (Context parameters)：支援上下文相關宣告**
+**完整 Value Class**
 
-* KEEP 提案：[context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
-* YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
-
-</td>
-<td>
-
-**未使用的傳回值檢查器**
-
-* KEEP 提案：[unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
-* YouTrack 問題：[KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.0
+* KEEP 提案：[better-immutability-value-classes-MFVC.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md)
+* YouTrack 問題：[KT-77734](https://youtrack.jetbrains.com/issue/KT-77734)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
 
 </td>
 </tr>
@@ -253,12 +155,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**屬性上註解使用處目標 (use-site targets) 的改進**
+**結構類別的嚴格相等性檢查**
 
-* KEEP 提案：[Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/master/proposals/annotation-target-in-properties.md)
-* YouTrack 問題：[KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* KEEP 提案：[equals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0456-equals.md)
+* YouTrack 問題：[KT-83683](https://youtrack.jetbrains.com/issue/KT-83683)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
 
 </td>
 </tr>
@@ -271,12 +173,30 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**上下文相關解析 (Context-sensitive resolution)**
+**集合常值 (Collection literals)**
+
+* KEEP 提案：[collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
+* YouTrack 問題：[KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.4.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**上下文相關的解析 (Context-sensitive resolution)**
 
 * KEEP 提案：[context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
 * YouTrack 問題：[KT-16768](https://youtrack.jetbrains.com/issue/KT-16768)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -289,12 +209,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**在 JVM 中公開裝箱的行內值類別**
+**在 JVM 中公開已裝箱的 inline value class**
 
 * KEEP 提案：[jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
 * YouTrack 問題：[KT-28135](https://youtrack.jetbrains.com/issue/KT-28135)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -307,30 +227,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**Uuid**
+**通用 Atomics 與 Atomic 陣列**
 
-* KEEP 提案：[uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
-* YouTrack 問題：[KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.0.20
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
-
-</td>
-<td>
-
-**通用不可分割量 (Common Atomics) 與不可分割陣列 (Atomic Arrays)**
-
-* KEEP 提案：[Common atomics](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/common-atomics.md)
+* KEEP 提案：[Common atomics](https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0398-common-atomics.md)
 * YouTrack 問題：[KT-62423](https://youtrack.jetbrains.com/issue/KT-62423)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -343,12 +245,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**KMP Kotlin-to-Java 直接實例化 (direct actualization)**
+**KMP Kotlin 到 Java 的直接具體化 (direct actualization)**
 
 * KEEP 提案：[kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
 * YouTrack 問題：[KT-67202](https://youtrack.jetbrains.com/issue/KT-67202)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.1.0
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.1.0
 
 </td>
 </tr>
@@ -360,7 +262,143 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td width="200">
 
-**穩定**
+**穩定版**
+
+</td>
+<td>
+
+**基於名稱的解構 (Name-based destructuring)**
+
+* KEEP 提案：[name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
+* YouTrack 問題：[KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
+* 自此版本起提供：2.3.20，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**未使用的傳回值檢查器**
+
+* KEEP 提案：[unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
+* YouTrack 問題：[KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
+* 自此版本起提供：2.3.0，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**改進編譯期常數**
+
+* KEEP 提案：[improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
+* YouTrack 問題：[KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
+* 自此版本起提供：2.4.0，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**版本多載 (Version overloading)**
+
+* KEEP 提案：[version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
+* YouTrack 問題：[KT-86090](https://youtrack.jetbrains.com/issue/KT-86090)
+* 自此版本起提供：2.4.0，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**Context 參數：支援上下文相關的宣告**
+
+* KEEP 提案：[context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
+* 自此版本起提供：2.2.0，自 2.4.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**改進屬性上的註解使用處目標 (use-site targets)**
+
+* KEEP 提案：[Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md)
+* YouTrack 問題：[KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
+* 自此版本起提供：2.2.0，自 2.4.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**穩定版**
+
+</td>
+<td>
+
+**明確的支援欄位 (Explicit backing fields)**
+
+* KEEP 提案：[explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
+* YouTrack 問題：[KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
+* 自此版本起提供：2.3.0，自 2.4.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**Uuid**
+
+* KEEP 提案：[uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
+* YouTrack 問題：[KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
+* 自此版本起提供：2.0.20，自 2.4.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**穩定版**
 
 </td>
 <td>
@@ -369,7 +407,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
 * YouTrack 問題：[KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
-* 自該版本起可用：2.2.20，自 2.3.0 起穩定
+* 自此版本起提供：2.2.20，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -377,16 +415,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**巢狀（非擷取）型別別名 (Nested (non-capturing) type aliases)**
+**巢狀（非捕獲）型別別名**
 
 * KEEP 提案：[Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
 * YouTrack 問題：[KT-45285](https://youtrack.jetbrains.com/issue/KT-45285)
-* 自該版本起可用：2.2.0，自 2.3.0 起穩定
+* 自此版本起提供：2.2.0，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -394,7 +432,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
@@ -403,7 +441,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
 * YouTrack 問題：[KT-80778](https://youtrack.jetbrains.com/issue/KT-80778)
-* 自該版本起可用：2.1.0，自 2.3.0 起穩定
+* 自此版本起提供：2.1.0，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -411,16 +449,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**when-with-subject 中的防護條件 (Guard conditions)**
+**帶主詞 when 中的 Guard 條件**
 
 * KEEP 提案：[guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
 * YouTrack 問題：[KT-13626](https://youtrack.jetbrains.com/issue/KT-13626)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -428,16 +466,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**多錢符號插值：改進字串常值中 $ 的處理**
+**多美元符號插值 (Multidollar interpolation)：改進字串常值中 `$` 的處理**
 
 * KEEP 提案：[dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
 * YouTrack 問題：[KT-2425](https://youtrack.jetbrains.com/issue/KT-2425)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -445,16 +483,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**非區域 (Non-local) `break` 與 `continue`**
+**非區域 `break` 與 `continue`**
 
 * KEEP 提案：[break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
 * YouTrack 問題：[KT-1436](https://youtrack.jetbrains.com/issue/KT-1436)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -462,16 +500,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**穩定的 `@SubclassOptInRequired`**
+**穩定化的 `@SubclassOptInRequired`**
 
 * KEEP 提案：[subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
 * YouTrack 問題：[KT-54617](https://youtrack.jetbrains.com/issue/KT-54617)
-* 自該版本起可用：2.1.0
+* 自此版本起提供：2.1.0
 
 </td>
 </tr>
@@ -479,16 +517,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td width="200">
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**`Enum.entries`：`Enum.values()` 的高效能替代方案**
+**`Enum.entries`：`Enum.values()` 的高效替代方案**
 
 * KEEP 提案：[enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
 * YouTrack 問題：[KT-48872](https://youtrack.jetbrains.com/issue/KT-48872)
-* 自該版本起可用：2.0.0
+* 自此版本起提供：2.0.0
 
 </td>
 </tr>
@@ -496,16 +534,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**資料物件 (Data objects)**
+**Data 物件**
 
 * KEEP 提案：[data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
 * YouTrack 問題：[KT-4107](https://youtrack.jetbrains.com/issue/KT-4107)
-* 自該版本起可用：1.9.0
+* 自此版本起提供：1.9.0
 
 </td>
 </tr>
@@ -513,7 +551,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
@@ -522,7 +560,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
 * YouTrack 問題：[KT-15613](https://youtrack.jetbrains.com/issue/KT-15613)
-* 自該版本起可用：1.7.20
+* 自此版本起提供：1.7.20
 
 </td>
 </tr>
@@ -530,16 +568,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**絕對不可為 null 型別 (Definitely non-nullable types)**
+**絕對非空型別 (Definitely non-nullable types)**
 
 * KEEP 提案：[definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
 * YouTrack 問題：[KT-26245](https://youtrack.jetbrains.com/issue/KT-26245)
-* 自該版本起可用：1.7.0
+* 自此版本起提供：1.7.0
 
 </td>
 </tr>
@@ -556,11 +594,11 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**上下文接收器 (Context receivers)**
+**Context receiver**
 
 * KEEP 提案：[context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
 * YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 替換為 [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* 已被 [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) 取代
 
 </td>
 </tr>
@@ -590,7 +628,12 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 <tab id="exploration-and-design" title="探索與設計">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
 <tr filter="exploration-and-design">
 <td width="200">
 
@@ -606,13 +649,39 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 </td>
 </tr>
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="keep-preparation" title="KEEP 討論">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
 <tr filter="keep">
 <td width="200">
 
@@ -621,23 +690,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**改進編譯期常數**
-
-* KEEP 提案：[improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
-* YouTrack 問題：[KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**`CoroutineContext` 作為上下文參數**
+**`CoroutineContext` 作為 context 參數**
 
 * KEEP 提案：[CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
 * YouTrack 問題：[KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
@@ -669,57 +722,10 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**Kotlin static 與 static 擴充**
-
-* KEEP 提案：[companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
-* YouTrack 問題：[KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**集合常值 (Collection literals)**
-
-* KEEP 提案：[collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
-* YouTrack 問題：[KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
-**版本多載 (Version overloading)**
-
-* KEEP 提案：[version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP 討論**
-
-</td>
-<td>
-
 **精簡 KDoc 歧義連結**
 
 * KEEP 提案：[streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
-* GitHub 問題：[dokka/#3451](https://github.com/Kotlin/dokka/issues/3451), [dokka/#3179](https://github.com/Kotlin/dokka/issues/3179), [dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
+* GitHub 問題：[dokka/#3451](https://github.com/Kotlin/dokka/issues/3451)、[dokka/#3179](https://github.com/Kotlin/dokka/issues/3179)、[dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
 
 </td>
 </tr>
@@ -739,17 +745,219 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 </td>
 </tr>
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="in-preview" title="預覽中">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
 <tr filter="in-preview">
 <td width="200">
 
 **預覽中**
+
+</td>
+<td>
+
+**Kotlin companion 區塊與擴充 (statics)**
+
+* KEEP 提案：[companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
+* YouTrack 問題：[KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**完整 Value Class**
+
+* KEEP 提案：[better-immutability-value-classes-MFVC.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md)
+* YouTrack 問題：[KT-77734](https://youtrack.jetbrains.com/issue/KT-77734)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**結構類別的嚴格相等性檢查**
+
+* KEEP 提案：[equals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0456-equals.md)
+* YouTrack 問題：[KT-83683](https://youtrack.jetbrains.com/issue/KT-83683)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.5.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**集合常值 (Collection literals)**
+
+* KEEP 提案：[collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
+* YouTrack 問題：[KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.4.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**上下文相關的解析 (Context-sensitive resolution)**
+
+* KEEP 提案：[context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
+* YouTrack 問題：[KT-16768](https://youtrack.jetbrains.com/issue/KT-16768)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**在 JVM 中公開已裝箱的 inline value class**
+
+* KEEP 提案：[jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
+* YouTrack 問題：[KT-28135](https://youtrack.jetbrains.com/issue/KT-28135)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**通用 Atomics 與 Atomic 陣列**
+
+* KEEP 提案：[Common atomics](https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0398-common-atomics.md)
+* YouTrack 問題：[KT-62423](https://youtrack.jetbrains.com/issue/KT-62423)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.2.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**預覽中**
+
+</td>
+<td>
+
+**KMP Kotlin 到 Java 的直接具體化 (direct actualization)**
+
+* KEEP 提案：[kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
+* YouTrack 問題：[KT-67202](https://youtrack.jetbrains.com/issue/KT-67202)
+* 穩定度等級：[實驗性](components-stability.md#stability-levels-explained)
+* 自此版本起提供：2.1.0
+
+</td>
+</tr>
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
+</table>
+
+</tab>
+
+<tab id="stable" title="穩定版">
+
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<tr filter="stable">
+<td width="200">
+
+**穩定版**
 
 </td>
 <td>
@@ -758,52 +966,15 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
 * YouTrack 問題：[KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.20
+* 自此版本起提供：2.3.20，自 2.5.0 起穩定
 
 </td>
 </tr>
 
-<tr filter="in-preview">
-<td width="200">
-
-**預覽中**
-
-</td>
+<tr filter="stable">
 <td>
 
-**明確支援欄位 (Explicit backing fields)**
-
-* KEEP 提案：[explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
-* YouTrack 問題：[KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
-
-</td>
-<td>
-
-**上下文參數 (Context parameters)：支援上下文相關宣告**
-
-* KEEP 提案：[context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
-* YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
+**穩定版**
 
 </td>
 <td>
@@ -812,70 +983,100 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
 * YouTrack 問題：[KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.3.0
+* 自此版本起提供：2.3.0，自 2.5.0 起穩定
 
 </td>
 </tr>
 
-<tr filter="in-preview">
+<tr filter="stable">
 <td>
 
-**預覽中**
+**穩定版**
 
 </td>
 <td>
 
-**屬性上註解使用處目標 (use-site targets) 的改進**
+**改進編譯期常數**
 
-* KEEP 提案：[Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/master/proposals/annotation-target-in-properties.md)
+* KEEP 提案：[improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
+* YouTrack 問題：[KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
+* 自此版本起提供：2.4.0，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**版本多載 (Version overloading)**
+
+* KEEP 提案：[version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
+* YouTrack 問題：[KT-86090](https://youtrack.jetbrains.com/issue/KT-86090)
+* 自此版本起提供：2.4.0，自 2.5.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**Context 參數：支援上下文相關的宣告**
+
+* KEEP 提案：[context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
+* 自此版本起提供：2.2.0，自 2.4.0 起穩定
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**穩定版**
+
+</td>
+<td>
+
+**改進屬性上的註解使用處目標 (use-site targets)**
+
+* KEEP 提案：[Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md)
 * YouTrack 問題：[KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0，自 2.4.0 起穩定
 
 </td>
 </tr>
 
-<tr filter="in-preview">
-<td>
+<tr filter="stable">
+<td width="200">
 
-**預覽中**
-
-</td>
-<td>
-
-**上下文相關解析 (Context-sensitive resolution)**
-
-* KEEP 提案：[context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
-* YouTrack 問題：[KT-16768](https://youtrack.jetbrains.com/issue/KT-16768)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
+**穩定版**
 
 </td>
 <td>
 
-**在 JVM 中公開裝箱的行內值類別**
+**明確的支援欄位 (Explicit backing fields)**
 
-* KEEP 提案：[jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
-* YouTrack 問題：[KT-28135](https://youtrack.jetbrains.com/issue/KT-28135)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
+* KEEP 提案：[explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
+* YouTrack 問題：[KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
+* 自此版本起提供：2.3.0，自 2.4.0 起穩定
 
 </td>
 </tr>
 
-<tr filter="in-preview">
+<tr filter="stable">
 <td>
 
-**預覽中**
+**穩定版**
 
 </td>
 <td>
@@ -884,58 +1085,15 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
 * YouTrack 問題：[KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.0.20
+* 自此版本起提供：2.0.20，自 2.4.0 起穩定
 
 </td>
 </tr>
 
-<tr filter="in-preview">
-<td>
-
-**預覽中**
-
-</td>
-<td>
-
-**通用不可分割量 (Common Atomics) 與不可分割陣列 (Atomic Arrays)**
-
-* KEEP 提案：[Common atomics](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/common-atomics.md)
-* YouTrack 問題：[KT-62423](https://youtrack.jetbrains.com/issue/KT-62423)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.2.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**預覽中**
-
-</td>
-<td>
-
-**KMP Kotlin-to-Java 直接實例化 (direct actualization)**
-
-* KEEP 提案：[kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
-* YouTrack 問題：[KT-67202](https://youtrack.jetbrains.com/issue/KT-67202)
-* 穩定性級別：[實驗性](components-stability.md#stability-levels-explained)
-* 自該版本起可用：2.1.0
-
-</td>
-</tr>
-</table>
-
-</tab>
-
-<tab id="stable" title="穩定">
-
-<table>
 <tr filter="stable">
 <td width="200">
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
@@ -944,7 +1102,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
 * YouTrack 問題：[KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
-* 自該版本起可用：2.2.20，自 2.3.0 起穩定
+* 自此版本起提供：2.2.20，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -952,16 +1110,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**巢狀（非擷取）型別別名 (Nested (non-capturing) type aliases)**
+**巢狀（非捕獲）型別別名**
 
 * KEEP 提案：[Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
 * YouTrack 問題：[KT-45285](https://youtrack.jetbrains.com/issue/KT-45285)
-* 自該版本起可用：2.2.0，自 2.3.0 起穩定
+* 自此版本起提供：2.2.0，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -969,7 +1127,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
@@ -978,7 +1136,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
 * YouTrack 問題：[KT-80778](https://youtrack.jetbrains.com/issue/KT-80778)
-* 自該版本起可用：2.1.0，自 2.3.0 起穩定
+* 自此版本起提供：2.1.0，自 2.3.0 起穩定
 
 </td>
 </tr>
@@ -986,16 +1144,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**when-with-subject 中的防護條件 (Guard conditions)**
+**帶主詞 when 中的 Guard 條件**
 
 * KEEP 提案：[guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
 * YouTrack 問題：[KT-13626](https://youtrack.jetbrains.com/issue/KT-13626)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -1003,16 +1161,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**多錢符號插值：改進字串常值中 $ 的處理**
+**多美元符號插值 (Multidollar interpolation)：改進字串常值中 `$` 的處理**
 
 * KEEP 提案：[dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
 * YouTrack 問題：[KT-2425](https://youtrack.jetbrains.com/issue/KT-2425)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -1020,16 +1178,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**非區域 (Non-local) `break` 與 `continue`**
+**非區域 `break` 與 `continue`**
 
 * KEEP 提案：[break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
 * YouTrack 問題：[KT-1436](https://youtrack.jetbrains.com/issue/KT-1436)
-* 自該版本起可用：2.2.0
+* 自此版本起提供：2.2.0
 
 </td>
 </tr>
@@ -1037,16 +1195,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**穩定的 `@SubclassOptInRequired`**
+**穩定化的 `@SubclassOptInRequired`**
 
 * KEEP 提案：[subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
 * YouTrack 問題：[KT-54617](https://youtrack.jetbrains.com/issue/KT-54617)
-* 自該版本起可用：2.1.0
+* 自此版本起提供：2.1.0
 
 </td>
 </tr>
@@ -1054,16 +1212,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td width="200">
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**`Enum.entries`：`Enum.values()` 的高效能替代方案**
+**`Enum.entries`：`Enum.values()` 的高效替代方案**
 
 * KEEP 提案：[enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
 * YouTrack 問題：[KT-48872](https://youtrack.jetbrains.com/issue/KT-48872)
-* 自該版本起可用：2.0.0
+* 自此版本起提供：2.0.0
 
 </td>
 </tr>
@@ -1071,16 +1229,16 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**資料物件 (Data objects)**
+**Data 物件**
 
 * KEEP 提案：[data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
 * YouTrack 問題：[KT-4107](https://youtrack.jetbrains.com/issue/KT-4107)
-* 自該版本起可用：1.9.0
+* 自此版本起提供：1.9.0
 
 </td>
 </tr>
@@ -1088,7 +1246,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
@@ -1097,7 +1255,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 * KEEP 提案：[open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
 * YouTrack 問題：[KT-15613](https://youtrack.jetbrains.com/issue/KT-15613)
-* 自該版本起可用：1.7.20
+* 自此版本起提供：1.7.20
 
 </td>
 </tr>
@@ -1105,26 +1263,52 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 <tr filter="stable">
 <td>
 
-**穩定**
+**穩定版**
 
 </td>
 <td>
 
-**絕對不可為 null 型別 (Definitely non-nullable types)**
+**絕對非空型別 (Definitely non-nullable types)**
 
 * KEEP 提案：[definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
 * YouTrack 問題：[KT-26245](https://youtrack.jetbrains.com/issue/KT-26245)
-* 自該版本起可用：1.7.0
+* 自此版本起提供：1.7.0
 
 </td>
 </tr>
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="revoked" title="已撤銷">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 <tr filter="revoked">
 <td width="200">
 
@@ -1133,11 +1317,11 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 </td>
 <td>
 
-**上下文接收器 (Context receivers)**
+**Context receiver**
 
 * KEEP 提案：[context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
 * YouTrack 問題：[KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 替換為 [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* 已被 [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) 取代
 
 </td>
 </tr>
@@ -1157,6 +1341,7 @@ JetBrains 根據 [Kotlin 語言演進原則](kotlin-evolution-principles.md)，�
 
 </td>
 </tr>
+
 </table>
 
 </tab>

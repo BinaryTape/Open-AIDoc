@@ -1,14 +1,14 @@
-[//]: # (title: Kotlin 言語の機能と提案)
+[//]: # (title: Kotlin の言語機能とプロポーザル)
 
-<web-summary>Kotlin の機能のライフサイクルについて学びましょう。このページには、Kotlin 言語の機能と設計提案の全リストが含まれています。</web-summary>
+<web-summary>Kotlin 機能のライフサイクルについて解説します。このページには、Kotlin 言語機能と設計プロポーザルの全リストが含まれています。</web-summary>
 
-JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則](kotlin-evolution-principles.md)に従って、Kotlin 言語を進化させています。
+JetBrains は実用的な設計指針に基づき、[Kotlin 言語の進化の原則](kotlin-evolution-principles.md)に従って Kotlin 言語を進化させています。
 
-> 言語機能の提案は Kotlin 1.7.0 以降のものがリストされています。
->
-> 言語機能のステータスの説明については、
-> [Kotlin 進化の原則ドキュメント](kotlin-evolution-principles.md#pre-stable-features)を参照してください。
->
+> 言語機能のプロポーザルは Kotlin 1.7.0 以降のものが掲載されています。
+> 
+> 言語機能のステータスに関する説明は、
+> [Kotlin の進化の原則に関するドキュメント](kotlin-evolution-principles.md#pre-stable-features)を参照してください。
+> 
 {style="note"}
 
 <tabs>
@@ -51,25 +51,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**コンパイル時定数の改善**
+**コンテキストパラメータとしての `CoroutineContext` (`CoroutineContext` as context parameter)**
 
-* KEEP 提案: [improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
-* YouTrack イシュー: [KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**コンテキストパラメータとしての `CoroutineContext`**
-
-* KEEP 提案: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
+* KEEP プロポーザル: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
 * YouTrack イシュー: [KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
 
 </td>
@@ -83,9 +67,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Rich Errors: 動機と根拠**
+**Rich Errors: 動機と理論的根拠 (Rich Errors: motivation and rationale)**
 
-* KEEP 提案: [rich-errors-motivation.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md)
+* KEEP プロポーザル: [rich-errors-motivation.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md)
 * YouTrack イシュー: [KT-68296](https://youtrack.jetbrains.com/issue/KT-68296)
 
 </td>
@@ -99,56 +83,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Kotlin の static および static 拡張**
+**KDoc における曖昧なリンクの合理化 (Streamline KDoc ambiguity links)**
 
-* KEEP 提案: [companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
-* YouTrack イシュー: [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**コレクションリテラル (Collection literals)**
-
-* KEEP 提案: [collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
-* YouTrack イシュー: [KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**バージョンオーバーロード (Version overloading)**
-
-* KEEP 提案: [version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**KDoc の曖昧なリンクの合理化**
-
-* KEEP 提案: [streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
+* KEEP プロポーザル: [streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
 * GitHub イシュー: [dokka/#3451](https://github.com/Kotlin/dokka/issues/3451), [dokka/#3179](https://github.com/Kotlin/dokka/issues/3179), [dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
 
 </td>
@@ -162,9 +99,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**KDoc における拡張へのリンクの解決**
+**KDoc における拡張へのリンク解決 (Resolution of links to extensions in KDoc)**
 
-* KEEP 提案: [links-to-extensions.md](https://github.com/Kotlin/KEEP/blob/kdoc/extension-links/proposals/kdoc/links-to-extensions.md)
+* KEEP プロポーザル: [links-to-extensions.md](https://github.com/Kotlin/KEEP/blob/kdoc/extension-links/proposals/kdoc/links-to-extensions.md)
 * GitHub イシュー: [dokka/#3555](https://github.com/Kotlin/dokka/issues/3555)
 
 </td>
@@ -182,30 +119,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**名前ベースの分割代入 (Name-based destructuring)**
+**Kotlin のコンパニオンブロックと拡張 (静的メンバ) (Kotlin companion blocks and extensions (statics))**
 
-* KEEP 提案: [name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
-* YouTrack イシュー: [KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.20
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td width="200">
-
-**プレビュー中**
-
-</td>
-<td>
-
-**明示的なバッキングフィールド (Explicit backing fields)**
-
-* KEEP 提案: [explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
-* YouTrack イシュー: [KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.0
+* KEEP プロポーザル: [companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
+* YouTrack イシュー: [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
 
 </td>
 </tr>
@@ -218,30 +137,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**コンテキストパラメータ: コンテキストに依存した宣言のサポート**
+**完全な値クラス (Full value classes)**
 
-* KEEP 提案: [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
-* YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**プレビュー中**
-
-</td>
-<td>
-
-**未使用の戻り値チェッカー (Unused return value checker)**
-
-* KEEP 提案: [unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
-* YouTrack イシュー: [KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.0
+* KEEP プロポーザル: [better-immutability-value-classes-MFVC.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md)
+* YouTrack イシュー: [KT-77734](https://youtrack.jetbrains.com/issue/KT-77734)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
 
 </td>
 </tr>
@@ -254,12 +155,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**プロパティにおけるアノテーションの使用場所ターゲット (use-site targets) の改善**
+**構造的クラスに対する厳密な等価性チェック (Strict equality checks for structural classes)**
 
-* KEEP 提案: [Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/master/proposals/annotation-target-in-properties.md)
-* YouTrack イシュー: [KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* KEEP プロポーザル: [equals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0456-equals.md)
+* YouTrack イシュー: [KT-83683](https://youtrack.jetbrains.com/issue/KT-83683)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
 
 </td>
 </tr>
@@ -272,12 +173,30 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**コンテキストに依存した解決 (Context-sensitive resolution)**
+**コレクションリテラル (Collection literals)**
 
-* KEEP 提案: [context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
+* KEEP プロポーザル: [collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
+* YouTrack イシュー: [KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**プレビュー中**
+
+</td>
+<td>
+
+**文脈依存の解決 (Context-sensitive resolution)**
+
+* KEEP プロポーザル: [context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
 * YouTrack イシュー: [KT-16768](https://youtrack.jetbrains.com/issue/KT-16768)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -290,12 +209,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**JVM でのボックス化されたインライン値クラスの公開**
+**JVM におけるボックス化されたインライン値クラスの公開 (Expose boxed inline value classes in JVM)**
 
-* KEEP 提案: [jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
+* KEEP プロポーザル: [jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
 * YouTrack イシュー: [KT-28135](https://youtrack.jetbrains.com/issue/KT-28135)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -308,30 +227,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Uuid**
+**共通アトミックスおよびアトミック配列 (Common Atomics and Atomic Arrays)**
 
-* KEEP 提案: [uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
-* YouTrack イシュー: [KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.0.20
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**プレビュー中**
-
-</td>
-<td>
-
-**共通の Atomic および Atomic 配列 (Common Atomics and Atomic Arrays)**
-
-* KEEP 提案: [Common atomics](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/common-atomics.md)
+* KEEP プロポーザル: [Common atomics](https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0398-common-atomics.md)
 * YouTrack イシュー: [KT-62423](https://youtrack.jetbrains.com/issue/KT-62423)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -344,12 +245,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**KMP Kotlin から Java への直接的な actual 実装 (direct actualization)**
+**KMP の Kotlin から Java への直接 actual 宣言 (KMP Kotlin-to-Java direct actualization)**
 
-* KEEP 提案: [kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
+* KEEP プロポーザル: [kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
 * YouTrack イシュー: [KT-67202](https://youtrack.jetbrains.com/issue/KT-67202)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.1.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.1.0
 
 </td>
 </tr>
@@ -366,11 +267,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**データフローに基づく網羅性チェック (Data flow-based exhaustiveness checking)**
+**名前ベースの分解 (Name-based destructuring)**
 
-* KEEP 提案: [dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
-* YouTrack イシュー: [KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
-* 利用可能バージョン: 2.2.20, 2.3.0 以降で安定
+* KEEP プロポーザル: [name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
+* YouTrack イシュー: [KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
+* 導入バージョン: 2.3.20、安定版: 2.5.0
 
 </td>
 </tr>
@@ -383,11 +284,147 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**ネストされた（キャプチャしない）型エイリアス**
+**未使用の戻り値チェッカー (Unused return value checker)**
 
-* KEEP 提案: [Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
+* KEEP プロポーザル: [unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
+* YouTrack イシュー: [KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
+* 導入バージョン: 2.3.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**コンパイル時定数の改善 (Improve compile-time constants)**
+
+* KEEP プロポーザル: [improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
+* YouTrack イシュー: [KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
+* 導入バージョン: 2.4.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**バージョンオーバーロード (Version overloading)**
+
+* KEEP プロポーザル: [version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
+* YouTrack イシュー: [KT-86090](https://youtrack.jetbrains.com/issue/KT-86090)
+* 導入バージョン: 2.4.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**コンテキストパラメータ: コンテキスト依存宣言のサポート (Context parameters: support for context-dependent declarations)**
+
+* KEEP プロポーザル: [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
+* 導入バージョン: 2.2.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**プロパティにおけるアノテーション使用箇所ターゲットの改善 (Improvements to annotation use-site targets on properties)**
+
+* KEEP プロポーザル: [Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md)
+* YouTrack イシュー: [KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
+* 導入バージョン: 2.2.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**安定版**
+
+</td>
+<td>
+
+**明示的なバッキングフィールド (Explicit backing fields)**
+
+* KEEP プロポーザル: [explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
+* YouTrack イシュー: [KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
+* 導入バージョン: 2.3.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**Uuid**
+
+* KEEP プロポーザル: [uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
+* YouTrack イシュー: [KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
+* 導入バージョン: 2.0.20、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**安定版**
+
+</td>
+<td>
+
+**データフロー解析に基づく網羅性チェック (Data flow-based exhaustiveness checking)**
+
+* KEEP プロポーザル: [dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
+* YouTrack イシュー: [KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
+* 導入バージョン: 2.2.20、安定版: 2.3.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**ネストされた（非キャプチャ）型エイリアス (Nested (non-capturing) type aliases)**
+
+* KEEP プロポーザル: [Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
 * YouTrack イシュー: [KT-45285](https://youtrack.jetbrains.com/issue/KT-45285)
-* 利用可能バージョン: 2.2.0, 2.3.0 以降で安定
+* 導入バージョン: 2.2.0、安定版: 2.3.0
 
 </td>
 </tr>
@@ -402,9 +439,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 **kotlin.time.Instant**
 
-* KEEP 提案: [Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
+* KEEP プロポーザル: [Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
 * YouTrack イシュー: [KT-80778](https://youtrack.jetbrains.com/issue/KT-80778)
-* 利用可能バージョン: 2.1.0, 2.3.0 以降で安定
+* 導入バージョン: 2.1.0、安定版: 2.3.0
 
 </td>
 </tr>
@@ -417,11 +454,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**引数付き when におけるガード条件 (Guard conditions in when-with-subject)**
+**主語付き when におけるガード条件 (Guard conditions in when-with-subject)**
 
-* KEEP 提案: [guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
+* KEEP プロポーザル: [guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
 * YouTrack イシュー: [KT-13626](https://youtrack.jetbrains.com/issue/KT-13626)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -434,11 +471,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**マルチダラー補間: 文字列リテラル内での `$` の扱いの改善**
+**マルチダラー補間: 文字列リテラルにおける `$` の処理の改善 (Multidollar interpolation: improved handling of `$` in string literals)**
 
-* KEEP 提案: [dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
+* KEEP プロポーザル: [dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
 * YouTrack イシュー: [KT-2425](https://youtrack.jetbrains.com/issue/KT-2425)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -451,11 +488,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**非ローカルな `break` および `continue`**
+**非ローカルな `break` および `continue` (Non-local `break` and `continue`)**
 
-* KEEP 提案: [break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
+* KEEP プロポーザル: [break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
 * YouTrack イシュー: [KT-1436](https://youtrack.jetbrains.com/issue/KT-1436)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -468,11 +505,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**`@SubclassOptInRequired` の安定化**
+**`@SubclassOptInRequired` の安定化 (Stabilized `@SubclassOptInRequired`)**
 
-* KEEP 提案: [subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
+* KEEP プロポーザル: [subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
 * YouTrack イシュー: [KT-54617](https://youtrack.jetbrains.com/issue/KT-54617)
-* 利用可能バージョン: 2.1.0
+* 導入バージョン: 2.1.0
 
 </td>
 </tr>
@@ -485,11 +522,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**`Enum.entries`: `Enum.values()` に代わる高パフォーマンスな代替手段**
+**`Enum.entries`: `Enum.values()` の高パフォーマンスな代替 (`Enum.entries`: performant replacement of the `Enum.values()`)**
 
-* KEEP 提案: [enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
+* KEEP プロポーザル: [enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
 * YouTrack イシュー: [KT-48872](https://youtrack.jetbrains.com/issue/KT-48872)
-* 利用可能バージョン: 2.0.0
+* 導入バージョン: 2.0.0
 
 </td>
 </tr>
@@ -504,9 +541,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 **データオブジェクト (Data objects)**
 
-* KEEP 提案: [data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
+* KEEP プロポーザル: [data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
 * YouTrack イシュー: [KT-4107](https://youtrack.jetbrains.com/issue/KT-4107)
-* 利用可能バージョン: 1.9.0
+* 導入バージョン: 1.9.0
 
 </td>
 </tr>
@@ -519,11 +556,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**RangeUntil 演算子 `..<`**
+**RangeUntil 演算子 `..<` (RangeUntil operator `..<`)**
 
-* KEEP 提案: [open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
+* KEEP プロポーザル: [open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
 * YouTrack イシュー: [KT-15613](https://youtrack.jetbrains.com/issue/KT-15613)
-* 利用可能バージョン: 1.7.20
+* 導入バージョン: 1.7.20
 
 </td>
 </tr>
@@ -536,11 +573,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**絶対に null にならない型 (Definitely non-nullable types)**
+**厳密に null 非許容な型 (Definitely non-nullable types)**
 
-* KEEP 提案: [definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
+* KEEP プロポーザル: [definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
 * YouTrack イシュー: [KT-26245](https://youtrack.jetbrains.com/issue/KT-26245)
-* 利用可能バージョン: 1.7.0
+* 導入バージョン: 1.7.0
 
 </td>
 </tr>
@@ -552,16 +589,16 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 <tr filter="revoked">
 <td width="200">
 
-**取り消し済み**
+**撤回済み**
 
 </td>
 <td>
 
 **コンテキストレシーバー (Context receivers)**
 
-* KEEP 提案: [context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
+* KEEP プロポーザル: [context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
 * YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) に置き換えられました
+* [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) に置き換え
 
 </td>
 </tr>
@@ -569,14 +606,14 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 <tr filter="revoked">
 <td>
 
-**取り消し済み**
+**撤回済み**
 
 </td>
 <td>
 
-**Java シンセティックプロパティへの参照**
+**Java 合成プロパティへの参照 (Java synthetic property references)**
 
-* KEEP 提案: [references-to-java-synthetic-properties.md](https://github.com/Kotlin/KEEP/blob/master/proposals/references-to-java-synthetic-properties.md)
+* KEEP プロポーザル: [references-to-java-synthetic-properties.md](https://github.com/Kotlin/KEEP/blob/master/proposals/references-to-java-synthetic-properties.md)
 * YouTrack イシュー: [KT-8575](https://youtrack.jetbrains.com/issue/KT-8575)
 
 </td>
@@ -591,7 +628,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 <tab id="exploration-and-design" title="検討および設計">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
 <tr filter="exploration-and-design">
 <td width="200">
 
@@ -607,13 +649,39 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 </td>
 </tr>
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="keep-preparation" title="KEEP の議論">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
 <tr filter="keep">
 <td width="200">
 
@@ -622,25 +690,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**コンパイル時定数の改善**
+**コンテキストパラメータとしての `CoroutineContext` (`CoroutineContext` as context parameter)**
 
-* KEEP 提案: [improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
-* YouTrack イシュー: [KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**コンテキストパラメータとしての `CoroutineContext`**
-
-* KEEP 提案: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
+* KEEP プロポーザル: [CoroutineContext-context-parameter.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0443-suspend-CoroutineContext-context-parameter.md)
 * YouTrack イシュー: [KT-15555](https://youtrack.jetbrains.com/issue/KT-15555)
 
 </td>
@@ -654,9 +706,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Rich Errors: 動機と根拠**
+**Rich Errors: 動機と理論的根拠 (Rich Errors: motivation and rationale)**
 
-* KEEP 提案: [rich-errors-motivation.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md)
+* KEEP プロポーザル: [rich-errors-motivation.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md)
 * YouTrack イシュー: [KT-68296](https://youtrack.jetbrains.com/issue/KT-68296)
 
 </td>
@@ -670,56 +722,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Kotlin の static および static 拡張**
+**KDoc における曖昧なリンクの合理化 (Streamline KDoc ambiguity links)**
 
-* KEEP 提案: [companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
-* YouTrack イシュー: [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**コレクションリテラル (Collection literals)**
-
-* KEEP 提案: [collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
-* YouTrack イシュー: [KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**バージョンオーバーロード (Version overloading)**
-
-* KEEP 提案: [version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
-
-</td>
-</tr>
-
-<tr filter="keep">
-<td>
-
-**KEEP の議論**
-
-</td>
-<td>
-
-**KDoc の曖昧なリンクの合理化**
-
-* KEEP 提案: [streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
+* KEEP プロポーザル: [streamline-KDoc-ambiguity-references.md](https://github.com/Kotlin/KEEP/blob/kdoc/Streamline-KDoc-ambiguity-references/proposals/kdoc/streamline-KDoc-ambiguity-references.md)
 * GitHub イシュー: [dokka/#3451](https://github.com/Kotlin/dokka/issues/3451), [dokka/#3179](https://github.com/Kotlin/dokka/issues/3179), [dokka/#3334](https://github.com/Kotlin/dokka/issues/3334)
 
 </td>
@@ -733,37 +738,45 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**KDoc における拡張へのリンクの解決**
+**KDoc における拡張へのリンク解決 (Resolution of links to extensions in KDoc)**
 
-* KEEP 提案: [links-to-extensions.md](https://github.com/Kotlin/KEEP/blob/kdoc/extension-links/proposals/kdoc/links-to-extensions.md)
+* KEEP プロポーザル: [links-to-extensions.md](https://github.com/Kotlin/KEEP/blob/kdoc/extension-links/proposals/kdoc/links-to-extensions.md)
 * GitHub イシュー: [dokka/#3555](https://github.com/Kotlin/dokka/issues/3555)
 
 </td>
 </tr>
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="in-preview" title="プレビュー中">
 
-<table>
-<tr filter="in-preview">
-<td width="200">
+<table style="header-column">
 
-**プレビュー中**
+<!-- the first td element should have the width="200" attribute -->
 
-</td>
-<td>
+<!-- EXPLORATION AND DESIGN BLOCK -->
 
-**名前ベースの分割代入 (Name-based destructuring)**
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
 
-* KEEP 提案: [name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
-* YouTrack イシュー: [KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.20
+<!-- KEEP DISCUSSION BLOCK -->
 
-</td>
-</tr>
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
 
 <tr filter="in-preview">
 <td width="200">
@@ -773,30 +786,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**明示的なバッキングフィールド (Explicit backing fields)**
+**Kotlin のコンパニオンブロックと拡張 (静的メンバ) (Kotlin companion blocks and extensions (statics))**
 
-* KEEP 提案: [explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
-* YouTrack イシュー: [KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**プレビュー中**
-
-</td>
-<td>
-
-**コンテキストパラメータ: コンテキストに依存した宣言のサポート**
-
-* KEEP 提案: [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
-* YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* KEEP プロポーザル: [companion-blocks.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md)
+* YouTrack イシュー: [KT-11968](https://youtrack.jetbrains.com/issue/KT-11968)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
 
 </td>
 </tr>
@@ -809,30 +804,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**未使用の戻り値チェッカー (Unused return value checker)**
+**完全な値クラス (Full value classes)**
 
-* KEEP 提案: [unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
-* YouTrack イシュー: [KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.3.0
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**プレビュー中**
-
-</td>
-<td>
-
-**プロパティにおけるアノテーションの使用場所ターゲット (use-site targets) の改善**
-
-* KEEP 提案: [Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/master/proposals/annotation-target-in-properties.md)
-* YouTrack イシュー: [KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* KEEP プロポーザル: [better-immutability-value-classes-MFVC.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md)
+* YouTrack イシュー: [KT-77734](https://youtrack.jetbrains.com/issue/KT-77734)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
 
 </td>
 </tr>
@@ -845,12 +822,48 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**コンテキストに依存した解決 (Context-sensitive resolution)**
+**構造的クラスに対する厳密な等価性チェック (Strict equality checks for structural classes)**
 
-* KEEP 提案: [context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
+* KEEP プロポーザル: [equals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0456-equals.md)
+* YouTrack イシュー: [KT-83683](https://youtrack.jetbrains.com/issue/KT-83683)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**プレビュー中**
+
+</td>
+<td>
+
+**コレクションリテラル (Collection literals)**
+
+* KEEP プロポーザル: [collection-literals.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md)
+* YouTrack イシュー: [KT-43871](https://youtrack.jetbrains.com/issue/KT-43871)
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="in-preview">
+<td>
+
+**プレビュー中**
+
+</td>
+<td>
+
+**文脈依存の解決 (Context-sensitive resolution)**
+
+* KEEP プロポーザル: [context-sensitive-resolution.md](https://github.com/Kotlin/KEEP/blob/improved-resolution-expected-type/proposals/context-sensitive-resolution.md)
 * YouTrack イシュー: [KT-16768](https://youtrack.jetbrains.com/issue/KT-16768)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -863,12 +876,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**JVM でのボックス化されたインライン値クラスの公開**
+**JVM におけるボックス化されたインライン値クラスの公開 (Expose boxed inline value classes in JVM)**
 
-* KEEP 提案: [jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
+* KEEP プロポーザル: [jvm-expose-boxed.md](https://github.com/Kotlin/KEEP/blob/jvm-expose-boxed/proposals/jvm-expose-boxed.md)
 * YouTrack イシュー: [KT-28135](https://youtrack.jetbrains.com/issue/KT-28135)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -881,30 +894,12 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**Uuid**
+**共通アトミックスおよびアトミック配列 (Common Atomics and Atomic Arrays)**
 
-* KEEP 提案: [uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
-* YouTrack イシュー: [KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.0.20
-
-</td>
-</tr>
-
-<tr filter="in-preview">
-<td>
-
-**プレビュー中**
-
-</td>
-<td>
-
-**共通の Atomic および Atomic 配列 (Common Atomics and Atomic Arrays)**
-
-* KEEP 提案: [Common atomics](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/common-atomics.md)
+* KEEP プロポーザル: [Common atomics](https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0398-common-atomics.md)
 * YouTrack イシュー: [KT-62423](https://youtrack.jetbrains.com/issue/KT-62423)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.2.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -917,22 +912,48 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**KMP Kotlin から Java への直接的な actual 実装 (direct actualization)**
+**KMP の Kotlin から Java への直接 actual 宣言 (KMP Kotlin-to-Java direct actualization)**
 
-* KEEP 提案: [kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
+* KEEP プロポーザル: [kmp-kotlin-to-java-direct-actualization.md](https://github.com/Kotlin/KEEP/blob/kotlin-to-java-direct-actualization/proposals/kmp-kotlin-to-java-direct-actualization.md)
 * YouTrack イシュー: [KT-67202](https://youtrack.jetbrains.com/issue/KT-67202)
-* 安定性レベル: [試験的 (Experimental)](components-stability.md#stability-levels-explained)
-* 利用可能バージョン: 2.1.0
+* 安定性レベル: [Experimental](components-stability.md#stability-levels-explained)
+* 導入バージョン: 2.1.0
 
 </td>
 </tr>
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
 <tab id="stable" title="安定版">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
 <tr filter="stable">
 <td width="200">
 
@@ -941,11 +962,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**データフローに基づく網羅性チェック (Data flow-based exhaustiveness checking)**
+**名前ベースの分解 (Name-based destructuring)**
 
-* KEEP 提案: [dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
-* YouTrack イシュー: [KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
-* 利用可能バージョン: 2.2.20, 2.3.0 以降で安定
+* KEEP プロポーザル: [name-based-destructuring.md](https://github.com/Kotlin/KEEP/blob/name-based-destructuring/proposals/name-based-destructuring.md)
+* YouTrack イシュー: [KT-19627](https://youtrack.jetbrains.com/issue/KT-19627)
+* 導入バージョン: 2.3.20、安定版: 2.5.0
 
 </td>
 </tr>
@@ -958,11 +979,147 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**ネストされた（キャプチャしない）型エイリアス**
+**未使用の戻り値チェッカー (Unused return value checker)**
 
-* KEEP 提案: [Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
+* KEEP プロポーザル: [unused-return-value-checker.md](https://github.com/Kotlin/KEEP/blob/underscore-for-unused-local/proposals/unused-return-value-checker.md)
+* YouTrack イシュー: [KT-12719](https://youtrack.jetbrains.com/issue/KT-12719)
+* 導入バージョン: 2.3.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**コンパイル時定数の改善 (Improve compile-time constants)**
+
+* KEEP プロポーザル: [improve-compile-time-constants.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md)
+* YouTrack イシュー: [KT-22505](https://youtrack.jetbrains.com/issue/KT-22505)
+* 導入バージョン: 2.4.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**バージョンオーバーロード (Version overloading)**
+
+* KEEP プロポーザル: [version-overloading.md](https://github.com/Kotlin/KEEP/blob/version-overloading-proposal/proposals/version-overloading.md)
+* YouTrack イシュー: [KT-86090](https://youtrack.jetbrains.com/issue/KT-86090)
+* 導入バージョン: 2.4.0、安定版: 2.5.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**コンテキストパラメータ: コンテキスト依存宣言のサポート (Context parameters: support for context-dependent declarations)**
+
+* KEEP プロポーザル: [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md)
+* YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
+* 導入バージョン: 2.2.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**プロパティにおけるアノテーション使用箇所ターゲットの改善 (Improvements to annotation use-site targets on properties)**
+
+* KEEP プロポーザル: [Improvements to annotation use-site targets on properties](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md)
+* YouTrack イシュー: [KT-73255](https://youtrack.jetbrains.com/issue/KT-73255)
+* 導入バージョン: 2.2.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**安定版**
+
+</td>
+<td>
+
+**明示的なバッキングフィールド (Explicit backing fields)**
+
+* KEEP プロポーザル: [explicit-backing-fields.md](https://github.com/Kotlin/KEEP/blob/explicit-backing-fields/proposals/explicit-backing-fields.md)
+* YouTrack イシュー: [KT-14663](https://youtrack.jetbrains.com/issue/KT-14663)
+* 導入バージョン: 2.3.0、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**Uuid**
+
+* KEEP プロポーザル: [uuid.md](https://github.com/Kotlin/KEEP/blob/uuid/proposals/stdlib/uuid.md)
+* YouTrack イシュー: [KT-31880](https://youtrack.jetbrains.com/issue/KT-31880)
+* 導入バージョン: 2.0.20、安定版: 2.4.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td width="200">
+
+**安定版**
+
+</td>
+<td>
+
+**データフロー解析に基づく網羅性チェック (Data flow-based exhaustiveness checking)**
+
+* KEEP プロポーザル: [dfa-exhaustiveness.md](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0442-dfa-exhaustiveness.md)
+* YouTrack イシュー: [KT-8781](https://youtrack.jetbrains.com/issue/KT-8781)
+* 導入バージョン: 2.2.20、安定版: 2.3.0
+
+</td>
+</tr>
+
+<tr filter="stable">
+<td>
+
+**安定版**
+
+</td>
+<td>
+
+**ネストされた（非キャプチャ）型エイリアス (Nested (non-capturing) type aliases)**
+
+* KEEP プロポーザル: [Nested (non-capturing) type aliases](https://github.com/Kotlin/KEEP/blob/master/proposals/nested-typealias.md)
 * YouTrack イシュー: [KT-45285](https://youtrack.jetbrains.com/issue/KT-45285)
-* 利用可能バージョン: 2.2.0, 2.3.0 以降で安定
+* 導入バージョン: 2.2.0、安定版: 2.3.0
 
 </td>
 </tr>
@@ -977,9 +1134,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 **kotlin.time.Instant**
 
-* KEEP 提案: [Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
+* KEEP プロポーザル: [Instant and Clock](https://github.com/Kotlin/KEEP/blob/master/proposals/stdlib/instant.md)
 * YouTrack イシュー: [KT-80778](https://youtrack.jetbrains.com/issue/KT-80778)
-* 利用可能バージョン: 2.1.0, 2.3.0 以降で安定
+* 導入バージョン: 2.1.0、安定版: 2.3.0
 
 </td>
 </tr>
@@ -992,11 +1149,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**引数付き when におけるガード条件 (Guard conditions in when-with-subject)**
+**主語付き when におけるガード条件 (Guard conditions in when-with-subject)**
 
-* KEEP 提案: [guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
+* KEEP プロポーザル: [guards.md](https://github.com/Kotlin/KEEP/blob/guards/proposals/guards.md)
 * YouTrack イシュー: [KT-13626](https://youtrack.jetbrains.com/issue/KT-13626)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -1009,11 +1166,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**マルチダラー補間: 文字列リテラル内での `$` の扱いの改善**
+**マルチダラー補間: 文字列リテラルにおける `$` の処理の改善 (Multidollar interpolation: improved handling of `$` in string literals)**
 
-* KEEP 提案: [dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
+* KEEP プロポーザル: [dollar-escape.md](https://github.com/Kotlin/KEEP/blob/master/proposals/dollar-escape.md)
 * YouTrack イシュー: [KT-2425](https://youtrack.jetbrains.com/issue/KT-2425)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -1026,11 +1183,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**非ローカルな `break` および `continue`**
+**非ローカルな `break` および `continue` (Non-local `break` and `continue`)**
 
-* KEEP 提案: [break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
+* KEEP プロポーザル: [break-continue-in-inline-lambdas.md](https://github.com/Kotlin/KEEP/blob/master/proposals/break-continue-in-inline-lambdas.md)
 * YouTrack イシュー: [KT-1436](https://youtrack.jetbrains.com/issue/KT-1436)
-* 利用可能バージョン: 2.2.0
+* 導入バージョン: 2.2.0
 
 </td>
 </tr>
@@ -1043,11 +1200,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**`@SubclassOptInRequired` の安定化**
+**`@SubclassOptInRequired` の安定化 (Stabilized `@SubclassOptInRequired`)**
 
-* KEEP 提案: [subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
+* KEEP プロポーザル: [subclass-opt-in-required.md](https://github.com/Kotlin/KEEP/blob/master/proposals/subclass-opt-in-required.md)
 * YouTrack イシュー: [KT-54617](https://youtrack.jetbrains.com/issue/KT-54617)
-* 利用可能バージョン: 2.1.0
+* 導入バージョン: 2.1.0
 
 </td>
 </tr>
@@ -1060,11 +1217,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**`Enum.entries`: `Enum.values()` に代わる高パフォーマンスな代替手段**
+**`Enum.entries`: `Enum.values()` の高パフォーマンスな代替 (`Enum.entries`: performant replacement of the `Enum.values()`)**
 
-* KEEP 提案: [enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
+* KEEP プロポーザル: [enum-entries.md](https://github.com/Kotlin/KEEP/blob/master/proposals/enum-entries.md)
 * YouTrack イシュー: [KT-48872](https://youtrack.jetbrains.com/issue/KT-48872)
-* 利用可能バージョン: 2.0.0
+* 導入バージョン: 2.0.0
 
 </td>
 </tr>
@@ -1079,9 +1236,9 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 
 **データオブジェクト (Data objects)**
 
-* KEEP 提案: [data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
+* KEEP プロポーザル: [data-objects.md](https://github.com/Kotlin/KEEP/blob/master/proposals/data-objects.md)
 * YouTrack イシュー: [KT-4107](https://youtrack.jetbrains.com/issue/KT-4107)
-* 利用可能バージョン: 1.9.0
+* 導入バージョン: 1.9.0
 
 </td>
 </tr>
@@ -1094,11 +1251,11 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**RangeUntil 演算子 `..<`**
+**RangeUntil 演算子 `..<` (RangeUntil operator `..<`)**
 
-* KEEP 提案: [open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
+* KEEP プロポーザル: [open-ended-ranges.md](https://github.com/kotlin/KEEP/blob/open-ended-ranges/proposals/open-ended-ranges.md)
 * YouTrack イシュー: [KT-15613](https://youtrack.jetbrains.com/issue/KT-15613)
-* 利用可能バージョン: 1.7.20
+* 導入バージョン: 1.7.20
 
 </td>
 </tr>
@@ -1111,34 +1268,60 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 </td>
 <td>
 
-**絶対に null にならない型 (Definitely non-nullable types)**
+**厳密に null 非許容な型 (Definitely non-nullable types)**
 
-* KEEP 提案: [definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
+* KEEP プロポーザル: [definitely-non-nullable-types.md](https://github.com/Kotlin/KEEP/blob/master/proposals/definitely-non-nullable-types.md)
 * YouTrack イシュー: [KT-26245](https://youtrack.jetbrains.com/issue/KT-26245)
-* 利用可能バージョン: 1.7.0
+* 導入バージョン: 1.7.0
 
 </td>
 </tr>
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 </table>
 
 </tab>
 
-<tab id="revoked" title="取り消し済み">
+<tab id="revoked" title="撤回済み">
 
-<table>
+<table style="header-column">
+
+<!-- the first td element should have the width="200" attribute -->
+
+<!-- EXPLORATION AND DESIGN BLOCK -->
+
+<!-- END OF EXPLORATION AND DESIGN BLOCK -->
+
+<!-- KEEP DISCUSSION BLOCK -->
+
+<!-- END OF KEEP DISCUSSION BLOCK -->
+
+<!-- IN PREVIEW BLOCK -->
+
+<!-- END OF IN PREVIEW BLOCK -->
+
+<!-- STABLE BLOCK -->
+
+<!-- END OF STABLE BLOCK -->
+
+<!-- REVOKED BLOCK -->
+
 <tr filter="revoked">
 <td width="200">
 
-**取り消し済み**
+**撤回済み**
 
 </td>
 <td>
 
 **コンテキストレシーバー (Context receivers)**
 
-* KEEP 提案: [context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
+* KEEP プロポーザル: [context-receivers.md](https://github.com/Kotlin/KEEP/blob/master/proposals/context-receivers.md)
 * YouTrack イシュー: [KT-10468](https://youtrack.jetbrains.com/issue/KT-10468)
-* [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) に置き換えられました
+* [context-parameters.md](https://github.com/Kotlin/KEEP/blob/context-parameters/proposals/context-parameters.md) に置き換え
 
 </td>
 </tr>
@@ -1146,18 +1329,19 @@ JetBrains は、実用的な設計に基づいた [Kotlin 言語進化の原則]
 <tr filter="revoked">
 <td>
 
-**取り消し済み**
+**撤回済み**
 
 </td>
 <td>
 
-**Java シンセティックプロパティへの参照**
+**Java 合成プロパティへの参照 (Java synthetic property references)**
 
-* KEEP 提案: [references-to-java-synthetic-properties.md](https://github.com/Kotlin/KEEP/blob/master/proposals/references-to-java-synthetic-properties.md)
+* KEEP プロポーザル: [references-to-java-synthetic-properties.md](https://github.com/Kotlin/KEEP/blob/master/proposals/references-to-java-synthetic-properties.md)
 * YouTrack イシュー: [KT-8575](https://youtrack.jetbrains.com/issue/KT-8575)
 
 </td>
 </tr>
+
 </table>
 
 </tab>

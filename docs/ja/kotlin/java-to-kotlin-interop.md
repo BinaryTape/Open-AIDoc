@@ -1,19 +1,19 @@
-[//]: # (title: JavaからKotlinを呼び出す)
+[//]: # (title: Java から Kotlin を呼び出す)
 
-KotlinのコードはJavaから簡単に呼び出すことができます。
-例えば、Kotlinクラスのインスタンスは、Javaのメソッド内でシームレスに作成して操作できます。
-ただし、KotlinのコードをJavaに統合する際には、JavaとKotlinの間の特定の相違点に注意する必要があります。
-このページでは、KotlinコードとJavaクライアントとの相互運用性（interop）を調整する方法について説明します。
+Kotlin コードは Java から簡単に呼び出すことができます。
+例えば、Java のメソッド内で Kotlin クラスのインスタンスをシームレスに作成し、操作することができます。
+ただし、Kotlin コードを Java に統合する際には、Java と Kotlin の間にあるいくつかの相違点に注意する必要があります。
+このページでは、Kotlin コードとその Java クライアントとの相互運用性を調整する方法について説明します。
 
-## プロパティ (Properties) {id="properties"}
+## プロパティ {id="properties"}
 
-Kotlinのプロパティは、以下のJava要素にコンパイルされます：
+Kotlin のプロパティは、以下の Java 要素へとコンパイルされます：
 
- * `get` プレフィックスを付けて算出された名前を持つゲッターメソッド。
- * `set` プレフィックスを付けて算出された名前を持つセッターメソッド（`var` プロパティの場合のみ）。
- * プロパティ名と同じ名前を持つ非公開（private）フィールド（バッキングフィールドを持つプロパティの場合のみ）。
+ * `get` プレフィックスを先頭に付加して算出された名前を持つゲッターメソッド。
+ * `set` プレフィックスを先頭に付加して算出された名前を持つセッターメソッド（`var` プロパティのみ）。
+ * プロパティ名と同じ名前を持つ private フィールド（バッキングフィールドを持つプロパティのみ）。
 
-例えば、`var firstName: String` は、以下のJava宣言にコンパイルされます：
+例えば、`var firstName: String` は以下の Java 宣言へとコンパイルされます：
 
 ```java
 private String firstName;
@@ -27,13 +27,13 @@ public void setFirstName(String firstName) {
 }
 ```
 
-プロパティ名が `is` で始まる場合、別の名前マッピング規則が使用されます。ゲッターの名前はプロパティ名と同じになり、セッターの名前は `is` を `set` に置き換えたものになります。
-例えば、プロパティ `isOpen` の場合、ゲッターは `isOpen()` と呼ばれ、セッターは `setOpen()` と呼ばれます。
-この規則は、`Boolean` だけでなく、あらゆる型のプロパティに適用されます。
+プロパティの名前が `is` で始まる場合、異なる名前マッピングルールが使用されます。ゲッターの名前はプロパティ名と同じになり、セッターの名前は `is` を `set` に置き換えることで取得されます。
+例えば、`isOpen` プロパティの場合、ゲッターは `isOpen()`、セッターは `setOpen()` と呼ばれます。
+このルールは、`Boolean` だけでなく、あらゆる型のプロパティに適用されます。
 
-## パッケージレベルの関数 (Package-level functions) {id="package-level-functions"}
+## パッケージレベルの関数 {id="package-level-functions"}
 
-パッケージ `org.example` 内のファイル `app.kt` で宣言されたすべての関数とプロパティ（拡張関数を含む）は、`org.example.AppKt` という名前のJavaクラスの静的メソッドにコンパイルされます。
+`org.example` パッケージ内のファイル `app.kt` で宣言されたすべての関数とプロパティ（拡張関数を含む）は、`org.example.AppKt` という名前の Java クラスの static メソッドへとコンパイルされます。
 
 ```kotlin
 // app.kt
@@ -51,7 +51,7 @@ new org.example.Util();
 org.example.AppKt.getTime();
 ```
 
-生成されるJavaクラスにカスタム名を指定するには、`@JvmName` アノテーションを使用します：
+生成される Java クラスにカスタム名を設定するには、`@JvmName` アノテーションを使用します：
 
 ```kotlin
 @file:JvmName("DemoUtils")
@@ -70,9 +70,9 @@ new org.example.Util();
 org.example.DemoUtils.getTime();
 ```
 
-生成されるJavaクラス名が同じ（同じパッケージで同じ名前、または同じ [`@JvmName`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-name/index.html) アノテーションを持つ）複数のファイルが存在することは、通常はエラーになります。
-しかし、コンパイラは、指定された名前を持ち、その名前を持つすべてのファイルからのすべての宣言を含む単一のJavaファサード（facade）クラスを生成できます。
-このようなファサードの生成を有効にするには、該当するすべてのファイルで [`@JvmMultifileClass`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-multifile-class/index.html) アノテーションを使用します。
+生成される Java クラス名が同じ（同じパッケージで同じ名前、または同じ [`@JvmName`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-name/index.html) アノテーションを持つ）複数のファイルが存在する場合、通常はエラーになります。
+しかし、コンパイラはその指定された名前を持ち、その名前を持つすべてのファイルの全宣言を含む単一の Java ファサードクラスを生成することができます。
+そのようなファサードの生成を有効にするには、対象となるすべてのファイルで [`@JvmMultifileClass`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-multifile-class/index.html) アノテーションを使用します。
 
 ```kotlin
 // oldutils.kt
@@ -100,12 +100,12 @@ org.example.Utils.getTime();
 org.example.Utils.getDate();
 ```
 
-## インスタンスフィールド (Instance fields) {id="instance-fields"}
+## インスタンスフィールド {id="instance-fields"}
 
-KotlinのプロパティをJavaのフィールドとして公開する必要がある場合は、[`@JvmField`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-field/index.html) アノテーションを付加します。
-フィールドは、基になるプロパティと同じ可視性を持ちます。以下の条件を満たす場合、プロパティに `@JvmField` を付加できます：
+Kotlin のプロパティを Java のフィールドとして公開する必要がある場合は、[`@JvmField`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-field/index.html) アノテーションを付けます。
+このフィールドは、元のプロパティと同じ可視性（visibility）を持ちます。プロパティが以下の条件を満たす場合に `@JvmField` を付けることができます：
 * バッキングフィールドを持っている
-* privateではない
+* private ではない
 * `open`、`override`、`const` 修飾子を持っていない
 * 委譲プロパティ（delegated property）ではない
 
@@ -124,20 +124,20 @@ class JavaClient {
 }
 ```
 
-[遅延初期化](properties.md#late-initialized-properties-and-variables)（Late-Initialized）プロパティもフィールドとして公開されます。
+[遅延初期化](properties.md#late-initialized-properties-and-variables)（late-initialized）プロパティもフィールドとして公開されます。
 フィールドの可視性は、`lateinit` プロパティのセッターの可視性と同じになります。
 
-## 静的フィールド (Static fields) {id="static-fields"}
+## 静的フィールド {id="static-fields"}
 
-名前付きオブジェクト（named object）またはコンパニオンオブジェクト（companion object）で宣言されたKotlinのプロパティは、その名前付きオブジェクト内、またはコンパニオンオブジェクトを含むクラス内に静的なバッキングフィールドを持ちます。
+名前付きオブジェクト（named object）またはコンパニオンオブジェクト（companion object）で宣言された Kotlin プロパティは、その名前付きオブジェクト内、またはコンパニオンオブジェクトを含むクラス内のいずれかに静的（static）バッキングフィールドを持ちます。
 
-通常、これらのフィールドはprivateですが、以下のいずれかの方法で公開できます：
+通常、これらのフィールドは private ですが、以下のいずれかの方法で公開できます：
 
  - [`@JvmField`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-field/index.html) アノテーション
  - `lateinit` 修飾子
  - `const` 修飾子
  
-このようなプロパティに `@JvmField` を付加すると、プロパティ自体と同じ可視性を持つ静的フィールドになります。
+このようなプロパティに `@JvmField` を付けると、プロパティ自体と同じ可視性を持つ static フィールドになります。
 
 ```kotlin
 class Key(val value: Int) {
@@ -151,10 +151,10 @@ class Key(val value: Int) {
 ```java
 // Java
 Key.COMPARATOR.compare(key1, key2);
-// Keyクラス内の public static final フィールド
+// Key クラスの public static final フィールド
 ```
 
-オブジェクトまたはコンパニオンオブジェクト内の [遅延初期化](properties.md#late-initialized-properties-and-variables) プロパティは、プロパティのセッターと同じ可視性を持つ静的なバッキングフィールドを持ちます。
+オブジェクトまたはコンパニオンオブジェクト内の[遅延初期化](properties.md#late-initialized-properties-and-variables)プロパティは、プロパティのセッターと同じ可視性を持つ static バッキングフィールドを持ちます。
 
 ```kotlin
 object Singleton {
@@ -165,13 +165,13 @@ object Singleton {
 ```java
 // Java
 Singleton.provider = new Provider();
-// Singletonクラス内の public static non-final フィールド
+// Singleton クラスの public static な non-final フィールド
 ```
 
-`const` として宣言されたプロパティ（クラス内およびトップレベル）は、Javaでは静的フィールドに変換されます：
+（クラス内およびトップレベルで）`const` として宣言されたプロパティは、Java では static フィールドに変換されます：
 
 ```kotlin
-// file example.kt
+// ファイル example.kt
 
 object Obj {
     const val CONST = 1
@@ -186,7 +186,7 @@ class C {
 const val MAX = 239
 ```
 
-Javaの場合：
+Java では次のようになります：
 
 ```java
 int constant = Obj.CONST;
@@ -194,12 +194,12 @@ int max = ExampleKt.MAX;
 int version = C.VERSION;
 ```
 
-## 静的メソッド (Static methods) {id="static-methods"}
+## 静的メソッド {id="static-methods"}
 
-前述のように、Kotlinはパッケージレベルの関数を静的メソッドとして表現します。
-また、名前付きオブジェクトまたはコンパニオンオブジェクトで定義された関数を [`@JvmStatic`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/) としてアノテートすると、その関数に対して静的メソッドを生成できます。
+Kotlin はパッケージレベルの関数を static メソッドとして表現します。
+また、名前付きオブジェクトまたはコンパニオンオブジェクトで定義された関数に [`@JvmStatic`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-static/) アノテーションを付けることで、それらの関数に対しても static メソッドを生成できます。
 
-コンパニオンオブジェクト内の関数に `@JvmStatic` を使用すると、コンパイラはオブジェクトを囲むクラスの静的メソッドと、コンパニオンオブジェクト自体のインスタンスメソッドの両方を生成します。
+コンパニオンオブジェクト内の関数に `@JvmStatic` を使用すると、コンパイラはそれを囲むクラス内の static メソッドと、コンパニオンオブジェクト自体のインスタンスメソッドの両方を生成します：
 
 ```kotlin
 // Kotlin
@@ -211,17 +211,17 @@ class C {
 }
 ```
 
-Javaでは、囲んでいるクラスとコンパニオンオブジェクトの両方で `callStatic()` を呼び出すことができますが、`callNonStatic()` はコンパニオンオブジェクト経由でのみ利用可能です。
+Java では、囲んでいるクラスとコンパニオンオブジェクトの両方で `callStatic()` を呼び出すことができますが、`callNonStatic()` はコンパニオンオブジェクト経由でのみ利用可能です：
 
 ```java
 // Java
 C.callStatic();              // 成功
-C.callNonStatic();           // エラー: 静的メソッドではありません
-C.Companion.callStatic();    // インスタンスメソッドは残る
+C.callNonStatic();           // エラー: static メソッドではありません
+C.Companion.callStatic();    // インスタンスメソッドも残っている
 C.Companion.callNonStatic(); // 成功
 ```
 
-名前付きオブジェクト（シングルトン）の場合、`@JvmStatic` はその関数をオブジェクトのクラスの静的メソッドに変換しますが、個別のインスタンスメソッドは生成しません。
+名前付きオブジェクト（シングルトン）の場合、`@JvmStatic` は関数をそのオブジェクトのクラスの static メソッドに変換しますが、個別のインスタンスメソッドは生成しません：
 
 ```kotlin
 // Kotlin
@@ -231,17 +231,17 @@ object Obj {
 }
 ```
 
-Javaでは、名前付きオブジェクトで `callStatic()` メソッドを呼び出すことができますが、`callNonStatic()` はシングルトンインスタンス経由でのみ利用可能です。
+Java では、名前付きオブジェクトに対して `callStatic()` メソッドを呼び出すことができますが、`callNonStatic()` はシングルトンインスタンス経由でのみ利用可能です：
 
 ```java
 // Java
 Obj.callStatic();             // 成功
-Obj.callNonStatic();          // エラー: 静的メソッドではありません
-Obj.INSTANCE.callNonStatic(); // 成功。シングルトンインスタンスを経由した呼び出し
+Obj.callNonStatic();          // エラー: static メソッドではありません
+Obj.INSTANCE.callNonStatic(); // 成功、呼び出しはシングルトンインスタンスを経由
 ```
 
-インターフェースのコンパニオンオブジェクト内の関数に `@JvmStatic` を付加することもできます。
-そのような関数は、インターフェース内の静的メソッドにコンパイルされます。
+インターフェースのコンパニオンオブジェクト内の関数にも `@JvmStatic` を付けることができます。
+このような関数は、インターフェース内の static メソッドへとコンパイルされます：
 
 ```kotlin
 interface ChatBot {
@@ -253,28 +253,28 @@ interface ChatBot {
 }
 ```
 
-`@JvmStatic` アノテーションをオブジェクトまたはコンパニオンオブジェクトのプロパティに適用して、そのゲッターおよびセッターメソッドをそのオブジェクトまたはコンパニオンオブジェクトを含むクラスの静的メンバーにすることもできます。
+また、オブジェクトまたはコンパニオンオブジェクトのプロパティに `@JvmStatic` アノテーションを適用して、そのゲッターおよびセッターメソッドをそのオブジェクト内またはコンパニオンオブジェクトを含むクラス内の static メンバーにすることもできます。
 
-## インターフェースのデフォルトメソッド (Default methods in interfaces) {id="default-methods-in-interfaces"}
+## インターフェースのデフォルトメソッド {id="default-methods-in-interfaces"}
 
-JVMをターゲットにする場合、Kotlinは、[別の設定](#compatibility-modes-for-default-methods)がされていない限り、インターフェースで宣言された関数を[デフォルトメソッド](https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html)にコンパイルします。
-これらはインターフェース内の具体的なメソッドであり、Javaクラスは再実装することなく直接継承できます。
+JVM をターゲットにする場合、[特に設定を変更しない限り](#compatibility-modes-for-default-methods)、Kotlin はインターフェースで宣言された関数を [デフォルトメソッド（default method）](https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html) へとコンパイルします。
+これらは、Java クラスが再実装することなく直接継承できるインターフェース内の具体的なメソッドです。
 
-以下は、デフォルトメソッドを持つKotlinインターフェースの例です：
+以下は、デフォルトメソッドを持つ Kotlin インターフェースの例です：
 
 ```kotlin
 interface Robot {
-    fun move() { println("~walking~") }  // Javaインターフェースではデフォルトになります
+    fun move() { println("~walking~") }  // Java インターフェースでは default になる
     fun speak(): Unit
 }
 ```
 
-デフォルトの実装は、インターフェースを実装するJavaクラスで利用可能です。
+デフォルトの実装は、そのインターフェースを実装する Java クラスで利用可能です。
 
 ```java
-//Javaの実装
+// Java での実装
 public class C3PO implements Robot {
-    // Robotからの move() の実装は暗黙的に利用可能
+    // Robot からの move() の実装が暗黙的に利用可能
     @Override
     public void speak() {
         System.out.println("I beg your pardon, sir");
@@ -284,16 +284,16 @@ public class C3PO implements Robot {
 
 ```java
 C3PO c3po = new C3PO();
-c3po.move(); // Robotインターフェースからのデフォルト実装
+c3po.move(); // Robot インターフェースからのデフォルト実装
 c3po.speak();
 ```
 
 インターフェースの実装側でデフォルトメソッドをオーバーライドすることもできます。
 
 ```java
-//Java
+// Java
 public class BB8 implements Robot {
-    //デフォルトメソッドの独自の実装
+    // デフォルトメソッドの独自実装
     @Override
     public void move() {
         System.out.println("~rolling~");
@@ -306,78 +306,78 @@ public class BB8 implements Robot {
 }
 ```
 
-### デフォルトメソッドの互換モード {id="compatibility-modes-for-default-methods"}
+### デフォルトメソッドの互換性モード {id="compatibility-modes-for-default-methods"}
 
-Kotlinは、インターフェース内の関数をJVMのデフォルトメソッドにコンパイルする方法を制御するための3つのモードを提供しています。
-これらのモードは、コンパイラが互換性のためのブリッジ（compatibility bridges）や `DefaultImpls` クラス内の静的メソッドを生成するかどうかを決定します。
+Kotlin には、インターフェース内の関数を JVM のデフォルトメソッドへどのようにコンパイルするかを制御するための 3 つのモードが用意されています。
+これらのモードは、コンパイラが互換性のためのブリッジおよび `DefaultImpls` クラス内の static メソッドを生成するかどうかを決定します。
 
-この動作は `-jvm-default` コンパイラオプションを使用して制御できます。
+この動作は `-jvm-default` コンパイラオプションを使用して制御できます：
 
 > `-jvm-default` コンパイラオプションは、非推奨となった `-Xjvm-default` オプションを置き換えるものです。
 >
 {style="note"}
 
-互換モードの詳細：
+互換性モードの詳細：
 
 #### enable {initial-collapse-state="collapsed" collapsible="true" id="enable"}
 
 デフォルトの動作です。
-インターフェースにデフォルト実装を生成し、互換ブリッジと `DefaultImpls` クラスを含めます。
-このモードは、以前にコンパイルされたKotlinコードとの互換性を維持します。
+インターフェース内にデフォルト実装を生成し、互換性ブリッジと `DefaultImpls` クラスを含めます。
+このモードは、以前にコンパイルされた古い Kotlin コードとの互換性を維持します。
 
 #### no-compatibility {initial-collapse-state="collapsed" collapsible="true" id="no-compatibility"}
 
-インターフェースにデフォルト実装のみを生成します。
-互換ブリッジと `DefaultImpls` クラスをスキップします。
-`DefaultImpls` クラスに依存するコードと相互作用しない新しいコードベースにこのモードを使用してください。
-これは、古いKotlinコードとのバイナリ互換性を壊す可能性があります。
+インターフェース内にデフォルト実装のみを生成します。
+互換性ブリッジおよび `DefaultImpls` クラスはスキップされます。
+`DefaultImpls` クラスに依存するコードと連携しない新しいコードベースには、このモードを使用してください。
+これにより、古い Kotlin コードとのバイナリ互換性が損なわれる可能性があります。
 
-> インターフェースの委譲（interface delegation）が使用されている場合、すべてのインターフェースメソッドが委譲されます。
+> インターフェース委譲（interface delegation）が使用されている場合、すべてのインターフェースメソッドが委譲されます。
 >
 {style="note"}
 
 #### disable {initial-collapse-state="collapsed" collapsible="true" id="disable"}
 
-インターフェースのデフォルト実装を無効にします。
-互換ブリッジと `DefaultImpls` クラスのみが生成されます。
+インターフェース内のデフォルト実装を無効にします。
+互換性ブリッジと `DefaultImpls` クラスのみが生成されます。
 
-## 可視性 (Visibility) {id="visibility"}
+## 可視性 {id="visibility"}
 
-Kotlinは可視性修飾子を以下のようにJavaにマッピングします：
+Kotlin は可視性修飾子を Java に次のようにマップします：
 
-* `private` メンバーは `private` のままです。
-* `private` トップレベル宣言はJavaでは `private` トップレベル宣言になります。クラス内からアクセスされる場合は、パッケージプライベートなアクセサも含まれます。
-* `protected` メンバーは `protected` のままです。
+* `private` メンバーは `private` のままになります。
+* `private` なトップレベル宣言は、Java では `private` なトップレベル宣言になります。クラス内からアクセスされる場合は、パッケージプライベート（package-private）なアクセサも含まれます。
+* `protected` メンバーは `protected` のままになります。
 
-  Javaは同じパッケージ内の他のクラスからのprotectedメンバーへのアクセスを許可しますが、Kotlinは許可しないことに注意してください。
-* `internal` 宣言はJavaでは `public` になります。
+  Java では同じパッケージ内の他のクラスから protected メンバーへのアクセスが許可されていますが、Kotlin では許可されていないことに注意してください。
+* `internal` 宣言は Java では `public` になります。
 
-  Kotlinコンパイラは、バイトコード内で `internal` メンバーの名前をマングリング（mangle）します。これにより、JavaからKotlinクラスを拡張する場合などにモジュールを越えて誤ってオーバーライドされるのを防ぎ、同じシグネチャを持つメンバーのオーバーロードを可能にします。
+  Kotlin コンパイラはバイトコード内で `internal` メンバーの名前を難読化（マングル / mangle）します。これにより、Java から Kotlin クラスを拡張する場合など、モジュール間での偶発的なオーバーライドを防ぎ、同じシグネチャを持つメンバーのオーバーロードを可能にします。
 
-  `internal` クラスのパブリックメンバーの名前はマングリングされず、Javaから呼び出し可能なままであることに注意してください。
-* `public` メンバーは `public` のままです。
+  なお、`internal` クラスの public メンバーの名前はマングルされず、Java から呼び出し可能なままになります。
+* `public` メンバーは `public` のままになります。
 
 ## KClass {id="kclass"}
 
-`KClass` 型のパラメータを持つKotlinメソッドを呼び出す必要がある場合があります。
-`Class` から `KClass` への自動変換はないため、`Class<T>.kotlin` 拡張プロパティに相当するものを呼び出して手動で行う必要があります。
+`KClass` 型のパラメータを持つ Kotlin のメソッドを Java から呼び出す必要がある場合があります。
+`Class` から `KClass` への自動変換はないため、`Class<T>.kotlin` 拡張プロパティと同等の呼び出しを手動で行う必要があります：
 
 ```kotlin
 kotlin.jvm.JvmClassMappingKt.getKotlinClass(MainView.class)
 ```
 
-## @JvmName によるシグネチャ衝突の処理 {id="handling-signature-clashes-with-jvmname"}
+## @JvmName によるシグネチャの衝突の処理 {id="handling-signature-clashes-with-jvmname"}
 
-Kotlinで名前を付けた関数が、バイトコードにおいて異なるJVM名を必要とする場合があります。
-最も顕著な例は、*型消去*（type erasure）によって発生します：
+Kotlin で定義された名前付き関数に対して、バイトコード内で異なる JVM 名が必要になることがあります。
+最も顕著な例は、*型消去*（type erasure）によって発生するケースです：
 
 ```kotlin
 fun List<String>.filterValid(): List<String>
 fun List<Int>.filterValid(): List<Int>
 ```
 
-これら2つの関数は、JVMシグネチャが同じ `filterValid(Ljava/util/List;)Ljava/util/List;` であるため、並べて定義することはできません。
-Kotlinでどうしても同じ名前にしたい場合は、一方（または両方）を [`@JvmName`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-name/index.html) でアノテートし、引数として別の名前を指定します：
+これら 2 つの関数は JVM シグネチャが `filterValid(Ljava/util/List;)Ljava/util/List;` と同一になるため、並べて定義することはできません。
+Kotlin 側でこれらにどうしても同じ名前を付けたい場合、片方（または両方）に [`@JvmName`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-name/index.html) アノテーションを付加し、引数として別の名前を指定することができます：
 
 ```kotlin
 fun List<String>.filterValid(): List<String>
@@ -386,7 +386,7 @@ fun List<String>.filterValid(): List<String>
 fun List<Int>.filterValid(): List<Int>
 ```
 
-Kotlinからは同じ名前 `filterValid` でアクセスできますが、Javaからは `filterValid` と `filterValidInt` になります。
+Kotlin からは同じ `filterValid` という名前でアクセスできますが、Java からは `filterValid` および `filterValidInt` としてアクセスすることになります。
 
 同じトリックは、プロパティ `x` と同時に関数 `getX()` を持たせる必要がある場合にも適用できます：
 
@@ -398,7 +398,7 @@ val x: Int
 fun getX() = 10
 ```
 
-明示的に実装されたゲッターやセッターを持たないプロパティに対して、生成されるアクセサメソッドの名前を変更するには、`@get:JvmName` および `@set:JvmName` を使用できます：
+ゲッターとセッターが明示的に実装されていないプロパティに対して、生成されるアクセサメソッドの名前を変更したい場合は、`@get:JvmName` と `@set:JvmName` を使用できます：
 
 ```kotlin
 @get:JvmName("x")
@@ -406,25 +406,20 @@ fun getX() = 10
 var x: Int = 23
 ```
 
-## オーバーロードの生成 (Overloads generation) {id="overloads-generation"}
+## オーバーロードの生成 {id="overloads-generation"}
 
-通常、デフォルトの引数値を持つKotlin関数を作成すると、Javaからはすべての引数が存在するフルシグネチャとしてのみ見えます。
+通常、デフォルトパラメータ値を持つ Kotlin 関数を記述した場合、Java からはすべてのパラメータが存在する完全なシグネチャとしてのみ認識されます。
 
-省略可能なパラメータ（optional parameters）に対してオーバーロードを生成するには、[`@IntroducedAt`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-introduced-at/) アノテーションまたは [`@JvmOverloads`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-overloads/index.html) アノテーションを使用できます。
+オプショナルなパラメータに対してオーバーロードを生成するには、[`@IntroducedAt`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-introduced-at/) アノテーションまたは [`@JvmOverloads`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-overloads/index.html) アノテーションを使用できます。
 
-公開された API に新しい省略可能なパラメータを追加し、生成されたオーバーロードに各パラメータが導入されたバージョンを反映させたい場合は、`@IntroducedAt` を使用します。
+公開された API に新しいオプショナルパラメータを追加し、各パラメータが導入されたバージョンを生成されたオーバーロードに反映させたい場合は、`@IntroducedAt` を使用します。
 コンパイラはこの情報を使用して、対応する隠されたオーバーロードを自動的に生成します。
 
-これにより、バージョンに基づいたオーバーロードの生成が可能になり、ライブラリの古いバージョンに対してコンパイルされた呼び出し元に対するバイナリ互換性を維持するのに役立ちます。
+これによりバージョンベースのオーバーロード生成が可能となり、ライブラリの古いバージョンに対してコンパイルされた呼び出し元のバイナリ互換性を維持するのに役立ちます。
 
-> `@IntroducedAt` アノテーションは [実験的](components-stability.md#stability-levels-explained) です。オプトインするには、`@OptIn(ExperimentalVersionOverloading::class)` アノテーションを使用してください。
-> 
-{style="warning"}
-
-以下は、`Button()` 関数が複数の API バージョンにわたって複数の省略可能なパラメータを受け取る例です：
+以下は、`Button()` 関数が複数の API バージョンにわたって複数のオプショナルパラメータを受け取る例です：
 
 ```kotlin
-@OptIn(ExperimentalVersionOverloading::class)
 fun Button(
     label: String = "",
     color: Color = DefaultColor,
@@ -437,10 +432,10 @@ fun Button(
 }
 ```
 
-これらのバージョンに基づいて、コンパイラは元の API と、新しい省略可能なパラメータを導入した各 API バージョンに対して隠されたオーバーロードを生成します：
+これらのバージョンに基づいて、コンパイラは元の API と、新しいオプショナルパラメータが導入された各 API バージョンに対応する隠されたオーバーロードを生成します：
 
 ```kotlin
-// 元の API
+// 初期の API
 Button(
     label: String,
     color: Color,
@@ -466,9 +461,9 @@ Button(
 )
 ```
 
-Java の呼び出し元に複数のオーバーロードを公開したい場合は、[`@JvmOverloads`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-overloads/index.html) アノテーションを使用することもできます。
+Java の呼び出し元に対して複数のオーバーロードを公開したい場合は、[`@JvmOverloads`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-overloads/index.html) アノテーションを使用することもできます。
 
-このアノテーションは、コンストラクタ、静的メソッドなどにも機能します。インターフェースで定義されたメソッドを含む抽象メソッドには使用できません。例えば、デフォルトのパラメータ値を持つ `Circle` クラスを考えてみましょう：
+このアノテーションは、コンストラクタや static メソッドなどにも使用できます。ただし、インターフェースで定義されたメソッドを含む抽象メソッドには使用できません。例えば、デフォルトパラメータ値を持つ `Circle` クラスを考えてみましょう：
 
 ```kotlin
 class Circle @JvmOverloads constructor(centerX: Int, centerY: Int, radius: Double = 1.0) {
@@ -476,7 +471,7 @@ class Circle @JvmOverloads constructor(centerX: Int, centerY: Int, radius: Doubl
 }
 ```
 
-デフォルト値を持つ各パラメータに対して、このパラメータと、パラメータリスト内のその右側にあるすべてのパラメータを削除した追加のオーバーロードが 1 つ生成されます。この例では、以下が生成されます：
+デフォルト値を持つすべてのパラメータに対して、そのパラメータおよびパラメータリスト内でそれより右側にあるすべてのパラメータを削除した追加のオーバーロードが 1 つ生成されます。この例では、以下が生成されます：
 
 ```java
 // コンストラクタ:
@@ -489,16 +484,16 @@ void draw(String label, int lineWidth) { }
 void draw(String label) { }
 ```
 
-`@IntroducedAt` と `@JvmOverloads` の両方のアノテーションがオーバーロードを生成するため、これらを併用すると競合するオーバーロードが作成される可能性があります。
+`@IntroducedAt` と `@JvmOverloads` アノテーションはどちらもオーバーロードを生成するため、これらを併用するとオーバーロードの競合が発生する可能性があります。
 両方のアノテーションを使用した場合、コンパイラは警告を出力します。警告を抑制した場合、コンパイラは `@IntroducedAt` アノテーションから生成されたオーバーロードを優先します。
 
-[セカンダリコンストラクタ](classes.md#secondary-constructors)で説明されているように、クラスのすべてのコンストラクタパラメータにデフォルト値がある場合、そのクラスに対して引数なしのパブリックコンストラクタが生成されます。これは、`@JvmOverloads` アノテーションが指定されていない場合でも機能します。
+なお、[セカンダリコンストラクタ](classes.md#secondary-constructors)で説明されているように、クラスのすべてのコンストラクタパラメータにデフォルト値がある場合、引数のない public なコンストラクタが生成されます。これは `@JvmOverloads` アノテーションが指定されていない場合でも機能します。
 
-## 検査例外 (Checked exceptions) {id="checked-exceptions"}
+## 検査例外 {id="checked-exceptions"}
 
-Kotlinには検査例外がありません。
-そのため、通常、Kotlin関数のJavaシグネチャはスローされる例外を宣言しません。
-したがって、次のようなKotlinの関数があるとします：
+Kotlin には検査例外（checked exception）がありません。
+そのため、通常 Kotlin 関数の Java シグネチャには、スローされる例外が宣言されません。
+したがって、Kotlin に次のような関数があるとします：
 
 ```kotlin
 // example.kt
@@ -510,20 +505,20 @@ fun writeToFile() {
 }
 ```
 
-これをJavaから呼び出して例外をキャッチしようとすると：
+これを Java から呼び出して例外をキャッチしたいとします：
 
 ```java
 // Java
 try {
     demo.Example.writeToFile();
 } catch (IOException e) { 
-    // エラー: writeToFile() は throws リストに IOException を宣言していません
+    // エラー: writeToFile() は throws リストで IOException を宣言していません
     // ...
 }
 ```
 
-`writeToFile()` が `IOException` を宣言していないため、Javaコンパイラからエラーメッセージが表示されます。
-この問題を回避するには、Kotlinで [`@Throws`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throws/index.html) アノテーションを使用します：
+`writeToFile()` が `IOException` を宣言していないため、Java コンパイラからエラーメッセージが出力されます。
+この問題を回避するには、Kotlin 側で [`@Throws`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-throws/index.html) アノテーションを使用します：
 
 ```kotlin
 @Throws(IOException::class)
@@ -533,15 +528,15 @@ fun writeToFile() {
 }
 ```
 
-## Null安全性 (Null-safety) {id="null-safety"}
+## Null 安全性 {id="null-safety"}
 
-JavaからKotlin関数を呼び出す際、非Null（non-nullable）パラメータとして `null` を渡すことを防ぐものはありません。
-そのため、Kotlinは非Nullを期待するすべてのパブリック関数に対してランタイムチェックを生成します。
-これにより、Javaコードで即座に `NullPointerException` が発生するようになります。
+Java から Kotlin の関数を呼び出す際、null 非許容（non-nullable）パラメータとして `null` を渡すことを防ぐものは何もありません。
+そのため、Kotlin は null 非許容を期待するすべての public 関数に対して実行時チェックを生成します。
+これにより、Java コード側で直ちに `NullPointerException` が発生するようになります。
 
-## ジェネリクスの変異 (Variant generics) {id="variant-generics"}
+## 変異ジェネリクス {id="variant-generics"}
 
-Kotlinクラスが[宣言区変異](generics.md#declaration-site-variance)（declaration-site variance）を使用している場合、それらがJavaコードからどのように見えるかについて2つのオプションがあります。例えば、次のクラスとそれを使用する2つの関数があるとします：
+Kotlin クラスが[宣言側バリアンス（declaration-site variance）](generics.md#declaration-site-variance)を利用している場合、Java コードからその使用がどのように見えるかについては 2 つの選択肢があります。例えば、以下のクラスとそれを使用する 2 つの関数があるとします：
 
 ```kotlin
 class Box<out T>(val value: T)
@@ -553,23 +548,23 @@ fun boxDerived(value: Derived): Box<Derived> = Box(value)
 fun unboxBase(box: Box<Base>): Base = box.value
 ```
 
-これらの関数をJavaに翻訳する素直な方法は次のようになります：
+これらの関数を Java にそのまま素朴に変換すると、次のようになります：
 
 ```java
 Box<Derived> boxDerived(Derived value) { ... }
 Base unboxBase(Box<Base> box) { ... }
 ```
 
-問題は、Kotlinでは `unboxBase(boxDerived(Derived()))` と書けますが、Javaではクラス `Box` がそのパラメータ `T` に対して *不変*（invariant）であり、したがって `Box<Derived>` は `Box<Base>` のサブタイプではないため、それが不可能であることです。
-これをJavaで動作させるには、`unboxBase` を次のように定義する必要があります：
+問題は、Kotlin では `unboxBase(boxDerived(Derived()))` と記述できますが、Java では `Box` クラスがパラメータ `T` に対して*不変*（invariant）であり、したがって `Box<Derived>` は `Box<Base>` のサブタイプではないため、これが不可能になるという点です。
+Java でこれを機能させるには、`unboxBase` を次のように定義する必要があります：
 
 ```java
 Base unboxBase(Box<? extends Base> box) { ... }  
 ```
 
-この宣言は、Javaの *ワイルドカード型*（wildcards types: `? extends Base`）を使用して、使用区変異を通じて宣言区変異をエミュレートしています。
+この宣言は、Java の*ワイルドカード型*（`? extends Base`）を使用して、使用側バリアンス（use-site variance）を通じて宣言側バリアンスを模倣しています（Java にはそれしかないためです）。
 
-Kotlin APIをJavaで動作させるために、共変（covariant）に定義された `Box`（または反変（contravariant）に定義された `Foo`）が *パラメータとして* 現れるとき、コンパイラは `Box<Super>` を `Box<? extends Super>`（または `Foo<? super Bar>`）として生成します。戻り値の場合はワイルドカードは生成されません。そうしないとJavaクライアントがそれらを処理しなければならなくなるためです（そしてそれは一般的なJavaのコーディングスタイルに反します）。したがって、この例の関数は実際には次のように翻訳されます：
+Kotlin API を Java で機能させるために、コンパイラは共変（covariant）として定義された `Box` が*パラメータとして*現れる場合、`Box<Super>` を `Box<? extends Super>` として生成します（反変（contravariant）として定義された `Foo` の場合は `Foo<? super Bar>`）。戻り値の場合は、ワイルドカードが生成されません。そうしないと Java クライアントがそれを処理しなければならなくなるためです（これは一般的な Java のコーディングスタイルにも反します）。したがって、この例の関数は実際には次のように変換されます：
 
 ```java
 
@@ -580,62 +575,62 @@ Box<Derived> boxDerived(Derived value) { ... }
 Base unboxBase(Box<? extends Base> box) { ... }
 ```
 
-> 引数の型が final である場合、通常ワイルドカードを生成する意味がないため、`Box<String>` はどの位置にあっても常に `Box<String>` になります。
+> 引数の型が final である場合、通常ワイルドカードを生成する意味がないため、どの位置にあっても `Box<String>` は常に `Box<String>` となります。
 >
 {style="note"}
 
-デフォルトでワイルドカードが生成されない場所にワイルドカードが必要な場合は、`@JvmWildcard` アノテーションを使用します：
+デフォルトでは生成されない場所でワイルドカードが必要な場合は、`@JvmWildcard` アノテーションを使用します：
 
 ```kotlin
 fun boxDerived(value: Derived): Box<@JvmWildcard Derived> = Box(value)
-// 次のように翻訳されます
+// 以下のように変換されます
 // Box<? extends Derived> boxDerived(Derived value) { ... }
 ```
 
-逆に、ワイルドカードが生成される場所でワイルドカードが不要な場合は、`@JvmSuppressWildcards` を使用します：
+逆に、ワイルドカードが生成される場所でそれを必要としない場合は、`@JvmSuppressWildcards` を使用します：
 
 ```kotlin
 fun unboxBase(box: Box<@JvmSuppressWildcards Base>): Base = box.value
-// 次のように翻訳されます
+// 以下のように変換されます
 // Base unboxBase(Box<Base> box) { ... }
 ```
 
->`@JvmSuppressWildcards` は個別の型引数だけでなく、関数やクラスなどの宣言全体に使用でき、その中のすべてのワイルドカードを抑制できます。
+>`@JvmSuppressWildcards` は、個々の型引数だけでなく、関数やクラスなどの宣言全体に対しても使用でき、その内部のすべてのワイルドカードを抑制できます。
 >
 {style="note"}
 
-### Nothing型の翻訳 {id="translation-of-type-nothing"}
+### Nothing 型の変換 {id="translation-of-type-nothing"}
  
-[`Nothing`](exceptions.md#the-nothing-type) 型は、Javaに自然な対応物がないため特殊です。実際、`java.lang.Void` を含むすべてのJavaの参照型は値として `null` を受け入れますが、`Nothing` はそれさえ受け入れません。したがって、この型をJavaの世界で正確に表現することはできません。これが、Kotlinが `Nothing` 型の引数が使用される場所に raw 型を生成する理由です：
+[`Nothing`](exceptions.md#the-nothing-type) 型は Java に自然に対応するものがないため、特別な型です。実際、`java.lang.Void` を含むすべての Java の参照型は値として `null` を受け入れますが、`Nothing` はそれすら受け入れません。そのため、この型を Java の世界で正確に表現することはできません。このため、Kotlin は `Nothing` 型の引数が使用されている場所に raw 型（raw type）を生成します：
 
 ```kotlin
 fun emptyList(): List<Nothing> = listOf()
-// 次のように翻訳されます
+// 以下のように変換されます
 // List emptyList() { ... }
 ```
 
-## インライン値クラス (Inline value classes) {id="inline-value-classes"}
+## インライン値クラス {id="inline-value-classes"}
 
 <primary-label ref="experimental-general"/>
 
-JavaコードをKotlinの[インライン値クラス](inline-classes.md)（inline value classes）とスムーズに連携させたい場合は、[`@JvmExposeBoxed`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-expose-boxed/) アノテーションまたは `-Xjvm-expose-boxed` コンパイラオプションを使用できます。これらのアプローチにより、KotlinはJavaとの相互運用のために必要なボックス化された表現（boxed representations）を生成します。
+Java コードを Kotlin の[インライン値クラス（inline value class）](inline-classes.md)とスムーズに連携させたい場合は、[`@JvmExposeBoxed`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.jvm/-jvm-expose-boxed/) アノテーションまたは `-Xjvm-expose-boxed` コンパイラオプションを使用できます。これらのアプローチにより、Kotlin は Java との相互運用に必要なボクシングされた表現（boxed representation）を確実に生成します。
 
-デフォルトでは、Kotlinはインライン値クラスを、Javaからはアクセスできないことが多い **ボックス化されていない表現**（unboxed representations）を使用するようにコンパイルします。
-例えば、Javaから `MyInt` クラスのコンストラクタを呼び出すことはできません：
+デフォルトでは、Kotlin はインライン値クラスを**アンボックス化された表現**（unboxed representation）を使用するようにコンパイルするため、Java からアクセスできないことがよくあります。
+例えば、Java から `MyInt` クラスのコンストラクタを呼び出すことはできません：
 
 ```kotlin
 @JvmInline
 value class MyInt(val value: Int)
 ```
 
-そのため、次のJavaコードは失敗します：
+そのため、以下の Java コードは失敗します：
 
 ```java
 MyInt input = new MyInt(5);
 ```
 
-`@JvmExposeBoxed` アノテーションを使用すると、KotlinはJavaから直接呼び出すことができるパブリックコンストラクタを生成します。
-このアノテーションを以下のレベルで適用して、Javaに公開するものをきめ細かく制御できます：
+`@JvmExposeBoxed` アノテーションを使用すると、Kotlin は Java から直接呼び出すことができる public コンストラクタを生成します。
+Java に公開する内容をきめ細かく制御するために、このアノテーションは以下のレベルで適用できます：
 
 * クラス
 * コンストラクタ
@@ -655,33 +650,33 @@ value class MyInt(val value: Int)
 fun MyInt.timesTwoBoxed(): MyInt = MyInt(this.value * 2)
 ```
 
-これらのアノテーションにより、Kotlinは `MyInt` クラスに対してJavaからアクセス可能なコンストラクタを生成し、**さらに**値クラスのボックス化された形式を使用する拡張関数のバリアントも生成します。これにより、次のJavaコードが正常に実行されます：
+これらのアノテーションを付加することで、Kotlin は `MyInt` クラス用の Java からアクセス可能なコンストラクタ**および**値クラスのボクシングされた形式を使用する拡張関数のバリアントを生成します。そのため、以下の Java コードが正常に実行されます：
 
 ```java
 MyInt input = new MyInt(5);
 MyInt output = ExampleKt.timesTwoBoxed(input);
 ```
 
-この動作をモジュール内のすべてのインライン値クラスおよびそれらを使用する関数に適用するには、`-Xjvm-expose-boxed` オプションを使用してコンパイルします。
-このオプションを使用してコンパイルすることは、モジュール内のすべての宣言に `@JvmExposeBoxed` アノテーションが付いているのと同じ効果があります。
+モジュール内のすべてのインライン値クラスおよびそれらを使用する関数にこの動作を適用するには、`-Xjvm-expose-boxed` オプションを付けてコンパイルします。
+このオプションを付けてコンパイルすると、モジュール内のすべての宣言に `@JvmExposeBoxed` アノテーションが付けられているのと同じ効果が得られます。
 
 ### 継承された関数 {id="inherited-functions"}
 
-`@JvmExposeBoxed` アノテーションは、継承された関数に対して自動的にボックス化された表現を生成しません。
+`@JvmExposeBoxed` アノテーションは、継承された関数に対してボクシングされた表現を自動的には生成しません。
  
-継承された関数に対して必要な表現を生成するには、実装クラスまたは拡張クラスでその関数をオーバーライドしてください：
+継承された関数に必要な表現を生成するには、それを実装または継承するクラスでオーバーライドします：
  
 ```kotlin
 interface IdTransformer {
     fun transformId(rawId: UInt): UInt = rawId
 }
 
-// transformId() 関数に対してボックス化された表現を生成しません
+// transformId() 関数用のボクシングされた表現は生成されない
 @OptIn(ExperimentalStdlibApi::class)
 @JvmExposeBoxed
 class LightweightTransformer : IdTransformer
 
-// transformId() 関数に対してボックス化された表現を生成します
+// transformId() 関数用のボクシングされた表現が生成される
 @OptIn(ExperimentalStdlibApi::class)
 @JvmExposeBoxed
 class DefaultTransformer : IdTransformer {
@@ -689,4 +684,4 @@ class DefaultTransformer : IdTransformer {
 }
 ```
 
-Kotlinでの継承の仕組みや、`super` キーワードを使用してスーパークラスの実装を呼び出す方法については、[継承](inheritance.md#calling-the-superclass-implementation)を参照してください。
+Kotlin における継承の仕組みや、`super` キーワードを使用したスーパークラスの実装の呼び出し方法の詳細については、[継承](inheritance.md#calling-the-superclass-implementation)を参照してください。

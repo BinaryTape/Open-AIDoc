@@ -1,19 +1,19 @@
 [//]: # (title: モデル検査)
-[//]: # (description: Lincheckにおけるモデル検査の仕組みとその制限事項について学びます。)
+[//]: # (description: Lincheck におけるモデル検査の仕組みとその制限事項について学びます。)
 
-モデル検査（Model checking）戦略を使用してコードをテストするため、Lincheckは共有メモリアクセス（`read` および `write`）の箇所や、ロックの取得・解放、`park`/`unpark`、`wait`/`notify` などの同期ポイントに明示的なスレッド切り替え命令を挿入します。このアプローチにより、Lincheckはプログラムの実行スケジュールを制御しながら探索し、誤った結果につながるスケジュールを発見できます。
+モデル検査（Model checking）戦略を使用してコードをテストするため、Lincheck は共有メモリアクセス（`read` および `write`）のポイントや、ロックの取得・解放、`park`/`unpark`、`wait`/`notify` などの同期ポイントに明示的なスレッド切り替え命令を挿入します。このアプローチにより、Lincheck はプログラムの実行スケジュールを制御しながら探索し、誤った結果につながるスケジュールを見つけ出すことができます。
 
-モデル検査を使用して並行コードをテストする際、Lincheckは実行スケジュールの探索が以下の要件を満たすようにします。
-* [決定論的（Deterministic）であること](#deterministic-exploration)：入力データが変更されていない場合、モデル検査テストの各呼び出しは同じ結果を返します。
-* [有界（Bounded）であること](#bounded-exploration)：各テストは限られた数の実行スケジュールのみを探索します。可能な実行スケジュールの数はプログラムの規模に応じて指数関数的に増加するため、常にすべてを探索するとテスト時間が大幅に増加します。この上限は、[`invocationsPerScenario`](lincheck-testing-strategies-options.md#scenario-generation) の値を変更することで調整できます。
+モデル検査を使用して並行コードをテストする際、Lincheck は実行スケジュールの探索が以下の特性を持つことを保証します：
+* [決定論的であること](#deterministic-exploration)（Deterministic）。入力データが変更されていない場合、モデル検査テストの各呼び出しは同じ結果を返します。
+* [有界であること](#bounded-exploration)（Bounded）。各テストは限られた数の実行スケジュールのみを探索します。可能な実行スケジュールの数はプログラムの規模に応じて指数関数的に増加するため、常にすべてを探索するとテスト時間が大幅に増加してしまいます。この制限は、[`invocationsPerScenario`](lincheck-testing-strategies-options.md#scenario-generation) の値を変更することで調整できます。
 
-ストレステストと比較して、モデル検査ではLincheckが実行トレースを収集できるため、失敗したテストに対するバグの再現が保証されます。より詳細な比較については、[テスト戦略](lincheck-testing-strategies.md) の記事にある表を参照してください。
+ストレステストと比較して、モデル検査では Lincheck が実行トレースを収集できるため、失敗したテストのバグ再現性が保証されます。より詳細な比較については、[テスト戦略](lincheck-testing-strategies.md)の記事にある表を参照してください。
 
-## 決定論的探索 {id="deterministic-exploration"}
+## 決定論的な探索 {id="deterministic-exploration"}
 
-Lincheckのモデル検査では、同一の入力データと実行スケジュールが与えられた場合、テスト対象コードが同じ結果を生成する必要があります。モデル検査における決定論的な実行によって、Lincheckは実行トレースを収集し、失敗したテストのバグ再現を保証できるようになります。つまり、非決定論的なコードが存在すると、モデル検査が適切に機能しなくなります。
+Lincheck のモデル検査では、同一の入力データと実行スケジュールが与えられた場合、テスト対象コードが同じ結果を生成することが求められます。モデル検査における決定論的な実行こそが、Lincheck による実行トレースの収集を可能にし、失敗したテストのバグ再現性を保証します。つまり、コード内に非決定論的な部分が存在すると、モデル検査が正常に機能しなくなります。
 
-実行によって非決定論的な結果が生じた場合、Lincheckはエラーを報告します。
+実行によって非決定論的な結果が生じた場合、Lincheck はエラーを報告します：
 
 ```text
 Non-determinism found. Probably caused by non-deterministic code (WeakHashMap, Object.hashCode, etc).
@@ -34,48 +34,85 @@ Non-determinism found. Probably caused by non-deterministic code (WeakHashMap, O
 | -------- |
 ```
 
-非決定性の原因の中にはLincheckによって制御されるものもありますが、使用が制限されているものや、予期しないテスト失敗を引き起こす可能性があるものもあります。
+非決定性の要因の中には Lincheck によって制御されるものもありますが、使用が制限されているものや、予期しないテスト失敗を引き起こす可能性があるものもあります。
 
-### 制御される非決定性の原因 {id="controlled-sources-of-non-determinism"}
+### 制御される非決定性の要因 {id="controlled-sources-of-non-determinism"}
 
-モデル検査戦略でテストを実行する際、Lincheckは以下の非決定性の原因を制御します。
+モデル検査戦略でテストを実行する際、Lincheck は以下の非決定性の要因を制御します：
 
-* **スレッドの切り替え**：スレッドの切り替えをJVMに依存する代わりに、Lincheckは共有メモリアクセス（`read` および `write`）の箇所や、ロックの取得・解放、`park`/`unpark`、`wait`/`notify` などの同期ポイントに明示的なスレッド切り替え命令を挿入します。
-* **乱数ジェネレーター**：Lincheckは乱数のシードを固定します。
-* **IDハッシュコード**：Lincheckはオブジェクトの[IDハッシュコード（identity hash code）](https://docs.oracle.com/javase/8/docs/api/java/lang/System.html#identityHashCode-java.lang.Object) を固定します。
-* **Time APIの呼び出し**：Lincheckは時刻APIの呼び出しをインターセプトし、[決定論的な結果を返します](#time-api-calls)。
-* **トップレベルおよび `companion object` のプロパティ**：Lincheckは、モデル検査テストの呼び出し間で、トップレベルの `var` プロパティおよび `companion object` のプロパティ（グローバル変数に相当するKotlinの機能）の値をリセットします。
+* **スレッドの切り替え**。Lincheck はスレッドの切り替えを JVM に依存するのではなく、共有メモリアクセス（`read` および `write`）のポイントや、ロックの取得・解放、`park`/`unpark`、`wait`/`notify` などの同期ポイントに明示的なスレッド切り替え命令を挿入します。
+* **乱数ジェネレーター**。Lincheck は乱数のシードを固定します。
+* **アイデンティティハッシュコード**。Lincheck はオブジェクトの[アイデンティティハッシュコード](https://docs.oracle.com/javase/8/docs/api/java/lang/System.html#identityHashCode-java.lang.Object)を固定します。
+* **時間 API の呼び出し**。Lincheck は時間 API の呼び出しをインターセプトし、[決定論的な結果を返します](#time-api-calls)。
+* **トップレベルおよび `companion object` のプロパティ**。Lincheck は、モデル検査テストの呼び出し間で、トップレベルの `var` プロパティおよび `companion object` のプロパティ（Kotlin におけるグローバル変数に相当）の値をリセットします：
 
   ```kotlin
+  @TestMethodOrder(MethodOrderer.OrderAnnotation::class)
+  class VariableResetTest {
+      companion object {
+          private var atomicInt = AtomicInteger(0)
+      }
+  
+      @Test
+      @Order(1)
+      fun modelCheckingTest() = Lincheck.runConcurrentTest {
+          val t1 = thread { atomicInt.getAndIncrement() }
+          val t2 = thread { atomicInt.getAndIncrement() }
+  
+          t1.join()
+          t2.join()
+  
+          check(atomicInt.get() == 2)
+      }
+  
+      @Test
+      @Order(2)
+      fun resetAfterModelCheckingTest() {
+          // Verify `atomicInt` has been reset to 0 after `modelCheckingTest()`
+          check(atomicInt.get() == 0)
+      }
+  
+      @Test
+      @Order(3)
+      fun regularIncTest() {
+          atomicInt.getAndIncrement()
+          check(atomicInt.get() == 1)
+      }
+  
+      @Test
+      @Order(4)
+      fun valuePersistsAfterRegularIncTest() {
+          // Verify `atomicInt` still holds 1 after `regularIncTest()`
+          check(atomicInt.get() == 1)
+      }
+  }
   ```
-  { src="kotlinx-lincheck/VariableResetTest.kt" include-symbol="VariableResetTest" }
 
-### 制御されない非決定性の原因 {id="uncontrolled-sources-of-non-determinism"}
+### 制御されない非決定性の要因 {id="uncontrolled-sources-of-non-determinism"}
 
-Lincheckは[一部の非決定性の原因を制御します](#controlled-sources-of-non-determinism)が、すべてを制御できるわけではありません。Lincheckが制御できない方法で非決定論的なコードを使用すると、コードのその特定の部分でLincheckが使用できなくなるか、回避策が必要になります。
+Lincheck は[一部の非決定性の要因](#controlled-sources-of-non-determinism)を制御しますが、すべてではありません。Lincheck が制御できない方法で非決定論的なコードを使用すると、コードのその特定の部分で Lincheck を使用できなくなるか、回避策が必要になります。
 
-制御されない非決定性の原因については、それぞれ専用のセクションで詳しく説明しています。
+制御されない非決定性の各要因については、専用のセクションで詳しく説明されています：
 
 * [スレッドローカル変数](#thread-local-variables)
-* [弱参照（Weak references）](#weak-references)
-* [I/O APIの呼び出し](#i-o-api-calls)
+* [弱参照](#weak-references)
+* [I/O API の呼び出し](#i-o-api-calls)
 
-## 有界探索 {id="bounded-exploration"}
+## 有界な探索 {id="bounded-exploration"}
 
-並行コードをテストする際、Lincheckは各実行シナリオを複数回実行します。各シナリオの呼び出しで、プログラムの異なる実行スケジュールが探索されます。可能な実行スケジュールの数はプログラムの規模に応じて指数関数的に増加するため、テスト時間を短縮するために単一の実行シナリオテストに対する[呼び出し回数](lincheck-testing-strategies-options.md#scenario-generation) には上限が設けられています。
-すべての実行スケジュールを探索するために必要な呼び出し回数が指定された制限を超えた場合、Lincheckは探索を停止します。
+並行コードをテストする際、Lincheck は各実行シナリオを複数回実行します。シナリオが呼び出されるたびに、プログラムの異なる実行スケジュールが探索されます。可能な実行スケジュールの数はプログラムの規模に応じて指数関数的に増加するため、テスト時間を短縮するために単一の実行シナリオテストに対する[呼び出し回数](lincheck-testing-strategies-options.md#scenario-generation)は制限されています。すべての実行スケジュールを探索するために必要な呼び出し回数が指定された制限を超えると、Lincheck は探索を停止します。
 
-Lincheckは_すべて_の実行スケジュールを分析できない場合、論理的に異なるスケジュールを均等に分析しようと試みます。
-* Lincheckはまず、プリエンプティブなスレッド切り替えが1回だけのスケジュールをすべて探索し、次に2回のスケジュールをすべて探索し、というように進めます。
-* 次に探索するスケジュールを選択する際、Lincheckは新しい場所でスレッド切り替えが発生するスケジュールを優先します。
+Lincheck は*すべて*の実行スケジュールを解析できない場合、論理的に異なるスケジュールを均等に解析しようとします：
+* Lincheck はまず、単一のプリエンプティブなスレッド切り替えを伴うすべてのスケジュールを探索し、次に2回の切り替えを伴うすべてのスケジュールを探索する、というように進めます。
+* 次に探索するスケジュールを選択する際、Lincheck は新しい場所でのスレッド切り替えを伴うスケジュールを優先します。
 
-### 例：スレッド切り替えが1回のスケジュール {id="example-schedules-with-one-thread-switch"}
+### 例：1回のスレッド切り替えを伴うスケジュール {id="example-schedules-with-one-thread-switch"}
 
-2スレッドのシナリオにおいて、Lincheckが1回のプリエンプティブなスレッド切り替えを含む実行スケジュールをどのようにモデル化するかを示します。
+2スレッドのシナリオにおいて、Lincheck が単一のプリエンプティブなスレッド切り替えを伴う実行スケジュールをどのようにモデル化するかを確認してください：
 
-![同じ2スレッドシナリオに対して、スレッド間の切り替えが1回発生する、Lincheckによってモデル化された4つの実行スケジュールの図。](model-checking.svg){width=700}
+![スレッド間の単一のスレッド切り替えを伴う同一の2スレッドシナリオに対して Lincheck がモデル化した4つの実行スケジュールの図。](model-checking.svg){width=700}
 
-Lincheckは最初のスレッドでスレッド切り替えが発生するスケジュールのモデル化から開始するため、次にモデル化されるスケジュールは2番目のスレッドでスレッド切り替えが発生する可能性が高くなります。これは、Lincheckが探索スケジュールの制限に達するか、すべての可能なスケジュールを使い果たすまで続きます。
+Lincheck は最初のスレッドでのスレッド切り替えを含むスケジュールのモデル化から開始するため、次にモデル化されるスケジュールは2番目のスレッドでのスレッド切り替えを含む可能性が高くなります。これは、Lincheck が探索スケジュールの制限に達するか、すべての可能なスケジュールを使い果たすまで続きます。
 
 ## 既知の制限事項と回避策 {id="known-limitations-and-workarounds"}
 
@@ -83,48 +120,67 @@ Lincheckは最初のスレッドでスレッド切り替えが発生するスケ
 
 ### 緩和されたJavaメモリモデル {id="relaxed-java-memory-model"}
 
-モデル検査を行うには、Lincheckが実行の[順序一貫性メモリモデル（sequentially consistent memory model）](https://en.wikipedia.org/wiki/Sequential_consistency) を前提とする必要があります。
+モデル検査を行うには、Lincheck が実行の[逐次一貫性メモリモデル](https://en.wikipedia.org/wiki/Sequential_consistency)（Sequentially consistent memory model）を前提とする必要があります。
 
-Javaで使用されている[緩和されたメモリモデル（relaxed memory model）](https://en.wikipedia.org/wiki/Java_memory_model) は、命令の並べ替え（instruction reordering）やメモリキャッシュの動作、およびその他の同様の影響に関連するバグを引き起こす可能性があります。モデル検査では、Lincheckはそのような影響をシミュレートできず、それらに関連するバグを検出できません。
+Java で使用されている[緩和されたメモリモデル](https://en.wikipedia.org/wiki/Java_memory_model)（Relaxed memory model）は、命令の並べ替え（reordering）、メモリキャッシュの動作、およびその他の同様の影響に関連するバグを引き起こす可能性があります。モデル検査では、Lincheck はそのような影響をシミュレートできず、それらに関連するバグを検出できません。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/370) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/370) で進捗を確認してください。
 >
 {style="tip"}
 
-ほとんどの並行性バグは、順序一貫性メモリモデルの前提下でも検出できます。ただし、Lincheckは低レベルの影響によって引き起こされる一部のバグを見逃す可能性があります。たとえば、`@Volatile` 修飾子の欠落により、ストアバッファやコンパイラの並べ替えに起因するバグが発生する可能性がありますが、これはLincheckのモデルチェッカーでは検出できません。
+ほとんどの並行性バグは、逐次一貫性メモリモデルの前提下でも検出できます。ただし、Lincheck は低レベルの影響によって引き起こされる一部のバグを見逃す可能性があります。例えば、`@Volatile` 修飾子の欠落により、ストアバッファやコンパイラの並べ替えによって引き起こされるバグが発生する可能性がありますが、これは Lincheck のモデルチェッカーでは検出できません：
 
 ```kotlin
+class RelaxedMemoryModelTest {
+    var x = 0 // Not @Volatile
+    var y = 0 // Not @Volatile
+
+    @Test
+    fun modelCheckingTest() = Lincheck.runConcurrentTest {
+        thread {
+            x = 1
+            y = 1
+        }
+        thread {
+            if (y == 1 && x == 0) {
+                // Code in this block might be executed on real hardware because of
+                // store buffer and compiler reordering.
+                // Lincheck cannot model this behavior with model checking.
+                error("Unreachable under sequential consistency")
+            }
+        }
+    }
+}
 ```
-{ src="kotlinx-lincheck/RelaxedMemoryModelTest.kt" include-symbol="RelaxedMemoryModelTest" }
 
 #### 回避策 {id="workaround-relaxed-java-memory-model"}
 
-順序一貫性メモリモデルを前提とせずに並行コードをテストしたい場合、Lincheckは並行データ構造向けの[ストレステスト戦略](lincheck-testing-strategies.md#stress-testing) を提供しています。
+逐次一貫性メモリモデルを前提とせずに並行コードをテストしたい場合、Lincheck は並行データ構造向けの[ストレステスト戦略](lincheck-testing-strategies.md#stress-testing)を提供しています。
 
 ### シナリオ外で作成されたスレッド {id="threads-created-outside-the-scenario"}
 
-Lincheckは、並行シナリオの内部で作成されたスレッドのみを追跡できます。[コルーチンのデフォルトディスパッチャ](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) や、Javaの [`ForkJoinPool`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html) の共通スレッドプールを使用する場合など、外部で作成されたスレッドで発生するバグは見逃す可能性があります。
+Lincheck は、並行シナリオの内部で作成されたスレッドのみを追跡できます。[コルーチンでデフォルトのディスパッチャ](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html)を使用している場合や、Java の [`ForkJoinPool`](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ForkJoinPool.html) の共通スレッドプールを使用している場合など、外部で作成されたスレッドで発生したバグは見逃す可能性があります。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/388) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/388) で進捗を確認してください。
 >
 {style="tip"}
 
 #### 回避策 {id="workaround-externally-created-threads"}
 
-固定スレッドプール（fixed thread pool）を使用してください。
+固定スレッドプール（Fixed thread pool）を使用してください：
 
-* ローカルコルーチンディスパッチャとして使用する
-* `ForkJoinPool` で使用される共通スレッドプールの代わりに使用する
+* ローカルのコルーチンディスパッチャとして
+* `ForkJoinPool` で使用される共通スレッドプールの代わりに
 
-これにより、Lincheckが並行シナリオにおけるスレッドのライフサイクルとアクティビティを確実に追跡できるようになります。
+これにより、Lincheck は並行シナリオにおけるスレッドのライフサイクルとアクティビティを確実に追跡できるようになります：
 
 <tabs>
- <tab id="coroutines" title="ローカルコルーチンディスパッチャとして使用する場合">
+ <tab id="coroutines" title="ローカルのコルーチンディスパッチャとして">
      <code-block lang="kotlin"
                  src="kotlinx-lincheck/FixedThreadPoolTests.kt"
                  include-symbol="FixedThreadPoolDispatcherTest"/>
  </tab>
- <tab id="forkjoinpool" title="共通スレッドプールの代わりに使用する場合">
+ <tab id="forkjoinpool" title="共通スレッドプールの代わりに">
      <code-block lang="kotlin"
                  src="kotlinx-lincheck/FixedThreadPoolTests.kt"
                  include-symbol="FixedThreadPoolExecutorServiceTest"/>
@@ -133,20 +189,34 @@ Lincheckは、並行シナリオの内部で作成されたスレッドのみを
 
 ### スレッドローカル変数 {id="thread-local-variables"}
 
-Lincheckは、同じシナリオを複数回呼び出す間にスレッドローカル変数をリセットしません（[トップレベルの `var` プロパティや `companion object` のプロパティ](#controlled-sources-of-non-determinism) のようにリセットされることはありません）。
-これにより、同じテストの実行間で不整合が発生します。
+Lincheck は、同じシナリオの複数回の呼び出しの間でスレッドローカル変数をリセットしません（[トップレベルの `var` プロパティおよび `companion object` のプロパティ](#controlled-sources-of-non-determinism)で行うようなリセットは行われません）。これにより、同じテストの実行間で不整合が生じます。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/571) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/571) で進捗を確認してください。
 >
 {style="tip"}
 
-例:
+例：
 
 ```kotlin
-```
-{ src="kotlinx-lincheck/ThreadLocalVariableTest.kt" include-symbol="ThreadLocalVariableTest,localCounter" }
+class ThreadLocalVariableTest {
+    @Test
+    fun modelCheckingTest() = Lincheck.runConcurrentTest {
+        var counter = getLocalCounter()
+        var t = thread { counter.getAndIncrement() }
+        t.join()
+        check(counter.get() == 1)
+    }
 
-カウンタの値がシナリオの呼び出しをまたいで累積されるため、このテストはエラーで失敗します。
+    private fun getLocalCounter() = localCounter.get()
+}
+
+// Using ThreadLocal to create a variable leads to a failed test
+private val localCounter: ThreadLocal<AtomicInteger> = ThreadLocal.withInitial {
+    AtomicInteger(0)
+}
+```
+
+このテストは、シナリオの呼び出しをまたいでカウンターの値が蓄積されるため、エラーで失敗します：
 
 ```text
 | ---------------------------------------------------------------------------------------- |
@@ -166,58 +236,83 @@ Lincheckは、同じシナリオを複数回呼び出す間にスレッドロー
 
 #### 回避策 {id="workaround-thread-local-variables"}
 
-スレッドIDをキーとして `ConcurrentHashMap` に値を格納することにより、スレッドローカル変数を手動で作成します。
+スレッド ID をキーとして値を `ConcurrentHashMap` に格納することにより、スレッドローカル変数を手動で作成します：
 
 ```kotlin
+class ThreadLocalVariableWorkaroundTest {
+    var threadLocalCounters = ConcurrentHashMap<Long, AtomicInteger>()
+
+    @Test
+    fun modelCheckingTest() = Lincheck.runConcurrentTest {
+        var counter = getLocalCounter()
+        var t = thread { counter.getAndIncrement() }
+        t.join()
+        check(counter.get() == 1)
+    }
+
+    private fun getLocalCounter() = threadLocalCounters.computeIfAbsent(Thread.currentThread().id) {
+        AtomicInteger(0)
+    }
+}
 ```
-{ src="kotlinx-lincheck/ThreadLocalVariableTest.kt" include-symbol="ThreadLocalVariableWorkaroundTest" }
 
-`threadLocalCounters` は[トップレベルの `var` プロパティ](#controlled-sources-of-non-determinism) であるため、Lincheckは呼び出し間でこれをリセットし、値の累積問題を回避します。
+`threadLocalCounters` は[トップレベルの `var` プロパティ](#controlled-sources-of-non-determinism)であるため、Lincheck は呼び出しの合間にこれをリセットし、値の蓄積問題を回避します。
 
-### 弱参照（Weak references） {id="weak-references"}
+### 弱参照 {id="weak-references"}
 
-Lincheckは、弱参照によってのみ参照されているオブジェクトをガベージコレクタがいつ削除するかを制御しません。
-このようなオブジェクトに対して `get()` を呼び出すと、非決定論的な結果が生じます。弱参照が使用されていてもテストが正常にパスすることもありますが、Lincheckが[同じテストの実行間での不整合](#deterministic-exploration) を検出した場合、非決定性エラーを発生させます。
+Lincheck は、弱参照でのみ参照されているオブジェクトをガベージコレクターがいつ削除するかを制御しません。そのようなオブジェクトに対して `get()` を呼び出すと、非決定論的な結果が生じます。弱参照を使用していてもテストが正常にパスすることはありますが、Lincheck が[同じテストの実行間で不整合](#deterministic-exploration)を検出した場合、非決定性エラーを発生させます。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/279) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/279) で進捗を確認してください。
 >
 {style="tip"}
 
-### Time APIの呼び出し {id="time-api-calls"}
+### 時間 API の呼び出し {id="time-api-calls"}
 
-Lincheckは、[同じテストの実行間での不整合を防ぐ](#deterministic-exploration) ために、常に事前定義された定数を返すことで `java.lang.System.nanoTime()` および `java.lang.System.currentTimeMillis()` の呼び出しをシミュレートします。
+Lincheck は、[同じテストの実行間での不整合を防ぐため](#deterministic-exploration)、常に事前定義された定数を返すことで `java.lang.System.nanoTime()` および `java.lang.System.currentTimeMillis()` の呼び出しをシミュレートします。
 
-このアプローチでは、タイムアウト、経過時間の比較、レートリミット、または経過時間に依存するその他のロジックを正しくシミュレートできない場合があります。
+このアプローチでは、タイムアウト、経過時間の比較、レート制限、または経過時間に依存するその他のロジックを正しくシミュレートできない場合があります。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/390) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/390) で進捗を確認してください。
 >
 {style="tip"}
 
-### I/O APIの呼び出し {id="i-o-api-calls"}
+### I/O API の呼び出し {id="i-o-api-calls"}
 
-Lincheckは、[同じテストの実行間での不整合を防ぐ](#deterministic-exploration) ために、ファイルやソケットに対する操作を含むI/O APIの呼び出しをサポートしていません。
+Lincheck は、[同じテストの実行間での不整合を防ぐため](#deterministic-exploration)、ファイルやソケットに対する操作を含む I/O API の呼び出しをサポートしていません。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/1027) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/1027) で進捗を確認してください。
 >
 {style="tip"}
 
-I/O APIを呼び出すと、`java.lang.IllegalStateException` が発生します。
+I/O API を呼び出すと `java.lang.IllegalStateException` が発生します：
 
 ```kotlin
+class FilesCreateTempFileTest {
+    @Operation
+    fun operation(): List<String> = List(10) {
+        val tempFile = Files.createTempFile("test-prefix", ".txt")
+        require(Files.exists(tempFile)) { "File was not created: $tempFile" }
+        tempFile.toString()
+    }
+
+    // The test fails with the following error message:
+    // "java.lang.IllegalStateException: File operations are not supported in Lincheck"
+    @Test
+    fun modelChecking() = Lincheck.runConcurrentTest(LincheckSettings { modelChecking() }, this::class)
+}
 ```
-{ src="kotlinx-lincheck/FilesCreateTempFileTest.kt" include-symbol="FilesCreateTempFileTest" }
 
 ### 仮想スレッド {id="virtual-threads"}
 
-[仮想スレッド（Virtual threads）](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) のサポートは検証されておらず、保証されていません。サポートが検証されるまでは、モデル検査を必要とするシナリオにはプラットフォームスレッドの使用を検討してください。
+[仮想スレッド](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)（Virtual threads）のサポートは検証されておらず、保証されません。サポートが検証されるまでは、モデル検査を必要とするシナリオにはプラットフォームスレッドの使用を検討してください。
 
-> 関連する課題に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/261) で進捗状況を確認してください。
+> 関連する Issue に投票し、[GitHub](https://github.com/JetBrains/lincheck/issues/261) で進捗を確認してください。
 >
 {style="tip"}
 
 ## 関連項目 {id="see-also"}
 
-* モデル検査を使用した[任意の並行コードのテスト](lincheck-testing-arbitrary-code.md)
-* モデル検査を使用した[並行データ構造のテスト](lincheck-how-to-test-data-structures.md)
-* [Lincheckテスト戦略の設定](lincheck-testing-strategies-options.md)
+* モデル検査を使用して[任意の並行コードをテストする](lincheck-testing-arbitrary-code.md)
+* モデル検査を使用して[並行データ構造をテストする](lincheck-how-to-test-data-structures.md)
+* [Lincheck テスト戦略を設定する](lincheck-testing-strategies-options.md)
 * [モデル検査とストレステストの比較](lincheck-testing-strategies.md)

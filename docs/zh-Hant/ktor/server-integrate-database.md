@@ -1,20 +1,22 @@
-[//]: # (title: 使用 Kotlin、Ktor 和 Exposed 整合資料庫)
+[//]: # (title: 整合資料庫與 Kotlin、Ktor 和 Exposed)
 
 <show-structure for="chapter" depth="2"/>
 
 <tldr>
 <var name="example_name" value="tutorial-server-db-integration"/>
+
 <p>
     <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-<b>使用的外掛程式</b>：<Links href="server-static-content.md" summary="了解如何提供靜態內容，例如樣式表、指令碼、圖片等。">Static Content</Links>、
-<Links href="server-serialization.md" summary="ContentNegotiation 外掛程式主要有兩個用途：在用戶端與伺服器之間交涉媒體類型，以及以特定格式序列化/反序列化內容。">Content Negotiation</Links>、<Links href="server-status-pages.md" summary="%plugin_name% 允許 Ktor 應用程式根據擲出的例外狀況或狀態碼，對任何失敗狀態做出適當的回應。">Status Pages</Links>、
-<Links href="server-serialization.md" summary="ContentNegotiation 外掛程式主要有兩個用途：在用戶端與伺服器之間交涉媒體類型，以及以特定格式序列化/反序列化內容。">kotlinx.serialization</Links>、
-<Links href="server-dependency-injection.md" summary="必要的相依項：io.ktor:ktor-server-di 程式碼範例：%example_name%">Dependency Injection</Links>、
+<b>使用的外掛程式</b>：<Links href="server-static-content.md" summary="Learn how to serve static content, such as stylesheets, scripts, images, and so on.">Static Content</Links>、
+<Links href="server-serialization.md" summary="The ContentNegotiation plugin serves two primary purposes: negotiating media types between the client and server and serializing/deserializing the content in a specific format.">Content Negotiation</Links>、<Links href="server-status-pages.md" summary="%plugin_name% allows Ktor applications to respond appropriately to any failure state based on a thrown exception or status code.">Status Pages</Links>、
+<Links href="server-serialization.md" summary="The ContentNegotiation plugin serves two primary purposes: negotiating media types between the client and server and serializing/deserializing the content in a specific format.">kotlinx.serialization</Links>、
+<Links href="server-dependency-injection.md" summary="Required dependencies: io.ktor:ktor-server-di Code example: %example_name%">Dependency Injection</Links>、
 <a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-exposed">Exposed</a>、
 <a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-postgres">PostgreSQL</a>
 </p>
@@ -29,41 +31,41 @@
 </link-summary>
 
 <web-summary>
-了解如何使用 Kotlin 和 Ktor 建置單頁應用程式 (SPA)，其中 RESTful 服務會連結到資料庫存儲庫。它使用 Exposed SQL 程式庫，並允許你偽造存儲庫以進行測試。
+了解如何使用 Kotlin 和 Ktor 建構單頁應用程式 (SPA)，在其中將 RESTful 服務連結到資料庫存儲庫。它使用 Exposed SQL 程式庫，並允許你偽造存儲庫以進行測試。
 </web-summary>
 
-在本文中，你將學習如何使用 Kotlin 的 SQL 程式庫 [Exposed](https://www.jetbrains.com/exposed/)，將 Ktor 服務與關聯式資料庫進行整合。
+在本文中，你將學習如何使用 Kotlin 的 SQL 程式庫 [Exposed](https://www.jetbrains.com/exposed/) 將 Ktor 服務與關聯式資料庫進行整合。
 
-完成本教學後，你將學會如何執行以下操作：
+在本教學結束時，你將學會如何執行以下操作：
 
 * 建立使用 JSON 序列化的 RESTful 服務。
 * 將不同的存儲庫注入到這些服務中。
-* 使用記憶體內存儲庫為你的服務建立單元測試。
+* 使用記憶體生存儲庫為你的服務建立單元測試。
 * 使用 Exposed 和相依注入 (DI) 建置可運作的存儲庫。
 * 部署存取外部資料庫的服務。
 
-在先前的教學中，我們使用工作管理員範例介紹了基礎知識，例如[處理請求](server-requests-and-responses.topic)、[建立 RESTful API](server-create-restful-apis.topic) 或[使用 Thymeleaf 範本建置 Web 應用程式](server-create-website.topic)。
+在先前的教學中，我們使用任務管理器範例介紹了基本概念，例如[處理請求](server-requests-and-responses.topic)、[建立 RESTful API](server-create-restful-apis.topic) 或[使用 Thymeleaf 範本建構 Web 應用程式](server-create-website.topic)。
 
-雖然這些教學重點放在使用簡單的記憶體內 `TaskRepository` 實現前端功能，但本指南將重點轉移到展示 Ktor 服務如何透過 Exposed SQL 程式庫與關聯式資料庫進行互動。
+雖然這些教學著重於使用簡單記憶體生 `TaskRepository` 的前端功能，但本指南將重點轉向展示你的 Ktor 服務如何透過 Exposed SQL 程式庫與關聯式資料庫互動。
 
-即使本指南篇幅較長且更為複雜，你仍然可以快速產出可執行的程式碼，並逐步引入新功能。
+即使本指南篇幅更長且更複雜，你仍然可以快速產出可運作的程式碼，並逐步引入新功能。
 
 本指南包含兩個部分：
 
-1. [使用記憶體內存儲庫建立應用程式。](#create-restful-service-and-repository)
-2. [將記憶體內存儲庫替換為使用 PostgreSQL 的存儲庫。](#add-postgresql-repository)
+1. [使用記憶體生存儲庫建立你的應用程式。](#create-restful-service-and-repository)
+2. [將記憶體生存儲庫替換為使用 PostgreSQL 的存儲庫。](#add-postgresql-repository)
 
 ## 先決條件 {id="prerequisites"}
 
-你可以獨立完成本教學，但我們建議你先完成[建立 RESTful API](server-create-restful-apis.topic) 教學，以熟悉內容交涉與 REST。
+你可以獨立完成本教學，但我們建議你先完成[建立 RESTful API](server-create-restful-apis.topic) 教學，以熟悉內容協商 (content negotiation) 和 REST。
 
-我們建議你安裝 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)，但你也可以使用自選的其他 IDE。
+我們建議安裝 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)，但你也可以使用其他自選的 IDE。
 
-## 建立 RESTful 服務和記憶體內存儲庫 {id="create-restful-service-and-repository"}
+## 建立 RESTful 服務與記憶體生存儲庫 {id="create-restful-service-and-repository"}
 
-首先，你將重新建立工作管理員的 RESTful 服務。一開始你將使用記憶體內存儲庫，但你會構建一個易於替換的架構設計。
+首先，你將重新建立任務管理器的 RESTful 服務。一開始，你將使用記憶體生存儲庫，但你會設計一種結構，使其能夠以最小的精力被替換。
 
-你將分六個階段進行：
+你將分六個階段完成此操作：
 
 1. [建立初始專案。](#create-project)
 2. [新增入門程式碼。](#add-starter-code)
@@ -74,18 +76,17 @@
 
 ### 使用外掛程式建立新專案 {id="create-project"}
 
-若要使用 Ktor 專案產生器建立新專案，請遵循以下步驟：
+若要使用 Ktor Project Generator 建立新專案，請按照以下步驟操作：
 
 <procedure id="create-project-procedure">
 
 1. <p>
-       前往
-       <a href="https://start.ktor.io/">Ktor 專案產生器</a>
-       。
+       瀏覽至
+       <a href="https://start.ktor.io/">Ktor Project Generator</a>。
    </p>
 2. 在 **Project artifact** 欄位中，輸入 `com.example.ktor-exposed-task-app` 作為專案產物的名稱。
 
-   ![在 Ktor 專案產生器中為專案產物命名](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
+   ![在 Ktor Project Generator 中命名專案產物](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
 3. 在外掛程式區段中，搜尋並點擊 **Add** 按鈕新增以下外掛程式：
    * Content Negotiation
    * kotlinx.serialization
@@ -95,27 +96,27 @@
    * Exposed
    * PostgreSQL
 
-   ![在 Ktor 專案產生器中新增外掛程式](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
+   ![在 Ktor Project Generator 中新增外掛程式](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
 4. 新增外掛程式後，點擊外掛程式區段右上角的 **7 plugins** 按鈕以檢視已新增的外掛程式。
 
-   接著你將看到所有將新增至專案的外掛程式清單：
-   ![Ktor 專案產生器中的外掛程式下拉選單](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
+   隨後你將看到將新增到專案中的所有外掛程式清單：
+   ![Ktor Project Generator 中的外掛程式下拉選單](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
 5. <p>
        點擊
        <control>Download</control>
        按鈕以產生並下載你的 Ktor 專案。
    </p>
-6. 在 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html) 或自選的其他 IDE 中開啟產生的專案。
-7. 巡覽至 <Path>src/main/kotlin</Path> 並刪除 <Path>CitySchema.kt</Path>、<Path>UsersService.kt</Path>、<Path>GreetingService.kt</Path> 和 <Path>Postgres.kt</Path> 檔案。
-8. 開啟 <Path>Exposed.kt</Path> 檔案並移除 `.configureExposed()` 函式的內容：{id="delete-function"}
+6. 在 [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html) 或其他自選的 IDE 中開啟產生的專案。
+7. 導航至 <Path>src/main/kotlin</Path> 並刪除 <Path>CitySchema.kt</Path>、<Path>UsersService.kt</Path>、<Path>GreetingService.kt</Path> 和 <Path>Postgres.kt</Path> 檔案。
+8. 開啟 <Path>Exposed.kt</Path> 檔案並移除 `.configureExposed()` 函式中的內容：{id="delete-function"}
 
    ```kotlin
    suspend fun Application.configureExposed() {
    }
    ```
 
-   移除此功能的原因在於 Ktor 專案產生器新增了範例程式碼，用於展示如何將使用者與城市的資料保存到 HSQLDB 或 PostgreSQL。在本教學中你不需要這些範例程式碼。
-9. 開啟 <Path>gradle/libs.versions.toml</Path> 檔案，並確認指定了最新的 Exposed 版本：
+   移除此功能的原因在於 Ktor Project Generator 新增了示範程式碼，用來展示如何將使用者與城市的資料持久化到 HSQLDB 或 PostgreSQL。在本教學中你不需要這些範例程式碼。
+9. 開啟 <Path>gradle/libs.versions.toml</Path> 檔案，並確認已指定最新的 Exposed 版本：
 
    ```kotlin
    [versions]
@@ -129,8 +130,8 @@
 
 <procedure id="add-starter-code-procedure">
 
-1. 巡覽至 <Path>src/main/kotlin</Path> 並建立名為 <Path>model</Path> 的子套件。
-2. 在 <Path>model</Path> 套件中，建立新的 <Path>Task.kt</Path> 檔案。
+1. 導航至 <Path>src/main/kotlin</Path> 並建立名為 <Path>model</Path> 的子套件。
+2. 在 <Path>model</Path> 套件中，建立一個新的 <Path>Task.kt</Path> 檔案。
 3. 開啟 <Path>Task.kt</Path> 並新增代表優先級的列舉以及代表任務的類別：
 
    ```kotlin
@@ -150,10 +151,10 @@
    )
    ```
 
-   `Task` 類別使用來自 [`kotlinx.serialization`](server-serialization.md) 程式庫的 `Serializable` 型別加上註解。
+   `Task` 類別加上了來自 [`kotlinx.serialization`](server-serialization.md) 程式庫的 `Serializable` 型別註解。
 
-   如同先前的教學，你將建立一個記憶體內存儲庫。不過，這次存儲庫將實作一個介面，以便你日後輕鬆替換。
-4. 在 <Path>model</Path> 子套件中，建立新的 <Path>TaskRepository.kt</Path> 檔案。
+   與先前的教學一樣，你將建立一個記憶體生存儲庫。不過，這次存儲庫將實作一個介面，以便日後輕鬆替換。
+4. 在 <Path>model</Path> 子套件中，建立一個新的 <Path>TaskRepository.kt</Path> 檔案。
 5. 開啟 <Path>TaskRepository.kt</Path> 並新增以下介面：
 
    ```kotlin
@@ -167,7 +168,7 @@
        fun removeTask(name: String): Boolean
    }
    ```
-6. 在同一個目錄中建立新的 <Path>FakeTaskRepository.kt</Path> 檔案。
+6. 在同一目錄下建立一個新的 <Path>FakeTaskRepository.kt</Path> 檔案。
 7. 開啟 <Path>FakeTaskRepository.kt</Path> 並新增以下類別：
 
    ```kotlin
@@ -211,7 +212,7 @@
 <procedure id="add-routes-procedure">
 
 1. 開啟 <Path>src/main/kotlin</Path> 中的 <Path>Serialization.kt</Path> 檔案。
-2. 將現有的 `Application.configureSerialization()` 函式替換為以下實作：
+2. 將既有的 `Application.configureSerialization()` 函式替換為以下實作：
 
    ```kotlin
    package com.example
@@ -306,11 +307,11 @@
    }
    ```
 
-   這與你在[建立 RESTful API](server-create-restful-apis.topic) 教學中實作的路由相同，不同之處在於你現在是從 Ktor 的相依注入容器中解析存儲庫。由於相依項的型別是 `interface`，因此可以注入許多不同的實作。
+   這與你在[建立 RESTful API](server-create-restful-apis.topic) 教學中實作的路由相同，不同之處在於你現在是從 Ktor 的相依注入容器中解析存儲庫。因為相依性的型別是 `interface`，所以可以注入許多不同的實作。
 
-   因為 `dependencies.resolve()` 是一個 suspend 函式，所以 `.configureSerialization()` 也必須宣告為 suspend。
+   由於 `dependencies.resolve()` 是一個 suspend 函式，因此 `.configureSerialization()` 也必須宣告為 suspend。
 
-   現在你已為 `.configureSerialization()` 新增了相依項，現有的呼叫將無法編譯。幸運的是，這個函式只會被呼叫一次。
+   現在你已經為 `.configureSerialization()` 新增了相依性，現有的呼叫將無法再編譯。幸運的是，這個函式只會被呼叫一次。
 3. 開啟 <Path>src/main/kotlin</Path> 中的 <Path>DI.kt</Path> 檔案。
 4. 將 `.configureDependencyInjection()` 函式的內容替換為以下實作：
 
@@ -328,8 +329,9 @@
    }
    ```
 
-   你現在將 `FakeTaskRepository` 註冊為 `TaskRepository` 的實作。長遠目標是能夠將其替換為 `PostgresTaskRepository`。
-5. 開啟位於 <Path>src/main/resources</Path> 資料夾中的 <Path>application.yaml</Path> 檔案，並確認 `.configureDependencyInjection()` 函式列在 `.configureSerialization()` 之前：
+   你現在正在註冊 `FakeTaskRepository` 作為 `TaskRepository` 的實作。
+   長遠的目標是能夠將其替換為 `PostgresTaskRepository`。
+5. 開啟位於 <Path>src/main/resources</Path> 資料夾內的 <Path>application.yaml</Path> 檔案，並確認 `.configureDependencyInjection()` 函式列在 `.configureSerialization()` 之前：
 
    ```yaml
    ktor:
@@ -566,7 +568,7 @@
    </html>
    ```
 
-   這與先前教學中使用的 SPA 相同。由於它是用 JavaScript 編寫的，並且僅使用瀏覽器內可用的程式庫，因此你不需要擔心用戶端相依性的問題。
+   這是先前教學中所使用的同一個 SPA。因為它是用 JavaScript 編寫的，並且僅使用瀏覽器內可用的程式庫，所以你不需要擔心用戶端相依性的問題。
 
 </procedure>
 
@@ -579,12 +581,12 @@
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        以啟動應用程式。</p>
-2. 在瀏覽器中前往 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。你應該會看到由三個表單和一個顯示篩選結果的表格所組成的用戶端頁面。
+2. 在瀏覽器中瀏覽至 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。你應該會看到由三個表單和一個顯示篩選結果的表格所組成的用戶端頁面。
 
-   ![顯示工作管理員用戶端的瀏覽器視窗](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
-3. 填寫表單並使用 **Go** 按鈕送出以測試應用程式。使用表格項目上的 **View** 和 **Delete** 按鈕。
+   ![顯示 Task Manager Client 的瀏覽器視窗](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
+3. 透過填寫表單並使用 **Go** 按鈕送出來測試應用程式。使用表格項目上的 **View** 和 **Delete** 按鈕。
 
-   ![顯示工作管理員用戶端的瀏覽器視窗](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
+   ![顯示 Task Manager Client 的瀏覽器視窗](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
 
 </procedure>
 
@@ -592,7 +594,7 @@
 
 <procedure id="add-automated-tests-procedure">
 
-1. 開啟 <Path>src/test/kotlin</Path> 中的 <Path>ServerTest.kt</Path> 檔案並新增以下測試：
+1. 開啟 <Path>src/test/kotlin</Path> 中的 <Path>ServerTest.kt</Path> 檔案，並新增以下測試：
 
    ```kotlin
    package com.example
@@ -698,7 +700,7 @@
    }
    ```
 
-   為了讓這些測試能夠編譯並執行，你需要為 Ktor Client 新增對 [Content Negotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) 外掛程式的相依性。
+   為了讓這些測試能夠編譯並執行，你需要為 Ktor Client 新增 [Content Negotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) 外掛程式的相依性。
 2. 開啟 <Path>build.gradle.kts</Path> 檔案並新增以下相依性：
 
    ```kotlin
@@ -707,17 +709,17 @@
        testImplementation(ktorLibs.client.contentNegotiation)
    }
    ```
-3. <p>在 IntelliJ IDEA 中，點擊編輯器右側的通知 Gradle 圖示
+3. <p>在 IntelliJ IDEA 中，點擊編輯器右側的 Gradle 通知圖示
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
        以載入 Gradle 變更。</p>
-4. <p>在 IntelliJ IDEA 中，點擊測試類別定義旁邊的執行按鈕
+4. <p>在 IntelliJ IDEA 中，點擊測試類別定義旁的執行按鈕
        (<img src="intellij_idea_gutter_icon.svg"
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        以執行測試。</p>
 
-   接著你應該會在 **Run** 窗格中看到測試已成功執行：
+   隨後你應該會在 **Run** 窗格中看到測試已成功執行：
 
    ![IntelliJ IDEA 的 Run 窗格中顯示成功的測試結果](tutorial_server_db_integration_test_results.png){width="706" border-effect="line"}
 
@@ -725,29 +727,30 @@
 
 ## 新增 PostgreSQL 存儲庫 {id="add-postgresql-repository"}
 
-現在你已經擁有一個使用記憶體內資料且可運作的應用程式，下一步是將資料儲存外部化到 PostgreSQL 資料庫中。
+現在你有了一個使用記憶體內資料的可運作應用程式，下一步是將資料儲存外部化到 PostgreSQL 資料庫。
 
 你將透過以下步驟實現此目標：
 
-1. [在 PostgreSQL 中建立資料庫架構。](#create-schema)
-2. [調整 `TaskRepository` 以支援非同步存取。](#adapt-repo)
+1. [在 PostgreSQL 內建立資料庫結構結構描述。](#create-schema)
+2. [針對非同步存取調整 `TaskRepository`。](#adapt-repo)
 3. [在應用程式中設定資料庫連線。](#config-db-connection)
 4. [將 `Task` 型別對應到關聯的資料庫資料表。](#create-mapping)
-5. [根據對應建立新的存儲庫。](#create-new-repo)
-6. [在啟動程式碼中切換到新的存儲庫。](#switch-repo)
+5. [基於該對應建立新的存儲庫。](#create-new-repo)
+6. [在啟動程式碼中切換為新的存儲庫。](#switch-repo)
 
-### 建立資料庫架構 {id="create-schema"}
+### 建立資料庫結構描述 {id="create-schema"}
 
 <procedure id="create-schema-procedure">
 
-1. 使用你選擇的資料庫管理工具，在 PostgreSQL 中建立一個新的資料庫。只要你能記住，名稱並不重要。在此範例中，我們將使用 `ktor_tutorial_db`。
+1. 使用你喜好的資料庫管理工具，在 PostgreSQL 中建立一個新資料庫。
+   名稱並不重要，只要你記得即可。在此範例中，我們將使用 `ktor_tutorial_db`。
 
    > 如需有關 PostgreSQL 的詳細資訊，請參閱[官方文件](https://www.postgresql.org/docs/current/)。
    >
-   > 在 IntelliJ IDEA 中，你可以使用資料庫工具[連接並管理你的 PostgreSQL 資料庫](https://www.jetbrains.com/help/idea/postgresql.html)。
+   > 在 IntelliJ IDEA 中，你可以使用 Database Tools 來[連接並管理你的 PostgreSQL 資料庫](https://www.jetbrains.com/help/idea/postgresql.html)。
    >
    {style="tip"}
-2. 針對你的資料庫執行以下 SQL 指令。這些指令將建立並填入資料庫架構：
+2. 對你的資料庫執行以下 SQL 指令。這些指令將建立並填入資料庫結構描述：
 
    ```sql
    DROP TABLE IF EXISTS task;
@@ -761,16 +764,16 @@
    INSERT INTO task (name, description, priority) VALUES ('meditating', 'Contemplate the infinite', 'High');
    ```
 
-   請注意以下事項：
+   請注意以下幾點：
    * 你正在建立一個名為 `task` 的單一資料表，其中包含 `name`、`description` 和 `priority` 欄位。這些欄位需要對應到 `Task` 類別的屬性。
-   * 若資料表已存在則會重新建立，因此你可以重複執行此指令碼。
-   * 還有一個名為 `id` 的額外欄位，其型別為 `SERIAL`。這是一個整數值，用於為每一列提供主鍵。這些值將由資料庫代為指派。
+   * 如果資料表已存在，你會重新建立它，因此可以重複執行此指令碼。
+   * 還有一個名為 `id` 的額外欄位，其型別為 `SERIAL`。這將是一個整數值，用來為每一行提供主鍵。這些值將由資料庫代表你自動指派。
 
 </procedure>
 
-### 調整現有存儲庫 {id="adapt-repo"}
+### 調整既有的存儲庫 {id="adapt-repo"}
 
-針對資料庫執行查詢時，最好非同步執行，以避免阻塞處理 HTTP 請求的執行緒。在 Kotlin 中，最好透過[協同程式](https://kotlinlang.org/docs/coroutines-overview.html)來進行管理。
+對資料庫執行查詢時，最好非同步執行，以避免阻塞處理 HTTP 請求的執行緒。在 Kotlin 中，最好透過[協同程式](https://kotlinlang.org/docs/coroutines-overview.html)來管理。
 
 <procedure id="adapt-repo-procedure">
 
@@ -787,9 +790,9 @@
    }
    ```
 
-   這將允許介面方法的實作在不同的協同程式發送器 (coroutine dispatcher) 上啟動工作。
+   這將允許介面方法的實作在不同的協同程式發送器 (dispatcher) 上啟動工作任務。
 
-   你現在需要調整 `FakeTaskRepository` 的方法以相符合，儘管在該實作中你不需要切換發送器。
+   你現在需要調整 `FakeTaskRepository` 的方法以保持一致，儘管在該實作中你不需要切換發送器。
 3. 開啟 <Path>FakeTaskRepository.kt</Path> 檔案，並為所有方法新增 `suspend` 關鍵字：
 
    ```kotlin
@@ -816,15 +819,15 @@
    }
    ```
 
-   到目前為止，你尚未引入任何新功能。相反地，你已經為建立能夠對資料庫非同步執行查詢的 `PostgresTaskRepository` 奠定了基礎。
+   到目前為止，你尚未引入任何新功能。相反地，你已經為建立能對資料庫非同步執行查詢的 `PostgresTaskRepository` 奠定了基礎。
 
 </procedure>
 
 ### 設定資料庫連線 {id="config-db-connection"}
 
-在[本教學的第一部分](#delete-function)中，你刪除了 <Path>Exposed.kt</Path> 中 `.configureExposed()` 函式內的範例程式碼。現在你已準備好新增自己的實作。
+在[本教學的第一部分](#delete-function)中，你刪除了 <Path>Exposed.kt</Path> 內 `.configureExposed()` 函式中的範例程式碼。現在你已準備好加入自己的實作。
 
-Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要在 Gradle 建置檔案中新增相關相依性。
+Ktor Project Generator 尚未加入對 DAO 型別的支援，因此你首先需要在 Gradle 建置檔案中新增相關的相依性。
 
 <procedure id="config-db-connection-procedure">
 
@@ -836,7 +839,7 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposed" }
    ```
 
-   這將使你能夠使用 Exposed 資料存取物件 (DAO) 模式。
+   這將允許你使用 Exposed 資料存取物件 (DAO) 模式。
 2. 在你的 <Path>build.gradle.kts</Path> 檔案中，新增以下相依性：
 
    ```kotlin
@@ -846,15 +849,15 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
        implementation(libs.exposed.dao)
    }
    ```
-   > 你只需要一個傳輸模組 – `exposed-jdbc` 或 `exposed-r2dbc`。如果 Ktor 專案產生器新增了 `exposed-r2dbc` 相依性，請在繼續之前將其移除。
+   > 你只需要一個傳輸模組 – `exposed-jdbc` 或 `exposed-r2dbc`。如果 Ktor 專案產生器已新增 `exposed-r2dbc` 相依性，請在繼續之前將其移除。
    >
    {style="note"}
-3. <p>在 IntelliJ IDEA 中，點擊編輯器右側的通知 Gradle 圖示
+3. <p>在 IntelliJ IDEA 中，點擊編輯器右側的 Gradle 通知圖示
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
        以載入 Gradle 變更。</p>
 4. 開啟 <Path>src/main/kotlin</Path> 中的 <Path>Exposed.kt</Path> 檔案。
-5. 使用 `Database.connect()` 函式連接到你的資料庫，並調整設定值以符合你的環境：
+5. 使用 `Database.connect()` 函式連接到你的資料庫，調整設定值以符合你的環境：
 
    ```kotlin
    suspend fun Application.configureExposed() {
@@ -867,10 +870,10 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    ```
 
    請注意，`url` 包含以下組成部分：
-   * `localhost:5432` 是執行 PostgreSQL 資料庫的主機與連接埠。
+   * `localhost:5432` 是 PostgreSQL 資料庫執行的主機與連接埠。
    * `ktor_tutorial_db` 是執行服務時所建立的資料庫名稱。
 
-   > 如需詳細資訊，請參閱[在 Exposed 中使用資料庫](https://www.jetbrains.com/help/exposed/working-with-database.html)。
+   > 如需詳細資訊，請參閱 [Working with Databases in Exposed](https://www.jetbrains.com/help/exposed/working-with-database.html)。
    >
    {style="tip"}
 
@@ -880,8 +883,8 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
 
 <procedure id="create-mapping-procedure">
 
-1. 巡覽至 <Path>src/main/kotlin</Path> 並建立名為 <Path>db</Path> 的新套件。
-2. 在 <Path>db</Path> 套件中，建立新的 <Path>mapping.kt</Path> 檔案。
+1. 導航至 <Path>src/main/kotlin</Path> 並建立名為 <Path>db</Path> 的新套件。
+2. 在 <Path>db</Path> 套件內，建立一個新的 <Path>mapping.kt</Path> 檔案。
 3. 開啟 <Path>mapping.kt</Path> 並新增 `TaskTable` 和 `TaskDAO` 型別：
 
    ```kotlin
@@ -907,37 +910,10 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    }
    ```
 
-   這些型別使用 Exposed 程式庫將 `Task` 型別中的屬性對應到資料庫中 `task` 資料表的資料欄。`TaskTable` 型別定義了基本對應，而 `TaskDAO` 型別則新增了用於建立、尋找、更新和刪除任務的幫助程式方法。
+   這些型別使用 Exposed 程式庫將 `Task` 型別中的屬性對應到資料庫中 `task` 資料表的欄位。`TaskTable` 型別定義了基本對應，而 `TaskDAO` 型別新增了用來建立、尋找、更新和刪除任務的幫助程式方法。
 4. 在同一個 <Path>mapping.kt</Path> 檔案中，新增以下幫助程式函式：
 
    ```kotlin
-   package com.example.db
-   
-   import com.example.model.Priority
-   import com.example.model.Task
-   import kotlinx.coroutines.Dispatchers
-   import kotlinx.coroutines.withContext
-   import org.jetbrains.exposed.v1.core.dao.id.EntityID
-   import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
-   import org.jetbrains.exposed.v1.dao.IntEntity
-   import org.jetbrains.exposed.v1.dao.IntEntityClass
-   import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
-   import org.jetbrains.exposed.v1.jdbc.transactions.inTopLevelSuspendTransaction
-   
-   object TaskTable : IntIdTable("task") {
-       val name = varchar("name", 50)
-       val description = varchar("description", 50)
-       val priority = varchar("priority", 50)
-   }
-   
-   class TaskDAO(id: EntityID<Int>) : IntEntity(id) {
-       companion object : IntEntityClass<TaskDAO>(TaskTable)
-   
-       var name by TaskTable.name
-       var description by TaskTable.description
-       var priority by TaskTable.priority
-   }
-   
    suspend fun <T> withTransaction(block: suspend JdbcTransaction.() -> T): T = withContext(Dispatchers.IO) {
        inTopLevelSuspendTransaction { block() }
    }
@@ -949,9 +925,9 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    )
    ```
 
-   * `withTransaction()` 函式會在新的最上層資料庫交易中執行一個暫停區塊 (suspending block)。協同程式上下文會切換至 `Dispatchers.IO`，以便阻塞式 JDBC 操作在針對 IO 任務最佳化的執行緒池上執行。
+   * `withTransaction()` 函式會在一個新的最頂層資料庫交易中執行暫停程式碼區塊。協同程式上下文會切換到 `Dispatchers.IO`，以便阻塞的 JDBC 操作在針對 IO 任務最佳化的執行緒池上執行。
    * `daoToModel()` 函式將 `TaskDAO` 型別的執行個體轉換為 `Task` 物件。
-5. 新增以下缺少的匯入陳述式：
+5. 新增以下遺漏的匯入：
 
    ```kotlin
    import com.example.model.Priority
@@ -966,12 +942,12 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
 
 ### 編寫新的存儲庫 {id="create-new-repo"}
 
-你現在已經擁有了建立特定資料庫存儲庫所需的所有資源。
+現在你已經具備了建立特定資料庫存儲庫所需的所有資源。
 
 <procedure id="create-new-repo-procedure">
 
-1. 巡覽至 <Path>src/main/kotlin/model</Path> 並建立新的 <Path>PostgresTaskRepository.kt</Path> 檔案。
-2. 開啟 <Path>PostgresTaskRepository.kt</Path> 檔案，並使用以下實作建立一個新型別：
+1. 導航至 <Path>src/main/kotlin/model</Path> 並建立一個新的 <Path>PostgresTaskRepository.kt</Path> 檔案。
+2. 開啟 <Path>PostgresTaskRepository.kt</Path> 檔案並建立具有以下實作的新型別：
 
    ```kotlin
    package com.example.model
@@ -1019,13 +995,13 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    }
    ```
 
-   在此實作中，你使用 `TaskDAO` 和 `TaskTable` 型別的幫助程式方法與資料庫進行互動。建立好這個新的存儲庫後，剩下的唯一任務就是在你的路由中切換使用它。
+   在此實作中，你使用 `TaskDAO` 和 `TaskTable` 型別的幫助程式方法來與資料庫互動。建立此新存儲庫後，唯一剩下的任務就是在你的路由中切換使用它。
 
 </procedure>
 
 ### 切換至新的存儲庫 {id="switch-repo"}
 
-若要切換到外部資料庫，你只需要變更存儲庫型別即可。
+若要切換到外部資料庫，你只需要更改存儲庫型別即可。
 
 <procedure id="switch-repo-procedure">
 
@@ -1047,22 +1023,22 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
    }
    ```
 
-   因為你是透過介面注入相依性，所以實作的切換對管理路由的程式碼是透明的。
+   因為你是透過介面注入相依性，所以實作的切換對管理路由的程式碼來說是完全透明的。
 3. <p>
        在 IntelliJ IDEA 中，點擊重新執行按鈕 (<img src="intellij_idea_rerun_icon.svg"
                                                       style="inline" height="16" width="16"
                                                       alt="intelliJ IDEA rerun icon"/>) 以重新啟動應用程式。
    </p>
-4. 前往 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。UI 保持不變，但現在它會從資料庫中擷取資料。
-5. 若要驗證這一點，請使用表單新增一個新任務，並查詢 PostgreSQL 中任務資料表內保存的資料。
+4. 瀏覽至 [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html)。UI 保持不變，但現在會從資料庫中擷取資料。
+5. 若要驗證這點，請使用表單新增一個新任務，並在 PostgreSQL 中查詢 task 資料表所保存的資料。
 
-   > 在 IntelliJ IDEA 中，你可以使用[查詢主控台](https://www.jetbrains.com/help/idea/query-consoles.html#create_console)與 `SELECT` SQL 陳述式來查詢表格資料：
+   > 在 IntelliJ IDEA 中，你可以使用[查詢主控台 (Query console)](https://www.jetbrains.com/help/idea/query-consoles.html#create_console) 和 `SELECT` SQL 陳述式來查詢表格資料：
    >
    > ```sql
    > SELECT * FROM task;
    > ```
    >
-   > 查詢後，資料應顯示在 **Service** 窗格中，包含新任務：
+   > 查詢後，資料應顯示在 **Service** 窗格中，包含新新增的任務：
    >
    > ![IntelliJ IDEA 的 Service 窗格中顯示的任務資料表](tutorial_server_db_integration_task_table.png){width="706" border-effect="line"}
    >
@@ -1072,14 +1048,14 @@ Ktor 專案產生器尚未新增對 DAO 型別的支援，因此你首先需要�
 
 至此，你已成功完成將資料庫整合到應用程式中。
 
-由於正式環境程式碼中不再需要 `FakeTaskRepository` 型別，你可以將它移至 <Path>src/test</Path> 中的測試原始碼集。
+由於正式環境程式碼中不再需要 `FakeTaskRepository` 型別，你可以將其移至 <Path>src/test</Path> 的測試原始碼集中。
 
 最終的專案結構應如下所示：
 
-![在 IntelliJ IDEA 的 Project 檢視中顯示的 src 資料夾](tutorial_server_db_integration_src_folder.png){width="400" border-effect="line"}
+![IntelliJ IDEA 專案檢視中顯示的 src 資料夾](tutorial_server_db_integration_src_folder.png){width="400" border-effect="line"}
 
 ## 後續步驟 {id="next-steps"}
 
-你現在擁有一個與 Ktor RESTful 服務進行通訊的應用程式。該服務進而使用以 [Exposed](https://github.com/JetBrains/Exposed) 編寫的存儲庫來存取 [PostgreSQL](https://www.postgresql.org/docs/)。你還擁有一[套測試](#add-automated-tests)，無需 Web 伺服器或資料庫即可驗證核心功能。
+現在你有了一個能與 Ktor RESTful 服務通訊的應用程式。此服務進而使用以 [Exposed](https://github.com/JetBrains/Exposed) 編寫的存儲庫來存取 [PostgreSQL](https://www.postgresql.org/docs/)。你還擁有[一套測試套件](#add-automated-tests)，無需 Web 伺服器或資料庫即可驗證核心功能。
 
-此架構可根據需要進行擴充以支援任意功能，但你可能需要先考慮設計的非功能性層面，例如容錯性、安全性和擴充性。你可以先從[將資料庫連線設定擷取](docker-compose.topic#extract-db-settings)到[設定檔](server-configuration-file.topic)開始。
+此架構可根據需要進行擴展以支援任意功能，但你可能希望先考慮設計的非功能性層面，例如容錯性、安全性和可擴展性。你可以先從[將資料庫連線設定擷取](docker-compose.topic#extract-db-settings)至[設定檔](server-configuration-file.topic)開始。

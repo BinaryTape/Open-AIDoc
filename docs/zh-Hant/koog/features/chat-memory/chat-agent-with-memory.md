@@ -1,23 +1,23 @@
-# 建立具備記憶功能的對話代理
+# 建置具備記憶功能的聊天 Agent
 
-本指南示範如何使用 [ChatMemory](index.md) 功能建立一個命令列對話應用程式，該程式可以在多次代理互動中記住先前的訊息。
+本指南示範如何使用 [ChatMemory](index.md) 功能建立一個對話式命令列聊天應用程式，該程式能在多次 agent 互動中記住先前的訊息。
 
-此命令列應用程式執行以下迴圈：
+此 CLI 應用程式會執行以下迴圈：
 
 - 從主控台讀取輸入
-- 如果輸入不是 `/bye` 或為空，則使用使用者輸入和指定的工作階段 ID 執行代理
-- 代理首先載入該工作階段 ID 的先前對話歷程記錄，並將訊息連同使用者輸入一起新增到提示詞中
-- 代理進行 LLM 互動
-- 在執行結束且回傳回應之前，代理會將完整的對話歷程記錄儲存在指定的工作階段 ID 下，並將大小限制為最近的 20 則訊息
-- 應用程式隨後印出代理的回應
+- 若輸入不是 `/bye` 且非空白，則會使用使用者輸入及指定的 session ID 來執行 agent
+- Agent 首先會載入該 session ID 的先前對話歷程記錄，並將這些訊息與使用者輸入一同新增至 prompt 中
+- Agent 執行 LLM 互動
+- 在執行結束、回傳回應之前，agent 會將完整的對話歷程記錄儲存在指定的 session ID 下，並將大小限制在最新的 20 則訊息
+- 應用程式接著會印出 agent 的回應
 
-以下是圖解：
+以下為示意圖：
 
 ```mermaid
 graph TB
-    subgraph agent [具備聊天記憶的代理]
-        load[載入聊天歷程記錄]
-        save[儲存聊天歷程記錄]
+    subgraph agent [具備聊天記憶的 Agent]
+        load[載入對話歷程記錄]
+        save[儲存對話歷程記錄]
         llm([LLM 互動])
         
         load --> llm --> save
@@ -25,30 +25,32 @@ graph TB
     
     start((開始))
     read[讀取輸入]
-    print[列印回應]
+    print[輸出回應]
     exit((結束))
     
     start --> read
     read --"/bye"--> exit
     read --"empty"--> read
-    read --"User input"--> agent
-    agent --"Agent response"--> print --> read
+    read --"使用者輸入"--> agent
+    agent --"Agent 回應"--> print --> read
 ```
 
 ## 程式碼 {id="code"}
 
-??? note "先決條件"
+??? note "前置需求"
 
     --8<-- "quickstart-snippets.md:prerequisites"
 
-    將主 [Koog agents package](https://central.sonatype.com/artifact/ai.koog/koog-agents/) 與 [chat memory feature package](https://mvnrepository.com/artifact/ai.koog/agents-features-memory) 新增為相依性：
+    將主要的 [Koog agents 套件](https://central.sonatype.com/artifact/ai.koog/koog-agents/)
+    與 [chat memory 功能套件](https://mvnrepository.com/artifact/ai.koog/agents-features-memory)
+    新增為相依性：
 
     === "Gradle (Kotlin)"
     
         ```kotlin title="build.gradle.kts"
         dependencies {
-            implementation("ai.koog:koog-agents:1.3.0")
-            implementation("ai.koog:agents-features-memory:1.3.0")
+            implementation("ai.koog:koog-agents:1.4.0")
+            implementation("ai.koog:agents-features-memory:1.4.0")
         }
         ```
     
@@ -67,7 +69,7 @@ graph TB
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.3.0</version>
+            <version>1.4.0</version>
         </dependency>
         <dependency>
             <groupId>ai.koog</groupId>
@@ -78,7 +80,7 @@ graph TB
 
     --8<-- "quickstart-snippets.md:api-key"
 
-    本頁面中的範例假設您已設定 `OPENAI_API_KEY` 環境變數。
+    本頁中的範例均假設你已設定 `OPENAI_API_KEY` 環境變數。
 
 === "Kotlin"
 
@@ -151,15 +153,24 @@ graph TB
     }
     ```
 
-## 實作細節 {id="implementation-details"}
+## 實作詳細資訊 {id="implementation-details"}
 
-`agent.run()` 的第二個引數是用來識別和區分進行中對話的 [工作階段 ID](index.md#session-ids)。在我們的範例中，它是固定的，因為一次只有一個對話。在實際應用程式中，您可以例如為與同一個使用者相關的對話設定個別唯一的 ID。
+`agent.run()` 的第二個引數是 [session ID](index.md#session-ids)，
+用於識別並區分進行中的對話。
+在我們的範例中，它是一個常數，因為一次只有一場對話。
+在實際應用程式中，例如你可以為同一使用者的不同對話設定各自獨立的唯一 ID。
 
-代理使用預設的 [歷程記錄提供者](index.md#history-providers)，它會將對話歷程記錄儲存在記憶體中。這意指當應用程式結束時，歷程記錄將會遺失。在實際應用程式中，您應該實作自訂的歷程記錄提供者，以便將歷程記錄持久化儲存在資料庫或檔案中。
+Agent 使用預設的[歷程記錄提供者](index.md#history-providers)，
+它會將對話歷程記錄儲存在記憶體中。
+這意味著當應用程式結束時，歷程記錄將會遺失。
+在實際應用程式中，你應該實作自訂的歷程記錄提供者，
+將歷程記錄持久化儲存在資料庫或檔案中。
 
-`windowSize(20)` [前置處理器](index.md#preprocessors) 可確保限制上下文大小：代理僅儲存最多 20 則最近的訊息。如果沒有這個設定，提示詞的大小可能會超過上下文限制。
+`windowSize(20)` [前置處理器](index.md#preprocessors)可確保限制上下文大小：
+agent 最多僅儲存 20 則最新的訊息。
+若不進行此設定，prompt 大小可能會超出上下文限制。
 
-## 範例階段 {id="example-session"}
+## 範例工作階段 {id="example-session"}
 
 ```
 You: My name is Alice.
@@ -172,4 +183,5 @@ You: What's my name?
 Assistant: Your name is Alice!
 ```
 
-即使每次互動都是獨立的代理執行，代理仍能正確回答「Your name is Alice!」，這是因為 `ChatMemory` 功能在處理第三條訊息之前，已經載入了先前的交流內容。
+即使每次互動都是一次獨立的 agent 執行，agent 仍能正確回答「Your name is Alice!」，
+因為 `ChatMemory` 功能在處理第三則訊息之前載入了先前的對話交流內容。

@@ -1,17 +1,17 @@
-[//]: # (title: マルチプラットフォームライブラリ公開の設定)
+[//]: # (title: マルチプラットフォームライブラリの公開の設定)
 
-マルチプラットフォームライブラリの公開先は、以下のさまざまな場所に設定できます：
+マルチプラットフォームライブラリの公開先として、さまざまな場所を設定できます。
 
 * [ローカルMavenリポジトリ](#publishing-to-a-local-maven-repository)
-* Maven Centralリポジトリ。アカウント資格情報の設定、ライブラリメタデータのカスタマイズ、および公開プラグインの設定方法については、[チュートリアル](multiplatform-publish-libraries-to-maven.md)をご覧ください。
-* GitHubリポジトリ。詳細については、GitHubの[GitHub Packages](https://docs.github.com/en/packages)に関するドキュメントを参照してください。
+* Maven Centralリポジトリ。アカウント認証情報の設定、ライブラリメタデータのカスタマイズ、および公開プラグインの設定方法については、[チュートリアル](multiplatform-publish-libraries-to-maven.md)をご覧ください。
+* GitHubリポジトリ。詳細については、[GitHub Packages](https://docs.github.com/en/packages)に関するGitHubのドキュメントを参照してください。
 
 ## ローカルMavenリポジトリへの公開 {id="publishing-to-a-local-maven-repository"}
 
-`maven-publish` Gradleプラグインを使用して、マルチプラットフォームライブラリをローカルMavenリポジトリに公開できます：
+`maven-publish` Gradleプラグインを使用すると、マルチプラットフォームライブラリをローカルMavenリポジトリに公開できます。
 
 1. `shared/build.gradle.kts` ファイルに、[`maven-publish` Gradleプラグイン](https://docs.gradle.org/current/userguide/publishing_maven.html)を追加します。
-2. ライブラリのグループ（group）とバージョン（version）、および公開先の[リポジトリ](https://docs.gradle.org/current/userguide/publishing_maven.html#publishing_maven:repositories)を指定します：
+2. ライブラリのグループとバージョン、および公開先の[リポジトリ](https://docs.gradle.org/current/userguide/publishing_maven.html#publishing_maven:repositories)を指定します。
 
    ```kotlin
    plugins {
@@ -31,18 +31,17 @@
    }
    ```
 
-`maven-publish` と併用すると、Kotlinプラグインは、現在のホストでビルド可能な各ターゲットに対して公開物（Publication）を自動的に作成します。ただし、Androidターゲットについては、[公開を設定するための追加ステップ](#publish-an-android-library)が必要です。
+`maven-publish` と併用すると、Kotlinプラグインは、現在のホスト上でビルドできる各ターゲット向けのパブリケーションを自動的に作成します（ただし、[公開を設定するための追加ステップ](#publish-an-android-library)が必要なAndroidターゲットを除きます）。
 
-## 公開物の構造 {id="structure-of-publications"}
+## パブリケーションの構造 {id="structure-of-publications"}
 
-Kotlinマルチプラットフォームライブラリの公開物には、特定のターゲットごとに対応する複数のMaven公開物が含まれます。さらに、ライブラリ全体を表すアンブレラ「ルート（root）」公開物である `kotlinMultiplatform` も公開されます。
+Kotlin Multiplatformライブラリのパブリケーションには、特定のターゲットにそれぞれ対応する複数のMavenパブリケーションが含まれます。さらに、ライブラリ全体を表す包括的な（umbrella）*ルート*パブリケーションである `kotlinMultiplatform` も公開されます。
 
-共通ソースセット（common source set）に[依存関係](multiplatform-add-dependencies.md)として追加されると、ルート公開物は自動的に適切なプラットフォーム固有のアーティファクトに解決されます。
+commonソースセットに[依存関係](multiplatform-add-dependencies.md)として追加されると、ルートパブリケーションは適切なプラットフォーム固有のアーティファクトに自動的に解決されます。
 
-### ターゲット固有の公開物とルート公開物 {id="target-specific-and-root-publications"}
+### ターゲット固有のパブリケーションとルートパブリケーション {id="target-specific-and-root-publications"}
 
-KotlinマルチプラットフォームGradleプラグインは、ターゲットごとに個別の公開物を設定します。
-以下のプロジェクト構成を考えてみましょう：
+Kotlin Multiplatform Gradleプラグインは、ターゲットごとに個別のパブリケーションを設定します。次のプロジェクト設定を考えてみましょう。
 
 ```kotlin
 // projectName = "lib"
@@ -55,53 +54,52 @@ kotlin {
 }
 ```
 
-この構成では、以下のMaven公開物が生成されます：
+この構成により、以下のMavenパブリケーションが生成されます。
 
-**ターゲット固有の公開物**
+**ターゲット固有のパブリケーション**
 
-* `jvm` ターゲット用：`test:lib-jvm:1.0`
-* `iosArm64` ターゲット用：`test:lib-iosarm64:1.0`
+* `jvm` ターゲット向け: `test:lib-jvm:1.0`
+* `iosArm64` ターゲット向け: `test:lib-iosarm64:1.0`
 
-各ターゲット固有の公開物は独立しています。例えば、`publishJvmPublicationTo<MavenRepositoryName>` を実行するとJVMモジュールのみが公開され、他のモジュールは公開されないままになります。
+各ターゲット固有のパブリケーションは独立しています。たとえば、`publishJvmPublicationTo<MavenRepositoryName>` を実行するとJVMモジュールのみが公開され、他のモジュールは未公開のままになります。
 
-**ルート公開物**
+**ルートパブリケーション**
 
-`kotlinMultiplatform` ルート公開物：`test:lib:1.0`
+`kotlinMultiplatform` ルートパブリケーション: `test:lib:1.0`。
 
-ルート公開物は、すべてのターゲット固有の公開物を参照するエントリポイントとして機能します。これにはメタデータアーティファクトが含まれており、個別のプラットフォームアーティファクトの期待されるURLや座標（coordinates）など、他の公開物への参照を含めることで、適切な依存関係の解決を保証します。
+ルートパブリケーションは、すべてのターゲット固有のパブリケーションを参照するエントリーポイントとして機能します。これにはメタデータアーティファクトが含まれており、他のパブリケーションへの参照（個々のプラットフォームアーティファクトに対する想定されるURLや座標（coordinates））を含めることで、適切な依存関係の解決を保証します。
 
-* Maven Centralなどの一部のリポジトリでは、ルートモジュールにクラシファイアのないJARアーティファクト（例：`kotlinMultiplatform-1.0.jar`）を含める必要があります。Kotlinマルチプラットフォームプラグインは、必要なアーティファクトを埋め込みメタデータアーティファクトとともに自動的に生成します。つまり、リポジトリの要件を満たすためにライブラリのルートモジュールに空のアーティファクトを手動で追加する必要はありません。
+* Maven Centralなどの一部のリポジトリでは、ルートモジュールに `kotlinMultiplatform-1.0.jar` のようにクラシファイア（classifier）のないJARアーティファクトを含めることが求められます。Kotlin Multiplatformプラグインは、メタデータアーティファクトが埋め込まれた必要なアーティファクトを自動的に生成します。これにより、リポジトリの要件を満たすためにライブラリのルートモジュールに空のアーティファクトを追加する必要がなくなります。
 
-  > [Gradle](multiplatform-configure-compilations.md#compilation-for-jvm) および [Maven](https://kotlinlang.org/docs/maven.html#create-jar-file) ビルドシステムでのJARアーティファクト生成についての詳細はこちらをご覧ください。
+  > [Gradle](multiplatform-configure-compilations.md#compilation-for-jvm) および [Maven](https://kotlinlang.org/docs/maven.html#create-jar-file) ビルドシステムでのJARアーティファクト生成の詳細をご覧ください。
   >
   {style="tip"}
 
-* リポジトリで要求される場合、`kotlinMultiplatform` 公開物にはソースやドキュメントのアーティファクトも必要になることがあります。その場合は、公開物のスコープ内で [`artifact()`](https://docs.gradle.org/current/javadoc/org/gradle/api/publish/maven/MavenPublication.html#artifact-java.lang.Object-) を使用してください。
+* リポジトリで要求されている場合、`kotlinMultiplatform` パブリケーションにはソースコードやドキュメントのアーティファクトも必要な場合があります。その場合は、パブリケーションのスコープ内で [`artifact()`](https://docs.gradle.org/current/javadoc/org/gradle/api/publish/maven/MavenPublication.html#artifact-java.lang.Object-) を使用してください。
 
 ### ライブラリ全体の公開 {id="publishing-a-complete-library"}
 
-必要なすべてのアーティファクトを1ステップで公開するには、アンブレラタスクである `publishAllPublicationsTo<MavenRepositoryName>` を使用します。
-例：
+必要なすべてのアーティファクトを一度に公開するには、`publishAllPublicationsTo<MavenRepositoryName>` アンブレラタスクを使用します。例：
 
 ```bash
 ./gradlew publishAllPublicationsToGithubPackagesRepository
 ```
 
-Maven Localに公開する場合は、特別なタスクを使用できます：
+Maven Localに公開する場合は、専用のタスクを使用できます。
 
 ```bash
 ./gradlew publishToMavenLocal
 ```
 
-これらのタスクにより、すべてのターゲット固有の公開物とルート公開物がまとめて公開され、ライブラリが依存関係の解決に完全に利用可能な状態になります。
+これらのタスクにより、すべてのターゲット固有のパブリケーションとルートパブリケーションがまとめて公開され、ライブラリが依存関係解決のために完全に利用可能になります。
 
-あるいは、個別の公開タスクを使用することもできます。最初にルート公開を実行します：
+または、個別のパブリケーションタスクを使用することもできます。まずルートパブリケーションを実行します。
 
 ```bash
 ./gradlew publishKotlinMultiplatformPublicationToMavenLocal
 ```
 
-このタスクは、ターゲット固有の公開物に関する情報を含む `*.module` ファイルを公開しますが、ターゲット自体は公開されないままです。プロセスを完了するには、各ターゲット固有の公開物を個別に公開します：
+このタスクはターゲット固有のパブリケーションに関する情報を含む `*.module` ファイルを公開しますが、ターゲット自体は未公開のままです。プロセスを完了するには、ターゲット固有の各パブリケーションを個別に公開します。
 
 ```bash
 ./gradlew publish<TargetName>PublicationToMavenLocal
@@ -109,37 +107,58 @@ Maven Localに公開する場合は、特別なタスクを使用できます：
 
 これにより、すべてのアーティファクトが利用可能になり、正しく参照されることが保証されます。
 
+## 公開フォーマット {id="publication-format"}
+<primary-label ref="Experimental"/>
+
+デフォルトでは、Kotlin Multiplatformはプラットフォームアーティファクトを個別に公開します。プラットフォームアーティファクトを単一の `.kar` アーカイブとして公開するフォーマットをオプトインできます（JVMとAndroidを除く）。`.kar` ファイルは、さらにXZで圧縮されたZIPアーカイブです。
+
+このフォーマットにより、公開されるファイルの数とサイズが削減され、ライブラリが [Maven Centralの公開サイズ制限](https://central.sonatype.org/publish/maven-central-publishing-limits/) 内に収まるようになります。ターゲットを追加してもファイルが追加で作成されなくなり、パブリケーション全体のサイズが以前の単一ターゲットのパブリケーションよりも小さくなる可能性があります。
+
+特定のモジュールで `.kar` フォーマットの公開を有効にするには、モジュールのビルドスクリプトで次のように設定します。
+
+```kotlin
+kotlin {
+    publishing {
+        publicationFormat.set(KotlinPublicationFormat.KOTLIN_ARCHIVE)
+    }
+}
+```
+
+プロジェクト内のすべてのモジュールで有効にするには、`gradle.properties` に次のプロパティを追加します。
+
+```properties
+kotlin.publicationFormat=KOTLIN_ARCHIVE
+```
+
+> `.kar` フォーマットでの公開は[実験的（Experimental）](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)ですが、そのようなアーティファクトの利用（consumption）はすべてのプロジェクトですでに利用可能です。
+>
+{style="note"}
+
 ## ホストの要件 {id="host-requirements"}
 
-Kotlin/Nativeはクロスコンパイルをサポートしており、任意のホストで必要な `.klib` アーティファクトを生成できます。
-ただし、留意すべきいくつかの制限があります。
+Kotlin/Nativeはクロスコンパイルをサポートしているため、任意のホストで必要な `.klib` アーティファクトを生成できます。ただし、留意すべきいくつかの制限事項があります。
 
-### Appleターゲットのコンパイル {id="compilation-for-apple-targets"}
+### Appleターゲット向けのコンパイル {id="compilation-for-apple-targets"}
 
-Appleターゲットを含むプロジェクトの場合、アーティファクトの生成には任意のホストを使用できます。
-ただし、以下の場合には引き続きMacマシンを使用する必要があります：
+Appleターゲットを含むプロジェクトのアーティファクトを生成するために、任意のホストを使用できます。ただし、以下の場合には引き続きMacマシンを使用する必要があります。
 
-* ライブラリまたは依存モジュールに [cinterop 依存関係](https://kotlinlang.org/docs/native-c-interop.html)がある場合。
-* プロジェクトに [CocoaPods 統合](multiplatform-cocoapods-overview.md)が設定されている場合。
+* ライブラリまたは依存モジュールに [cinterop の依存関係](https://kotlinlang.org/docs/native-c-interop.html) がある場合。
+* プロジェクトに [CocoaPods連携](multiplatform-cocoapods-overview.md) が設定されている場合。
 * Appleターゲット向けの[最終バイナリ](multiplatform-build-native-binaries.md)をビルドまたはテストする必要がある場合。
 
-### 公開の重複の回避 {id="duplicating-publications"}
+### パブリケーションの重複 {id="duplicating-publications"}
 
-リポジトリ内での公開の重複を避けるため、すべてのアーティファクトを単一のホストから公開してください。
-例えば、Maven Centralは重複した公開を明示的に禁止しており、重複が作成されるとプロセスが失敗します。
+リポジトリ内でパブリケーションが重複するのを防ぐため、すべてのアーティファクトは単一のホストから公開してください。たとえば、Maven Centralでは重複したパブリケーションが明示的に禁止されており、重複が発生した場合は処理が失敗します。
 
 ## Androidライブラリの公開 {id="publish-an-android-library"}
 
-Androidライブラリを公開するには、追加の設定が必要です。
-デフォルトでは、Androidライブラリのアーティファクトは公開されません。
+Androidライブラリを公開するには、追加の設定を行う必要があります。デフォルトでは、Androidライブラリのアーティファクトは何も公開されません。
 
-> このセクションでは、Android Gradle Libraryプラグインを使用していることを前提としています。
-> プラグインの設定方法、または従来の `com.android.library` プラグインからの移行方法については、Androidドキュメントの [Set up the Android Gradle Library Plugin](https://developer.android.com/kotlin/multiplatform/plugin#migrate) ページを参照してください。
+> このセクションは、Android Gradle Library Pluginを使用していることを前提としています。プラグインのセットアップや、従来の `com.android.library` プラグインからの移行に関するガイドについては、Androidドキュメントの [Set up the Android Gradle Library Plugin](https://developer.android.com/kotlin/multiplatform/plugin#migrate) ページを参照してください。
 > 
 {style="note"}
 
-アーティファクトを公開するには、`shared/build.gradle.kts` ファイルに `androidLibrary {}` ブロックを追加し、KMP DSLを使用して公開を設定します。
-例：
+アーティファクトを公開するには、`shared/build.gradle.kts` ファイルに `androidLibrary {}` ブロックを追加し、KMP DSLを使用して公開を設定します。例：
 
 ```kotlin
 kotlin {
@@ -148,8 +167,8 @@ kotlin {
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
 
-        // Javaコンパイルのサポートを有効にします。
-        // Javaコンパイルが不要な場合にビルド時間を改善します。
+        // Javaコンパイルのサポートを有効化します。
+        // これにより、Javaコンパイルが不要な場合のビルド時間が改善されます
         withJava()
 
         compilations.configureEach {
@@ -163,18 +182,17 @@ kotlin {
 }
 ```
 
-Android Gradle Libraryプラグインはプロダクトフレーバー（product flavors）やビルドバリアント（build variants）をサポートしておらず、構成を簡素化していることに注意してください。
-その結果、テストソースセットと構成を作成するにはオプトイン（明示的な有効化）が必要です。例：
+Android Gradle Libraryプラグインはプロダクトフレーバー（product flavors）やビルドバリアント（build variants）をサポートしておらず、設定が簡素化されている点に注意してください。その結果、テストソースセットと構成を作成するにはオプトインする必要があります。例：
 
 ```kotlin
 kotlin {
     androidLibrary {
         // ...
 
-        // ホスト側（ユニット）テストを有効にして設定するためにオプトインします
+        // ホスト側（ユニット）テストを有効化および設定するためにオプトイン
         withHostTestBuilder {}.configure {}
 
-        // ソースセット名を指定して、デバイス側のテストを有効にするためにオプトインします
+        // ソースセット名を指定して、デバイステストを有効化するためにオプトイン
         withDeviceTestBuilder {
             sourceSetTreeName = "test"
         }
@@ -184,7 +202,7 @@ kotlin {
 }
 ```
 
-以前は、例えばGitHubアクションでテストを実行する場合、debugとreleaseバリアントを個別に指定する必要がありました：
+以前は、たとえばGitHub Actionsでテストを実行する場合、debugバリアントとreleaseバリアントを個別に指定する必要がありました。
 
 ```yaml
 - target: testDebugUnitTest
@@ -193,18 +211,18 @@ kotlin {
   os: ubuntu-latest
 ```
 
-Android Gradle Libraryプラグインでは、ソースセット名を指定した一般的なターゲットのみを指定するだけで済みます：
+Android Gradle Libraryプラグインを使用すると、ソースセット名を含む一般的なターゲットのみを指定するだけで済みます。
 
 ```yaml
 - target: testAndroidHostTest
   os: ubuntu-latest
 ```
 
-## ソースの公開を無効にする {id="disable-sources-publication"}
+## ソースコード公開の無効化 {id="disable-sources-publication"}
 
-デフォルトでは、KotlinマルチプラットフォームGradleプラグインは指定されたすべてのターゲットのソース（sources）を公開します。しかし、`shared/build.gradle.kts` ファイルの `withSourcesJar()` APIを使用して、ソースの公開を設定したり無効にしたりできます。
+デフォルトでは、Kotlin Multiplatform Gradleプラグインは指定されたすべてのターゲットのソースコードを公開します。ただし、`shared/build.gradle.kts` ファイルで `withSourcesJar()` APIを使用して、ソースコードの公開を設定・無効化できます。
 
-* すべてのターゲットでソースの公開を無効にする：
+* すべてのターゲットに対してソースコードの公開を無効にする場合:
 
   ```kotlin
   kotlin {
@@ -215,11 +233,11 @@ Android Gradle Libraryプラグインでは、ソースセット名を指定し�
   }
   ```
 
-* 指定したターゲットのみでソースの公開を無効にする：
+* 指定したターゲットのみソースコードの公開を無効にする場合:
 
   ```kotlin
   kotlin {
-       // JVMのみソースの公開を無効にする：
+       // JVMに対してのみソースコードの公開を無効化:
       jvm {
           withSourcesJar(publish = false)
       }
@@ -227,11 +245,11 @@ Android Gradle Libraryプラグインでは、ソースセット名を指定し�
   }
   ```
 
-* 指定したターゲット以外のすべてのターゲットでソースの公開を無効にする：
+* 指定したターゲット以外のすべてのターゲットに対してソースコードの公開を無効にする場合:
 
   ```kotlin
   kotlin {
-      // JVM以外のすべてのターゲットでソースの公開を無効にする：
+      // JVM以外のすべてのターゲットに対してソースコードの公開を無効化:
       withSourcesJar(publish = false)
 
       jvm {
@@ -241,13 +259,13 @@ Android Gradle Libraryプラグインでは、ソースセット名を指定し�
   }
   ```
 
-## ライブラリを宣伝する {id="promote-your-library"}
+## ライブラリのプロモーション {id="promote-your-library"}
 
-あなたのライブラリは、[JetBrainsのマルチプラットフォームライブラリカタログ](https://klibs.io/)に掲載される可能性があります。このカタログは、ターゲットプラットフォームに基づいてKotlinマルチプラットフォームライブラリを簡単に探せるように設計されています。
+ライブラリを [JetBrainsのマルチプラットフォームライブラリカタログ](https://klibs.io/) に掲載することができます。これは、ターゲットプラットフォームに基づいてKotlin Multiplatformライブラリを簡単に検索できるように設計されています。
 
-基準を満たすライブラリは自動的に追加されます。カタログにライブラリが表示されるようにするための詳細については、[FAQ](https://klibs.io/faq) を参照してください。
+基準を満たすライブラリは自動的に追加されます。ライブラリが確実にカタログに掲載されるようにする方法についての詳細は、[FAQ](https://klibs.io/faq) を参照してください。
 
 ## 次のステップ {id="what-s-next"}
 
-* [KotlinマルチプラットフォームライブラリをMaven Centralリポジトリに公開する方法を学ぶ](multiplatform-publish-libraries-to-maven.md)
-* [Kotlinマルチプラットフォーム向けライブラリ設計のベストプラクティスとヒントについては、ライブラリ作成者向けガイドラインを参照してください](https://kotlinlang.org/docs/api-guidelines-build-for-multiplatform.html)
+* [Kotlin MultiplatformライブラリをMaven Centralリポジトリに公開する方法を学ぶ](multiplatform-publish-libraries-to-maven.md)
+* [Kotlin Multiplatform向けライブラリ設計のベストプラクティスとヒントについては、ライブラリ作成者向けガイドラインを参照してください](https://kotlinlang.org/docs/api-guidelines-build-for-multiplatform.html)

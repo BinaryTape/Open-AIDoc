@@ -1,76 +1,83 @@
 [//]: # (title: 未使用的傳回值檢查器)
 
-<primary-label ref="experimental-general"/>
+未使用的傳回值檢查器會偵測「被忽略的結果 (ignored results)」。
+這些是從運算式傳回的值，產生非 `Unit`、`Nothing` 或 `Nothing?` 的型別，且符合以下未被使用的情況：
 
-> 此功能計畫在未來的 Kotlin 版本中穩定並改進。
-> 歡迎在我們的問題追蹤器 [YouTrack](https://youtrack.jetbrains.com/issue/KT-12719) 中提供您的回饋。
-> 
-> 若要了解更多資訊，請參閱相關的 [KEEP 提案](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md)。
->
-{style="note"}
+* 未儲存於變數或屬性中。
+* 未被傳回或拋出。
+* 未作為引數傳遞給另一個函式。
+* 未在呼叫或安全呼叫中用作接收者 (receiver)。
+* 未在 `if`、`when` 或 `while` 等條件中進行檢查。
+* 未作為 Lambda 的最後一個陳述式使用。
 
-未使用的傳回值檢查器讓您可以偵測 *被忽略的結果*。
-這些是從運算式傳回的值，其產出的內容不是
-`Unit`、`Nothing` 或 `Nothing?`，且未被：
+此檢查器不會對 `++` 和 `--` 等遞增運算，或是右手邊會結束目前函式的布林捷徑運算（例如 `condition || return`）回報被忽略的結果。
 
-* 儲存在變數或屬性中。
-* 傳回或拋出。
-* 作為引數傳遞給另一個函式。
-* 在呼叫或安全呼叫中用作接收者。
-* 在 `if`、`when` 或 `while` 等條件中進行檢查。
-* 用作 Lambda 的最後一個陳述式。
+你可以使用未使用的傳回值檢查器來找出因函式呼叫產生了有意義的結果、但該結果卻被靜默捨棄而導致的錯誤 (bug)。
+這有助於防止非預期的行為，並使此類問題更容易被追蹤定位。
 
-檢查器不會報告遞增作業（如 `++` 和 `--`）中被忽略的結果，
-也不會報告右側會結束目前函式的布林捷徑，例如 `condition || return`。
-
-您可以使用未使用的傳回值檢查器來找出那些函式呼叫產出了有意義的結果、但該結果卻被無聲丟棄的錯誤。
-這有助於防止非預期的行為，並使此類問題更容易追蹤。
-
-以下是一個範例，其中建立了一個字串但從未被使用，因此檢查器將其報告為被忽略的結果：
+以下範例中建立了一個字串但從未使用，因此檢查器將其回報為被忽略的結果：
 
 ```kotlin
 fun formatGreeting(name: String): String {
     if (name.isBlank()) return "Hello, anonymous user!"
     if (!name.contains(' ')) {
-        // 檢查器會報告一條警告，指出此結果被忽略：
+        // 檢查器會發出警告回報此結果被忽略：
         // "Unused return value of 'plus'."
         "Hello, " + name.replaceFirstChar(Char::titlecase) + "!"
     }
-    val (first, last) = name.split(' ')
+    val [first, last] = name.split(' ')
     return "Hello, $first! Or should I call you Dr. $last?"
 }
 ```
 
+> 若要深入了解未使用的傳回值檢查器，請參閱相關的 [KEEP 提案](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md)。
+>
+{style="note"}
+
 ## 設定未使用的傳回值檢查器 {id="configure-the-unused-return-value-checker"}
 
-您可以使用 `-Xreturn-value-checker` 編譯器選項來控制編譯器如何報告被忽略的結果。
+你可以選擇下列其中一種模式來控制編譯器如何回報被忽略的結果：
 
-它具有以下模式：
+* `check`：啟用檢查器，並針對來自[已標記函式](#mark-functions-to-check-ignored-results)的被忽略結果回報警告（預設）。
+* `full`：啟用檢查器，將專案中的所有函式均視為[已標記](#mark-functions-to-check-ignored-results)，並對被忽略的結果回報警告。
+* `disable`：停用未使用的傳回值檢查器。
 
-* `disable` 停用未使用的傳回值檢查器（預設）。
-* `check` 啟用檢查器，並針對來自[已標記函式](#mark-functions-to-check-ignored-results)的被忽略結果報告警告。
-* `full` 啟用檢查器，將專案中的所有函式視為[已標記](#mark-functions-to-check-ignored-results)，並報告被忽略結果的警告。
-
-> 所有標記的函式都會依此傳遞，如果在將您的程式碼作為相依性使用的專案中啟用了檢查器，則會報告被忽略的結果。
+> 所有標記的函式都會以此狀態傳播，如果將你的程式碼作為相依性引用的專案中啟用了檢查器，也會回報被忽略的結果。
 > 
 {style="note"}
 
-要在您的專案中使用未使用的傳回值檢查器，請將編譯器選項新增到您的組建組態檔案中：
+若要使用不同的模式，請在組建組態檔案中進行設定：
 
-<tabs>
+<tabs group="build-system">
 <tab id="kotlin" title="Gradle">
 
+`returnValueCheckerMode` Gradle DSL 屬性控制檢查器在主要原始碼集中使用的模式。
+
+你可以使用 `returnValueCheckerModeForTests` 屬性單獨為非主要原始碼集設定檢查器。
+例如，你可以在較大的專案中採用此功能時，針對測試停用檢查器：
+
 ```kotlin
-// build.gradle(.kts)
+// build.gradle.kts
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
+
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xreturn-value-checker=check")
-    }
+    // 主要原始碼集使用 full 模式
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+    
+    // 針對非主要原始碼集停用檢查器
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 ```
+
+如果你未設定 `returnValueCheckerModeForTests` 屬性，它將使用 `returnValueCheckerMode` 屬性的值：
+
 </tab>
 
 <tab id="maven" title="Maven">
+
+對於 Maven 專案，請在 `pom.xml` 檔案中新增 `-Xreturn-value-checker` 編譯器選項：
 
 ```xml
 <!-- pom.xml -->
@@ -79,7 +86,7 @@ kotlin {
     ..
     <configuration>
         <args>
-            <arg>-Xreturn-value-checker=check</arg>
+            <arg>-Xreturn-value-checker=full</arg>
         </args>
     </configuration>
 </plugin>
@@ -90,17 +97,19 @@ kotlin {
 
 ## 標記函式以檢查被忽略的結果 {id="mark-functions-to-check-ignored-results"}
 
-當您將 [`-Xreturn-value-checker` 編譯器選項](#configure-the-unused-return-value-checker)設定為 `check` 時，
-檢查器僅會報告來自已標記運算式的被忽略結果，例如 Kotlin 標準函式庫中的大多數函式。
+在預設的 `check` 模式下，檢查器僅會回報來自已標記函式（包含 Kotlin 標準庫中的大多數函式）中被忽略的結果。
 
-要標記您自己的程式碼，
-請使用 [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/) 註解。
-您可以根據想要檢查器涵蓋的作用域，將其套用於檔案、類別或函式。
+> 檢查器也會回報來自 Lambda 呼叫中被忽略的結果，因為它們使用的是標準庫中不可忽略的 `invoke()` 運算子。
+>
+{style="note"}
 
-例如，您可以標記整個檔案：
+若要標記你自己的程式碼，請使用 [`@MustUseReturnValues`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-must-use-return-values/) 註解。
+你可以根據希望檢查器涵蓋的作用域，將其套用至檔案或類別。
+
+例如，你可以標記整個檔案：
 
 ```kotlin
-// 標記此檔案中的所有函式和類別，以便檢查器報告未使用的傳回值
+// 標記此檔案中的所有函式與類別，以便檢查器回報未使用的傳回值
 @file:MustUseReturnValues
 
 package my.project
@@ -108,10 +117,10 @@ package my.project
 fun someFunction(): String
 ```
 
-或標記特定的類別：
+或是特定類別：
 
 ```kotlin
-// 標記此類別中的所有函式，以便檢查器報告未使用的傳回值
+// 標記此類別中的所有函式，以便檢查器回報未使用的傳回值
 @MustUseReturnValues
 class Greeter {
     fun greet(name: String): String = "Hello, $name"
@@ -120,15 +129,14 @@ class Greeter {
 fun someFunction(): Int = ...
 ```
 
-> 您可以透過將 `-Xreturn-value-checker` 編譯器選項設定為 `full` 來將檢查器套用到整個專案。
-> 使用此選項，您不必在程式碼中標註 `@MustUseReturnValues`。
+> 在 `full` 模式下，你不必在程式碼中加上 `@MustUseReturnValues` 註解。
 >
 {style="note"}
 
-## 隱藏被忽略結果的報告 {id="suppress-reports-for-ignored-results"}
+## 隱藏被忽略結果的回報 {id="suppress-reports-for-ignored-results"}
 
-您可以透過在特定函式上加上 [`@IgnorableReturnValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/) 註解來隱藏其報告。
-請在那些忽略傳回值是常見且預期的函式上加上註解，例如 `MutableList.add`：
+你可以透過在特定函式上加上 [`@IgnorableReturnValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-ignorable-return-value/) 註解來隱藏回報。
+適用於通常預期可以忽略其結果的函式，例如 `MutableList.add`：
 
 ```kotlin
 @IgnorableReturnValue
@@ -137,16 +145,16 @@ fun <T> MutableList<T>.addAndIgnoreResult(element: T): Boolean {
 }
 ```
 
-您可以在不註解函式本身的情況下隱藏警告。
-若要執行此操作，請使用底線語法 (`_`) 將結果指派給特殊的無名變數：
+你也可以在不註解函式本身的情況下隱藏警告。
+為此，可以使用底線語法（`_`）將結果指派給特殊的未命名變數：
 
 ```kotlin
-// 非可忽略的函式
+// 不可忽略的函式
 fun computeValue(): Int = 42
 
 fun main() {
 
-    // 報告警告：結果被忽略
+    // 回報警告：結果被忽略
     computeValue()
 
     // 僅在此呼叫點使用特殊的未使用變數來隱藏警告
@@ -154,13 +162,13 @@ fun main() {
 }
 ```
 
-### 函式覆寫中被忽略的結果 {id="ignored-results-in-function-overrides"}
+### 函式覆寫中的被忽略結果 {id="ignored-results-in-function-overrides"}
 
-當您覆寫一個函式時，該覆寫會繼承基底宣告上註解所定義的報告規則。
-這也適用於基底宣告屬於 Kotlin 標準函式庫或其他函式庫相依性的情況，因此檢查器會針對 `Any.hashCode()` 等函式的覆寫報告被忽略的結果。
+當你覆寫一個函式時，該覆寫會繼承基底宣告上註解所定義的回報規則。
+當基底宣告屬於 Kotlin 標準庫或其他程式庫相依項時也同樣適用，因此檢查器會對覆寫 `Any.hashCode()` 等函式的被忽略結果發出回報。
 
-此外，您不能使用另一個[要求必須使用其傳回值的函式](#mark-functions-to-check-ignored-results)來覆寫標記有 `@IgnorableReturnValue` 的函式。
-然而，當結果可以被安全忽略時，您可以在標記有 `@MustUseReturnValues` 的類別或介面中，將覆寫標記為 `@IgnorableReturnValue`：
+此外，你不能使用[要求使用其傳回值](#mark-functions-to-check-ignored-results)的函式來覆寫標記為 `@IgnorableReturnValue` 的函式。
+不過，在已加上 `@MustUseReturnValues` 註解的類別或介面中，如果覆寫函式的結果可以安全忽略，你可以將其標記為 `@IgnorableReturnValue`：
 
 ```kotlin
 @MustUseReturnValues
@@ -174,7 +182,7 @@ object SilentGreeter : Greeter {
 }
 
 fun check(g: Greeter) {
-    // 報告警告：未使用的傳回值
+    // 回報警告：未使用的傳回值
     g.greet("John")
 
     // 沒有警告
@@ -185,9 +193,9 @@ fun check(g: Greeter) {
 ## 在高階函數中檢查未使用的結果 {id="check-for-unused-results-in-higher-order-functions"}
 
 某些高階函數（例如 `let` 作用域函式）會傳回 Lambda 的結果。
-要檢查高階函數中未使用的 Lambda 結果，請將[實驗性](components-stability.md#stability-levels-explained) `returnsResultOf()` 合約新增到該函式的合約中。
+若要檢查高階函數中未使用的 Lambda 結果，請在該函式的契約中新增 [`returnsResultOf()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.contracts/-contract-builder/returns-result-of.html) 契約。
 
-> Kotlin 合約目前處於實驗性階段。要啟用此功能，請在宣告帶有合約的函式時新增 `@OptIn(ExperimentalContracts::class)` 註解。
+> Kotlin 契約目前屬於實驗性 (Experimental) 功能。若要啟用，請在宣告帶有契約的函式時新增 `@OptIn(ExperimentalContracts::class)` 註解。
 >
 {style="warning"}
 
@@ -206,63 +214,26 @@ inline fun <T, R> T.customLet(block: (T) -> R): R {
 }
 ```
 
-接著您可以使用帶有此合約的函式（例如 `.customLet()`）來檢查 Lambda 結果是否被使用：
+接著，你可以使用具有此契約的函式（例如 `.customLet()`）來檢查 Lambda 結果是否已被使用：
 
 ```kotlin
 fun handleNullablePackageName(packageName: String?, builder: StringBuilder) {
-    // 檢查器不會報告警告，因為 append() 的傳回值可以被忽略
+    // 檢查器不會回報警告，因為 append() 的傳回值可以被忽略
     packageName?.customLet { builder.append(it) }
 
-    // 檢查器會報告警告，因為傳回的字串未被使用
+    // 檢查器會回報警告，因為傳回的字串未被使用
     packageName?.customLet { "kotlin.$it" }
 }
 ```
 
-> `returnsResultOf()` 合約需要單獨的編譯器選項才能啟用。
-> 請注意，使用它會產出預發佈二進位檔，早於 2.4.0 版的 Kotlin 編譯器版本將無法讀取這些檔案。
+> `returnsResultOf()` 契約產生的預發行二進位檔案，Kotlin 編譯器 2.4.0 及更早版本無法讀取。
 >
 {style="warning"}
 
-要在您的專案中啟用此功能，請將以下編譯器選項新增到您的組建檔案中：
-
-<tabs group="build-system">
-<tab title="Gradle" group-key="gradle">
-
-```kotlin
-// build.gradle(.kts)
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-Xallow-returns-result-of")
-    }
-}
-```
-
-</tab> 
-<tab title="Maven" group-key="maven">
-
-```xml
-<!-- pom.xml -->
-<build>
-    <plugins>
-        <plugin>
-            <groupId>org.jetbrains.kotlin</groupId>
-            <artifactId>kotlin-maven-plugin</artifactId>
-            <configuration>
-                <args>
-                    <arg>-Xallow-returns-result-of</arg>
-                </args>
-            </configuration>
-        </plugin>
-    </plugins>
-</build>
-```
-</tab> 
-</tabs>
-
 ## 與 Java 註解的互通性 {id="interoperability-with-java-annotations"}
 
-某些 Java 函式庫使用類似的機制但使用不同的註解。
-未使用的傳回值檢查器將以下註解視為等同於使用 `@MustUseReturnValues`：
+某些 Java 程式庫使用不同註解提供類似的機制。
+未使用的傳回值檢查器會將下列註解視為等同於使用 `@MustUseReturnValues`：
 
 * [`com.google.errorprone.annotations.CheckReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CheckReturnValue.html)
 * [`edu.umd.cs.findbugs.annotations.CheckReturnValue`](https://findbugs.sourceforge.net/api/edu/umd/cs/findbugs/annotations/CheckReturnValue.html)
@@ -270,4 +241,4 @@ kotlin {
 * [`org.springframework.lang.CheckReturnValue`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/lang/CheckReturnValue.html)
 * [`org.jooq.CheckReturnValue`](https://www.jooq.org/javadoc/latest/org.jooq/org/jooq/CheckReturnValue.html)
 
-它也將 [`com.google.errorprone.annotations.CanIgnoreReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CanIgnoreReturnValue.html) 視為等同於使用 `@IgnorableReturnValue`。
+它還會將 [`com.google.errorprone.annotations.CanIgnoreReturnValue`](https://errorprone.info/api/latest/com/google/errorprone/annotations/CanIgnoreReturnValue.html) 視為等同於使用 `@IgnorableReturnValue`。

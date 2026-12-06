@@ -1,40 +1,39 @@
 [//]: # (title: WebGL 互通性)
-<primary-label ref="EAP"/>
+<primary-label ref="Experimental"/>
 
 <web-summary>
-   了解如何將 WebGL 與 Compose Multiplatform 搭配使用：
+   了解如何在 Compose Multiplatform 中使用 WebGL：
    將 WebGL 內容繪製到紋理中、與 Compose UI 一同顯示，並在 Web 應用程式中整合 JavaScript WebGL 渲染器。
 </web-summary>
 
-[//]: # (TODO After release change label to Experimental) 
-
 <tldr>
-    你可以在 Web 應用程式的 Compose UI 中納入 WebGL 圖形。使用 Compose 提供的 WebGL 上下文繪製到紋理中，
-    然後將其與其他 UI 元素一同顯示。
+    您可以在 Web 應用程式的 Compose UI 中加入 WebGL 圖形。使用 Compose 提供的 WebGL 上下文繪製到紋理中，
+    然後與其他 UI 元素一同顯示。
 </tldr>
 
-[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) 是一個用於渲染硬體加速 2D 與 3D 圖形的瀏覽器 API。在 Compose Multiplatform 應用程式中，你可以將其用於：
+[WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API) 是一個用於渲染硬體加速 2D 和 3D 圖形的瀏覽器 API。在 Compose Multiplatform 應用程式中，您可以用它來實現：
 
 * [自訂圖形](#render-a-webgl-texture)：繪製形狀、動畫或著色器效果。
 * [JavaScript 渲染器](#integrate-a-javascript-webgl-renderer)：整合現有的 JavaScript WebGL 渲染器以顯示 3D 場景或動畫角色。
 
-其他使用案例包括在 Compose 控制項和疊加層旁顯示影片畫格，
+其他使用案例包括在 Compose 控制項和疊加層旁顯示影片影格，
 或在瀏覽器支援的情況下，透過 [HTML-in-Canvas](https://developer.chrome.com/docs/web-platform/html-in-canvas)
-API 將 HTML 內容作為紋理進行實驗。
+API 嘗試將 HTML 內容作為紋理顯示。
 
 ## 渲染 WebGL 紋理 {id="render-a-webgl-texture"}
 
-`WebGLRenderTarget` 類別可讓你使用 WebGL 繪製到紋理中，並透過 `Painter` 物件在 Compose 中顯示結果。
+`WebGLRenderTarget` 類別可讓您使用 WebGL 繪製到紋理中，並透過 `Painter` 物件在 Compose 中顯示結果。
 若要渲染 WebGL 紋理：
 
 1. 使用 `rememberWebGLRenderTarget()` 建立 `WebGLRenderTarget` 執行個體。
    使用像素單位的 `IntSize`
-   或密度無關像素單位的 `DpSize` 指定紋理大小。
-2. 在 `target.render()` 區塊中使用目標的 `webGLContext` 進行繪製。
+   或與密度無關像素單位的 `DpSize` 指定紋理大小。
+2. 在 `target.render()` 區塊內使用目標的 `webGLContext` 進行繪製。
 3. 將 `target.painter` 傳遞給 `Image()` 可組合項以顯示結果。
 
-此 API 同時適用於 Kotlin/Wasm 與 Kotlin/JS Web 目標。以下範例在每個動畫畫格上更新紋理以產生脈衝色彩，並將其顯示在 `Image()` 可組合項內。請將其新增至 `wasmJsMain` 或 `jsMain` 原始碼集，
-或共用的 `webMain` 原始碼集中，並從你的 UI 呼叫 `ColorPulse()`：
+該 API 支援 Kotlin/Wasm 和 Kotlin/JS Web 目標。以下範例在每個動畫影格上更新紋理
+以產生脈衝色彩，並將其顯示在 `Image()` 可組合項內。請將其新增至 `wasmJsMain` 或 `jsMain` 原始碼集，
+或共用的 `webMain` 原始碼集，然後從 UI 中呼叫 `ColorPulse()`：
 
 ```kotlin
 import androidx.compose.foundation.Image
@@ -80,7 +79,7 @@ fun ColorPulse() {
                     val level = sin(phase) * 0.5f + 0.5f
 
                     with(target.webGLContext) {
-                        // 以脈衝顏色填滿紋理
+                        // 使用脈衝顏色填滿紋理
                         disable(WebGLRenderingContext.SCISSOR_TEST)
                         clearColor(0.15f * level, 0.55f * level, level, level)
                         clear(WebGLRenderingContext.COLOR_BUFFER_BIT)
@@ -100,24 +99,25 @@ fun ColorPulse() {
 
 ## 整合 JavaScript WebGL 渲染器 {id="integrate-a-javascript-webgl-renderer"}
 
-你可以使用現有的 JavaScript WebGL 渲染器（例如 [three.js](https://threejs.org/)）為 Compose UI 繪製內容。
+您可以使用現有的 JavaScript WebGL 渲染器（例如 [three.js](https://threejs.org/)）為 Compose UI 繪製內容。
 該渲染器會與 Compose 共享 WebGL 上下文，並繪製到目標的 framebuffer 中。
-若要將渲染器與 `WebGLRenderTarget` 搭配使用：
+若要搭配 `WebGLRenderTarget` 使用渲染器：
 
-1. 針對你的 Web 目標使用 JavaScript 互通性來為程式庫定義 Kotlin 繫結：
+1. 透過適用於您 Web 目標的 JavaScript 互通性為該程式庫定義 Kotlin 繫結：
    [Kotlin/Wasm](https://kotlinlang.org/docs/wasm-js-interop.html) 或
    [Kotlin/JS](https://kotlinlang.org/docs/js-interop.html)。
 2. 使用目標的 `htmlCanvas` 和 `webGLContext` 初始化渲染器。
-   讓 Compose 管理畫布大小和上下文的生命週期。
+   讓 Compose 管理 canvas 大小和上下文生命週期。
 3. 在 `target.render()` 區塊內繪製到 `target.framebuffer` 中。
    如果渲染器會快取圖形狀態，請在繪製前重設該快取。
    例如，three.js 為此提供了 `renderer.resetState()`。
-4. 在擁有該渲染器的可組合項中，使用 `DisposableEffect()` 在可組合項離開組合時釋放渲染器的資源。
+4. 在擁有該渲染器的可組合項中，使用 `DisposableEffect()` 在可組合項
+   離開組合時釋放渲染器的資源。
    如果清理作業修改了共享的 WebGL 上下文，請在之後呼叫 `target.markGLStateStale()`。
 
-以下範例使用已初始化的 three.js 渲染器繪製畫格。
-在此範例中，`target` 是一個 `WebGLRenderTarget`；`renderer`、`scene` 和 `camera` 是你的 three.js 物件；
-`threeTarget` 是 three.js 的渲染目標，其尺寸與 `target.size` 相符。
+以下範例使用已初始化的 three.js 渲染器繪製一個影格。
+在此範例中，`target` 是一個 `WebGLRenderTarget`；`renderer`、`scene` 和 `camera` 是您的 three.js 物件；
+`threeTarget` 是 three.js 的渲染目標，其尺寸與 `target.size` 一致。
 
 ```kotlin
 target.render {

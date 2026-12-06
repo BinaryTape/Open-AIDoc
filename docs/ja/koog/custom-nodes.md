@@ -1,23 +1,23 @@
 # カスタムノードの実装
 
 このページでは、Koogフレームワークで独自のカスタムノードを実装する方法について詳しく説明します。
-カスタムノードを使用すると、特定の操作を実行する再利用可能なコンポーネントを作成し、エージェントワークフローの機能を拡張できます。
+カスタムノードを使用すると、特定の操作を実行する再利用可能なコンポーネントを作成して、エージェントワークフローの機能を拡張できます。
 
-グラフノードとは何か、その使用方法、および既存のデフォルトノードの詳細については、[グラフノード](nodes-and-components.md)を参照してください。
+グラフノードの概要、その使用法、および既存のデフォルトノードの詳細については、[Graph nodes](nodes-and-components.md) を参照してください。
 
 ## ノードアーキテクチャの概要 {id="node-architecture-overview"}
 
-実装の詳細に入る前に、Koogフレームワークにおけるノードのアーキテクチャを理解することが重要です。ノードはエージェントワークフローの基本的な構成要素であり、各ノードはワークフローにおける特定の操作や変換を表します。ノード間をエッジ（Edge）で接続することで、ノード間の実行の流れを定義します。
+実装の詳細に入る前に、Koogフレームワークにおけるノードのアーキテクチャを理解することが重要です。ノードはエージェントワークフローの基本的な構成要素であり、各ノードはワークフローにおける特定の操作または変換を表します。ノード間はエッジを使用して接続し、ノード間の実行フローを定義します。
 
-各ノードは、入力を受け取って出力を生成する `execute` メソッドを持っており、その出力はワークフロー内の次のノードへと渡されます。
+各ノードには、入力を受け取って出力を生成する `execute` メソッドがあり、その出力はワークフロー内の次のノードに渡されます。
 
 ## カスタムノードの実装 {id="implementing-a-custom-node"}
 
-カスタムノードの実装は、入力データに対して基本的なロジックを実行して出力を返す単純なものから、パラメータを受け取り、実行間で状態を保持するより複雑なものまで多岐にわたります。
+カスタムノードの実装は、入力データに対して基本的なロジックを実行して出力を返す単純なものから、パラメータを受け取って実行間で状態を保持するより複雑なノードの実装まで多岐にわたります。
 
 ### 基本的なノードの実装 {id="basic-node-implementation"}
 
-グラフ内にカスタムノードを実装し、独自のカスタムロジックを定義する最も簡単な方法は、以下のパターンを使用することです。
+グラフ内にカスタムノードを実装し、独自のカスタムロジックを定義する最もシンプルな方法は、次のパターンを使用することです。
 
 === "Kotlin"
 
@@ -66,9 +66,9 @@
     ```
     <!--- KNIT exampleCustomNodesJava01.java -->
 
-上記のコードは、事前定義された `Input` 型と `Output` 型を持ち、オプションで名前文字列パラメータ（`node_name`）を受け取るカスタムノード `myNode` を表しています。Kotlinでは `node` DSL関数を使用します。Javaでは `AIAgentNode.builder()` パターンを使用します。
+上記のコードは、事前に定義された `Input` 型と `Output` 型を持ち、オプションで名前の文字列パラメータ（`node_name`）を受け取るカスタムノード `myNode` を表しています。Kotlinでは `node` DSL関数を使用します。Javaでは `AIAgentNode.builder()` パターンを使用します。
 
-実際の例として、文字列の入力を受け取り、その文字数を返すシンプルなノードを以下に示します。
+実際の例として、文字列の入力を受け取り、その入力の長さを返すシンプルなノードを以下に示します。
 
 === "Kotlin"
 
@@ -111,7 +111,7 @@
     ```
     <!--- KNIT exampleCustomNodesJava02.java -->
 
-カスタムノードを作成する別の方法として、再利用可能な関数に抽出する方法があります。Kotlinでは、`node` 関数を呼び出す `AIAgentSubgraphBuilderBase` の拡張関数を定義します。Javaでは、ノードビルダーの呼び出しをヘルパーメソッドに抽出します。
+カスタムノードを作成するもう1つの方法は、再利用可能な関数として抽出することです。Kotlinでは、`node` 関数を呼び出す `AIAgentSubgraphBuilderBase` の拡張関数を定義します。Javaでは、ノードビルダーの呼び出しをヘルパーメソッドに抽出します。
 
 === "Kotlin"
 
@@ -162,7 +162,7 @@
     ```
     <!--- KNIT exampleCustomNodesJava03.java -->
 
-これにより、何らかのカスタムロジックを実行しつつ、入力に変更を加えずに出力として返すパススルーノードが作成されます。
+これにより、何らかのカスタムロジックを実行しつつ、入力を変更せずに出力としてそのまま返すパススルーノードが作成されます。
 
 ### 追加の引数を持つノード {id="nodes-with-additional-arguments"}
 
@@ -188,8 +188,8 @@
         arg1: String,
         arg2: Int
     ): AIAgentNodeDelegate<Input, Output> = node(name) { input ->
-        // カスタムロジック内で arg1 と arg2 を使用
-        input // 入力を出力として返す
+        // カスタムロジックで arg1 と arg2 を使用
+        input // 入力をそのまま出力として返す
     }
 
     val myCustomNode by myNodeWithArguments("node_name", arg1 = "value1", arg2 = 42)
@@ -215,8 +215,8 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            // カスタムロジック内で arg1 と arg2 を使用
-            return input; // 入力を出力として返す
+            // カスタムロジックで arg1 と arg2 を使用
+            return input; // 入力をそのまま出力として返す
         })
         .build();
     ```
@@ -224,7 +224,7 @@
 
 ### パラメータ化されたノード {id="parameterized-nodes"}
 
-入力型と出力型をパラメータとして持つノードを定義できます。Kotlinでは、`reified` 型パラメータを持つ `inline` 関数を使用します。Javaでは、ノードを構築する際に型を明示的に指定します。
+ジェネリックな入力および出力の型パラメータを持つノードを定義できます。Kotlinでは、`reified` 型パラメータを持つ `inline` 関数を使用します。Javaでは、ノードのビルド時に型を明示的に指定します。
 
 === "Kotlin"
 
@@ -239,7 +239,7 @@
         name: String? = null,
     ): AIAgentNodeDelegate<T, T> = node(name) { input ->
         // 追加のアクションを実行
-        // 入力を出力として返す
+        // 入力をそのまま出力として返す
         input
     }
 
@@ -261,22 +261,22 @@
     }
     -->
     ```java
-    // Javaでは、ノードを構築する際に型を明示的に指定します
+    // Javaでは、ノードのビルド時に型を明示的に指定します
     var myCustomNode = AIAgentNode.builder("node_name")
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
             // 追加のアクションを実行
-            // 入力を出力として返す
+            // 入力をそのまま出力として返す
             return input;
         })
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava05.java -->
 
-### 状態を持つノード（Stateful nodes） {id="stateful-nodes"}
+### 状態を持つノード {id="stateful-nodes"}
 
-実行間で状態を保持する必要がある場合は、クロージャ変数を使用できます。Kotlinでは、外側の関数で変数を宣言します。Javaでは、ラムダ内でのキャプチャは実質的にfinalである必要があるため、`AtomicInteger` のようなスレッドセーフなラッパーを使用します。
+ノードが実行間で状態を保持する必要がある場合は、クロージャ変数を使用できます。Kotlinでは外側の関数内で変数を宣言します。Javaではラムダのキャプチャが実質的にfinal（effectively final）である必要があるため、`AtomicInteger` などのスレッドセーフなラッパーを使用します。
 
 === "Kotlin"
 
@@ -284,8 +284,8 @@
     import ai.koog.agents.core.dsl.builder.AIAgentNodeDelegate
     import ai.koog.agents.core.dsl.builder.AIAgentSubgraphBuilderBase
     import ai.koog.agents.core.dsl.builder.node
-    typealias Input = Unit
-    typealias Output = Unit
+    typealias Input = String
+    typealias Output = String
     -->
     ```kotlin
     fun AIAgentSubgraphBuilderBase<*, *>.myStatefulNode(
@@ -295,7 +295,7 @@
 
         return node(name) { input ->
             counter++
-            println("ノードが $counter 回実行されました")
+            println("Node executed $counter times")
             input
         }
     }
@@ -315,8 +315,7 @@
     }
     -->
     ```java
-    // Javaでは、ラムダ内でのキャプチャは実質的にfinalである必要があるため、
-    // AtomicInteger（または類似のもの）を使用します
+    // Javaでは、ラムダのキャプチャが実質的にfinalである必要があるため、AtomicInteger（または同様のもの）を使用します
     AtomicInteger counter = new AtomicInteger(0);
 
     var myStatefulNode = AIAgentNode.builder("node_name")
@@ -324,16 +323,16 @@
         .withOutput(String.class)
         .withAction((input, ctx) -> {
             int count = counter.incrementAndGet();
-            System.out.println("ノードが " + count + " 回実行されました");
+            System.out.println("Node executed " + count + " times");
             return input;
         })
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava06.java -->
 
-## ノードの入力型と出力型 {id="node-input-and-output-types"}
+## ノードの入力および出力タイプ {id="node-input-and-output-types"}
 
-ノードは異なる入力型と出力型を持つことができ、これらはKotlinとJavaの両方でジェネリック型パラメータとして指定されます。
+ノードは異なる入力および出力タイプを持つことができます。KotlinとJavaの両方で、これらはジェネリックな型パラメータとして指定されます。
 
 === "Kotlin"
 
@@ -377,19 +376,19 @@
     <!--- KNIT exampleCustomNodesJava07.java -->
 
 !!! note
-    入力型と出力型によって、ワークフロー内でノードを他のノードとどのように接続できるかが決まります。ノードを接続できるのは、ソースノードの出力型がターゲットノードの入力型と互換性がある場合に限られます。
+    入力および出力タイプによって、ワークフロー内の他のノードとどのように接続できるかが決まります。接続元のノードの出力タイプが接続先ノードの入力タイプと互換性がある場合にのみ、ノードを接続できます。
 
 ## ベストプラクティス {id="best-practices"}
 
 カスタムノードを実装する際は、以下のベストプラクティスに従ってください。
 
-1. **ノードの役割を絞る**: 各ノードは、明確に定義された単一の操作のみを実行するようにします。
-2. **わかりやすい名前を使用する**: ノード名はその目的を明確に示すものであるべきです。
-3. **パラメータをドキュメント化する**: すべてのパラメータに対して明確な説明を提供します。
-4. **エラーを適切に処理する**: ワークフローの失敗を防ぐために、適切なエラーハンドリングを実装します。
-5. **ノードを再利用可能にする**: 異なるワークフロー間でも再利用できるように設計します。
-6. **型パラメータを使用する**: ノードの柔軟性を高めるために、適宜ジェネリック型パラメータを使用します。
-7. **デフォルト値を提供する**: 可能な場合は、パラメータに適切なデフォルト値を提供します。
+1. **ノードの責務を絞る**: 各ノードは明確に定義された単一の操作を実行するようにします。
+2. **分かりやすい名前を使用する**: ノード名はその目的を明確に示すものにします。
+3. **パラメータをドキュメント化する**: すべてのパラメータに対して明確なドキュメントを提供します。
+4. **エラーを適切に処理する**: ワークフローの障害を防ぐため、適切なエラーハンドリングを実装します。
+5. **ノードを再利用可能にする**: さまざまなワークフロー間で再利用できるようにノードを設計します。
+6. **型パラメータを使用する**: 必要に応じてジェネリックな型パラメータを使用して、ノードの柔軟性を高めます。
+7. **デフォルト値を提供する**: 可能な場合は、パラメータに適切なデフォルト値を指定します。
 
 ## 一般的なパターン {id="common-patterns"}
 
@@ -397,7 +396,7 @@
 
 ### パススルーノード {id="pass-through-nodes"}
 
-操作を実行しつつ、入力をそのまま出力として返すノードです。
+操作を実行しますが、入力をそのまま出力として返すノードです。
 
 === "Kotlin"
 
@@ -411,8 +410,8 @@
     -->
     ```kotlin
     val loggingNode by node<String, String>("node_name") { input ->
-        println("入力を処理中: $input")
-        input // 入力を出力として返す
+        println("Processing input: $input")
+        input // 入力をそのまま出力として返す
     }
     ```
     <!--- KNIT example-custom-nodes-08.kt -->
@@ -433,8 +432,8 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            System.out.println("入力を処理中: " + input);
-            return input; // 入力を出力として返す
+            System.out.println("Processing input: " + input);
+            return input; // 入力をそのまま出力として返す
         })
         .build();
     ```
@@ -442,7 +441,7 @@
 
 ### 変換ノード {id="transformation-nodes"}
 
-入力を変換して、変更された出力を生成するノードです。
+入力データを変換し、変更された出力を生成するノードです。
 
 === "Kotlin"
 
@@ -456,7 +455,7 @@
     -->
     ```kotlin
     val upperCaseNode by node<String, String>("node_name") { input ->
-        println("入力を処理中: $input")
+        println("Processing input: $input")
         input.uppercase() // 入力を大文字に変換
     }
     ```
@@ -478,16 +477,16 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            System.out.println("入力を処理中: " + input);
+            System.out.println("Processing input: " + input);
             return input.toUpperCase(); // 入力を大文字に変換
         })
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava09.java -->
 
-### LLMインタラクションノード {id="llm-interaction-nodes"}
+### LLM連携ノード {id="llm-interaction-nodes"}
 
-LLMとやり取りするノードです。Kotlinでは、LLMセッションをきめ細かく制御できます。Javaでは、プロンプトの構築を自動的に処理する `AIAgentNode.llmRequest()` のような事前構築済みのファクトリメソッドを通常使用します。
+LLMとやり取りするノードです。Kotlinでは、LLMセッションをきめ細かく制御できます。Javaでは、通常、プロンプトの構築を自動的に処理する `AIAgentNode.llmRequest()` などの定義済みファクトリメソッドを使用します。
 
 === "Kotlin"
 
@@ -504,12 +503,11 @@ LLMとやり取りするノードです。Kotlinでは、LLMセッションを�
     val summarizeTextNode by node<String, String>("node_name") { input ->
         llm.writeSession {
             appendPrompt {
-                user("以下のテキストを要約してください: $input")
+                user("Please summarize the following text: $input")
             }
 
             val response = requestLLMWithoutTools()
-            response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+            response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         }
     }
     ```
@@ -530,13 +528,13 @@ LLMとやり取りするノードです。Kotlinでは、LLMセッションを�
     }
     -->
     ```java
-    // Javaでは、LLMインタラクションは事前構築済みのファクトリノードを使用して処理されます。
+    // Javaでは、LLMとのやり取りは定義済みのファクトリノードを使用して処理されます。
     // AIAgentNode.llmRequest() は、入力文字列をユーザーメッセージとしてLLMに送信し、
-    // レスポンスを返すノードを作成します。プロンプトテキストは、
-    // グラフ内で実行される際に入力として提供されます。
+    // レスポンスを返すノードを作成します。プロンプトのテキストは、ノードがグラフ内で
+    // 実行されるときに入力として渡されます。
     var summarizeTextNode = AIAgentNode.llmRequest("node_name");
 
-    // LLMレスポンスからテキストコンテンツを抽出するには、別のノードをチェーンします：
+    // LLMレスポンスからテキストコンテンツを抽出するには、別のノードを連結します。
     var extractContent = AIAgentNode.builder("extract-content")
         .withInput(Message.Assistant.class)
         .withOutput(String.class)
@@ -549,11 +547,11 @@ LLMとやり取りするノードです。Kotlinでは、LLMセッションを�
     <!--- KNIT exampleCustomNodesJava10.java -->
 
 !!! note
-    上記のKotlinの例は、LLMセッションに対するきめ細かな制御（カスタムプロンプトの構築、明示的な `requestLLMWithoutTools` の呼び出し）を示しています。Java APIは `AIAgentNode.llmRequest()` のような、プロンプト構築を自動的に処理する（入力文字列がユーザーメッセージになる）より抽象度の高いファクトリメソッドを提供します。高度なプロンプトのカスタマイズが必要な場合は、複数のノードを構成するか、カスタムサブグラフを使用してください。
+    上記のKotlinの例は、LLMセッションのきめ細かな制御（カスタムプロンプトの構築、明示的な `requestLLMWithoutTools` の呼び出し）を示しています。Java APIは、入力文字列がユーザーメッセージになるなど、プロンプトの構築を自動的に処理する `AIAgentNode.llmRequest()` のような高レベルのファクトリメソッドを提供します。プロンプトの高度なカスタマイズを行うには、複数のノードを組み合わせるか、カスタムサブグラフを使用します。
 
 ### ツール実行ノード {id="tool-run-node"}
 
-ツールを実行するカスタムノードです。Kotlinでは、ツール呼び出しを手動で構築して実行できます。Javaでは、ツール呼び出しのオーケストレーションをLLMに委譲するサブグラフを通常使用します。
+ツールを実行するカスタムノードです。Kotlinでは、ツール呼び出しを手動で構築して実行できます。Javaでは、通常、ツールのオーケストレーションをLLMに委任するサブグラフを使用します。
 
 === "Kotlin"
 
@@ -598,9 +596,9 @@ LLMとやり取りするノードです。Kotlinでは、LLMセッションを�
     }
     -->
     ```java
-    // Javaでは、（Kotlinの例で示されているような）直接的なツール実行は
-    // JavaビルダーAPIを通じては利用できません。代わりに、ツール呼び出しを
-    // LLMに委譲するサブグラフを使用します。LLMがツールを呼び出すタイミングと方法を決定します：
+    // Javaでは、（Kotlinの例に示されているような）直接的なツールの実行は
+    // JavaビルダーAPIを介して利用できません。代わりに、ツール呼び出しをLLMに委任する
+    // サブグラフを使用します。LLMがツールをいつどのように呼び出すかを判断します。
     var toolSubgraph = AIAgentSubgraph.builder("tool-subgraph")
         .withInput(String.class)
         .withOutput(String.class)
@@ -610,4 +608,4 @@ LLMとやり取りするノードです。Kotlinでは、LLMセッションを�
     <!--- KNIT exampleCustomNodesJava11.java -->
 
 !!! note
-    Kotlinの例では、`MessagePart.Tool.Call` を手動で構築し、`environment.executeTool()` を呼び出すことで低レベルのツール実行を行っています。Java APIでは、`withTask()` を備えたサブグラフを使用して、LLMが自動的にツール呼び出しをオーケストレーションする、より高レベルなアプローチを推奨しています。利用可能なツールを制限するには、`.withInput()` の前に `.limitedTools(List.of(myTool))` をチェーンします。
+    Kotlinの例では、`MessagePart.Tool.Call` を手動で構築し、`environment.executeTool()` を呼び出す低レベルのツール実行を示しています。Java APIでは、`withTask()` を備えたサブグラフを使用して、LLMがツールの呼び出しを自動的にオーケストレーションする高レベルのアプローチが推奨されます。利用可能なツールを制限するには、`.withInput()` の前に `.limitedTools(List.of(myTool))` を連結します。

@@ -88,16 +88,16 @@
         "text": "kmp.what-s-new",
         "items": [
           {
-            "text": "kmp.whats-new-compose-112",
-            "link": "whats-new-compose-112"
-          },
-          {
             "text": "kmp.whats-new-compose-113",
             "link": "whats-new-compose-113"
           },
           {
             "text": "kmp.earlier-versions",
             "items": [
+              {
+                "text": "kmp.whats-new-compose-112",
+                "link": "whats-new-compose-112"
+              },
               {
                 "text": "kmp.whats-new-compose-111",
                 "link": "whats-new-compose-111"
@@ -201,6 +201,10 @@
       {
         "text": "kmp.compose-lifecycle",
         "link": "compose-lifecycle"
+      },
+      {
+        "text": "kmp.compose-background-tasks",
+        "link": "compose-background-tasks"
       },
       {
         "text": "kmp.compose-viewmodel",
