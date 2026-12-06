@@ -17,8 +17,9 @@ import { isWritersideDoc } from '../../../utils/doctype-utils'
  *   …the section…
  *   </details>
  *
- * Open unless the initial state is collapsed (`default-state` is the older
- * name). Sections nest; one also ends where the block holding its heading
+ * As in Writerside, folded unless the initial state is "expanded"
+ * (`default-state` is the older name): kotlinlang.org folds a section that
+ * gives no state. Sections nest; one also ends where the block holding its heading
  * ends (a list item, a blockquote). theme/open-anchor-target.ts opens the
  * sections around a link's target; styles/ws-collapse-section.css draws them.
  */
@@ -62,11 +63,11 @@ export default function markdownItWsCollapsibleSection(md) {
         out.push(token)
         continue
       }
-      const collapsed = (token.attrGet('initial-collapse-state') ?? token.attrGet('default-state')) === 'collapsed'
+      const expanded = (token.attrGet('initial-collapse-state') ?? token.attrGet('default-state')) === 'expanded'
       token.attrs = token.attrs.filter(([name]) => !STATE_ATTRS.includes(name))
       // The heading, its inline content and its closing tag go in the summary.
       out.push(
-        html(`<details class="ws-collapse"${collapsed ? '' : ' open'}><summary class="ws-collapse__summary">\n`, token),
+        html(`<details class="ws-collapse"${expanded ? ' open' : ''}><summary class="ws-collapse__summary">\n`, token),
         token, tokens[i + 1], tokens[i + 2],
         html('</summary>\n', token),
       )
