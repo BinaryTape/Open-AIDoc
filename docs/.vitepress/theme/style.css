@@ -189,6 +189,17 @@ em {
   scrollbar-width: thin;
 }
 
+/* The code block background of kotlinlang.org and ktor.io: 5% of the text colour
+   over the page, #19191c on white and white on #19191c (P2-8). Opaque, as code
+   blocks sit on code-block-coloured wrappers (collapsed code, comparisons). */
+:root {
+  --vp-code-block-bg: #f4f4f4;
+}
+
+.dark {
+  --vp-code-block-bg: #252528;
+}
+
 /* What a code block's copy button says once pressed: VitePress has one text
    for Chinese, in simplified characters (P2-13). Its title is set per page by
    markdown-it-code-copy-title. */

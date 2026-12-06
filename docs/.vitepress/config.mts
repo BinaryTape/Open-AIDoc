@@ -16,6 +16,7 @@ import { vueCompilerOptions } from './config/vue-template.config'
 import { NOSCRIPT_AOS } from './config/noscript.config'
 import { WS_INLINE_TAGS } from './config/inline-tags.config'
 import { docFrameworkClass } from './doc-frameworks'
+import { kotlinDocsDark, kotlinDocsLight } from './plugins/shiki/kotlin-docs-themes'
 
 // ===== Vite plugins =====
 import liquidIncludePlugin from "./plugins/vite/vite-liquid-include"
@@ -24,6 +25,9 @@ import releaseSfcAstPlugin from "./plugins/vite/vite-release-sfc-ast"
 // ===== Constants =====
 const mkDiffGrammarPath = resolve(__dirname, './plugins/shiki/shiki-mk-diff.json')
 const mkDiffGrammar = JSON.parse(readFileSync(mkDiffGrammarPath, 'utf-8'))
+// Scopes Kotlin's and Groovy's punctuation and trailing-lambda calls the way Prism
+// (kotlinlang.org, ktor.io) tells them apart, for the kotlin-docs themes (P2-8).
+const kotlinDocsPunctuation = JSON.parse(readFileSync(resolve(__dirname, './plugins/shiki/shiki-kotlin-punctuation.json'), 'utf-8'))
 
 /**
  * VitePress defaults to 64 concurrent SSR renders. On Cloudflare Pages
@@ -137,6 +141,10 @@ export default defineConfig({
     component: {
       inlineTags: WS_INLINE_TAGS
     },
+    // Code colours as on kotlinlang.org and ktor.io (P2-8). The injection grammar
+    // is registered before Kotlin and Groovy load, so their grammars pick it up.
+    theme: { light: kotlinDocsLight, dark: kotlinDocsDark },
+    languages: [kotlinDocsPunctuation],
     preConfig: (md) => {
       md.use(markdownItMkLiquidCondition)
     },
