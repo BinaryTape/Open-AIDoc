@@ -88,7 +88,7 @@ describe('Writerside <code-block> tags', () => {
 
   it('take the Writerside code block attributes', async () => {
     const html = await render('<code-block lang="kotlin" collapsible="true" collapsed-title-line-number="2" code="import a&#10;fun main() {&#10;}"/>\n')
-    expect(html).toMatch(/^<details class="ws-code-collapse" open><summary class="ws-code-collapse__summary" v-pre>fun main\(\) \{ \{\.\.\.\}<\/summary><div class="language-kotlin/)
+    expect(html).toMatch(/^<details class="ws-code-collapse"><summary class="ws-code-collapse__summary" v-pre><span class="ws-code-collapse__synopsis">fun main\(\) \{<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/span><\/summary><div class="language-kotlin/)
   })
 
   it('compare side by side', async () => {
