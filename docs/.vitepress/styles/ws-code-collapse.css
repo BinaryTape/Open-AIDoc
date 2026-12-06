@@ -39,7 +39,8 @@
   display: none;
 }
 
-/* Rescui `down`, pointing right while collapsed. */
+/* Rescui 0.1.1 `error` (a circled ×), as kotlinlang.org draws it: turned 45°
+   to a ⊕ while collapsed, back to ⊗ when open (P2-12). */
 .vp-doc .ws-code-collapse__summary::before {
   content: '';
   position: absolute;
@@ -49,10 +50,10 @@
   height: 20px;
   margin-top: -10px;
   background-color: var(--vp-c-text-2);
-  -webkit-mask: url('../assets/icons/rescui/down_24.svg') center / contain no-repeat;
-  mask: url('../assets/icons/rescui/down_24.svg') center / contain no-repeat;
-  transform: rotate(-90deg);
-  transition: transform 0.2s;
+  -webkit-mask: url('../assets/icons/rescui/error_24.svg') center / contain no-repeat;
+  mask: url('../assets/icons/rescui/error_24.svg') center / contain no-repeat;
+  transform: rotate(-45deg);
+  transition: transform 0.3s ease-in-out;
 }
 
 .vp-doc .ws-code-collapse__summary:hover::before {

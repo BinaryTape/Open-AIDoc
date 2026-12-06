@@ -1,0 +1,16 @@
+{
+  "name": "kotlin-docs-punctuation",
+  "scopeName": "source.kotlin-docs.punctuation-injection",
+  "injectTo": ["source.kotlin", "source.groovy"],
+  "injectionSelector": "L:source.kotlin -string -comment, L:source.groovy -string -comment",
+  "patterns": [
+    { "match": "(?<=::)class\\b", "name": "keyword.other.class-reference.kotlin" },
+    { "match": "(?<![.\\w])(?!(?:else|try|finally|init|do|when|object|companion|catch|get|set|constructor|enum|interface|class|sealed|data|annotation|inner|open|abstract|override|private|public|internal|protected|return|throw|in|is|as|this|super)\\b)[a-zA-Z_][a-zA-Z0-9_]*(?=[ \\t]*\\{)", "name": "variable.other.lambda-call.kotlin" },
+    { "match": "(?<![\\w])[a-zA-Z_][a-zA-Z0-9_]*(?=<[\\w<>?, *.:]*>[ \\t]*[({])", "name": "variable.other.generic-call.kotlin" },
+    { "match": "::", "name": "keyword.operator.reference.kotlin" },
+    { "match": "(?<![:?]):(?!:)", "name": "keyword.operator.type.kotlin" },
+    { "match": "(?<![.?])\\.(?!\\.)", "name": "punctuation.accessor.kotlin" },
+    { "match": "[<>](?![=])", "name": "keyword.operator.angle.kotlin" },
+    { "match": "[(){}\\[\\],;]", "name": "punctuation.kotlin" }
+  ]
+}
