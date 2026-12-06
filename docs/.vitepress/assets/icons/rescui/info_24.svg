@@ -1,2 +1,2 @@
-<!-- @rescui/icons 1.11.0 (Apache-2.0), svg/info_24.svg; see LICENSE.txt -->
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10m0-16a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3m0 4a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1"/></svg>
+<!-- @rescui/icons 0.1.1 (Apache-2.0), svg/info.svg; see LICENSE.txt -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M12 21a9 9 0 110-18 9 9 0 010 18zM10.5 7.5a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zm-.5 4.54h1V18h2v-6a.96.96 0 00-.96-.96H10v1z"/></svg>
