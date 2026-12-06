@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { createMarkdownRenderer } from 'vitepress'
 import { parse } from 'vue/compiler-sfc'
@@ -41,9 +42,9 @@ describe('parseCodeBlockAttrs', () => {
 describe('synopsis', () => {
   const code = 'import x\n\n// Message.kt\nclass Message'
   it('uses the collapsed title, else line N, else the first line', () => {
-    expect(synopsis(code, { 'collapsed-title': 'Example solution' })).toBe('Example solution {...}')
-    expect(synopsis(code, { 'collapsed-title-line-number': '3' })).toBe('// Message.kt {...}')
-    expect(synopsis('\n  // DemoApplication.kt\nclass App', {})).toBe('// DemoApplication.kt {...}')
+    expect(synopsis(code, { 'collapsed-title': 'Example solution' })).toBe('Example solution')
+    expect(synopsis(code, { 'collapsed-title-line-number': '3' })).toBe('// Message.kt')
+    expect(synopsis('\n  // DemoApplication.kt\nclass App', {})).toBe('// DemoApplication.kt')
   })
 })
 
@@ -51,19 +52,22 @@ describe('collapsible code blocks', () => {
   it('folds the example solution of an exercise', async () => {
     // Was shown in full right under the exercise.
     const html = await render(block('{initial-collapse-state="collapsed" collapsible="true" collapsed-title="参考解答" id="solution"}'))
-    expect(html).toMatch(/^<details class="ws-code-collapse" id="solution"><summary class="ws-code-collapse__summary" v-pre>参考解答 \{\.\.\.\}<\/summary><div class="language-kotlin/)
+    expect(html).toMatch(/^<details class="ws-code-collapse" id="solution"><summary class="ws-code-collapse__summary" v-pre>参考解答<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary><div class="language-kotlin/)
     expect(html).not.toContain(' open')
     expect(html).toContain('</div></details>')
   })
 
-  it('reads the older default-state, and is open without a collapsed state', async () => {
+  it('starts folded unless the state is expanded, as Writerside and kotlinlang.org do', async () => {
+    // A block with no state was open; kotlinlang.org folds it (kotlin/async-programming, P2-62).
+    expect(await render(block('{collapsible="true"}'))).toMatch(/<details class="ws-code-collapse">/)
     expect(await render(block('{default-state="collapsed" collapsible="true"}'))).toMatch(/<details class="ws-code-collapse">/)
-    expect(await render(block('{collapsible="true"}'))).toMatch(/<details class="ws-code-collapse" open>/)
+    expect(await render(block('{initial-collapse-state="expanded" collapsible="true"}'))).toMatch(/<details class="ws-code-collapse" open>/)
+    expect(await render(block('{default-state="expanded" collapsible="true"}'))).toMatch(/<details class="ws-code-collapse" open>/)
   })
 
   it('escapes the summary and keeps Vue off it', async () => {
     const html = await render(block('{collapsible="true"}', 'val s = "{{ name }}" + "<b>"'))
-    expect(html).toContain('<summary class="ws-code-collapse__summary" v-pre>val s = &quot;{{ name }}&quot; + &quot;&lt;b&gt;&quot; {...}</summary>')
+    expect(html).toContain('<summary class="ws-code-collapse__summary" v-pre>val s = &quot;{{ name }}&quot; + &quot;&lt;b&gt;&quot;<span class="ws-code-collapse__ending"> {...}</span></summary>')
     expect(parse(`<template><div>${html}</div></template>`).errors).toEqual([])
   })
 
@@ -75,14 +79,14 @@ describe('collapsible code blocks', () => {
   it('reads a collapsed title holding braces', async () => {
     // Was cut at the first "}": the rest of the line, `.semantics(…)"}`, showed as a paragraph.
     const html = await render(block('{initial-collapse-state="collapsed" collapsible="true" collapsed-title=".clickable { count += 1 } .semantics(mergeDescendants = true)"}'))
-    expect(html).toContain('>.clickable { count += 1 } .semantics(mergeDescendants = true) {...}</summary>')
+    expect(html).toContain('>.clickable { count += 1 } .semantics(mergeDescendants = true)<span class="ws-code-collapse__ending"> {...}</span></summary>')
     expect(html).not.toContain('<p>')
   })
 
   it('reads the attribute line after a blank line, as kotlinlang.org does', async () => {
     // Was shown as a paragraph: {initial-collapse-state="collapsed" …}.
     const html = await render(block('\n{initial-collapse-state="collapsed" collapsible="true" collapsed-title="InterTypography()"}'))
-    expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*>InterTypography\(\) \{\.\.\.\}<\/summary>/)
+    expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*>InterTypography\(\)<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary>/)
     expect(html).not.toContain('<p>')
     // A brace line that is not attributes stays as it was (markdown-it-attrs reads it).
     const other = await render('```kotlin\nx\n```\n\n{ not attributes }\n')
@@ -94,7 +98,7 @@ describe('collapsible code blocks', () => {
     // Was an empty <p kotlin-runnable="true" …></p>, and the sample did not run.
     for (const gap of ['', '\n']) {
       const html = await render(`\`\`\`kotlin\nx\n\`\`\`  \n${gap}{collapsible="true" collapsed-title="T"}\n`)
-      expect(html).toMatch(/^<details class="ws-code-collapse" open><summary[^>]*>T \{\.\.\.\}<\/summary>/)
+      expect(html).toMatch(/^<details class="ws-code-collapse"><summary[^>]*>T<span class="ws-code-collapse__ending"> \{\.\.\.\}<\/span><\/summary>/)
       expect(html).not.toMatch(/<p[ >]/)
     }
   })
@@ -114,5 +118,38 @@ describe('collapsible code blocks', () => {
     expect(html).not.toContain('<details')
     expect(html).not.toContain('validate')
     expect(html).toMatch(/^<div class="language-kotlin/)
+  })
+})
+
+describe('collapsible code block layout', () => {
+  // kotlinlang.org (kotlin/async-programming, serialization-custom-formats; 12-06): folded,
+  // a 48px bar with the text 28px in and a dimmed " {...}"; open, no summary row, only the
+  // 24px icon, centred on the block's left edge 12px from the top, in a 40 × 48 button (P2-62).
+  const css = readFileSync('docs/.vitepress/styles/ws-code-collapse.css', 'utf8').replace(/\r\n/g, '\n')
+  const rule = (selector: string) => {
+    const at = css.indexOf(`\n${selector} {`)
+    expect(at, selector).toBeGreaterThan(-1)
+    return css.slice(at, css.indexOf('}', at))
+  }
+
+  it('draws the folded bar as kotlinlang.org does', () => {
+    const summary = rule('.vp-doc .ws-code-collapse__summary')
+    expect(summary).toContain('padding: 12px 16px 12px 28px;')
+    expect(summary).toContain('line-height: 24px;')
+    expect(rule('.vp-doc .ws-code-collapse__ending')).toContain('color: var(--vp-c-text-3);')
+  })
+
+  it('puts the icon on the left edge, also when open', () => {
+    const icon = rule('.vp-doc .ws-code-collapse__summary::before')
+    expect(icon).toMatch(/top: 12px;\s+left: -12px;\s+width: 24px;\s+height: 24px;/)
+    const open = rule('.vp-doc .ws-code-collapse[open] > .ws-code-collapse__summary')
+    expect(open).toMatch(/position: absolute;[\s\S]*top: 0;\s+left: -12px;\s+width: 40px;\s+height: 48px;/)
+    expect(open).toContain('font-size: 0;')
+    expect(rule('.vp-doc .ws-code-collapse[open] > .ws-code-collapse__summary::before')).toContain('left: 0;')
+  })
+
+  it('keeps the block inset with round corners on phones, so the icon is not cut off', () => {
+    expect(rule('.vp-doc .ws-code-collapse')).toMatch(/margin: 16px 0;\s+border-radius: 8px;/)
+    expect(css).not.toContain('@media')
   })
 })

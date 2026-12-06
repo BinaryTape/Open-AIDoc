@@ -1,27 +1,33 @@
 /*
  * Writerside collapsible code blocks (markdown-it-ws-collapsible-code.ts):
- * <details class="ws-code-collapse"><summary>…</summary><div class="language-…">…</div></details>
+ * <details class="ws-code-collapse"><summary>… <span class="ws-code-collapse__ending"> {...}</span></summary>
+ *   <div class="language-…">…</div></details>
  *
- * Collapsed, the block is a bar in the code block colours with its summary in
- * the code font, as on kotlinlang.org. Open, the summary stays above the code
- * to fold it again. Margins and corners follow VitePress code blocks.
+ * As on kotlinlang.org (P2-62): folded, the block is a 48px bar in the code
+ * block colours with its summary in the code font and a dimmed " {...}"; open,
+ * the summary is gone and only the icon stays, over the top left corner, to
+ * fold it again. The 24px icon sits on the block's left edge, half outside,
+ * so the block keeps its rounded corners and an inset at every width (on
+ * phones too, unlike other code blocks), as kotlinlang.org does.
  */
 .vp-doc .ws-code-collapse {
-  margin: 16px -24px;
+  position: relative;
+  margin: 16px 0;
+  border-radius: 8px;
   background-color: var(--vp-code-block-bg);
   transition: background-color 0.5s;
 }
 
 .vp-doc .ws-code-collapse > div[class*='language-'] {
   margin: 0;
-  border-radius: 0;
+  border-radius: 8px;
 }
 
 .vp-doc .ws-code-collapse__summary {
   position: relative;
   display: block;
   margin: 0;
-  padding: 12px 24px 12px 52px;
+  padding: 12px 16px 12px 28px;
   list-style: none;
   cursor: pointer;
   overflow: hidden;
@@ -29,7 +35,7 @@
   /* The size of code in a code block (0.875em of the 16px page), also
      inside 14px containers such as exercises. */
   font-size: 0.875rem;
-  line-height: var(--vp-code-line-height);
+  line-height: 24px;
   color: var(--vp-code-block-color);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -39,16 +45,20 @@
   display: none;
 }
 
+.vp-doc .ws-code-collapse__ending {
+  color: var(--vp-c-text-3);
+}
+
 /* Rescui 0.1.1 `error` (a circled ×), as kotlinlang.org draws it: turned 45°
-   to a ⊕ while collapsed, back to ⊗ when open (P2-12). */
+   to a ⊕ while folded, back to ⊗ when open (P2-12). Centred on the block's
+   left edge, 12px from its top. */
 .vp-doc .ws-code-collapse__summary::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 20px;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
+  top: 12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
   background-color: var(--vp-c-text-2);
   -webkit-mask: url('../assets/icons/rescui/error_24.svg') center / contain no-repeat;
   mask: url('../assets/icons/rescui/error_24.svg') center / contain no-repeat;
@@ -65,26 +75,21 @@
   outline-offset: -2px;
 }
 
+/* Open: the summary shrinks to kotlinlang.org's 40 × 48 button over the
+   corner, from 12px left of the block, and shows only the icon. */
 .vp-doc .ws-code-collapse[open] > .ws-code-collapse__summary {
-  color: var(--vp-c-text-2);
-  border-bottom: 1px solid var(--vp-c-divider);
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -12px;
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  overflow: visible;
+  font-size: 0;
 }
 
 .vp-doc .ws-code-collapse[open] > .ws-code-collapse__summary::before {
+  left: 0;
   transform: none;
-}
-
-@media (min-width: 640px) {
-  .vp-doc .ws-code-collapse {
-    margin: 16px 0;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-}
-
-@media (max-width: 639px) {
-  .vp-doc li .ws-code-collapse {
-    border-radius: 8px 0 0 8px;
-    overflow: hidden;
-  }
 }
