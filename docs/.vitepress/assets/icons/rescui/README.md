@@ -11,6 +11,7 @@ JetBrains' Rescui design system. They are licensed under the Apache License 2.0;
 | `read_24.svg` | 0.1.1, modified | Writerside `tip` callouts |
 | `warning_24.svg` | 0.1.1 | Writerside `warning` callouts |
 | `error_24.svg` | 0.1.1 | Collapsible code blocks (⊕ turned 45° while collapsed, ⊗ when open) |
+| `check_24.svg` | 0.1.1 | Kotlin tour progress: a page read, in the sidebar (16px, as kotlinlang.org) |
 | `arrow-left_24.svg`, `arrow-right_24.svg`, `download_24.svg` | 0.16.17 | Writerside button links |
 | `plus_24.svg` | 0.16.17 | Collapsible sections (⊕; turned 45° when open, ⊗) |
 | `rocket_24.svg`, `learn_24.svg`, `hint_24.svg` | 0.16.17 | Start page cards (`<a type="…">`, see `utils/card-icons.ts`) |

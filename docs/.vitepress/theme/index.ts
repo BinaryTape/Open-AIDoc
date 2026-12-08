@@ -12,6 +12,7 @@ import { useOpenAnchorTarget } from './open-anchor-target'
 import { useLinkedTabs } from './linked-tabs'
 import { useDarkImages } from './dark-images'
 import { useMkTabControls } from './mk-tab-controls'
+import { useTourProgress } from './tour-progress'
 import { startAos, usesAos } from './home-aos'
 import HomeLayout from './layout/Home.vue' // 调整路径，如果它在子目录，例如 './layouts/MyHomeLayout.vue'
 import { createI18n } from '../utils/i18n-utils'
@@ -26,6 +27,7 @@ export default {
       useLinkedTabs()
       useDarkImages()
       useMkTabControls()
+      useTourProgress()
       return () => h(DefaultTheme.Layout, null, {
         // https://vitepress.dev/guide/extending-default-theme#layout-slots
         'doc-before': () => h(Breadcrumbs),

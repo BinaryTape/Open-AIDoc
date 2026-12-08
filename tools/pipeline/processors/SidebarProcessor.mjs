@@ -193,6 +193,9 @@ async function parseWSSidebar(source, docType) {
         const out = {text: key};
         if (a.topic) out.link = `${slug}`;
         if (a.href) out.href = a.href;
+        // A group whose pages count towards the reader's progress, such as the
+        // Kotlin tour's "Beginner" (theme/tour-progress.ts, P2-4)
+        if (a['progress-tracking'] === 'true') out.progressTracking = true;
 
         const includes = node['include'];
         if (includes) {
