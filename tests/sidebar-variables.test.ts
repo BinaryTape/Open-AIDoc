@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import fs from 'node:fs'
+import { describe, expect, it, vi } from 'vitest'
 import type { DefaultTheme } from 'vitepress'
 import generateSidebar from '../docs/.vitepress/config/sidebar.config'
 import { DocsTypeConfig } from '../docs/.vitepress/docs.config'
@@ -15,7 +16,7 @@ describe('substituteVariables', () => {
 
 describe('writersideVariables', () => {
   it('reads the variables files of a doc type', () => {
-    expect(writersideVariables('kmp')['org.jetbrains.compose-eap']).toMatch(/^\d+\.\d+/)
+    expect(writersideVariables('kmp')['org.jetbrains.compose']).toMatch(/^\d+\.\d+/)
     expect(writersideVariables('kotlin')['kotlinVersion']).toMatch(/^\d+\.\d+/)
     expect(writersideVariables('koog')).toEqual({})
   })
@@ -27,10 +28,22 @@ describe('the site sidebars', () => {
   const texts = (items: DefaultTheme.SidebarItem[]): string[] =>
     items.flatMap((item) => [item.text ?? '', ...texts(item.items ?? [])])
 
+  // On a sidebar of its own, not KMP's: the label went away when Compose Multiplatform
+  // 1.13.0 left EAP (12-06 sync), and this test failed with it.
   it('show the value of a variable in a label', () => {
-    const eap = writersideVariables('kmp')['org.jetbrains.compose-eap']
-    for (const lang of Object.keys(SiteLocaleConfig)) {
-      expect(texts(generateSidebar(SiteLocaleConfig[lang], DocsTypeConfig.kmp))).toContain(`Compose Multiplatform ${eap}`)
+    const label = 'Compose Multiplatform %org.jetbrains.compose%'
+    const readFileSync = fs.readFileSync
+    const read = vi.spyOn(fs, 'readFileSync').mockImplementation(((file, ...rest) =>
+      file === 'docs/.vitepress/sidebar/kmp.sidebar.json' ? JSON.stringify([{ text: 'kmp.variable-label' }])
+        : /^docs\/\.vitepress\/locales\/[\w-]+\.json$/.test(String(file)) ? JSON.stringify({ 'kmp.variable-label': label })
+          : readFileSync(file, ...rest)) as typeof fs.readFileSync)
+    try {
+      const version = writersideVariables('kmp')['org.jetbrains.compose']
+      for (const lang of Object.keys(SiteLocaleConfig)) {
+        expect(texts(generateSidebar(SiteLocaleConfig[lang], DocsTypeConfig.kmp))).toEqual([`Compose Multiplatform ${version}`])
+      }
+    } finally {
+      read.mockRestore()
     }
   })
 
