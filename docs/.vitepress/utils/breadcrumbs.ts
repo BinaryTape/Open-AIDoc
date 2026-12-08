@@ -46,6 +46,9 @@ function trailTo(items: Item[] | undefined, path: string): Item[] | undefined {
   return undefined
 }
 
+// The progress count after a tracked group's title in the sidebar ("0/7", P2-4)
+const PROGRESS_COUNTER = /\s*<span class="ws-progress-counter"[^>]*>[^<]*<\/span>/
+
 /**
  * The breadcrumbs of the page at `relativePath` (`ja/ktor/x.md`): the sidebar
  * groups above it, then the page under its sidebar title (kotlinlang shows
@@ -60,7 +63,8 @@ export function breadcrumbTrail(sidebar: DefaultTheme.Sidebar | undefined, relat
   const trail = trailTo(sidebarOf(sidebar, path), path)
   if (!trail || trail.length < 2) return []
   return trail.map((item, index) => {
-    const crumb: Crumb = { text: item.text ?? '' }
+    // A group is named without its progress count
+    const crumb: Crumb = { text: (item.text ?? '').replace(PROGRESS_COUNTER, '') }
     if (item.link && index < trail.length - 1) crumb.link = item.link
     return crumb
   })

@@ -1,0 +1,28 @@
+/*
+ * The reader's progress in the sidebar, as on kotlinlang.org (P2-4,
+ * theme/tour-progress.ts): "3/7" at the right of a tracked group's title,
+ * in 13px muted text, and a 16px purple check after each page read.
+ */
+.VPSidebarItem .ws-progress-counter {
+  float: right;
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.VPSidebarItem .link[data-progress-read]::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  background-color: #6b57ff;
+  -webkit-mask: url('../assets/icons/rescui/check_24.svg') no-repeat center / contain;
+  mask: url('../assets/icons/rescui/check_24.svg') no-repeat center / contain;
+}
+
+.dark .VPSidebarItem .link[data-progress-read]::after {
+  background-color: #8c7bff;
+}

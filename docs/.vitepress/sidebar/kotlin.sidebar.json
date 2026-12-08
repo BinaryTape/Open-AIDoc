@@ -16,6 +16,7 @@
       },
       {
         "text": "kotlin.beginner",
+        "progressTracking": true,
         "items": [
           {
             "text": "kotlin.kotlin-tour-hello-world",
@@ -50,6 +51,7 @@
       },
       {
         "text": "kotlin.intermediate",
+        "progressTracking": true,
         "items": [
           {
             "text": "kotlin.kotlin-tour-intermediate-extension-functions",
@@ -405,6 +407,7 @@
           },
           {
             "text": "kotlin.create-a-web-app-with-kotlin-and-spring-boot",
+            "progressTracking": true,
             "items": [
               {
                 "text": "kotlin.jvm-get-started-spring-boot",
@@ -808,6 +811,7 @@
               },
               {
                 "text": "kotlin.mapping-kotlin-and-c",
+                "progressTracking": true,
                 "items": [
                   {
                     "text": "kotlin.mapping-primitive-data-types-from-c",

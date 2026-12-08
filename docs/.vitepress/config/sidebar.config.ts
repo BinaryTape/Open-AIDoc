@@ -5,6 +5,7 @@ import path from "path";
 import matter from "gray-matter";
 import { parseTitleComment } from "../utils/title-comment";
 import { substituteVariables, writersideVariables } from "../utils/writerside-variables";
+import { progressPageOfPath } from "../utils/tour-progress";
 
 // `withStatus: false` gives plain-text titles (no beta mark), for page headings.
 export default function generateSidebar(localeConfig: SideLocaleConfig, docsConfig: DocsItemConfig, { withStatus = true } = {}) {
@@ -64,10 +65,27 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
             delete out.items;
         }
 
+        delete out.progressTracking;
+        if (withStatus && node.progressTracking && out.text && out.items) {
+            out.text += progressCounter(out.items);
+        }
+
         return out;
     };
 
     return sidebar.map(localizeNode);
+}
+
+/**
+ * The "0/7" after the title of a group whose pages count towards the reader's
+ * progress, as on kotlinlang.org. It names the group's pages by their path
+ * without the language (`kotlin/kotlin-tour-hello-world`): a page read in one
+ * language is read in the others. theme/tour-progress.ts fills in the count
+ * once the page is up, and marks the pages read in the sidebar (P2-4).
+ */
+function progressCounter(items: { link?: string }[]) {
+    const pages = items.flatMap((item) => (item.link ? [progressPageOfPath(item.link)] : []));
+    return ` <span class="ws-progress-counter" data-progress-pages="${pages.join(' ')}">0/${pages.length}</span>`;
 }
 
 // A site path in an href (/kotlin/x, linked from another doc type's sidebar)
