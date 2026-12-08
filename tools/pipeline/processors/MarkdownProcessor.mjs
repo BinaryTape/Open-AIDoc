@@ -83,7 +83,8 @@ const KEPT_ATTRS = /\b(?:collapsible|initial-collapse-state|default-state|collap
 /**
  * Fills each empty code block followed by a `{src="…"}` attribute line with
  * that file of the snippets directory (lines picked by `include-lines`, or
- * declarations by `include-symbol`).
+ * declarations by `include-symbol`), then each `<code-block src="…"/>` tag
+ * (expandCodeBlockTags).
  * The folding attributes (collapsible, collapsed-title, …) stay on a line of
  * their own after the block. A snippet that cannot be read leaves the block
  * as it was and is reported, so the empty block does not go out unnoticed.
@@ -126,7 +127,53 @@ export async function expandCodeSnippets(content, snippetsPath, label = "") {
             const rest = (attr.match(KEPT_ATTRS) ?? []).join(" ");
             return `\`\`\`${language}\n${indentedCode}\n${indent}\`\`\`` + (rest ? `\n${endIndent}{${rest}}` : "");
         }
-    );
+    ).then(expanded => expandCodeBlockTags(expanded, snippetsPath, label));
+}
+
+const CODE_BLOCK_TAG = /<code-block\b([^>]*?)\s+src="([^"]+)"([^>]*?)\s*\/>/g;
+
+/**
+ * Fills each `<code-block src="…"/>` tag of the text as a topic's are
+ * (processTopicContentAsync): the code goes in a `code` attribute, which the
+ * site reads as it does on Ktor and KMP pages. Writerside takes the tag in
+ * Markdown too, where a fenced block would not fit: lincheck-model-checking
+ * has two in a <tabs>. A tag shown in a fenced code block stays as written;
+ * one whose snippet cannot be read stays too, and is reported.
+ * @param {string} content
+ * @param {string} snippetsPath - Directory `src` is relative to
+ * @param {string} [label] - Page named in the report
+ */
+export async function expandCodeBlockTags(content, snippetsPath, label = "") {
+    const ranges = codeBlockRanges(content);
+    let out = "";
+    let last = 0;
+    for (const match of content.matchAll(CODE_BLOCK_TAG)) {
+        if (ranges.some(([start, end]) => match.index >= start && match.index < end)) continue;
+        const [tag, before, src, after] = match;
+        const attrs = before + after;
+        const lines = /include-lines="([^"]+)"/.exec(attrs);
+        const symbol = /include-symbol="([^"]+)"/.exec(attrs);
+        const code = (await fetchSnippet(snippetsPath, src, lines ? lines[1].split(",") : [], symbol?.[1]))
+            .replace(/^\s*\n/, "")
+            .replace(/\n\s*$/, "");
+        if (!code) {
+            console.error(`  ❌ Snippet not found or empty: ${src} (in ${snippetsPath}), used by ${label || "a page"}`);
+            continue;
+        }
+        const kept = attrs
+            .replace(/\s+(?:include-lines|include-symbol)="[^"]*"/g, "")
+            .trim()
+            .replace(/\s+/g, " ");
+        const escaped = code
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/\n/g, "&#10;");
+        out += content.slice(last, match.index) + `<code-block${kept ? " " + kept : ""} code="${escaped}"/>`;
+        last = match.index + tag.length;
+    }
+    return out + content.slice(last);
 }
 
 export async function processMarkdownContent(filePath, content) {
