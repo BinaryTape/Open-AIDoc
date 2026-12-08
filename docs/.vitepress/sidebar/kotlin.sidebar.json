@@ -97,20 +97,12 @@
     "text": "kotlin.what-s-new-in-kotlin",
     "items": [
       {
-        "text": "kotlin.whatsnew-eap",
-        "link": "whatsnew-eap"
+        "text": "kotlin.whatsnew25",
+        "link": "whatsnew25"
       },
       {
-        "text": "kotlin.whatsnew2420",
-        "link": "whatsnew2420"
-      },
-      {
-        "text": "kotlin.whatsnew24",
-        "link": "whatsnew24"
-      },
-      {
-        "text": "kotlin.compatibility-guide-24",
-        "link": "compatibility-guide-24"
+        "text": "kotlin.compatibility-guide-25",
+        "link": "compatibility-guide-25"
       }
     ],
     "collapsed": true
@@ -521,12 +513,12 @@
                 "link": "wasm-debugging"
               },
               {
-                "text": "kotlin.wasm-js-interop",
-                "link": "wasm-js-interop"
+                "text": "kotlin.wasm-run-tests",
+                "link": "wasm-run-tests"
               },
               {
-                "text": "kotlin.wasm-configuration",
-                "link": "wasm-configuration"
+                "text": "kotlin.wasm-faq",
+                "link": "wasm-faq"
               }
             ],
             "collapsed": true
@@ -765,8 +757,34 @@
         "collapsed": true
       },
       {
+        "text": "kotlin.wasm-js-interop",
+        "link": "wasm-js-interop"
+      },
+      {
         "text": "kotlin.swift-objective-c-and-c-interop",
         "items": [
+          {
+            "text": "kotlin.swift-export",
+            "items": [
+              {
+                "text": "kotlin.native-swift-export",
+                "link": "native-swift-export"
+              },
+              {
+                "text": "kotlin.native-swift-export-setup",
+                "link": "native-swift-export-setup"
+              },
+              {
+                "text": "kotlin.native-swift-export-mappings",
+                "link": "native-swift-export-mappings"
+              },
+              {
+                "text": "kotlin.native-swift-export-migration-guide",
+                "link": "native-swift-export-migration-guide"
+              }
+            ],
+            "collapsed": true
+          },
           {
             "text": "kotlin.swift-objective-c-interop",
             "items": [
@@ -780,10 +798,6 @@
               }
             ],
             "collapsed": true
-          },
-          {
-            "text": "kotlin.native-swift-export",
-            "link": "native-swift-export"
           },
           {
             "text": "kotlin.c-interop",
@@ -983,50 +997,8 @@
         "link": "reflection"
       },
       {
-        "text": "kotlin.data-analysis",
-        "items": [
-          {
-            "text": "kotlin.data-analysis-overview",
-            "link": "data-analysis-overview"
-          },
-          {
-            "text": "kotlin.working-with-data-sources",
-            "items": [
-              {
-                "text": "kotlin.data-analysis-work-with-data-sources",
-                "link": "data-analysis-work-with-data-sources"
-              },
-              {
-                "text": "kotlin.data-analysis-work-with-api",
-                "link": "data-analysis-work-with-api"
-              },
-              {
-                "text": "kotlin.data-analysis-connect-to-db",
-                "link": "data-analysis-connect-to-db"
-              }
-            ],
-            "collapsed": true
-          },
-          {
-            "text": "kotlin.visualizing-data",
-            "items": [
-              {
-                "text": "kotlin.data-analysis-visualization",
-                "link": "data-analysis-visualization"
-              },
-              {
-                "text": "kotlin.lets-plot",
-                "link": "lets-plot"
-              }
-            ],
-            "collapsed": true
-          },
-          {
-            "text": "kotlin.data-analysis-libraries",
-            "link": "data-analysis-libraries"
-          }
-        ],
-        "collapsed": true
+        "text": "kotlin.data-analysis-libraries",
+        "link": "data-analysis-libraries"
       },
       {
         "text": "kotlin.lincheck-kotlinx-lincheck",
@@ -1340,6 +1312,24 @@
       {
         "text": "kotlin.earlier-kotlin-releases",
         "items": [
+          {
+            "text": "kotlin.kotlin-2-4-x",
+            "items": [
+              {
+                "text": "kotlin.whatsnew2420",
+                "link": "whatsnew2420"
+              },
+              {
+                "text": "kotlin.whatsnew24",
+                "link": "whatsnew24"
+              },
+              {
+                "text": "kotlin.compatibility-guide-24",
+                "link": "compatibility-guide-24"
+              }
+            ],
+            "collapsed": true
+          },
           {
             "text": "kotlin.kotlin-2-3-x",
             "items": [

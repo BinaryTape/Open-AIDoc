@@ -1,143 +1,62 @@
 [//]: # (title: 分解宣言)
 
-オブジェクトを複数の変数に*分解*できると便利なことがあります。例えば：
+分解宣言（_destructuring declaration_）を使用すると、オブジェクトを複数の変数に_分解_（_destructure_）できます。
+
+分解宣言には2つの種類があります：
+
+* [_名前ベースの分解_](#name-based-destructuring)：変数はプロパティ名に基づいて照合されます。
+* [_位置ベースの分解_](#position-based-destructuring)：変数は `componentN()` 関数の順序に対応します。
+
+オブジェクトは、短縮形または明示形のいずれかを使用して分解できます。
+
+短縮形でオブジェクトを分解するには、変数を丸括弧内にまとめて宣言します：
 
 ```kotlin
-val (name, age) = person 
+val (name, age) = person
 ```
 
-この構文は*分解宣言 (destructuring declaration)* と呼ばれます。分解宣言は、複数の変数を一度に作成します。
-ここでは2つの新しい変数、`name` と `age` を宣言しており、これらを独立して使用できます：
+設定されたモードに応じて、短縮形は変数を位置または名前で照合します。
+詳細については、[短縮形の分解を設定する](#configure-short-form-destructuring)を参照してください。
 
- ```kotlin
-println(name)
-println(age)
-```
-
-分解宣言は、以下のようなコードにコンパイルされます：
+明示形でオブジェクトを分解するには、各変数を個別に宣言します：
 
 ```kotlin
-val name = person.component1()
-val age = person.component2()
+// プロパティ名に基づいて変数を照合
+(val name, val age) = person
+
+// 位置に基づいて変数をコンポーネントに照合
+[val name, val age] = person
 ```
 
-`component1()` と `component2()` 関数は、Kotlinで広く使用されている*慣習 (conventions) の原則*のもう一つの例です（`+` や `*` などの演算子、`for` ループなどがその例です）。
-必要な数のコンポーネント関数を呼び出せるのであれば、分解宣言の右辺にはどのようなオブジェクトでも置くことができます。そして、もちろん `component3()` や `component4()` などと続けることも可能です。
+## 名前ベースの分解 {id="name-based-destructuring"}
 
-> `componentN()` 関数を分解宣言で使用できるようにするには、`operator` キーワードを付ける必要があります。
->
-{style="note"}
-
-分解宣言は `for` ループ内でも機能します：
-
-```kotlin
-for ((a, b) in collection) { ... }
-```
-
-変数 `a` と `b` には、コレクションの要素に対して呼び出された `component1()` と `component2()` が返す値が代入されます。
-
-## 例：関数から2つの値を返す {id="example-returning-two-values-from-a-function"}
- 
-関数から2つのもの（例えば、結果オブジェクトと何らかのステータス）を返す必要があるとします。
-Kotlinでこれを簡潔に行う方法は、[データクラス](data-classes.md)を宣言してそのインスタンスを返すことです：
-
-```kotlin
-data class Result(val result: Int, val status: Status)
-fun function(...): Result {
-    // 計算処理
-    
-    return Result(result, status)
-}
-
-// この関数を使用する場合：
-val (result, status) = function(...)
-```
-
-データクラスは `componentN()` 関数を自動的に宣言するため、ここでは分解宣言が機能します。
-
-> 標準クラスの `Pair` を使用して `function()` が `Pair<Int, Status>` を返すようにすることもできますが、多くの場合、データには適切に名前を付けた方が良いでしょう。
->
-{style="note"}
-
-## 例：分解宣言とマップ {id="example-destructuring-declarations-and-maps"}
-
-マップを反復処理する際、おそらく最も洗練された方法がこちらです：
-
-```kotlin
-for ((key, value) in map) {
-   // key と value を使って何かを行う
-}
-```
-
-これを動作させるためには、以下の条件を満たす必要があります：
-
-* `iterator()` 関数を提供することで、マップを値のシーケンスとして表現する。
-* `component1()` および `component2()` 関数を提供することで、各要素をペアとして表現する。
-  
-実際、標準ライブラリは以下のような拡張を提供しています：
-
-```kotlin
-operator fun <K, V> Map<K, V>.iterator(): Iterator<Map.Entry<K, V>> = entrySet().iterator()
-operator fun <K, V> Map.Entry<K, V>.component1() = getKey()
-operator fun <K, V> Map.Entry<K, V>.component2() = getValue()
-```
-
-そのため、マップ（およびデータクラスのインスタンスのコレクションなど）に対して、`for` ループ内で自由に分解宣言を使用できます。
-
-## 未使用の変数に対するアンダースコア {id="underscore-for-unused-variables"}
-
-分解宣言で変数が必要ない場合は、名前の代わりにアンダースコアを置くことができます：
-
-```kotlin
-val (_, status) = getResult()
-```
-
-このようにスキップされたコンポーネントについては、`componentN()` オペレーター関数は呼び出されません。
-
-## ラムダでの分解 {id="destructuring-in-lambdas"}
-
-ラムダのパラメータに対して分解宣言の構文を使用できます。
-ラムダが `Pair` 型（または `Map.Entry` や、適切な `componentN` 関数を持つその他の型）のパラメータを持つ場合、それらを括弧で囲むことで、1つのパラメータの代わりに複数の新しいパラメータを導入できます：
-
-```kotlin
-map.mapValues { entry -> "${entry.value}!" }
-map.mapValues { (key, value) -> "$value!" }
-```
-
-2つのパラメータを宣言する場合と、1つのパラメータの代わりに分解されたペアを宣言する場合の違いに注意してください：
-
-```kotlin
-{ a -> ... } // 1つのパラメータ
-{ a, b -> ... } // 2つのパラメータ
-{ (a, b) -> ... } // 分解されたペア
-{ (a, b), c -> ... } // 分解されたペアと別のパラメータ
-```
-
-分解されたパラメータのコンポーネントが使用されない場合は、名前を考える手間を省くためにアンダースコアに置き換えることができます：
-
-```kotlin
-map.mapValues { (_, value) -> "$value!" }
-```
-
-分解されたパラメータ全体、または特定のコンポーネントに対して個別に型を指定することもできます：
-
-```kotlin
-map.mapValues { (_, value): Map.Entry<Int, String> -> "$value!" }
-
-map.mapValues { (_, value: String) -> "$value!" }
-```
-
-## 名前ベースの分解宣言 {id="name-based-destructuring"}
-<primary-label ref="experimental-opt-in"/>
-
-Kotlinは*名前ベースの分解宣言 (name-based destructuring declarations)* をサポートしています。
-これは、*位置ベースの (position-based)* 分解における `componentN()` 関数で定義された位置ではなく、名前によって変数をプロパティに一致させるものです。
-
-> 名前ベースの分解に関する詳細は、この機能の [KEEP](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0438-name-based-destructuring.md) を参照してください。
+> 名前ベースの分解の詳細については、この機能の [KEEP](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0438-name-based-destructuring.md) を参照してください。
 >
 {style="tip"}
 
-位置ベースの分解では、変数は `componentN()` 関数の順序に対応します。例えば：
+名前ベースの分解宣言では、どのプロパティ値を変数に代入するかがプロパティ名によって決まります：
+
+```kotlin
+(val name, var age) = person
+```
+
+この宣言は以下と同等です：
+
+```kotlin
+val name = person.name
+var age = person.age
+```
+
+変数名とプロパティ名は一致している必要はありません。
+明示形では、`=` の前に変数名を、`=` の後ろにプロパティ名を指定することで、異なる名前の変数を宣言できます：
+
+```kotlin
+(val personName = name, var personAge = age) = person
+```
+
+これは、例えば位置ベースの分解から名前ベースの分解へ移行する際などに役立ちます。
+
+変数は名前でプロパティと照合されるため、宣言内での順序はどの値が抽出されるかに影響しません：
 
 ```kotlin
 data class User(val username: String, val email: String)
@@ -145,26 +64,7 @@ data class User(val username: String, val email: String)
 fun main() {
     val user = User("alice", "alice@example.com")
 
-    val (email, username) = user
-
-    println(email)
-    // alice
-
-    println(username)
-    // alice@example.com
-}
-```
-{kotlin-runnable="true"}
-
-この例では、分解が `componentN()` 関数の順序に依存しているため、`email` は `username` の値を、`username` は `email` の値を受け取ります。
-
-名前ベースの分解を使用すると、`componentN()` 関数の位置ではなく、プロパティ名によってどの値が抽出されるかが決定されます：
-
-```kotlin
-fun main() {
-    val user = User("alice", "alice@example.com")
-
-    // 明示的な形式の名前ベースの分解を使用
+    // 明示形を使用した名前ベースの分解
     (val mail = email, val name = username) = user
 
     println(name)
@@ -174,38 +74,204 @@ fun main() {
     // alice@example.com
 }
 ```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
 
-名前ベースの分解は [試験的 (Experimental)](components-stability.md#stability-levels-explained) です。
-この機能を有効にすると、角括弧を使用した位置ベースの分解のための新しい構文も導入されます。
-この構文は、リストやその他の順序付けられたコレクションなど、要素の順序が重要な型や、`Pair` や `Triple` のような名前のないタプルに使用してください：
+## 位置ベースの分解 {id="position-based-destructuring"}
 
-```kotlin
-val point = Pair(10, 20)
-
-// 位置ベースの分解を使用
-val [x, y] = point
-```
-
-コンパイラが分解宣言をどのように解釈するかは、`-Xname-based-destructuring` コンパイラオプションで制御できます。
-
-以下のモードがあります：
-
-* `only-syntax` は、既存の分解宣言の振る舞いを変えることなく、名前ベースの分解の明示的な形式を有効にします。
-* `name-mismatch` は、データクラスにおける位置ベースの分解で、プロパティ名と一致しない変数名が使用されている場合に警告を報告します。
-* `complete` は、括弧を使用した短縮形式の名前ベースの分解を有効にし、角括弧構文による位置ベースの分解のサポートを継続します。
-
-> `complete` モードを有効にする前に、`name-mismatch` モードで報告される警告を確認し、解決してください。
-> これらの警告は、`complete` モードでコンパイラが異なる解釈をする分解宣言を示しており、それらを適切に書き換えるための提案が含まれています。
-> 
-{style="tip"}
-
-`complete` モードを使用すると、括弧を使用した短縮形式の分解構文は、位置に依存するのではなく、変数をプロパティ名に一致させます：
+位置ベースの分解を使用するには、各変数を角括弧（ブラケット）内に宣言します：
 
 ```kotlin
-val (email, username) = user
+[val name, val age] = person
 ```
 
-プロジェクトで名前ベースの分解を有効にするには、ビルド構成ファイルにコンパイラオプションを追加してください：
+この宣言は以下と同等です：
+
+```kotlin
+val name = person.component1()
+val age = person.component2()
+```
+
+`componentN()` 関数は、`+` や `*` などの演算子や `for` ループなど、Kotlinで広く使用されている「慣例の原則（_principle of conventions_）」に従っています。
+位置ベースの分解宣言の右辺には、必要な数の `componentN()` 関数を呼び出すことができるものであれば、どのようなものでも配置できます。
+
+> 分解宣言で `componentN()` 関数を使用するには、その関数に `operator` キーワードを付与してください。
+>
+{style="note"}
+
+### 分解宣言とマップ {id="destructuring-declarations-and-maps"}
+
+マップのエントリには定義されたキーと値の順序があるため、位置ベースの分解を使用してマップを走査できます：
+
+```kotlin
+for ((key, value) in map) {
+    // keyとvalueを使用
+}
+```
+
+これが機能するのは、標準ライブラリが `Map` に対する `iterator()` 関数、および `Map.Entry` に対する `component1()` 関数と `component2()` 関数を提供しているためです：
+
+```kotlin
+operator fun <K, V> Map<K, V>.iterator(): Iterator<Map.Entry<K, V>> = entrySet().iterator()
+operator fun <K, V> Map.Entry<K, V>.component1() = getKey()
+operator fun <K, V> Map.Entry<K, V>.component2() = getValue()
+```
+
+### 未使用の変数 {id="unused-variables"}
+
+位置ベースの分解宣言で不要な変数がある場合は、その名前をアンダースコアに置き換えます：
+
+```kotlin
+val (_, status) = getResult()
+```
+
+このように変数をスキップした場合、Kotlinは対応する `componentN()` 関数を呼び出しません。
+
+## `for` ループでの分解宣言 {id="destructuring-declarations-in-for-loops"}
+
+分解宣言を使用して、`for` ループ内の各要素に対して変数を宣言できます：
+
+```kotlin
+data class Person(val name: String, val age: Int)
+
+fun main() {
+    val people = listOf(
+        Person("Alice", 29),
+        Person("Bob", 31)
+    )
+
+    // プロパティ名で各要素を分解
+    for ((val name, val age) in people) {
+        println("$name is $age years old")
+    }
+
+    val scores = mapOf("Alice" to 10, "Bob" to 8)
+
+    // 位置に基づいて各マップエントリを分解
+    for ([name, score] in scores) {
+        println("$name: $score")
+    }
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+各反復において、宣言はコレクション内の次の要素を分解します。
+
+## 関数から2つの値を返す {id="return-two-values-from-a-function"}
+
+関数から関連する2つの値を返す必要がある場合、それらをデータクラスに格納してそのインスタンスを返すことができます：
+
+```kotlin
+enum class Status {
+    SUCCESS
+}
+
+data class Result(val result: Int, val status: Status)
+
+fun calculateResult(): Result = Result(42, Status.SUCCESS)
+
+fun main() {
+    val calculation = calculateResult()
+
+    // 説明的なresultプロパティを使用
+    println(calculation.result)
+    // 42
+
+    // 説明的なstatusプロパティを使用
+    println(calculation.status)
+    // SUCCESS
+
+    (val result, val status) = calculation
+    println("$result: $status")
+    // 42: SUCCESS
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+`Pair` を返して位置に基づいて分解することもできますが、そのプロパティには `first` や `second` といった汎用的な名前が付いています：
+
+```kotlin
+enum class Status {
+    SUCCESS
+}
+
+//sampleStart
+fun calculateResult(): Pair<Int, Status> = 42 to Status.SUCCESS
+
+fun main() {
+    val calculation = calculateResult()
+    
+    // 汎用的なfirstプロパティを使用
+    println(calculation.first)
+    // 42
+
+    // 汎用的なsecondプロパティを使用
+    println(calculation.second)
+    // SUCCESS
+
+    val [result, status] = calculation
+    println("$result: $status")
+    // 42: SUCCESS
+//sampleEnd
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+## ラムダでの分解宣言 {id="destructuring-declarations-in-lambdas"}
+
+ラムダのパラメータに分解宣言を使用できます。
+
+ラムダパラメータを位置で分解するには、`Pair` や `Map.Entry` など、必要な `componentN()` 関数を定義している型を使用します：
+
+```kotlin
+fun main() {
+    val map = mapOf(1 to "one", 2 to "two")
+
+    // 通常のラムダパラメータを使用
+    val firstResult = map.map { entry ->
+        "${entry.key}: ${entry.value}"
+    }
+
+    // ラムダパラメータを分解
+    val secondResult = map.map { [key, value] ->
+        "$key: $value"
+    }
+
+    println(firstResult)
+    // [1: one, 2: two]
+
+    println(secondResult)
+    // [1: one, 2: two]
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+ラムダパラメータを分解した場合でも、依然として1つのパラメータとしてカウントされます：
+
+```kotlin
+{ a -> ... }           // 1つのパラメータ
+{ a, b -> ... }        // 2つのパラメータ
+{ [a, b] -> ... }      // 位置によって分解された1つのパラメータ
+{ [a, b], c -> ... }   // 分解された1つのパラメータと、1つの通常のパラメータ
+```
+
+分解されるパラメータ全体、または個々の変数に対して型を指定できます：
+
+```kotlin
+map.mapValues { [_, value]: Map.Entry<Int, String> -> "$value!" }
+
+map.mapValues { [_, value: String] -> "$value!" }
+```
+
+## 短縮形の分解を設定する {id="configure-short-form-destructuring"}
+
+`-Xname-based-destructuring` コンパイラオプションは、丸括弧による短縮形の宣言が位置ベースまたは名前ベースのどちらの分解を使用するかを制御します：
+
+* `only-syntax`：丸括弧による短縮形で位置ベースの分解を使用します（デフォルト）。
+* `name-mismatch`：丸括弧による短縮形で位置ベースの分解を使用し、データクラスに使用された変数名がプロパティ名と一致しない場合に警告を出力します。
+* `complete`：丸括弧による短縮形で名前ベースの分解を使用します。
+
+`name-mismatch` モードおよび `complete` モードは[実験的（Experimental）](components-stability.md#stability-levels-explained)です。
+オプトインするには、ビルド設定ファイルに `-Xname-based-destructuring` コンパイラオプションを追加し、値としてモード名を指定します：
 
 <tabs group="build-system">
 <tab title="Gradle" group-key="gradle">
@@ -213,7 +279,7 @@ val (email, username) = user
 ```kotlin
 kotlin {
     compilerOptions {
-        freeCompilerArgs.add("-Xname-based-destructuring=only-syntax")
+        freeCompilerArgs.add("-Xname-based-destructuring=name-mismatch")
     }
 }
 ```
@@ -229,7 +295,7 @@ kotlin {
             <artifactId>kotlin-maven-plugin</artifactId>
             <configuration>
                 <args>
-                    <arg>-Xname-based-destructuring=only-syntax</arg>
+                    <arg>-Xname-based-destructuring=name-mismatch</arg>
                 </args>
             </configuration>
         </plugin>
@@ -239,3 +305,14 @@ kotlin {
 
 </tab> 
 </tabs>
+
+> `complete` モードを有効にする前に、`name-mismatch` モードで報告される警告を確認して解決してください。
+> これらの警告は、コンパイラが `complete` モードで異なる解釈をする分解宣言を示し、それらの宣言を書き直すための提案を含んでいます。
+>
+{style="tip"}
+
+`complete` モードを使用すると、丸括弧を用いた短縮形の分解構文は、位置に依存する代わりにプロパティ名に変数を照合します：
+
+```kotlin
+val (email, username) = user
+```

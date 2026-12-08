@@ -8,6 +8,40 @@
     "link": "coroutines-basics"
   },
   {
+    "text": "coroutines.coroutines-and-flows-—-tutorial",
+    "items": [
+      {
+        "text": "coroutines.coroutines-and-flows-tutorial",
+        "link": "coroutines-and-flows-tutorial"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-blocking-requests",
+        "link": "coroutines-tutorial-blocking-requests"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-concurrent-loading",
+        "link": "coroutines-tutorial-concurrent-loading"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-cancel-coroutines",
+        "link": "coroutines-tutorial-cancel-coroutines"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-loading-progress-with-flow",
+        "link": "coroutines-tutorial-loading-progress-with-flow"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-channelflow",
+        "link": "coroutines-tutorial-channelflow"
+      },
+      {
+        "text": "coroutines.coroutines-tutorial-exceptions",
+        "link": "coroutines-tutorial-exceptions"
+      }
+    ],
+    "collapsed": true
+  },
+  {
     "text": "coroutines.coroutines-cancellation",
     "link": "coroutines-cancellation"
   },
@@ -24,10 +58,6 @@
       }
     ],
     "collapsed": true
-  },
-  {
-    "text": "coroutines.coroutines-and-channels",
-    "link": "coroutines-and-channels"
   },
   {
     "text": "coroutines.composing-suspending-functions",

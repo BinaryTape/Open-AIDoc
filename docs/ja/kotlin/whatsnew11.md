@@ -1,56 +1,58 @@
 [//]: # (title: Kotlin 1.1 の新機能)
 
-<web-summary>新しい言語機能、Kotlin/JVM および JS のアップデート、Gradle と Maven に対するビルドツールサポートなどを網羅した Kotlin 1.1 のリリースノートをご覧ください。</web-summary>
+<web-summary>新言語機能、Kotlin/JVM および JS へのアップデート、Gradle や Maven のビルドツールサポートなどを網羅した Kotlin 1.1 リリースノートをご覧ください。</web-summary>
 
-_リリース日: 2016年2月15日_
+_リリース: 2016年2月15日_
 
 ## 目次 {id="table-of-contents"}
 
-* [コルーチン](#coroutines-experimental)
+* [コルーチン（実験的）](#coroutines-experimental)
 * [その他の言語機能](#other-language-features)
 * [標準ライブラリ](#standard-library)
 * [JVM バックエンド](#jvm-backend)
 * [JavaScript バックエンド](#javascript-backend)
 
-> Kotlin のリリースサイクルに関する詳細については、[Kotlin リリースプロセス](releases.md)を参照してください。
+> Kotlin のリリースサイクルに関する詳細については、[Kotlin のリリースプロセス](releases.md)を参照してください。
 >
 {style="tip"}
 
 ## JavaScript {id="javascript"}
 
-Kotlin 1.1 以降、JavaScript ターゲットは実験的（experimental）とはみなされなくなりました。すべての言語機能がサポートされており、フロントエンド開発環境と統合するための多くの新しいツールが用意されています。変更点の詳細なリストについては、[以下](#javascript-backend)を参照してください。
+Kotlin 1.1 より、JavaScript ターゲットは実験的（experimental）とはみなされなくなりました。すべての言語機能がサポートされ、フロントエンド開発環境と統合するための新しいツールが多数用意されています。変更点の詳細なリストについては、[以下](#javascript-backend)を参照してください。
 
-## コルーチン（実験的機能） {id="coroutines-experimental"}
+## コルーチン（実験的） {id="coroutines-experimental"}
 
-Kotlin 1.1 の主要な新機能は*コルーチン（coroutines）*であり、`async`/`await` や `yield`、その他同様のプログラミングパターンのサポートが導入されました。Kotlin の設計における重要な特徴は、コルーチンの実行に関する実装が言語仕様ではなくライブラリ側の一部となっている点です。そのため、特定のプログラミングパラダイムや並行処理ライブラリに縛られることがありません。
+Kotlin 1.1 における重要な新機能は*コルーチン（Coroutines）*であり、`async`/`await` や `yield`、その他同様のプログラミングパターンのサポートをもたらします。Kotlin の設計における重要な特徴は、コルーチンの実行実装が言語の一部ではなくライブラリ側にあることです。そのため、特定のプログラミングパラダイムや並行処理ライブラリに縛られることがありません。
 
-コルーチンは実質的に、中断（suspend）して後から再開（resume）できる軽量スレッドです。
-コルーチンは_[中断関数 (suspending functions)](coroutines-basics.md)_を通じてサポートされています。このような関数の呼び出しはコルーチンを中断させる可能性があり、新しいコルーチンを開始するには通常、匿名の中断関数（すなわちサスペンディングラムダ）を使用します。
+コルーチンは実質的に、中断（サスペンド）して後から再開できる軽量スレッドです。
+コルーチンは_[中断関数（suspending functions）](coroutines-basics.md)_を通じてサポートされます。
+このような関数の呼び出しはコルーチンを中断させる可能性があり、新しいコルーチンを開始するには通常、無名中断関数（すなわち、中断ラムダ）を使用します。
 
-外部ライブラリ [kotlinx.coroutines](https://github.com/kotlin/kotlinx.coroutines) で実装されている `async`/`await` を見てみましょう。
+外部ライブラリ [kotlinx.coroutines](https://github.com/kotlin/kotlinx.coroutines) で実装されている `async`/`await` の例を見てみましょう。
 
 ```kotlin
-// バックグラウンドのスレッドプールでコードを実行する
+// バックグラウンドのスレッドプールでコードを実行
 fun asyncOverlay() = async(CommonPool) {
     // 2つの非同期操作を開始
     val original = asyncLoadImage("original")
     val overlay = asyncLoadImage("overlay")
-    // 両方の結果に対してオーバーレイを適用
+    // そして両方の結果にオーバーレイを適用
     applyOverlay(original.await(), overlay.await())
 }
 
-// UIコンテキストで新しいコルーチンを起動する
+// UIコンテキストで新しいコルーチンを起動
 launch(UI) {
     // 非同期オーバーレイの完了を待機
     val image = asyncOverlay().await()
-    // UIに画像を表示
+    // そしてUIに表示
     showImage(image)
 }
 ```
 
-ここでは `async { ... }` がコルーチンを開始し、`await()` を使用すると、待機対象の操作が実行されている間コルーチンの実行が中断され、待機対象の操作が完了したときに（場合によっては別のスレッド上で）再開されます。
+ここでは、`async { ... }` がコルーチンを開始し、`await()` を使用すると、待機対象の操作が実行されている間コルーチンの実行が中断され、待機対象の操作が完了すると（場合によっては別のスレッドで）再開されます。
 
-標準ライブラリでは、`yield` および `yieldAll` 関数を用いた*遅延生成シーケンス (lazily generated sequences)* をサポートするためにコルーチンを使用しています。このようなシーケンスでは、シーケンスの要素を返すコードブロックが、各要素が取得された後に中断され、次の要素が要求されたときに再開されます。以下に例を示します。
+標準ライブラリでは、`yield` および `yieldAll` 関数を用いた*遅延生成シーケンス（lazily generated sequences）*のサポートにコルーチンを使用しています。
+このようなシーケンスでは、シーケンスの要素を返すコードブロックが、各要素が取得された後に中断され、次の要素が要求されたときに再開されます。以下に例を示します。
 
 ```kotlin
 import kotlin.coroutines.experimental.*
@@ -70,17 +72,19 @@ fun main(args: Array<String>) {
 }
 ```
 
-上記のコードを実行して結果を確認してみてください。自由に変更して再度実行することも可能です。
+上記のコードを実行して結果を確認してみてください。自由に編集して再度実行することもできます。
 
-詳細については、[コルーチンのドキュメント](coroutines-overview.md)および[チュートリアル](coroutines-and-channels.md)を参照してください。
+詳細については、[コルーチンのドキュメント](coroutines-overview.md)および[チュートリアル](coroutines-and-flows-tutorial.md)を参照してください。
 
-コルーチンは現在**実験的機能 (experimental feature)** とみなされており、Kotlin チームは最終的な 1.1 リリース以降におけるこの機能の後方互換性を保証していない点にご注意ください。
+なお、コルーチンは現在**実験的機能**とみなされており、Kotlin チームは 1.1 の正式リリース以降におけるこの機能の後方互換性を保証していない点にご注意ください。
 
 ## その他の言語機能 {id="other-language-features"}
 
 ### 型エイリアス {id="type-aliases"}
 
-型エイリアス (Type alias) を使用すると、既存の型に対して別の名前を定義できます。これは、コレクションなどのジェネリック型や関数型において最も役立ちます。以下に例を示します。
+型エイリアス（Type aliases）を使用すると、既存の型に対して別の名前を定義できます。
+これは、コレクションのようなジェネリック型や、関数型に対して最も有用です。
+以下に例を示します。
 
 ```kotlin
 //sampleStart
@@ -89,7 +93,7 @@ typealias OscarWinners = Map<String, String>
 fun countLaLaLand(oscarWinners: OscarWinners) =
         oscarWinners.count { it.value.contains("La La Land") }
 
-// 型名（元の型と型エイリアス）は交換可能であることに注意してください:
+// 元の型名と型エイリアスは相互に入れ替え可能である点に注意してください:
 fun checkLaLaLandIsTheBestMovie(oscarWinners: Map<String, String>) =
         oscarWinners["Best picture"] == "La La Land"
 //sampleEnd
@@ -117,7 +121,8 @@ fun main(args: Array<String>) {
 
 ### バインドされた呼び出し可能参照 {id="bound-callable-references"}
 
-`::` 演算子を使用して、特定のオブジェクトインスタンスのメソッドやプロパティを指す[メンバー参照](lambdas.md#function-references)を取得できるようになりました。以前はこれをラムダでしか表現できませんでした。以下に例を示します。
+`::` 演算子を使用して、特定のオブジェクトインスタンスのメソッドやプロパティを指す[メンバー参照](lambdas.md#function-references)（Bound callable references）を取得できるようになりました。以前はラムダでのみ表現可能でした。
+以下に例を示します。
 
 ```kotlin
 //sampleStart
@@ -133,12 +138,12 @@ fun main(args: Array<String>) {
 
 詳細については、[ドキュメント](reflection.md)および [KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/bound-callable-references.md) を参照してください。
 
-### Sealed クラスとデータクラス {id="sealed-and-data-classes"}
+### sealed クラスとデータクラス {id="sealed-and-data-classes"}
 
-Kotlin 1.1 では、Kotlin 1.0 に存在していた sealed クラスおよびデータクラスに関する制限の一部が解除されました。
-トップレベルの sealed クラスのサブクラスを、その sealed クラスのネストされたクラスとしてだけでなく、同じファイル内のトップレベルでも定義できるようになりました。
+Kotlin 1.1 では、Kotlin 1.0 に存在していた sealed クラスとデータクラスに関する制限がいくつか解除されました。
+トップレベルの sealed クラスのサブクラスを、sealed クラスのネストされたクラスとしてだけでなく、同じファイル内のトップレベルでも定義できるようになりました。
 また、データクラスが他のクラスを継承できるようになりました。
-これを利用して、式（expression）クラスの階層を分かりやすくすっきりと定義できます。
+これを利用して、式クラスの階層構造を美しくすっきりと定義できます。
 
 ```kotlin
 //sampleStart
@@ -162,22 +167,23 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-詳細については、[sealed クラスのドキュメント](sealed-classes.md)や、[sealed クラス](https://github.com/Kotlin/KEEP/blob/master/proposals/sealed-class-inheritance.md)および[データクラス](https://github.com/Kotlin/KEEP/blob/master/proposals/data-class-inheritance.md)に関する KEEP を参照してください。
+詳細については、[sealed クラスのドキュメント](sealed-classes.md)や、[sealed クラスに関する KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/sealed-class-inheritance.md)、[データクラスに関する KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/data-class-inheritance.md) を参照してください。
 
-### ラムダでの分解宣言 {id="destructuring-in-lambdas"}
+### ラムダでの分解 {id="destructuring-in-lambdas"}
 
-[分解宣言 (destructuring declaration)](destructuring-declarations.md) の構文を使用して、ラムダに渡された引数をアンパックできるようになりました。以下に例を示します。
+[分解宣言（destructuring declaration）](destructuring-declarations.md)の構文を使用して、ラムダに渡された引数をアンパックできるようになりました。
+以下に例を示します。
 
 ```kotlin
 fun main(args: Array<String>) {
 //sampleStart
     val map = mapOf(1 to "one", 2 to "two")
-    // 従来
+    // 以前
     println(map.mapValues { entry ->
       val (key, value) = entry
       "$key -> $value!"
     })
-    // 1.1以降
+    // 現在
     println(map.mapValues { (key, value) -> "$key -> $value!" })
 //sampleEnd
 }
@@ -186,9 +192,9 @@ fun main(args: Array<String>) {
 
 詳細については、[分解宣言のドキュメント](destructuring-declarations.md)および [KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/destructuring-in-parameters.md) を参照してください。
 
-### 未使用パラメーターのためのアンダースコア {id="underscores-for-unused-parameters"}
+### 未使用パラメータ用のアンダースコア {id="underscores-for-unused-parameters"}
 
-複数のパラメーターを持つラムダにおいて、使用しないパラメーターの名前を `_` 文字に置き換えることができます。
+複数のパラメータを持つラムダにおいて、使用しないパラメータの名前を `_` 文字に置き換えることができます。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -221,7 +227,7 @@ fun main(args: Array<String>) {
 
 ### 数値リテラル内のアンダースコア {id="underscores-in-numeric-literals"}
 
-Java 8 と同様に、Kotlin でも数値リテラル内でアンダースコアを使用して桁を区切ることができるようになりました。
+Java 8 と同様に、Kotlin でも桁を区切るために数値リテラル内でアンダースコアを使用できるようになりました。
 
 ```kotlin
 //sampleStart
@@ -247,7 +253,7 @@ fun main(args: Array<String>) {
 ```kotlin
 //sampleStart
     data class Person(val name: String, val age: Int) {
-    val isAdult get() = age >= 20 // プロパティの型は 'Boolean' と推論される
+    val isAdult get() = age >= 20 // プロパティの型が 'Boolean' と推論される
 }
 //sampleEnd
 fun main(args: Array<String>) {
@@ -259,7 +265,8 @@ fun main(args: Array<String>) {
 
 ### インラインプロパティアクセサ {id="inline-property-accessors"}
 
-バッキングフィールドを持たないプロパティの場合、プロパティアクセサに `inline` 修飾子を付けられるようになりました。このようなアクセサは、[インライン関数](inline-functions.md)と同じ方法でコンパイルされます。
+バッキングフィールドを持たないプロパティの場合、プロパティアクセサに `inline` 修飾子を付与できるようになりました。
+このようなアクセサは、[インライン関数](inline-functions.md)と同じ方法でコンパイルされます。
 
 ```kotlin
 //sampleStart
@@ -275,14 +282,14 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-プロパティ全体に `inline` を指定することもでき、その場合は両方のアクセサに修飾子が適用されます。
+プロパティ全体を `inline` としてマークすることもでき、その場合は両方のアクセサに修飾子が適用されます。
 
 詳細については、[インライン関数のドキュメント](inline-functions.md#inline-properties)および [KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/inline-properties.md) を参照してください。
 
 ### ローカル委譲プロパティ {id="local-delegated-properties"}
 
 ローカル変数でも[委譲プロパティ](delegated-properties.md)の構文を使用できるようになりました。
-考えられる用途の1つとして、遅延評価されるローカル変数の定義が挙げられます。
+用途の一つとして、遅延評価されるローカル変数の定義が挙げられます。
 
 ```kotlin
 import java.util.Random
@@ -308,10 +315,10 @@ fun main(args: Array<String>) {
 
 詳細については、[KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/local-delegated-properties.md) を参照してください。
 
-### 委譲プロパティバインディングのインターセプト {id="interception-of-delegated-property-binding"}
+### 委譲プロパティのバインディングのインターセプト {id="interception-of-delegated-property-binding"}
 
-[委譲プロパティ](delegated-properties.md)において、`provideDelegate` 演算子を使用してプロパティへのデリゲートのバインディングをインターセプトできるようになりました。
-例えば、バインディングの前にプロパティ名を検証したい場合は、次のように記述できます。
+[委譲プロパティ](delegated-properties.md)において、`provideDelegate` 演算子を使用してデリゲートからプロパティへのバインディングをインターセプトできるようになりました。
+例えば、バインディングの前にプロパティ名をチェックしたい場合、次のように記述できます。
 
 ```kotlin
 class ResourceLoader<T>(id: ResourceID<T>) {
@@ -331,13 +338,13 @@ class MyUI {
 }
 ```
 
-`MyUI` インスタンスの作成時に各プロパティに対して `provideDelegate` メソッドが呼び出され、必要な検証をその場で実行できます。
+`provideDelegate` メソッドは `MyUI` インスタンスの作成時に各プロパティに対して呼び出され、即座に必要なバリデーションを実行できます。
 
 詳細については、[委譲プロパティのドキュメント](delegated-properties.md)を参照してください。
 
-### ジェネリックな enum 値アクセス {id="generic-enum-value-access"}
+### ジェネリックな Enum 値へのアクセス {id="generic-enum-value-access"}
 
-enum クラスの値をジェネリックな方法で列挙できるようになりました。
+Enum クラスの値をジェネリックな方法で列挙できるようになりました。
 
 ```kotlin
 //sampleStart
@@ -354,10 +361,10 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-### DSL における暗黙のレシーバーのスコープ制御 {id="scope-control-for-implicit-receivers-in-dsls"}
+### DSL における暗黙のレシーバのスコープ制御 {id="scope-control-for-implicit-receivers-in-dsls"}
 
-[`@DslMarker`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-dsl-marker/index.html) アノテーションを使用すると、DSL コンテキストにおいて外側のスコープからのレシーバーの使用を制限できます。
-典型的な [HTML ビルダーの例](type-safe-builders.md)を考えてみましょう。
+[`@DslMarker`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-dsl-marker/index.html) アノテーションを使用すると、DSL コンテキストにおいて外側のスコープのレシーバの使用を制限できます。
+代表的な [HTML ビルダーの例](type-safe-builders.md)を考えてみましょう。
 
 ```kotlin
 table {
@@ -367,33 +374,33 @@ table {
 }
 ```
 
-Kotlin 1.0 では、`td` に渡されたラムダ内のコードは、`table`、`tr`、`td` に渡された3つの暗黙のレシーバーすべてにアクセスできました。これにより、そのコンテキストでは意味をなさないメソッドを呼び出すことができてしまいました（例えば、`td` の中で `tr` を呼び出して、`<td>` の中に `<tr>` タグを配置するなど）。
+Kotlin 1.0 では、`td` に渡されたラムダ内のコードは、`table`、`tr`、`td` に渡された3つの暗黙のレシーバにアクセスできました。これにより、そのコンテキストでは意味をなさないメソッド（例えば `td` 内で `tr` を呼び出して `<td>` の中に `<tr>` タグを配置するなど）の呼び出しが可能になってしまっていました。
 
-Kotlin 1.1 ではこれを制限できるため、`td` に渡されたラムダ内では、`td` の暗黙のレシーバーで定義されたメソッドのみが利用可能になります。これを行うには、`@DslMarker` メタアノテーションでマークされた独自のアノテーションを定義し、それをタグクラスの基底クラスに適用します。
+Kotlin 1.1 ではこれを制限し、`td` の暗黙のレシーバで定義されたメソッドのみが `td` に渡されたラムダ内で利用可能になるようにできます。これを行うには、`@DslMarker` メタアノテーションでマークされた独自のアノテーションを定義し、それをタグクラスの基底クラスに適用します。
 
-詳細については、[型安全なビルダーのドキュメント](type-safe-builders.md)および [KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/scope-control-for-implicit-receivers.md) を参照してください。
+詳細については、[型安全ビルダーのドキュメント](type-safe-builders.md)および [KEEP](https://github.com/Kotlin/KEEP/blob/master/proposals/scope-control-for-implicit-receivers.md) を参照してください。
 
 ### rem 演算子 {id="rem-operator"}
 
-`mod` 演算子は非推奨となり、代わりに `rem` が使用されるようになりました。背景については [この課題 (Issue)](https://youtrack.jetbrains.com/issue/KT-14650) を参照してください。
+`mod` 演算子は非推奨（deprecated）となり、代わりに `rem` が使用されるようになりました。動機については [この課題（Issue）](https://youtrack.jetbrains.com/issue/KT-14650) を参照してください。
 
 ## 標準ライブラリ {id="standard-library"}
 
 ### 文字列から数値への変換 {id="string-to-number-conversions"}
 
-String クラスに、無効な数値に対して例外をスローせずに数値へ変換するための新しい拡張関数群が追加されました:
+無効な数値に対して例外をスローすることなく数値に変換するための新しい拡張関数が、String クラスに多数追加されました:
 `String.toIntOrNull(): Int?`、`String.toDoubleOrNull(): Double?` など。
 
 ```kotlin
 val port = System.getenv("PORT")?.toIntOrNull() ?: 80
 ```
 
-また、`Int.toString()`、`String.toInt()`、`String.toIntOrNull()` などの整数変換関数には、変換の基数（2〜36）を指定できる `radix` パラメーターを持つオーバーロードがそれぞれ追加されました。
+また、`Int.toString()`、`String.toInt()`、`String.toIntOrNull()` などの整数変換関数には、変換の基底（2〜36）を指定できる `radix` パラメータを持つオーバーロードが追加されました。
 
 ### onEach() {id="oneach"}
 
-`onEach` は、コレクションやシーケンスに対する小さくても便利な拡張関数であり、一連の操作チェーンの中で各要素に対して（副作用を伴う可能性のある）何らかのアクションを実行できるようにします。
-Iterable では `forEach` のように動作しますが、その Iterable インスタンス自身をそのまま返します。また、シーケンスでは、要素が反復処理される際に指定されたアクションを遅延評価で適用するラッパーシーケンスを返します。
+`onEach` はコレクションやシーケンス向けの小さくも便利な拡張関数であり、一連の操作チェーンの中で各要素に対して（場合によっては副作用を伴う）何らかのアクションを実行できるようにします。
+Iterable に対しては `forEach` のように動作しますが、さらにその Iterable インスタンス自身を返します。また Sequence に対しては、要素がイテレートされる際に指定されたアクションを遅延評価で適用するラッピングシーケンスを返します。
 
 ```kotlin
 inputDir.walk()
@@ -404,11 +411,11 @@ inputDir.walk()
 
 ### also()、takeIf()、takeUnless() {id="also-takeif-and-takeunless"}
 
-これらは、任意のレシーバーに適用できる3つの汎用拡張関数です。
+これらは、任意のレシーバに適用可能な3つの汎用拡張関数です。
  
-`also` は `apply` に似ています。レシーバーを受け取り、それに対して何らかのアクションを実行し、そのレシーバーを返します。
-違いは、`apply` の内側のブロックではレシーバーが `this` として参照できるのに対し、`also` の内側のブロックでは `it` として参照できる点です（必要に応じて別の名前を付けることもできます）。
-これは、外側スコープの `this` をシャドウイング（覆い隠すこと）したくない場合に便利です。
+`also` は `apply` に似ています。レシーバを受け取り、それに対して何らかのアクションを実行し、そのレシーバを返します。
+違いは、`apply` 内のブロックではレシーバが `this` として参照可能であるのに対し、`also` 内のブロックでは `it` として参照可能である点です（必要に応じて別の名前をつけることも可能です）。
+これは、外側スコープの `this` をシャドウイング（隠蔽）したくない場合に便利です。
 
 ```kotlin
 class Block {
@@ -421,7 +428,7 @@ fun Block.copy() = Block().also {
 }
 //sampleEnd
 
-// 代わりに 'apply' を使用した場合
+// 代わりに 'apply' を使用する場合
 fun Block.copy1() = Block().apply {
     this.content = this@copy1.content
 }
@@ -435,12 +442,12 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-`takeIf` は、単一の値に対する `filter` のようなものです。レシーバーが述語（predicate）を満たしているかどうかをチェックし、満たしていればレシーバーを、満たしていなければ `null` を返します。
-Elvis 演算子 (`?:`) や早期リターンと組み合わせることで、次のような構文を書くことができます。
+`takeIf` は単一の値に対する `filter` のようなものです。レシーバが述語（プレディケート）を満たすかどうかをチェックし、満たす場合はレシーバを、満たさない場合は `null` を返します。
+エルビス演算子（?:）や早期リターンと組み合わせることで、次のような構文を書くことができます。
 
 ```kotlin
 val outDirFile = File(outputDir.path).takeIf { it.exists() } ?: return false
-// 存在する outDirFile を使って何らかの処理を行う
+// 存在する outDirFile を使って何かを行う
 ```
 
 ```kotlin
@@ -450,7 +457,7 @@ fun main(args: Array<String>) {
 
 //sampleStart
     val index = input.indexOf(keyword).takeIf { it >= 0 } ?: error("keyword not found")
-    // 入力文字列内でキーワードが見つかった場合、そのインデックスを使って何らかの処理を行う
+    // 見つかったキーワードの入力文字列内でのインデックスを使って何かを行う
 //sampleEnd
     
     println("'$keyword' was found in '$input'")
@@ -460,13 +467,13 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-`takeUnless` は `takeIf` と同様ですが、反転した述語を取ります。述語を_満たさない_場合にレシーバーを返し、満たす場合は `null` を返します。したがって、上記の例の1つは `takeUnless` を使用して次のように書き換えることができます。
+`takeUnless` は `takeIf` と同様ですが、述語が反転しています。レシーバが述語を_満たさない_場合にそのレシーバを返し、満たす場合は `null` を返します。そのため、上記の例の1つは `takeUnless` を使用して次のように書き直すことができます。
 
 ```kotlin
 val index = input.indexOf(keyword).takeUnless { it < 0 } ?: error("keyword not found")
 ```
 
-また、ラムダの代わりに呼び出し可能参照がある場合にも便利に使用できます。
+ラムダの代わりに呼び出し可能参照を使用できる場合にも便利です。
 
 ```kotlin
 private fun testTakeUnless(string: String) {
@@ -486,7 +493,7 @@ fun main(args: Array<String>) {
 
 ### groupingBy() {id="groupingby"}
 
-この API は、コレクションをキーによってグループ化し、各グループを同時に畳み込む（fold）ために使用できます。例えば、各文字で始まる単語の数を数えるのに使用できます。
+この API は、コレクションをキーでグループ化し、各グループを同時に畳み込む（fold）ために使用できます。例えば、各文字で始まる単語の数をカウントするために使用できます。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -516,8 +523,8 @@ class ImmutablePropertyBag(map: Map<String, Any>) {
 
 ### Map.minus(key) {id="map-minus-key"}
 
-`plus` 演算子は、読み取り専用マップにキーと値のペアを追加して新しいマップを生成する方法を提供しますが、その逆を行うシンプルな方法はありませんでした。マップからキーを削除するには、`Map.filter()` や `Map.filterKeys()` のような直感的ではない方法に頼る必要がありました。
-`minus` 演算子がこのギャップを埋めます。単一のキー、キーのコレクション、キーのシーケンス、キーの配列を削除するための4つのオーバーロードが利用可能です。
+`plus` 演算子は、読み取り専用マップにキーと値のペアを追加して新しいマップを生成する方法を提供しますが、逆の操作（マップからキーを削除する）を行うための簡単な方法はありませんでした。そのため、`Map.filter()` や `Map.filterKeys()` のような直感的ではない方法に頼る必要がありました。
+今回、`minus` 演算子がそのギャップを埋めました。単一のキー、キーのコレクション、キーのシーケンス、キーの配列を削除するための4つのオーバーロードが利用可能です。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -534,7 +541,7 @@ fun main(args: Array<String>) {
 
 ### minOf() および maxOf() {id="minof-and-maxof"}
 
-これらの関数は、与えられた2つまたは3つの値のうち、最小値および最大値を見つけるために使用できます。ここで値はプリミティブな数値型または `Comparable` オブジェクトです。自身が比較可能でないオブジェクトを比較したい場合のために、追加の `Comparator` インスタンスを受け取るオーバーロードも各関数に用意されています。
+これらの関数は、与えられた2つまたは3つの値（プリミティブな数値または `Comparable` オブジェクト）の中から最小値および最大値を見つけるために使用できます。また、それ自体が比較可能（Comparable）ではないオブジェクトを比較したい場合のために、追加の `Comparator` インスタンスを受け取るオーバーロードも各関数に用意されています。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -551,9 +558,9 @@ fun main(args: Array<String>) {
 ```
 {kotlin-runnable="true"}
 
-### 配列風の List 生成関数 {id="array-like-list-instantiation-functions"}
+### 配列ライクな List インスタンス化関数 {id="array-like-list-instantiation-functions"}
 
-`Array` コンストラクタと同様に、`List` および `MutableList` のインスタンスを作成し、ラムダを呼び出して各要素を初期化する関数が追加されました。
+`Array` コンストラクタと同様に、`List` および `MutableList` のインスタンスを生成し、ラムダを呼び出すことで各要素を初期化する関数が追加されました。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -570,8 +577,8 @@ fun main(args: Array<String>) {
 
 ### Map.getValue() {id="map-getvalue"}
 
-この `Map` に対する拡張関数は、指定されたキーに対応する既存の値を返すか、どのキーが見つからなかったかを示す例外をスローします。
-マップが `withDefault` を使って生成されたものである場合、この関数は例外をスローする代わりにデフォルト値を返します。
+この `Map` の拡張関数は、指定されたキーに対応する既存の値を返すか、どのキーが見つからなかったのかを示す例外をスローします。
+マップが `withDefault` で生成されたものである場合、この関数は例外をスローする代わりにデフォルト値を返します。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -584,7 +591,7 @@ fun main(args: Array<String>) {
     // 4 を返す
     val value2 = mapWithDefault.getValue("key2")
 
-    // map.getValue("anotherKey") // <- これは NoSuchElementException をスローする
+    // map.getValue("anotherKey") // <- これは NoSuchElementException をスローします
 //sampleEnd
     
     println("value is $value")
@@ -595,13 +602,13 @@ fun main(args: Array<String>) {
 
 ### 抽象コレクション {id="abstract-collections"}
 
-これらの抽象クラスは、Kotlin のコレクションクラスを実装する際の基底クラスとして使用できます。
-読み取り専用コレクションを実装するためのクラスとして `AbstractCollection`、`AbstractList`、`AbstractSet`、`AbstractMap` があり、可変（mutable）コレクション用には `AbstractMutableCollection`、`AbstractMutableList`、`AbstractMutableSet`、`AbstractMutableMap` があります。
-JVM 上では、これら抽象可変コレクションは機能の大部分を JDK の抽象コレクションから継承しています。
+これらの抽象クラスは、Kotlin コレクションクラスを実装する際の基底クラスとして使用できます。
+読み取り専用コレクションの実装用として `AbstractCollection`、`AbstractList`、`AbstractSet`、`AbstractMap` があり、ミュータブル（変更可能）コレクション用として `AbstractMutableCollection`、`AbstractMutableList`、`AbstractMutableSet`、`AbstractMutableMap` が用意されています。
+JVM 上では、これらの抽象ミュータブルコレクションはその機能の大部分を JDK の抽象コレクションから継承します。
 
 ### 配列操作関数 {id="array-manipulation-functions"}
 
-標準ライブラリに、配列に対する要素ごとの操作を行う一連の関数が提供されるようになりました: 比較（`contentEquals` および `contentDeepEquals`）、ハッシュコード計算（`contentHashCode` および `contentDeepHashCode`）、文字列への変換（`contentToString` および `contentDeepToString`）。これらは JVM（`java.util.Arrays` の対応する関数のエイリアスとして動作）と JS（Kotlin 標準ライブラリ内で実装を提供）の両方でサポートされています。
+標準ライブラリに、配列に対する要素ごとの操作を行う一連の関数が提供されるようになりました: 比較（`contentEquals` および `contentDeepEquals`）、ハッシュコード計算（`contentHashCode` および `contentDeepHashCode`）、文字列への変換（`contentToString` および `contentDeepToString`）。これらは JVM（`java.util.Arrays` の対応する関数のエイリアスとして動作）と JS（Kotlin 標準ライブラリで実装が提供）の両方でサポートされています。
 
 ```kotlin
 fun main(args: Array<String>) {
@@ -618,29 +625,29 @@ fun main(args: Array<String>) {
 
 ### Java 8 バイトコードサポート {id="java-8-bytecode-support"}
 
-Kotlin に Java 8 バイトコードを生成するオプションが追加されました（`-jvm-target 1.8` コマンドラインオプション、または Maven/Gradle の対応するオプション）。現時点ではバイトコードのセマンティクスは変更されませんが（特に、インターフェース内のデフォルトメソッドやラムダは Kotlin 1.0 とまったく同様に生成されます）、今後さらなる活用を予定しています。
+Kotlin に Java 8 バイトコードを生成するオプションが追加されました（`-jvm-target 1.8` コマンドラインオプション、または Maven/Gradle の対応するオプション）。現時点ではバイトコードのセマンティクスは変更されませんが（特に、インターフェースのデフォルトメソッドやラムダは Kotlin 1.0 とまったく同様に生成されます）、今後さらに活用していく予定です。
 
 ### Java 8 標準ライブラリサポート {id="java-8-standard-library-support"}
 
 Java 7 および 8 で追加された新しい JDK API をサポートする標準ライブラリの個別バージョンが提供されるようになりました。
 新しい API へのアクセスが必要な場合は、標準の `kotlin-stdlib` の代わりに `kotlin-stdlib-jre7` および `kotlin-stdlib-jre8` Maven アーティファクトを使用してください。
-これらのアーティファクトは `kotlin-stdlib` の上にある小さな拡張であり、推移的依存関係として `kotlin-stdlib` をプロジェクトに取り込みます。
+これらのアーティファクトは `kotlin-stdlib` 上の小さな拡張であり、推移的依存関係として `kotlin-stdlib` をプロジェクトに取り込みます。
 
-### バイトコード内のパラメーター名 {id="parameter-names-in-the-bytecode"}
+### バイトコード内のパラメータ名 {id="parameter-names-in-the-bytecode"}
 
-Kotlin はバイトコード内にパラメーター名を保持することをサポートするようになりました。これは `-java-parameters` コマンドラインオプションを使用して有効にできます。
+Kotlin は、バイトコード内にパラメータ名を格納することをサポートするようになりました。これは `-java-parameters` コマンドラインオプションを使用して有効化できます。
 
 ### 定数のインライン化 {id="constant-inlining"}
 
-コンパイラは、`const val` プロパティの値をそれが使用されている箇所にインライン展開するようになりました。
+コンパイラは、`const val` プロパティの値をそれが使用されている場所にインライン展開するようになりました。
 
-### 可変クロージャ変数 {id="mutable-closure-variables"}
+### ミュータブルなクロージャ変数 {id="mutable-closure-variables"}
 
-ラムダ内で可変クロージャ変数をキャプチャするために使用されるボックスクラスに volatile フィールドが含まれなくなりました。この変更によりパフォーマンスが向上しますが、まれな使用シナリオにおいて新たな競合状態（race conditions）が発生する可能性があります。これが影響する場合は、変数へのアクセスに対して独自の同期処理を提供する必要があります。
+ラムダ内でミュータブルなクロージャ変数をキャプチャするために使用されるボックスクラスに、volatile フィールドが含まれなくなりました。この変更によりパフォーマンスが向上しますが、稀な使用シナリオにおいて新たな競合状態（レースコンディション）を引き起こす可能性があります。これによる影響を受ける場合は、変数へのアクセスに対して独自の同期処理を提供する必要があります。
 
 ### javax.script のサポート {id="javax-script-support"}
 
-Kotlin は [javax.script API](https://docs.oracle.com/javase/8/docs/api/javax/script/package-summary.html) (JSR-223) と統合されました。
+Kotlin は [javax.script API](https://docs.oracle.com/javase/8/docs/api/javax/script/package-summary.html)（JSR-223）と統合されました。
 この API を使用すると、実行時にコードスニペットを評価できます。
 
 ```kotlin
@@ -653,18 +660,18 @@ println(engine.eval("x + 2"))  // 5 を出力
 
 ### kotlin.reflect.full {id="kotlin-reflect-full"}
 
-[Java 9 サポートへの準備](https://blog.jetbrains.com/kotlin/2017/01/kotlin-1-1-whats-coming-in-the-standard-library/)として、`kotlin-reflect.jar` ライブラリ内の拡張関数およびプロパティが `kotlin.reflect.full` パッケージに移動されました。古いパッケージ（`kotlin.reflect`）の名称は非推奨となり、Kotlin 1.2 で削除される予定です。なお、コアのリフレクションインターフェース（`KClass` など）は `kotlin-reflect` ではなく Kotlin 標準ライブラリの一部であるため、この移動の影響を受けません。
+[Java 9 サポートへの準備](https://blog.jetbrains.com/kotlin/2017/01/kotlin-1-1-whats-coming-in-the-standard-library/)として、`kotlin-reflect.jar` ライブラリの拡張関数およびプロパティが `kotlin.reflect.full` パッケージに移動されました。古いパッケージ（`kotlin.reflect`）内の名前は非推奨となり、Kotlin 1.2 で削除される予定です。なお、コアのリフレクションインターフェース（`KClass` など）は `kotlin-reflect` ではなく Kotlin 標準ライブラリの一部であるため、この移動の影響を受けません。
 
 ## JavaScript バックエンド {id="javascript-backend"}
 
 ### 統合された標準ライブラリ {id="unified-standard-library"}
 
-JavaScript にコンパイルされたコードから、Kotlin 標準ライブラリのより多くの部分を使用できるようになりました。
-特に、コレクション（`ArrayList`、`HashMap` など）、例外（`IllegalArgumentException` など）、その他の重要クラス（`StringBuilder`、`Comparator`）などの主要なクラスが `kotlin` パッケージ配下に定義されるようになりました。JVM 上では、これらの名前は対応する JDK クラスの型エイリアスとなり、JS 上では Kotlin 標準ライブラリ内で実装されます。
+Kotlin 標準ライブラリのより多くの部分が、JavaScript にコンパイルされたコードから使用できるようになりました。
+特に、コレクション（`ArrayList`、`HashMap` など）、例外（`IllegalArgumentException` など）、およびその他のいくつかのクラス（`StringBuilder`、`Comparator`）などの主要クラスが `kotlin` パッケージ配下で定義されるようになりました。JVM 上ではこれらの名前は対応する JDK クラスの型エイリアスとなり、JS 上ではこれらのクラスは Kotlin 標準ライブラリ内で実装されています。
 
 ### より優れたコード生成 {id="better-code-generation"}
 
-JavaScript バックエンドはより静的チェックが可能なコードを生成するようになり、minifier やオプティマイザ、linter などの JS コード処理ツールとの親和性が向上しました。
+JavaScript バックエンドは、より静的にチェック可能なコードを生成するようになり、ミニファイア、オプティマイザ、リンターなどの JS コード処理ツールとの親和性が高まりました。
 
 ### external 修飾子 {id="the-external-modifier"}
 
@@ -680,15 +687,15 @@ external class Node {
 
     fun removeChild(child: Node): Node
 
-    // その他
+    // など
 }
 ```
 
 ### インポート処理の改善 {id="improved-import-handling"}
 
 JavaScript モジュールからインポートすべき宣言を、より正確に記述できるようになりました。
-外部宣言に `@JsModule("<module-name>")` アノテーションを追加すると、コンパイル時にモジュールシステム（CommonJS または AMD のいずれか）へ適切にインポートされます。例えば、CommonJS では `require(...)` 関数を介して宣言がインポートされます。
-さらに、宣言をモジュールとしてもグローバルな JavaScript オブジェクトとしてもインポートしたい場合は、`@JsNonModule` アノテーションを使用できます。
+external 宣言に `@JsModule("<module-name>")` アノテーションを追加すると、コンパイル時にモジュールシステム（CommonJS または AMD）へ適切にインポートされます。例えば CommonJS の場合、その宣言は `require(...)` 関数を介してインポートされます。
+さらに、宣言をモジュールとしてもグローバル JavaScript オブジェクトとしてもインポートしたい場合は、`@JsNonModule` アノテーションを使用できます。
 
 例えば、JQuery を Kotlin モジュールにインポートする方法は以下の通りです。
 
@@ -704,9 +711,9 @@ external interface JQuery {
 external fun jquery(selector: String): JQuery
 ```
 
-この場合、JQuery は `jquery` という名前のモジュールとしてインポートされます。あるいは、Kotlin コンパイラがどのモジュールシステムを使用するように設定されているかに応じて、`$` オブジェクトとして使用することもできます。
+この場合、JQuery は `jquery` という名前のモジュールとしてインポートされます。あるいは、Kotlin コンパイラが使用するように設定されているモジュールシステムに応じて、`$` オブジェクトとして使用することもできます。
 
-これらの宣言は、アプリケーション内で次のように使用できます。
+これらの宣言は、アプリケーション内で以下のように使用できます。
 
 ```kotlin
 fun main(args: Array<String>) {

@@ -1,167 +1,66 @@
 [//]: # (title: 析构声明)
 
-有时将一个对象*析构*为多个变量会很方便，例如：
+你可以通过*析构声明*将一个对象*析构*为多个变量。
+
+析构声明有两种类型：
+
+* [_基于名称的析构_](#name-based-destructuring)，变量按名称匹配属性。
+* [_基于位置的析构_](#position-based-destructuring)，变量对应于 `componentN()` 函数的顺序。
+
+你可以使用简短形式或显式形式来析构对象。
+
+若要使用简短形式析构对象，请在圆括号内一起声明变量：
 
 ```kotlin
-val (name, age) = person 
+val (name, age) = person
 ```
 
-这种语法被称为*析构声明*。析构声明可以一次性创建多个变量。
-你已经声明了两个新变量：`name` 和 `age`，并且可以独立使用它们：
+根据配置的模式，简短形式会按位置或按名称匹配变量。
+有关更多信息，请参阅[配置简短形式析构](#configure-short-form-destructuring)。
 
- ```kotlin
-println(name)
-println(age)
-```
-
-析构声明会被编译为以下代码：
+若要使用显式形式析构对象，请分别声明各个变量：
 
 ```kotlin
-val name = person.component1()
-val age = person.component2()
-```
+// 按名称将变量匹配到属性
+(val name, val age) = person
 
-`component1()` 和 `component2()` 函数是 Kotlin 中广泛使用的*约定原则*（principle of conventions）的另一个例子（请参阅 `+` 和 `*` 等运算符以及 `for` 循环作为示例）。
-只要能在析构声明右侧的对象上调用所需数量的组件函数，该对象就可以位于右侧。当然，也可以有 `component3()` 和 `component4()` 等等。
-
-> `componentN()` 函数需要使用 `operator` 关键字标记，才允许在析构声明中使用。
->
-{style="note"}
-
-析构声明也适用于 `for` 循环：
-
-```kotlin
-for ((a, b) in collection) { ... }
-```
-
-变量 `a` 和 `b` 会获取在集合元素上调用 `component1()` 和 `component2()` 返回的值。 
-
-## 示例：从函数返回两个值 {id="example-returning-two-values-from-a-function"}
- 
-假设你需要从一个函数返回两个内容——例如，一个结果对象和某种状态。
-在 Kotlin 中实现这一点的紧凑方法是声明一个[数据类](data-classes.md)并返回其实例：
-
-```kotlin
-data class Result(val result: Int, val status: Status)
-fun function(...): Result {
-    // 计算
-    
-    return Result(result, status)
-}
-
-// 现在，要使用此函数：
-val (result, status) = function(...)
-```
-
-由于数据类会自动声明 `componentN()` 函数，因此析构声明在这里有效。
-
-> 你也可以使用标准类 `Pair` 并让 `function()` 返回 `Pair<Int, Status>`，
-> 但通常将数据正确命名会更好。
->
-{style="note"}
-
-## 示例：析构声明与映射 (Map) {id="example-destructuring-declarations-and-maps"}
-
-遍历映射最优雅的方式可能就是这样：
-
-```kotlin
-for ((key, value) in map) {
-   // 使用 key 和 value 进行操作
-}
-```
-
-为了使此代码正常运行，你应该：
-
-* 通过提供 `iterator()` 函数将映射表示为一系列值。
-* 通过提供函数 `component1()` 和 `component2()` 将每个元素表示为一对值。
-  
-事实上，标准库提供了这样的扩展：
-
-```kotlin
-operator fun <K, V> Map<K, V>.iterator(): Iterator<Map.Entry<K, V>> = entrySet().iterator()
-operator fun <K, V> Map.Entry<K, V>.component1() = getKey()
-operator fun <K, V> Map.Entry<K, V>.component2() = getValue()
-```
-
-因此，你可以在带有映射的 `for` 循环中自由使用析构声明（以及数据类实例的集合或类似结构）。
-
-## 用于未使用变量的下划线 {id="underscore-for-unused-variables"}
-
-如果在析构声明中不需要某个变量，可以使用下划线代替其名称：
-
-```kotlin
-val (_, status) = getResult()
-```
-
-对于以这种方式跳过的组件，不会调用相应的 `componentN()` 运算符函数。
-
-## 在 lambda表达式 中析构 {id="destructuring-in-lambdas"}
-
-你可以对 lambda表达式 的形参使用析构声明语法。
-如果一个 lambda表达式 具有 `Pair` 类型（或 `Map.Entry`，或任何其他具有相应 `componentN` 函数的类型）的形参，你可以通过将它们放入圆括号中来引入多个新形参以代替单个形参：   
-
-```kotlin
-map.mapValues { entry -> "${entry.value}!" }
-map.mapValues { (key, value) -> "$value!" }
-```
-
-注意声明两个形参和声明一个析构对来代替一个形参之间的区别：  
-
-```kotlin
-{ a -> ... } // 一个形参
-{ a, b -> ... } // 两个形参
-{ (a, b) -> ... } // 一个析构对
-{ (a, b), c -> ... } // 一个析构对和另一个形参
-```
-
-如果析构形参的某个组件未使用，可以使用下划线代替它，以避免去想变量名：
-
-```kotlin
-map.mapValues { (_, value) -> "$value!" }
-```
-
-你可以为整个析构形参指定类型，也可以为特定组件单独指定类型：
-
-```kotlin
-map.mapValues { (_, value): Map.Entry<Int, String> -> "$value!" }
-
-map.mapValues { (_, value: String) -> "$value!" }
+// 按位置将变量匹配到组件
+[val name, val age] = person
 ```
 
 ## 基于名称的析构 {id="name-based-destructuring"}
-<primary-label ref="experimental-opt-in"/>
-
-Kotlin 支持*基于名称的析构声明*，
-其中变量通过名称匹配属性，而不是由*基于位置*的析构中的 `componentN()` 函数定义的物理位置匹配。
 
 > 有关基于名称的析构的更多信息，请参阅该功能的 [KEEP](https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0438-name-based-destructuring.md)。
 >
 {style="tip"}
 
-在基于位置的析构中，变量对应于 `componentN()` 函数的顺序，例如：
+在基于名称的析构声明中，属性名称决定了将哪些属性值赋给变量：
+
+```kotlin
+(val name, var age) = person
+```
+
+该声明等价于：
+
+```kotlin
+val name = person.name
+var age = person.age
+```
+
+变量名与属性名不必完全一致。
+你可以在显式形式中声明具有不同名称的变量，方法是在 `=` 之前指定变量名，在其后指定属性名：
+
+```kotlin
+(val personName = name, var personAge = age) = person
+```
+
+例如，这在从基于位置的析构迁移到基于名称的析构时非常有用。
+
+由于变量按名称匹配属性，因此它们在声明中的顺序不会影响提取哪些值：
 
 ```kotlin
 data class User(val username: String, val email: String)
 
-fun main() {
-    val user = User("alice", "alice@example.com")
-
-    val (email, username) = user
-
-    println(email)
-    // alice
-
-    println(username)
-    // alice@example.com
-}
-```
-{kotlin-runnable="true"}
-
-在此示例中，由于析构依赖于 `componentN()` 函数的顺序，因此 `email` 接收了 `username` 的值，而 `username` 接收了 `email` 的值。
-
-通过基于名称的析构，属性名称决定了提取哪些值，而不是 `componentN()` 函数的位置：
-
-```kotlin
 fun main() {
     val user = User("alice", "alice@example.com")
 
@@ -175,38 +74,204 @@ fun main() {
     // alice@example.com
 }
 ```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
 
-基于名称的析构是[实验性的](components-stability.md#stability-levels-explained)。
-当你启用此功能时，它还会引入一种使用方括号的基于位置的析构的新语法。
-对于元素顺序很重要的类型，例如列表和其他有序集合，以及 `Pair` 或 `Triple` 等未命名的元组，请使用此语法：
+## 基于位置的析构 {id="position-based-destructuring"}
 
-```kotlin
-val point = Pair(10, 20)
-
-// 使用基于位置的析构
-val [x, y] = point
-```
-
-你可以通过 `-Xname-based-destructuring` 编译器选项控制编译器如何解释析构声明。
-
-它具有以下模式：
-
-* `only-syntax` 启用基于名称的析构的显式形式，而不改变现有析构声明的行为。
-* `name-mismatch` 当数据类中的基于位置的析构使用的变量名与属性名不匹配时，报告警告。
-* `complete` 启用带圆括号的简短形式基于名称的析构，并继续支持带方括号语法的基于位置的析构。
-
-> 在启用 `complete` 模式之前，请查看并解决在 `name-mismatch` 模式下报告的警告。
-> 这些警告显示了编译器在 `complete` 模式下会以不同方式解释哪些析构声明，并包含相应重写这些声明的建议。
-> 
-{style="tip"}
-
-如果使用 `complete` 模式，带圆括号的简短形式析构语法将变量与属性名称匹配，而不是依赖位置：
+若要使用基于位置的析构，请在方括号内声明各个变量：
 
 ```kotlin
-val (email, username) = user
+[val name, val age] = person
 ```
 
-要在项目中启用基于名称的析构，请将编译器选项添加到你的构建配置文件中：
+该声明等价于：
+
+```kotlin
+val name = person.component1()
+val age = person.component2()
+```
+
+`componentN()` 函数遵循 Kotlin 中广泛使用的*约定原则*（例如 `+` 和 `*` 等运算符，以及 `for` 循环）。
+任何内容都可以位于基于位置的析构声明的右侧，只要可以在其上调用所需数量的 `componentN()` 函数即可。
+
+> 若要在析构声明中使用 `componentN()` 函数，需使用 `operator` 关键字对其进行标记。
+>
+{style="note"}
+
+### 析构声明与 Map {id="destructuring-declarations-and-maps"}
+
+Map 条目具有明确的键值顺序，因此你可以使用基于位置的析构来遍历 Map：
+
+```kotlin
+for ((key, value) in map) {
+    // 使用 key 和 value
+}
+```
+
+这样之所以可行，是因为标准库为 `Map` 提供了 `iterator()` 函数，并为 `Map.Entry` 提供了 `component1()` 和 `component2()` 函数：
+
+```kotlin
+operator fun <K, V> Map<K, V>.iterator(): Iterator<Map.Entry<K, V>> = entrySet().iterator()
+operator fun <K, V> Map.Entry<K, V>.component1() = getKey()
+operator fun <K, V> Map.Entry<K, V>.component2() = getValue()
+```
+
+### 未使用的变量 {id="unused-variables"}
+
+如果你在基于位置的析构声明中不需要某个变量，可以用下划线替换其名称：
+
+```kotlin
+val (_, status) = getResult()
+```
+
+以这种方式跳过变量时，Kotlin 不会调用对应的 `componentN()` 函数。
+
+## `for` 循环中的析构声明 {id="destructuring-declarations-in-for-loops"}
+
+你可以使用析构声明为 `for` 循环中的每个元素声明变量：
+
+```kotlin
+data class Person(val name: String, val age: Int)
+
+fun main() {
+    val people = listOf(
+        Person("Alice", 29),
+        Person("Bob", 31)
+    )
+
+    // 按属性名称析构每个元素
+    for ((val name, val age) in people) {
+        println("$name is $age years old")
+    }
+
+    val scores = mapOf("Alice" to 10, "Bob" to 8)
+
+    // 按位置析构每个 Map 条目
+    for ([name, score] in scores) {
+        println("$name: $score")
+    }
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+在每次迭代中，该声明都会析构集合中的下一个元素。
+
+## 从函数返回两个值 {id="return-two-values-from-a-function"}
+
+如果你需要从函数返回两个相关的值，可以将它们存储在数据类中并返回其实例：
+
+```kotlin
+enum class Status {
+    SUCCESS
+}
+
+data class Result(val result: Int, val status: Status)
+
+fun calculateResult(): Result = Result(42, Status.SUCCESS)
+
+fun main() {
+    val calculation = calculateResult()
+
+    // 使用具有描述性的 result 属性
+    println(calculation.result)
+    // 42
+
+    // 使用具有描述性的 status 属性
+    println(calculation.status)
+    // SUCCESS
+
+    (val result, val status) = calculation
+    println("$result: $status")
+    // 42: SUCCESS
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+虽然你也可以返回一个 `Pair` 并按位置对其进行析构，但它的属性使用的是通用名称 `first` 和 `second`：
+
+```kotlin
+enum class Status {
+    SUCCESS
+}
+
+//sampleStart
+fun calculateResult(): Pair<Int, Status> = 42 to Status.SUCCESS
+
+fun main() {
+    val calculation = calculateResult()
+    
+    // 使用通用的 first 属性
+    println(calculation.first)
+    // 42
+
+    // 使用通用的 second 属性
+    println(calculation.second)
+    // SUCCESS
+
+    val [result, status] = calculation
+    println("$result: $status")
+    // 42: SUCCESS
+//sampleEnd
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+## lambda 中的析构声明 {id="destructuring-declarations-in-lambdas"}
+
+你可以在 lambda 形参中使用析构声明。
+
+若要按位置析构 lambda 形参，请使用定义了所需 `componentN()` 函数的类型，例如 `Pair` 或 `Map.Entry`：
+
+```kotlin
+fun main() {
+    val map = mapOf(1 to "one", 2 to "two")
+
+    // 使用常规 lambda 形参
+    val firstResult = map.map { entry ->
+        "${entry.key}: ${entry.value}"
+    }
+
+    // 析构 lambda 形参
+    val secondResult = map.map { [key, value] ->
+        "$key: $value"
+    }
+
+    println(firstResult)
+    // [1: one, 2: two]
+
+    println(secondResult)
+    // [1: one, 2: two]
+}
+```
+{kotlin-runnable="true" kotlin-min-compiler-version="2.5.0"}
+
+当你析构 lambda 形参时，它仍然计为一个形参：
+
+```kotlin
+{ a -> ... }           // 一个形参
+{ a, b -> ... }        // 两个形参
+{ [a, b] -> ... }      // 按位置析构的一个形参
+{ [a, b], c -> ... }   // 一个析构形参和一个常规形参
+```
+
+你可以为整个析构形参指定类型，也可以为单个变量指定类型：
+
+```kotlin
+map.mapValues { [_, value]: Map.Entry<Int, String> -> "$value!" }
+
+map.mapValues { [_, value: String] -> "$value!" }
+```
+
+## 配置简短形式析构 {id="configure-short-form-destructuring"}
+
+`-Xname-based-destructuring` 编译器选项用于控制使用圆括号的简短形式声明是使用基于位置的析构还是基于名称的析构：
+
+* `only-syntax` 对带圆括号的简短形式使用基于位置的析构（默认）。
+* `name-mismatch` 对带圆括号的简短形式使用基于位置的析构，并在用于数据类的变量名与其属性名不匹配时报告警告。
+* `complete` 对带圆括号的简短形式使用基于名称的析构。
+
+`name-mismatch` 和 `complete` 模式处于[实验性阶段](components-stability.md#stability-levels-explained)。
+若要启用，请将 `-Xname-based-destructuring` 编译器选项添加到构建配置文件中，并以模式名称作为其值：
 
 <tabs group="build-system">
 <tab title="Gradle" group-key="gradle">
@@ -214,7 +279,7 @@ val (email, username) = user
 ```kotlin
 kotlin {
     compilerOptions {
-        freeCompilerArgs.add("-Xname-based-destructuring=only-syntax")
+        freeCompilerArgs.add("-Xname-based-destructuring=name-mismatch")
     }
 }
 ```
@@ -230,7 +295,7 @@ kotlin {
             <artifactId>kotlin-maven-plugin</artifactId>
             <configuration>
                 <args>
-                    <arg>-Xname-based-destructuring=only-syntax</arg>
+                    <arg>-Xname-based-destructuring=name-mismatch</arg>
                 </args>
             </configuration>
         </plugin>
@@ -240,3 +305,14 @@ kotlin {
 
 </tab> 
 </tabs>
+
+> 在启用 `complete` 模式之前，请检查并解决在 `name-mismatch` 模式下报告的警告。
+> 这些警告会指出编译器在 `complete` 模式下会对哪些析构声明产生不同的解释，并提供重写这些声明的建议。
+>
+{style="tip"}
+
+如果使用 `complete` 模式，带圆括号的简短形式析构语法会将变量与属性名相匹配，而不是依赖于位置：
+
+```kotlin
+val (email, username) = user
+```

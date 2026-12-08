@@ -1,17 +1,21 @@
-[//]: # (title: 与 SwiftUI 框架的集成)
+[//]: # (title: 与 SwiftUI 框架集成)
 
 <show-structure depth="3"/>
 
-Compose Multiplatform 可与 [SwiftUI](https://developer.apple.com/swiftui/) 框架进行互操作。
-你可以在 SwiftUI 应用程序中嵌入 Compose Multiplatform，也可以在 Compose Multiplatform UI 中嵌入原生 SwiftUI 组件。本页面提供了在 SwiftUI 内部使用 Compose Multiplatform 以及在 Compose Multiplatform 应用中嵌入 SwiftUI 的示例。
+Compose Multiplatform 可以与 [SwiftUI](https://developer.apple.com/swiftui/) 框架互操作。
+你既可以将 Compose Multiplatform 嵌入到 SwiftUI 应用程序中，也可以将原生 SwiftUI 组件嵌入到
+Compose Multiplatform UI 中。本页面提供了在 SwiftUI 中使用 Compose Multiplatform
+以及在 Compose Multiplatform 应用中嵌入 SwiftUI 的示例。
 
-> 要了解有关 UIKit 互操作性的信息，请参阅[与 UIKit 框架的集成](compose-uikit-integration.md)一文。
+> 要了解 UIKit 互操作性，请参阅[与 UIKit 框架集成](compose-uikit-integration.md)一文。
 >
 {style="tip"}
 
 ## 在 SwiftUI 应用程序中使用 Compose Multiplatform {id="use-compose-multiplatform-inside-a-swiftui-application"}
 
-要在 SwiftUI 应用程序中使用 Compose Multiplatform，请创建一个 Kotlin 函数 `MainViewController()`，该函数返回 UIKit 中的 [`UIViewController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/)，并包含 Compose Multiplatform 代码：
+要在 SwiftUI 应用程序中使用 Compose Multiplatform，请创建一个 Kotlin 函数 `MainViewController()`，
+使其返回 UIKit 中的 [`UIViewController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/)，
+并在其中编写 Compose Multiplatform 代码：
 
 ```kotlin
 fun MainViewController(): UIViewController =
@@ -22,12 +26,13 @@ fun MainViewController(): UIViewController =
     }
 ```
 
-[`ComposeUIViewController()`](https://github.com/JetBrains/compose-multiplatform-core/blob/5b487914cc20df24187f9ddf54534dfec30f6752/compose/ui/ui/src/uikitMain/kotlin/androidx/compose/ui/window/ComposeWindow.uikit.kt) 是一个 Compose Multiplatform 库函数，它接受一个可组合函数作为 `content` 实参。
-通过这种方式传递的函数可以调用其他可组合函数，例如 `Text()`。
+[`ComposeUIViewController()`](https://github.com/JetBrains/compose-multiplatform-core/blob/5b487914cc20df24187f9ddf54534dfec30f6752/compose/ui/ui/src/uikitMain/kotlin/androidx/compose/ui/window/ComposeWindow.uikit.kt)
+是一个 Compose Multiplatform 库函数，接收一个可组合函数作为 `content` 实参。
+通过这种方式传入的函数可以调用其他可组合函数，例如 `Text()`。
 
 > Compose Multiplatform 渲染需要显式启用高刷新率：
-> 请在应用的 `Info.plist` 文件中添加 `CADisableMinimumFrameDurationOnPhone` 键。
-> 如果未添加，应用将在运行时发生崩溃。
+> 请在应用程序的 `Info.plist` 文件中添加 `CADisableMinimumFrameDurationOnPhone` 键。
+> 如果未添加，应用将在运行时崩溃。
 >
 {style="note"}
 
@@ -45,20 +50,23 @@ struct ComposeViewController: UIViewControllerRepresentable {
 }
 ```
 
-现在你可以在其他 SwiftUI 代码中使用 `ComposeViewController` 结构体了。
+现在，你可以在其他 SwiftUI 代码中使用 `ComposeViewController` 结构体了。
 
-`Main_iosKt.MainViewController` 是生成的名称。你可以在[与 Swift/Objective-C 的互操作性](https://kotlinlang.org/docs/native-objc-interop.html#top-level-functions-and-properties)页面上了解有关从 Swift 访问 Kotlin 代码的更多信息。
+`Main_iosKt.MainViewController` 是生成的名称。
+你可以在[与 Swift/Objective-C 的互操作性](https://kotlinlang.org/docs/native-objc-interop.html#top-level-functions-and-properties)页面中详细了解如何从 Swift 访问 Kotlin 代码。
 
-最终，你的应用程序应如下所示：
+最终，你的应用程序应该如下所示：
 
 ![ComposeView](compose-view.png){width=300}
 
-有关示例，请参阅我们的[示例项目](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/interop/ios-compose-in-swiftui)。
+相关示例请参阅我们的[示例项目](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/interop/ios-compose-in-swiftui)。
 
-### 调整 Compose 视图大小以适应其内容 {id="size-compose-views-to-fit-their-content"}
-<primary-label ref="EAP"/>
+### 调整 Compose 视图尺寸以适应其内容 {id="size-compose-views-to-fit-their-content"}
+<primary-label ref="Experimental"/>
 
-Compose 视图可以根据 SwiftUI 提供的尺寸建议来测量其内容，并报告其首选尺寸。如果该尺寸发生变化，托管它的 `UIView` 会使自身的固有内容大小（intrinsic content size）失效，以便 SwiftUI 可以重新进行布局并应用更新后的尺寸。
+Compose 视图可以利用来自 SwiftUI 的尺寸建议（sizing proposal）来测量其内容，
+并报告其首选尺寸。如果该尺寸发生变化，承载的 `UIView` 会使其固有内容大小（intrinsic content size）失效，
+以便 SwiftUI 可以重新进行布局并应用更新后的尺寸。
 
 对于 `UIViewRepresentable` 示例，请在 `main.ios.kt` 中定义一个 Kotlin 函数 `MainComposeView()`：
 
@@ -74,12 +82,13 @@ fun MainComposeView(): UIView = ComposeUIView {
 #### 在 iOS 16 及更高版本上 {id="on-ios-16-and-later"}
 
 在 Swift 代码中，将 SwiftUI 的尺寸建议传递给 Compose 视图的 `sizeThatFits()` 方法。
-对于 SwiftUI 未指定的维度，请使用 `UIView.noIntrinsicMetric`。
+对于 SwiftUI 未指定的尺寸维度，使用 `UIView.noIntrinsicMetric`。
 
-使用能够自适应包裹目标维度的 Compose 内容，例如本节中的 `Text`。
-如果你修改自[在 SwiftUI 应用程序中使用 Compose Multiplatform](#use-compose-multiplatform-inside-a-swiftui-application)中的示例，请将其中的 `Box(Modifier.fillMaxSize())` 替换为该内容。
+使用能够包裹所需适应维度的 Compose 内容，例如本节中的 `Text`。
+如果你修改了[在 SwiftUI 应用程序中使用 Compose Multiplatform](#use-compose-multiplatform-inside-a-swiftui-application)中的示例，
+请将其中的 `Box(Modifier.fillMaxSize())` 替换为该内容。
 
-这个 `UIViewRepresentable` 示例使用了固定宽度和基于内容的高度。
+这个 `UIViewRepresentable` 示例采用了固定宽度和基于内容的高度。
 如果需要固定高度，请使用 `.frame(height: 100)` 并移除 `Modifier.fillMaxWidth()`。
 
 ```swift
@@ -100,7 +109,7 @@ struct ComposeView: UIViewRepresentable {
     ) -> CGSize? {
         uiView.sizeThatFits(
             CGSize(
-                // noIntrinsicMetric 将某个维度标记为未由 SwiftUI 指定
+                // noIntrinsicMetric 将某个维度标记为 SwiftUI 未指定
                 width: proposal.width ?? UIView.noIntrinsicMetric,
                 height: proposal.height ?? UIView.noIntrinsicMetric
             )
@@ -119,10 +128,11 @@ struct ContentView: View {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="func sizeThatFits(_ proposal: ProposedViewSize, uiView: UIView, context: Context)"}
 
-##### 调整视图控制器中托管内容的大小 {id="size-content-hosted-in-a-view-controller"}
+##### 调整在视图控制器中承载的内容尺寸 {id="size-content-hosted-in-a-view-controller"}
 
 来自[在 SwiftUI 应用程序中使用 Compose Multiplatform](#use-compose-multiplatform-inside-a-swiftui-application)的 `MainViewController()` Kotlin 函数返回的是 `UIViewController` 而不是 `UIView`。
-若要在 iOS 16 及更高版本上调整其内容的大小，请首先更新 `main.ios.kt` 中的 `MainViewController()`，使其使用包裹自身高度的内容：
+要在 iOS 16 及更高版本上调整其内容尺寸，首先更新 `main.ios.kt` 中的 `MainViewController()`，
+使其使用包裹其高度的内容：
 
 ```kotlin
 fun MainViewController(): UIViewController = ComposeUIViewController {
@@ -154,7 +164,7 @@ struct ComposeViewController: UIViewControllerRepresentable {
     ) -> CGSize? {
         uiViewController.view.sizeThatFits(
             CGSize(
-                // noIntrinsicMetric 将某个维度标记为未由 SwiftUI 指定
+                // noIntrinsicMetric 将某个维度标记为 SwiftUI 未指定
                 width: proposal.width ?? UIView.noIntrinsicMetric,
                 height: proposal.height ?? UIView.noIntrinsicMetric
             )
@@ -171,11 +181,12 @@ struct ContentView: View {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="func sizeThatFits(_ proposal: ProposedViewSize, uiViewController: UIViewController,"}
 
-固定宽度限制了文本，而 SwiftUI 使用报告的高度来适应内容。
+固定宽度会约束文本，SwiftUI 会根据所报告的高度来适应内容。
 
 #### iOS 16 之前 {collapsible="true" id="before-ios-16"}
 
-如果你的 SwiftUI 应用必须在早于 16 的 iOS 版本上运行，请在 `main.ios.kt` 中报告 `MainComposeView()` 的固有内容大小：
+如果你的 SwiftUI 应用必须运行在早于 iOS 16 的版本上，
+请在 `main.ios.kt` 中报告 `MainComposeView()` 的固有内容大小：
 
 ```kotlin
 fun MainComposeView(): UIView = ComposeUIView(
@@ -190,7 +201,7 @@ fun MainComposeView(): UIView = ComposeUIView(
 }
 ```
 
-此示例使用固定宽度，并允许 Compose 内容确定高度。
+本示例使用固定宽度，并允许 Compose 内容决定高度。
 在 Swift 代码中，将宽度传递给 `updateUIView()` 中的 `sizeThatFits()`，并在 SwiftUI frame 中使用相同的宽度。
 SwiftUI 会通过 `intrinsicContentSize` 读取最终尺寸：
 
@@ -205,7 +216,7 @@ struct IntrinsicComposeView: UIViewRepresentable {
 
     func updateUIView(_ uiView: UIView, context: Context) {
         _ = uiView.sizeThatFits(
-            // noIntrinsicMetric 将某个维度标记为未由 SwiftUI 指定
+            // noIntrinsicMetric 将某个维度标记为 SwiftUI 未指定
             CGSize(width: width, height: UIView.noIntrinsicMetric)
         )
     }
@@ -227,14 +238,14 @@ struct ContentView: View {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="uiView.sizeThatFits(CGSize(width: width, height: UIView.noIntrinsicMetric)"}
 
-对于固定高度，请在尺寸建议和 SwiftUI frame 中互换宽度和高度。
+对于固定高度，请在尺寸建议和 SwiftUI frame 中调换宽度和高度。
 
 ## 在 Compose Multiplatform 中使用 SwiftUI {id="use-swiftui-inside-compose-multiplatform"}
 
-要在 Compose Multiplatform 内部使用 SwiftUI，请将 Swift 代码添加到中介 [`UIViewController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/) 中。
-目前，你无法直接在 Kotlin 中编写 SwiftUI 结构体。相反，你必须在 Swift 中编写它们并将其传递给 Kotlin 函数。
+要在 Compose Multiplatform 中使用 SwiftUI，请将 Swift 代码添加到一个中间 [`UIViewController`](https://developer.apple.com/documentation/uikit/uiviewcontroller/) 中。
+目前，你无法直接用 Kotlin 编写 SwiftUI 结构体。相反，你必须用 Swift 编写它们并将它们传递给 Kotlin 函数。
 
-首先，为你的入口点函数添加一个实参以创建 `ComposeUIViewController` 组件：
+首先，向你的入口点函数添加一个实参以创建 `ComposeUIViewController` 组件：
 
 ```kotlin
 @OptIn(ExperimentalForeignApi::class)
@@ -269,17 +280,17 @@ Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: { () ->
 })
 ```
 
-最终，你的应用程序应如下所示：
+最终，你的应用程序应该如下所示：
 
 ![UIView](uiview.png){width=300}
 
-可以在[示例项目](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/interop/ios-swiftui-in-compose)中探索该示例的代码。
+可以在[示例项目](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/interop/ios-swiftui-in-compose)中浏览此示例的代码。
 
-### 地图视图 (Map view) {id="map-view"}
+### 地图视图 {id="map-view"}
 
-你可以使用 SwiftUI 的 [`Map`](https://developer.apple.com/documentation/mapkit/map) 组件在 Compose Multiplatform 中实现地图视图。这使你的应用程序能够显示完全可交互的 SwiftUI 地图。
+你可以使用 SwiftUI 的 [`Map`](https://developer.apple.com/documentation/mapkit/map) 组件在 Compose Multiplatform 中实现地图视图。这允许你的应用程序显示完全交互式的 SwiftUI 地图。
 
-针对相同的 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中传递使用 `UIHostingController` 包装 `Map` 视图的 `UIViewController`：
+对于同一个 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中，传入使用 `UIHostingController` 包装了 `Map` 视图的 `UIViewController`：
 
 ```swift
 import SwiftUI
@@ -298,7 +309,7 @@ Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
 })
 ```
 
-现在，来看一个进阶示例。此代码向 SwiftUI 地图添加了自定义标注，并允许你从 Swift 更新视图状态：
+现在，让我们来看一个进阶示例。该代码在 SwiftUI 地图上添加了自定义标注，并允许你从 Swift 更新视图状态：
 
 ```swift
 import SwiftUI
@@ -330,7 +341,7 @@ struct Landmark: Identifiable {
 }
 ```
 
-然后，你可以将此带有标注的地图包装在 `UIHostingController` 中并传递给 Compose Multiplatform 代码：
+然后，你可以将此带标注的地图包装在 `UIHostingController` 中并将其传递给你的 Compose Multiplatform 代码：
 
 ```swift
 Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
@@ -341,26 +352,26 @@ Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
 `AnnotatedMapView` 执行以下任务：
 
 * 定义一个 SwiftUI `Map` 视图并将其嵌入名为 `AnnotatedMapView` 的自定义视图中。
-* 使用 `@State` 和 `MKCoordinateRegion` 管理地图定位的内部状态，从而允许 Compose Multiplatform 显示交互式、具备状态感知的地图。
-* 使用符合 `Identifiable` 协议的静态 `Landmark` 模型在地图上显示 `MapMarker`，这是 SwiftUI 中标注所必需的。
+* 使用 `@State` 和 `MKCoordinateRegion` 管理地图定位的内部状态，使 Compose Multiplatform 能够显示可交互的、感知状态的地图。
+* 使用遵循 `Identifiable` 协议的静态 `Landmark` 模型在地图上显示 `MapMarker`（在 SwiftUI 中添加标注时必须遵循此协议）。
 * 使用 `annotationItems` 以声明方式在地图上放置自定义标记。
-* 将 SwiftUI 组件包装在 `UIHostingController` 中，然后将其作为 `UIViewController` 传递给 Compose Multiplatform。
+* 将 SwiftUI 组件包装在 `UIHostingController` 内部，随后将其作为 `UIViewController` 传递给 Compose Multiplatform。
 
-### 相机视图 (Camera view) {id="camera-view"}
+### 相机视图 {id="camera-view"}
 
-你可以在 Compose Multiplatform 中使用包装在 SwiftUI 兼容组件中的 SwiftUI 和 UIKit [`UIImagePickerController`](https://developer.apple.com/documentation/uikit/uiimagepickercontroller) 来实现相机视图。这允许你的应用程序启动系统相机并拍摄照片。
+你可以使用 SwiftUI 以及包装在 SwiftUI 兼容组件中的 UIKit [`UIImagePickerController`](https://developer.apple.com/documentation/uikit/uiimagepickercontroller)，在 Compose Multiplatform 中实现相机视图。这允许你的应用程序启动系统相机并拍摄照片。
 
-针对相同的 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中使用 `UIImagePickerController` 定义一个基本的 `CameraView`，并使用 `UIHostingController` 将其嵌入：
+对于同一个 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中，使用 `UIImagePickerController` 定义一个基本的 `CameraView` 并使用 `UIHostingController` 将其嵌入：
 
 ```swift
 Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
     return UIHostingController(rootView: CameraView { image in
-        // 在此处处理捕获的图像
+        // 在此处处理拍摄的图像
     })
 })
 ```
 
-为实现此功能，请将 `CameraView` 定义如下：
+为此，请按如下方式定义 `CameraView`：
 
 ```swift
 import SwiftUI
@@ -409,14 +420,14 @@ struct CameraView: UIViewControllerRepresentable {
 }
 ```
 
-现在，来看一个进阶示例。此代码展示了一个相机视图，并在同一个 SwiftUI 视图中显示捕获图像的缩略图：
+现在，让我们来看一个进阶示例。该代码呈现了一个相机视图，并在同一个 SwiftUI 视图中显示所拍摄图像的缩略图：
 
 ```swift
 import SwiftUI
 import UIKit
 
 struct CameraPreview: View {
-    // 控制相机工作表的可见性
+    // 控制相机动作表的可见性
     @State private var showCamera = false
     // 存储捕获的图像
     @State private var capturedImage: UIImage?
@@ -430,15 +441,15 @@ struct CameraPreview: View {
                     .scaledToFit()
                     .frame(height: 200)
             } else {
-                // 未捕获图像时显示占位文本
+                // 未捕获图像时显示占位符文本
                 Text("No image captured")
             }
 
-            // 添加一个打开相机的按钮
+            // 添加打开相机的按钮
             Button("Open Camera") {
                 showCamera = true
             }
-            // 将 CameraView 作为模态工作表呈现
+            // 将 CameraView 作为模态 sheet 呈现
             .sheet(isPresented: $showCamera) {
                 CameraView { image in
                     capturedImage = image
@@ -452,20 +463,20 @@ struct CameraPreview: View {
 `CameraPreview` 视图执行以下任务：
 
 * 当用户点击按钮时，在模态 `.sheet` 中呈现 `CameraView`。
-* 使用 `@State` 属性包装器来存储和显示捕获的图像。
+* 使用 `@State` 属性包装器存储并显示捕获的图像。
 * 嵌入 SwiftUI 原生的 `Image` 视图来预览照片。
-* 复用之前基于 `UIViewControllerRepresentable` 的 `CameraView`，但将其更深层次地集成到 SwiftUI 状态系统中。
+* 复用前面基于 `UIViewControllerRepresentable` 的 `CameraView`，但将其更深入地集成到 SwiftUI 状态系统中。
 
-> 要在真实设备上进行测试，你需要在应用的 `Info.plist` 文件中添加 `NSCameraUsageDescription` 键。
-> 如果未添加，应用将在运行时发生崩溃。
+> 要在真机上进行测试，需要在应用的 `Info.plist` 文件中添加 `NSCameraUsageDescription` 键。
+> 如果未添加，应用将在运行时崩溃。
 >
 {style="note"}
 
-### Web 视图 (Web view) {id="web-view"}
+### Web 视图 {id="web-view"}
 
-你可以在 Compose Multiplatform 中使用 SwiftUI，通过使用 `UIViewRepresentable` 包装 UIKit 的 [`WKWebView`](https://developer.apple.com/documentation/webkit/wkwebview) 组件来实现 Web 视图。这使你能够以完全原生渲染的方式显示嵌入的 Web 内容。
+你可以通过使用 `UIViewRepresentable` 包装 UIKit 的 [`WKWebView`](https://developer.apple.com/documentation/webkit/wkwebview) 组件，在 Compose Multiplatform 中使用 SwiftUI 实现 Web 视图。这使你能够以内置的完全原生渲染效果来展示 Web 内容。
 
-针对相同的 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中定义一个使用 `UIHostingController` 嵌入的基本 `WebView`：
+对于同一个 [Kotlin 入口点函数](#use-swiftui-inside-compose-multiplatform)，在 Swift 中定义一个使用 `UIHostingController` 嵌入的基本 `WebView`：
 
 ```swift
 Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
@@ -474,7 +485,7 @@ Main_iosKt.ComposeEntryPointWithUIViewController(createUIViewController: {
 })
 ```
 
-现在，来看一个进阶示例。此代码为 Web 视图添加了导航跟踪和加载状态显示：
+现在，让我们来看一个进阶示例。该代码为 Web 视图添加了导航跟踪和加载状态显示：
 
 ```swift
 import SwiftUI
@@ -486,7 +497,7 @@ struct AdvancedWebView: UIViewRepresentable {
     @Binding var isLoading: Bool
     @Binding var currentURL: String
 
-    // 创建带有导航委托的 WKWebView
+    // 创建带有导航代理的 WKWebView
     func makeUIView(context: Context) -> WKWebView {
         let webView = WKWebView()
         webView.navigationDelegate = context.coordinator
@@ -496,7 +507,7 @@ struct AdvancedWebView: UIViewRepresentable {
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
-    // 创建协调器以处理 Web 导航事件 
+    // 创建协调器以处理 Web 导航事件
     func makeCoordinator() -> Coordinator {
         Coordinator(isLoading: $isLoading, currentURL: $currentURL)
     }
@@ -529,7 +540,7 @@ struct AdvancedWebView: UIViewRepresentable {
 struct WebViewContainer: View {
     // 跟踪 Web 视图的加载状态
     @State private var isLoading = false
-    // 跟踪显示的当前 URL
+    // 跟踪当前显示的 URL
     @State private var currentURL = ""
 
     var body: some View {
@@ -557,13 +568,13 @@ struct WebViewContainer: View {
 
 `AdvancedWebView` 和 `WebViewContainer` 执行以下任务：
 
-* 创建一个带有自定义导航委托的 `WKWebView`，用于跟踪加载进度和 URL 更改。
+* 创建带有自定义导航代理的 `WKWebView`，以跟踪加载进度和 URL 更改。
 * 使用 SwiftUI 的 `@State` 绑定根据导航事件动态更新 UI。
 * 页面加载时显示 `ProgressView` 旋转指示器。
-* 使用 `Text` 组件在视图顶部显示当前 URL。
-* 使用 `UIHostingController` 将此组件集成到你的 Compose UI 中。
+* 在视图顶部使用 `Text` 组件显示当前 URL。
+* 使用 `UIHostingController` 将此组件集成到 Compose UI 中。
 
 ## 后续步骤 {id="what-s-next"}
 
-* 了解如何在 Compose 渲染屏幕内容的同时，使用[原生 SwiftUI 导航实现系统渲染的流动玻璃（Liquid Glass）效果](ios-liquid-glass.md)。
+* 了解如何在使用 Compose 渲染屏幕内容的同时，使用[原生 SwiftUI 导航实现系统渲染的液态玻璃（Liquid Glass）效果](ios-liquid-glass.md)。
 * 探索 Compose Multiplatform [与 UIKit 框架集成](compose-uikit-integration.md)的方式。

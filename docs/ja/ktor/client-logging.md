@@ -7,32 +7,62 @@
 <p>
 <b>必要な依存関係</b>: <code>io.ktor:ktor-client-logging</code>
 </p>
-<var name="example_name" value="client-logging"/>
 <p>
     <b>コード例</b>:
-    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
-        %example_name%
-    </a>
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging">client-logging</a>,
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-body-filter">client-logging-body-filter</a>
+    <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit">client-logging-kermit</a>
 </p>
 </tldr>
 
 ロギングは、重要なイベント、エラー、または情報メッセージを記録することによって、プログラムの動作を追跡し、問題を診断するための手段です。
 
-Ktor は、[Logging](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging) プラグインを使用して HTTP コールをログに記録する機能を提供します。
-このプラグインは、プラットフォームごとに異なるロガータイプを提供します。
+Ktor は、[Logging](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging) プラグインを使用して HTTP 呼び出しをログに記録する機能を提供します。このプラグインは出力を[ロガー](#choose_logger)に書き込みます。ロガーはターゲットプラットフォームに応じて選択することも、独自のカスタム実装に置き換えることもできます。
 
 > サーバー側では、Ktor はアプリケーションロギング用の [Logging](server-logging.md) プラグインと、クライアントリクエストをログに記録するための [CallLogging](server-call-logging.md) プラグインを提供しています。
 
-## JVM {id="jvm"}
+## 依存関係の追加 {id="add_dependencies"}
+
+`Logging` プラグインを使用するには、ビルドスクリプトに以下のアーティファクトを含めます。
+
+  <var name="artifact_name" value="ktor-client-logging"/>
+  <var name="ktor_version_catalog_name" value="ktorLibs.client.logging"/>
+  <Tabs group="languages">
+      <TabItem title="Gradle (Kotlin)" group-key="kotlin">
+          <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
+          <note>
+              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+              Ktor バージョンカタログ</a>を使用しています。
+          </note>
+      </TabItem>
+      <TabItem title="Gradle (Groovy)" group-key="groovy">
+          <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
+          <note>
+              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+              Ktor バージョンカタログ</a>を使用しています。
+          </note>
+      </TabItem>
+      <TabItem title="Maven" group-key="maven">
+          <code-block lang="XML" code="              &lt;dependency&gt;&#10;                  &lt;groupId&gt;io.ktor&lt;/groupId&gt;&#10;                  &lt;artifactId&gt;%artifact_name%-jvm&lt;/artifactId&gt;&#10;                  &lt;version&gt;${ktor_version}&lt;/version&gt;&#10;              &lt;/dependency&gt;"/>
+      </TabItem>
+  </Tabs>
+  <tip>
+      Ktor クライアントに必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="既存のプロジェクトにクライアントの依存関係を追加する方法を学びます。">クライアントの依存関係の追加</Links>を参照してください。
+  </tip>
+
+以下で説明するように、ターゲットプラットフォームと使用する[ロガー](#choose_logger)に応じて、ロギングの実装も必要になる場合があります。
+
+### JVM {id="jvm"}
 
 <snippet id="jvm-logging">
   <p>
-    <a href="client-engines.md#jvm">JVM</a> 上で、Ktor はロギングの抽象化レイヤーとして Simple Logging Facade for Java
-    (<a href="http://www.slf4j.org/">SLF4J</a>) を使用します。SLF4J はロギング API を基盤となるロギング実装から分離し、アプリケーションの要件に最も適したロギングフレームワークを統合できるようにします。一般的な選択肢としては、<a href="https://logback.qos.ch/">Logback</a> や <a href="https://logging.apache.org/log4j">Log4j</a> があります。フレームワークが指定されていない場合、SLF4J はデフォルトで NOP (no-operation) 実装を使用し、ロギングは実質的に無効化されます。
+    <a href="client-engines.md#jvm">JVM</a> 上で Ktor は、ロギングの抽象化レイヤーとして Simple Logging Facade for Java
+    （<a href="https://www.slf4j.org/">SLF4J</a>）を使用します。SLF4J はロギング API を基盤となるロギング実装から分離し、アプリケーションの要件に最も適したロギングフレームワークを統合できるようにします。一般的な選択肢としては <a href="https://logback.qos.ch/">Logback</a> や
+    <a href="https://logging.apache.org/log4j">Log4j</a> があります。フレームワークが提供されていない場合、SLF4J はデフォルトで NOP（no-operation）実装を使用し、実質的にロギングが無効になります。
   </p>
 
   <p>
-    ロギングを有効にするには、<a href="https://logback.qos.ch/">Logback</a> などの必要な SLF4J 実装を含むアーティファクトを追加してください。
+    デフォルトのロガーを使用する場合は、ログ出力を確認するために <a href="https://logback.qos.ch/">Logback</a> などの SLF4J 実装を含むアーティファクトを追加してください。
   </p>
   <var name="group_id" value="ch.qos.logback"/>
   <var name="artifact_name" value="logback-classic"/>
@@ -50,61 +80,13 @@ Ktor は、[Logging](https://api.ktor.io/ktor-client-logging/io.ktor.client.plug
   </Tabs>
 </snippet>
 
-### Android {id="android"}
+### Android、Native、JavaScript、および Wasm {id="other_platforms"}
 
-<p>
-    Android では、SLF4J Android ライブラリの使用を推奨します。
-</p>
- <var name="group_id" value="org.slf4j"/>
-  <var name="artifact_name" value="slf4j-android"/>
-  <var name="version" value="slf4j_version"/>
-<Tabs group="languages">
-    <TabItem title="Gradle (Kotlin)" group-key="kotlin">
-        <code-block lang="Kotlin" code="            implementation(&quot;%group_id%:%artifact_name%:$%version%&quot;)"/>
-    </TabItem>
-    <TabItem title="Gradle (Groovy)" group-key="groovy">
-        <code-block lang="Groovy" code="            implementation &quot;%group_id%:%artifact_name%:$%version%&quot;"/>
-    </TabItem>
-</Tabs>
-
-## Native {id="native"}
-
-[Native ターゲット](client-engines.md#native)向けには、`Logging` プラグインが標準出力ストリーム (`STDOUT`) にすべてを出力するロガーを提供します。
-
-## マルチプラットフォーム {id="multiplatform"}
-
-[マルチプラットフォームプロジェクト](client-create-multiplatform-application.md)では、[Napier](https://github.com/AAkira/Napier) などの[カスタムロガー](#custom_logger)を指定できます。
-
-## 依存関係の追加 {id="add_dependencies"}
-
-`Logging` プラグインを追加するには、ビルドスクリプトに以下のアーティファクトを含めます。
-
-  <var name="artifact_name" value="ktor-client-logging"/>
-  <var name="ktor_version_catalog_name" value="ktorLibs.client.logging"/>
-  <Tabs group="languages">
-      <TabItem title="Gradle (Kotlin)" group-key="kotlin">
-          <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
-          <note>
-              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
-          </note>
-      </TabItem>
-      <TabItem title="Gradle (Groovy)" group-key="groovy">
-          <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
-          <note>
-              上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
-          </note>
-      </TabItem>
-      <TabItem title="Maven" group-key="maven">
-          <code-block lang="XML" code="              &lt;dependency&gt;&#10;                  &lt;groupId&gt;io.ktor&lt;/groupId&gt;&#10;                  &lt;artifactId&gt;%artifact_name%-jvm&lt;/artifactId&gt;&#10;                  &lt;version&gt;${ktor_version}&lt;/version&gt;&#10;              &lt;/dependency&gt;"/>
-      </TabItem>
-  </Tabs>
-  <tip>
-      Ktor クライアントで必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="Learn how to add client dependencies to an existing project.">クライアント依存関係の追加</Links>を参照してください。
-  </tip>
+追加の依存関係は不要です。Android では、[`Logger.ANDROID`](#choose_logger) ロガーを使用して Logcat にメッセージを出力します。Native、JavaScript、および Wasm ターゲットでは、デフォルトのロガーが標準出力にメッセージを出力します。
 
 ## Logging のインストール {id="install_plugin"}
 
-`Logging` をインストールするには、[クライアント設定ブロック](client-create-and-configure.md#configure-client)内で `install` 関数に渡します。
+`Logging` をインストールするには、[クライアント構成ブロック](client-create-and-configure.md#configure-client)内の `install` 関数に渡します。
 
 ```kotlin
 import io.ktor.client.*
@@ -118,19 +100,32 @@ val client = HttpClient(CIO) {
 
 ## Logging の設定 {id="configure_plugin"}
 
-`Logging` プラグインの設定は、[Logging.Config](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging-config) クラスによって提供されます。以下の例に設定サンプルを示します。
+`Logging` プラグインの設定は [`LoggingConfig`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-logging-config) クラスによって提供され、以下のプロパティと関数が含まれます。
 
 `logger`
-: ロガーインスタンスを指定します。`Logger.DEFAULT` は SLF4J ロギングフレームワークを使用します。Native ターゲットの場合は、このプロパティを `Logger.SIMPLE` に設定してください。
+: ログメッセージを受け取る [`Logger`](#choose_logger) インスタンスを指定します。デフォルトは `Logger.DEFAULT` です。
 
 `level`
-: ロギングレベルを指定します。`LogLevel.HEADERS` はリクエスト／レスポンスのヘッダーのみをログに記録します。
+: ログに記録する情報量を指定します。デフォルトは `LogLevel.HEADERS` です。利用可能なレベルは以下のとおりです。
+  * `LogLevel.NONE` はロギングを無効にします。
+  * `LogLevel.INFO` はリクエストメソッド、URL、およびレスポンスステータスをログに記録します。
+  * `LogLevel.HEADERS` は `INFO` データに加え、リクエストヘッダーとレスポンスヘッダーをログに記録します。
+  * `LogLevel.BODY` は `INFO` データに加え、リクエストボディとレスポンスボディをログに記録します。
+  * `LogLevel.ALL` は上記すべてをログに記録します。
+
+`format`
+: 出力フォーマットを指定します。`LoggingFormat.Default` は Ktor のフォーマットを使用し、`LoggingFormat.OkHttp` は [OkHttp ロギングインターセプター](https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor)のフォーマットを使用します。これは、OkHttp から移行する場合により親しみやすいかもしれません。`bodyFilter` を有効にするには OkHttp フォーマットが必要です。
 
 `filter()`
-: 指定された述語（プレディケート）に一致するリクエストのログメッセージをフィルタリングできます。以下の例では、`ktor.io` へのリクエストのみがログに記録されます。
+: 指定された述語（predicate）に一致するリクエストのみをログに記録します。以下の例では、`ktor.io` に対するリクエストのみがログに記録されます。
 
 `sanitizeHeader()`
-: 機密性の高いヘッダーをサニタイズし、ログにその値が表示されないようにできます。以下の例では、ログ出力時に `Authorization` ヘッダーの値が「***」に置き換えられます。
+: 機密ヘッダーの値がログに露出するのを防ぐために、プレースホルダーに置き換えます。デフォルトのプレースホルダーは `***` です。以下の例では、`Authorization` ヘッダーの値がサニタイズされます。
+
+`bodyFilter`
+: ボディのロギングが有効になっているときに、リクエストおよびレスポンスのボディがログにどのように表示されるかを決定する [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/) を指定します。これを使用して、たとえば大きなボディを切り詰めたり、機密データを隠したりできます。このフィルターは、`format` が `LoggingFormat.OkHttp` に設定されている場合にのみ適用されます。詳細については、[ログに記録されるボディのフィルタリング](#body_filter)を参照してください。
+
+以下のコードは設定例を示しています。
 
 ```kotlin
 package com.example
@@ -162,42 +157,101 @@ fun main() {
 }
 ```
 
-完全な例については、[client-logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging) を参照してください。
+> 完全な例については、[client-logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging) を参照してください。
+>
+{style="tip"}
 
-### カスタムロガーの提供 {id="custom_logger"}
+### ロガーの選択 {id="choose_logger"}
 
-クライアントアプリケーションでカスタムロガーを使用するには、`Logger` インスタンスを作成し、`log` 関数をオーバーライドする必要があります。
-以下の例は、[Napier](https://github.com/AAkira/Napier) ライブラリを使用して HTTP コールをログに記録する方法を示しています。
+Ktor は以下の組み込みロガーを提供しています。
+
+| ロガー | 説明 |
+|------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Logger.DEFAULT` | デフォルトのロガー。JVM 上では [SLF4J](#jvm) に委譲し、`INFO` レベルでメッセージをログに記録します。その他のプラットフォームでは `Logger.SIMPLE` と同様に動作します。 |
+| `Logger.SIMPLE`  | `println()` を使用して標準出力にメッセージを出力します。 |
+| `Logger.ANDROID` | JVM 上で利用可能。Android 上では、SLF4J 実装が見つからない場合に Logcat にメッセージを書き込み、見つかった場合は SLF4J に書き込みます。また、Android の最大ログエントリ長を超えるメッセージを分割します。 |
+| `Logger.EMPTY`   | すべてのメッセージを破棄します。これはテストで役立ちます。 |
+
+たとえば、Android で HTTP 呼び出しを Logcat にログ記録するには、次のように `logger` プロパティを設定します。
 
 ```kotlin
-package com.example
+install(Logging) {
+    logger = Logger.ANDROID
+}
+```
 
-import io.github.aakira.napier.DebugAntilog
-import io.github.aakira.napier.Napier
-import io.ktor.client.*
-import io.ktor.client.engine.cio.*
-import io.ktor.client.plugins.logging.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import kotlinx.coroutines.runBlocking
+### カスタムロガーの使用 {id="custom_logger"}
+
+Ktor のログメッセージを別のロギングライブラリにルーティングするには、`Logger` インスタンスを作成して `log()` 関数をオーバーライドします。これは、すべてのターゲットで単一のマルチプラットフォームロギングライブラリを使用できる[マルチプラットフォームプロジェクト](client-create-multiplatform-application.md)で役立ちます。
+
+以下の例は、[Kermit](https://github.com/touchlab/Kermit) マルチプラットフォームロギングライブラリを使用して HTTP 呼び出しをログに記録する方法を示しています。Ktor と Kermit の両方が `Logger` 型を定義しているため、Kermit のロガーにはエイリアスを付けてインポートされています。
+
+```kotlin
+import co.touchlab.kermit.Logger as KermitLogger
 
 fun main() {
     runBlocking {
+        val kermit = KermitLogger.withTag("HTTP Client")
         val client = HttpClient(CIO) {
             install(Logging) {
-                logger = object: Logger {
+                logger = object : Logger {
                     override fun log(message: String) {
-                        Napier.v("HTTP Client", null, message)
+                        kermit.v { message }
                     }
                 }
                 level = LogLevel.HEADERS
             }
-        }.also { Napier.base(DebugAntilog()) }
+        }
 
         val response: HttpResponse = client.get("https://ktor.io/")
     }
 }
-
 ```
 
-完全な例については、[client-logging-napier](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-napier) を参照してください。
+> 完全な例については、[client-logging-kermit](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-kermit) を参照してください。
+>
+{style="tip"}
+
+### ログに記録されるボディのフィルタリング {id="body_filter"}
+
+ボディのロギングが有効になっている場合、カスタムの `bodyFilter` を提供することで、どのリクエストおよびレスポンスのボディをログに記録するか、またログ内でどのように表示するかを制御できます。これは、たとえばバイナリコンテンツをスキップしたり、大きなペイロードを切り詰めたり、機密データをマスキングしたりするのに便利です。
+
+> `bodyFilter` プロパティは、`format` が `LoggingFormat.OkHttp` に設定されている場合にのみ有効になります。デフォルトの `LoggingFormat.Default` フォーマットでは、フィルターは無視され、バイナリコンテンツを含めボディはフィルタリングされずにテキストとしてログに記録されます。
+>
+{style="note"}
+
+フィルターを作成するには、以下のいずれかのインターフェースを実装します。
+
+* [`LogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-log-body-filter/): `filterRequest()` および `filterResponse()` 関数でリクエストとレスポンスのボディを個別に処理します。両方の関数はリクエスト URL も受け取ります。
+* [`CommonLogBodyFilter`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-common-log-body-filter/): リクエストとレスポンスの両方に同じロジックを適用します。これは関数型インターフェース（functional interface）であるため、コンテンツ長、コンテンツタイプ、ヘッダー、および `ByteReadChannel` としてのボディを受け取るラムダで作成できます。
+
+フィルターは、ログに書き込まれる内容を定義する [`BodyFilterResult`](https://api.ktor.io/ktor-client-logging/io.ktor.client.plugins.logging/-body-filter-result/) を返します。
+
+`BodyFilterResult.BufferContent`
+: 指定された文字セットでデコードされた、提供されたバッファの内容をログに記録します。切り詰められたものやマスキングされたものなど、変更されたバージョンのボディをログに記録するには、変更されたコンテンツを含むバッファを渡します。
+
+`BodyFilterResult.Skip`
+: ログからボディを除外します。オプションの理由とバイトサイズがログ行に含まれます（例: `<-- END HTTP (68ms, unsupported body omitted)`）。
+
+`BodyFilterResult.Empty`
+: ボディを空としてログに記録します（例: `<-- END HTTP (68ms, 0-byte body)`）。
+
+以下の例では、`text/*` コンテンツタイプを持つボディのみをログに記録し、その他のすべてのボディを除外します。
+
+```kotlin
+install(Logging) {
+    logger = Logger.SIMPLE
+    level = LogLevel.ALL
+    format = LoggingFormat.OkHttp
+    bodyFilter = CommonLogBodyFilter { _, contentType, _, body ->
+        when (contentType?.contentType) {
+            "text" -> BodyFilterResult.BufferContent(body.readBuffer(), Charsets.UTF_8)
+            else -> BodyFilterResult.Skip("unsupported")
+        }
+    }
+}
+```
+
+> 完全な例については、[client-logging-body-filter](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-logging-body-filter) を参照してください。
+>
+{style="tip"}

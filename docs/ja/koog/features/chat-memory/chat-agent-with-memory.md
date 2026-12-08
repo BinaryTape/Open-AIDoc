@@ -1,24 +1,24 @@
-# メモリ機能を備えたチャットエージェントの構築
+# メモリを備えたチャットエージェントの構築
 
-このガイドでは、[ChatMemory](index.md) 機能を使用して、複数のエージェントとのやり取りを通じて以前のメッセージを記憶する、対話型のコマンドラインチャットアプリケーションを作成する方法を紹介します。
+このガイドでは、[ChatMemory](index.md) 機能を使用して、複数のエージェント対話にわたって以前のメッセージを記憶する対話型のコマンドラインチャットアプリケーションを作成する方法を解説します。
 
-この CLI アプリケーションは、以下のループを実行します。
+このCLIアプリケーションは、以下のループを実行します。
 
-- コンソールから入力を読み取ります。
-- 入力が `/bye` または空でない場合、ユーザー入力と指定されたセッション ID を使用してエージェントを実行します。
-- エージェントはまず、そのセッション ID の以前の会話履歴を読み込み、ユーザー入力に加えてメッセージをプロンプトに追加します。
-- エージェントは LLM との対話を実行します。
-- 実行の最後に、レスポンスを返す前に、エージェントは指定されたセッション ID の下に完全な会話履歴を保存し、サイズを最新の 20 メッセージに制限します。
-- その後、アプリはエージェントからのレスポンスを出力します。
+- コンソールからの入力を読み取る
+- 入力が `/bye` または空でない場合、ユーザー入力と指定されたセッションIDを使用してエージェントを実行する
+- エージェントはまず、そのセッションIDの以前の会話履歴を読み込み、ユーザー入力に加えてそれらのメッセージをプロンプトに追加する
+- エージェントがLLMとのインタラクションを実行する
+- 実行の最後に、レスポンスを返す前に、エージェントは指定されたセッションID配下に会話履歴全体を保存し、サイズを最新の20件のメッセージに制限する
+- アプリケーションがエージェントからのレスポンスを出力する
 
 以下はその図解です。
 
 ```mermaid
 graph TB
-    subgraph agent [チャットメモリを備えたエージェント]
-        load[会話履歴を読み込む]
-        save[会話履歴を保存する]
-        llm([LLM との対話])
+    subgraph agent [メモリを備えたエージェント]
+        load[チャット履歴の読み込み]
+        save[チャット履歴の保存]
+        llm([LLMインタラクション])
         
         load --> llm --> save
     end
@@ -30,7 +30,7 @@ graph TB
     
     start --> read
     read --"/bye"--> exit
-    read --"空"--> read
+    read --"空文字"--> read
     read --"ユーザー入力"--> agent
     agent --"エージェントのレスポンス"--> print --> read
 ```
@@ -41,14 +41,14 @@ graph TB
 
     --8<-- "quickstart-snippets.md:prerequisites"
 
-    メインの [Koog agents パッケージ](https://central.sonatype.com/artifact/ai.koog/koog-agents/) と [チャットメモリ機能パッケージ](https://mvnrepository.com/artifact/ai.koog/agents-features-memory) を依存関係として追加します。
+    メインの [Koog agents パッケージ](https://central.sonatype.com/artifact/ai.koog/koog-agents/) および [チャットメモリ機能パッケージ](https://mvnrepository.com/artifact/ai.koog/agents-features-memory) を依存関係として追加します。
 
     === "Gradle (Kotlin)"
     
         ```kotlin title="build.gradle.kts"
         dependencies {
-            implementation("ai.koog:koog-agents:1.3.0")
-            implementation("ai.koog:agents-features-memory:1.3.0")
+            implementation("ai.koog:koog-agents:1.4.0")
+            implementation("ai.koog:agents-features-memory:1.4.0")
         }
         ```
     
@@ -67,7 +67,7 @@ graph TB
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.3.0</version>
+            <version>1.4.0</version>
         </dependency>
         <dependency>
             <groupId>ai.koog</groupId>
@@ -78,7 +78,7 @@ graph TB
 
     --8<-- "quickstart-snippets.md:api-key"
 
-    このページの例では、`OPENAI_API_KEY` 環境変数が設定されていることを前提としています。
+    このページのサンプルコードは、環境変数 `OPENAI_API_KEY` が設定されていることを前提としています。
 
 === "Kotlin"
 
@@ -100,7 +100,7 @@ graph TB
                 systemPrompt = "You are a helpful assistant."
             ) {
                 install(ChatMemory) {
-                    windowSize(20) // 最新の 20 メッセージのみを保持
+                    windowSize(20) // 直近の20件のメッセージのみを保持
                 }
             }
 
@@ -130,7 +130,7 @@ graph TB
                         .llmModel(OpenAIModels.Chat.GPT5_2)
                         .systemPrompt("You are a helpful assistant.")
                         .install(ChatMemory.Feature, config -> {
-                            config.windowSize(20); // 最新の 20 メッセージのみを保持
+                            config.windowSize(20); // 直近の20件のメッセージのみを保持
                         })
                         .build();
     
@@ -153,15 +153,15 @@ graph TB
 
 ## 実装の詳細 {id="implementation-details"}
 
-`agent.run()` の 2 番目の引数は、進行中の会話を識別し区別するために使用される [セッション ID](index.md#session-ids) です。
-この例では、一度に 1 つの会話しか行われないため、これは定数になっています。
-実際のアプリケーションでは、例えば同じユーザーに関連する会話に対して個別のユニーク ID を持たせることができます。
+`agent.run()` の第2引数は、進行中の会話を識別・区別するために使用される[セッションID](index.md#session-ids)です。
+このサンプルでは、一度に1つの会話しか行われないため定数となっています。
+実際のアプリケーションでは、例えば同一ユーザーに関連する会話ごとに固有のIDを個別に割り当てることができます。
 
-エージェントは、会話履歴をメモリに保存するデフォルトの [履歴プロバイダー (history provider)](index.md#history-providers) を使用します。
-つまり、アプリケーションが終了すると履歴は失われます。
-実際のアプリケーションでは、データベースやファイルに履歴を永続的に保存するために、カスタム履歴プロバイダーを実装する必要があります。
+エージェントは、会話履歴をメモリ内に保持するデフォルトの[履歴プロバイダー](index.md#history-providers)を使用します。
+これは、アプリケーションが終了すると履歴が失われることを意味します。
+実際のアプリケーションでは、カスタムの履歴プロバイダーを実装して、データベースやファイルに履歴を永続化する必要があります。
 
-`windowSize(20)` [プリプロセッサ (preprocessor)](index.md#preprocessors) は、コンテキストサイズを制限することを保証します。エージェントは最新の 20 メッセージのみを保存します。
+`windowSize(20)` [プリプロセッサ](index.md#preprocessors)はコンテキストサイズを制限し、エージェントが直近の最大20件のメッセージのみを保存するようにします。
 これがないと、プロンプトのサイズがコンテキスト制限を超えて増大する可能性があります。
 
 ## セッションの例 {id="example-session"}
@@ -177,4 +177,4 @@ You: What's my name?
 Assistant: Your name is Alice!
 ```
 
-各やり取りは個別のエージェント実行ですが、`ChatMemory` 機能が 3 番目のメッセージを処理する前に以前のやり取りを読み込んだため、エージェントは「Your name is Alice!」と正しく答えています。
+各対話はエージェントの独立した実行であるにもかかわらず、エージェントは正しく「Your name is Alice!」と答えています。これは、`ChatMemory` 機能が3つ目のメッセージを処理する前に以前のやり取りを読み込んでいるためです。

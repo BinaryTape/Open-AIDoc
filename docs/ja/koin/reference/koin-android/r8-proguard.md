@@ -4,62 +4,80 @@ title: R8 / ProGuard
 
 # R8 / ProGuard
 
-このページでは、コード縮小および難読化（R8 / ProGuard）環境下でのKoinの動作、Koinが自動的に保持（keep）するもの、そしてアプリ側で**開発者自身**が保持する必要があるものについて説明します。
+このページでは、R8 または ProGuard がアプリの縮小（シュリンク）や難読化を行う際の Koin の動作について説明します。Koin に同梱されているルールや、独自のルールで保持（keep）し続ける必要があるクラスについて解説します。ほとんどの Android アプリでは、Koin のためのルールを追加する必要はありません。
 
-## TL;DR {id="tldr"}
+## Koin 用の ProGuard ルールは必要ですか？ {id="do-you-need-proguard-rules-for-koin"}
 
-- **Koinのコア解決はR8セーフです。** `get<T>()`、`inject<T>()`、および各種 `*Of` ビルダー（`singleOf`、`factoryOf`、`viewModelOf` など）は、依存関係を**コンパイル時**に解決します。これらはreified型（実体化された型）を使用し、Android/JVMでは `Class.getName()` をレジストリのキーとして使用します。**コンストラクタに対する実行時リフレクションは行われない**ため、Koinのために定義やViewModel、またはそれらのコンストラクタをkeepする必要は**ありません**。
-- KoinはAndroid AAR（`koin-android`、`koin-core-viewmodel`、`koin-compose-viewmodel`、`koin-androidx-workmanager`、`koin-androidx-startup`）内に `consumer-rules.pro` を同梱しているため、以下のルールは自動的に適用されます。通常、開発者が設定を追加する必要はありません。
-- ただし、**他の何か**がリフレクションによってロードするクラスは、依然として保持する必要があります（後述）。
+いいえ、必要ありません。Koin はリフレクションを介さず、コンストラクタを呼び出すことでクラスを生成します。`get<T>()`、`inject<T>()`、および Constructor DSL ビルダー（`singleOf`、`factoryOf`、`viewModelOf`）は、実体化されたジェネリクス（reified generic）として型を渡すため、コンパイル時に型が認識されます。Android および JVM では、Koin はレジストリのキーとして `Class.getName()` を使用しており、これは R8 がクラス名を変更しても一貫性が保たれます。
 
-## Koinが自動で保持するもの（同梱されているconsumer rules） {id="what-koin-keeps-for-you-shipped-consumer-rules"}
+Koin のために定義、ViewModel、またはそれらのコンストラクタを保持（keep）する必要はありません。Koin に必要なルールは Android ライブラリ内に同梱されており、自動的に適用されます。
 
-各AARは、Koinの内部実装に関するR8の警告を抑制します：
+## Koin に同梱されているルール {id="rules-shipped-with-koin"}
+
+各 Koin Android ライブラリ（AAR）には `consumer-rules.pro` ファイルが同梱されています。Android Gradle Plugin がこれをアプリに適用します。
+
+| アーティファクト | ルール | 理由 |
+|----------|------|-----|
+| `koin-android`, `koin-core-viewmodel`, `koin-compose-viewmodel`, `koin-androidx-workmanager` | `-dontwarn org.koin.**` | Koin 内部に関する R8 の警告を抑制するため |
+| `koin-androidx-startup` | `KoinInitializer` および `KoinStartup` を実装するクラスを保持（keep） | `AndroidManifest.xml` が初期化クラスを名前で参照するため |
+
+これらのルールのいずれも、アプリ独自のクラスを保持（keep）するものではありません。
+
+## 保持（keep）する必要があるもの {id="what-you-must-keep"}
+
+以下のクラスは、Koin の解決（resolution）によってではなく、Android またはライブラリによって名前でロードされます。
+
+- `KoinFragmentFactory` によって生成される Fragment: ファクトリは各 Fragment をクラス名でロードします。Fragment のサブクラスを保持（keep）してください。ほとんどのアプリでは、`@Keep`、レイアウトの参照、または AndroidX のルールによってすでに保持されています。
+- WorkManager のワーカー: WorkManager は名前によって `ListenableWorker` のサブクラスを生成し、`androidx.work` にそれらを保持するルールが同梱されています。Koin のために追加するものはありません。
+- 保存された状態（Saved state）: `SavedStateHandle` に配置する値は、通常の保存された状態と同様にプロセスの停止（process death）を生き残る必要があります。独自に作成した `@Parcelize` および `Serializable` クラスを保持（keep）してください。
 
 ```proguard
--dontwarn org.koin.**
-```
-
-`koin-androidx-startup` はさらに、マニフェストで参照されるイニシャライザを保持します。これらはいずれもアプリケーションのクラスを保持するものではありません（Koinはそれらを保持する必要がありません）。
-
-## 開発者自身が保持しなければならないもの {id="what-you-must-keep"}
-
-これらはKoinの解決ロジックによるものではなく、プラットフォームやライブラリに起因するものです：
-
-- **`KoinFragmentFactory` によって作成されるFragment** はクラス名によってインスタンス化されます。Fragmentのサブクラスを保持してください（通常は `@Keep`、レイアウト参照、またはAndroidXのルールによってすでに保持されています）。
-- **WorkManagerの `ListenableWorker` サブクラス** は、`androidx.work` 独自のconsumer rulesによって保持されます。
-- **プロセス破棄（process death）に対応するSaved state。** `SavedStateHandle` はKoinではなく、AndroidXの `CreationExtras` によって提供されます。そこに格納する値は、他の保存された状態と同様にR8による難読化/縮小に耐える必要があります。独自の `@Parcelize` / `Serializable` 状態クラスを保持してください：
-
-```proguard
-# 例 — 独自に保存する状態（saved-state）のペイロードを保持する
+# 独自の saved-state クラス
 -keep class com.example.** implements android.os.Parcelable { *; }
 ```
 
-## ViewModelsとSavedStateHandle (#2044) {id="viewmodels--savedstatehandle-2044"}
+## SavedStateHandle のクラッシュは R8 が原因ですか？ {id="is-a-savedstatehandle-crash-caused-by-r8"}
 
-断続的に発生する `No definition found for SavedStateHandle` によるクラッシュは、R8がKoinのViewModelリフレクションを除去したことが原因であると誤解されがちです。**しかし、そうではありません**。`viewModelOf(::MyViewModel)` はコンパイル時に解決されるため、ViewModelに `-keep` を指定してもKoinの解決動作は変わりません。
+いいえ、違います。断続的に発生する `No definition found for type 'androidx.lifecycle.SavedStateHandle'` クラッシュ（[koin#2044](https://github.com/InsertKoinIO/koin/issues/2044)）は、R8 が Koin の ViewModel リフレクションを削除したことが原因だとされることがよくあります。しかし、Koin は ViewModel の生成にリフレクションを使用しないため、ViewModel に `-keep` ルールを指定しても Koin の解決方法は変わりません。
 
-`SavedStateHandle` は、**ViewModelの作成中のみ**利用可能です（ファクトリに渡された `CreationExtras` から生成されます）。遅延解決やコンストラクト後の解決は行わず、**ViewModelのコンストラクタ内で直接**解決してください：
+原因は、`SavedStateHandle` がリクエストされるタイミングにあります。Koin は ViewModel ファクトリに渡された `CreationExtras` からこれを構築するため、ViewModel の生成中にのみ存在します。遅延（lazy）や構築後ではなく、必ず ViewModel のコンストラクタ内で要求してください。
 
 ```kotlin
-// ✅ 作成中に解決される
-class MyViewModel(val handle: SavedStateHandle) : ViewModel()
+// 動作する: ViewModel の生成中に解決される
+class UserViewModel(private val handle: SavedStateHandle) : ViewModel()
 
-// ❌ 後から解決される — その時点ではすでにCreationExtrasが存在しない
-class MyViewModel(koin: Koin) : ViewModel() {
-    val handle by lazy { koin.get<SavedStateHandle>() } // 失敗する
+// 失敗する: lazy ブロックが実行される頃には CreationExtras は存在しない
+class UserViewModel(private val koin: Koin) : ViewModel() {
+    val handle by lazy { koin.get<SavedStateHandle>() }
 }
 ```
 
-`viewModelScope { }` 内でViewModelを宣言する場合は、スコープを作成できるように対応するオプションを有効にしてください：
+`viewModelScope { }` 内で ViewModel やスコープ付きの定義を宣言する場合は、Koin が各 ViewModel のスコープを作成できるように `viewModelScopeFactory()` オプションを有効にしてください。
 
 ```kotlin
+import org.koin.core.option.viewModelScopeFactory
+
 startKoin {
     options(viewModelScopeFactory())
     modules(appModule)
 }
 ```
 
-## Android以外のターゲット（JS / WASM / Native） {id="non-android-targets-js--wasm--native"}
+`SavedStateHandle` をインジェクトする方法については [ViewModel](/docs/reference/koin-core/viewmodel#savedstatehandle) で、ViewModel のスコープについては [Android Scopes](/docs/reference/koin-android/scope#viewmodel-scope) で説明しています。
 
-Android/JVMでは、Koinはレジストリのキーとして `Class.getName()` を使用し、これはR8環境下でも安定しています。一方、**Kotlin/JS、WASM、Native** では、KoinはKotlinリフレクションの `qualifiedName` / `simpleName` を使用します。これらのターゲットで積極的な名前の難読化（ミニファイ）を行うと型の同一性に影響を与える可能性があるため、Android以外のターゲットを縮小・最適化する場合は、クラス名に依存するのではなく**名前付き修飾子（named qualifier）**（`named("...")`）を優先して使用してください。
+## 非 Android ターゲット（JS、WASM、Native） {id="non-android-targets-js-wasm-native"}
+
+Koin がレジストリキーとして使用する型名は、プラットフォームによって異なります。
+
+- Android および JVM: `Class.getName()`（R8 の下でも一貫性が維持されます）。
+- Kotlin/Native: `KClass.qualifiedName`。
+- Kotlin/JS および WASM: `KClass.simpleName`。
+
+Kotlin/JS、WASM、Native では、アグレッシブな名前の最小化（ミニファイ）によって Koin が型を識別する方法が変わってしまう可能性があります。これらのターゲットをミニファイする場合は、クラス名に依存するのではなく、[Qualifier（修飾子）](/docs/reference/koin-core/qualifiers)（`named("...")`）を使用してください。
+
+## 関連情報 {id="related"}
+
+- [ViewModel](/docs/reference/koin-core/viewmodel): ViewModel の宣言と `SavedStateHandle` のインジェクト。
+- [Android Scopes](/docs/reference/koin-android/scope): ViewModel スコープと `viewModelScopeFactory()` オプション。
+- [Qualifiers](/docs/reference/koin-core/qualifiers): `named()` を使用して同じ型の定義を区別する。
+- [Android Best Practices](/docs/reference/koin-android/best-practices): メモリリークの回避と Android での Koin のデバッグ。

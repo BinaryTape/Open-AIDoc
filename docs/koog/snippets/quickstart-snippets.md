@@ -4,25 +4,25 @@ exclude: true
 ---
 
 # --8<-- [start:prerequisites]
-确保您的环境和项目满足以下要求：
+确保你的环境与项目满足以下要求：
 
 - JDK 17+
-- Kotlin 2.2.0+
+- JVM 上为 Kotlin 2.3.10+，JS、WasmJS 与 iOS 上为 2.4+
 - Gradle 8.0+ 或 Maven 3.8+
 # --8<-- [end:prerequisites]
 
 # --8<-- [start:dependencies]
-添加 [Koog 软件包](https://central.sonatype.com/artifact/ai.koog/koog-agents/)作为依赖项：
+将 [Koog 软件包](https://central.sonatype.com/artifact/ai.koog/koog-agents/)添加为依赖项：
 
 === "Gradle (Kotlin)"
 
     ``` kotlin title="build.gradle.kts"
     dependencies {
         // 稳定版
-        implementation("ai.koog:koog-agents:1.3.0")
+        implementation("ai.koog:koog-agents:1.4.0")
 
-        // Beta 版
-        implementation("ai.koog:koog-agents-additions:1.3.0-beta")
+        // Beta
+        implementation("ai.koog:koog-agents-additions:1.4.0-beta")
     }
     ```
 
@@ -31,10 +31,10 @@ exclude: true
     ``` groovy title="build.gradle"
     dependencies {
         // 稳定版
-        implementation 'ai.koog:koog-agents:1.3.0'
+        implementation 'ai.koog:koog-agents:1.4.0'
 
-        // Beta 版
-        implementation 'ai.koog:koog-agents-additions:1.3.0-beta'
+        // Beta
+        implementation 'ai.koog:koog-agents-additions:1.4.0-beta'
     }
     ```
 
@@ -46,20 +46,20 @@ exclude: true
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.3.0</version>
+            <version>1.4.0</version>
         </dependency>
 
-        <!-- Beta 版 -->
+        <!-- Beta -->
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-additions-jvm</artifactId>
-            <version>1.3.0-beta</version>
+            <version>1.4.0-beta</version>
         </dependency>
     </dependency>
     ```
 # --8<-- [end:dependencies]
 
 # --8<-- [start:api-key]
-从 LLM 提供商处获取 API 密钥，或者通过 Ollama 在本地运行 LLM。
-有关详细信息，请参阅[快速入门](../quickstart.md)。
+从 LLM 提供商处获取 API 密钥，或者通过 Ollama 运行本地 LLM。
+要了解更多信息，请参阅[快速入门](../quickstart.md)。
 # --8<-- [end:api-key]

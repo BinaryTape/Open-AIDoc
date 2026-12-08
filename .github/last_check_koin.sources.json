@@ -1,5 +1,5 @@
 {
-  "version": "a15497d9a1188fe14a6a0251b8557816d9e433d5",
+  "version": "efd5c40053a03c3399c16652c7baa99fab59da96",
   "files": {
     "docs/intro/choosing-your-style.md": "e3ed13313a91afb780049f39d75810a2d63b2e5b6dc0e599aabcfc838b51b47a",
     "docs/intro/core-concepts.md": "1aee9094ce16382e9c3a002e41392eb2ca68af99befd5e1938cf0a5f2799b4fc",
@@ -25,11 +25,11 @@
     "docs/reference/koin-android/binding-patterns.md": "16e8ebccd1ec0301ee19e198b781080349fe3926bbc906278dbc483a20fb4ed6",
     "docs/reference/koin-android/entry-points.md": "b843dabedc2ffcfffc4c3541e500943bfc718e1cad4edf378076e20cd13c431c",
     "docs/reference/koin-android/fragment-factory.md": "b40f29e8d665680130d31032aa698ff34e83aa5f25f118a5e1c2ddf0429f4680",
-    "docs/reference/koin-android/hilt-migration.md": "2da8c5fd8aa13932bd31e9365d4073c5240728ad397d91005fb256ae5a6a2763",
+    "docs/reference/koin-android/hilt-migration.md": "5e2095a63df4a9f4b2eba6d92605cc9df335f060090724296ebe30c9850dcaa4",
     "docs/reference/koin-android/instrumented-testing.md": "e4f3917f24770de7ef1fc8a8e15e1fe006759d3d304c48f78441e3f71b3873ba",
     "docs/reference/koin-android/jsr330.md": "4fdb42c3f6d58fb08652cd79c498d64c3cee0586a2e27e226c9328e982f279b7",
     "docs/reference/koin-android/multi-module.md": "d045b3587458b52b8ada4620dfb52c1e0bb43e6e11b9e94463af6b3e52e50e5e",
-    "docs/reference/koin-android/r8-proguard.md": "e7bb46335be4023027a93954cf944e7200ffe02e3fbbcd52465060fd2dd389de",
+    "docs/reference/koin-android/r8-proguard.md": "6ca2eb86e68aa945fabe18bc97ed869e13639f614be59883c08ef10744112dad",
     "docs/reference/koin-android/scope.md": "c12f9d6dcb33f4cf79f79b537b80d05969760fdc946a9fa969d5a4879deaead2",
     "docs/reference/koin-android/start.md": "171b922152ff07fcd859f42aee82ef14e4305d34449663b7841c435ad62c0fe8",
     "docs/reference/koin-android/viewmodel.md": "548267af025aadc9ee9267c065b43a904faca85d07183fb4e33adeeca8289abf",
@@ -78,11 +78,11 @@
     "docs/support/embedded.md": "561dde8808aabab86ac3071bbaa70b484d15236f2b82c08d6d6061137daddeb0",
     "docs/support/index.md": "c2c24f54909997109825b1440eb39c797c9ef0290fc62284868326ea5be82148",
     "docs/support/releases.md": "c0ab19cf5a1f2a05520703885b1366439fb7582f3c1f4322e1ea2968be842b0a",
-    "docs/tooling/ai-agents.md": "36daa754330ccabe318faff92564b91f751b793deeb4ded66cffd48cb6c41cf3",
+    "docs/tooling/ai-agents.md": "898b0e5d2c49fa6266518559082e2e7f13d094f1615bd258a16748f6a66d3d38",
     "docs/tooling/ide-plugin.md": "728b747446ac255a0c92fb14a420c961b235ae8c0a0a1cc757f0c465ac74ab3b",
     "docs/tooling/index.md": "f19ecd694eb3bd30aa4f83b3bffce209bbb83542c56f2ec3026fc3d033936ce7",
     "docs/tooling/monitor.md": "0bd40240712ae2c2e7d0712d8490b82ee534ddb8f25687082aa1c1c5d8656c4b",
     "docs/tooling/production-monitoring.md": "4db03b5c7239aa5a063501800037bed934271516684a85b441d2f403268dbaea",
-    "llms.txt": "de26bf3f3c27ae04f972a53bf64499614b653f2344033e8818dd9b36855d5658"
+    "llms.txt": "8500743fa815a4a0f9621879339426996d129bd718eb749927a5699cc42767cb"
   }
 }

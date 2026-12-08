@@ -1,33 +1,34 @@
 [//]: # (title: 最終的なネイティブバイナリのビルド)
 
-デフォルトでは、Kotlin/Native ターゲットは `*.klib` ライブラリアーティファクトにコンパイルされます。これは Kotlin/Native 自体から依存関係として利用できますが、実行したりネイティブライブラリとして使用したりすることはできません。
+デフォルトでは、Kotlin/Nativeのターゲットは `*.klib` ライブラリアーティファクトにコンパイルされます。これはKotlin/Native自体が依存関係として使用できますが、実行したりネイティブライブラリとして使用したりすることはできません。
 
-実行可能ファイルや共有ライブラリなどの最終的なネイティブバイナリを宣言するには、ネイティブターゲットの `binaries` プロパティを使用します。このプロパティは、デフォルトの `*.klib` アーティファクトに加えて、このターゲット向けにビルドされるネイティブバイナリのコレクションを表し、それらを宣言および設定するための一連のメソッドを提供します。
+実行可能ファイルや共有ライブラリなどの最終的なネイティブバイナリを宣言するには、ネイティブターゲットの `binaries` プロパティを使用します。このプロパティは、デフォルトの `*.klib` アーティファクトに加えて、このターゲット用にビルドされるネイティブバイナリのコレクションを表し、それらを宣言および設定するための一連のメソッドを提供します。
 
-> `kotlin-multiplatform` プラグインは、デフォルトでは本番用バイナリを一切作成しません。デフォルトで利用可能な唯一のバイナリは、`test` コンパイルから単体テストを実行できるようにするデバッグ用テスト実行ファイルです。
+> `kotlin-multiplatform` プラグインは、デフォルトではプロダクションバイナリを作成しません。デフォルトで使用可能な唯一のバイナリは、`test` コンパイルからユニットテストを実行できるようにするデバッグテスト実行可能ファイルです。
 >
 {style="note"}
 
-Kotlin/Native コンパイラによって生成されるバイナリには、サードパーティのコード、データ、または派生物が含まれる場合があります。これは、Kotlin/Native でコンパイルされた最終バイナリを配布する場合、バイナリ配布物に常に必要な[ライセンスファイル](https://kotlinlang.org/docs/native-binary-licenses.html)を含める必要があることを意味します。
+Kotlin/Nativeコンパイラによって生成されたバイナリには、サードパーティのコード、データ、または派生物が含まれる場合があります。
+これは、Kotlin/Nativeでコンパイルされた最終バイナリを配布する場合、バイナリの配布物に必ず必要な[ライセンスファイル](https://kotlinlang.org/docs/native-binary-licenses.html)を含める必要があることを意味します。
 
 ## バイナリの宣言 {id="declare-binaries"}
 
 `binaries` コレクションの要素を宣言するには、以下のファクトリメソッドを使用します。
 
-| ファクトリメソッド | バイナリ種別 | 利用可能なターゲット |
+| ファクトリメソッド | バイナリの種類 | 利用可能な対象 |
 |----------------|-----------------------|--------------------------------------------|
 | `executable`   | プロダクト実行可能ファイル | すべてのネイティブターゲット |
 | `test`         | テスト実行可能ファイル | すべてのネイティブターゲット |
 | `sharedLib`    | 共有ネイティブライブラリ | すべてのネイティブターゲット |
 | `staticLib`    | 静的ネイティブライブラリ | すべてのネイティブターゲット |
-| `framework`    | Objective-C フレームワーク | macOS、iOS、watchOS、tvOS ターゲットのみ |
+| `framework`    | Objective-Cフレームワーク | macOS、iOS、watchOS、およびtvOSターゲットのみ |
 
-最も単純なバージョンでは追加のパラメータは必要なく、各ビルドタイプに対して1つのバイナリが作成されます。現在、2つのビルドタイプが利用可能です:
+最も単純なバージョンでは追加のパラメータは不要で、ビルドタイプごとに1つのバイナリが作成されます。現在、2つのビルドタイプが利用可能です：
 
 * `DEBUG` – [デバッガツール](https://kotlinlang.org/docs/native-debugging.html)を使用する際に役立つ追加のメタデータを含む、最適化されていないバイナリを生成します
 * `RELEASE` – デバッグ情報のない最適化されたバイナリを生成します
 
-以下のスニペットは、debug と release の2つの実行可能バイナリを作成します:
+以下のスニペットは、debugとreleaseの2つの実行可能バイナリを作成します：
 
 ```kotlin
 kotlin {
@@ -41,7 +42,7 @@ kotlin {
 }
 ```
 
-[追加の設定](multiplatform-dsl-reference.md#native-targets)が不要な場合は、ラムダを省略できます:
+[追加の設定](multiplatform-dsl-reference.md#native-targets)が不要な場合は、ラムダを省略できます：
 
 ```kotlin
 binaries {
@@ -49,7 +50,7 @@ binaries {
 }
 ```
 
-どのビルドタイプに対してバイナリを作成するかを指定できます。次の例では、`debug` 実行可能ファイルのみが作成されます:
+どのビルドタイプに対してバイナリを作成するかを指定できます。次の例では、`debug` 実行可能ファイルのみが作成されます：
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -76,7 +77,7 @@ binaries {
 </TabItem>
 </Tabs>
 
-カスタム名を指定してバイナリを宣言することもできます:
+カスタム名を指定してバイナリを宣言することもできます：
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -88,7 +89,7 @@ binaries {
     }
 
     // ビルドタイプのリストは省略可能です
-    // （この場合、利用可能なすべてのビルドタイプが使用されます）。
+    // （その場合、利用可能なすべてのビルドタイプが使用されます）。
     executable("bar") {
         // バイナリ設定。
     }
@@ -105,7 +106,7 @@ binaries {
     }
 
     // ビルドタイプのリストは省略可能です
-    // （この場合、利用可能なすべてのビルドタイプが使用されます）。
+    // （その場合、利用可能なすべてのビルドタイプが使用されます）。
     executable('bar') {
         // バイナリ設定。
     }
@@ -115,15 +116,15 @@ binaries {
 </TabItem>
 </Tabs>
 
-最初の引数は、バイナリファイルのデフォルト名となる名前プレフィックスを設定します。例えば、Windows の場合、このコードは `foo.exe` と `bar.exe` というファイルを生成します。また、この名前プレフィックスを使用して[ビルドスクリプト内でバイナリにアクセス](#access-binaries)することもできます。
+第1引数には名前プレフィックスを設定します。これがバイナリファイルのデフォルト名になります。たとえば、Windowsの場合、このコードは `foo.exe` と `bar.exe` というファイルを生成します。また、名前プレフィックスを使用して[ビルドスクリプト内でバイナリにアクセス](#access-binaries)することもできます。
 
 ## バイナリへのアクセス {id="access-binaries"}
 
-バイナリにアクセスして、[バイナリを設定](multiplatform-dsl-reference.md#native-targets)したり、そのプロパティ（出力ファイルへのパスなど）を取得したりできます。
+バイナリにアクセスして[設定を行う](multiplatform-dsl-reference.md#native-targets)ことや、そのプロパティ（出力ファイルへのパスなど）を取得することができます。
 
-一意の名前によってバイナリを取得できます。この名前は、`<任意の名前プレフィックス><ビルドタイプ><バイナリ種別>` というパターンに従い、名前プレフィックス（指定されている場合）、ビルドタイプ、およびバイナリ種別に基づきます（例: `releaseFramework` や `testDebugExecutable`）。
+一意の名前によってバイナリを取得できます。この名前は、名前プレフィックス（指定されている場合）、ビルドタイプ、およびバイナリの種類に基づいており、`<任意の名前プレフィックス><ビルドタイプ><バイナリの種類>` というパターンに従います（例：`releaseFramework` や `testDebugExecutable`）。
 
-> 静的ライブラリおよび共有ライブラリには、それぞれ static および shared というサフィックスが付きます（例: `fooDebugStatic` や `barReleaseShared`）。
+> 静的ライブラリと共有ライブラリには、それぞれ `static` および `shared` のサフィックスが付きます（例：`fooDebugStatic` や `barReleaseShared`）。
 >
 {style="note"}
 
@@ -131,11 +132,11 @@ binaries {
 <TabItem title="Kotlin" group-key="kotlin">
 
 ```kotlin
-// そのようなバイナリが存在しない場合は失敗します。
+// 該当するバイナリが存在しない場合は失敗します。
 binaries["fooDebugExecutable"]
 binaries.getByName("fooDebugExecutable")
 
-// そのようなバイナリが存在しない場合は null を返します。
+// 該当するバイナリが存在しない場合はnullを返します。
 binaries.findByName("fooDebugExecutable")
 ```
 
@@ -143,36 +144,36 @@ binaries.findByName("fooDebugExecutable")
 <TabItem title="Groovy" group-key="groovy">
 
 ```groovy
-// そのようなバイナリが存在しない場合は失敗します。
+// 該当するバイナリが存在しない場合は失敗します。
 binaries['fooDebugExecutable']
 binaries.fooDebugExecutable
 binaries.getByName('fooDebugExecutable')
 
-// そのようなバイナリが存在しない場合は null を返します。
+// 該当するバイナリが存在しない場合はnullを返します。
 binaries.findByName('fooDebugExecutable')
 ```
 
 </TabItem>
 </Tabs>
 
-あるいは、型付けされたゲッターを使用して、名前プレフィックスとビルドタイプによってバイナリにアクセスすることもできます。
+または、型付けされたゲッターを使用して、名前プレフィックスとビルドタイプでバイナリにアクセスすることもできます。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
 
 ```kotlin
-// そのようなバイナリが存在しない場合は失敗します。
+// 該当するバイナリが存在しない場合は失敗します。
 binaries.getExecutable("foo", DEBUG)
-binaries.getExecutable(DEBUG)          // 名前プレフィックスが設定されていない場合は、最初の引数を省略します。
+binaries.getExecutable(DEBUG)          // 名前のプレフィックスが設定されていない場合は第1引数を省略します。
 binaries.getExecutable("bar", "DEBUG") // ビルドタイプには文字列を使用することもできます。
 
-// 他のバイナリ種別に対しても同様のゲッターが利用可能です:
+// 他のバイナリの種類向けにも同様のゲッターが用意されています：
 // getFramework、getStaticLib、getSharedLib。
 
-// そのようなバイナリが存在しない場合は null を返します。
+// 該当するバイナリが存在しない場合はnullを返します。
 binaries.findExecutable("foo", DEBUG)
 
-// 他のバイナリ種別に対しても同様のゲッターが利用可能です:
+// 他のバイナリの種類向けにも同様のゲッターが用意されています：
 // findFramework、findStaticLib、findSharedLib。
 ```
 
@@ -180,27 +181,27 @@ binaries.findExecutable("foo", DEBUG)
 <TabItem title="Groovy" group-key="groovy">
 
 ```groovy
-// そのようなバイナリが存在しない場合は失敗します。
+// 該当するバイナリが存在しない場合は失敗します。
 binaries.getExecutable('foo', DEBUG)
-binaries.getExecutable(DEBUG)          // 名前プレフィックスが設定されていない場合は、最初の引数を省略します。
+binaries.getExecutable(DEBUG)          // 名前のプレフィックスが設定されていない場合は第1引数を省略します。
 binaries.getExecutable('bar', 'DEBUG') // ビルドタイプには文字列を使用することもできます。
 
-// 他のバイナリ種別に対しても同様のゲッターが利用可能です:
+// 他のバイナリの種類向けにも同様のゲッターが用意されています：
 // getFramework、getStaticLib、getSharedLib。
 
-// そのようなバイナリが存在しない場合は null を返します。
+// 該当するバイナリが存在しない場合はnullを返します。
 binaries.findExecutable('foo', DEBUG)
 
-// 他のバイナリ種別に対しても同様のゲッターが利用可能です:
+// 他のバイナリの種類向けにも同様のゲッターが用意されています：
 // findFramework、findStaticLib、findSharedLib。
 ```
 
 </TabItem>
 </Tabs>
 
-## バイナリへの依存関係のエクスポート {id="export-dependencies-to-binaries"}
+## 依存関係をバイナリにエクスポートする {id="export-dependencies-to-binaries"}
 
-Objective-C フレームワークやネイティブライブラリ（共有または静的）をビルドする際、現在のプロジェクトのクラスだけでなく、その依存関係のクラスもパックする必要がある場合があります。`export` メソッドを使用して、バイナリにエクスポートする依存関係を指定します。
+Objective-Cフレームワークまたはネイティブライブラリ（共有または静的）をビルドする際、現在のプロジェクトのクラスだけでなく、その依存関係のクラスもパッケージ化する必要がある場合があります。どの依存関係をバイナリにエクスポートするかは、`export` メソッドを使用して指定します。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -223,7 +224,7 @@ kotlin {
             export("org.example:exported-library:1.0")
         }
         sharedLib {
-            // 異なるバイナリに対して異なる依存関係のセットをエクスポートすることが可能です。
+            // 異なるバイナリに異なる依存関係のセットをエクスポートすることも可能です。
             export(project(':dependency'))
         }
     }
@@ -251,7 +252,7 @@ kotlin {
             export 'org.example:exported-library:1.0'
         }
         sharedLib {
-            // 異なるバイナリに対して異なる依存関係のセットをエクスポートすることが可能です。
+            // 異なるバイナリに異なる依存関係のセットをエクスポートすることも可能です。
             export project(':dependency')
         }
     }
@@ -261,21 +262,23 @@ kotlin {
 </TabItem>
 </Tabs>
 
-例えば、Kotlin で複数のモジュールを実装し、それらに Swift からアクセスしたいとします。Swift アプリケーションで複数の Kotlin/Native フレームワークを使用することには制限がありますが、アンブレラフレームワークを作成して、これらすべてのモジュールをそこにエクスポートすることができます。
+たとえば、Kotlinでいくつかのモジュールを実装し、それらにSwiftからアクセスしたいとします。Swiftアプリケーションで複数のKotlin/Nativeフレームワークを使用することには制限がありますが、アンブレラフレームワーク（umbrella framework）を作成し、これらすべてのモジュールをその中にエクスポートすることができます。
 
-> エクスポートできるのは、対応するソースセットの [`api` 依存関係](https://kotlinlang.org/docs/gradle-configure-project.html#dependency-types)のみです。
+> エクスポートできるのは、対応するソースセットの[`api`依存関係](https://kotlinlang.org/docs/gradle-configure-project.html#dependency-types)のみです。
 >
 {style="note"}
 
-依存関係をエクスポートすると、そのすべての API がフレームワーク API に含まれます。そのごく一部しか使用していない場合でも、コンパイラはその依存関係のコードをフレームワークに追加します。これにより、エクスポートされた依存関係（およびある程度はその依存関係）に対するデッドコードの削除（dead code elimination）が無効化されます。
+依存関係をエクスポートすると、そのすべてのAPIがフレームワークのAPIに含まれます。ごく一部しか使用していない場合であっても、コンパイラはその依存関係のコードをフレームワークに追加します。これにより、エクスポートされた依存関係（およびある程度はその依存先）に対するデッドコード削除が無効になります。
 
-デフォルトでは、エクスポートは非推移的に動作します。つまり、ライブラリ `bar` に依存しているライブラリ `foo` をエクスポートした場合、出力されるフレームワークに追加されるのは `foo` のメソッドのみです。
+デフォルトでは、エクスポートは推移的（transitive）には機能しません。つまり、ライブラリ `bar` に依存しているライブラリ `foo` をエクスポートした場合、出力されるフレームワークに追加されるのは `foo` のメソッドのみです。
 
-`transitiveExport` オプションを使用すると、この動作を変更できます。`true` に設定すると、ライブラリ `bar` の宣言もエクスポートされます。
+この動作は `transitiveExport` オプションを使用して変更できます。`true` に設定すると、ライブラリ `bar` の宣言もエクスポートされます。
 
-> `transitiveExport` の使用は推奨されません。エクスポートされた依存関係のすべての推移的依存関係がフレームワークに追加されるためです。これにより、コンパイル時間とバイナリサイズの両方が増加する可能性があります。
+> `transitiveExport` の使用は推奨されません。エクスポートされた依存関係のすべての推移的依存関係がフレームワークに追加されるためです。
+> これにより、コンパイル時間とバイナリサイズの両方が増加する可能性があります。
 >
-> ほとんどの場合、これらすべての依存関係をフレームワーク API に追加する必要はありません。Swift や Objective-C のコードから直接アクセスする必要がある依存関係に対してのみ、明示的に `export` を使用してください。
+> ほとんどの場合、これらの依存関係をすべてフレームワークのAPIに追加する必要はありません。
+> SwiftまたはObjective-Cコードから直接アクセスする必要がある依存関係に対してのみ、明示的に `export` を使用してください。
 >
 {style="warning"}
 
@@ -310,9 +313,10 @@ binaries {
 
 ## ユニバーサルフレームワークのビルド {id="build-universal-frameworks"}
 
-デフォルトでは、Kotlin/Native によって生成される Objective-C フレームワークは単一のプラットフォームしかサポートしません。しかし、[`lipo` ツール](https://llvm.org/docs/CommandGuide/llvm-lipo.html)を使用することで、そのようなフレームワークを単一のユニバーサル（fat）バイナリにマージできます。この操作は、特に 32 ビットおよび 64 ビットの iOS フレームワークにとって有用です。この場合、生成されたユニバーサルフレームワークを 32 ビットと 64 ビットの両方のデバイスで使用できます。
+デフォルトでは、Kotlin/Nativeによって生成されるObjective-Cフレームワークは1つのプラットフォームのみをサポートします。ただし、[`lipo` ツール](https://llvm.org/docs/CommandGuide/llvm-lipo.html)を使用することで、そのようなフレームワークを単一のユニバーサル（fat）バイナリにマージできます。
+この操作は、特に32ビットと64ビットのiOSフレームワークで有用です。この場合、生成されたユニバーサルフレームワークを32ビットと64ビットの両方のデバイスで使用できます。
 
-> fat フレームワークは、元のフレームワークと同じベース名（base name）を持つ必要があります。そうでない場合、エラーが発生します。
+> fatフレームワークは、元のフレームワークと同じベース名（base name）を持つ必要があります。そうでない場合、エラーが発生します。
 >
 {style="warning"}
 
@@ -324,22 +328,22 @@ import org.jetbrains.kotlin.gradle.tasks.FatFrameworkTask
 
 kotlin {
     // ターゲットを作成して設定します。
-    val watchos32 = watchosArm32("watchos32")
+    val watchossimulator64 = watchosSimulatorArm64("watchossimulator64")
     val watchos64 = watchosArm64("watchos64")
-    configure(listOf(watchos32, watchos64)) {
+    configure(listOf(watchossimulator64, watchos64)) {
         binaries.framework {
             baseName = "MyFramework"
         }
     }
-    // fat フレームワークをビルドするタスクを作成します。
+    // fatフレームワークをビルドするタスクを作成します。
     tasks.register<FatFrameworkTask>("debugFatFramework") {
-        // fat フレームワークは、元のフレームワークと同じベース名を持つ必要があります。
+        // fatフレームワークは元のフレームワークと同じベース名を持つ必要があります。
         baseName = "MyFramework"
         // デフォルトの出力先ディレクトリは "<build directory>/fat-framework" です。
         destinationDirProperty.set(layout.buildDirectory.dir("fat-framework/debug"))
         // マージするフレームワークを指定します。
         from(
-            watchos32.binaries.getFramework("DEBUG"),
+            watchossimulator64.binaries.getFramework("DEBUG"),
             watchos64.binaries.getFramework("DEBUG")
         )
     }
@@ -355,23 +359,23 @@ import org.jetbrains.kotlin.gradle.tasks.FatFrameworkTask
 kotlin {
     // ターゲットを作成して設定します。
     targets {
-        watchosArm32("watchos32")
+        watchosSimulatorArm64("watchossimulator64")
         watchosArm64("watchos64")
-        configure([watchos32, watchos64]) {
+        configure([watchossimulator64, watchos64]) {
             binaries.framework {
                 baseName = "MyFramework"
             }
         }
     }
-    // fat フレームワークをビルドするタスクを作成します。
+    // fatフレームワークをビルドするタスクを作成します。
     tasks.register("debugFatFramework", FatFrameworkTask) {
-        // fat フレームワークは、元のフレームワークと同じベース名を持つ必要があります。
+        // fatフレームワークは元のフレームワークと同じベース名を持つ必要があります。
         baseName = "MyFramework"
         // デフォルトの出力先ディレクトリは "<build directory>/fat-framework" です。
         destinationDirProperty.set(layout.buildDirectory.dir("fat-framework/debug"))
         // マージするフレームワークを指定します。
         from(
-            targets.watchos32.binaries.getFramework("DEBUG"),
+            targets.watchossimulator64.binaries.getFramework("DEBUG"),
             targets.watchos64.binaries.getFramework("DEBUG")
         )
     }
@@ -381,9 +385,10 @@ kotlin {
 </TabItem>
 </Tabs>
 
-## XCFramework のビルド {id="build-xcframeworks"}
+## XCFrameworkのビルド {id="build-xcframeworks"}
 
-すべての Kotlin Multiplatform プロジェクトは、すべてのターゲットプラットフォームおよびアーキテクチャ向けのロジックを単一のバンドルにまとめるための出力として XCFramework を使用できます。[ユニバーサル（fat）フレームワーク](#build-universal-frameworks)とは異なり、App Store にアプリケーションを公開する前に不要なアーキテクチャをすべて削除する必要はありません。
+すべてのKotlin Multiplatformプロジェクトでは、出力としてXCFrameworkを使用し、すべてのターゲットプラットフォームおよびアーキテクチャのロジックを単一のバンドルにまとめることができます。
+[ユニバーサル（fat）フレームワーク](#build-universal-frameworks)とは異なり、App Storeにアプリケーションを公開する前に不要なアーキテクチャをすべて削除する必要がありません。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -434,7 +439,7 @@ kotlin {
 </TabItem>
 </Tabs>
 
-XCFramework を宣言すると、Kotlin Gradle プラグインはいくつかの Gradle タスクを登録します:
+XCFrameworkを宣言すると、Kotlin GradleプラグインはいくつかのGradleタスクを登録します：
 
 * `assembleXCFramework`
 * `assemble<Framework name>DebugXCFramework`
@@ -442,21 +447,22 @@ XCFramework を宣言すると、Kotlin Gradle プラグインはいくつかの
 
 <a id="build-frameworks"></a>
 
-プロジェクトで [CocoaPods の統合](multiplatform-cocoapods-overview.md)を使用している場合は、Kotlin CocoaPods Gradle プラグインを使用して XCFramework をビルドできます。これには、登録されているすべてのターゲットで XCFramework をビルドし、podspec ファイルを生成する以下のタスクが含まれています:
+プロジェクトで[CocoaPods連携](multiplatform-cocoapods-overview.md)を使用している場合は、Kotlin CocoaPods Gradleプラグインを使用してXCFrameworkをビルドできます。これには、登録されているすべてのターゲットでXCFrameworkをビルドし、podspecファイルを生成する以下のタスクが含まれています：
 
-* `podPublishReleaseXCFramework`: release XCFramework を podspec ファイルとともに生成します。
-* `podPublishDebugXCFramework`: debug XCFramework を podspec ファイルとともに生成します。
-* `podPublishXCFramework`: debug および release の両方の XCFramework を podspec ファイルとともに生成します。
+* `podPublishReleaseXCFramework`: podspecファイルとともにリリース用XCFrameworkを生成します。
+* `podPublishDebugXCFramework`: podspecファイルとともにデバッグ用XCFrameworkを生成します。
+* `podPublishXCFramework`: podspecファイルとともにデバッグ用およびリリース用両方のXCFrameworkを生成します。
 
-これにより、プロジェクトの共有部分を CocoaPods 経由でモバイルアプリとは別に配布するのに役立ちます。また、プライベートまたはパブリックの podspec リポジトリへの公開にも XCFramework を使用できます。
+これにより、プロジェクトの共有部分をモバイルアプリとは別にCocoaPods経由で配布することができます。また、プライベートまたはパブリックのpodspecリポジトリへの公開にXCFrameworkを使用することもできます。
 
-> 異なるバージョンの Kotlin 向けにビルドされた Kotlin フレームワークをパブリックリポジトリに公開することは推奨されません。エンドユーザーのプロジェクトで競合が発生する可能性があります。
+> 異なるバージョンのKotlin向けにビルドされたKotlinフレームワークをパブリックリポジトリに公開することは推奨されません。エンドユーザーのプロジェクトで競合が発生する可能性があります。
 >
 {style="warning"}
 
-## Info.plist ファイルのカスタマイズ {id="customize-the-info-plist-file"}
+## Info.plistファイルのカスタマイズ {id="customize-the-info-plist-file"}
 
-フレームワークを生成する際、Kotlin/Native コンパイラは情報プロパティリストファイルである `Info.plist` を生成します。対応するバイナリオプションを使用して、そのプロパティをカスタマイズできます:
+フレームワークを生成する際、Kotlin/Nativeコンパイラは情報プロパティリストファイル `Info.plist` を生成します。
+対応するバイナリオプションを使用して、そのプロパティをカスタマイズできます：
 
 | プロパティ | バイナリオプション |
 |------------------------------|----------------------------|
@@ -464,7 +470,7 @@ XCFramework を宣言すると、Kotlin Gradle プラグインはいくつかの
 | `CFBundleShortVersionString` | `bundleShortVersionString` |
 | `CFBundleVersion`            | `bundleVersion`            |
 
-この機能を有効にするには、`-Xbinary=$option=$value` コンパイラフラグを渡すか、特定のフレームワークに対して `binaryOption("option", "value")` Gradle DSL を設定します:
+この機能を有効にするには、コンパイラフラグ `-Xbinary=$option=$value` を渡すか、特定のフレームワークに対してGradle DSLの `binaryOption("option", "value")` を設定します：
 
 ```kotlin
 binaries {

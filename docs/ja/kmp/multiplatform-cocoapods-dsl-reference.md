@@ -1,21 +1,21 @@
-[//]: # (title: CocoaPods Gradle プラグイン DSL リファレンス)
+[//]: # (title: CocoaPods Gradleプラグイン DSLリファレンス)
 
 <tldr>
 
-* Pod 依存関係を追加する前に、[初期設定を完了](multiplatform-cocoapods-overview.md#set-up-an-environment-to-work-with-cocoapods)してください。
-* [Kotlin プロジェクトでさまざまな Pod 依存関係をセットアップした](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample) サンプルプロジェクトを参照してください。
-* [複数のターゲットを持つ Xcode プロジェクトが Kotlin ライブラリに依存している](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample) サンプルプロジェクトを確認してください。
+* Pod依存関係を追加する前に、[初期設定を完了](multiplatform-cocoapods-overview.md#set-up-an-environment-to-work-with-cocoapods)してください。
+* [KotlinプロジェクトでさまざまなPod依存関係を設定したサンプルプロジェクト](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample)を参照してください。
+* [複数のターゲットを持つXcodeプロジェクトがKotlinライブラリに依存しているサンプルプロジェクト](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample)を確認してください。
 
 </tldr>
 <show-structure for="chapter,procedure" depth="2"/>
 
-Kotlin CocoaPods Gradle プラグインは、Podspec ファイルを作成するためのツールです。これらのファイルは、Kotlin プロジェクトを [CocoaPods 依存関係マネージャー](https://cocoapods.org/) と統合するために必要です。
+Kotlin CocoaPods Gradleプラグインは、Podspecファイルを作成するためのツールです。これらのファイルは、Kotlinプロジェクトを[CocoaPods依存関係マネージャー](https://cocoapods.org/)と統合するために必要です。
 
-この DSL リファレンスでは、CocoaPods の統合をセットアップする際に使用できる Kotlin CocoaPods Gradle プラグインの主なブロック、関数、プロパティをリストしています。
+このDSLリファレンスには、CocoaPods統合を設定する際に使用できる、Kotlin CocoaPods Gradleプラグインの主要なブロック、関数、プロパティが記載されています。
 
-## プラグインを有効にする {id="enable-the-plugin"}
+## プラグインの有効化 {id="enable-the-plugin"}
 
-CocoaPods プラグインを適用するには、`build.gradle(.kts)` ファイルに以下の行を追加します。
+CocoaPodsプラグインを適用するには、`build.gradle(.kts)` ファイルに以下の行を追加します。
 
 ```kotlin
 plugins {
@@ -24,45 +24,44 @@ plugins {
 }
 ```
 
-プラグインのバージョンは [Kotlin のリリースバージョン](https://kotlinlang.org/docs/releases.html) と一致します。最新の安定版は %kotlinVersion% です。
+プラグインのバージョンは[Kotlinのリリースバージョン](https://kotlinlang.org/docs/releases.html)と一致します。最新の安定バージョンは %kotlinVersion% です。
 
 ## `cocoapods {}` ブロック {id="cocoapods-block"}
 
-`cocoapods {}` ブロックは、CocoaPods 設定のトップレベルブロックです。これには、Pod のバージョン、サマリー、ホームページなどの必須情報や、オプション機能を含む Pod の全般的な情報が含まれます。
+`cocoapods {}` ブロックは、CocoaPods設定のトップレベルブロックです。これには、Podのバージョン、サマリー、ホームページなどの必須情報や、オプション機能を含むPodの全般的な情報が含まれています。
 
-その中では以下のブロック、関数、プロパティを使用できます。
+その内部では、以下のブロック、関数、プロパティを使用できます。
 
-| **名前** | **説明** | 
+| **名前**                              | **説明**                                                                                                                                                                                                                         | 
 |---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `version` | Pod のバージョン。指定しない場合、Gradle プロジェクトのバージョンが使用されます。どちらのプロパティも設定されていない場合はエラーになります。 |
-| `summary` | このプロジェクトからビルドされる Pod の必須の説明。 |
-| `homepage` | このプロジェクトからビルドされる Pod のホームページへの必須のリンク。 |
-| `authors` | このプロジェクトからビルドされる Pod の作成者を指定します。 |
-| `podfile` | 既存の Podfile を設定します。 |
-| `noPodspec()` | `cocoapods` セクションに対して Podspec ファイルを生成しないようにプラグインを設定します。 |
-| `name` | このプロジェクトからビルドされる Pod の名前。指定されない場合は、プロジェクト名が使用されます。 |
-| `license` | このプロジェクトからビルドされる Pod のライセンス、そのタイプ、およびテキスト。 |
-| `framework` | framework ブロックは、プラグインによって生成されるフレームワークを設定します。 |
-| `source` | このプロジェクトからビルドされる Pod の場所。 |
-| `extraSpecAttributes` | `libraries` や `vendored_frameworks` などの他の Podspec 属性を設定します。 |
-| `xcodeConfigurationToNativeBuildType` | カスタムの Xcode 設定を NativeBuildType にマッピングします。"Debug" を `NativeBuildType.DEBUG` に、"Release" を `NativeBuildType.RELEASE` にマッピングします。 |
-| `publishDir` | Pod 公開用の出力ディレクトリを設定します。 |
-| `pods` | Pod 依存関係のリストを返します。 |
-| `pod()` | このプロジェクトからビルドされる Pod に CocoaPods 依存関係を追加します。 |
-| `specRepos` | `url()` を使用して仕様リポジトリ（specification repository）を追加します。これは、プライベートな Pod を依存関係として使用する場合に必要です。詳細は [CocoaPods のドキュメント](https://guides.cocoapods.org/making/private-cocoapods.html) を参照してください。 |
+| `version`                             | Podのバージョン。指定されていない場合、Gradleプロジェクトのバージョンが使用されます。これらのプロパティのいずれも設定されていない場合はエラーになります。                                                                      |
+| `summary`                             | このプロジェクトからビルドされるPodの必須の説明（サマリー）。                                                                                                                                                                     |
+| `homepage`                            | このプロジェクトからビルドされるPodのホームページへの必須のリンク。                                                                                                                                                             |
+| `authors`                             | このプロジェクトからビルドされるPodの作成者を指定します。                                                                                                                                                                        |
+| `podfile`                             | 既存のPodfileを設定します。                                                                                                                                                                                                      |
+| `noPodspec()`                         | `cocoapods` セクションに対してPodspecファイルを生成しないようにプラグインを設定します。                                                                                                                                         |
+| `name`                                | このプロジェクトからビルドされるPodの名前。指定しない場合はプロジェクト名が使用されます。                                                                                                                                         |
+| `license`                             | このプロジェクトからビルドされるPodのライセンス、その種類、およびテキスト。                                                                                                                                                      |
+| `framework`                           | frameworkブロックは、プラグインによって生成されるフレームワークを設定します。                                                                                                                                                    |
+| `source`                              | このプロジェクトからビルドされるPodの場所。                                                                                                                                                                                      |
+| `extraSpecAttributes`                 | `libraries` や `vendored_frameworks` などの他のPodspec属性を設定します。                                                                                                                                                         |
+| `xcodeConfigurationToNativeBuildType` | カスタムXcode設定をNativeBuildTypeにマッピングします（"Debug" を `NativeBuildType.DEBUG` に、"Release" を `NativeBuildType.RELEASE` にマッピング）。                                                                              |
+| `publishDir`                          | Pod公開用の出力ディレクトリを設定します。                                                                                                                                                                                        |
+| `pods`                                | Pod依存関係のリストを返します。                                                                                                                                                                                                  |
+| `pod()`                               | このプロジェクトからビルドされるPodにCocoaPods依存関係を追加します。                                                                                                                                                             |
+| `specRepos`                           | `url()` を使用して仕様リポジトリを追加します。これは、プライベートPodを依存関係として使用する場合に必要です。詳細については、[CocoaPodsのドキュメント](https://guides.cocoapods.org/making/private-cocoapods.html)を参照してください。 |
 
 ### ターゲット {id="targets"}
 
-| iOS | macOS | tvOS | watchOS |
+| iOS                 | macOS        | tvOS                 | watchOS                 |
 |---------------------|--------------|----------------------|-------------------------|
-| `iosArm64` | `macosArm64` | `tvosArm64` | `watchosArm64` |
-| `iosSimulatorArm64` | | `tvosSimulatorArm64` | `watchosSimulatorArm64` |
-| | | | `watchosArm32` |
-| | | | `watchosDeviceArm64` |
+| `iosArm64`          | `macosArm64` | `tvosArm64`          | `watchosArm64`          |
+| `iosSimulatorArm64` |              | `tvosSimulatorArm64` | `watchosSimulatorArm64` |
+|                     |              |                      | `watchosDeviceArm64`    |
 
-各ターゲットについて、`deploymentTarget` プロパティを使用して Pod ライブラリの最小ターゲットバージョンを指定します。
+各ターゲットに対して、`deploymentTarget` プロパティを使用してPodライブラリの最小ターゲットバージョンを指定します。
 
-適用されると、CocoaPods はすべてのターゲットの出力バイナリとして `debug` と `release` 両方のフレームワークを追加します。
+適用されると、CocoaPodsはすべてのターゲットの出力バイナリとして `debug` と `release` の両方のフレームワークを追加します。
 
 ```kotlin
 kotlin {
@@ -91,17 +90,17 @@ kotlin {
 
 ### `framework {}` ブロック {id="framework-block"}
 
-`framework {}` ブロックは `cocoapods` 内にネストされ、プロジェクトからビルドされる Pod のフレームワークプロパティを設定します。
+`framework {}` ブロックは `cocoapods` 内にネストされ、プロジェクトからビルドされるPodのフレームワークプロパティを設定します。
 
 > `baseName` は必須フィールドであることに注意してください。
 >
 {style="note"}
 
-| **名前** | **説明** | 
+| **名前**           | **説明**                                                                                | 
 |--------------------|-----------------------------------------------------------------------------------------|
-| `baseName` | 必須のフレームワーク名。非推奨の `frameworkName` の代わりにこのプロパティを使用してください。 |
-| `isStatic` | フレームワークのリンクタイプを定義します。デフォルトでは動的（dynamic）です。 |
-| `transitiveExport` | 依存関係のエクスポートを有効にします。 |
+| `baseName`         | 必須のフレームワーク名。非推奨となった `frameworkName` の代わりにこのプロパティを使用してください。 |
+| `isStatic`         | フレームワークのリンクタイプを定義します。デフォルトは動的（dynamic）です。             |
+| `transitiveExport` | 依存関係のエクスポートを有効にします。                                                  |                                                      
 
 ```kotlin
 kotlin {
@@ -119,19 +118,19 @@ kotlin {
 
 ## `pod()` 関数 {id="pod-function"}
 
-`pod()` 関数の呼び出しは、このプロジェクトからビルドされる Pod に CocoaPods 依存関係を追加します。依存関係ごとに個別の関数呼び出しが必要です。
+`pod()` 関数の呼び出しは、このプロジェクトからビルドされるPodにCocoaPods依存関係を追加します。各依存関係には個別の関数呼び出しが必要です。
 
-関数パラメータで Pod ライブラリの名前を指定し、その設定ブロックでライブラリの `version` や `source` などの追加のパラメータ値を指定できます。
+関数のパラメータでPodライブラリの名前を指定し、設定ブロックでライブラリの `version` や `source` などの追加パラメータ値を指定できます。
 
-| **名前** | **説明** | 
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `version` | ライブラリのバージョン。ライブラリの最新バージョンを使用するには、パラメータを省略します。 |
-| `source` | Pod の取得元を設定します：<list><li>`git()` を使用した Git リポジトリ。`git()` の後のブロックで、特定のコミットを使用するための `commit`、特定のタグを使用するための `tag`、リポジトリの特定のブランチを使用するための `branch` を指定できます。</li><li>`path()` を使用したローカルリポジトリ</li></list> |
-| `packageName` | パッケージ名を指定します。 |
-| `extraOpts` | Pod ライブラリのオプションのリストを指定します。例えば、特定のフラグなどです：<code-block lang="Kotlin" code="extraOpts = listOf(&quot;-compiler-option&quot;)"/> |
-| `linkOnly` | cinterop バインディングを生成せずに、動的フレームワークを持つ Pod 依存関係を使用するように CocoaPods プラグインに指示します。静的フレームワークで使用された場合、このオプションは Pod 依存関係を完全に削除します。 |
-| `interopBindingDependencies` | 他の Pod への依存関係のリストが含まれます。このリストは、新しい Pod 用の Kotlin バインディングをビルドするときに使用されます。 |
-| `useInteropBindingFrom()` | 依存関係として使用される既存の Pod の名前を指定します。この Pod は、この関数の実行前に宣言されている必要があります。この関数は、新しい Pod のバインディングをビルドするときに、既存の Pod の Kotlin バインディングを使用するように CocoaPods プラグインに指示します。 |
+| **名前**                     | **説明**                                                                                                                                                                                                                                                           | 
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `version`                    | ライブラリのバージョン。最新バージョンのライブラリを使用する場合は、パラメータを省略します。                                                                                                                                                                       |
+| `source`                     | 次のいずれかからPodを設定します: <list><li>`git()` を使用したGitリポジトリ。`git()` の後のブロックで、特定のコミットを使用する `commit`、特定のタグを使用する `tag`、リポジトリの特定のブランチを使用する `branch` を指定できます</li><li>`path()` を使用したローカルリポジトリ</li></list> |
+| `packageName`                | パッケージ名を指定します。                                                                                                                                                                                                                                         |
+| `extraOpts`                  | Podライブラリのオプションリストを指定します。例えば特定のフラグなど: <code-block lang="Kotlin" code="extraOpts = listOf(&quot;-compiler-option&quot;)"/>                                                                                                          |
+| `linkOnly`                   | cinteropバインディングを生成せずに、動的フレームワークでPod依存関係を使用するようにCocoaPodsプラグインに指示します。静的フレームワークで使用した場合、このオプションはPod依存関係を完全に削除します。                                                          |
+| `interopBindingDependencies` | 他のPodへの依存関係のリストを含みます。このリストは、新しいPodのKotlinバインディングをビルドする際に使用されます。                                                                                                                                                |
+| `useInteropBindingFrom()`    | 依存関係として使用される既存のPodの名前を指定します。このPodは関数実行前に宣言されている必要があります。この関数は、新しいPodのバインディングをビルドする際に、既存のPodのKotlinバインディングを使用するようCocoaPodsプラグインに指示します。                  |
 
 ```kotlin
 kotlin {
@@ -155,6 +154,6 @@ kotlin {
 
 ## 次のステップ {id="what-s-next"}
 
-* [Kotlin Gradle プラグインのリポジトリで Kotlin DSL の完全な構文を確認する](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/cocoapods/CocoapodsExtension.kt)
-* [Kotlin プロジェクトに Pod ライブラリへの依存関係を追加する](multiplatform-cocoapods-libraries.md)
-* [Kotlin プロジェクトと Xcode プロジェクト間の依存関係をセットアップする](multiplatform-cocoapods-xcode.md)
+* [Kotlin GradleプラグインリポジトリでKotlin DSLの完全な構文を確認する](https://github.com/JetBrains/kotlin/blob/master/libraries/tools/kotlin-gradle-plugin/src/common/kotlin/org/jetbrains/kotlin/gradle/targets/native/cocoapods/CocoapodsExtension.kt)
+* [KotlinプロジェクトにPodライブラリへの依存関係を追加する](multiplatform-cocoapods-libraries.md)
+* [KotlinプロジェクトとXcodeプロジェクト間の依存関係を設定する](multiplatform-cocoapods-xcode.md)

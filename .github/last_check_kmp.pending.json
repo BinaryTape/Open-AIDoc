@@ -1,8 +1,0 @@
-{
-  "topics/multiplatform-configure-compilations.md": {
-    "langs": [
-      "ja"
-    ],
-    "reason": "manual: a link anchor changed by the translation, or an old one, points at no section (P3-33)"
-  }
-}

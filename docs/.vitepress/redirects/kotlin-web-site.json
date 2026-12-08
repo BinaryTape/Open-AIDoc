@@ -18,5 +18,9 @@
   {
     "from": "kotlin/multiplatform.md",
     "to": "kmp/get-started.md"
+  },
+  {
+    "from": "kotlin/wasm-configuration.md",
+    "to": "kotlin/wasm-faq.md"
   }
 ]

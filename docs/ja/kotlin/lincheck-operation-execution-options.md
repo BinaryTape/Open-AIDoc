@@ -1,21 +1,31 @@
-[//]: # (title: 操作の実行オプション)
-[//]: # (description: 並行操作に対するLincheckの実行オプションについて学びます。)
+[//]: # (title: オペレーションの実行オプション)
+[//]: # (description: 並行オペレーションに対するLincheckの実行オプションについて学びます。)
 
-Lincheckは、特定の操作を単一スレッドで実行する、操作を一度だけ実行する、操作をブロッキングとしてマークするなど、特定の操作がどのように実行されるかを制御するための一連のオプションを提供しています。
+Lincheckは、オペレーションを単一スレッドで実行する、オペレーションを一度だけ実行する、オペレーションをブロッキングとしてマークするなど、特定のオペレーションがどのように実行されるかを制御するための一連のオプションを提供しています。
 
 この記事では、さまざまな実行オプションとその設定方法について学びます。
 
-## 単一スレッド操作グループ {id="single-thread-operation-groups"}
+## 単一スレッドオペレーショングループ {id="single-thread-operation-groups"}
 
-単一プロデューサー・単一コンシューマー（single-producer single-consumer）キューにおける操作のように、特定の操作は決して並行して実行してはならない場合があります。
+単一プロデューサー・単一コンシューマー（SPSC）キュー内のオペレーションなど、一部のオペレーションは決して並行して実行してはならないという要件があります。
 
-並行して実行されない操作のグループを作成するには、操作を宣言する際に `nonParallelGroup` オプションを使用します。
+並列に実行されないオペレーションのグループを作成するには、オペレーションを宣言する際に `nonParallelGroup` オプションを使用します。
 
 ```kotlin
-```
-{ src="kotlinx-lincheck/NonParallelGroupTest.kt" include-symbol="NonParallelGroupTest.poll,NonParallelGroupTest.peek,NonParallelGroupTest.offer,NonParallelGroupTest.isEmpty" }
+@Operation(nonParallelGroup = "consumers")
+fun poll(): Int? = queue.poll()
 
-Lincheckは、非並列グループの操作が互いに並列実行されないことを保証します。ただし、これらの操作は非並列グループ外の操作とは並列に実行される可能性があります。
+@Operation(nonParallelGroup = "consumers")
+fun peek(): Int? = queue.peek()
+
+@Operation(nonParallelGroup = "producer")
+fun offer(x: Int) = queue.offer(x)
+
+@Operation
+fun isEmpty(): Boolean = queue.isEmpty()
+```
+
+Lincheckは、同じ非並列グループ（non-parallel group）に属するオペレーション同士が決して並列に実行されないように保証します。ただし、これらのオペレーションは非並列グループ外のオペレーションとは並行して実行される可能性があります。
 
 ```text
 | --------------------- |
@@ -29,13 +39,17 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 | --------------------- |
 ```
 
-## 1回限りの操作 {id="single-use-operations"}
+## 単一実行オペレーション {id="single-use-operations"}
 
-テスト呼び出しごとに操作を一度だけ実行するには、`runOnce` オプションを使用します。
+テストの呼び出しごとにオペレーションを一度だけ実行するには、`runOnce` オプションを使用します。
 
 ```kotlin
+@Operation(runOnce = true)
+fun singleOp() = struct.singleOp()
+
+@Operation
+fun regularOp() = struct.regularOp()
 ```
-{ src="kotlinx-lincheck/RunOnceTest.kt" include-symbol="RunOnceTest.singleOp,RunOnceTest.regularOp" }
 
 生成されるシナリオの例:
 
@@ -48,32 +62,52 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 | ----------------------------- |
 ```
 
-## ブロッキング操作 {id="blocking-operations"}
+## ブロッキングオペレーション {id="blocking-operations"}
 
-操作が実行をブロックすることを意図している場合は、`blocking` オプションを使用します。テストで[ノンブロッキング保証](lincheck-progress-guarantees.md)をチェックしている場合、Lincheckは `blocking` オプションが付けられた操作で実行が停止（ストール）してもテストを失敗とはみなしません。
-
-```kotlin
-```
-{ src="kotlinx-lincheck/NonBlockingGuaranteesTests.kt" include-symbol="ConcurrentHashMapWithBlockingTest.put" }
-
-## キャンセル可能な操作 {id="cancelable-operations"}
-
-操作が[サスペンド時にキャンセル可能](https://kotlinlang.org/docs/cancellation-and-timeouts.html#suspension-points-and-cancellation)な場合は、`cancellableOnSuspension` オプションを使用します。
+オペレーションが実行をブロックすることを意図している場合は、`blocking` オプションを使用します。テストで[ノンブロッキング保証](lincheck-progress-guarantees.md)をチェックしている場合、`blocking` オプションが付けられたオペレーションで実行が停止（ストール）しても、Lincheckはそのテストを失敗とはみなしません。
 
 ```kotlin
+@Operation(blocking = true)
+fun put(key: Int, value: Int) = map.put(key, value)
 ```
-{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="CancellableOnSuspensionTest.receive" }
+
+## キャンセル可能なオペレーション {id="cancelable-operations"}
+
+オペレーションが[中断時にキャンセル可能](https://kotlinlang.org/docs/cancellation-and-timeouts.html#suspension-points-and-cancellation)な場合は、`cancellableOnSuspension` オプションを使用します。
+
+```kotlin
+@Operation(cancellableOnSuspension = true)
+suspend fun receive() = ch.receive()
+```
 
 次のチャネルテストを考えてみましょう。
 
 ```kotlin
+@Param(name = "value", gen = IntGen::class, conf = "1:3")
+class CancellableOnSuspensionTest {
+    private val ch = Channel<Int>()
+
+    @Operation
+    suspend fun send(@Param(name = "value") value: Int) = ch.send(value)
+
+    @Operation(cancellableOnSuspension = true)
+    suspend fun receive() = ch.receive()
+
+    @Test
+    fun test() = Lincheck.runConcurrentTest(LincheckSettings {
+        modelChecking()
+        scenarioGeneration {
+            randomScenarios = 50
+            invocationsPerScenario = 1000
+        }
+    }, this::class)
+}
 ```
-{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="CancellableOnSuspensionTest" }
 
 <table>
 <tr><td><code>cancellableOnSuspension = false</code></td><td><code>cancellableOnSuspension = true</code></td></tr>
 <tr>
-<td><code>receive()</code> がサスペンドされた場合、シナリオの残りの部分でもサスペンドされたままになります。
+<td><code>receive()</code> が中断されると、シナリオの残りの部分でも中断されたままになります。
 <code-block lang="text">
 | ----------------------------------- |
 |      Thread 1    |      Thread 2    |
@@ -86,7 +120,7 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 | ----------------------------------- |
 </code-block>
 </td>
-<td>Lincheckは、<code>receive()</code> がサスペンドされた後にキャンセルされるシナリオを探索します。これにより、実際のコルーチンコードをより適切にモデル化できます。
+<td>Lincheckは <code>receive()</code> が中断された後にキャンセルされるシナリオを探索します。これにより、実際のコルーチンコードをより忠実にモデル化できます。
 <code-block lang="text">
 | --------------------------------------- |
 |      Thread 1      |      Thread 2      |
@@ -102,24 +136,43 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 </tr>
 </table>
 
-### 即時キャンセル {id="prompt-cancellation"}
+### 即時キャンセル (Prompt cancellation) {id="prompt-cancellation"}
 
-`cancellableOnSuspension` が有効になっており、かつその操作が[即時キャンセル（prompt cancellation）](https://kotlinlang.org/docs/cancellation-and-timeouts.html#handle-values-safely-when-canceling-coroutines)をサポートする必要がある場合は、`promptCancellation` を `true` に設定することもできます。
+`cancellableOnSuspension` が有効で、かつオペレーションが[即時キャンセル (prompt cancellation)](https://kotlinlang.org/docs/cancellation-and-timeouts.html#handle-values-safely-when-canceling-coroutines) をサポートする必要がある場合は、`promptCancellation` を `true` に設定することもできます。
 
 ```kotlin
+@Operation(cancellableOnSuspension = true, promptCancellation = true)
+suspend fun receive() = ch.receive()
 ```
-{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="PromptCancellationTest.receive" }
 
 次のチャネルテストを考えてみましょう。
 
 ```kotlin
+@Param(name = "value", gen = IntGen::class, conf = "1:3")
+class PromptCancellationTest {
+    private val ch = Channel<Int>()
+
+    @Operation
+    suspend fun send(@Param(name = "value") value: Int) = ch.send(value)
+
+    @Operation(cancellableOnSuspension = true, promptCancellation = true)
+    suspend fun receive() = ch.receive()
+
+    @Test
+    fun test() = Lincheck.runConcurrentTest(LincheckSettings {
+        modelChecking()
+        scenarioGeneration {
+            randomScenarios = 50
+            invocationsPerScenario = 1000
+        }
+    }, this::class)
+}
 ```
-{ src="kotlinx-lincheck/CancellableOperationsTests.kt" include-symbol="PromptCancellationTest" }
 
 <table>
 <tr><td><code>promptCancellation = false</code></td><td><code>promptCancellation = true</code></td></tr>
 <tr>
-<td>Lincheckは、操作が実際にサスペンドされた<b>後</b>にのみ操作のキャンセルを試行できます。Lincheckがキャンセルを試行する前に操作が再開（resume）された場合、キャンセルは失敗し、操作は通常どおり完了します。
+<td>Lincheckは、オペレーションが実際に中断された<b>後</b>にのみ、そのオペレーションのキャンセルを試みることができます。Lincheckがキャンセルを試みる前にオペレーションが再開（resume）された場合、キャンセルは失敗し、オペレーションは通常通り完了します。
 <code-block lang="text">
 | --------------------------------------- |
 |      Thread 1      |      Thread 2      |
@@ -132,7 +185,7 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 | --------------------------------------- |
 </code-block>
 </td>
-<td>Lincheckは、操作が<b>すでに再開されている</b>ものの、まだ実行される機会がなかった場合でも、操作をキャンセルできます。これは、コルーチンが再開された瞬間と実際に結果を処理する瞬間の間にキャンセルされるという、実際の動作をモデル化しています。
+<td>Lincheckは、オペレーションが<b>すでに再開されている</b>ものの、まだ実行される機会を得ていない場合でもキャンセルできます。これは、コルーチンが再開された瞬間と実際に結果を処理する瞬間の間にキャンセルされる可能性があるという、実際の動作をモデル化しています。
 <code-block lang="text">
 | ---------------------------------------------- |
 |      Thread 1      |         Thread 2          |
@@ -148,7 +201,7 @@ Lincheckは、非並列グループの操作が互いに並列実行されない
 </tr>
 </table>
 
-## 関連項目 {id="see-also"}
+## 関連情報 {id="see-also"}
 
-* [ノンブロッキング進捗保証のチェック](lincheck-progress-guarantees.md)
+* [ノンブロッキング進行保証の検証](lincheck-progress-guarantees.md)
 * [アルゴリズムの逐次仕様の定義](lincheck-results-validation.md)

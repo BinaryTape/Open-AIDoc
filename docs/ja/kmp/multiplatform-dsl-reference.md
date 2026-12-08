@@ -1,12 +1,12 @@
 [//]: # (title: Multiplatform Gradle DSL リファレンス)
 
 Kotlin Multiplatform Gradle プラグインは、Kotlin Multiplatform プロジェクトを作成するためのツールです。
-ここでは、その内容のリファレンスを提供します。Kotlin Multiplatform プロジェクトの Gradle ビルドスクリプトを記述する際の備忘録として活用してください。[Kotlin Multiplatform プロジェクトの概念、作成および設定方法](multiplatform-discover-project.md)については、リンク先で学習できます。
+ここでは、その内容に関するリファレンスを提供します。Kotlin Multiplatform プロジェクトの Gradle ビルドスクリプトを作成する際のクイックリファレンスとしてご活用ください。[Kotlin Multiplatform プロジェクトの概念、作成および設定方法](multiplatform-discover-project.md)も併せて参照してください。
 
 ## ID とバージョン {id="id-and-version"}
 
 Kotlin Multiplatform Gradle プラグインの完全修飾名は `org.jetbrains.kotlin.multiplatform` です。
-Kotlin Gradle DSL を使用する場合、`kotlin("multiplatform")` でプラグインを適用できます。
+Kotlin Gradle DSL を使用している場合は、`kotlin("multiplatform")` でプラグインを適用できます。
 プラグインのバージョンは Kotlin のリリースバージョンと一致します。最新バージョンは %kotlinVersion% です。
 
 <Tabs group="build-script">
@@ -33,31 +33,31 @@ plugins {
 ## トップレベルブロック {id="top-level-blocks"}
 
 `kotlin {}` は、Gradle ビルドスクリプトにおけるマルチプラットフォームプロジェクト設定のトップレベルブロックです。
-`kotlin {}` 内には、以下のブロックを記述できます。
+`kotlin {}` の内部では、以下のブロックを記述できます。
 
-| **ブロック**          | **説明**                                                                                                                         |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| _&lt;targetName&gt;_ | プロジェクトの特定のターゲットを宣言します。利用可能なターゲットの名前は [ターゲット](#targets) セクションにリストされています。                |
-| `targets`            | プロジェクトのすべてのターゲットをリストします。                                                                                                       |
-| `sourceSets`         | プロジェクトの定義済み [ソースセット](#source-sets) の設定、およびカスタムソースセットの宣言を行います。                                                   |
-| `compilerOptions`    | すべてのターゲットおよび共有ソースセットのデフォルトとして使用される、共通の拡張レベル [コンパイラオプション](#compiler-options) を指定します。 |
-| `dependencies`       | [共通の依存関係](#configure-dependencies-at-the-top-level) を設定します。（実験的機能）                                              |
+| **ブロック**            | **説明**                                                                                                                          |
+|----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| _&lt;targetName&gt;_ | プロジェクトの特定のターゲットを宣言します。利用可能なターゲット名は [Targets](#targets) セクションに記載されています。                 |
+| `targets`            | プロジェクトのすべてのターゲットを一覧表示します。                                                                                    |
+| `sourceSets`         | プロジェクトの事前定義されたソースセットを設定し、カスタム[ソースセット](#source-sets)を宣言します。                                       |
+| `compilerOptions`    | すべてのターゲットおよび共有ソースセットのデフォルトとして使用される、共通のエクステンションレベルの[コンパイラオプション](#compiler-options)を指定します。 |
+| `dependencies`       | [共通の依存関係](#configure-dependencies-at-the-top-level)を設定します。（実験的）                                                  |
 
 ## ターゲット {id="targets"}
 
-*ターゲット（target）* は、サポートされているプラットフォームのいずれかに向けたソフトウェアのコンパイル、テスト、およびパッケージ化を担当するビルドの一部です。Kotlin は各プラットフォーム向けのターゲットを提供しており、特定のターゲット向けにコードをコンパイルするよう Kotlin に指示できます。[ターゲットの設定](multiplatform-discover-project.md#targets)についての詳細をご覧ください。
+*ターゲット（target）*とは、サポートされているプラットフォームのいずれかに向けたソフトウェアの一部をコンパイル、テスト、パッケージ化するビルドの一部です。Kotlin は各プラットフォーム向けのターゲットを提供しているため、その特定のターゲット向けにコードをコンパイルするように Kotlin に指示できます。詳細については、[ターゲットの設定](multiplatform-discover-project.md#targets)を参照してください。
 
-各ターゲットは、1 つ以上の [コンパイル](#compilations) を持つことができます。テスト用および製品用のデフォルトのコンパイルに加えて、[カスタムコンパイルを作成](multiplatform-configure-compilations.md#create-a-custom-compilation) することもできます。
+各ターゲットは1つ以上の[コンピレーション（compilation）](#compilations)を持つことができます。テストおよび本番用のデフォルトのコンピレーションに加えて、[カスタムコンピレーションを作成](multiplatform-configure-compilations.md#create-a-custom-compilation)することも可能です。
 
-マルチプラットフォームプロジェクトのターゲットは、`kotlin {}` 内の対応するブロック（例：`jvm`、`android`、`iosArm64`）で記述されます。
-利用可能なターゲットの完全なリストは以下の通りです。
+マルチプラットフォームプロジェクトのターゲットは、`kotlin {}` 内の対応するブロック（例: `jvm`、`android`、`iosArm64`）で記述します。
+利用可能なターゲットの完全なリストは以下のとおりです。
 
 <table>
     
 <tr>
-<th>ターゲットプラットフォーム</th>
+<th>対象プラットフォーム</th>
         <th>ターゲット</th>
-        <th>コメント</th>
+        <th>備考</th>
 </tr>
 
     
@@ -71,7 +71,7 @@ plugins {
 <tr>
 <td rowspan="2">Kotlin/Wasm</td>
         <td><code>wasmJs</code></td>
-        <td>プロジェクトを JavaScript ランタイムで実行する予定がある場合に使用します。</td>
+        <td>JavaScript ランタイムでプロジェクトを実行する予定がある場合に使用します。</td>
 </tr>
 
     
@@ -85,12 +85,12 @@ plugins {
 <td>Kotlin/JS</td>
         <td><code>js</code></td>
         <td>
-            <p>実行環境を選択してください：</p>
+            <p>実行環境を選択します：</p>
             <list>
-                <li>ブラウザで実行されるアプリケーションの場合は <code>browser {}</code>。</li>
-                <li>Node.js で実行されるアプリケーションの場合は <code>nodejs {}</code>。</li>
+                <li>ブラウザで実行するアプリケーション用の <code>browser {}</code>。</li>
+                <li>Node.js で実行するアプリケーション用の <code>nodejs {}</code>。</li>
             </list>
-            <p>詳細は <a href="https://kotlinlang.org/docs/js-project-setup.html#execution-environments">Kotlin/JS プロジェクトの設定</a> をご覧ください。</p>
+            <p>詳細については、<a href="https://kotlinlang.org/docs/js-project-setup.html#execution-environments">Kotlin/JS プロジェクトのセットアップ</a>を参照してください。</p>
         </td>
 </tr>
 
@@ -99,7 +99,7 @@ plugins {
 <td>Kotlin/Native</td>
         <td></td>
         <td>
-            <p>macOS、Linux、および Windows ホストで現在サポートされているターゲットについては、<a href="https://kotlinlang.org/docs/native-target-support.html">Kotlin/Native ターゲットのサポート</a> をご覧ください。</p>
+            <p>macOS、Linux、および Windows ホストで現在サポートされているターゲットについては、<a href="https://kotlinlang.org/docs/native-target-support.html">Kotlin/Native ターゲットサポート</a>を参照してください。</p>
         </td>
 </tr>
 
@@ -108,14 +108,14 @@ plugins {
 <td>Android アプリケーションおよびライブラリ</td>
         <td><code>android</code></td>
         <td>
-            <p>Android Gradle プラグイン（<code>com.android.application</code> または <code>com.android.kotlin.multiplatform.library</code>）を手動で適用してください。</p>
-            <p>Gradle サブプロジェクトごとに作成できる Android ターゲットは 1 つだけです。</p>
+            <p>Android Gradle プラグイン（<code>com.android.application</code> または <code>com.android.kotlin.multiplatform.library</code>）を手動で適用します。</p>
+            <p>作成できる Android ターゲットは、Gradle サブプロジェクトごとに1つのみです。</p>
         </td>
 </tr>
 
 </table>
 
-> 現在のホストでサポートされていないターゲットはビルド中に無視されるため、パブリッシュ（公開）されません。
+> 現在のホストでサポートされていないターゲットは、ビルド中に無視されるため公開されません。
 >
 {style="note"}
 
@@ -128,37 +128,37 @@ kotlin {
 }
 ```
 
-ターゲットの設定には、以下の 2 つのパートを含めることができます。
+ターゲットの設定には、次の2つのパートを含めることができます。
 
-* すべてのターゲットで利用可能な [共通ターゲット設定](#common-target-configuration)。
+* すべてのターゲットで利用可能な[共通設定](#common-target-configuration)。
 * ターゲット固有の設定。
 
-各ターゲットは、1 つ以上の [コンパイル](#compilations) を持つことができます。
+各ターゲットは1つ以上の[コンピレーション](#compilations)を持つことができます。
 
 ### 共通ターゲット設定 {id="common-target-configuration"}
 
-どのターゲットブロック内でも、以下の宣言を使用できます。
+どのターゲットブロックでも、以下の宣言を使用できます。
 
-| **名前**            | **説明**                                                                                                                                                                            | 
+| **名前**            | **説明**                                                                                                                                                                                   | 
 |---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `platformType`      | このターゲットの Kotlin プラットフォーム。利用可能な値：`jvm`, `androidJvm`, `js`, `wasm`, `native`, `common`。                                                                              |
-| `artifactsTaskName` | このターゲットの成果物（artifact）をビルドするタスクの名前。                                                                                                                   |
-| `components`        | Gradle パブリケーションの設定に使用されるコンポーネント。                                                                                                                                             |
-| `compilerOptions`   | ターゲットに使用される [コンパイラオプション](#compiler-options)。この宣言は、[トップレベル](multiplatform-dsl-reference.md#top-level-blocks) で設定された `compilerOptions {}` を上書きします。 |
+| `platformType`      | このターゲットの Kotlin プラットフォーム。利用可能な値: `jvm`、`androidJvm`、`js`、`wasm`、`native`、`common`。                                                                              |
+| `artifactsTaskName` | このターゲットの成果物（アーティファクト）をビルドするタスクの名前。                                                                                                                       |
+| `components`        | Gradle パブリケーションの設定に使用されるコンポーネント。                                                                                                                                   |
+| `compilerOptions`   | このターゲットに使用される[コンパイラオプション](#compiler-options)。この宣言は、[トップレベル](multiplatform-dsl-reference.md#top-level-blocks)で設定された `compilerOptions {}` を上書きします。 |
 
 ### Web ターゲット {id="web-targets"}
 
-`js {}` ブロックは Kotlin/JS ターゲットの設定を記述し、`wasmJs {}` ブロックは JavaScript と相互運用可能な Kotlin/Wasm ターゲットの設定を記述します。ターゲットの実行環境に応じて、以下の 2 つのブロックのいずれかを含めることができます。
+`js {}` ブロックは Kotlin/JS ターゲットの設定を記述し、`wasmJs {}` ブロックは JavaScript と相互運用可能な Kotlin/Wasm ターゲットの設定を記述します。ターゲットの実行環境に応じて、次の2つのブロックのいずれかを含めることができます。
 
-| **名前**              | **説明**                      | 
-|-----------------------|--------------------------------------|
-| [`browser`](#browser) | ブラウザターゲットの設定。 |
-| [`nodejs`](#node-js)  | Node.js ターゲットの設定。 |
+| **名前**              | **説明**                            | 
+|-----------------------|-------------------------------------|
+| [`browser`](#browser) | ブラウザターゲットの設定。          |
+| [`nodejs`](#node-js)  | Node.js ターゲットの設定。          |
 
-[Kotlin/JS プロジェクトの設定](https://kotlinlang.org/docs/js-project-setup.html) についての詳細をご覧ください。
+詳細については、[Kotlin/JS プロジェクトの設定](https://kotlinlang.org/docs/js-project-setup.html)を参照してください。
 
 独立した `wasmWasi {}` ブロックは、WASI システムインターフェースをサポートする Kotlin/Wasm ターゲットの設定を記述します。
-これは `nodejs` および `wasmtime` 実行環境をサポートしています：
+これは `nodejs` および `wasmtime` の実行環境をサポートします。
 
 ```kotlin
 kotlin {
@@ -170,18 +170,18 @@ kotlin {
 }
 ```
 
-すべての Web ターゲット（`js`、`wasmJs`、`wasmWasi`）は、`binaries.executable()` 呼び出しもサポートしています。これは、実行可能ファイルを生成するように Kotlin コンパイラに明示的に指示するものです。詳細については、Kotlin/JS ドキュメントの [実行環境](https://kotlinlang.org/docs/js-project-setup.html#execution-environments) を参照してください。
+すべての Web ターゲット（`js`、`wasmJs`、`wasmWasi`）は、`binaries.executable()` の呼び出しもサポートしています。これにより、実行可能ファイルを出力するよう Kotlin コンパイラに明示的に指示します。詳細については、Kotlin/JS ドキュメントの[実行環境](https://kotlinlang.org/docs/js-project-setup.html#execution-environments)を参照してください。
 
 #### Browser {id="browser"}
 
 `browser {}` には、以下の設定ブロックを含めることができます。
 
-| **名前**       | **説明**                                                            | 
-|----------------|----------------------------------------------------------------------------|
-| `testRuns`     | テスト実行の設定。                                           |
-| `runTask`      | プロジェクト実行の設定。                                          |
+| **名前**       | **説明**                                                              | 
+|----------------|-----------------------------------------------------------------------|
+| `testRuns`     | テスト実行の設定。                                                    |
+| `runTask`      | プロジェクト実行の設定。                                              |
 | `webpackTask`  | [Webpack](https://webpack.js.org/) によるプロジェクトのバンドル設定。 |
-| `distribution` | 出力ファイルへのパス。                                                      |
+| `distribution` | 出力ファイルへのパス。                                                |
 
 ```kotlin
 kotlin {
@@ -197,12 +197,12 @@ kotlin {
 
 #### Node.js {id="node-js"}
 
-`nodejs {}` には、テストおよび実行タスクの設定を含めることができます。
+`nodejs {}` には、テストタスクおよび実行タスクの設定を含めることができます。
 
-| **名前**   | **説明**                   | 
-|------------|-----------------------------------|
-| `testRuns` | テスト実行の設定。  |
-| `runTask`  | プロジェクト実行の設定。 |
+| **名前**   | **説明**                 | 
+|------------|--------------------------|
+| `testRuns` | テスト実行の設定。        |
+| `runTask`  | プロジェクト実行の設定。  |
 
 ```kotlin
 kotlin {
@@ -215,50 +215,50 @@ kotlin {
 
 ### Native ターゲット {id="native-targets"}
 
-Native ターゲットでは、以下の特定のブロックが利用可能です。
+Native ターゲットでは、以下の固有ブロックが利用可能です。
 
-| **名前**    | **説明**                                          | 
-|-------------|----------------------------------------------------------|
-| `binaries`  | 生成する [バイナリ](#binaries) の設定。       |
-| `cinterops` | [C ライブラリとのインターオペラビリティ（相互運用）](#cinterops) の設定。 |
+| **名前**    | **説明**                                                | 
+|-------------|---------------------------------------------------------|
+| `binaries`  | 生成する[バイナリ](#binaries)の設定。                   |
+| `cinterops` | [C ライブラリとの相互運用（interop）](#cinterops)の設定。 |
 
 #### バイナリ {id="binaries"}
 
-以下の種類のバイナリがあります。
+バイナリには以下の種類があります。
 
-| **名前**     | **説明**        | 
-|--------------|------------------------|
-| `executable` | 製品の実行可能ファイル。    |
-| `test`       | テストの実行可能ファイル。       |
-| `sharedLib`  | 共有ライブラリ。        |
-| `staticLib`  | 静的ライブラリ。        |
+| **名前**     | **説明**              | 
+|--------------|-----------------------|
+| `executable` | 本番用実行可能ファイル。 |
+| `test`       | テスト用実行可能ファイル。 |
+| `sharedLib`  | 共有ライブラリ。       |
+| `staticLib`  | 静的ライブラリ。       |
 | `framework`  | Objective-C フレームワーク。 |
 
 ```kotlin
 kotlin {
-    linuxX64 { // 代わりに自身のターゲットを使用してください。
+    linuxX64 { // 代わりに目的のターゲットを使用してください。
         binaries {
             executable {
-                // バイナリの設定。
+                // バイナリ設定
             }
         }
     }
 }
 ```
 
-バイナリ設定には、以下のパラメータが利用可能です。
+バイナリ設定では、以下のパラメータが利用可能です。
 
 | **名前**             | **説明**                                                                                                                                                                                                                                              | 
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `compilation`        | バイナリがビルドされる元のコンパイル。デフォルトでは、`test` バイナリは `test` コンパイルに基づき、その他のバイナリは `main` コンパイルに基づきます。                                                                                            |
+| `compilation`        | バイナリのビルド元となるコンピレーション。デフォルトでは、`test` バイナリは `test` コンピレーションをベースとし、その他のバイナリは `main` コンピレーションをベースとします。                                                                             |
 | `linkerOpts`         | バイナリのビルド中にシステムリンカーに渡されるオプション。                                                                                                                                                                                                    |
-| `baseName`           | 出力ファイルのカスタムベース名。最終的なファイル名は、このベース名にシステム依存のプレフィックスとポスフィックスを追加して形成されます。                                                                                     |
-| `entryPoint`         | 実行可能バイナリのエントリポイント関数。デフォルトではルートパッケージの `main()` です。                                                                                                                                                             |
+| `baseName`           | 出力ファイルのカスタムベース名。最終的なファイル名は、このベース名にシステム依存のプレフィックスとポストフィックスを追加して形成されます。                                                                                                                    |
+| `entryPoint`         | 実行可能バイナリのエントリポイント関数。デフォルトではルートパッケージの `main()` です。                                                                                                                                                                     |
 | `outputFile`         | 出力ファイルへのアクセス。                                                                                                                                                                                                                                   |
-| `linkTask`           | リンクタスクへのアクセス。                                                                                                                                                                                                                                     |
-| `runTask`            | 実行可能バイナリの実行タスクへのアクセス。`linuxX64`、`macosArm64`、`mingwX64` 以外のターゲットの場合、値は `null` です。                                                                                                                            |
-| `isStatic`           | Objective-C フレームワーク用. 動的ライブラリの代わりに静的ライブラリを含めます。                                                                                                                                                                              |
-| `disableNativeCache` | <p>コンパイルキャッシュを無効にします。コンパイル時間が増加するため、例外的な場合にのみ使用してください。</p><p>キャッシュを無効にする Kotlin の `version` と `reason`（理由）を含める必要があります。オプションで、バグトラッカーの `issue`（課題）への URL を指定できます。</p> |
+| `linkTask`           | リンクタスクへのアクセス。                                                                                                                                                                                                                                   |
+| `runTask`            | 実行可能バイナリの実行タスクへのアクセス。`linuxX64`、`macosArm64`、または `mingwX64` 以外のターゲットの場合、値は `null` になります。                                                                                                                         |
+| `isStatic`           | Objective-C フレームワーク用。動的ライブラリの代わりに静的ライブラリを含めます。                                                                                                                                                                              |
+| `disableNativeCache` | <p>コンパイルキャッシュを無効にします。コンパイル時間が増加するため、例外的な場合にのみ使用してください。</p><p>キャッシュを無効にする Kotlin の `version` と `reason` を含める必要があります。オプションで、バグトラッカーの `issue` への URL を指定できます。</p> |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -266,34 +266,34 @@ kotlin {
 ```kotlin
 binaries {
     executable("my_executable", listOf(RELEASE)) {
-        // test コンパイルをベースにバイナリをビルドする。
+        // test コンピレーションに基づいてバイナリをビルド
         compilation = compilations["test"]
 
-        // リンカー用のカスタムコマンドラインオプション。
+        // リンカー用のカスタムコマンドラインオプション
         linkerOpts = mutableListOf("-L/lib/search/path", "-L/another/search/path", "-lmylib")
 
-        // 出力ファイルのベース名。
+        // 出力ファイルのベース名
         baseName = "foo"
 
-        // カスタムエントリポイント関数。
+        // カスタムエントリポイント関数
         entryPoint = "org.example.main"
 
-        // 出力ファイルへのアクセス。
+        // 出力ファイルへのアクセス
         println("Executable path: ${outputFile.absolutePath}")
 
-        // リンクタスクへのアクセス。
+        // リンクタスクへのアクセス
         linkTask.dependsOn(additionalPreprocessingTask)
 
-        // 実行タスクへのアクセス。
-        // ホストプラットフォーム以外の場合、runTask は null になることに注意。
+        // 実行タスクへのアクセス
+        // 非ホストプラットフォームの場合、runTask は null になることに注意してください
         runTask?.dependsOn(prepareForRun)
     }
 
     framework("my_framework" listOf(RELEASE)) {
-        // フレームワークに動的ライブラリの代わりに静的ライブラリを含める。
+        // フレームワークに動的ライブラリの代わりに静的ライブラリを含める
         isStatic = true
 
-        // このバイナリのコンパイルキャッシュを無効にする
+        // このバイナリのコンパイルキャッシュを無効化
         disableNativeCache(
             version = DisableCacheInKotlinVersion.2_3_0,
             reason = "Cache bug",
@@ -309,34 +309,34 @@ binaries {
 ```groovy
 binaries {
     executable('my_executable', [RELEASE]) {
-        // test コンパイルをベースにバイナリをビルドする。
+        // test コンピレーションに基づいてバイナリをビルド
         compilation = compilations.test
 
-        // リンカー用のカスタムコマンドラインオプション。
+        // リンカー用のカスタムコマンドラインオプション
         linkerOpts = ['-L/lib/search/path', '-L/another/search/path', '-lmylib']
 
-        // 出力ファイルのベース名。
+        // 出力ファイルのベース名
         baseName = 'foo'
 
-        // カスタムエントリポイント関数。
+        // カスタムエントリポイント関数
         entryPoint = 'org.example.main'
 
-        // 出力ファイルへのアクセス。
+        // 出力ファイルへのアクセス
         println("Executable path: ${outputFile.absolutePath}")
 
-        // リンクタスクへのアクセス。
+        // リンクタスクへのアクセス
         linkTask.dependsOn(additionalPreprocessingTask)
 
-        // 実行タスクへのアクセス。
-        // ホストプラットフォーム以外の場合、runTask は null になることに注意。
+        // 実行タスクへのアクセス
+        // 非ホストプラットフォームの場合、runTask は null になることに注意してください
         runTask?.dependsOn(prepareForRun)
     }
 
     framework('my_framework' [RELEASE]) {
-        // フレームワークに動的ライブラリの代わりに静的ライブラリを含める。
+        // フレームワークに動的ライブラリの代わりに静的ライブラリを含める
         isStatic = true
 
-        // このバイナリのコンパイルキャッシュを無効にする
+        // このバイナリのコンパイルキャッシュを無効化
         disableNativeCache(
             version = DisableCacheInKotlinVersion .2_3_0,
             reason = 'Cache bug',
@@ -349,47 +349,47 @@ binaries {
 </TabItem>
 </Tabs>
 
-[Native バイナリのビルド](multiplatform-build-native-binaries.md) についての詳細をご覧ください。
+詳細については、[Native バイナリのビルド](multiplatform-build-native-binaries.md)を参照してください。
 
 #### Cinterops {id="cinterops"}
 
-`cinterops` は、Native ライブラリとのインターオペラビリティに関する記述のコレクションです。
-ライブラリとのインターオペラビリティを提供するには、`cinterops` にエントリを追加し、そのパラメータを定義します。
+`cinterops` は、ネイティブライブラリとの相互運用のための記述のコレクションです。
+ライブラリとの相互運用を提供するには、`cinterops` にエントリを追加し、そのパラメータを定義します。
 
-| **名前**         | **説明**                                       | 
-|------------------|-------------------------------------------------------|
-| `definitionFile` | Native API を記述した `.def` ファイル。            |
-| `packageName`    | 生成される Kotlin API のパッケージプレフィックス。          |
+| **名前**         | **説明**                                                | 
+|------------------|---------------------------------------------------------|
+| `definitionFile` | ネイティブ API を記述した `.def` ファイル。              |
+| `packageName`    | 生成される Kotlin API のパッケージプレフィックス。      |
 | `compilerOpts`   | cinterop ツールによってコンパイラに渡されるオプション。 |
-| `includeDirs`    | ヘッダーを検索するディレクトリ。                      |
-| `header`         | バインディングに含めるヘッダー。                |
-| `headers`        | バインディングに含めるヘッダーのリスト。   |
+| `includeDirs`    | ヘッダーを検索するディレクトリ。                         |
+| `header`         | バインディングに含めるヘッダー。                         |
+| `headers`        | バインディングに含めるヘッダーのリスト。                 |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
 
 ```kotlin
 kotlin {
-    linuxX64 { // 必要なターゲットに置き換えてください。
+    linuxX64 { // 必要なターゲットに置き換えてください
         compilations.getByName("main") {
             val myInterop by cinterops.creating {
-                // Native API を記述する定義ファイル。
-                // デフォルトのパスは src/nativeInterop/cinterop/<interop-name>.def です。
+                // ネイティブ API を記述した定義ファイル
+                // デフォルトのパスは src/nativeInterop/cinterop/<interop-name>.def です
                 definitionFile.set(project.file("def-file.def"))
 
-                // 生成された Kotlin API を配置するパッケージ。
+                // 生成された Kotlin API を配置するパッケージ
                 packageName("org.sample")
 
-                // cinterop ツールによってコンパイラに渡されるオプション。
+                // cinterop ツールによってコンパイラに渡されるオプション
                 compilerOpts("-Ipath/to/headers")
 
-                // ヘッダー検索用のディレクトリ（コンパイラオプションの -I<path> と同等）。
+                // ヘッダー検索用のディレクトリ（-I<path> コンパイラオプションに相当）
                 includeDirs.allHeaders("path1", "path2")
 
-                // includeDirs.allHeaders のショートカット。
+                // includeDirs.allHeaders のショートカット
                 includeDirs("include/directory", "another/directory")
 
-                // バインディングに含めるヘッダーファイル。
+                // バインディングに含めるヘッダーファイル
                 header("path/to/header.h")
                 headers("path/to/header1.h", "path/to/header2.h")
             }
@@ -405,27 +405,27 @@ kotlin {
 
 ```groovy
 kotlin {
-    linuxX64 { // 必要なターゲットに置き換えてください。
+    linuxX64 { // 必要なターゲットに置き換えてください
         compilations.main {
             cinterops {
                 myInterop {
-                    // Native API を記述する定義ファイル。
-                    // デフォルトのパスは src/nativeInterop/cinterop/<interop-name>.def です。
+                    // ネイティブ API を記述した定義ファイル
+                    // デフォルトのパスは src/nativeInterop/cinterop/<interop-name>.def です
                     definitionFile = project.file("def-file.def")
 
-                    // 生成された Kotlin API を配置するパッケージ。
+                    // 生成された Kotlin API を配置するパッケージ
                     packageName 'org.sample'
 
-                    // cinterop ツールによってコンパイラに渡されるオプション。
+                    // cinterop ツールによってコンパイラに渡されるオプション
                     compilerOpts '-Ipath/to/headers'
 
-                    // ヘッダー検索用のディレクトリ（コンパイラオプションの -I<path> と同等）。
+                    // ヘッダー検索用のディレクトリ（-I<path> コンパイラオプションに相当）
                     includeDirs.allHeaders("path1", "path2")
 
-                    // includeDirs.allHeaders のショートカット。
+                    // includeDirs.allHeaders のショートカット
                     includeDirs("include/directory", "another/directory")
 
-                    // バインディングに含めるヘッダーファイル。
+                    // バインディングに含めるヘッダーファイル
                     header("path/to/header.h")
                     headers("path/to/header1.h", "path/to/header2.h")
                 }
@@ -440,15 +440,15 @@ kotlin {
 </TabItem>
 </Tabs>
 
-cinterop のその他のプロパティについては、[定義ファイル（Definition file）](https://kotlinlang.org/docs/native-definition-file.html#properties) を参照してください。
+cinterop プロパティの詳細については、[定義ファイル](https://kotlinlang.org/docs/native-definition-file.html#properties)を参照してください。
 
 ### Android ターゲット {id="android-targets"}
 
-Kotlin Multiplatform Gradle プラグインには、Android ターゲットの [ビルドバリアント（build variants）](https://developer.android.com/studio/build/build-variants) を設定するのに役立つ特定の関数があります。
+Kotlin Multiplatform Gradle プラグインには、Android ターゲットの[ビルドバリアント（build variants）](https://developer.android.com/studio/build/build-variants)の設定を支援する専用の関数が用意されています。
 
-| **名前**                      | **説明**                                                                                                                                      | 
-|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `publishLibraryVariants()`    | パブリッシュするビルドバリアントを指定します。[Android ライブラリのパブリッシュ](multiplatform-publish-lib-setup.md#publish-an-android-library) についての詳細をご覧ください。 |
+| **名前**                      | **説明**                                                                                                                                                 | 
+|-------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `publishLibraryVariants()`    | 公開するビルドバリアントを指定します。詳細については、[Android ライブラリの公開](multiplatform-publish-lib-setup.md#publish-an-android-library)を参照してください。 |
 
 ```kotlin
 kotlin {
@@ -458,10 +458,10 @@ kotlin {
 }
 ```
 
-[Android 向けのコンパイル](multiplatform-configure-compilations.md#compilation-for-android) についての詳細をご覧ください。
+詳細については、[Android 向けのコンパイル](multiplatform-configure-compilations.md#compilation-for-android)を参照してください。
 
 > `kotlin {}` ブロック内の `android` 設定は、Android プロジェクトのビルド設定を置き換えるものではありません。
-> Android プロジェクトのビルドスクリプトの作成については、[Android 開発者ドキュメント](https://developer.android.com/studio/build) をご覧ください。
+> Android プロジェクトのビルドスクリプトの記述方法については、[Android デベロッパー向けドキュメント](https://developer.android.com/studio/build)を参照してください。
 >
 {style="note"}
 
@@ -469,18 +469,18 @@ kotlin {
 
 `sourceSets {}` ブロックはプロジェクトのソースセットを記述します。ソースセットには、リソースや依存関係とともに、一緒にコンパイルされる Kotlin ソースファイルが含まれます。
 
-マルチプラットフォームプロジェクトには、そのターゲットのための [定義済み](#predefined-source-sets) ソースセットが含まれています。また、開発者は必要に応じて [カスタム](#custom-source-sets) ソースセットを作成することもできます。
+マルチプラットフォームプロジェクトには、そのターゲット向けの[事前定義された](#predefined-source-sets)ソースセットが含まれています。開発者は必要に応じて[カスタム](#custom-source-sets)ソースセットを作成することもできます。
 
-### 定義済みソースセット {id="predefined-source-sets"}
+### 事前定義されたソースセット {id="predefined-source-sets"}
 
-定義済みソースセットは、マルチプラットフォームプロジェクトの作成時に自動的に設定されます。
-利用可能な定義済みソースセットは以下の通りです。
+事前定義されたソースセットは、マルチプラットフォームプロジェクトの作成時に自動的に設定されます。
+利用可能な事前定義されたソースセットは以下のとおりです。
 
-| **名前**                                    | **説明**                                                                                                                                                                                               | 
-|---------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `commonMain`                                | すべてのプラットフォーム間で共有されるコードとリソース。すべてのマルチプラットフォームプロジェクトで利用可能です。プロジェクトのすべてのメイン [コンパイル](#compilations) で使用されます。                                                        |
-| `commonTest`                                | すべてのプラットフォーム間で共有されるテストコードとリソース。すべてのマルチプラットフォームプロジェクトで利用可能です。プロジェクトのすべてのテストコンパイルで使用されます。                                                                    |
-| _&lt;targetName&gt;&lt;compilationName&gt;_ | コンパイルのためのターゲット固有のソース。_&lt;targetName&gt;_ は定義済みターゲットの名前、_&lt;compilationName&gt;_ はこのターゲットのコンパイルの名前です。例：`jsTest`、`jvmMain`。 |
+| **名前**                                    | **説明**                                                                                                                                                                                                        | 
+|---------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `commonMain`                                | すべてのプラットフォーム間で共有されるコードとリソース。すべてのマルチプラットフォームプロジェクトで利用可能。プロジェクトのすべてのメイン[コンピレーション](#compilations)で使用されます。                                                      |
+| `commonTest`                                | すべてのプラットフォーム間で共有されるテストコードとリソース。すべてのマルチプラットフォームプロジェクトで利用可能。プロジェクトのすべてのテストコンピレーションで使用されます。                                                                |
+| _&lt;targetName&gt;&lt;compilationName&gt;_ | コンピレーション用のターゲット固有のソース。_&lt;targetName&gt;_ は事前定義されたターゲット名、_&lt;compilationName&gt;_ はこのターゲットのコンピレーション名です。例: `jsTest`、`jvmMain`。                                      |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -509,13 +509,13 @@ kotlin {
 </TabItem>
 </Tabs>
 
-[ソースセット](multiplatform-discover-project.md#source-sets) についての詳細をご覧ください。
+詳細については、[ソースセット](multiplatform-discover-project.md#source-sets)を参照してください。
 
 ### カスタムソースセット {id="custom-source-sets"}
 
 カスタムソースセットは、プロジェクトの開発者が手動で作成します。
-カスタムソースセットを作成するには、`sourceSets` セクション内にその名前のセクションを追加します。
-Kotlin Gradle DSL を使用している場合は、カスタムソースセットに `by creating` を付けます。
+カスタムソースセットを作成するには、`sourceSets` セクション内にその名前を持つセクションを追加します。
+Kotlin Gradle DSL を使用している場合は、カスタムソースセットに `by creating` を指定します。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -536,7 +536,7 @@ kotlin {
 kotlin {
     //...
     sourceSets { 
-        myMain { /* ... */ } // 'myMain' という名前でソースセットを作成または設定
+        myMain { /* ... */ } // 'myMain' という名前でソースセットを作成または設定 
     }
 }
 ```
@@ -544,19 +544,19 @@ kotlin {
 </TabItem>
 </Tabs>
 
-新しく作成されたソースセットは、他のソースセットと接続されていないことに注意してください。プロジェクトのコンパイルで使用するには、[他のソースセットと接続](multiplatform-hierarchy.md#manual-configuration) する必要があります。
+新しく作成されたソースセットは、他のソースセットに接続されていないことに注意してください。プロジェクトのコンピレーションで使用するには、[他のソースセットと接続](multiplatform-hierarchy.md#manual-configuration)する必要があります。
 
-### ソースセットパラメータ {id="source-set-parameters"}
+### ソースセットのパラメータ {id="source-set-parameters"}
 
-ソースセットの設定は、`sourceSets {}` 内の対応するブロックに保存されます。ソースセットには以下のパラメータがあります。
+ソースセットの設定は、`sourceSets {}` の対応するブロック内に格納されます。ソースセットには以下のパラメータがあります。
 
-| **名前**           | **説明**                                                                        | 
-|--------------------|----------------------------------------------------------------------------------------|
-| `kotlin.srcDir`    | ソースセットディレクトリ内の Kotlin ソースファイルの場所。                       |
-| `resources.srcDir` | ソースセットディレクトリ内のリソースの場所。                                 |
-| `dependsOn`        | [別のソースセットとの接続](multiplatform-hierarchy.md#manual-configuration)。 |
-| `dependencies`     | ソースセットの [依存関係](#dependencies)。                                       |
-| `languageSettings` | 共有ソースセットに適用される [言語設定](#language-settings)。              |
+| **名前**           | **説明**                                                                                 | 
+|--------------------|------------------------------------------------------------------------------------------|
+| `kotlin.srcDir`    | ソースセットディレクトリ内の Kotlin ソースファイルの場所。                              |
+| `resources.srcDir` | ソースセットディレクトリ内のリソースの場所。                                            |
+| `dependsOn`        | [別のソースセットとの接続](multiplatform-hierarchy.md#manual-configuration)。            |
+| `dependencies`     | ソースセットの[依存関係](#dependencies)。                                                |
+| `languageSettings` | 共有ソースセットに適用される[言語設定（language settings）](#language-settings)。       |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -599,24 +599,24 @@ kotlin {
 </TabItem>
 </Tabs>
 
-## コンパイル {id="compilations"}
+## コンピレーション {id="compilations"}
 
-ターゲットは、製品用やテスト用など、1 つ以上のコンパイルを持つことができます。ターゲットの作成時に自動的に追加される [定義済みコンパイル](#predefined-compilations) があります。さらに [カスタムコンパイル](#custom-compilations) を作成することもできます。
+ターゲットは、本番用やテスト用など、1つ以上のコンピレーション（compilation）を持つことができます。ターゲットの作成時に自動的に追加される[事前定義されたコンピレーション](#predefined-compilations)が存在します。さらに、[カスタムコンピレーション](#custom-compilations)を作成することもできます。
 
-ターゲットのすべてまたは一部の特定のコンパイルを参照するには、`compilations` オブジェクトコレクションを使用します。
-`compilations` から、名前によってコンパイルを参照できます。
+ターゲットのすべてまたは特定のコンピレーションを参照するには、`compilations` オブジェクトコレクションを使用します。
+`compilations` からは、名前によってコンピレーションを参照できます。
 
-[コンパイルの設定](multiplatform-configure-compilations.md) についての詳細をご覧ください。
+詳細については、[コンピレーションの設定](multiplatform-configure-compilations.md)を参照してください。
 
-### 定義済みコンパイル {id="predefined-compilations"}
+### 事前定義されたコンピレーション {id="predefined-compilations"}
 
-定義済みコンパイルは、Android ターゲットを除くプロジェクトの各ターゲットに対して自動的に作成されます。
-利用可能な定義済みコンパイルは以下の通りです。
+事前定義されたコンピレーションは、Android ターゲットを除くプロジェクトの各ターゲットに対して自動的に作成されます。
+利用可能な事前定義されたコンピレーションは以下のとおりです。
 
-| **名前** | **説明**                     | 
-|----------|-------------------------------------|
-| `main`   | 製品ソース用のコンパイル。 |
-| `test`   | テスト用のコンパイル。              |
+| **名前** | **説明**                      | 
+|----------|-------------------------------|
+| `main`   | 本番用ソースのコンピレーション。 |
+| `test`   | テスト用のコンピレーション。     |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -625,10 +625,10 @@ kotlin {
 kotlin {
     jvm {
         val main by compilations.getting {
-            output // メインコンパイルの出力を取得
+            output // main コンピレーションの出力を取得
         }
 
-        compilations["test"].runtimeDependencyFiles // テストのランタイムクラスパスを取得
+        compilations["test"].runtimeDependencyFiles // test ランタイムクラスパスを取得
     }
 }
 ```
@@ -639,8 +639,8 @@ kotlin {
 ```groovy
 kotlin {
     jvm {
-        compilations.main.output // メインコンパイルの出力を取得
-        compilations.test.runtimeDependencyFiles // テストのランタイムクラスパスを取得
+        compilations.main.output // main コンピレーションの出力を取得
+        compilations.test.runtimeDependencyFiles // test ランタイムクラスパスを取得
     }
 }
 ```
@@ -648,10 +648,10 @@ kotlin {
 </TabItem>
 </Tabs>
 
-### カスタムコンパイル {id="custom-compilations"}
+### カスタムコンピレーション {id="custom-compilations"}
 
-定義済みコンパイルに加えて、独自のカスタムコンパイルを作成できます。
-そのためには、新しいコンパイルと `main` コンパイルの間に [`associateWith`](https://kotlinlang.org/docs/gradle-configure-project.html#associate-compiler-tasks) 関係を設定します。Kotlin Gradle DSL を使用している場合は、カスタムコンパイルに `by creating` を付けます。
+事前定義されたコンピレーションに加えて、独自のカスタムコンピレーションを作成できます。
+これを行うには、新しいコンピレーションと `main` コンピレーションの間に [`associateWith`](https://kotlinlang.org/docs/gradle-configure-project.html#associate-compiler-tasks) 関係を設定します。Kotlin Gradle DSL を使用している場合は、カスタムコンピレーションに `by creating` を指定します。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -662,7 +662,7 @@ kotlin {
         compilations {
             val main by getting
             val integrationTest by creating {
-                // main とそのクラスパスを依存関係としてインポートし、internal 可視性を確立する
+                // main とそのクラスパスを依存関係としてインポートし、internal の可視性を確立
                 associateWith(main)
                 defaultSourceSet {
                     dependencies {
@@ -671,7 +671,7 @@ kotlin {
                     }
                 }
 
-                // このコンパイルによって生成されたテストを実行するためのテストタスクを作成する
+                // このコンピレーションによって生成されたテストを実行するためのテストタスクを作成
                 testRuns.create("integration") {
                     // テストタスクの設定
                     setExecutionSourceFrom(integrationTest)
@@ -690,7 +690,7 @@ kotlin {
     jvm {
         compilations.create('integrationTest') {
             def main = compilations.main
-            // main とそのクラスパスを依存関係としてインポートし、internal 可視性を確立する
+            // main とそのクラスパスを依存関係としてインポートし、internal の可視性を確立
             associateWith(main)
             defaultSourceSet {
                 dependencies {
@@ -699,7 +699,7 @@ kotlin {
                 }
             }
 
-            // このコンパイルによって生成されたテストを実行するためのテストタスクを作成する
+            // このコンピレーションによって生成されたテストを実行するためのテストタスクを作成
             testRuns.create('integration') {
                 // テストタスクの設定
                 setExecutionSourceFrom(compilations.integrationTest)
@@ -712,26 +712,26 @@ kotlin {
 </TabItem>
 </Tabs>
 
-コンパイルを関連付けることで、メインコンパイルの出力を依存関係として追加し、コンパイル間の `internal` 可視性を確立します。
+コンピレーションを関連付ける（associate）ことで、main コンピレーションの出力を依存関係として追加し、コンピレーション間の `internal` 可視性を確立します。
 
-[カスタムコンパイルを作成](multiplatform-configure-compilations.md#create-a-custom-compilation) する方法についての詳細をご覧ください。
+詳細については、[カスタムコンピレーションの作成](multiplatform-configure-compilations.md#create-a-custom-compilation)を参照してください。
 
-### コンパイルパラメータ {id="compilation-parameters"}
+### コンピレーションパラメータ {id="compilation-parameters"}
 
-コンパイルには以下のパラメータがあります。
+コンピレーションには以下のパラメータがあります。
 
-| **名前**                 | **説明**                                                                                                                                                           | 
-|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `defaultSourceSet`       | コンパイルのデフォルトソースセット。                                                                                                                                     |
-| `kotlinSourceSets`       | コンパイルに参加するソースセット。                                                                                                                             |
-| `allKotlinSourceSets`    | コンパイルに参加するソースセットおよび `dependsOn()` を介したそれらの接続。                                                                                     |
-| `compilerOptions`        | コンパイルに適用されるコンパイラオプション。利用可能なオプションのリストについては、[コンパイラオプション](https://kotlinlang.org/docs/gradle-compiler-options.html) を参照してください。         |
-| `compileKotlinTask`      | Kotlin ソースをコンパイルするための Gradle タスク。                                                                                                                                 |
-| `compileKotlinTaskName`  | `compileKotlinTask` の名前。                                                                                                                                              |
-| `compileAllTaskName`     | コンパイルのすべてのソースをコンパイルするための Gradle タスクの名前。                                                                                                       |
-| `output`                 | コンパイルの出力。                                                                                                                                                   |
-| `compileDependencyFiles` | コンパイルのコンパイル時依存関係ファイル（クラスパス）。すべての Kotlin/Native コンパイルにおいて、これには標準ライブラリとプラットフォーム依存関係が自動的に含まれます。 |
-| `runtimeDependencyFiles` | コンパイルのランタイム依存関係ファイル（クラスパス）。                                                                                                                  |
+| **名前**                 | **説明**                                                                                                                                                                                                         | 
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `defaultSourceSet`       | コンピレーションのデフォルトソースセット。                                                                                                                                                                       |
+| `kotlinSourceSets`       | コンピレーションに参加するソースセット。                                                                                                                                                                         |
+| `allKotlinSourceSets`    | コンピレーションに参加するソースセットと、それらの `dependsOn()` による接続。                                                                                                                                    |
+| `compilerOptions`        | コンピレーションに適用されるコンパイラオプション。利用可能なオプションのリストについては、[コンパイラオプション](https://kotlinlang.org/docs/gradle-compiler-options.html)を参照してください。             |
+| `compileKotlinTask`      | Kotlin ソースをコンパイルするための Gradle タスク。                                                                                                                                                              |
+| `compileKotlinTaskName`  | `compileKotlinTask` の名前。                                                                                                                                                                                     |
+| `compileAllTaskName`     | コンピレーションのすべてのソースをコンパイルするための Gradle タスクの名前。                                                                                                                                     |
+| `output`                 | コンピレーションの出力。                                                                                                                                                                                         |
+| `compileDependencyFiles` | コンピレーションのコンパイル時依存ファイル（クラスパス）。すべての Kotlin/Native コンピレーションでは、標準ライブラリおよびプラットフォームの依存関係が自動的に含まれます。                                      |
+| `runtimeDependencyFiles` | コンピレーションのランタイム依存ファイル（クラスパス）。                                                                                                                                                          |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -742,19 +742,19 @@ kotlin {
         val main by compilations.getting {
             compileTaskProvider.configure {
                 compilerOptions {
-                    // 'main' コンパイル用の Kotlin コンパイラオプションを設定：
+                    // 'main' コンピレーション用の Kotlin コンパイラオプションを設定:
                     jvmTarget.set(JvmTarget.JVM_1_8)
                 }
             }
         
-            compileKotlinTask // Kotlin タスク 'compileKotlinJvm' を取得 
-            output // メインコンパイルの出力を取得
+            compileKotlinTask // Kotlin タスク 'compileKotlinJvm' を取得
+            output // main コンピレーションの出力を取得
         }
         
-        compilations["test"].runtimeDependencyFiles // テストのランタイムクラスパスを取得
+        compilations["test"].runtimeDependencyFiles // test ランタイムクラスパスを取得
     }
 
-    // すべてのターゲットのすべてのコンパイルを設定：
+    // すべてのターゲットのすべてのコンピレーションを設定:
     compilerOptions {
         allWarningsAsErrors.set(true)
     }
@@ -770,18 +770,18 @@ kotlin {
         compilations.main {
             compileTaskProvider.configure {
                 compilerOptions {
-                    // 'main' コンパイル用の Kotlin コンパイラオプションを設定：
+                    // 'main' コンピレーション用の Kotlin コンパイラオプションを設定:
                     jvmTarget = JvmTarget.JVM_1_8
                 }
             }
         }
 
-        compilations.main.compileKotlinTask // Kotlin タスク 'compileKotlinJvm' を取得 
-        compilations.main.output // メインコンパイルの出力を取得
-        compilations.test.runtimeDependencyFiles // テストのランタイムクラスパスを取得
+        compilations.main.compileKotlinTask // Kotlin タスク 'compileKotlinJvm' を取得
+        compilations.main.output // main コンピレーションの出力を取得
+        compilations.test.runtimeDependencyFiles // test ランタイムクラスパスを取得
     }
 
-    // すべてのターゲットのすべてのコンパイルを設定：
+    // すべてのターゲットのすべてのコンピレーションを設定:
     compilerOptions {
         allWarningsAsErrors = true
     }
@@ -793,27 +793,27 @@ kotlin {
 
 ## コンパイラオプション {id="compiler-options"}
 
-プロジェクトのコンパイラオプションは、3 つの異なるレベルで設定できます。
+プロジェクトのコンパイラオプションは、次の3つの異なるレベルで設定できます。
 
-* **拡張（Extension）レベル**: `kotlin {}` ブロック内。
-* **ターゲット（Target）レベル**: 各ターゲットブロック内。
-* **コンパイル単位（Compilation unit）レベル**: 通常、特定のコンパイルタスク内。
+* **エクステンションレベル**: `kotlin {}` ブロック内。
+* **ターゲットレベル**: ターゲットブロック内。
+* **コンピレーションユニットレベル**: 通常、特定のコンパイルタスク内。
 
 ![Kotlin コンパイラオプションのレベル](compiler-options-levels.svg){width=700}
 
-上位レベルの設定は、下位レベルのデフォルトとして機能します。
+上位レベルでの設定は、下位レベルのデフォルトとして機能します。
 
-* 拡張レベルで設定されたコンパイラオプションは、ターゲットレベルのオプションのデフォルトになります。これには、`commonMain`、`nativeMain`、`commonTest` などの共有ソースセットも含まれます。
-* ターゲットレベルで設定されたコンパイラオプションは、`compileKotlinJvm` や `compileTestKotlinJvm` タスクなどのコンパイル単位（タスク）レベルのオプションのデフォルトになります。
+* エクステンションレベルで設定されたコンパイラオプションは、`commonMain`、`nativeMain`、`commonTest` などの共有ソースセットを含むターゲットレベルのオプションのデフォルトになります。
+* ターゲットレベルで設定されたコンパイラオプションは、`compileKotlinJvm` や `compileTestKotlinJvm` タスクなどのコンピレーションユニット（タスク）レベルのオプションのデフォルトになります。
 
 下位レベルで行われた設定は、上位レベルの同様の設定を上書きします。
 
-* タスクレベルのコンパイラオプションは、ターゲットまたは拡張レベルの同様の設定を上書きします。
-* ターゲットレベルのコンパイラオプションは、拡張レベルの同様の設定を上書きします。
+* タスクレベルのコンパイラオプションは、ターゲットレベルまたはエクステンションレベルの同様の設定を上書きします。
+* ターゲットレベルのコンパイラオプションは、エクステンションレベルの同様の設定を上書きします。
 
-利用可能なコンパイラオプションのリストについては、[すべてのコンパイラオプション](https://kotlinlang.org/docs/gradle-compiler-options.html#all-compiler-options) を参照してください。
+利用可能なコンパイラオプションのリストについては、[すべてのコンパイラオプション](https://kotlinlang.org/docs/gradle-compiler-options.html#all-compiler-options)を参照してください。
 
-### 拡張レベル {id="extension-level"}
+### エクステンションレベル {id="extension-level"}
 
 プロジェクト内のすべてのターゲットに対してコンパイラオプションを設定するには、トップレベルの `compilerOptions {}` ブロックを使用します。
 
@@ -822,7 +822,7 @@ kotlin {
 
 ```kotlin
 kotlin {
-    // すべてのターゲットのすべてのコンパイルを設定
+    // すべてのターゲットのすべてのコンピレーションを設定
     compilerOptions {
         allWarningsAsErrors.set(true)
     }
@@ -834,7 +834,7 @@ kotlin {
 
 ```groovy
 kotlin {
-    // すべてのターゲットのすべてのコンパイルを設定：
+    // すべてのターゲットのすべてのコンピレーションを設定:
     compilerOptions {
         allWarningsAsErrors = true
     }
@@ -854,7 +854,7 @@ kotlin {
 ```kotlin
 kotlin {
     jvm {
-        // JVM ターゲットのすべてのコンパイルを設定
+        // JVM ターゲットのすべてのコンピレーションを設定
         compilerOptions {
             allWarningsAsErrors.set(true)
         }
@@ -868,7 +868,7 @@ kotlin {
 ```groovy
 kotlin {
     jvm {
-        // JVM ターゲットのすべてのコンパイルを設定
+        // JVM ターゲットのすべてのコンピレーションを設定
         compilerOptions {
             allWarningsAsErrors = true
         }
@@ -879,7 +879,7 @@ kotlin {
 </TabItem>
 </Tabs>
 
-### コンパイル単位レベル {id="compilation-unit-level"}
+### コンピレーションユニットレベル {id="compilation-unit-level"}
 
 特定のタスクに対してコンパイラオプションを設定するには、タスク内の `compilerOptions {}` ブロックを使用します。
 
@@ -908,7 +908,7 @@ task.named<KotlinJvmCompile>("compileKotlinJvm") {
 </TabItem>
 </Tabs>
 
-特定のコンパイルに対してコンパイラオプションを設定するには、コンパイルのタスクプロバイダー内で `compilerOptions {}` ブロックを使用します。
+特定のコンピレーションに対してコンパイラオプションを設定するには、コンピレーションのタスクプロバイダ内の `compilerOptions {}` ブロックを使用します。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -918,7 +918,7 @@ kotlin {
     jvm {
         compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME) {
             compileTaskProvider.configure {
-                // 'main' コンパイルを設定：
+                // 'main' コンピレーションを設定:
                 compilerOptions {
                     allWarningsAsErrors.set(true)
                 }
@@ -936,7 +936,7 @@ kotlin {
     jvm {
         compilations.named(KotlinCompilation.MAIN_COMPILATION_NAME) {
             compileTaskProvider.configure {
-                // 'main' コンパイルを設定：
+                // 'main' コンピレーションを設定:
                 compilerOptions {
                     allWarningsAsErrors = true
                 }
@@ -951,22 +951,23 @@ kotlin {
 
 ### `kotlinOptions {}` から `compilerOptions {}` への移行 {collapsible="true" id="migrate-from-kotlinoptions-to-compileroptions"}
 
-Kotlin 2.2.0 より前は、`kotlinOptions {}` ブロックを使用してコンパイラオプションを設定できました。Kotlin 2.2.0 で `kotlinOptions {}` ブロックが非推奨になったため、代わりにビルドスクリプトで `compilerOptions {}` ブロックを使用する必要があります。詳細については、[`kotlinOptions{}` から `compilerOptions{}` への移行](https://kotlinlang.org/docs/gradle-compiler-options.html#migrate-from-kotlinoptions-to-compileroptions) を参照してください。
+Kotlin 2.2.0 より前は、`kotlinOptions {}` ブロックを使用してコンパイラオプションを設定できました。Kotlin 2.2.0 で `kotlinOptions {}` ブロックが非推奨となったため、ビルドスクリプトでは代わりに `compilerOptions {}` ブロックを使用する必要があります。
+詳細については、[`kotlinOptions{}` から `compilerOptions{}` への移行](https://kotlinlang.org/docs/gradle-compiler-options.html#migrate-from-kotlinoptions-to-compileroptions)を参照してください。
 
 ## 依存関係 {id="dependencies"}
 
 ソースセット宣言の `dependencies {}` ブロックには、そのソースセットの依存関係が含まれます。
 
-[依存関係の設定](https://kotlinlang.org/docs/gradle-configure-project.html) についての詳細をご覧ください。
+詳細については、[依存関係の設定](https://kotlinlang.org/docs/gradle-configure-project.html)を参照してください。
 
-依存関係には 4 つのタイプがあります。
+依存関係には4つのタイプがあります。
 
-| **名前**         | **説明**                                                                     | 
-|------------------|-------------------------------------------------------------------------------------|
-| `api`            | 現在のモジュールの API で使用される依存関係。                                 |
-| `implementation` | モジュール内で使用されるが、モジュール外部には公開されない依存関係。                         |
-| `compileOnly`    | 現在のモジュールのコンパイルにのみ使用される依存関係。                       |
-| `runtimeOnly`    | 実行時に利用可能だが、どのモジュールのコンパイル時にも表示されない依存関係。 |
+| **名前**         | **説明**                                                                                 | 
+|------------------|------------------------------------------------------------------------------------------|
+| `api`            | 現在のモジュールの API で使用される依存関係。                                            |
+| `implementation` | モジュール内で使用されるが、モジュール外部には公開されない依存関係。                      |
+| `compileOnly`    | 現在のモジュールのコンパイルにのみ使用される依存関係。                                   |
+| `runtimeOnly`    | ランタイムで利用可能だが、どのモジュールのコンパイル中にも参照できない依存関係。         |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -1019,9 +1020,9 @@ kotlin {
 ### トップレベルでの依存関係の設定 {id="configure-dependencies-at-the-top-level"}
 <primary-label ref="Experimental"/>
 
-トップレベルの `dependencies {}` ブロックを使用して、共通の依存関係を設定できます。ここで宣言された依存関係は、`commonMain` または `commonTest` ソースセットに追加された場合と同様に動作します。
+トップレベルの `dependencies {}` ブロックを使用して、共通の依存関係を設定できます。ここで宣言された依存関係は、`commonMain` または `commonTest` ソースセットに追加されたかのように動作します。
 
-トップレベルの `dependencies {}` ブロックを使用するには、ブロックの前に `@OptIn(ExperimentalKotlinGradlePluginApi::class)` アノテーションを追加してオプトインしてください。
+トップレベルの `dependencies {}` ブロックを使用するには、ブロックの前に `@OptIn(ExperimentalKotlinGradlePluginApi::class)` アノテーションを追加してオプトインします。
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -1051,21 +1052,21 @@ kotlin {
 
 プラットフォーム固有の依存関係は、対応するターゲットの `sourceSets {}` ブロック内に追加してください。
 
-この機能に関するフィードバックは [YouTrack](https://youtrack.jetbrains.com/issue/KT-76446) で共有できます。
+この機能に関するフィードバックは、[YouTrack](https://youtrack.jetbrains.com/issue/KT-76446) で共有できます。
 
 ## 言語設定 {id="language-settings"}
 
-ソースセット内の `languageSettings {}` ブロックは、プロジェクトの解析とコンパイルの特定の側面を定義します。`languageSettings {}` ブロックは、特に共有ソースセットに適用される設定を構成する場合にのみ使用してください。それ以外のすべてのケースでは、拡張またはターゲットレベルで [コンパイラオプションを設定](#compiler-options) するために `compilerOptions {}` ブロックを使用してください。
+ソースセット内の `languageSettings {}` ブロックは、プロジェクトの解析とコンパイルの特定の側面を定義します。`languageSettings {}` ブロックは、共有ソースセットに特有の設定を行う場合にのみ使用してください。その他のすべてのケースでは、`compilerOptions {}` ブロックを使用して、エクステンションまたはターゲットレベルで[コンパイラオプションを設定](#compiler-options)します。
 
 以下の言語設定が利用可能です。
 
-| **名前**                | **説明**                                                                                                                                                                 | 
-|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `languageVersion`       | 指定されたバージョンの Kotlin とのソース互換性を提供します。                                                                                                             |
-| `apiVersion`            | 指定されたバージョンの Kotlin バンドルライブラリの宣言のみを使用できるようにします。                                                                                          |
-| `enableLanguageFeature` | 指定された言語機能を有効にします。利用可能な値は、現在実験的な、あるいはかつて実験的として導入された言語機能に対応しています。 |
-| `optIn`                 | 指定された [オプトインアノテーション](https://kotlinlang.org/docs/opt-in-requirements.html) の使用を許可します。                                                                           |
-| `progressiveMode`       | [プログレッシブモード](https://kotlinlang.org/docs/whatsnew13.html#progressive-mode) を有効にします。                                                                                   |
+| **名前**                | **説明**                                                                                                                                       | 
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `languageVersion`       | 指定されたバージョンの Kotlin とのソース互換性を提供します。                                                                                   |
+| `apiVersion`            | 指定されたバージョンの Kotlin バンドルライブラリからの宣言のみを使用できるようにします。                                                        |
+| `enableLanguageFeature` | 指定された言語機能を有効にします。利用可能な値は、現在実験段階にあるか、ある時点で実験的機能として導入された言語機能に対応しています。       |
+| `optIn`                 | 指定された[オプトインアノテーション](https://kotlinlang.org/docs/opt-in-requirements.html)を使用できるようにします。                          |
+| `progressiveMode`       | [プログレッシブモード（progressive mode）](https://kotlinlang.org/docs/whatsnew13.html#progressive-mode)を有効にします。                      |
 
 <Tabs group="build-script">
 <TabItem title="Kotlin" group-key="kotlin">
@@ -1074,8 +1075,8 @@ kotlin {
 kotlin {
     sourceSets.all {
         languageSettings.apply {
-            languageVersion = "%languageVersion%" // 指定可能な値: "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL)
-            apiVersion = "%apiVersion%" // 指定可能な値: "2.0", "2.1", "2.2", "2.3", "2.4", "2.5" (EXPERIMENTAL)
+            languageVersion = "%languageVersion%" // 指定可能な値: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
+            apiVersion = "%apiVersion%" // 指定可能な値: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
             enableLanguageFeature("InlineClasses") // 言語機能名
             optIn("kotlin.ExperimentalUnsignedTypes") // アノテーションの完全修飾名
             progressiveMode = true // デフォルトは false
@@ -1091,8 +1092,8 @@ kotlin {
 kotlin {
     sourceSets.all {
         languageSettings {
-            languageVersion = '%languageVersion%' // 指定可能な値: '2.0', '2.1', '2.2', '2.3', '2.4', '2.5' (EXPERIMENTAL)
-            apiVersion = '%apiVersion%' // 指定可能な値: '2.0', '2.1', '2.2', '2.3', '2.4', '2.5' (EXPERIMENTAL)
+            languageVersion = '%languageVersion%' // 指定可能な値: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
+            apiVersion = '%apiVersion%' // 指定可能な値: '2.2', '2.3', '2.4', '2.5', '2.6' (EXPERIMENTAL)
             enableLanguageFeature('InlineClasses') // 言語機能名
             optIn('kotlin.ExperimentalUnsignedTypes') // アノテーションの完全修飾名
             progressiveMode = true // デフォルトは false

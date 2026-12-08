@@ -1,18 +1,19 @@
 # 自定义节点实现
 
-本页提供了关于如何在 Koog 框架中实现自定义节点的详细说明。通过创建执行特定操作的可重用组件，自定义节点可让您扩展代理工作流的功能。
+本页面提供了关于如何在 Koog 框架中实现自定义节点的详细说明。
+自定义节点允许你通过创建执行特定操作的可复用组件，来扩展 Agent 工作流的功能。
 
-要了解更多关于什么是图节点、它们的用法以及现有默认节点的信息，请参阅[图节点](nodes-and-components.md)。
+要详细了解什么是图节点、它们的用法以及现有的默认节点，请参阅[图节点](nodes-and-components.md)。
 
-## 节点架构概览 {id="node-architecture-overview"}
+## 节点架构概述 {id="node-architecture-overview"}
 
-在深入了解实现细节之前，了解 Koog 框架中节点的架构非常重要。节点是代理工作流的基础构建块，其中每个节点代表工作流中的特定操作或转换。您可以使用边连接节点，边定义了节点之间的执行流。
+在深入实现细节之前，了解 Koog 框架中的节点架构至关重要。节点是 Agent 工作流的基本构建块，每个节点代表工作流中的特定操作或转换。你可以使用边来连接节点，边定义了节点之间的执行流。
 
-每个节点都有一个 `execute` 方法，该方法接收一个输入并产生一个输出，然后该输出会被传递给工作流中的下一个节点。
+每个节点都有一个 `execute` 方法，该方法接收输入并生成输出，然后将输出传递给工作流中的下一个节点。
 
-## 实现一个自定义节点 {id="implementing-a-custom-node"}
+## 实现自定义节点 {id="implementing-a-custom-node"}
 
-自定义节点的实现范围很广，从在输入数据上执行基本逻辑并返回输出的简单实现，到接受形参并在运行之间保持状态的复杂节点实现。
+自定义节点的实现方式多种多样，从对输入数据执行基本逻辑并返回输出的简单实现，到接收形参并在多次运行之间保持状态的更复杂节点实现不等。
 
 ### 基本节点实现 {id="basic-node-implementation"}
 
@@ -65,9 +66,9 @@
     ```
     <!--- KNIT exampleCustomNodesJava01.java -->
 
-上述代码代表了一个具有预定义 `Input` 和 `Output` 类型的自定义节点 `myNode`，带有可选的名称字符串实参 (`node_name`)。在 Kotlin 中，您可以使用 `node` DSL 函数。在 Java 中，您可以使用 `AIAgentNode.builder()` 模式。
+上面的代码表示一个具有预定义 `Input` 和 `Output` 类型的自定义节点 `myNode`，带有可选的名称字符串形参（`node_name`）。在 Kotlin 中，你使用 `node` DSL 函数。在 Java 中，你使用 `AIAgentNode.builder()` 模式。
 
-在实际示例中，这是一个获取字符串输入并返回输入长度的简单节点：
+在实际示例中，这是一个接收字符串输入并返回输入长度的简单节点：
 
 === "Kotlin"
 
@@ -110,7 +111,7 @@
     ```
     <!--- KNIT exampleCustomNodesJava02.java -->
 
-另一种创建自定义节点的方法是将其提取到可重用函数中。在 Kotlin 中，您可以在 `AIAgentSubgraphBuilderBase` 上定义一个调用 `node` 函数的扩展函数。在 Java 中，您可以将节点构建器调用提取到帮助程序方法中。
+创建自定义节点的另一种方法是将其提取为可复用函数。在 Kotlin 中，你在 `AIAgentSubgraphBuilderBase` 上定义一个调用 `node` 函数的扩展函数。在 Java 中，你将节点构建器调用提取到帮助程序方法中。
 
 === "Kotlin"
 
@@ -161,11 +162,11 @@
     ```
     <!--- KNIT exampleCustomNodesJava03.java -->
 
-这会创建一个执行某些自定义逻辑但在不修改的情况下将输入作为输出返回的透传节点。
+这将创建一个透传节点，该节点执行某些自定义逻辑，但未经修改地将输入作为输出返回。
 
 ### 带有额外实参的节点 {id="nodes-with-additional-arguments"}
 
-您可以创建接受实参以自定义其行为的节点：
+你可以创建接收实参来自定义其行为的节点：
 
 === "Kotlin"
 
@@ -187,7 +188,7 @@
         arg1: String,
         arg2: Int
     ): AIAgentNodeDelegate<Input, Output> = node(name) { input ->
-        // 在您的自定义逻辑中使用 arg1 和 arg2
+        // 在自定义逻辑中使用 arg1 和 arg2
         input // 将输入作为输出返回
     }
 
@@ -214,7 +215,7 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            // 在您的自定义逻辑中使用 arg1 和 arg2
+            // 在自定义逻辑中使用 arg1 和 arg2
             return input; // 将输入作为输出返回
         })
         .build();
@@ -223,7 +224,7 @@
 
 ### 参数化节点 {id="parameterized-nodes"}
 
-您可以定义带有泛型输入和输出类型形参的节点。在 Kotlin 中，您可以使用带有 `reified` 类型形参的 `inline` 函数。在 Java 中，您在构建节点时需显式指定类型。
+你可以定义具有泛型输入和输出类型形参的节点。在 Kotlin 中，你使用带有 `reified` 类型形参的 `inline` 函数。在 Java 中，你在构建节点时显式指定类型。
 
 === "Kotlin"
 
@@ -237,7 +238,7 @@
     inline fun <reified T> AIAgentSubgraphBuilderBase<*, *>.myParameterizedNode(
         name: String? = null,
     ): AIAgentNodeDelegate<T, T> = node(name) { input ->
-        // 执行一些额外的操作
+        // 执行一些额外操作
         // 将输入作为输出返回
         input
     }
@@ -260,12 +261,12 @@
     }
     -->
     ```java
-    // 在 Java 中，构建节点时需显式指定类型
+    // 在 Java 中，构建节点时显式指定类型
     var myCustomNode = AIAgentNode.builder("node_name")
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            // 执行一些额外的操作
+            // 执行一些额外操作
             // 将输入作为输出返回
             return input;
         })
@@ -275,7 +276,7 @@
 
 ### 有状态节点 {id="stateful-nodes"}
 
-如果您的节点需要在多次运行之间保持状态，可以使用闭包变量。在 Kotlin 中，您在封闭函数中声明一个变量。在 Java 中，由于 lambda 捕获必须是事实上的 final，因此您可以使用 `AtomicInteger` 等线程安全包装器。
+如果你的节点需要在多次运行之间保持状态，可以使用闭包变量。在 Kotlin 中，你在外层函数中声明一个变量。在 Java 中，由于 lambda 捕获的变量必须是 effectively final，因此可以使用像 `AtomicInteger` 这样的线程安全包装器。
 
 === "Kotlin"
 
@@ -283,8 +284,8 @@
     import ai.koog.agents.core.dsl.builder.AIAgentNodeDelegate
     import ai.koog.agents.core.dsl.builder.AIAgentSubgraphBuilderBase
     import ai.koog.agents.core.dsl.builder.node
-    typealias Input = Unit
-    typealias Output = Unit
+    typealias Input = String
+    typealias Output = String
     -->
     ```kotlin
     fun AIAgentSubgraphBuilderBase<*, *>.myStatefulNode(
@@ -294,7 +295,7 @@
 
         return node(name) { input ->
             counter++
-            println("节点已执行 $counter 次")
+            println("Node executed $counter times")
             input
         }
     }
@@ -314,7 +315,7 @@
     }
     -->
     ```java
-    // 在 Java 中使用 AtomicInteger（或类似物），因为 lambda 捕获必须是事实上的 final
+    // 在 Java 中，使用 AtomicInteger（或类似物），因为 lambda 捕获必须是 effectively final
     AtomicInteger counter = new AtomicInteger(0);
 
     var myStatefulNode = AIAgentNode.builder("node_name")
@@ -322,16 +323,16 @@
         .withOutput(String.class)
         .withAction((input, ctx) -> {
             int count = counter.incrementAndGet();
-            System.out.println("节点已执行 " + count + " 次");
+            System.out.println("Node executed " + count + " times");
             return input;
         })
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava06.java -->
 
-## 节点输入和输出类型 {id="node-input-and-output-types"}
+## 节点输入与输出类型 {id="node-input-and-output-types"}
 
-节点可以具有不同的输入和输出类型。在 Kotlin 和 Java 中，这些类型都被指定为泛型类型形参：
+节点可以具有不同的输入和输出类型。在 Kotlin 和 Java 中，它们都被指定为泛型类型形参：
 
 === "Kotlin"
 
@@ -375,23 +376,23 @@
     <!--- KNIT exampleCustomNodesJava07.java -->
 
 !!! note
-    输入和输出类型决定了节点如何连接到工作流中的其他节点。仅当源节点的输出类型与目标节点的输入类型兼容时，才能连接节点。
+    输入和输出类型决定了节点如何连接到工作流中的其他节点。仅当源节点的输出类型与目标节点的输入类型兼容时，节点才能被连接。
 
-## 最佳做法 {id="best-practices"}
+## 最佳实践 {id="best-practices"}
 
-实现自定义节点时，请遵循以下最佳做法：
+实现自定义节点时，请遵循以下最佳实践：
 
-1. **保持节点功能单一**：每个节点应执行单一且明确定义的操作。
+1. **保持节点专一**：每个节点应执行单一且明确的操作。
 2. **使用描述性名称**：节点名称应清楚地表明其用途。
-3. **记录形参文档**：为所有形参提供清晰的文档说明。
-4. **优雅地处理错误**：实现适当的错误处理以防止工作流失败。
-5. **使节点可重用**：设计可在不同工作流中重用的节点。
-6. **使用类型形参**：在适当时使用泛型类型形参以使节点更加灵活。
+3. **记录形参文档**：为所有形参提供清晰的文档。
+4. **妥善处理错误**：实现适当的错误处理以防止工作流失败。
+5. **使节点可复用**：设计节点以便在不同的工作流中复用。
+6. **使用类型形参**：在适当时使用泛型类型形参，使节点更具灵活性。
 7. **提供默认值**：尽可能为形参提供合理的默认值。
 
-## 常用模式 {id="common-patterns"}
+## 常见模式 {id="common-patterns"}
 
-以下部分提供了一些实现自定义节点的常用模式。
+以下各节提供了实现自定义节点的一些常见模式。
 
 ### 透传节点 {id="pass-through-nodes"}
 
@@ -409,7 +410,7 @@
     -->
     ```kotlin
     val loggingNode by node<String, String>("node_name") { input ->
-        println("正在处理输入：$input")
+        println("Processing input: $input")
         input // 将输入作为输出返回
     }
     ```
@@ -431,7 +432,7 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            System.out.println("正在处理输入：" + input);
+            System.out.println("Processing input: " + input);
             return input; // 将输入作为输出返回
         })
         .build();
@@ -440,7 +441,7 @@
 
 ### 转换节点 {id="transformation-nodes"}
 
-转换输入数据并产生修改后的输出的节点。
+转换输入数据并生成修改后输出的节点。
 
 === "Kotlin"
 
@@ -454,7 +455,7 @@
     -->
     ```kotlin
     val upperCaseNode by node<String, String>("node_name") { input ->
-        println("正在处理输入：$input")
+        println("Processing input: $input")
         input.uppercase() // 将输入转换为大写
     }
     ```
@@ -476,7 +477,7 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            System.out.println("正在处理输入：" + input);
+            System.out.println("Processing input: " + input);
             return input.toUpperCase(); // 将输入转换为大写
         })
         .build();
@@ -485,7 +486,7 @@
 
 ### LLM 交互节点 {id="llm-interaction-nodes"}
 
-与 LLM 进行交互的节点。在 Kotlin 中，您对 LLM 会话进行精细控制。在 Java 中，您通常使用预构建的工厂方法（如 `AIAgentNode.llmRequest()`），这些方法会自动处理提示词构建。
+与 LLM 进行交互的节点。在 Kotlin 中，你可以对 LLM 会话进行细粒度控制。在 Java 中，你通常使用预构建的工厂方法（如 `AIAgentNode.llmRequest()`），这些方法会自动处理提示词构建。
 
 === "Kotlin"
 
@@ -502,12 +503,11 @@
     val summarizeTextNode by node<String, String>("node_name") { input ->
         llm.writeSession {
             appendPrompt {
-                user("请总结以下文本：$input")
+                user("Please summarize the following text: $input")
             }
 
             val response = requestLLMWithoutTools()
-            response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+            response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         }
     }
     ```
@@ -528,10 +528,9 @@
     }
     -->
     ```java
-    // 在 Java 中，LLM 交互是使用预构建的工厂节点处理的。
-    // AIAgentNode.llmRequest() 会创建一个节点，该节点将输入字符串作为用户消息
-    // 发送到 LLM 并返回响应。在图中执行该节点时，提示词文本将作为
-    // 该节点的输入提供。
+    // 在 Java 中，LLM 交互通过预构建的工厂节点进行处理。
+    // AIAgentNode.llmRequest() 创建一个将输入字符串作为用户消息发送给 LLM 并返回响应的节点。
+    // 在图中执行该节点时，提示词文本作为节点的输入提供。
     var summarizeTextNode = AIAgentNode.llmRequest("node_name");
 
     // 要从 LLM 响应中提取文本内容，请链接一个单独的节点：
@@ -547,11 +546,11 @@
     <!--- KNIT exampleCustomNodesJava10.java -->
 
 !!! note
-    上面的 Kotlin 示例展示了对 LLM 会话的精细控制（自定义提示词构建、显式调用 `requestLLMWithoutTools`）。Java API 提供了更高级别的工厂方法（如 `AIAgentNode.llmRequest()`），这些方法会自动处理提示词构建 —— 输入字符串会直接成为用户消息。对于高级提示词自定义，请组合多个节点或使用自定义子图。
+    上面的 Kotlin 示例展示了对 LLM 会话的细粒度控制（自定义提示词构建、显式调用 `requestLLMWithoutTools`）。Java API 提供了更高级别的工厂方法（如 `AIAgentNode.llmRequest()`），可以自动处理提示词构建，其中输入字符串会变为用户消息。对于高级提示词自定义，请组合多个节点或使用自定义子图。
 
 ### 工具运行节点 {id="tool-run-node"}
 
-执行工具的自定义节点。在 Kotlin 中，您可以手动构造工具调用并执行它们。在 Java 中，您通常使用将工具编排委托给 LLM 的子图。
+执行工具的自定义节点。在 Kotlin 中，你可以手动构建工具调用并执行它们。在 Java 中，你通常使用将工具编排委托给 LLM 的子图。
 
 === "Kotlin"
 
@@ -575,7 +574,7 @@
         val toolCall = MessagePart.Tool.Call(
             id = UUID.randomUUID().toString(),
             tool = toolName,
-            args = Json.encodeToString(ToolArgs(arg1 = input, arg2 = 42)) // 使用输入作为工具实参
+            args = Json.encodeToString(ToolArgs(arg1 = input, arg2 = 42)) // 将输入作为工具实参
         )
 
         val result = environment.executeTool(toolCall)
@@ -596,15 +595,15 @@
     }
     -->
     ```java
-    // 在 Java 中，通过 Java 构建器 API 无法实现直接执行工具（如 Kotlin 示例所示）。
-    // 相反，应使用一个将工具调用委托给 LLM 的子图，由 LLM 决定何时以及如何调用工具：
+    // 在 Java 中，直接工具执行（如 Kotlin 示例中所示）无法通过 Java 构建器 API 实现。
+    // 相反，应使用将工具调用委托给 LLM 的子图，由 LLM 决定何时以及如何调用工具：
     var toolSubgraph = AIAgentSubgraph.builder("tool-subgraph")
         .withInput(String.class)
         .withOutput(String.class)
-        .withTask(input -> "使用 my_tool，输入为：" + input)
+        .withTask(input -> "Use my_tool with input: " + input)
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava11.java -->
 
 !!! note
-    Kotlin 示例通过手动构造 `MessagePart.Tool.Call` 并调用 `environment.executeTool()` 演示了低级工具执行。Java API 鼓励使用带有 `withTask()` 的子图这种更高级的方法，由 LLM 自动编排工具调用。若要限制可用的工具，请在 `.withInput()` 之前链接 `.limitedTools(List.of(myTool))`。
+    Kotlin 示例演示了通过手动构建 `MessagePart.Tool.Call` 并调用 `environment.executeTool()` 来进行低级别工具执行。Java API 提倡使用带有 `withTask()` 的子图的高级别方法，其中 LLM 会自动编排工具调用。若要限制哪些工具可用，请在 `.withInput()` 之前链式调用 `.limitedTools(List.of(myTool))`。

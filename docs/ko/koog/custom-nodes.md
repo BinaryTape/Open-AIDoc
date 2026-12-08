@@ -1,23 +1,23 @@
 # 커스텀 노드 구현
 
-이 페이지에서는 Koog 프레임워크에서 자신만의 커스텀 노드(custom nodes)를 구현하는 방법에 대한 자세한 지침을 제공합니다. 
-커스텀 노드를 사용하면 특정 작업을 수행하는 재사용 가능한 구성 요소를 생성하여 에이전트 워크플로의 기능을 확장할 수 있습니다.
+이 페이지에서는 Koog 프레임워크에서 자신만의 커스텀 노드를 구현하는 방법에 대한 자세한 지침을 제공합니다. 
+커스텀 노드를 사용하면 특정 작업을 수행하는 재사용 가능한 컴포넌트를 만들어 에이전트 워크플로의 기능을 확장할 수 있습니다.
 
-그래프 노드가 무엇인지, 그 사용법 및 기존 기본 노드에 대해 자세히 알아보려면 [그래프 노드](nodes-and-components.md)를 참조하세요.
+그래프 노드가 무엇인지, 사용법 및 기존 기본 노드에 대해 자세히 알아보려면 [그래프 노드](nodes-and-components.md)를 참조하세요.
 
 ## 노드 아키텍처 개요 {id="node-architecture-overview"}
 
-구현 세부 사항을 살펴보기 전에 Koog 프레임워크의 노드 아키텍처를 이해하는 것이 중요합니다. 노드는 에이전트 워크플로의 기본 빌딩 블록이며, 각 노드는 워크플로 내의 특정 작업 또는 변환을 나타냅니다. 노드 간의 실행 흐름을 정의하는 에지(edge)를 사용하여 노드들을 연결합니다.
+구현 세부 정보를 살펴보기에 앞서 Koog 프레임워크의 노드 아키텍처를 이해하는 것이 중요합니다. 노드는 에이전트 워크플로의 기본 구성 요소(building block)이며, 각 노드는 워크플로 내에서 특정 작업이나 변환을 나타냅니다. 노드 간의 실행 흐름을 정의하는 엣지(edge)를 사용하여 노드를 연결합니다.
 
-각 노드는 입력을 받아 출력을 생성하는 `execute` 메서드를 가지며, 생성된 출력은 워크플로의 다음 노드로 전달됩니다.
+각 노드에는 입력을 받아 출력을 생성하는 `execute` 메서드가 있으며, 생성된 출력은 워크플로의 다음 노드로 전달됩니다.
 
 ## 커스텀 노드 구현하기 {id="implementing-a-custom-node"}
 
-커스텀 노드 구현은 입력 데이터에 대해 기본적인 로직을 수행하고 출력을 반환하는 단순한 구현부터, 파라미터를 허용하고 실행 간에 상태를 유지하는 더 복잡한 노드 구현까지 다양합니다.
+커스텀 노드 구현은 입력 데이터에 대해 기본적인 로직을 수행하고 출력을 반환하는 간단한 구현부터, 파라미터를 허용하고 실행 간에 상태를 유지하는 보다 복잡한 노드 구현에 이르기까지 다양합니다.
 
 ### 기본 노드 구현 {id="basic-node-implementation"}
 
-그래프에서 커스텀 노드를 구현하고 자신만의 커스텀 로직을 정의하는 가장 간단한 방법은 다음 패턴을 사용하는 것입니다.
+그래프에서 커스텀 노드를 구현하고 자신만의 커스텀 로직을 정의하는 가장 간단한 방법은 다음과 같은 패턴을 사용하는 것입니다.
 
 === "Kotlin"
 
@@ -66,9 +66,9 @@
     ```
     <!--- KNIT exampleCustomNodesJava01.java -->
 
-위 코드는 미리 정의된 `Input` 및 `Output` 타입을 가진 커스텀 노드 `myNode`를 나타내며, 선택적으로 이름 문자열 파라미터(`node_name`)를 가집니다. Kotlin에서는 `node` DSL 함수를 사용합니다. Java에서는 `AIAgentNode.builder()` 패턴을 사용합니다.
+위 코드는 사전 정의된 `Input` 및 `Output` 타입과 선택적 이름 문자열 매개변수(`node_name`)가 포함된 커스텀 노드 `myNode`를 나타냅니다. Kotlin에서는 `node` DSL 함수를 사용합니다. Java에서는 `AIAgentNode.builder()` 패턴을 사용합니다.
 
-실제 예시로, 문자열 입력을 받아 문자열의 길이를 반환하는 간단한 노드는 다음과 같습니다.
+실제 예시로, 문자열 입력을 받아 입력값의 길이를 반환하는 간단한 노드는 다음과 같습니다.
 
 === "Kotlin"
 
@@ -111,7 +111,7 @@
     ```
     <!--- KNIT exampleCustomNodesJava02.java -->
 
-커스텀 노드를 만드는 또 다른 방법은 이를 재사용 가능한 함수로 추출하는 것입니다. Kotlin에서는 `node` 함수를 호출하는 `AIAgentSubgraphBuilderBase`의 확장 함수를 정의합니다. Java에서는 노드 빌더 호출을 헬퍼 메서드(helper method)로 추출합니다.
+커스텀 노드를 만드는 또 다른 방법은 재사용 가능한 함수로 추출하는 것입니다. Kotlin에서는 `node` 함수를 호출하는 `AIAgentSubgraphBuilderBase`의 확장 함수를 정의합니다. Java에서는 노드 빌더 호출을 헬퍼 메서드로 추출합니다.
 
 === "Kotlin"
 
@@ -132,7 +132,7 @@
         name: String? = null
     ): AIAgentNodeDelegate<Input, Output> = node(name) { input ->
         // 커스텀 로직
-        input // 입력을 출력으로 반환 (패스스루)
+        input // 입력을 출력으로 그대로 반환 (pass-through)
     }
 
     val myCustomNode by myCustomNode("node_name")
@@ -156,17 +156,17 @@
         .withOutput(String.class)
         .withAction((input, ctx) -> {
             // 커스텀 로직
-            return input; // 입력을 출력으로 반환 (패스스루)
+            return input; // 입력을 출력으로 그대로 반환 (pass-through)
         })
         .build();
     ```
     <!--- KNIT exampleCustomNodesJava03.java -->
 
-이 방식은 커스텀 로직을 수행하지만 수정 없이 입력을 출력으로 반환하는 패스스루(pass-through) 노드를 생성합니다.
+이렇게 하면 일부 커스텀 로직을 수행하지만 수정 없이 입력을 출력으로 반환하는 패스스루(pass-through) 노드가 생성됩니다.
 
-### 추가 인자가 있는 노드 {id="nodes-with-additional-arguments"}
+### 추가 인수를 받는 노드 {id="nodes-with-additional-arguments"}
 
-동작을 커스터마이징하기 위해 인자(arguments)를 받는 노드를 생성할 수 있습니다.
+동작을 커스터마이즈하기 위해 인수를 받는 노드를 생성할 수 있습니다.
 
 === "Kotlin"
 
@@ -188,7 +188,7 @@
         arg1: String,
         arg2: Int
     ): AIAgentNodeDelegate<Input, Output> = node(name) { input ->
-        // 커스텀 로직에서 arg1과 arg2를 사용
+        // 커스텀 로직에서 arg1 및 arg2 사용
         input // 입력을 출력으로 반환
     }
 
@@ -215,7 +215,7 @@
         .withInput(String.class)
         .withOutput(String.class)
         .withAction((input, ctx) -> {
-            // 커스텀 로직에서 arg1과 arg2를 사용
+            // 커스텀 로직에서 arg1 및 arg2 사용
             return input; // 입력을 출력으로 반환
         })
         .build();
@@ -224,7 +224,7 @@
 
 ### 파라미터화된 노드 {id="parameterized-nodes"}
 
-제네릭 입력 및 출력 타입 파라미터를 가진 노드를 정의할 수 있습니다. Kotlin에서는 `reified` 타입 파라미터를 가진 `inline` 함수를 사용합니다. Java에서는 노드를 빌드할 때 타입을 명시적으로 지정합니다.
+제네릭 입력 및 출력 타입 파라미터를 갖는 노드를 정의할 수 있습니다. Kotlin에서는 `reified` 타입 파라미터와 함께 `inline` 함수를 사용합니다. Java에서는 노드를 빌드할 때 타입을 명시적으로 지정합니다.
 
 === "Kotlin"
 
@@ -261,7 +261,7 @@
     }
     -->
     ```java
-    // Java에서는 노드를 빌드할 때 타입을 명시적으로 지정합니다.
+    // Java에서는 노드를 빌드할 때 타입을 명시적으로 지정합니다
     var myCustomNode = AIAgentNode.builder("node_name")
         .withInput(String.class)
         .withOutput(String.class)
@@ -276,7 +276,7 @@
 
 ### 상태 유지 노드 {id="stateful-nodes"}
 
-노드가 실행 간에 상태를 유지해야 하는 경우, 클로저 변수(closure variables)를 사용할 수 있습니다. Kotlin에서는 감싸는 함수(enclosing function)에 변수를 선언합니다. Java에서는 람다 캡처 대상이 사실상 final(effectively final)이어야 하므로 `AtomicInteger`와 같은 스레드 안전한 래퍼를 사용합니다.
+노드가 실행 간에 상태를 유지해야 하는 경우 클로저 변수를 사용할 수 있습니다. Kotlin에서는 감싸는 함수(enclosing function) 내에 변수를 선언합니다. Java에서는 람다 캡처 대상이 실질적으로 final(effectively final)이어야 하므로 `AtomicInteger`와 같은 스레드 안전 래퍼를 사용합니다.
 
 === "Kotlin"
 
@@ -284,8 +284,8 @@
     import ai.koog.agents.core.dsl.builder.AIAgentNodeDelegate
     import ai.koog.agents.core.dsl.builder.AIAgentSubgraphBuilderBase
     import ai.koog.agents.core.dsl.builder.node
-    typealias Input = Unit
-    typealias Output = Unit
+    typealias Input = String
+    typealias Output = String
     -->
     ```kotlin
     fun AIAgentSubgraphBuilderBase<*, *>.myStatefulNode(
@@ -315,7 +315,7 @@
     }
     -->
     ```java
-    // Java에서는 람다 캡처 대상이 사실상 final이어야 하므로 AtomicInteger(또는 유사한 클래스)를 사용합니다.
+    // Java에서는 람다 캡처 대상이 실질적으로 final(effectively final)이어야 하므로 AtomicInteger(또는 유사한 클래스)를 사용합니다
     AtomicInteger counter = new AtomicInteger(0);
 
     var myStatefulNode = AIAgentNode.builder("node_name")
@@ -332,7 +332,7 @@
 
 ## 노드 입력 및 출력 타입 {id="node-input-and-output-types"}
 
-노드는 서로 다른 입력 및 출력 타입을 가질 수 있습니다. Kotlin과 Java 모두에서 이는 제네릭 타입 파라미터로 지정됩니다.
+노드는 서로 다른 입력 및 출력 타입을 가질 수 있습니다. Kotlin과 Java 모두에서 이들은 제네릭 타입 파라미터로 지정됩니다.
 
 === "Kotlin"
 
@@ -376,27 +376,27 @@
     <!--- KNIT exampleCustomNodesJava07.java -->
 
 !!! note
-    입력 및 출력 타입은 워크플로에서 노드가 다른 노드와 연결되는 방식을 결정합니다. 소스 노드의 출력 타입이 대상 노드의 입력 타입과 호환되는 경우에만 노드를 연결할 수 있습니다.
+    입력 및 출력 타입은 노드가 워크플로의 다른 노드와 연결되는 방식을 결정합니다. 노드는 소스 노드의 출력 타입이 대상 노드의 입력 타입과 호환되는 경우에만 연결할 수 있습니다.
 
-## 권장 사항 {id="best-practices"}
+## 모범 사례 {id="best-practices"}
 
-커스텀 노드를 구현할 때는 다음 권장 사항을 따르세요.
+커스텀 노드를 구현할 때 다음 모범 사례를 따르세요.
 
-1. **노드의 집중성 유지**: 각 노드는 단일하고 잘 정의된 작업을 수행해야 합니다.
-2. **서술적인 이름 사용**: 노드 이름은 그 목적을 명확하게 나타내야 합니다.
-3. **파라미터 문서화**: 모든 파라미터에 대해 명확한 설명을 제공하세요.
-4. **적절한 에러 처리**: 워크플로 실패를 방지하기 위해 적절한 에러 처리를 구현하세요.
-5. **노드 재사용성 고려**: 노드를 서로 다른 워크플로에서 재사용할 수 있도록 설계하세요.
-6. **타입 파라미터 활용**: 노드를 더 유연하게 만들기 위해 적절한 경우 제네릭 타입 파라미터를 사용하세요.
-7. **기본값 제공**: 가능한 경우 파라미터에 대해 합리적인 기본값을 제공하세요.
+1. **노드의 역할 집중 유지**: 각 노드는 단일의 명확하게 정의된 작업을 수행해야 합니다.
+2. **설명적인 이름 사용**: 노드 이름은 목적을 명확하게 나타내야 합니다.
+3. **파라미터 문서화**: 모든 파라미터에 대해 명확한 문서를 제공하세요.
+4. **우아한 에러 처리**: 워크플로 실패를 방지하기 위해 적절한 에러 처리를 구현하세요.
+5. **재사용 가능한 노드 제작**: 여러 워크플로에서 재사용할 수 있도록 노드를 설계하세요.
+6. **타입 파라미터 활용**: 노드의 유연성을 높이기 위해 적절한 경우 제네릭 타입 파라미터를 사용하세요.
+7. **기본값 제공**: 가능한 경우 파라미터에 합리적인 기본값을 제공하세요.
 
 ## 일반적인 패턴 {id="common-patterns"}
 
 다음 섹션에서는 커스텀 노드를 구현하기 위한 몇 가지 일반적인 패턴을 제공합니다.
 
-### 패스스루 노드 (Pass-through nodes) {id="pass-through-nodes"}
+### 패스스루 노드 {id="pass-through-nodes"}
 
-작업을 수행하지만 입력을 그대로 출력으로 반환하는 노드입니다.
+작업을 수행하지만 입력을 출력으로 그대로 반환하는 노드입니다.
 
 === "Kotlin"
 
@@ -439,7 +439,7 @@
     ```
     <!--- KNIT exampleCustomNodesJava08.java -->
 
-### 변환 노드 (Transformation nodes) {id="transformation-nodes"}
+### 변환 노드 {id="transformation-nodes"}
 
 입력 데이터를 변환하여 수정된 출력을 생성하는 노드입니다.
 
@@ -484,9 +484,9 @@
     ```
     <!--- KNIT exampleCustomNodesJava09.java -->
 
-### LLM 상호작용 노드 (LLM interaction nodes) {id="llm-interaction-nodes"}
+### LLM 상호작용 노드 {id="llm-interaction-nodes"}
 
-LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 미세한 제어가 가능합니다. Java에서는 일반적으로 프롬프트 구성을 자동으로 처리하는 `AIAgentNode.llmRequest()`와 같은 미리 빌드된 팩토리 메서드를 사용합니다.
+LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션을 세밀하게 제어할 수 있습니다. Java에서는 일반적으로 프롬프트 구성을 자동으로 처리하는 `AIAgentNode.llmRequest()`와 같은 사전 빌드된 팩토리 메서드를 사용합니다.
 
 === "Kotlin"
 
@@ -507,8 +507,7 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
             }
 
             val response = requestLLMWithoutTools()
-            response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+            response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         }
     }
     ```
@@ -529,13 +528,13 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
     }
     -->
     ```java
-    // Java에서 LLM 상호작용은 미리 빌드된 팩토리 노드를 사용하여 처리됩니다.
-    // AIAgentNode.llmRequest()는 입력 문자열을 LLM에 사용자 메시지로 보내고
-    // 그 응답을 반환하는 노드를 생성합니다. 프롬프트 텍스트는 노드가 그래프에서
+    // Java에서는 사전 빌드된 팩토리 노드를 사용하여 LLM 상호작용을 처리합니다.
+    // AIAgentNode.llmRequest()는 입력 문자열을 사용자 메시지로 LLM에 전송하고
+    // 응답을 반환하는 노드를 생성합니다. 프롬프트 텍스트는 노드가 그래프에서
     // 실행될 때 노드의 입력으로 제공됩니다.
     var summarizeTextNode = AIAgentNode.llmRequest("node_name");
 
-    // LLM 응답에서 텍스트 콘텐츠를 추출하려면 별도의 노드를 체이닝합니다.
+    // LLM 응답에서 텍스트 콘텐츠를 추출하려면 별도의 노드를 체이닝합니다:
     var extractContent = AIAgentNode.builder("extract-content")
         .withInput(Message.Assistant.class)
         .withOutput(String.class)
@@ -548,11 +547,11 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
     <!--- KNIT exampleCustomNodesJava10.java -->
 
 !!! note
-    위 Kotlin 예제는 LLM 세션에 대한 미세한 제어(커스텀 프롬프트 구성, 명시적 `requestLLMWithoutTools` 호출)를 보여줍니다. Java API는 프롬프트 구성을 자동으로 처리하는 `AIAgentNode.llmRequest()`와 같은 고수준 팩토리 메서드를 제공하며, 여기서는 입력 문자열이 사용자 메시지가 됩니다. 고급 프롬프트 커스터마이징이 필요한 경우 여러 노드를 구성하거나 커스텀 서브그래프를 사용하세요.
+    위의 Kotlin 예제는 LLM 세션에 대한 세밀한 제어(커스텀 프롬프트 구성, 명시적인 `requestLLMWithoutTools` 호출)를 보여줍니다. Java API는 입력 문자열이 사용자 메시지가 되는 등 프롬프트 생성을 자동으로 처리하는 `AIAgentNode.llmRequest()`와 같은 상위 수준의 팩토리 메서드를 제공합니다. 고급 프롬프트 커스터마이징의 경우 여러 노드를 구성하거나 커스텀 서브그래프를 사용하세요.
 
-### 도구 실행 노드 (Tool run node) {id="tool-run-node"}
+### 도구 실행 노드 {id="tool-run-node"}
 
-도구를 실행하는 커스텀 노드입니다. Kotlin에서는 도구 호출을 수동으로 구성하고 실행할 수 있습니다. Java에서는 일반적으로 도구 조율을 LLM에 위임하는 서브그래프를 사용합니다.
+도구(tool)를 실행하는 커스텀 노드입니다. Kotlin에서는 도구 호출을 수동으로 구성하고 실행할 수 있습니다. Java에서는 일반적으로 도구 오케스트레이션을 LLM에 위임하는 서브그래프를 사용합니다.
 
 === "Kotlin"
 
@@ -576,7 +575,7 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
         val toolCall = MessagePart.Tool.Call(
             id = UUID.randomUUID().toString(),
             tool = toolName,
-            args = Json.encodeToString(ToolArgs(arg1 = input, arg2 = 42)) // 입력을 도구 인자로 사용
+            args = Json.encodeToString(ToolArgs(arg1 = input, arg2 = 42)) // 입력을 도구 인수로 사용
         )
 
         val result = environment.executeTool(toolCall)
@@ -597,9 +596,9 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
     }
     -->
     ```java
-    // Java 빌더 API를 통해서는 Kotlin 예제에서 보여주는 직접적인 도구 실행이 지원되지 않습니다.
-    // 대신, 도구 호출을 LLM에 위임하는 서브그래프를 사용하세요.
-    // LLM이 도구를 언제 어떻게 호출할지 결정하게 됩니다.
+    // Java에서는 (Kotlin 예제에서 보여준 것과 같은) 직접적인 도구 실행이
+    // Java 빌더 API를 통해서는 제공되지 않습니다. 대신 도구를 호출할 시점과 방법을
+    // 결정하는 LLM에 도구 호출을 위임하는 서브그래프를 사용합니다:
     var toolSubgraph = AIAgentSubgraph.builder("tool-subgraph")
         .withInput(String.class)
         .withOutput(String.class)
@@ -609,4 +608,4 @@ LLM과 상호작용하는 노드입니다. Kotlin에서는 LLM 세션에 대해 
     <!--- KNIT exampleCustomNodesJava11.java -->
 
 !!! note
-    Kotlin 예제는 `MessagePart.Tool.Call`을 수동으로 생성하고 `environment.executeTool()`을 호출하여 저수준 도구 실행을 수행하는 방식을 보여줍니다. Java API는 LLM이 도구 호출을 자동으로 조율하는 `withTask()`와 함께 서브그래프를 사용하는 고수준 접근 방식을 권장합니다. 사용 가능한 도구를 제한하려면 `.withInput()` 전에 `.limitedTools(List.of(myTool))`를 체이닝하세요.
+    Kotlin 예제는 `MessagePart.Tool.Call`을 수동으로 구성하고 `environment.executeTool()`을 호출하여 하위 수준의 도구 실행을 보여줍니다. Java API는 LLM이 도구 호출을 자동으로 오케스트레이션하는 `withTask()`가 포함된 서브그래프를 사용하는 상위 수준의 접근 방식을 권장합니다. 사용할 수 있는 도구를 제한하려면 `.withInput()` 전에 `.limitedTools(List.of(myTool))`를 체이닝하세요.

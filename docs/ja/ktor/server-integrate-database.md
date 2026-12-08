@@ -1,90 +1,93 @@
-[//]: # (title: Kotlin、Ktor、Exposed によるデータベースの統合)
+[//]: # (title: Kotlin、Ktor、Exposedを使用したデータベースの統合)
 
 <show-structure for="chapter" depth="2"/>
 
 <tldr>
 <var name="example_name" value="tutorial-server-db-integration"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-<b>使用プラグイン</b>: <Links href="server-static-content.md" summary="スタイルシート、スクリプト、画像などの静的コンテンツを配信する方法を学びます。">Static Content</Links>、
-<Links href="server-serialization.md" summary="ContentNegotiation プラグインには、クライアントとサーバー間のメディアタイプのネゴシエーションと、特定のフォーマットでのコンテンツのシリアライズ/デシリアライズという2つの主な目的があります。">Content Negotiation</Links>、<Links href="server-status-pages.md" summary="%plugin_name% を使用すると、スローされた例外やステータスコードに基づいて、Ktor アプリケーションがあらゆる障害状態に適切に応答できるようになります。">Status Pages</Links>、
-<Links href="server-serialization.md" summary="ContentNegotiation プラグインには、クライアントとサーバー間のメディアタイプのネゴシエーションと、特定のフォーマットでのコンテンツのシリアライズ/デシリアライズという2つの主な目的があります。">kotlinx.serialization</Links>、
-<Links href="server-dependency-injection.md" summary="必要な依存関係: io.ktor:ktor-server-di コード例: %example_name%">Dependency Injection</Links>、
-<a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-exposed">Exposed</a>、
+<b>使用するプラグイン</b>: <Links href="server-static-content.md" summary="スタイルシート、スクリプト、画像などの静的コンテンツを提供する方法を学びます。">Static Content</Links>,
+<Links href="server-serialization.md" summary="ContentNegotiationプラグインには2つの主な目的があります。クライアントとサーバー間のメディアタイプのネゴシエーションと、特定の形式でのコンテンツのシリアライズ/デシリアライズです。">Content Negotiation</Links>, <Links href="server-status-pages.md" summary="%plugin_name% allows Ktor applications to respond appropriately to any failure state based on a thrown exception or status code.">Status Pages</Links>,
+<Links href="server-serialization.md" summary="ContentNegotiationプラグインには2つの主な目的があります。クライアントとサーバー間のメディアタイプのネゴシエーションと、特定の形式でのコンテンツのシリアライズ/デシリアライズです。">kotlinx.serialization</Links>,
+<Links href="server-dependency-injection.md" summary="必要な依存関係: io.ktor:ktor-server-di コード例: %example_name%">Dependency Injection</Links>,
+<a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-exposed">Exposed</a>,
 <a href="https://github.com/ktorio/ktor-plugin-registry/tree/main/repository/org.jetbrains/server-postgres">PostgreSQL</a>
 </p>
 </tldr>
 
 <card-summary>
-Exposed SQL ライブラリを使用して Ktor サービスをデータベースリポジトリに接続するプロセスを学びます。
+Exposed SQLライブラリを使用して、Ktorサービスをデータベースリポジトリに接続する手順を学びます。
 </card-summary>
 
 <link-summary>
-Exposed SQL ライブラリを使用して Ktor サービスをデータベースリポジトリに接続するプロセスを学びます。
+Exposed SQLライブラリを使用して、Ktorサービスをデータベースリポジトリに接続する手順を学びます。
 </link-summary>
 
 <web-summary>
-Kotlin と Ktor を使用して、RESTful サービスがデータベースリポジトリに連携するシングルページアプリケーション（SPA）を構築する方法を学びます。Exposed SQL ライブラリを使用し、テスト用にリポジトリをフェイク（模擬）化することも可能です。
+KotlinとKtorを使用して、RESTfulサービスがデータベースリポジトリに連携するシングルページアプリケーション（SPA）を構築する方法を学びます。Exposed SQLライブラリを使用し、テスト用にリポジトリをモック（フェイク）化できるようにします。
 </web-summary>
 
-この記事では、Kotlin 向けの SQL ライブラリである [Exposed](https://www.jetbrains.com/exposed/) を使用して、Ktor サービスをリレーショナルデータベースと統合する方法を学びます。
+この記事では、Kotlin向けのSQLライブラリである[Exposed](https://www.jetbrains.com/exposed/)を使用して、Ktorサービスをリレーショナルデータベースと統合する方法を学びます。
 
-このチュートリアルを終えるまでに、以下の方法を習得できます。
+このチュートリアルを終えると、以下のことができるようになります。
 
-* JSON シリアライゼーションを使用する RESTful サービスを作成する。
-* これらのサービスにさまざまなリポジトリを注入（Inject）する。
-* インメモリリポジトリを使用してサービスの単体テストを作成する。
-* Exposed と依存性注入（DI）を使用して実用的なリポジトリを構築する。
-* 外部データベースにアクセスするサービスをデプロイする。
+* JSONシリアライゼーションを使用するRESTfulサービスの作成
+* これらのサービスへの異なるリポジトリのインジェクション
+* インメモリリポジトリを使用したサービスのユニットテスト作成
+* Exposedと依存性注入（DI: Dependency Injection）を使用した実用的なリポジトリの構築
+* 外部データベースにアクセスするサービスのデプロイ
 
-以前のチュートリアルでは、タスクマネージャーの例を使用して、[リクエストの処理](server-requests-and-responses.topic)、[RESTful API の作成](server-create-restful-apis.topic)、[Thymeleaf テンプレートを使用した Web アプリの構築](server-create-website.topic)などの基本事項を扱いました。
+これまでのチュートリアルでは、タスクマネージャーの例を使用して、[リクエストの処理](server-requests-and-responses.topic)、[RESTful APIの作成](server-create-restful-apis.topic)、[Thymeleafテンプレートを使用したWebアプリケーションの構築](server-create-website.topic)などの基本を扱いました。
 
-それらのチュートリアルではシンプルなインメモリの `TaskRepository` を使用してフロントエンド機能に焦点を当てていましたが、本ガイドでは、Exposed SQL ライブラリを通じて Ktor サービスがリレーショナルデータベースとどのようにやり取りできるかに焦点を移します。
+それらのチュートリアルではシンプルなインメモリの `TaskRepository` を使用してフロントエンドの機能に焦点を当てていましたが、このガイドではKtorサービスがExposed SQLライブラリを介してリレーショナルデータベースと対話する方法に焦点を移します。
 
-本ガイドは以前のものより長くて複雑ですが、すぐに動作するコードを作成し、段階的に新機能を導入していきます。
+このガイドは従来のものより長く複雑ですが、実稼働するコードを迅速に作成し、段階的に新機能を導入していきます。
 
-本ガイドは以下の2つのパートで構成されています。
+本ガイドは2つのパートで構成されています。
 
 1. [インメモリリポジトリを使用したアプリケーションの作成](#create-restful-service-and-repository)
-2. [インメモリリポジトリを PostgreSQL を使用するものに置き換える](#add-postgresql-repository)
+2. [インメモリリポジトリからPostgreSQLを使用するリポジトリへの置き換え](#add-postgresql-repository)
 
 ## 前提条件 {id="prerequisites"}
 
-このチュートリアルは単独で進めることも可能ですが、コンテンツネゴシエーションと REST に慣れるために、事前に [RESTful API の作成](server-create-restful-apis.topic) チュートリアルを完了しておくことをお勧めします。
+このチュートリアルは単独で進めることも可能ですが、コンテンツネゴシエーションとRESTに慣れるために、事前に[RESTful APIの作成](server-create-restful-apis.topic)チュートリアルを完了しておくことをお勧めします。
 
-[IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html) のインストールを推奨しますが、お好みの他の IDE を使用することも可能です。
+[IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)のインストールをお勧めしますが、任意のエディタやIDEを使用することも可能です。
 
-## RESTful サービスとインメモリリポジトリの作成 {id="create-restful-service-and-repository"}
+## RESTfulサービスとインメモリリポジトリの作成 {id="create-restful-service-and-repository"}
 
-まず、タスクマネージャーの RESTful サービスを再作成します。最初はインメモリリポジトリを使用しますが、最小限の手間で置き換えられるような設計で構造化します。
+まず、タスクマネージャーのRESTfulサービスを再作成します。最初はインメモリリポジトリを使用しますが、最小限の手間で置き換えられるような設計に構造化します。
 
-これには以下の6つのステージがあります。
+これは以下の6つの段階で進めます。
 
 1. [初期プロジェクトの作成](#create-project)
 2. [スターターコードの追加](#add-starter-code)
-3. [CRUD ルートの追加](#add-routes)
+3. [CRUDルートの追加](#add-routes)
 4. [シングルページアプリケーション（SPA）の追加](#add-client-page)
 5. [アプリケーションの手動テスト](#test-manually)
 6. [自動テストの追加](#add-automated-tests)
 
 ### プラグインを含めた新規プロジェクトの作成 {id="create-project"}
 
-Ktor Project Generator で新しいプロジェクトを作成するには、以下の手順に従ってください。
+Ktor Project Generatorを使用して新しいプロジェクトを作成するには、以下の手順に従ってください。
 
 <procedure id="create-project-procedure">
 
 1. <p>
-       <a href="https://start.ktor.io/">Ktor Project Generator</a> にアクセスします。
+       <a href="https://start.ktor.io/">Ktor Project Generator</a>
+       にアクセスします。
    </p>
-2. **Project artifact** フィールドに、プロジェクトのアーティファクト名として `com.example.ktor-exposed-task-app` と入力します。
+2. **Project artifact**フィールドに、プロジェクトのアーティファクト名として `com.example.ktor-exposed-task-app` と入力します。
 
-   ![Ktor Project Generator でのプロジェクトアーティファクトの命名](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
-3. プラグインセクションで、**Add** ボタンをクリックして以下のプラグインを検索し、追加します。
+   ![Ktor Project Generatorでのプロジェクトアーティファクトの命名](tutorial_server_db_integration_project_artifact.png){width="706" border-effect="line" style="block"}
+3. プラグインセクションで、以下のプラグインを検索し、**Add**ボタンをクリックして追加します。
    * Content Negotiation
    * kotlinx.serialization
    * Static Content
@@ -93,15 +96,16 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    * Exposed
    * PostgreSQL
 
-   ![Ktor Project Generator でのプラグインの追加](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
+   ![Ktor Project Generatorでのプラグインの追加](ktor_project_generator_add_plugins.gif){width="706" border-effect="line" style="block"}
 4. プラグインを追加したら、プラグインセクションの右上にある **7 plugins** ボタンをクリックして、追加されたプラグインを確認します。
 
    プロジェクトに追加されるすべてのプラグインのリストが表示されます。
-   ![Ktor Project Generator でのプラグインのドロップダウン](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
+   ![Ktor Project Generatorのプラグインドロップダウン](tutorial_server_db_integration_plugin_list.png){width="706" border-effect="line" style="block"}
 5. <p>
-       <control>Download</control> ボタンをクリックして、Ktor プロジェクトを生成してダウンロードします。
+       <control>Download</control>
+       ボタンをクリックして、Ktorプロジェクトを生成・ダウンロードします。
    </p>
-6. 生成されたプロジェクトを [IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html) またはお好みの IDE で開きます。
+6. 生成されたプロジェクトを[IntelliJ IDEA](https://www.jetbrains.com/help/idea/installation-guide.html)または任意のIDEで開きます。
 7. <Path>src/main/kotlin</Path> に移動し、<Path>CitySchema.kt</Path>、<Path>UsersService.kt</Path>、<Path>GreetingService.kt</Path>、<Path>Postgres.kt</Path> ファイルを削除します。
 8. <Path>Exposed.kt</Path> ファイルを開き、`.configureExposed()` 関数の内容を削除します: {id="delete-function"}
 
@@ -110,8 +114,8 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 
-   この機能を削除する理由は、Ktor Project Generator がユーザーや都市に関するデータを HSQLDB や PostgreSQL に永続化する方法を示すサンプルコードを追加したためです。このチュートリアルでは、そのサンプルコードは必要ありません。
-9. <Path>gradle/libs.versions.toml</Path> ファイルを開き、最新の Exposed バージョンが指定されていることを確認します。
+   この機能を削除する理由は、Ktor Project Generatorがユーザーや都市に関するデータをHSQLDBまたはPostgreSQLに永続化する方法を示すサンプルコードを追加しているためです。このチュートリアルではそのサンプルコードは必要ありません。
+9. <Path>gradle/libs.versions.toml</Path> ファイルを開き、最新のExposedバージョンが指定されていることを確認します。
 
    ```kotlin
    [versions]
@@ -125,9 +129,9 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
 <procedure id="add-starter-code-procedure">
 
-1. <Path>src/main/kotlin</Path> に移動し、<Path>model</Path> というサブパッケージを作成します。
+1. <Path>src/main/kotlin</Path> に移動し、<Path>model</Path> という名前のサブパッケージを作成します。
 2. <Path>model</Path> パッケージ内に、新しい <Path>Task.kt</Path> ファイルを作成します。
-3. <Path>Task.kt</Path> を開き、優先度を表す enum とタスクを表すクラスを追加します。
+3. <Path>Task.kt</Path> を開き、優先度を表すenumとタスクを表すクラスを追加します。
 
    ```kotlin
    package com.example.model
@@ -146,11 +150,11 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    )
    ```
 
-   `Task` クラスには、[`kotlinx.serialization`](server-serialization.md) ライブラリの `Serializable` アノテーションが付けられています。
+   `Task` クラスには、[`kotlinx.serialization`](server-serialization.md) ライブラリの `Serializable` アノテーションが付与されています。
 
-   以前のチュートリアルと同様に、インメモリリポジトリを作成します。ただし今回は、後で簡単に置き換えられるように、リポジトリにインターフェースを実装させます。
+   以前のチュートリアルと同様に、インメモリリポジトリを作成します。ただし今回は、後から簡単に置き換えられるように、リポジトリにインターフェースを実装させます。
 4. <Path>model</Path> サブパッケージ内に、新しい <Path>TaskRepository.kt</Path> ファイルを作成します。
-5. <Path>TaskRepository.kt</Path> を開き、以下のインターフェースを追加します。
+5. <Path>TaskRepository.kt</Path> を開き、次のインターフェースを追加します。
 
    ```kotlin
    package com.example.model
@@ -164,7 +168,7 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 6. 同じディレクトリ内に新しい <Path>FakeTaskRepository.kt</Path> ファイルを作成します。
-7. <Path>FakeTaskRepository.kt</Path> を開き、以下のクラスを追加します。
+7. <Path>FakeTaskRepository.kt</Path> を開き、次のクラスを追加します。
 
    ```kotlin
    package com.example.model
@@ -206,7 +210,7 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
 <procedure id="add-routes-procedure">
 
-1. <Path>src/main/kotlin</Path> にある <Path>Serialization.kt</Path> ファイルを開きます。
+1. <Path>src/main/kotlin</Path> 内の <Path>Serialization.kt</Path> ファイルを開きます。
 2. 既存の `Application.configureSerialization()` 関数を以下の実装に置き換えます。
 
    ```kotlin
@@ -302,11 +306,11 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 
-   これは、Ktor の依存性注入コンテナからリポジトリを解決している点を除いて、[RESTful API の作成](server-create-restful-apis.topic)チュートリアルで実装したものと同じルーティングです。依存関係の型が `interface` であるため、さまざまな実装を注入できます。
+   これは[RESTful APIの作成](server-create-restful-apis.topic)チュートリアルで実装したルーティングと同じですが、Ktorの依存性注入コンテナからリポジトリを解決している点が異なります。依存関係の型が `interface` であるため、さまざまな実装を注入できます。
 
-   `dependencies.resolve()` は suspend 関数であるため、`.configureSerialization()` も suspend として宣言する必要があります。
+   `dependencies.resolve()` はsuspend関数であるため、`.configureSerialization()` もsuspendとして宣言する必要があります。
 
-   `.configureSerialization()` に依存関係を追加したため、既存の呼び出しはコンパイルされなくなります。幸いにも、この関数は一度しか呼び出されません。
+   `.configureSerialization()` に依存関係を追加したため、既存の呼び出し箇所はコンパイルエラーになります。幸い、この関数が呼び出されるのは1回だけです。
 3. <Path>src/main/kotlin</Path> 内の <Path>DI.kt</Path> ファイルを開きます。
 4. `.configureDependencyInjection()` 関数の内容を以下の実装に置き換えます。
 
@@ -324,8 +328,9 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 
-   これで、`TaskRepository` の実装として `FakeTaskRepository` が登録されました。長期的な目標は、これを `PostgresTaskRepository` に置き換えられるようにすることです。
-5. <Path>src/main/resources</Path> フォルダ内にある <Path>application.yaml</Path> ファイルを開き、`.configureDependencyInjection()` 関数が `.configureSerialization()` の前に記述されていることを確認します。
+   ここでは、`TaskRepository` の実装として `FakeTaskRepository` を登録しています。
+   長期的な目標は、これを `PostgresTaskRepository` に置き換えられるようにすることです。
+5. <Path>src/main/resources</Path> フォルダ内にある <Path>application.yaml</Path> ファイルを開き、`.configureDependencyInjection()` 関数が `.configureSerialization()` の前にリストされていることを確認します。
 
    ```yaml
    ktor:
@@ -346,7 +351,7 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
 <procedure id="add-client-page-procedure">
 
-1. <Path>src/main/resources/static</Path> の <Path>index.html</Path> ファイルを開きます。
+1. <Path>src/main/resources/static</Path> にある <Path>index.html</Path> ファイルを開きます。
 2. 現在の内容を以下の実装に置き換えます。
 
    ```html
@@ -562,7 +567,7 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    </html>
    ```
 
-   これは、以前のチュートリアルで使用されたものと同じ SPA です。JavaScript で書かれており、ブラウザ内で利用可能なライブラリのみを使用しているため、クライアント側の依存関係について心配する必要はありません。
+   これは前のチュートリアルで使用されたものと同じSPAです。JavaScriptで書かれており、ブラウザ内で利用可能なライブラリのみを使用しているため、クライアント側の依存関係について心配する必要はありません。
 
 </procedure>
 
@@ -570,25 +575,25 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
 <procedure id="test-manually-procedure">
 
-1. <p>IntelliJ IDEA で実行ボタン
+1. <p>IntelliJ IDEAで実行ボタン
        (<img src="intellij_idea_gutter_icon.svg"
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        をクリックして、アプリケーションを起動します。</p>
-2. ブラウザで [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html) にアクセスします。3つのフォームとフィルタリングされた結果を表示するテーブルで構成されるクライアントページが表示されるはずです。
+2. ブラウザで [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html) にアクセスします。3つのフォームとフィルタリングされた結果を表示するテーブルで構成されたクライアントページが表示されるはずです。
 
-   ![Task Manager Client を表示するブラウザウィンドウ](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
-3. **Go** ボタンを使用してフォームに入力・送信し、アプリケーションをテストします。テーブル項目の **View** および **Delete** ボタンも使用してみてください。
+   ![Task Manager Clientを表示しているブラウザウィンドウ](tutorial_server_db_integration_index_page.png){width="706" border-effect="rounded"}
+3. フォームに入力して **Go** ボタンをクリックして送信し、アプリケーションをテストします。テーブル項目の **View** および **Delete** ボタンも使用してみてください。
 
-   ![Task Manager Client を表示するブラウザウィンドウ](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
+   ![Task Manager Clientを表示しているブラウザウィンドウ](tutorial_server_db_integration_manual_test.gif){width="706" border-effect="rounded"}
 
 </procedure>
 
-### 自動単体テストの追加 {id="add-automated-tests"}
+### 自動ユニットテストの追加 {id="add-automated-tests"}
 
 <procedure id="add-automated-tests-procedure">
 
-1. <Path>src/test/kotlin</Path> の <Path>ServerTest.kt</Path> ファイルを開き、以下のテストを追加します。
+1. <Path>src/test/kotlin</Path> 内の <Path>ServerTest.kt</Path> ファイルを開き、次のテストを追加します。
 
    ```kotlin
    package com.example
@@ -694,8 +699,8 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 
-   これらのテストをコンパイルして実行するには、Ktor Client 用の [Content Negotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) プラグインへの依存関係を追加する必要があります。
-2. <Path>build.gradle.kts</Path> ファイルを開き、以下の依存関係を追加します。
+   これらのテストをコンパイルして実行するには、Ktor Client用の [Content Negotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) プラグインへの依存関係を追加する必要があります。
+2. <Path>build.gradle.kts</Path> ファイルを開き、次の依存関係を追加します。
 
    ```kotlin
    dependencies {
@@ -703,48 +708,48 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
        testImplementation(ktorLibs.client.contentNegotiation)
    }
    ```
-3. <p>IntelliJ IDEA で、エディターの右側にある Gradle 通知アイコン
+3. <p>IntelliJ IDEAで、エディタの右側にあるGradle通知アイコン
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
-       をクリックして Gradle の変更を読み込みます。</p>
-4. <p>IntelliJ IDEA で、テストクラス定義の横にある実行ボタン
+       をクリックして、Gradleの変更をロードします。</p>
+4. <p>IntelliJ IDEAで、テストクラス定義の横にある実行ボタン
        (<img src="intellij_idea_gutter_icon.svg"
              style="inline" height="16" width="16"
              alt="intelliJ IDEA run icon"/>)
        をクリックしてテストを実行します。</p>
 
-   **Run** ペインにテストが正常に実行されたことが表示されます。
+   **Run** ツールウィンドウにテストが正常にパスしたことが表示されます。
 
-   ![IntelliJ IDEA の Run ペインに表示されるテストの成功結果](tutorial_server_db_integration_test_results.png){width="706" border-effect="line"}
+   ![IntelliJ IDEAのRunペインに表示された成功したテスト結果](tutorial_server_db_integration_test_results.png){width="706" border-effect="line"}
 
 </procedure>
 
-## PostgreSQL リポジトリの追加 {id="add-postgresql-repository"}
+## PostgreSQLリポジトリの追加 {id="add-postgresql-repository"}
 
-インメモリデータを使用する動作可能なアプリケーションができたので、次のステップとしてデータストレージを PostgreSQL データベースに外出しします。
+インメモリデータを使用する動作可能なアプリケーションができたので、次のステップはデータストレージをPostgreSQLデータベースに外部化することです。
 
 これは以下の手順で行います。
 
-1. [PostgreSQL 内にデータベーススキーマを作成する。](#create-schema)
-2. [非同期アクセス用に `TaskRepository` を適合させる。](#adapt-repo)
-3. [アプリケーション内でデータベース接続を設定する。](#config-db-connection)
-4. [`Task` 型を関連付けられたデータベーステーブルにマッピングする。](#create-mapping)
-5. [マッピングに基づいた新しいリポジトリを作成する。](#create-new-repo)
-6. [起動コードで新しいリポジトリに切り替える。](#switch-repo)
+1. [PostgreSQL内でのデータベーススキーマの作成](#create-schema)
+2. [非同期アクセスのための `TaskRepository` の適応](#adapt-repo)
+3. [アプリケーション内でのデータベース接続の設定](#config-db-connection)
+4. [`Task` 型と関連データベーステーブルのマッピング](#create-mapping)
+5. [マッピングに基づく新しいリポジトリの作成](#create-new-repo)
+6. [起動コードでの新しいリポジトリへの切り替え](#switch-repo)
 
 ### データベーススキーマの作成 {id="create-schema"}
 
 <procedure id="create-schema-procedure">
 
-1. お好みのデータベース管理ツールを使用して、PostgreSQL 内に新しいデータベースを作成します。
-   名前は覚えていられれば何でもかまいません。この例では、`ktor_tutorial_db` を使用します。
+1. お好みのデータベース管理ツールを使用して、PostgreSQL内に新しいデータベースを作成します。
+   名前は覚えておけるものであれば何でも構いません。この例では `ktor_tutorial_db` を使用します。
 
-   > PostgreSQL の詳細については、[公式ドキュメント](https://www.postgresql.org/docs/current/)を参照してください。
+   > PostgreSQLの詳細については、[公式ドキュメント](https://www.postgresql.org/docs/current/)を参照してください。
    >
-   > IntelliJ IDEA では、データベースツールを利用して [PostgreSQL データベースへの接続と管理](https://www.jetbrains.com/help/idea/postgresql.html)を行うことができます。
+   > IntelliJ IDEAでは、Database Toolsを使用して[PostgreSQLデータベースに接続し、管理する](https://www.jetbrains.com/help/idea/postgresql.html)ことができます。
    >
    {style="tip"}
-2. データベースに対して以下の SQL コマンドを実行します。これらのコマンドによって、データベーススキーマが作成され、データが投入されます。
+2. データベースに対して以下のSQLコマンドを実行します。これらのコマンドにより、データベーススキーマが作成され、データが投入されます。
 
    ```sql
    DROP TABLE IF EXISTS task;
@@ -760,18 +765,18 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
    以下の点に注意してください。
    * `name`、`description`、`priority` のカラムを持つ `task` という単一のテーブルを作成しています。これらは `Task` クラスのプロパティにマッピングする必要があります。
-   * 既に存在する場合はテーブルを再作成するようにしているため、スクリプトを繰り返し実行できます。
+   * スクリプトを繰り返し実行できるように、テーブルが既に存在する場合は再作成（ドロップ＆クリエイト）しています。
    * `SERIAL` 型の `id` という追加のカラムがあります。これは各行に主キーを付与するために使用される整数値です。これらの値はデータベースによって自動的に割り当てられます。
 
 </procedure>
 
-### 既存リポジトリの適合 {id="adapt-repo"}
+### 既存リポジトリの改修 {id="adapt-repo"}
 
-データベースに対してクエリを実行する際は、HTTP リクエストを処理するスレッドのブロックを回避するために、非同期で実行することが望まれます。Kotlin では、これは [コルーチン](https://kotlinlang.org/docs/coroutines-overview.html) を使用して最適に管理されます。
+データベースに対してクエリを実行する際、HTTPリクエストを処理しているスレッドをブロックしないように、非同期で実行することが望ましいです。Kotlinでは、これは[コルーチン（coroutines）](https://kotlinlang.org/docs/coroutines-overview.html)によって最適に管理されます。
 
 <procedure id="adapt-repo-procedure">
 
-1. <Path>src/main/kotlin/model</Path> の <Path>TaskRepository.kt</Path> ファイルを開きます。
+1. <Path>src/main/kotlin/model</Path> にある <Path>TaskRepository.kt</Path> ファイルを開きます。
 2. すべてのインターフェースメソッドに `suspend` キーワードを追加します。
 
    ```kotlin
@@ -786,7 +791,7 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
 
    これにより、インターフェースメソッドの実装が別のコルーチンディスパッチャ上で処理を開始できるようになります。
 
-   ここで、`FakeTaskRepository` のメソッドもこれに合わせて調整する必要があります（その実装内ではディスパッチャを切り替える必要はありませんが）。
+   次に、これに合わせて `FakeTaskRepository` のメソッドも調整する必要があります（ただし、その実装ではディスパッチャを切り替える必要はありません）。
 3. <Path>FakeTaskRepository.kt</Path> ファイルを開き、すべてのメソッドに `suspend` キーワードを追加します。
 
    ```kotlin
@@ -813,15 +818,15 @@ Ktor Project Generator で新しいプロジェクトを作成するには、以
    }
    ```
 
-   ここまでは、新しい機能は導入していません。代わりに、データベースに対して非同期にクエリを実行する `PostgresTaskRepository` を作成するための土台を整えました。
+   ここまでは、新しい機能を何も導入していません。代わりに、データベースに対して非同期にクエリを実行する `PostgresTaskRepository` を作成するための準備を整えました。
 
 </procedure>
 
 ### データベース接続の設定 {id="config-db-connection"}
 
-[このチュートリアルの最初のパート](#delete-function)で、<Path>Exposed.kt</Path> にあった `.configureExposed()` 関数のサンプルコードを削除しました。これで、独自の実装を追加する準備が整いました。
+[このチュートリアルの最初のパート](#delete-function)で、<Path>Exposed.kt</Path> 内の `.configureExposed()` 関数のサンプルコードを削除しました。これで、独自の実装を追加する準備が整いました。
 
-DAO 型のサポートは Ktor Project Generator によって追加されていないため、まず Gradle ビルドファイルに関連する依存関係を追加する必要があります。
+DAO型のサポートはKtor Project Generatorによって追加されていないため、まずGradleビルドファイルに関連する依存関係を追加する必要があります。
 
 <procedure id="config-db-connection-procedure">
 
@@ -833,7 +838,7 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposed" }
    ```
 
-   これにより、Exposed Data Access Object（DAO）パターンを操作できるようになります。
+   これにより、ExposedのData Access Object（DAO）パターンを操作できるようになります。
 2. <Path>build.gradle.kts</Path> ファイルに、以下の依存関係を追加します。
 
    ```kotlin
@@ -843,15 +848,15 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
        implementation(libs.exposed.dao)
    }
    ```
-   > 必要なトランスポートモジュールは `exposed-jdbc` または `exposed-r2dbc` のいずれか1つのみです。Ktor プロジェクトジェネレーターによって `exposed-r2dbc` への依存関係が追加されている場合は、次に進む前に削除してください。
+   > 必要なトランスポートモジュールは1つだけです（`exposed-jdbc` または `exposed-r2dbc`）。もしKtor Project Generatorによって `exposed-r2dbc` の依存関係が追加されている場合は、先に進む前に削除してください。
    >
    {style="note"}
-3. <p>IntelliJ IDEA で、エディターの右側にある Gradle 通知アイコン
+3. <p>IntelliJ IDEAで、エディタの右側にあるGradle通知アイコン
        (<img alt="intelliJ IDEA gradle icon"
              src="intellij_idea_gradle_icon.svg" width="16" height="26"/>)
-       をクリックして Gradle の変更を読み込みます。</p>
-4. <Path>src/main/kotlin</Path> の <Path>Exposed.kt</Path> ファイルを開きます。
-5. `Database.connect()` 関数を使用してデータベースに接続し、環境に合わせて設定の値を調整します。
+       をクリックして、Gradleの変更をロードします。</p>
+4. <Path>src/main/kotlin</Path> 内の <Path>Exposed.kt</Path> ファイルを開きます。
+5. `Database.connect()` 関数を使用してデータベースに接続し、お使いの環境に合わせて設定値を調整します。
 
    ```kotlin
    suspend fun Application.configureExposed() {
@@ -864,10 +869,10 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    ```
 
    `url` には以下のコンポーネントが含まれている点に注意してください。
-   * `localhost:5432` は、PostgreSQL データベースが実行されているホストとポートです。
-   * `ktor_tutorial_db` は、サービスの実行時に作成されるデータベースの名前です。
+   * `localhost:5432` は、PostgreSQLデータベースが稼働しているホストとポートです。
+   * `ktor_tutorial_db` は、サービスの実行時に作成したデータベースの名前です。
 
-   > 詳細については、[Working with Databases in Exposed](https://www.jetbrains.com/help/exposed/working-with-database.html) を参照してください。
+   > 詳細については、[Working with Databases in Exposed](https://www.jetbrains.com/help/exposed/working-with-database.html)を参照してください。
    >
    {style="tip"}
 
@@ -877,9 +882,9 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
 
 <procedure id="create-mapping-procedure">
 
-1. <Path>src/main/kotlin</Path> に移動し、<Path>db</Path> という新しいパッケージを作成します。
+1. <Path>src/main/kotlin</Path> に移動し、<Path>db</Path> という名前の新しいパッケージを作成します。
 2. <Path>db</Path> パッケージ内に、新しい <Path>mapping.kt</Path> ファイルを作成します。
-3. <Path>mapping.kt</Path> を開き、型 `TaskTable` と `TaskDAO` を追加します。
+3. <Path>mapping.kt</Path> を開き、`TaskTable` 型と `TaskDAO` 型を追加します。
 
    ```kotlin
    package com.example.db
@@ -904,37 +909,10 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    }
    ```
 
-   これらの型は Exposed ライブラリを使用して、`Task` 型のプロパティをデータベースの `task` テーブルのカラムにマッピングします。`TaskTable` 型は基本的なマッピングを定義し、`TaskDAO` 型はタスクの作成、検索、更新、削除を行うヘルパーメソッドを追加します。
+   これらの型は、Exposedライブラリを使用して `Task` 型のプロパティをデータベースの `task` テーブルのカラムにマッピングします。`TaskTable` 型は基本的なマッピングを定義し、`TaskDAO` 型はタスクの作成、検索、更新、削除を行うヘルパーメソッドを追加します。
 4. 同じ <Path>mapping.kt</Path> ファイルに、以下のヘルパー関数を追加します。
 
    ```kotlin
-   package com.example.db
-   
-   import com.example.model.Priority
-   import com.example.model.Task
-   import kotlinx.coroutines.Dispatchers
-   import kotlinx.coroutines.withContext
-   import org.jetbrains.exposed.v1.core.dao.id.EntityID
-   import org.jetbrains.exposed.v1.core.dao.id.IntIdTable
-   import org.jetbrains.exposed.v1.dao.IntEntity
-   import org.jetbrains.exposed.v1.dao.IntEntityClass
-   import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
-   import org.jetbrains.exposed.v1.jdbc.transactions.inTopLevelSuspendTransaction
-   
-   object TaskTable : IntIdTable("task") {
-       val name = varchar("name", 50)
-       val description = varchar("description", 50)
-       val priority = varchar("priority", 50)
-   }
-   
-   class TaskDAO(id: EntityID<Int>) : IntEntity(id) {
-       companion object : IntEntityClass<TaskDAO>(TaskTable)
-   
-       var name by TaskTable.name
-       var description by TaskTable.description
-       var priority by TaskTable.priority
-   }
-   
    suspend fun <T> withTransaction(block: suspend JdbcTransaction.() -> T): T = withContext(Dispatchers.IO) {
        inTopLevelSuspendTransaction { block() }
    }
@@ -946,7 +924,7 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    )
    ```
 
-   * `withTransaction()` 関数は、新しいトップレベルのデータベーストランザクション内でサスペンドブロックを実行します。コルーチンコンテキストは `Dispatchers.IO` に切り替えられるため、ブロッキングな JDBC 操作は I/O タスク用に最適化されたスレッドプール上で実行されます。
+   * `withTransaction()` 関数は、新しいトップレベルのデータベーストランザクション内でsuspendブロックを実行します。ブロッキングするJDBC操作がI/Oタスク用に最適化されたスレッドプールで実行されるよう、コルーチンコンテキストは `Dispatchers.IO` に切り替えられます。
    * `daoToModel()` 関数は、`TaskDAO` 型のインスタンスを `Task` オブジェクトに変換します。
 5. 不足している以下のインポートを追加します。
 
@@ -961,9 +939,9 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
 
 </procedure>
 
-### 新しいリポジトリの作成 {id="create-new-repo"}
+### 新しいリポジトリの実装 {id="create-new-repo"}
 
-これで、データベース固有のリポジトリを作成するために必要なリソースがすべて揃いました。
+データベース固有のリポジトリを作成するために必要なリソースがすべて揃いました。
 
 <procedure id="create-new-repo-procedure">
 
@@ -1016,7 +994,7 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    }
    ```
 
-   この実装では、`TaskDAO` および `TaskTable` 型のヘルパーメソッドを使用してデータベースとやり取りします。この新しいリポジトリを作成した後の残りの作業は、ルート内でこれを使用するように切り替えることだけです。
+   この実装では、`TaskDAO` 型と `TaskTable` 型のヘルパーメソッドを使用してデータベースと対話します。この新しいリポジトリを作成したら、残る作業はルート内でこれを使用するように切り替えることだけです。
 
 </procedure>
 
@@ -1026,8 +1004,8 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
 
 <procedure id="switch-repo-procedure">
 
-1. <Path>src/main/kotlin</Path> の <Path>DI.kt</Path> ファイルを開きます。
-2. `Application.configureDependencyInjection()` 関数内で、`FakeTaskRepository` を `PostgresTaskRepository` に置き換えます。
+1. <Path>src/main/kotlin</Path> にある <Path>DI.kt</Path> ファイルを開きます。
+2. `Application.configureDependencyInjection()` 関数で、`FakeTaskRepository` を `PostgresTaskRepository` に置き換えます。
 
    ```kotlin
    //...
@@ -1044,24 +1022,24 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
    }
    ```
 
-   インターフェースを介して依存関係を注入しているため、実装の切り替えはルート管理コードに対して透過的です。
+   インターフェースを通じて依存関係を注入しているため、実装の切り替えはルーティングを管理するコードに対して透過的です（影響を与えません）。
 3. <p>
-       IntelliJ IDEA で再実行ボタン (<img src="intellij_idea_rerun_icon.svg"
+       IntelliJ IDEAで、再実行ボタン (<img src="intellij_idea_rerun_icon.svg"
                                                       style="inline" height="16" width="16"
-                                                      alt="intelliJ IDEA rerun icon"/>) をクリックして、アプリケーションを再起動します。
+                                                      alt="intelliJ IDEA rerun icon"/>) をクリックしてアプリケーションを再起動します。
    </p>
-4. [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html) にアクセスします。UI は変わりませんが、データはデータベースから取得されるようになります。
-5. これを確認するには、フォームを使用して新しいタスクを追加し、PostgreSQL の tasks テーブルに保持されているデータをクエリします。
+4. [http://0.0.0.0:8080/static/index.html](http://0.0.0.0:8080/static/index.html) にアクセスします。UIは変わりませんが、データがデータベースから取得されるようになります。
+5. これを確認するには、フォームを使用して新しいタスクを追加し、PostgreSQLのtasksテーブルに保持されているデータをクエリします。
 
-   > IntelliJ IDEA では、[クエリコンソール](https://www.jetbrains.com/help/idea/query-consoles.html#create_console)と `SELECT` SQL ステートメントを使用してテーブルデータをクエリできます。
+   > IntelliJ IDEAでは、[クエリコンソール（Query console）](https://www.jetbrains.com/help/idea/query-consoles.html#create_console)と `SELECT` SQL文を使用してテーブルデータをクエリできます。
    >
    > ```sql
    > SELECT * FROM task;
    > ```
    >
-   > クエリを実行すると、新しいタスクを含め、データが **Service** ペインに表示されるはずです。
+   > クエリを実行すると、新しいタスクを含め、データが **Services** ペインに表示されます。
    >
-   > ![IntelliJ IDEA の Service ペインに表示されるタスクのテーブル](tutorial_server_db_integration_task_table.png){width="706" border-effect="line"}
+   > ![IntelliJ IDEAのServiceペインに表示されたタスクのテーブル](tutorial_server_db_integration_task_table.png){width="706" border-effect="line"}
    >
    {style="tip"}
 
@@ -1069,14 +1047,14 @@ DAO 型のサポートは Ktor Project Generator によって追加されてい�
 
 これで、アプリケーションへのデータベースの統合が正常に完了しました。
 
-`FakeTaskRepository` 型は本番コードでは不要になったため、<Path>src/test</Path> のテストソースセットに移動できます。
+本番コードでは `FakeTaskRepository` 型が不要になったため、これを <Path>src/test</Path> のテスト用ソースセットに移動できます。
 
 最終的なプロジェクト構造は以下のようになります。
 
-![IntelliJ IDEA のプロジェクトビューに表示される src フォルダ](tutorial_server_db_integration_src_folder.png){width="400" border-effect="line"}
+![IntelliJ IDEAのプロジェクトビューに表示されたsrcフォルダー](tutorial_server_db_integration_src_folder.png){width="400" border-effect="line"}
 
 ## 次のステップ {id="next-steps"}
 
-これで、Ktor RESTful サービスと通信するアプリケーションが完成しました。このサービスはさらに [Exposed](https://github.com/JetBrains/Exposed) で記述されたリポジトリを使用して [PostgreSQL](https://www.postgresql.org/docs/) にアクセスします。また、Web サーバーやデータベースを必要とせずにコア機能を検証する [一連のテスト](#add-automated-tests) も用意されています。
+これで、Ktor RESTfulサービスと通信するアプリケーションが完成しました。このサービスは、[Exposed](https://github.com/JetBrains/Exposed) で作成されたリポジトリを使用して [PostgreSQL](https://www.postgresql.org/docs/) にアクセスします。また、Webサーバーもデータベースも必要とせずにコア機能を検証する[一連のテストスイート](#add-automated-tests)も用意されています。
 
-この構造は必要に応じて任意の機能をサポートするように拡張できますが、まずは耐障害性、セキュリティ、スケーラビリティなどの設計の非機能面を考慮することをお勧めします。まずは、[データベース接続設定を抽出する](docker-compose.topic#extract-db-settings) ことで [設定ファイル](server-configuration-file.topic) に移動することから始めるとよいでしょう。
+この構造は必要に応じて任意の機能をサポートするように拡張できますが、まずは耐障害性、セキュリティ、スケーラビリティといった設計の非機能的な側面を検討するとよいでしょう。手始めとして、[データベース接続設定を抽出](docker-compose.topic#extract-db-settings)して[設定ファイル](server-configuration-file.topic)に外出しすることから始められます。

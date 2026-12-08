@@ -1,17 +1,17 @@
 [//]: # (title: Lincheck 入門)
-[//]: # (description: 本快速入門指南將引導你設定 Lincheck、撰寫你的第一個 Lincheck 測試，)
+[//]: # (description: 本快速入門指南將引導你設定 Lincheck、撰寫第一個 Lincheck 測試，)
 [//]: # (並解讀測試報告。)
 
-本快速入門指南將引導你設定 Lincheck、撰寫你的第一個 Lincheck 測試，並解讀測試報告。
+本快速入門指南將引導你設定 Lincheck、撰寫第一個 Lincheck 測試，並解讀測試報告。
 
 你將會：
 * 建立一個新的 IntelliJ IDEA 專案並安裝 Lincheck。
-* 撰寫你的第一個並行測試並使用 Lincheck 執行。
+* 撰寫你的第一個並行測試，並使用 Lincheck 執行它。
 * 建立一個並行資料結構，並使用兩種測試策略透過 Lincheck 進行測試。
 
 ## 建立專案 {id="create-a-project"}
 
-在 IntelliJ IDEA 中開啟現有的 Kotlin 專案，或[建立新專案](https://kotlinlang.org/docs/jvm-get-started.html)。
+在 IntelliJ IDEA 中開啟現有的 Kotlin 專案或[建立新專案](https://kotlinlang.org/docs/jvm-get-started.html)。
 
 ## 新增相依性 {id="add-dependencies"}
 
@@ -75,25 +75,42 @@ dependencies {
 
 ## 撰寫你的第一個測試 {id="write-your-first-test"}
 
-對於基本的並行測試，請建立一個測試函式，描述每個執行緒中應執行的操作以及預期的斷言。Lincheck 會使用[模型檢查](lincheck-testing-strategies.md#model-checking)探索程式可能出現的執行緒交錯情況，並在發生不正確行為時提供錯誤報告。
+對於基本的並行測試，請建立一個測試函式，描述每個執行緒中應執行的操作以及預期的斷言。Lincheck 會使用[模型檢查 (model checking)](lincheck-testing-strategies.md#model-checking) 探索程式可能出現的執行緒交錯情況，並在行為不正確時提供錯誤報告。
 
 1. 在 `src/test` 目錄中，建立一個 `CounterTest.kt` 檔案。
 2. 匯入 `org.jetbrains.lincheck`、`kotlinx.concurrent` 和 `kotlin.test` 程式庫：
 
    ```kotlin
+   import org.jetbrains.lincheck.Lincheck
+   import kotlin.test.*
+   import kotlin.concurrent.thread
    ```
-   { src="kotlinx-lincheck/CounterTest.kt" include-lines="3-5" }
 
 3. 撰寫一個測試，建立一個變數以及兩個操作該變數的執行緒：
 
    ```kotlin
+   class CounterTest {
+       @Test // 測試函式宣告
+       fun test() = Lincheck.runConcurrentTest {
+           var counter = 0
+   
+           // 並行遞增計數器
+           val t1 = thread { counter++ }
+           val t2 = thread { counter++ }
+   
+           // 等待執行緒完成
+           t1.join()
+           t2.join()
+   
+           // 檢查兩次遞增是否都已套用
+           assertEquals(2, counter)
+       }
+   }
    ```
-   { src="kotlinx-lincheck/CounterTest.kt" include-symbol="CounterTest" }
 
-4. 執行測試。Lincheck 會產生一份報告，其中包含導致不正確行為的執行緒交錯：
+4. 執行測試。Lincheck 會產生一份包含導致錯誤行為的執行緒交錯報告：
 
-    > 安裝 [Lincheck 外掛程式](https://plugins.jetbrains.com/plugin/24171-lincheck)以
-    > 將錯誤追蹤視覺化。
+    > 安裝 [Lincheck 外掛程式](https://plugins.jetbrains.com/plugin/24171-lincheck)以視覺化呈現錯誤追蹤。
     > 
     {style="note"}
    
@@ -122,20 +139,20 @@ dependencies {
     <deflist collapsible="true">
         <def title="逐步報告說明" default-state="collapsed">
         <list type="decimal">
-            <li> 在 Thread 2 中，JVM 讀取了初始的 <code>counter</code> 值。</li>
-            <li> 執行從 Thread 2 切換到 Thread 1。</li>
-            <li> 在 Thread 1 中，JVM 遞增計數器。<code>inc()</code> 操作的所有步驟均不中斷地執行：從變數中讀取值、遞增該值，並將值寫回變數。</li>
+            <li> 在 Thread 2 中，JVM 讀取初始的 <code>counter</code> 值。</li>
+            <li> 執行切換至 Thread 1。</li>
+            <li> 在 Thread 1 中，JVM 遞增計數器。<code>inc()</code> 操作的所有步驟均不中斷地執行：從變數讀取值、遞增該值，並將值寫回變數。</li>
             <li> 執行切換回 Thread 2。</li>
-            <li> 在 Thread 2 中，JVM 遞增在步驟 1 取得的值，並將結果寫入 <code>counter</code> 變數。</li>
+            <li> 在 Thread 2 中，JVM 遞增步驟 1 取得的值，並將結果寫入 <code>counter</code> 變數。</li>
             </list>
             </def>
     </deflist>
 
 ## 為資料結構撰寫測試 {id="write-a-test-for-a-data-structure"}
 
-除了基本的並行測試外，Lincheck 還支援以[宣告式方法](lincheck-how-to-test-data-structures.md)測試並行資料結構。
+除了基本的並行測試之外，Lincheck 還支援以[宣告式方法](lincheck-how-to-test-data-structures.md)測試並行資料結構。
 
-若要在 Lincheck 中測試資料結構，你只需宣告該結構的並行方法和一個測試函式。Lincheck 會產生並執行隨機並行情境，並提供錯誤報告。
+若要在 Lincheck 中測試資料結構，你只需要宣告該結構的並行方法和一個測試函式。Lincheck 會產生並執行隨機的並行情境，並提供錯誤報告。
 
 在本節中，你將測試一個簡單的計數器：
 
@@ -143,28 +160,44 @@ dependencies {
 2. 匯入 `lincheck.datastructures` 與 `kotlin.test` 程式庫：
 
    ```kotlin
+   import org.jetbrains.lincheck.Lincheck
+   import org.jetbrains.lincheck.datastructures.Operation
+   import kotlin.test.Test
    ```
-   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="3,5-6" }
 
 3. 建立一個 `Counter` 結構：
 
    ```kotlin
-   ```
-   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="Counter" }
+   class Counter {
+       var value = 0
    
-4. 建立一個 `CounterStructureTest` 類別。設定結構的初始狀態，並使用 `@Operation` 註解標記結構的並行操作：
+       fun inc(): Int = ++value
+       fun dec(): Int = --value
+   }
+   ```
+   
+4. 建立 `CounterStructureTest` 類別。設定結構的初始狀態，並使用 `@Operation` 註解標記該結構的並行操作：
 
    ```kotlin
+   class CounterStructureTest {
+       private val c = Counter()
+   
+       @Operation
+       fun inc() = c.inc()
+   
+       @Operation
+       fun dec() = c.dec()
+   }
    ```
-   { src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="15-22,37" }
 
 5. 在 `CounterStructureTest` 類別中，宣告一個呼叫 `Lincheck.runConcurrentTest()` 的測試函式。
 
    ```kotlin
+   @Test
+   fun test() = Lincheck.runConcurrentTest(this::class)
    ```
-   { src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="CounterStructureTest.test" }
 
-6. 執行測試。若 Lincheck 偵測到不正確的行為，它會回報暴露出此錯誤的並行情境。
+6. 執行測試。若 Lincheck 偵測到不正確的行為，它會回報揭露此錯誤的並行情境。
 
     ```text
     | ------------------- |
@@ -174,6 +207,6 @@ dependencies {
     | ------------------- |
     ```
 
-## 下一步 {id="what-s-next"}
+## 後續步驟 {id="what-s-next"}
 
-了解 Lincheck 中[測試並行資料結構的宣告式方法](lincheck-how-to-test-data-structures.md)。
+深入了解 Lincheck 中[測試並行資料結構的宣告式方法](lincheck-how-to-test-data-structures.md)。
