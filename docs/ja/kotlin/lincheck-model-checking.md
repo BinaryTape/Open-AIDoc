@@ -176,14 +176,10 @@ Lincheck は、並行シナリオの内部で作成されたスレッドのみ�
 
 <tabs>
  <tab id="coroutines" title="ローカルのコルーチンディスパッチャとして">
-     <code-block lang="kotlin"
-                 src="kotlinx-lincheck/FixedThreadPoolTests.kt"
-                 include-symbol="FixedThreadPoolDispatcherTest"/>
+     <code-block lang="kotlin" code="class FixedThreadPoolDispatcherTest {&#10;    @Test&#10;    fun test() = Lincheck.runConcurrentTest {&#10;        val dispatcher = Executors.newFixedThreadPool(nThreads).asCoroutineDispatcher()&#10;        dispatcher.use {&#10;            runBlocking(dispatcher) {&#10;                val counter = AtomicInteger(0)&#10;                val coro = launch {&#10;                    while (isActive) { counter.getAndIncrement() }&#10;                }&#10;                coro.cancel()&#10;                coro.join()&#10;            }&#10;        }&#10;    }&#10;}"/>
  </tab>
  <tab id="forkjoinpool" title="共通スレッドプールの代わりに">
-     <code-block lang="kotlin"
-                 src="kotlinx-lincheck/FixedThreadPoolTests.kt"
-                 include-symbol="FixedThreadPoolExecutorServiceTest"/>
+     <code-block lang="kotlin" code="class FixedThreadPoolExecutorServiceTest {&#10;    @Test&#10;    fun test() = Lincheck.runConcurrentTest {&#10;        val executorService = Executors.newFixedThreadPool(nThreads)&#10;        try {&#10;            val counter = AtomicInteger(0)&#10;            val task = Runnable { counter.getAndIncrement() }&#10;            val future1 = executorService.submit(task)&#10;            val future2 = executorService.submit(task)&#10;            future1.get()&#10;            future2.get()&#10;        } finally {&#10;            executorService.shutdown()&#10;        }&#10;    }&#10;}"/>
  </tab>
 </tabs>
 

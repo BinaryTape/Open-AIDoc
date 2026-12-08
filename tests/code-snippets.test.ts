@@ -162,6 +162,55 @@ describe('expandCodeSnippets with include-symbol', () => {
   })
 })
 
+// lincheck-model-checking: Writerside's tag in Markdown, in a <tabs>
+describe('expandCodeSnippets: <code-block src> tags in Markdown', () => {
+  let dir: string
+  const TAG =
+    '     <code-block lang="kotlin"\n                 src="kotlinx-lincheck/CounterStructureTest.kt"\n                 include-symbol="Counter"/>'
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'snippets-'))
+    mkdirSync(join(dir, 'kotlinx-lincheck'))
+    writeFileSync(join(dir, 'kotlinx-lincheck/CounterStructureTest.kt'), COUNTER)
+  })
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true })
+    vi.restoreAllMocks()
+  })
+
+  it('puts the declaration named in the code attribute, as on a topic', async () => {
+    const md = `<tabs>\n <tab id="a" title="A">\n${TAG}\n </tab>\n</tabs>\n`
+    expect(await expandCodeSnippets(md, dir)).toBe(
+      '<tabs>\n <tab id="a" title="A">\n     <code-block lang="kotlin" code="class Counter {&#10;    var value = 0&#10;&#10;    fun inc(): Int = ++value&#10;}"/>\n </tab>\n</tabs>\n'
+    )
+  })
+
+  it('reads the whole file, or the lines picked, without include-symbol', async () => {
+    const out = await expandCodeSnippets('<code-block lang="kotlin" src="kotlinx-lincheck/CounterStructureTest.kt" include-lines="5,9"/>\n', dir)
+    expect(out).toBe('<code-block lang="kotlin" code="class Counter {&#10;}"/>\n')
+  })
+
+  it('escapes the code for the attribute', async () => {
+    const out = await expandCodeSnippets('<code-block lang="kotlin" src="kotlinx-lincheck/CounterStructureTest.kt" include-symbol="localCounter"/>', dir)
+    expect(out).toContain('ThreadLocal&lt;AtomicInteger&gt;')
+    expect(out).not.toContain('src=')
+  })
+
+  it('leaves a tag shown in a fenced code block as written', async () => {
+    const md = '```xml\n<code-block lang="kotlin" src="kotlinx-lincheck/CounterStructureTest.kt"/>\n```\n'
+    expect(await expandCodeSnippets(md, dir)).toBe(md)
+  })
+
+  it('leaves the tag as it was, and reports it, when the snippet is missing', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const md = '<code-block lang="kotlin" src="kotlinx-lincheck/Missing.kt"/>\n'
+    expect(await expandCodeSnippets(md, dir, 'page.md')).toBe(md)
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('page.md'))
+  })
+})
+
 describe('Writerside topics: <code-block include-symbol>', () => {
   let dir: string
   beforeEach(() => {
@@ -237,5 +286,11 @@ describe('published pages', () => {
       return /```[^\n`]*\r?\n[ \t]*```[ \t]*\r?\n(?:[ \t]*\r?\n)?[ \t]*\{[^}\n]*\bsrc="/.test(text) ? [relative(docs, file)] : []
     })
     expect(empty).toEqual([])
+  })
+
+  it('have no <code-block src> tag left unfilled', () => {
+    // The site does not read src: such a block shows empty
+    const unfilled = walk(docs).filter((file) => /<code-block\b[^>]*\ssrc="/.test(readFileSync(file, 'utf8')))
+    expect(unfilled.map((file) => relative(docs, file))).toEqual([])
   })
 })
