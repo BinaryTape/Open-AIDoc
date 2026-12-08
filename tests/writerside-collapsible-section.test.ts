@@ -51,9 +51,13 @@ describe('Writerside collapsible sections', () => {
     expect(html).toMatch(/<details class="ws-collapse">.*<h3 id="earlier-kgp-versions".*<p>One\.<\/p><details class="ws-collapse">.*<h4 id="inner".*<p>Two\.<\/p><\/details><\/details><h3 id="next"/)
   })
 
-  it('is open without a collapsed initial state, and reads the older default-state', async () => {
-    expect(await render('### A {collapsible="true" id="a"}\n\nText.\n')).toMatch(/^<details class="ws-collapse" open>/)
+  it('is folded unless the state is expanded, as Writerside and kotlinlang.org do', async () => {
+    // A section with no state was open; kotlinlang.org folds it
+    // (kmp/multiplatform-dsl-reference#migrate-from-kotlinoptions-to-compileroptions, P2-63).
+    expect(await render('### A {collapsible="true" id="a"}\n\nText.\n')).toMatch(/^<details class="ws-collapse">/)
     expect(await render('### A {collapsible="true" default-state="collapsed"}\n\nText.\n')).toMatch(/^<details class="ws-collapse">/)
+    expect(await render('### A {collapsible="true" initial-collapse-state="expanded"}\n\nText.\n')).toMatch(/^<details class="ws-collapse" open>/)
+    expect(await render('### A {collapsible="true" default-state="expanded"}\n\nText.\n')).toMatch(/^<details class="ws-collapse" open>/)
   })
 
   it('ends a section in a list item with the item', async () => {
