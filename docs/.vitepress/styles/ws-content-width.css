@@ -1,6 +1,10 @@
 /*
  * The body column of Writerside pages, as on kotlinlang.org and ktor.io (P2-45):
- * - up to 706px wide (VitePress: 688px);
+ * - text up to 706px wide (VitePress: 688px), lists 716px and the title 820px;
+ *   tables, tab groups and collapsible blocks take the whole column, up to
+ *   870px, as do chapters, though the text and code inside them stay within
+ *   706px (P2-65);
+ *   tables are as wide as the column at any width, as there;
  * - 16px from the screen edges on narrow screens, where VitePress leaves 24px
  *   (32px from 768px), so a 375px phone gets 328px as there;
  * - from 1280px, the outline beside it 210px wide, 29px after the text and 22px
@@ -11,7 +15,52 @@
  * VitePress's rules are scoped (VPDoc.vue), hence .Layout before the class.
  */
 .Layout.doc-framework--writerside .VPDoc.has-aside .content-container {
+  max-width: 870px;
+}
+
+/* The page footer stays as wide as the text */
+.Layout.doc-framework--writerside .VPDoc .VPDocFooter {
   max-width: 706px;
+}
+
+/*
+ * :where() so that blocks with a narrower width of their own keep it; min()
+ * as VitePress's own max-width: 100% (on images) is in a layer, which loses to
+ * any rule outside one.
+ */
+:where(.Layout.doc-framework--writerside .vp-doc > div > :not(.ws-table, .ws-tabs-container, .ws-collapse, .ws-chapter, h1)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-chapter > :not(.ws-table, .ws-tabs-container, .ws-collapse, .ws-chapter)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-tabcontent > :not(.ws-table, .ws-tabs-container, .ws-collapse, .ws-chapter)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-collapse > :not(summary, .ws-table, .ws-tabs-container, .ws-collapse, .ws-chapter)) {
+  max-width: min(706px, 100%);
+}
+
+:where(.Layout.doc-framework--writerside .vp-doc > div > :is(ul, ol)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-chapter > :is(ul, ol)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-tabcontent > :is(ul, ol)),
+:where(.Layout.doc-framework--writerside .vp-doc .ws-collapse > :is(ul, ol)) {
+  max-width: min(716px, 100%);
+}
+
+:where(.Layout.doc-framework--writerside .vp-doc > div > h1) {
+  max-width: min(820px, 100%);
+}
+
+/*
+ * A table as wide as the column, as there; one wider than that scrolls in its
+ * box (markdown-it-ws-table), not the page. VitePress makes the table itself
+ * the scrolling block, as narrow as its content.
+ */
+.Layout.doc-framework--writerside .vp-doc .ws-table {
+  margin: 20px 0;
+  overflow-x: auto;
+}
+
+.Layout.doc-framework--writerside .vp-doc .ws-table > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow-x: visible;
 }
 
 @media (max-width: 959px) {

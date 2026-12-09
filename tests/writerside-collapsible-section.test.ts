@@ -34,7 +34,8 @@ describe('Writerside collapsible sections', () => {
       '<h2 id="apply-the-plugin" tabindex="-1">Apply the plugin</h2><p>Text.</p>' +
       '<details class="ws-collapse"><summary class="ws-collapse__summary">' +
       '<h3 id="earlier-kgp-versions" tabindex="-1">Earlier KGP versions</h3>' +
-      '</summary><table tabindex="0"><thead><tr><th>KGP</th><th>Gradle</th></tr></thead><tbody><tr><td>1.9</td><td>7.6</td></tr></tbody></table>' +
+      // The table in its box (markdown-it-ws-table, P2-65)
+      '</summary><div class="ws-table"><table tabindex="0"><thead><tr><th>KGP</th><th>Gradle</th></tr></thead><tbody><tr><td>1.9</td><td>7.6</td></tr></tbody></table></div>' +
       '</details>' +
       '<h3 id="kotlin-gradle-plugin-data" tabindex="-1">Kotlin Gradle plugin data</h3><p>After.</p>'
     )

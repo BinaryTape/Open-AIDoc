@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 
 // The body column of Writerside pages, as on kotlinlang.org and ktor.io (P2-45):
-// 706px at most, 328px on a 375px phone and 668px at 1280px (both measured
-// with a 15px scrollbar, as there)
+// text 706px at most, 328px on a 375px phone and 668px at 1280px (both
+// measured with a 15px scrollbar, as there); tables, tab groups, collapsible
+// blocks and chapters as wide as the column, up to 870px (P2-65)
 const css = readFileSync('docs/.vitepress/styles/ws-content-width.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 const vitepress = readFileSync('node_modules/vitepress/dist/client/theme-default/components/VPDoc.vue', 'utf8')
 const SCOPE = '.Layout.doc-framework--writerside'
@@ -20,7 +21,7 @@ function declarations(selector: string, query?: string): Record<string, string> 
     body = css.slice(0, css.indexOf('@media'))
   }
   const rule = [...body.matchAll(/([^{}]+)\{([^}]*)\}/g)].find((m) =>
-    m[1].split(',').map((s) => s.trim()).includes(selector))
+    m[1].split(/,(?![^(]*\))/).map((s) => s.trim()).includes(selector))
   expect(rule, selector).toBeDefined()
   return Object.fromEntries(rule![2].split(';').map((d) => d.split(':').map((s) => s.trim())).filter((d) => d[0]))
 }
@@ -31,8 +32,22 @@ describe('the body column of Writerside pages', () => {
     expect(readFileSync('docs/.vitepress/theme/docs-components.ts', 'utf8')).toMatch(/^import '\.\.\/styles\/ws-content-width\.css'$/m)
   })
 
-  it('is at most 706px wide', () => {
-    expect(declarations(`${SCOPE} .VPDoc.has-aside .content-container`)).toEqual({ 'max-width': '706px' })
+  it('is at most 870px wide, its text 706px, lists 716px and the title 820px', () => {
+    expect(declarations(`${SCOPE} .VPDoc.has-aside .content-container`)).toEqual({ 'max-width': '870px' })
+    const WIDE = '.ws-table, .ws-tabs-container, .ws-collapse, .ws-chapter'
+    for (const box of ['.ws-chapter', '.ws-tabcontent']) {
+      expect(declarations(`:where(${SCOPE} .vp-doc ${box} > :not(${WIDE}))`)).toEqual({ 'max-width': 'min(706px, 100%)' })
+      expect(declarations(`:where(${SCOPE} .vp-doc ${box} > :is(ul, ol))`)).toEqual({ 'max-width': 'min(716px, 100%)' })
+    }
+    expect(declarations(`:where(${SCOPE} .vp-doc > div > :not(${WIDE}, h1))`)).toEqual({ 'max-width': 'min(706px, 100%)' })
+    expect(declarations(`:where(${SCOPE} .vp-doc .ws-collapse > :not(summary, ${WIDE}))`)).toEqual({ 'max-width': 'min(706px, 100%)' })
+    expect(declarations(`:where(${SCOPE} .vp-doc > div > h1)`)).toEqual({ 'max-width': 'min(820px, 100%)' })
+    expect(declarations(`${SCOPE} .VPDoc .VPDocFooter`)).toEqual({ 'max-width': '706px' })
+  })
+
+  it('has tables as wide as the column, scrolling in their box when wider', () => {
+    expect(declarations(`${SCOPE} .vp-doc .ws-table`)).toMatchObject({ 'overflow-x': 'auto' })
+    expect(declarations(`${SCOPE} .vp-doc .ws-table > table`)).toMatchObject({ display: 'table', width: '100%' })
   })
 
   it('is 328px on a 375px phone', () => {
@@ -65,7 +80,7 @@ describe('the body column of Writerside pages', () => {
 
   it('leaves the other documentation alone', () => {
     for (const [selector] of css.matchAll(/^\s*([^@{}\n][^{}]*)\{/gm)) {
-      for (const one of selector.split(',')) expect(one.trim().startsWith(SCOPE), one).toBe(true)
+      for (const one of selector.split(/,(?![^(]*\))/)) expect(one.trim().replace(/^:where\(/, '').startsWith(SCOPE), one).toBe(true)
     }
   })
 })
