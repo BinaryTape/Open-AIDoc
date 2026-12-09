@@ -1,0 +1,13 @@
+{
+  "kotlin/api-guidelines-backward-compatibility.md": "2026-10-30",
+  "kotlin/api-guidelines-build-for-multiplatform.md": "2026-07-28",
+  "kotlin/api-guidelines-consistency.md": "2024-06-24",
+  "kotlin/api-guidelines-debuggability.md": "2026-09-07",
+  "kotlin/api-guidelines-informative-documentation.md": "2025-03-26",
+  "kotlin/api-guidelines-introduction.md": "2024-11-26",
+  "kotlin/api-guidelines-minimizing-mental-complexity.md": "2024-06-24",
+  "kotlin/api-guidelines-predictability.md": "2024-06-24",
+  "kotlin/api-guidelines-readability.md": "2026-07-28",
+  "kotlin/api-guidelines-simplicity.md": "2026-06-16",
+  "kotlin/api-guidelines-testability.md": "2024-06-03"
+}

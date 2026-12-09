@@ -1,0 +1,16 @@
+{
+  "kotlin/serialization-cbor.md": "2026-10-23",
+  "kotlin/serialization-configure-json-serialization.md": "2026-10-23",
+  "kotlin/serialization-create-and-use-serializers.md": "2026-10-23",
+  "kotlin/serialization-custom-formats.md": "2026-10-23",
+  "kotlin/serialization-customization-options.md": "2026-10-23",
+  "kotlin/serialization-get-started.md": "2026-10-23",
+  "kotlin/serialization-json-configuration.md": "2026-10-23",
+  "kotlin/serialization-json-elements.md": "2026-10-23",
+  "kotlin/serialization-json-io-sources.md": "2026-10-23",
+  "kotlin/serialization-polymorphism.md": "2026-10-23",
+  "kotlin/serialization-protobuf.md": "2026-10-23",
+  "kotlin/serialization-serialize-builtin-types.md": "2026-10-23",
+  "kotlin/serialization-transform-json.md": "2026-10-23",
+  "kotlin/serialization.md": "2026-10-23"
+}

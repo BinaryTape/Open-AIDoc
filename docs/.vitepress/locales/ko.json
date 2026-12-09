@@ -741,6 +741,7 @@
   "progress.continue": "계속하기",
   "progress.start-over": "처음부터 다시 시작",
   "progress.completed": "완료",
+  "page.last-modified": "마지막 수정: ",
   "admonition.note": "참고",
   "admonition.abstract": "요약",
   "admonition.info": "정보",

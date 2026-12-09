@@ -22,6 +22,7 @@ import '../styles/ws-empty-paragraph.css'
 import '../styles/ws-def.css'
 import '../styles/ws-math.css'
 import '../styles/ws-image-border.css'
+import '../styles/ws-edit-info.css'
 import Deflist from '../component/Deflist.vue'
 import Def from '../component/Def.vue'
 import List from '../component/List.vue'
@@ -48,6 +49,7 @@ import Tip from '../component/Tip.vue'
 import Warning from '../component/Warning.vue'
 import YouTubeVideo from '../component/YouTubeVideo.vue'
 import GifPlayer from '../component/GifPlayer.vue'
+import PageEditInfo from '../component/PageEditInfo.vue'
 
 // The start page section tags share TopicCardSection, told which tag they are.
 const cardSection = (kind: string) => defineComponent({
@@ -109,4 +111,6 @@ export function registerDocsComponents(app: App) {
   app.component('YouTubeVideo', YouTubeVideo)
   // A GIF still until clicked (markdown-it-ws-gif)
   app.component('GifPlayer', GifPlayer)
+  // "Edit page · Last modified" under a Writerside page title (markdown-it-ws-edit-info)
+  app.component('PageEditInfo', PageEditInfo)
 }

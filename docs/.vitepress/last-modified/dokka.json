@@ -1,0 +1,14 @@
+{
+  "kotlin/dokka-cli.md": "2026-11-17",
+  "kotlin/dokka-get-started.md": "2026-11-17",
+  "kotlin/dokka-gradle-configuration-options.md": "2026-12-01",
+  "kotlin/dokka-gradle-troubleshooting-md.md": "2025-12-18",
+  "kotlin/dokka-gradle.md": "2025-12-18",
+  "kotlin/dokka-html.md": "2025-12-18",
+  "kotlin/dokka-introduction.md": "2026-11-17",
+  "kotlin/dokka-javadoc.md": "2025-12-18",
+  "kotlin/dokka-maven.md": "2026-04-16",
+  "kotlin/dokka-migration.md": "2026-11-05",
+  "kotlin/dokka-module-and-package-docs.md": "2025-12-18",
+  "kotlin/dokka-plugins.md": "2026-11-17"
+}

@@ -17,6 +17,8 @@ import { ktorStrategy } from "./sync-strategies/strategy-ktor.mjs";
  *   strategy with its own `source`, see utils/snapshot-source.mjs)
  * - sourceDocRoot: docs root inside the upstream clone (relative)
  * - syncStrategy: SyncStrategy hooks for this upstream layout
+ * - lastModified: record when each page last changed upstream, for the line
+ *   under its title (Writerside sites; utils/last-modified.mjs, P2-2)
  * - lastCheckFile: checkpoint still lives under .github/ (see project plan)
  */
 export const REPOS = [
@@ -62,6 +64,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinStrategy,
+    lastModified: true,
   },
   {
     id: "kotlinx-coroutines",
@@ -77,6 +80,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinStrategy,
+    lastModified: true,
   },
   {
     id: "dokka",
@@ -92,6 +96,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinStrategy,
+    lastModified: true,
   },
   {
     id: "lincheck",
@@ -107,6 +112,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinStrategy,
+    lastModified: true,
   },
   {
     id: "api-guidelines",
@@ -122,6 +128,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinStrategy,
+    lastModified: true,
   },
   {
     // The docs kotlinlang.org publishes for kotlinx.serialization, in
@@ -139,6 +146,7 @@ export const REPOS = [
       dest: "docs/public/kotlin",
     },
     syncStrategy: kotlinSerializationStrategy,
+    lastModified: true,
   },
   {
     id: "ktor",
@@ -154,6 +162,7 @@ export const REPOS = [
       dest: "docs/public/ktor",
     },
     syncStrategy: ktorStrategy,
+    lastModified: true,
   },
   {
     id: "kmp",
@@ -169,6 +178,7 @@ export const REPOS = [
       dest: "docs/public/kmp",
     },
     syncStrategy: kmpStrategy,
+    lastModified: true,
   },
   {
     id: "koog",

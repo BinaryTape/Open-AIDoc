@@ -740,6 +740,7 @@
   "progress.continue": "続ける",
   "progress.start-over": "最初からやり直す",
   "progress.completed": "完了",
+  "page.last-modified": "最終更新日：",
   "admonition.note": "注記",
   "admonition.abstract": "概要",
   "admonition.info": "情報",

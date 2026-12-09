@@ -2,6 +2,7 @@
 import {computed} from "vue";
 import {useData} from "vitepress";
 import {findLabel, labelColorClass, labelsDocType} from "../utils/writerside-labels";
+import PageEditInfo from "./PageEditInfo.vue";
 
 const props = defineProps({
   id: {
@@ -50,6 +51,10 @@ const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}
         :data-ws-label-class="labelRef ? colorClass : undefined"
         :data-ws-label-description="label?.description"
     >{{ props.title }}</component>
+    <!-- Under the page's title (no level, or 1 where a label made the H1 a TopicTitle):
+         "Edit page · Last modified" (P2-2); inside the root,
+         which a second root would turn into a fragment on every labelled heading -->
+    <PageEditInfo v-if="!props.level || Number(props.level) === 1"/>
   </div>
 </template>
 

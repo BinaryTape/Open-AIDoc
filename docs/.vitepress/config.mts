@@ -16,6 +16,7 @@ import { vueCompilerOptions } from './config/vue-template.config'
 import { NOSCRIPT_AOS } from './config/noscript.config'
 import { WS_INLINE_TAGS } from './config/inline-tags.config'
 import { docFrameworkClass } from './doc-frameworks'
+import { readLastModified, upstreamModifiedOf } from './utils/last-modified'
 import { kotlinDocsDark, kotlinDocsLight } from './plugins/shiki/kotlin-docs-themes'
 
 // ===== Vite plugins =====
@@ -27,6 +28,8 @@ const mkDiffGrammarPath = resolve(__dirname, './plugins/shiki/shiki-mk-diff.json
 const mkDiffGrammar = JSON.parse(readFileSync(mkDiffGrammarPath, 'utf-8'))
 // Scopes Kotlin's and Groovy's punctuation and trailing-lambda calls the way Prism
 // (kotlinlang.org, ktor.io) tells them apart, for the kotlin-docs themes (P2-8).
+// When each Writerside page last changed upstream, recorded by the docs pipeline (P2-2)
+const upstreamDates = readLastModified(resolve(__dirname, 'last-modified'))
 const kotlinDocsPunctuation = JSON.parse(readFileSync(resolve(__dirname, './plugins/shiki/shiki-kotlin-punctuation.json'), 'utf-8'))
 
 /**
@@ -123,6 +126,14 @@ export default defineConfig({
     const frameworkClass = docFrameworkClass(pageData.relativePath)
     if (frameworkClass) {
       pageData.frontmatter.pageClass = [pageData.frontmatter.pageClass, frameworkClass].filter(Boolean).join(' ')
+    }
+    // The "Edit page · Last modified" line under the title, as on kotlinlang.org
+    // and ktor.io (component/PageEditInfo.vue); it carries the edit link, so the
+    // footer's goes (P2-2)
+    const upstreamModified = upstreamModifiedOf(pageData.relativePath, upstreamDates)
+    if (upstreamModified) {
+      pageData.upstreamModified = upstreamModified
+      pageData.frontmatter.editLink = false
     }
   },
 

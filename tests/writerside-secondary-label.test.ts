@@ -102,7 +102,8 @@ describe('secondary labels on a page', () => {
 
   it('renders the labels of a topic under its title, with their description', async () => {
     const html = await render('[//]: # (title: 完全共享代码：时区选择器应用)\n<secondary-label ref="IntelliJ IDEA"/>\n<secondary-label ref="Android Studio"/>\n\n本教程。\n', 'kmp/compose-multiplatform-new-project.md')
-    expect(html).toMatch(/<\/h1>\n<div class="ws-labels"><span class="ws-label ws-label--blue" title="This tutorial works with IntelliJ IDEA.">IntelliJ IDEA<\/span><span class="ws-label ws-label--green" title="This tutorial works with Android Studio.">Android Studio<\/span><\/div>/)
+    // In one row with the "Edit page · Last modified" line, first (markdown-it-ws-edit-info, P2-2)
+    expect(html).toMatch(/<\/h1>\n<div class="ws-subtitle"><div class="ws-labels"><span class="ws-label ws-label--blue" title="This tutorial works with IntelliJ IDEA.">IntelliJ IDEA<\/span><span class="ws-label ws-label--green" title="This tutorial works with Android Studio.">Android Studio<\/span><\/div><PageEditInfo \/><\/div>/)
   })
 
   it('shows the id of a label labels.list does not have, and warns', async () => {
