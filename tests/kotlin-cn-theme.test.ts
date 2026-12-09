@@ -27,7 +27,7 @@ describe('the kotlin-cn theme', () => {
   it('loads the documentation styles of the main site', () => {
     const shared = readFileSync('docs/.vitepress/theme/docs-components.ts', 'utf8')
     const styles = [...shared.matchAll(/^import '\.\.\/styles\/([^']+)'/gm)].map((m) => m[1])
-    expect(styles).toHaveLength(17)
+    expect(styles).toHaveLength(18)
     expect(styles).toEqual(expect.arrayContaining(['ws-label.css', 'ws-image-border.css', 'mk-admonition.css', 'mkdocs-grid-cards.css']))
     const main = readFileSync('docs/.vitepress/theme/index.ts', 'utf8')
     expect(main).not.toMatch(/^import '\.\.\/styles\//m)

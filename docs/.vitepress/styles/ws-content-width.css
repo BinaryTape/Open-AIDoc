@@ -1,0 +1,73 @@
+/*
+ * The body column of Writerside pages, as on kotlinlang.org and ktor.io (P2-45):
+ * - up to 706px wide (VitePress: 688px);
+ * - 16px from the screen edges on narrow screens, where VitePress leaves 24px
+ *   (32px from 768px), so a 375px phone gets 328px as there;
+ * - from 1280px, the outline beside it 210px wide, 29px after the text and 22px
+ *   from the right edge (VitePress: 224px, 64px and 32px), so the column is
+ *   668px at 1280px as there.
+ * - on phones, code blocks inside those 16px as there, not across the screen
+ *   (VitePress pulls them 24px out, which would now scroll the page sideways).
+ * VitePress's rules are scoped (VPDoc.vue), hence .Layout before the class.
+ */
+.Layout.doc-framework--writerside .VPDoc.has-aside .content-container {
+  max-width: 706px;
+}
+
+@media (max-width: 959px) {
+  .Layout.doc-framework--writerside .VPDoc {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* The label's background starts at the screen edge (TopicTitle.vue: 24px) */
+  .Layout.doc-framework--writerside .ws-topic-label {
+    left: -16px;
+  }
+}
+
+/* As VitePress and theme/style.css do from 640px */
+@media (max-width: 639px) {
+  .Layout.doc-framework--writerside .vp-doc div[class*='language-'],
+  .Layout.doc-framework--writerside .vp-doc .vp-block {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 8px;
+  }
+
+  .Layout.doc-framework--writerside .vp-code-group .tabs {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .Layout.doc-framework--writerside .vp-code-block-title-bar {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .Layout.doc-framework--writerside .vp-code-block-title > div[class*='language-'] {
+    border-radius: 0 0 8px 8px !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .Layout.doc-framework--writerside .VPDoc {
+    padding-right: 22px;
+  }
+
+  .Layout.doc-framework--writerside .VPDoc .content {
+    padding-right: 0;
+  }
+
+  .Layout.doc-framework--writerside .VPDoc .aside {
+    padding-left: 29px;
+    max-width: 239px;
+  }
+
+  .Layout.doc-framework--writerside .VPDoc .aside-container,
+  .Layout.doc-framework--writerside .VPDoc .aside-curtain {
+    width: 210px;
+  }
+}
