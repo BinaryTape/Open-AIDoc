@@ -41,18 +41,33 @@ const docRoot = (repoConfig) => path.posix.normalize(repoConfig.sourceDocRoot.re
  * @returns {Promise<string[]>}
  */
 export async function pagesOf(repoConfig, cloneDir) {
+  return [...(await pageSourcesOf(repoConfig, cloneDir)).keys()].sort();
+}
+
+/**
+ * Each page a clone's docs produce, with the file it comes from (relative to
+ * the clone). When several files map to one page, the one in a Writerside
+ * `topics/` directory: the Kotlin family flattens those over the stale
+ * copies some repositories keep next to them (lincheck's
+ * docs/lincheck-guide.md and docs/topics/lincheck-guide.md).
+ * @returns {Promise<Map<string, string>>}
+ */
+export async function pageSourcesOf(repoConfig, cloneDir) {
   const strategy = repoConfig.syncStrategy;
   const found = await Promise.all(strategy.getDocPatterns().map((pattern) => glob(pattern, { cwd: cloneDir, nodir: true, dot: true })));
   const published = await strategy.getPublishedPages?.(cloneDir);
   const root = docRoot(repoConfig);
-  const pages = new Set();
-  for (const file of found.flat().map((f) => f.replaceAll("\\", "/"))) {
+  const pages = new Map();
+  const inTopics = (file) => (/(^|\/)topics\//.test(file) ? 0 : 1);
+  const files = found.flat().map((f) => f.replaceAll("\\", "/"));
+  files.sort((a, b) => inTopics(a) - inTopics(b) || a.localeCompare(b));
+  for (const file of files) {
     const mapped = strategy.mapDocPath(file);
     if (!mapped || (published && !published.has(mapped))) continue;
     const page = path.posix.relative(root, mapped);
-    if (!page.startsWith("..")) pages.add(page);
+    if (!page.startsWith("..") && !pages.has(page)) pages.set(page, file);
   }
-  return [...pages].sort();
+  return pages;
 }
 
 /** @returns {Promise<string[] | null>} null before the first inventory */

@@ -8,6 +8,7 @@ import { REPOS, validateRepos } from "./repos.config.mjs";
 import { mergeWork, readPending, writePending } from "./utils/pending.mjs";
 import { FatalApiError } from "./utils/llm-retry.mjs";
 import { removeStalePages } from "./utils/stale-pages.mjs";
+import { writeLastModified } from "./utils/last-modified.mjs";
 import { applyRepoArtifacts, exportRepoChanges, formatSyncReport, stageChanges, updatedRepoIds } from "./sync-artifacts.mjs";
 
 const Logger = {
@@ -99,6 +100,9 @@ async function sync(context) {
     await sourceOf(repoConfig).update(repoConfig, context);
     // Before postSync, so a sidebar written there no longer lists removed pages
     await removeStale(context, repoConfig);
+    // When each page last changed upstream, for the line under its title (P2-2)
+    const lastModified = await writeLastModified(repoConfig, repoConfig.cloneDir);
+    if (lastModified) context.gitAddPaths.add(lastModified);
     await repoConfig.syncStrategy.postSync(
       repoConfig.cloneDir,
       context,

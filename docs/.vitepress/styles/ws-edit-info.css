@@ -1,0 +1,57 @@
+/*
+ * The "Edit page · Last modified" line under a Writerside page's title
+ * (component/PageEditInfo.vue, P2-2), as on kotlinlang.org (.sub-title):
+ * 12px under the title and 32px above the text, 13px type, the date in the
+ * secondary text colour, a 24px GitHub icon (its mark 18px) before the link.
+ * A page's secondary labels come first on the same line, 8px apart
+ * (.ws-subtitle, markdown-it-ws-edit-info).
+ */
+.vp-doc .ws-edit-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0 32px;
+  font-size: 13px;
+  line-height: 25px;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .ws-edit-info__icon {
+  width: 18px;
+  height: 18px;
+  margin: 0 5px 0 3px;
+  color: var(--vp-c-text-1);
+}
+
+/* Underlined by a 1px rule at 20% of the text colour; no external link arrow (.no-icon) */
+.vp-doc .ws-edit-info__edit {
+  margin-right: 4px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  color: var(--vp-c-text-1);
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.vp-doc .ws-edit-info__edit:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .ws-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 32px;
+}
+
+.vp-doc .ws-subtitle .ws-labels,
+.vp-doc .ws-subtitle .ws-edit-info {
+  margin: 0;
+}
+
+/* The title keeps its gap above the text only without the line under it */
+.vp-doc h1:has(+ .ws-edit-info),
+.vp-doc h1:has(+ .ws-subtitle) {
+  margin-bottom: 0;
+}
