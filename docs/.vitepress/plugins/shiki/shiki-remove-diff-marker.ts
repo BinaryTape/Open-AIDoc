@@ -20,6 +20,10 @@ export default function shikiRemoveDiffMarker(): ShikiTransformer {
         let open: string | undefined
         const out: ThemedToken[] = []
         for (const token of line) {
+          if (!open && !marker.test(token.content)) {
+            out.push(token)
+            continue
+          }
           let offset = token.offset
           for (const piece of token.content.split(marker)) {
             if (marker.test(piece)) {

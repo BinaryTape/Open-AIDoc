@@ -39,6 +39,8 @@ describe('a diff and its Critic marks (P2-83)', () => {
     const kotlin = html('println("Cars: ${++carsInGarage}")\n-1\n', 'kotlin')
     expect(kotlin).toContain('++')
     expect(kotlin).not.toMatch(/critic-|diff-/)
+    // an empty line keeps its empty token
+    expect(html('a\n\nb', 'text')).toContain('<span class="line"><span></span></span>')
   })
 
   it('colours them as Material does', () => {
