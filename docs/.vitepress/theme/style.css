@@ -382,6 +382,13 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   margin: 0 !important;
 }
 
+/* No language name in the corner of a code block: kotlinlang.org, ktor.io,
+   docs.koog.ai, SQLDelight and Coil (Material) and insert-koin.io
+   (Docusaurus) show none (P2-69) */
+.vp-doc div[class*='language-'] > span.lang {
+  display: none;
+}
+
 /*
  * A diff's + and - lines and Critic marks, with Material for MkDocs' colours
  * (SQLDelight, P2-83; plugins/shiki/shiki-remove-diff-marker.ts).

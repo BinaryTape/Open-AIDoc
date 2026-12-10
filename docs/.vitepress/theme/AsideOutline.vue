@@ -60,7 +60,7 @@ function activate(hash: string | null) {
     return
   }
   link.classList.add('active')
-  // The marker is 18px high, centred on the item's 32px line
+  // The marker is 18px high, centred on the item's first 20px line (6px below its top)
   const box = marker.value.parentElement!.getBoundingClientRect()
   marker.value.style.top = link.getBoundingClientRect().top - box.top + 7 + 'px'
   marker.value.style.opacity = '1'
@@ -198,13 +198,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   position: relative;
   z-index: 1;
   display: block;
-  line-height: 32px;
+  padding: 6px 0;
+  line-height: 20px;
   font-size: 14px;
   font-weight: 400;
   color: var(--vp-c-text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   transition: color 0.5s;
 }
 
