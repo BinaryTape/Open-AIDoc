@@ -35,6 +35,7 @@ import markdownItWsImageBorder from "../plugins/markdown/writerside/markdown-it-
 import markdownItWsVideo from "../plugins/markdown/writerside/markdown-it-ws-video"
 import markdownItWsEditInfo from "../plugins/markdown/writerside/markdown-it-ws-edit-info"
 import markdownItWsTable from "../plugins/markdown/writerside/markdown-it-ws-table"
+import markdownItWsExternalLink from "../plugins/markdown/writerside/markdown-it-ws-external-link"
 import { markdownItRewriteLinks } from '../plugins/markdown/writerside/markdown-it-ws-inline-link'
 
 // ===== MkDocs plugins =====
@@ -190,6 +191,7 @@ export function registerMarkdownPlugins(md: any) {
   // "Edit page · Last modified" under a Writerside page's title (P2-2)
   md.use(markdownItWsEditInfo)
   md.use(markdownItWsTable)
+  md.use(markdownItWsExternalLink)
 
   // Auto-titling (must be registered last as it overrides md.parse)
   md.use(markdownItAutoTitle)

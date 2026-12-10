@@ -34,14 +34,26 @@ describe('the arrow after an external link', () => {
       const i = css.indexOf(start)
       return i < 0 ? '' : css.slice(i, css.indexOf('}', i) + 1)
     }
-    const arrow = block(".Layout.doc-framework--writerside :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:is(.no-icon, svg a, :has(img, svg), .ws-card-link, .ws-link-group a))::after {")
+    const arrow = block(".Layout.doc-framework--writerside :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:is(.no-icon, svg a, :has(img, svg), .ws-card-link, .ws-link-group a, .executable-fragment-wrapper a))::after {")
     for (const decl of ["content: '↗';", 'margin-left: 4px;', 'color: inherit;', 'background: none;', 'mask-image: none;']) expect(arrow).toContain(decl)
     // the size of the link's text, as on kotlinlang.org (13px is the smaller "Edit page" link's)
     expect(arrow).not.toContain('font-size')
     // VitePress's own arrow stays off (themeConfig.externalLinkIcon): the MkDocs and
     // Docusaurus sites keep none, as docs.koog.ai and insert-koin.io have
     expect(readFileSync('docs/.vitepress/config.mts', 'utf8')).not.toMatch(/externalLinkIcon\s*:\s*true/)
-    expect(css.match(/content: '↗';/g)).toHaveLength(1)
+    expect(css.match(/content: '↗';/g)).toHaveLength(2)
+  })
+
+  it("leaves it off the Playground's link and puts it after the sidebar's links to other sites (P2-72)", () => {
+    const css = readFileSync('docs/.vitepress/theme/style.css', 'utf8').replace(/\r\n/g, '\n')
+    // "Open in Playground →" has none on kotlinlang.org
+    expect(css).toContain('.ws-link-group a, .executable-fragment-wrapper a))::after {')
+    // .toc-item--external::after on kotlinlang.org: the arrow 4px after the item's text
+    const i = css.indexOf(".Layout.doc-framework--writerside .VPSidebar a[href*='://'] .text::after {")
+    expect(i).toBeGreaterThan(-1)
+    const sidebar = css.slice(i, css.indexOf('}', i))
+    expect(sidebar).toContain("content: '↗';")
+    expect(sidebar).toContain('margin-left: 4px;')
   })
 })
 

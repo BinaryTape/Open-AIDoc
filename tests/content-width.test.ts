@@ -55,10 +55,12 @@ describe('the body column of Writerside pages', () => {
     expect(375 - 15 - px(doc['padding-left']) - px(doc['padding-right'])).toBe(328)
   })
 
-  it('keeps code blocks and the label background inside the screen on phones', () => {
-    // VitePress pulls them 24px out on phones, past the 16px now left
-    const doc = declarations(`${SCOPE} .VPDoc`, 'max-width: 959px')
-    expect(declarations(`${SCOPE} .ws-topic-label`, 'max-width: 959px').left).toBe(`-${doc['padding-left']}`)
+  it('keeps code blocks inside the screen on phones, and the label over the title', () => {
+    // VitePress pulls code blocks 24px out on phones, past the 16px now left.
+    // Without a sidebar ktor.io lines the label up with the title, its
+    // background starting 24px before it (P2-75)
+    expect(declarations(`${SCOPE} .ws-topic-label`, 'max-width: 959px').left).toBe('0')
+    expect(declarations(`${SCOPE} .ws-topic-label-background`, 'max-width: 959px').left).toBe('-24px')
     for (const selector of [`${SCOPE} .vp-doc div[class*='language-']`, `${SCOPE} .vp-code-group .tabs`, `${SCOPE} .vp-code-block-title-bar`]) {
       expect(declarations(selector, 'max-width: 639px'), selector).toMatchObject({ 'margin-left': '0', 'margin-right': '0' })
     }
