@@ -26,4 +26,14 @@
 .ws-tldr :deep(p) {
   margin: 0;
 }
+
+/* As ktor.io's .micro-format__content (P2-73): 8px between the lines of the
+   box, and the border of its dark theme (--wh-color-border-default) */
+.ws-tldr :deep(p:not(:empty) ~ p:not(:empty)) {
+  margin-top: 8px;
+}
+
+:global(.dark) .ws-tldr {
+  border-color: #474749;
+}
 </style>

@@ -42,15 +42,17 @@ defineProps<{
   padding-left: 16px;
 }
 
+/* A long title wraps, as on kotlinlang.org, ktor.io and the other official
+   sites, instead of being cut with "…" (P2-77). One line is still 32px high,
+   20px of it the line, and AsideOutline.vue centres its marker on that line. */
 .outline-link {
   display: block;
-  line-height: 32px;
+  padding: 6px 0;
+  line-height: 20px;
   font-size: 14px;
   font-weight: 400;
   color: var(--vp-c-text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   transition: color 0.5s;
 }
 

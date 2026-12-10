@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 // text 706px at most, 328px on a 375px phone and 668px at 1280px (both
 // measured with a 15px scrollbar, as there); tables, tab groups, collapsible
 // blocks and chapters as wide as the column, up to 870px (P2-65)
-const css = readFileSync('docs/.vitepress/styles/ws-content-width.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+const css = readFileSync('docs/.vitepress/styles/ws-content-width.css', 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '')
 const vitepress = readFileSync('node_modules/vitepress/dist/client/theme-default/components/VPDoc.vue', 'utf8')
 const SCOPE = '.Layout.doc-framework--writerside'
 
