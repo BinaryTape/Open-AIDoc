@@ -69,9 +69,15 @@
     padding-right: 16px;
   }
 
-  /* The label's background starts at the screen edge (TopicTitle.vue: 24px) */
+  /* Without a sidebar the label lines up with the title, and its background
+     starts 24px before it, off the screen (TopicTitle.vue hangs the label 24px
+     out instead; P2-75) */
   .Layout.doc-framework--writerside .ws-topic-label {
-    left: -16px;
+    left: 0;
+  }
+
+  .Layout.doc-framework--writerside .ws-topic-label-background {
+    left: -24px;
   }
 }
 

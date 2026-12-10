@@ -13,7 +13,7 @@ describe('URLs inside HTML links', () => {
   it('does not linkify the URL text of an HTML link', async () => {
     // Was <a href="…"><a href="…" target="_blank" rel="noreferrer">…</a></a>.
     const html = await render('Go to <a href="http://0.0.0.0:8080/tasks">http://0.0.0.0:8080/tasks</a> now.')
-    expect(html.trim()).toBe('<p>Go to <a href="http://0.0.0.0:8080/tasks">http://0.0.0.0:8080/tasks</a> now.</p>')
+    expect(html.trim()).toBe('<p>Go to <a href="http://0.0.0.0:8080/tasks" target="_blank" rel="noreferrer">http://0.0.0.0:8080/tasks</a> now.</p>')
   })
 
   it.each([

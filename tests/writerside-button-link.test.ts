@@ -43,7 +43,7 @@ describe('Writerside button links', () => {
       '* 加入社区：\n\n  <a href="https://slack-chats.kotlinlang.org/c/webassembly" as="button" mode="rock" icon="arrow-right" icon-position="right">加入</a>\n',
       'kotlin/wasm-get-started.md'
     )
-    expect(html).toContain('<a href="https://slack-chats.kotlinlang.org/c/webassembly" class="ws-button ws-button--rock ws-button--arrow-right ws-button--icon-right no-icon">加入</a>')
+    expect(html).toContain('<a href="https://slack-chats.kotlinlang.org/c/webassembly" class="ws-button ws-button--rock ws-button--arrow-right ws-button--icon-right no-icon" target="_blank" rel="noreferrer">加入</a>')
   })
 
   it('handles a button in a topic paragraph, with an escaped href', async () => {
@@ -51,7 +51,7 @@ describe('Writerside button links', () => {
       '<topic title="T">\n<p><a as="button" href="https://kotlinlang.org/case-studies/?type=multiplatform&amp;platforms=ios" mode="rock" icon="arrow-right" icon-position="right">探索</a></p>\n</topic>\n',
       'kmp/kmp-for-ios.md'
     )
-    expect(html).toContain('<a href="https://kotlinlang.org/case-studies/?type=multiplatform&amp;platforms=ios" class="ws-button ws-button--rock ws-button--arrow-right ws-button--icon-right no-icon">')
+    expect(html).toContain('<a href="https://kotlinlang.org/case-studies/?type=multiplatform&amp;platforms=ios" class="ws-button ws-button--rock ws-button--arrow-right ws-button--icon-right no-icon" target="_blank" rel="noreferrer">')
   })
 
   it('makes a button without a mode a rock one, as kotlinlang.org does', async () => {

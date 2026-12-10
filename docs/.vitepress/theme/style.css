@@ -382,6 +382,37 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   margin: 0 !important;
 }
 
+/*
+ * A diff's + and - lines and Critic marks, with Material for MkDocs' colours
+ * (SQLDelight, P2-83; plugins/shiki/shiki-remove-diff-marker.ts).
+ */
+.vp-doc .shiki .diff-ins,
+.vp-doc .shiki .critic-ins {
+  background-color: rgba(11, 213, 112, 0.15);
+}
+.vp-doc .shiki .diff-del,
+.vp-doc .shiki .critic-del {
+  background-color: rgba(245, 80, 61, 0.15);
+}
+.vp-doc .shiki .diff-ins,
+.vp-doc .shiki .diff-del {
+  margin: 0 -0.125em;
+  padding: 0 0.125em;
+  border-radius: 2px;
+}
+.vp-doc .shiki .critic-ins {
+  text-decoration: underline;
+}
+.vp-doc .shiki .critic-del {
+  text-decoration: line-through;
+}
+.vp-doc .shiki .critic-mark {
+  background-color: rgba(255, 255, 0, 0.5);
+}
+.dark .vp-doc .shiki .critic-mark {
+  background-color: rgba(66, 135, 255, 0.3);
+}
+
 /* VitePress code blocks bleed to the edges on phones; so does the title. */
 @media (max-width: 639px) {
   .vp-code-block-title > div[class*='language-'] {
@@ -537,8 +568,9 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
    which is off. On Writerside pages (the framework's class on .Layout, from
    transformPageData in config.mts) this gives that ::after the text arrow, with
    VitePress's selector, and undoes its mask, padding and colour. inline-block
-   keeps our links' underline off the arrow (the official links have none). */
-.Layout.doc-framework--writerside :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:is(.no-icon, svg a, :has(img, svg), .ws-card-link, .ws-link-group a))::after {
+   keeps our links' underline off the arrow (the official links have none).
+   The Playground's "Open in Playground →" has none there either (P2-72). */
+.Layout.doc-framework--writerside :is(.vp-doc a[href*='://'], .vp-doc a[target='_blank']):not(:is(.no-icon, svg a, :has(img, svg), .ws-card-link, .ws-link-group a, .executable-fragment-wrapper a))::after {
     content: '↗';
     display: inline-block;
     margin-left: 4px;
@@ -547,6 +579,13 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
     color: inherit;
     -webkit-mask-image: none;
     mask-image: none;
+}
+
+/* The sidebar's links to other sites (Kotlin's grammar and specification…) have
+   the arrow too: .toc-item--external::after on kotlinlang.org and ktor.io (P2-72) */
+.Layout.doc-framework--writerside .VPSidebar a[href*='://'] .text::after {
+    content: '↗';
+    margin-left: 4px;
 }
 
 /* An image for one colour scheme only (P2-60): Material shows `img.png#only-light`
