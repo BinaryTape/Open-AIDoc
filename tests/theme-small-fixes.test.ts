@@ -26,7 +26,9 @@ describe('the TL;DR box', () => {
     expect(rule(vue, '.ws-tldr :deep(p:not(:empty) ~ p:not(:empty))')).toContain('margin-top: 8px')
   })
   it('has the dark border in the dark theme', () => {
-    expect(rule(vue, ':global(.dark) .ws-tldr')).toContain('border-color: #474749')
+    expect(rule(vue, '.dark .ws-tldr')).toContain('border-color: #474749')
+    // scoped CSS turns ':global(.dark) .ws-tldr' into a rule for .dark alone
+    expect(vue).not.toContain(':global(')
   })
 })
 

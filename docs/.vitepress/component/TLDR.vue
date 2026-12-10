@@ -33,7 +33,7 @@
   margin-top: 8px;
 }
 
-:global(.dark) .ws-tldr {
+.dark .ws-tldr {
   border-color: #474749;
 }
 </style>
