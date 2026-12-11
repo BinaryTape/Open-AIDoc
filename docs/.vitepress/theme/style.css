@@ -408,9 +408,12 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
 /* Images and videos sit in the line, as browsers place them and Material for
    MkDocs and Docusaurus leave them; VitePress makes them blocks (P2-88).
    Koin's Maven badges then follow their label, and a video in a centred
-   paragraph (Coil recipes) is centred. */
+   paragraph (Coil recipes) is centred. Without VitePress's 16px margins,
+   which in the line would push it apart; as a block they merged into the
+   paragraph's. */
 .Layout:is(.doc-framework--mkdocs, .doc-framework--docusaurus) .vp-doc :is(img, video) {
   display: inline;
+  margin: 0;
 }
 
 /*

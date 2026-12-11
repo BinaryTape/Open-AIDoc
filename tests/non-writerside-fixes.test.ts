@@ -71,7 +71,7 @@ describe('Koog buttons and the BETA label', () => {
 // VitePress makes them blocks, so Koin's Maven badges each took a line (P2-88)
 describe('images and videos in MkDocs and Docusaurus pages', () => {
   it('sit in the line', () => {
-    expect(rule(style, '.Layout:is(.doc-framework--mkdocs, .doc-framework--docusaurus) .vp-doc :is(img, video)')).toContain('display: inline')
+    expect(rule(style, '.Layout:is(.doc-framework--mkdocs, .doc-framework--docusaurus) .vp-doc :is(img, video)')).toMatch(/display: inline;\s*margin: 0;/)
   })
 })
 
