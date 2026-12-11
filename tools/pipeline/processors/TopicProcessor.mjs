@@ -172,6 +172,10 @@ export async function processTopicContentAsync(currentFilePath, docsPath, topicC
                 return `<a href="#${anchor[1]}">${inner}</a>`;
             }
             if (!hrefMatch) return match; // a link target: <a id="x"></a>
+            // <a href="x.md" as="button" mode="rock">: the site draws it as a
+            // button (markdown-it-ws-button-link) and rewrites the href itself;
+            // as a <Links> card the button attributes would be lost.
+            if (/(?:^|\s)as\s*=\s*["']?button\b/i.test(attrs)) return match;
 
             const summaryMatch = attrs.match(/summary="([^"]+)"/);
             // <a href="server-plugins.md" anchor="install">: a section of another page

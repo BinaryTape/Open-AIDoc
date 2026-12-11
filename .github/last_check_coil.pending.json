@@ -1,0 +1,11 @@
+{
+  "docs/overview.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: drop the README line that points at the docs site, as upstream deploy_docs.sh does (P3-53)"
+  }
+}
