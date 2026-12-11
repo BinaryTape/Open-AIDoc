@@ -60,7 +60,8 @@ const languageName = (lang: string) => LANGUAGE_NAMES[lang] ?? lang.charAt(0).to
  * `<tabs>` can hold code blocks with no `<tab>` around them
  * (compatibility-guide-15): kotlinlang.org makes each block a tab named for
  * its language. Tabs.vue takes its labels from `<tab title>`, so ours were
- * empty (P2-97). Give each such block its tab.
+ * empty (P2-97). Give each such block its tab. A block in a `<tab>`, or in
+ * the `<TabItem>` of Ktor's pages, already has one.
  */
 export function tabBareCodeBlocks(state: any): void {
     const tokens = state.tokens;
@@ -68,7 +69,7 @@ export function tabBareCodeBlocks(state: any): void {
     for (let i = 0; i < tokens.length; i++) {
         const token = tokens[i];
         if (token.type === 'html_block') {
-            for (const [, close, name, self] of token.content.matchAll(/<(\/?)(tabs?)\b[^>]*?(\/?)>/gi)) {
+            for (const [, close, name, self] of token.content.matchAll(/<(\/?)(tabs|tab|tabitem)\b[^>]*?(\/?)>/gi)) {
                 if (self) continue;
                 const step = close ? -1 : 1;
                 if (name.toLowerCase() === 'tabs') tabs += step; else tab += step;

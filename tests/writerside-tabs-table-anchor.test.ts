@@ -26,6 +26,12 @@ describe('code blocks right in <tabs>', () => {
     const html = await render(`<tabs>\n<tab title="Gradle">\n\n${fence('kotlin', 'val a = 1')}\n</tab>\n</tabs>\n`, 'kotlin/gradle-compiler-options.md')
     expect(html.match(/<tab\b/g)).toHaveLength(1)
   })
+
+  it('leaves the blocks of a Ktor <TabItem>, and those after the tabs, alone', async () => {
+    const src = `<Tabs>\n<TabItem title="Application.kt">\n\n${fence('kotlin', 'val a = 1')}\n</TabItem>\n</Tabs>\n\n${fence('kotlin', 'val b = 2')}`
+    const html = await render(src, 'ktor/server-engines.md')
+    expect(html).not.toMatch(/<tab\b/)
+  })
 })
 
 // The table of kmp/ios-ci-cd-teamcity: no header row in the original, ja, ko
