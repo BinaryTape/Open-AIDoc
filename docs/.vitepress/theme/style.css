@@ -389,6 +389,12 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   display: none;
 }
 
+/* Writerside's <anchor name> (P2-99): a link to it stops below the nav bar,
+   as one to a heading does */
+.vp-doc a.ws-anchor {
+  scroll-margin-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 24px);
+}
+
 /* Koin task lists (P2-85), as Docusaurus shows them: no bullets, the
    checkboxes in line with the text around the list; a list inside an item
    keeps its indent */

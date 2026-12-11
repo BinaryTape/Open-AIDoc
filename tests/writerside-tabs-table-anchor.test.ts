@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { createMarkdownRenderer, type MarkdownRenderer } from 'vitepress'
 import { registerMarkdownPlugins } from '../docs/.vitepress/config/markdown.config'
@@ -76,7 +77,12 @@ describe('<anchor name>', () => {
     const src = '| a | b |\n|---|---|\n| x | y <anchor name="includes-cli"/> |\n\n<deflist>\n<def title="offlineMode">\n    <anchor name="includes-json"/>\n    <p>x</p>\n</def>\n</deflist>\n\n<anchor name="maven-compiler-extensions-version"/>\n\nText.\n'
     const html = await render(src, 'zh-Hant/kotlin/dokka-cli.md')
     expect(html).not.toContain('<anchor')
-    for (const id of ['includes-cli', 'includes-json', 'maven-compiler-extensions-version']) expect(html).toContain(`<a id="${id}"></a>`)
+    for (const id of ['includes-cli', 'includes-json', 'maven-compiler-extensions-version']) expect(html).toContain(`<a id="${id}" class="ws-anchor"></a>`)
+  })
+
+  it('stops below the nav bar, as a heading does', () => {
+    const css = readFileSync('docs/.vitepress/theme/style.css', 'utf8')
+    expect(css).toMatch(/\.vp-doc a\.ws-anchor \{\s*scroll-margin-top: calc\(var\(--vp-nav-height\)/)
   })
 })
 

@@ -46,7 +46,7 @@ function forEachHtml(tokens: any[], rewrite: (html: string) => string): void {
  * browser knew no <anchor>, so a link to #x went nowhere (P2-99).
  */
 export function anchorAsLink(html: string): string {
-    return html.replace(/<anchor\s+name\s*=\s*(["'])([^"']+)\1\s*\/?>(?:\s*<\/anchor>)?/gi, '<a id="$2"></a>');
+    return html.replace(/<anchor\s+name\s*=\s*(["'])([^"']+)\1\s*\/?>(?:\s*<\/anchor>)?/gi, '<a id="$2" class="ws-anchor"></a>');
 }
 
 // The names kotlinlang.org gives the languages on tabs
