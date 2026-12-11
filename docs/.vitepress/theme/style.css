@@ -524,6 +524,12 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   color: var(--vp-c-brand-1);
 }
 
+/* The space between two buttons on docs.koog.ai: the line break between
+   them is gone here */
+.vp-doc .md-button + .md-button {
+  margin-left: 0.25em;
+}
+
 .vp-doc .md-button--primary,
 .dark .vp-doc .md-button--primary {
   background-color: #4051b5;

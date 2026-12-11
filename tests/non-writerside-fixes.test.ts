@@ -59,6 +59,7 @@ describe('Koog buttons and the BETA label', () => {
     for (const d of ['border: 2px solid #4051b5', 'border-radius: 2px', 'padding: 0.625em 2em', 'font-weight: 700']) expect(b).toContain(d)
     expect(rule(style, '.vp-doc .md-button--primary,\n.dark .vp-doc .md-button--primary')).toContain('background-color: #4051b5')
     expect(style).toMatch(/\.vp-doc \.md-button:hover,[^{]*\{[^}]*background-color: #4287ff/)
+    expect(rule(style, '.vp-doc .md-button + .md-button')).toContain('margin-left: 0.25em')
   })
 
   it('the BETA label', () => {
