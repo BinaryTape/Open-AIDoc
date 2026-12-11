@@ -10,6 +10,14 @@ export default function markdownItWsRename(md) {
         if (isWritersideDoc(state.env)) forEachHtml(state.tokens, listStyleAsType);
     });
 
+    md.core.ruler.push('ws_anchor', (state) => {
+        if (isWritersideDoc(state.env)) forEachHtml(state.tokens, anchorAsLink);
+    });
+
+    md.core.ruler.push('ws_bare_code_tabs', (state) => {
+        if (isWritersideDoc(state.env)) tabBareCodeBlocks(state);
+    });
+
     // After the attributes of `{type="alpha-lower"}` are set (VitePress's
     // curly_attributes rule): HTML letters a list with type="a" (P2-48).
     md.core.ruler.push('ws_markdown_list_type', (state) => {
@@ -31,6 +39,53 @@ function forEachHtml(tokens: any[], rewrite: (html: string) => string): void {
         }
     }
 }
+
+/**
+ * `<anchor name="x"/>` marks a place to link to (dokka-cli, in a table cell
+ * and in a `<def>`). kotlinlang.org writes it as `<a name="x">`; the
+ * browser knew no <anchor>, so a link to #x went nowhere (P2-99).
+ */
+export function anchorAsLink(html: string): string {
+    return html.replace(/<anchor\s+name\s*=\s*(["'])([^"']+)\1\s*\/?>(?:\s*<\/anchor>)?/gi, '<a id="$2"></a>');
+}
+
+// The names kotlinlang.org gives the languages on tabs
+const LANGUAGE_NAMES: Record<string, string> = {
+    kotlin: 'Kotlin', groovy: 'Groovy', java: 'Java', xml: 'XML', json: 'JSON', yaml: 'YAML',
+    javascript: 'JavaScript', typescript: 'TypeScript', swift: 'Swift', bash: 'Bash', shell: 'Shell',
+};
+const languageName = (lang: string) => LANGUAGE_NAMES[lang] ?? lang.charAt(0).toUpperCase() + lang.slice(1);
+
+/**
+ * `<tabs>` can hold code blocks with no `<tab>` around them
+ * (compatibility-guide-15): kotlinlang.org makes each block a tab named for
+ * its language. Tabs.vue takes its labels from `<tab title>`, so ours were
+ * empty (P2-97). Give each such block its tab.
+ */
+export function tabBareCodeBlocks(state: any): void {
+    const tokens = state.tokens;
+    let tabs = 0, tab = 0;
+    for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        if (token.type === 'html_block') {
+            for (const [, close, name, self] of token.content.matchAll(/<(\/?)(tabs?)\b[^>]*?(\/?)>/gi)) {
+                if (self) continue;
+                const step = close ? -1 : 1;
+                if (name.toLowerCase() === 'tabs') tabs += step; else tab += step;
+            }
+        } else if (token.type === 'fence' && tabs > 0 && tab === 0) {
+            const lang = token.info.trim().split(/[\s{]/)[0];
+            const open = new state.Token('html_block', '', 0);
+            open.content = `<tab title="${escapeAttribute(languageName(lang || 'text'))}">\n`;
+            const close = new state.Token('html_block', '', 0);
+            close.content = '</tab>\n';
+            tokens.splice(i, 1, open, token, close);
+            i += 2;
+        }
+    }
+}
+
+const escapeAttribute = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 const LIST_TYPES = new Set(['bullet', 'decimal', 'none', 'alpha-lower']);
 
