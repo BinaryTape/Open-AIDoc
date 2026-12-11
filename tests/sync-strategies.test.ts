@@ -54,6 +54,16 @@ describe('coil strategy', () => {
     expect(existsSync(join(clone, 'docs/contributing.md'))).toBe(true)
     expect(read('docs/overview.md')).toBe('# Coil\n\n![Coil](/coil/coil_full_colored.svg)\n')
   })
+
+  it('drops the README line that points at the docs site, as deploy_docs.sh does', async () => {
+    write(
+      'README.md',
+      '# Coil\n\nSome text.\n\nCheck out Coil\'s [full documentation here](https://coil-kt.github.io/coil/getting_started/).\n\n## License\n'
+    )
+    await coilStrategy.postDetect({ cloneDir: clone }, { files: [] as string[] })
+
+    expect(read('docs/overview.md')).toBe('# Coil\n\nSome text.\n\n## License\n')
+  })
 })
 
 describe('ktor strategy', () => {
