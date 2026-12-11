@@ -9,4 +9,5 @@ pnpm i
 pnpm docs:dev          # main site
 pnpm kotlin-cn:dev     # Kotlin CN satellite
 pnpm translate         # local translation helper UI
+pnpm translate:watch   # same, restarts when its source changes (not on Windows: reading a file restarts it)
 ```

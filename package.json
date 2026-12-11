@@ -18,7 +18,8 @@
     "kotlin-cn:verify": "node scripts/verify-kotlin-cn-output.mjs",
     "kotlin-cn:check": "pnpm kotlin-cn:build && pnpm kotlin-cn:verify",
     "kotlin-cn:preview": "pnpm kotlin-cn:prepare && vitepress preview sites/kotlin-cn",
-    "translate": "node --import tsx --watch translate-tool/server.mjs",
+    "translate": "node --import tsx translate-tool/server.mjs",
+    "translate:watch": "node --import tsx --watch translate-tool/server.mjs",
     "pipeline:run": "node --import tsx tools/pipeline/docs-pipeline.mjs"
   },
   "author": "",
