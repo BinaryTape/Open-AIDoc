@@ -3,6 +3,7 @@ import path from 'node:path'
 import { CONTENT_LOCALES } from '../../../shared/locales'
 import { toContentRelPath } from '../../../shared/content-paths'
 import { NAV_ITEMS } from './nav.config'
+import { docFramework } from '../doc-frameworks'
 
 /**
  * Redirects for pages removed because upstream moved them.
@@ -78,6 +79,34 @@ export function entryRules(
   return rules.sort()
 }
 
+/**
+ * `_redirects` lines sending the lower-case address of a Writerside page
+ * with capitals in its name to the page (P3-50): Writerside publishes every
+ * topic in lower case, so ktor.io has faq.html for the topic FAQ, and links
+ * copied from there reach `/ktor/faq`, while the page here is `/ktor/FAQ`.
+ * @param urls - URLs of the built pages, e.g. `/ja/ktor/FAQ`
+ */
+export function lowerCaseRules(urls: string[]): string[] {
+  const built = new Set(urls)
+  const rules: string[] = []
+  for (const url of urls) {
+    // Only the page's own name: a locale such as zh-Hant stays as it is
+    const cut = url.lastIndexOf('/') + 1
+    const source = url.slice(0, cut) + url.slice(cut).toLowerCase()
+    if (source === url || built.has(source) || docFramework(url.slice(1)) !== 'Writerside') continue
+    rules.push(`${source} ${url} 301`)
+  }
+  return rules.sort()
+}
+
+/** URLs of the pages built in `outDir`: `ktor/FAQ.html` → `/ktor/FAQ`, `koog/index.html` → `/koog/`. */
+function builtPages(outDir: string): string[] {
+  return (fs.readdirSync(outDir, { recursive: true }) as string[])
+    .map((file) => file.split(path.sep).join('/'))
+    .filter((file) => file.endsWith('.html') && !file.startsWith('assets/'))
+    .map((file) => '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, ''))
+}
+
 function readRedirects(dir: string): Redirect[] {
   if (!fs.existsSync(dir)) return []
   return fs.readdirSync(dir)
@@ -95,8 +124,10 @@ export function writeRedirectsFile(
     fs.existsSync(url.endsWith('/') ? path.join(outDir, url, 'index.html') : path.join(outDir, `${url}.html`))
   const rules = redirectRules(readRedirects(redirectsDir), CONTENT_LOCALES, isBuilt)
   const entries = entryRules(navLinks, CONTENT_LOCALES, isBuilt)
-  if (rules.length + entries.length > CLOUDFLARE_LIMIT) {
-    console.warn(`_redirects: ${rules.length + entries.length} rules, Cloudflare Pages reads only the first ${CLOUDFLARE_LIMIT}.`)
+  const lowerCase = lowerCaseRules(builtPages(outDir))
+  const count = rules.length + entries.length + lowerCase.length
+  if (count > CLOUDFLARE_LIMIT) {
+    console.warn(`_redirects: ${count} rules, Cloudflare Pages reads only the first ${CLOUDFLARE_LIMIT}.`)
   }
 
   const file = path.join(outDir, '_redirects')
@@ -105,6 +136,7 @@ export function writeRedirectsFile(
   const generated = [
     rules.length > 0 ? `# Pages moved upstream (docs/.vitepress/redirects)\n${rules.join('\n')}` : '',
     entries.length > 0 ? `# Doc roots without a page, to their entry page (config/nav.config.ts)\n${entries.join('\n')}` : '',
+    lowerCase.length > 0 ? `# Writerside pages by their lower-case address, as published upstream\n${lowerCase.join('\n')}` : '',
   ]
   const content = [existing, ...generated].filter(Boolean).join('\n\n')
   if (content) fs.writeFileSync(file, content + '\n')

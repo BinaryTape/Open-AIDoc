@@ -47,16 +47,19 @@
 }
 
 /* Beta label after a card title (Koog): `<span class="beta-badge">beta</span>`. */
+/* As docs.koog.ai now draws it (P2-87): white on solid amber, 0.65em with
+   0.04em letter spacing, 0.1em 0.4em inside, 0.25em corners */
 .vp-doc .beta-badge {
   display: inline-block;
   margin-left: 4px;
-  padding: 0 6px;
-  border-radius: 4px;
-  background-color: var(--vp-c-warning-soft);
-  color: var(--vp-c-warning-1);
-  font-size: 12px;
+  padding: 0.1em 0.4em;
+  border-radius: 0.25em;
+  background-color: #f59e0b;
+  color: #fff;
+  font-size: 0.65em;
   font-weight: 700;
-  line-height: 20px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
   text-transform: uppercase;
   vertical-align: middle;
 }

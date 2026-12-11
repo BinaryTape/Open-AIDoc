@@ -389,6 +389,30 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   display: none;
 }
 
+/* Koin task lists (P2-85), as Docusaurus shows them: no bullets, the
+   checkboxes in line with the text around the list; a list inside an item
+   keeps its indent */
+.vp-doc ul.contains-task-list {
+  list-style: none;
+}
+
+.vp-doc :not(.task-list-item) > ul.contains-task-list {
+  padding-left: 0;
+}
+
+.vp-doc .task-list-item > input[type='checkbox'] {
+  margin: 3px 3px 3px 4px;
+  vertical-align: baseline;
+}
+
+/* Images and videos sit in the line, as browsers place them and Material for
+   MkDocs and Docusaurus leave them; VitePress makes them blocks (P2-88).
+   Koin's Maven badges then follow their label, and a video in a centred
+   paragraph (Coil recipes) is centred. */
+.Layout:is(.doc-framework--mkdocs, .doc-framework--docusaurus) .vp-doc :is(img, video) {
+  display: inline;
+}
+
 /*
  * A diff's + and - lines and Critic marks, with Material for MkDocs' colours
  * (SQLDelight, P2-83; plugins/shiki/shiki-remove-diff-marker.ts).
@@ -473,24 +497,43 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   line-height: 24px;
 }
 
-.md-button {
-    text-align: center;
-    text-decoration: none !important;
-    white-space: nowrap;
-    border: 1px solid #0000;
-    font-weight: 600;
-    transition: color .25s,border-color .25s,background-color .25s !important;
-    display: inline-block;
-    border-radius: 20px;
-    padding: 0 20px;
-    margin-right: 8px;
-    line-height: 38px;
-    border-color: var(--vp-button-brand-bg);
+/* Koog's { .md-button } links, as Material for MkDocs draws them on
+   docs.koog.ai (P2-87): square corners, a 2px border, 10px 32px inside, the
+   site's link colour #4051b5 and its accent #4287ff on hover. docs.koog.ai
+   has no dark theme; there the outlined button keeps the brand text colour,
+   #4051b5 being too dark on the dark background. */
+.vp-doc .md-button {
+  display: inline-block;
+  border: 2px solid #4051b5;
+  border-radius: 2px;
+  padding: 0.625em 2em;
+  color: #4051b5;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 125ms, background-color 125ms, border-color 125ms;
 }
 
-.md-button--primary {
-    color: var(--vp-button-brand-text) !important;
-    background-color: var(--vp-button-brand-bg);
+.dark .vp-doc .md-button {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .md-button--primary,
+.dark .vp-doc .md-button--primary {
+  background-color: #4051b5;
+  color: #fff;
+}
+
+.vp-doc .md-button:hover,
+.vp-doc .md-button:focus,
+.dark .vp-doc .md-button:hover,
+.dark .vp-doc .md-button:focus {
+  border-color: #4287ff;
+  background-color: #4287ff;
+  color: #fff;
 }
 
 /**

@@ -26,13 +26,22 @@ export function getSidebarTitle(relativePath: string): string | undefined {
 
   const sidebarConfig = generateSidebar(localeConfig, docType, { withStatus: false });
   const rest = parts.slice(1).join('/');
-  return findTitleInSidebar(sidebarConfig, rest);
+  return findTitleInSidebar(sidebarConfig, `/${section}/${rest}`);
+}
+
+/**
+ * The page path of a site link in the sidebar, `/ja/sqldelight/index.md` →
+ * `/ja/sqldelight/index`; null for a link to another site.
+ */
+function linkPath(link: string): string | null {
+  if (/^[a-z][a-z0-9+.-]*:|^\/\//i.test(link)) return null;
+  return link.replace(/[?#].*$/, '').replace(/\/$/, '/index').replace(/\.(md|html)$/, '');
 }
 
 /**
  * 在侧栏配置中递归查找标题
  * @param items 侧栏项目
- * @param path 查找路径
+ * @param path 查找路径：文档类型起的页面路径，如 `/sqldelight/index`（P2-90：不能只比结尾，`index` 会配到别的 index 页）
  * @returns 找到的标题或undefined
  */
 function findTitleInSidebar(items: any[], path: string): string | undefined {
@@ -40,7 +49,8 @@ function findTitleInSidebar(items: any[], path: string): string | undefined {
 
   for (const item of items) {
     // 直接匹配当前项
-    if (item.link && item.link.endsWith(path)) {
+    const itemPath = item.link ? linkPath(item.link) : null;
+    if (itemPath && (itemPath === path || itemPath.endsWith(path) && itemPath.slice(0, -path.length).split('/').length === 2)) {
       return item.text;
     }
 
