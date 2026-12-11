@@ -58,6 +58,7 @@ import markdownItExplicitHash from "../plugins/markdown/common/markdown-it-expli
 import markdownItFenceInfoTrim from "../plugins/markdown/common/markdown-it-fence-info-trim"
 import markdownItIndentedCode from "../plugins/markdown/common/markdown-it-indented-code"
 import markdownItDedupeAttrs from "../plugins/markdown/common/markdown-it-dedupe-attrs"
+import markdownItTaskList from "../plugins/markdown/common/markdown-it-task-list"
 import markdownItCodeCopyTitle from "../plugins/markdown/common/markdown-it-code-copy-title"
 import { markdownItCollapsed } from "../plugins/markdown/common/markdownItCollapsed.mts"
 import markdownItAutoTitle from "../plugins/markdown/common/markdown-it-auto-title"
@@ -173,6 +174,8 @@ export function registerMarkdownPlugins(md: any) {
   // registered before or after this one sees it as a fence.
   md.use(markdownItIndentedCode)
   md.use(markdownItDedupeAttrs)
+  // Koin task lists (P2-85)
+  md.use(markdownItTaskList)
   // After every other fence renderer (MkDocs hl_lines, diff titles): the
   // <details> wraps their output.
   md.use(markdownItWsCollapsibleCode)

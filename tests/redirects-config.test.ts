@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { entryRules, pageUrl, redirectRules, writeRedirectsFile } from '../docs/.vitepress/config/redirects.config'
+import { entryRules, lowerCaseRules, pageUrl, redirectRules, writeRedirectsFile } from '../docs/.vitepress/config/redirects.config'
 import { NAV_ITEMS } from '../docs/.vitepress/config/nav.config'
 
 describe('pageUrl', () => {
@@ -66,6 +66,32 @@ describe('writeRedirectsFile', () => {
       '/koog/a2a-protocol-overview /koog/a2a/ 301',
       '',
     ].join('\n'))
+  })
+})
+
+// ktor.io publishes the topic FAQ as faq.html; ours was only at /ktor/FAQ (P3-50)
+describe('lowerCaseRules', () => {
+  it('sends the lower-case address of a Writerside page to it', () => {
+    expect(lowerCaseRules(['/ktor/FAQ', '/zh-Hant/ktor/FAQ', '/ktor/server-compression', '/zh-Hant/kmp/home'])).toEqual([
+      '/ktor/faq /ktor/FAQ 301',
+      '/zh-Hant/ktor/faq /zh-Hant/ktor/FAQ 301',
+    ])
+  })
+
+  it('leaves other docs, which keep the case, and a page built in lower case too', () => {
+    expect(lowerCaseRules(['/koog/examples/Banking', '/ktor/Guide', '/ktor/guide'])).toEqual([])
+  })
+
+  it('writes them into _redirects', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'redirects-'))
+    try {
+      mkdirSync(join(dir, 'ja/ktor'), { recursive: true })
+      writeFileSync(join(dir, 'ja/ktor/FAQ.html'), '')
+      writeRedirectsFile(dir, join(dir, 'none'), [])
+      expect(readFileSync(join(dir, '_redirects'), 'utf8')).toBe('# Writerside pages by their lower-case address, as published upstream\n/ja/ktor/faq /ja/ktor/FAQ 301\n')
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
   })
 })
 
