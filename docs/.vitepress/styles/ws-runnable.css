@@ -118,3 +118,35 @@
   top: 20px;
   right: 24px;
 }
+
+/* Warning and error marks in the gutter after a run (P2-101). Playground's
+   stylesheet draws them from https://try.kotlinlang.org/…/icons_all_sprite.svg,
+   which is gone (404); these are kotlinlang.org's own marks: a triangle, red
+   for an error, grey for a warning, 16px. */
+.vp-doc .ws-runnable .ERRORgutter,
+.vp-doc .ws-runnable .WARNINGgutter {
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0 4px;
+  background: no-repeat 50% 50% / 16px auto;
+}
+
+.vp-doc .ws-runnable .ERRORgutter {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.972 2.552l5.858 10.145c.397.687.072 1.25-.722 1.25H2.798A1.337 1.337 0 011.64 11.94l5.422-9.39a1.103 1.103 0 011.91.001zm.126 8.872a1.081 1.081 0 10-2.162 0 1.081 1.081 0 002.162 0zM7 5.947l1.744-.65v3.604h-1.44L7 5.947z' fill='%23EF341E'/%3E%3C/svg%3E");
+}
+
+.vp-doc .ws-runnable .WARNINGgutter {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.972 2.552l5.858 10.145c.397.687.072 1.25-.722 1.25H2.798A1.337 1.337 0 011.64 11.94l5.422-9.39a1.103 1.103 0 011.91.001zm.126 8.872a1.081 1.081 0 10-2.162 0 1.081 1.081 0 002.162 0zM7 5.947l1.744-.65v3.604h-1.44L7 5.947z' fill='%2327282C' fill-opacity='.5'/%3E%3C/svg%3E");
+}
+
+.dark .vp-doc .ws-runnable .WARNINGgutter {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M8.972 2.552l5.858 10.145c.397.687.072 1.25-.722 1.25H2.798A1.337 1.337 0 011.64 11.94l5.422-9.39a1.103 1.103 0 011.91.001zm.126 8.872a1.081 1.081 0 10-2.162 0 1.081 1.081 0 002.162 0zM7 5.947l1.744-.65v3.604h-1.44L7 5.947z' fill='%23FFFFFF' fill-opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* The same stylesheet gives every .icon that sprite as a background, meant for
+   its completion list (appended to <body>, outside the layout). In the layout
+   it would hit VitePress's icons (appearance switch, "…" menu, chevrons) and
+   only adds a failing request. */
+.Layout .icon {
+  background-image: none;
+}
