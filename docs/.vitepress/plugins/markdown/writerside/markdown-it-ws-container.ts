@@ -73,15 +73,19 @@ function transformCallouts(lines: string[]): string[] {
       continue
     }
 
-    let end = index
-    while (end + 1 < lines.length && QUOTE_LINE.test(lines[end + 1])) end++
+    const end = quoteEnd(lines, index)
     let body = lines.slice(index, end + 1).map(stripQuoteMarker)
     let consumedUpTo = end
 
-    // The style follows the blockquote, or is its last line.
+    // The style follows the blockquote, or is its last line. Writerside also
+    // takes it after one blank line (P2-94).
     let attrs = parseAttrList(lines[end + 1])
+    const afterBlank = !attrs && lines[end + 1]?.trim() === '' ? parseAttrList(lines[end + 2]) : null
     if (attrs) {
       consumedUpTo = end + 1
+    } else if (afterBlank && isCalloutType(afterBlank.style ?? afterBlank.type ?? '')) {
+      attrs = afterBlank
+      consumedUpTo = end + 2
     } else {
       attrs = parseAttrList(body.at(-1))
       if (attrs) body = body.slice(0, -1)
@@ -106,6 +110,37 @@ function transformCallouts(lines: string[]): string[] {
   }
 
   return output
+}
+
+// A line that starts a block of its own, so it cannot continue a paragraph.
+const BLOCK_START = /^[ \t]*(?:#{1,6}(?:[ \t]|$)|`{3,}|~{3,}|[-*+][ \t]|\d+[.)][ \t]|<|\{|(?:[-*_][ \t]*){3,}$)/
+
+// The last line of the blockquote starting at `start`. Besides the `>` lines,
+// as in CommonMark a line without `>` that follows paragraph text in the quote
+// continues that paragraph ("lazy continuation"; P2-94), e.g.
+//
+//   > Warning! Annotating an API with `@JvmDefault` …
+//   Make sure to read the reference page before using it in production.
+//   >
+//   {style="warning"}
+function quoteEnd(lines: string[], start: number): number {
+  let end = start
+  let fence: string | null = null
+  for (;;) {
+    const current = stripQuoteMarker(lines[end])
+    const fenceMatch = current.match(FENCE)
+    if (fenceMatch) fence = fence ? (current.trim().startsWith(fence) ? null : fence) : fenceMatch[1]
+
+    const next = lines[end + 1]
+    if (next === undefined) return end
+    if (QUOTE_LINE.test(next)) {
+      end++
+      continue
+    }
+    const lazy = !fence && current.trim() !== '' && !fenceMatch && next.trim() !== '' && !BLOCK_START.test(next)
+    if (!lazy) return end
+    end++
+  }
 }
 
 // `> text` → `text`, keeping the indentation of nested Markdown.
