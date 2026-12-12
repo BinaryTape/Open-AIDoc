@@ -1,0 +1,11 @@
+{
+  "topics/quickstart.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: the Kotlin Toolchain button was turned into a plain link card by the sync (P3-58)"
+  }
+}

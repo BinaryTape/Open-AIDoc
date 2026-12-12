@@ -88,6 +88,10 @@ export async function copyExtraFiles(repoPath) {
         /(!\[[^\]]*]\()logo\.svg(\))/,
         "$1/coil/coil_full_colored.svg$2"
       );
+      // The README points GitHub readers at the docs site; upstream's
+      // deploy_docs.sh drops that line and the one after it when it makes the
+      // site's home page: sed -e '/full documentation here/ { N; d; }'
+      content = content.replace(/^.*full documentation here.*(?:\r?\n.*)?(?:\r?\n|$)/m, "");
     }
     content = content.replaceAll("/coil/recipes/#", "/coil/recipes#");
     await fs.outputFile(path.join(repoPath, docPath), content, "utf8");
