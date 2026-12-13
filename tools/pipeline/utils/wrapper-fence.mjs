@@ -11,7 +11,9 @@
 
 const FENCE_LINE = /^\s*(```|~~~)/
 const OPENING_WRAPPER = /^```([\w-]*)\s*$/
-const CLOSING_WRAPPER = /^```\s*$/
+// Indented too: the prompt indents the fence around the source, and a model
+// repeating it after a page that ends in a nested list keeps the indent.
+const CLOSING_WRAPPER = /^\s*```\s*$/
 // Languages a whole document can be wrapped as, as opposed to a code sample.
 const DOCUMENT_LANGUAGES = new Set(['markdown', 'md', 'xml', 'html'])
 
