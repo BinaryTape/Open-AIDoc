@@ -77,6 +77,16 @@ export async function syncSpringAiSidebar(repoPath, sidebarId, isLocal = () => t
   await writeSidebar(sidebarId, nodes, translateKeys);
 }
 
+/**
+ * Whether the site has a page: links to one it does not have yet (not
+ * translated, or left pending) go to docs.spring.io instead of a 404.
+ * @param {string} docType
+ * @returns {(page: string) => boolean}
+ */
+export function hasSitePage(docType) {
+  return (page) => fs.existsSync(path.join("docs", docType, `${page}.md`));
+}
+
 export const springAiStrategy = {
   ...defaultStrategy,
 
@@ -85,12 +95,17 @@ export const springAiStrategy = {
   mapDocPath: mapSpringAiDocPath,
 
   postSync: async (repoPath, context, repoConfig) => {
-    await syncSpringAiSidebar(repoPath, repoConfig.sidebarId);
+    await syncSpringAiSidebar(repoPath, repoConfig.sidebarId, hasSitePage(repoConfig.docType));
   },
 
   postDetect: async (repoConfig, task) => {
-    console.log(`  Running Spring AI postDetect: AsciiDoc → Markdown (${task.files.length} page(s))...`);
-    task.files = await convertSpringAiPages(repoConfig.cloneDir, task.files);
+    // Every page, not only the changed ones: a page left pending by an
+    // earlier run is retried from its Markdown, which this run has to write
+    // too, even when upstream has not changed.
+    const pages = await glob(`${PAGES_DIR}/**/*.adoc`, { cwd: repoConfig.cloneDir, posix: true });
+    console.log(`  Running Spring AI postDetect: AsciiDoc → Markdown (${pages.length} page(s))...`);
+    await convertSpringAiPages(repoConfig.cloneDir, pages);
+    task.files = task.files.map((file) => (file.endsWith(".adoc") ? mapSpringAiDocPath(file) : file));
   },
 
   postTranslate: async (context, repoConfig) => {
@@ -103,5 +118,7 @@ export const springAiStrategy = {
     } else {
       console.warn(`  ⚠️  Warning: Asset source directory not found: ${srcPath}`);
     }
+    // Again now the new pages are translated, so the sidebar links to them
+    await syncSpringAiSidebar(repoConfig.cloneDir, repoConfig.sidebarId, hasSitePage(repoConfig.docType));
   },
 };

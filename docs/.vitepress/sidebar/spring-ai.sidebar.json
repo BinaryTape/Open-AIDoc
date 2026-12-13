@@ -23,7 +23,7 @@
         "items": [
           {
             "text": "spring-ai.api.advisors",
-            "link": "api/advisors",
+            "href": "https://docs.spring.io/spring-ai/reference/api/advisors.html",
             "items": [
               {
                 "text": "spring-ai.api.advisors-recursive",
