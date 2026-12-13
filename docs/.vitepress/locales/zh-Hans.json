@@ -911,7 +911,7 @@
   "spring-ai.api.testing": "模型评估",
   "spring-ai.api.vectordbs": "向量数据库",
   "spring-ai.api.vectordbs.azure": "Azure AI 服务",
-  "spring-ai.api.vectordbs.azure-cosmos-db": "Azure Cosmos DB",
+  "spring-ai.api.vectordbs.azure-cosmos-db": "Azure 配置 Cosmos DB",
   "spring-ai.api.vectordbs.bedrock-knowledge-base": "Amazon Bedrock 知识库",
   "spring-ai.api.vectordbs.apache-cassandra": "Apache Cassandra 向量存储",
   "spring-ai.api.vectordbs.chroma": "Chroma",
