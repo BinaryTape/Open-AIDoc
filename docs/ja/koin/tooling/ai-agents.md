@@ -1,58 +1,62 @@
 ---
-title: AIエージェントとKoinスキル
+title: AI エージェントと Koin Skills
 ---
 
-# AIエージェントとKoinスキル
+# AI エージェントと Koin Skills
 
-Koinスキルは、コーディングエージェントにKoin 4.xおよびKoin Compiler Pluginの扱い方（どのスタイルを使用するか、定義をどのように宣言・接続（ワイヤリング）するか、他のDIフレームワークからどのように移行するか、Koinエラーをどう診断するかなど）を教えます。これらはGitHub上の[koin-skillsリポジトリ](https://github.com/InsertKoinIO/koin-skills)でKoinチームによってメンテナンスされており、Claude Code向けの`koin`プラグインや、他のエージェント向けの標準エージェントスキルとして公開されています。このページでは、それらのインストール方法と各スキルの機能について説明します。
+Koin skillsは、Claude Code、Cursor、Codex、Copilotなどのコーディングエージェントに、本ドキュメントの作法に沿ってKoinコードを書くよう指示・ガイドします。KoinチームがGitHubの[koin-skillsリポジトリ](https://github.com/InsertKoinIO/koin-skills)で管理・保守しています。このページでは、それらのインストール方法と各スキルの機能について説明します。
 
-## Claude Codeへのインストール {id="install-in-claude-code"}
+## Claude Code へのインストール {id="install-in-claude-code"}
 
 ```text
 /plugin marketplace add InsertKoinIO/koin-skills
 /plugin install koin@koin-skills
 ```
 
-最初のコマンドでKoinスキルリポジトリをプラグインマーケットプレイスとして追加し、2番目のコマンドでそこから`koin`プラグインをインストールします。後でアップデートする場合は`/plugin marketplace update koin-skills`を実行します。
+最初のコマンドでKoin skillsリポジトリをプラグインマーケットプレイスとして追加し、2番目のコマンドでそこから`koin`プラグインをインストールします。後でアップデートする場合は`/plugin marketplace update koin-skills`を実行します。
 
-タスクがKotlin、Android、Compose、KMP、またはKtorプロジェクトにおける依存性注入（DI）に関わる場合、スキルは自動的にロードされます。名前を指定して明示的に呼び出す必要はありません。
+Kotlin、Android、Compose、KMP、またはKtorプロジェクトでタスクが依存関係注入（DI）に関わると、スキルは自動的に読み込まれます。名前を指定して明示的に呼び出す必要はありません。
 
 ## その他のエージェントへのインストール {id="install-in-other-agents"}
 
-Cursor、Codex、Copilot、Windsurf、Geminiなど、エージェントスキルを読み込めるその他のエージェントの場合は、[skills](https://skills.sh) CLI（Node.js 22以降）を使用します。
+Cursor、Codex、Copilot、Windsurf、Geminiなど、agent skillsを読み込めるその他のエージェントでは、[skills](https://skills.sh) CLI（Node.js 22以降）を使用します。
 
 ```bash
 npx skills add InsertKoinIO/koin-skills
 ```
 
-このコマンドは[koin-skillsリポジトリ](https://github.com/InsertKoinIO/koin-skills)（完全なURLである`https://github.com/InsertKoinIO/koin-skills`も使用可能）からスキルを読み込み、4つのスキルを一覧表示して、選択したエージェント向けに選択したスキルをインストールします。プロンプトを表示せずにすべてインストールするには、`npx skills add InsertKoinIO/koin-skills --skill '*' -y`を実行します。また、各[GitHubリリース](https://github.com/InsertKoinIO/koin-skills/releases)には、スキルごとの`.skill`アーカイブと、完全なプラグインである`koin-plugin.zip`も添付されています。
+CLIには4つのスキルがリスト表示され、選択したエージェント向けに指定したスキルがインストールされます。確認プロンプトを表示せずにすべてをインストールするには、次のように実行します。
 
-## 各スキルの機能 {id="what-the-skills-do"}
+```bash
+npx skills add InsertKoinIO/koin-skills --skill '*' -y
+```
 
-| スキル | 用途 |
-|---|---|
-| `koin-setup` | 新規または既存のプロジェクトへのKoinの追加、あるいは既存のDIコンテナとの併用 |
-| `koin` | プロジェクトのスタイルに応じたKoinコードの記述：定義、モジュール、エントリーポイント、スコープ、テスト |
-| `di-migration` | Hilt、Dagger、Toothpick、Kodein、Metro、Koin 3.x、Koin DSL、またはKoin KSPからのモジュール単位の移行 |
-| `koin-diagnose` | Koinのエラーやクラッシュの修正、およびランタイムでのアプリの動作チェック |
+`InsertKoinIO/koin-skills`の代わりに、完全なURLである`https://github.com/InsertKoinIO/koin-skills`を指定することもできます。また、各[GitHubリリース](https://github.com/InsertKoinIO/koin-skills/releases)には、スキルごとの`.skill`アーカイブと、完全なプラグインである`koin-plugin.zip`が添付されています。
 
-各スキルはこのドキュメントのルールに従います。新しいコードには[コンストラクタインジェクション](/docs/reference/koin-core/dsl)、Compiler Plugin DSL、またはKoin Annotationsを使用し、Koin KSPは決して使用しません。移行は段階的に行われ、最後のバインディングが移行されるまで既存のコンテナは動作し続けます。
+## 各スキルの役割 {id="what-the-skills-do"}
 
-## Kotzilla MCPサーバー {id="kotzilla-mcp-server"}
+- `koin-setup`: 新規または既存のプロジェクト、あるいは既存のDIコンテナと並行してKoinを追加します。
+- `koin`: プロジェクトのスタイルに合わせたKoinコード（定義、モジュール、エントリーポイント、スコープ、テスト）を作成します。
+- `di-migration`: Hilt、Dagger、Toothpick、Kodein、Metro、Koin 3.x、Koin DSL、Koin KSPからモジュール単位で移行します。
+- `koin-diagnose`: Koinのエラーやクラッシュを修正し、実行時におけるアプリの挙動を確認します。
 
-各スキルは、Koinエラーの診断やランタイムにおける定義の振る舞い（ライフタイム、スコープ、起動コスト）の計測のために、[Kotzilla](https://kotzilla.io) MCPサーバーを利用できます。利用には無料のKotzillaアカウントが必要です。スキルは有用な場合にこれを提案しますが、必須となることはありません。
+これらのスキルは本ドキュメントのルールに従います。[コンストラクタインジェクション](/docs/reference/koin-core/dsl)、Compiler Plugin DSL、またはKoin Annotationsを使用し、新規コードでKoin KSPを使用することはありません。移行は段階的に行われ、最後のバインディングが移行されるまで古いコンテナも稼働し続けます。
+
+## Kotzilla MCP サーバー {id="kotzilla-mcp-server"}
+
+これらのスキルは、[Kotzilla](https://kotzilla.io) MCPサーバーを使用してKoinエラーを診断し、実行時における定義の挙動（ライフタイム、スコープ、起動コスト）を計測できます。利用には無料のKotzillaアカウントが必要です。スキルは有用な場合にこれを提案しますが、必須となることはありません。
 
 Claude Codeでは、`koin`プラグインにこのサーバーが含まれています。サインインするまでは非アクティブのままです。`/mcp`を実行し、`plugin:koin:kotzilla`を選択してサインインしてください。その他のエージェントでは、エージェントのMCP設定にエンドポイント`https://mcp.kotzilla.io/mcp`（HTTPトランスポート、OAuth）を追加します。
 
 ## 制限事項 {id="limits"}
 
-- これらのスキルは、Kotlin 2.3.20以降と組み合わせたKoin 4.2.2以降を対象としています。これより古いKoinの場合、現在のセットアップ内で動作し、1度だけアップグレードを提案します。
-- スキルはエージェントをガイドするものであり、人間によるレビューに代わるものではありません。マージする前に変更内容を確認してください。
-- ランタイムチェック（起動、メモリ、二重生成されたインスタンス）にはアプリ内にKotzilla SDKが必要です。SDKがない場合、スキルは計測値ではなくコードから推測される原因を指摘します。
+- これらのスキルは、Kotlin 2.3.20以降と組み合わせたKoin 4.2.2以降を対象としています。古いバージョンのKoinでは現在のセットアップの範囲で動作し、1度だけアップグレードを提案します。
+- スキルはエージェントをガイドするものであり、コードレビューの代わりにはなりません。マージする前に変更内容を確認してください。
+- ランタイムチェック（起動時間、メモリ、二重生成されたインスタンス）には、アプリ内にKotzilla SDKを組み込む必要があります。SDKがない場合、スキルは計測結果ではなくコードから推測される原因を指摘します。
 
 ## 関連情報 {id="related"}
 
-- [Compiler Pluginのセットアップ](/docs/setup/compiler-plugin): スキルが依存するビルド時チェック。
+- [Compiler Plugin setup](/docs/setup/compiler-plugin): スキルが依存するビルド時チェック。
 - [Koin vs Hilt](/docs/intro/koin-vs-hilt): Hiltから移行する際の変更点。
-- [モニタリング](/docs/tooling/monitor): ランタイムチェックの基盤となるKotzilla SDK。
-- [GitHub上のKoin skills](https://github.com/InsertKoinIO/koin-skills): ソースコード、Issue、リリース。
+- [Monitoring](/docs/tooling/monitor): ランタイムチェックを支えるKotzilla SDK。
+- [Koin skills on GitHub](https://github.com/InsertKoinIO/koin-skills): ソースコード、Issue、リリース。

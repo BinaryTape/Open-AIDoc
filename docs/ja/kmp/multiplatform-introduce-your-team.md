@@ -1,106 +1,199 @@
-[//]: # (title: チームにマルチプラットフォーム・モバイル開発を導入する方法)
+[//]: # (title: マルチプラットフォームモバイル開発をチームに導入する方法)
 
-<web-summary>チームにマルチプラットフォーム・モバイルアプリ開発を導入するための6つの推奨事項を学び、スムーズで効率的な導入を実現しましょう。</web-summary>
+<web-summary>スムーズかつ効率的な導入に向けた6つの推奨事項を参考に、マルチプラットフォームモバイルアプリ開発をチームへ導入する方法について学びます。</web-summary>
 
-組織に新しい技術やツールを導入することには、常に困難が伴います。ワークフローを最適化し合理化するために、[モバイルアプリ開発へのマルチプラットフォームアプローチ](cross-platform-mobile-development.topic)をチームが採用できるよう、どのようにサポートすればよいでしょうか？ここでは、JetBrainsが開発したオープンソース技術である[Kotlin Multiplatform (KMP)](https://www.jetbrains.com/kotlin-multiplatform/)を効果的にチームへ紹介するための推奨事項とベストプラクティスを紹介します。KMPを使用すると、ネイティブプログラミングの利点を維持しながら、プラットフォーム間でコードを共有できます。
+新しい技術やツールを組織に導入する際には、さまざまな課題が伴います。ワークフローを最適化・効率化するために、チームが[モバイルアプリ開発におけるマルチプラットフォームアプローチ](cross-platform-mobile-development.topic)を採用できるようにするにはどうすればよいでしょうか？ここでは、JetBrainsが開発したオープンソーステクノロジーであり、ネイティブプログラミングの利点を維持しながら[プラットフォーム間でコードを共有](https://kotlinlang.org/docs/multiplatform/multiplatform-share-on-platforms.html)できる[Kotlin Multiplatform（KMP）](https://www.jetbrains.com/kotlin-multiplatform/)をチームに効果的に紹介するための推奨事項とベストプラクティスを紹介します。
 
 * [共感から始める](#start-with-empathy)
 * [Kotlin Multiplatformの仕組みを説明する](#explain-how-kotlin-multiplatform-works)
-* [ケーススタディを使用してマルチプラットフォーム開発の価値を示す](#use-case-studies-to-demonstrate-the-value-of-multiplatform-development)
-* [サンプルプロジェクトを作成して証明する](#offer-proof-by-creating-a-sample-project)
+* [導入事例を活用してマルチプラットフォーム開発の価値を示す](#use-case-studies-to-demonstrate-the-value-of-multiplatform-development)
+* [サンプルプロジェクトを作成して実証する](#offer-proof-by-creating-a-sample-project)
 * [チームからのマルチプラットフォーム開発に関する質問に備える](#prepare-for-questions-about-multiplatform-development-from-your-team)
 * [適応期間中のチームをサポートする](#support-your-team-during-the-adaptation-period)
 
 ## 共感から始める {id="start-with-empathy"}
 
-ソフトウェア開発はチームプレーであり、重要な決定にはすべてのチームメンバーの承認が必要です。クロスプラットフォーム技術の統合は、モバイルアプリケーションの開発プロセスに大きな影響を与えます。そのため、プロジェクトにKotlin Multiplatformを統合し始める前に、チームにこの技術を紹介し、導入する価値があることを慎重に理解してもらう必要があります。
+ソフトウェア開発はチームプレイであり、重要な決定を下すにはチームメンバー全員の賛同が必要です。いかなるクロスプラットフォーム技術の導入も、モバイルアプリケーションの開発プロセスに大きな影響を与えます。そのため、プロジェクトへのKotlin Multiplatformの導入を始める前に、まずは技術を紹介し、採用する価値があることをチームメンバーが納得できるように優しく導く必要があります。
 
-プロジェクトに携わる人々を理解することが、統合を成功するための第一歩です。上司は、最高品質の機能を可能な限り短期間で提供する責任を負っています。彼らにとって、新しい技術はリスクとなります。同僚たちもまた、異なる視点を持っています。彼らは「ネイティブ」な技術スタックでアプリを構築してきた経験があります。UIやビジネスロジックの書き方、依存関係の扱い方、IDEでのテストやデバッグ方法を熟知しており、言語にも慣れ親しんでいます。異なるエコシステムへの切り替えは常に不便を伴い、コンフォートゾーン（慣れ親しんだ環境）を離れることを意味します。
+プロジェクトに携わる人々を理解することが、統合を成功させるための第一歩です。マネージャーや上司は、可能な限り短い期間で最高品質の機能を提供することに責任を負っています。彼らにとって、新しい技術はリスクとなります。同僚たちもまた異なる視点を持っています。彼らは「ネイティブ」のテクノロジースタックを使用してアプリを構築してきた経験があります。UIやビジネスロジックの書き方、依存関係の扱い方、IDEでのコードのテストやデバッグ方法を熟知しており、言語にもすでに慣れ親しんでいます。異なるエコシステムへの移行は、常にコンフォートゾーンから抜け出すことを意味するため、どうしても不便に感じられるものです。
 
-これらすべてを踏まえ、Kotlin Multiplatformへの移行を提案する際には、多くの偏見に直面し、多くの質問に答える覚悟をしておいてください。その際、常にチームが必要としているものを見失わないようにしましょう。以下のいくつかのアドバイスは、提案の準備に役立つはずです。
+これらを踏まえ、Kotlin Multiplatformへの移行を提案する際は、多くの偏見に直面し、多くの質問に答える準備をしておいてください。その際は、チームが何を必要としているのかを決して見失わないようにしましょう。以下のアドバイスは、提案の準備に役立つはずです。
+
+**要点:** Kotlin Multiplatformの導入を成功させるには、確立されたワークフローを変更する前に、Androidエンジニア、iOSエンジニア、技術リーダー、プロダクトステークホルダーの懸念事項を理解することから始まります。
 
 ## Kotlin Multiplatformの仕組みを説明する {id="explain-how-kotlin-multiplatform-works"}
 
-この段階では、Kotlin Multiplatformを使用することがプロジェクトに価値をもたらす可能性があることを示し、チームが抱いているかもしれないクロスプラットフォーム・モバイルアプリケーションに対する偏見や疑念を払拭する必要があります。
+この段階では、Kotlin Multiplatformを使用することでプロジェクトに価値がもたらされることを示し、クロスプラットフォームモバイルアプリケーションに対してチームが抱いているかもしれない偏見や疑問を解消する必要があります。
 
-KMPはAlpha版のリリース以来、本番環境で広く使用されてきました。その結果、JetBrainsは膨大なフィードバックを収集し、[Stable（安定版）](https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/)ではさらに優れた開発体験を提供できるようになりました。
+KMPはAlpha版のリリース以降、本番環境で広く使用されてきました。その結果、JetBrainsは広範なフィードバックを収集し、[Stable版（安定版）](https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/)でさらに優れた開発体験を提供できるようになりました。
 
-* **すべてのiOSおよびAndroid機能を利用可能** – 共有コードでタスクを達成できない場合や、特定のネイティブ機能を使用したい場合は、いつでも[expect/actual](multiplatform-expect-actual.md)パターンを使用して、プラットフォーム固有のコードをシームレスに記述できます。
-* **シームレスなパフォーマンス** – Kotlinで書かれた共有コードは、ターゲットごとに異なる出力形式にコンパイルされます。Android向けにはJavaバイトコード、iOS向けにはネイティブバイナリとなります。したがって、プラットフォーム上でこのコードを実行する際のランタイムオーバーヘッドはなく、パフォーマンスは[ネイティブアプリ](native-and-cross-platform.topic)と同等です。
-* **既存コードとの互換性** – プロジェクトの規模に関わらず、既存のコードがKotlin Multiplatformの統合を妨げることはありません。いつでもクロスプラットフォームコードの記述を開始し、通常の依存関係としてiOSおよびAndroidアプリに接続できます。また、すでに記述したコードを使用して、iOSと互換性を持つように修正することも可能です。
+* **すべてのiOSおよびAndroid機能を使用可能** – 共通コードでタスクを実行できない場合や、特定のネイティブ機能を使用したい場合はいつでも、[expect/actual](multiplatform-expect-actual.md)パターンを使用してシームレスにプラットフォーム固有のコードを記述できます。
+* **妥協のないパフォーマンス** – Kotlinで記述された共通コードは、異なるターゲット向けに異なる出力フォーマットへコンパイルされます。Android向けにはJavaバイトコード、iOS向けには[ネイティブバイナリ](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html)に変換されます。そのため、プラットフォーム上でこのコードを実行する際に追加のランタイムオーバーヘッドが発生せず、パフォーマンスは[ネイティブアプリ](native-and-cross-platform.topic)と同等になります。
+* **レガシーコードとの互換性** – プロジェクトの規模がどれほど大きくても、既存のコードがKotlin Multiplatformの導入を妨げることはありません。いつでもクロスプラットフォームコードの作成を開始して、通常の依存関係としてiOSアプリやAndroidアプリに接続できます。また、すでに記述したコードを利用して、iOSと互換性を持つように修正することも可能です。
 
-技術が「どのように」機能するかを説明できることは非常に重要です。仕組みが「魔法」のように見える議論を好む人はいません。不明な点があると、人々は最悪の事態を想定しがちです。説明するまでもなく明白だと思い込む間違いを犯さないよう注意してください。次の段階に進む前に、すべての基本概念を説明するように努めましょう。[マルチプラットフォームプログラミング](get-started.topic)に関するこのドキュメントは、知識を体系化し準備するのに役立ちます。
+Kotlin Multiplatformは、プラットフォームチーム間のコラボレーションも向上させます。[KMP Survey Q2 2024](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)によると、Kotlin Multiplatformの導入後にユーザーの55%がコラボレーションの向上を報告し、65%がパフォーマンスと品質の向上を報告しています。
 
-## ケーススタディを使用してマルチプラットフォーム開発の価値を示す {id="use-case-studies-to-demonstrate-the-value-of-multiplatform-development"}
+テクノロジーが_どのように_機能するのかを説明できることは極めて重要です。なぜなら、まるで魔法に頼っているかのような主張を好む人はいないからです。不明な点があると、人は最悪の事態を想定してしまいがちです。そのため、「説明するまでもなく当たり前すぎる」と思い込む過ちを犯さないように注意してください。次のステップに進む前に、すべての基本概念を説明するようにしましょう。[マルチプラットフォームプログラミング](get-started.topic)に関するドキュメントは、この提案の準備に向けて知識を体系化するのに役立ちます。
 
-マルチプラットフォーム技術の仕組みを理解することは必要ですが、それだけでは不十分です。チームはそれを使用することによるメリットを確認する必要があり、そのメリットの提示方法は自社の製品に関連したものであるべきです。
+**要点:** Kotlin Multiplatformを使用すると、チームはプラットフォームAPIへの直接アクセス、ネイティブパフォーマンス、および既存のAndroidおよびiOSのコードベースを維持しながら、段階的にコード共有を導入できます。
 
-この段階では、製品でKotlin Multiplatformを使用することの主なメリットを説明する必要があります。一つの方法は、すでにクロスプラットフォーム・モバイル開発の恩恵を受けている他社の事例を共有することです。それらのチーム、特に自社と似た製品目標を持つチームの成功体験は、最終決定を下す際の重要な要素となります。
+## 導入事例を活用してマルチプラットフォーム開発の価値を示す {id="use-case-studies-to-demonstrate-the-value-of-multiplatform-development"}
 
-すでにKotlin Multiplatformを本番環境で使用している企業のケーススタディを引用することは、説得力のある議論を行う上で非常に役立ちます。
+マルチプラットフォーム技術がどのように機能するかを理解することは必要ですが、それだけでは十分ではありません。チームはそれを使用するメリットを理解する必要があり、そのメリットの提示方法は自社のプロダクトに関連したものであるべきです。
 
-* **McDonald's** – グローバルモバイルアプリにKotlin Multiplatformを活用することで、マクドナルドはプラットフォーム間で共有可能なコードベースを構築し、コードの重複を排除しました。
-* **Netflix** – Kotlin Multiplatformの助けを借りて、Netflixは製品の信頼性と配信速度を最適化しています。これは顧客のニーズに応えるために極めて重要です。
-* **Forbes** – ロジックの80%以上をiOSとAndroidで共有することで、Forbesはプラットフォーム固有のカスタマイズの柔軟性を維持しながら、両プラットフォームで新しい機能を同時にリリースしています。
-* **9GAG** – FlutterとReact Nativeの両方を試した後、9GAGは徐々にKotlin Multiplatformを採用しました。現在では、ユーザーに一貫した体験を提供しながら、機能をより迅速にリリースするのに役立っています。
+この段階では、プロダクトでKotlin Multiplatformを使用することによる主なメリットを説明する必要があります。1つの方法は、すでにクロスプラットフォームモバイル開発の恩恵を受けている他社の事例を共有することです。これらのチーム、特に類似したプロダクト目標を持つチームの成功体験は、最終決定における重要な決定打となり得ます。
+
+すでに本番環境でKotlin Multiplatformを使用しているさまざまな企業の事例を挙げることは、説得力のある主張を展開する上で大きな助けになります。
+
+* **Booking.com**: 実験用ライブラリにKotlin Multiplatformを採用することで、Booking.comは重複した実装作業を削減しながら、AndroidとiOSの間で実験の挙動の一貫性を保っています。  
+  [事例の詳細を読む](https://kotlinlang.org/case-studies/#booking)
+
+* **Duolingo**: Kotlin Multiplatformは、Duolingoの開発スピードを加速させ、AndroidとiOSに一貫して機能をリリースするのを支援しています。  
+  [事例の詳細を読む](https://kotlinlang.org/case-studies/#duolingo)
+
+* **Sony**: Sonyは別々のネイティブ開発計画から、Compose Multiplatformと組み合わせたKotlin Multiplatformへと移行し、共有コンパニオンアプリケーションを構築しました。  
+  [事例の詳細を読む](https://kotlinlang.org/case-studies/#sony)
+
+* **McDonald's**: McDonald'sはグローバルモバイルアプリにKotlin Multiplatformを活用することで、プラットフォーム間で共有可能なコードベースを構築し、コードベースの重複の必要性を排除しました。  
+  [事例の詳細を読む](https://kotlinlang.org/case-studies/#mcdonalds-umain)
+
+* **Netflix**: Kotlin Multiplatformの力を借りて、Netflixは顧客のニーズに応えるために不可欠な、製品の信頼性と配信スピードを最適化しています。  
+  [事例の詳細を読む](https://netflixtechblog.com/netflix-android-and-ios-studio-apps-kotlin-multiplatform-d6d4d8d25d23)
+
+* **Forbes**: ロジックの80%以上をiOSとAndroidで共有することにより、Forbesはプラットフォーム固有のカスタマイズの柔軟性を維持しながら、両プラットフォームで新機能を同時に展開できるようになりました。  
+  [事例の詳細を読む](https://www.forbes.com/sites/forbes-engineering/2023/11/13/forbes-mobile-app-shifts-to-kotlin-multiplatform/)
+
+* **9GAG**: FlutterとReact Nativeの両方を試した後、9GAGは徐々にKotlin Multiplatformを採用しました。現在では、チームがより迅速に機能をリリースし、ユーザーに一貫した体験を提供するのに役立っています。  
+  [事例の詳細を読む](https://raymondctc.medium.com/adopting-kotlin-multiplatform-mobile-kmm-on-9gag-app-dfe526d9ce04)
 
 [![Kotlin Multiplatformの成功事例から学ぶ](kmp-success-stories.svg){width="700"}](https://www.jetbrains.com/help/kotlin-multiplatform-dev/case-studies.html)
 
-## サンプルプロジェクトを作成して証明する {id="offer-proof-by-creating-a-sample-project"}
+**要点:** Booking.com、Duolingo、Sony、9GAGによる本番環境での導入事例は、理論上のメリットだけでなく、実世界の証拠に基づいてチームがKotlin Multiplatformを評価するのに役立ちます。
 
-理論も重要ですが、最終的には実践が最も重要です。説得力を高め、マルチプラットフォーム・モバイルアプリ開発の可能性を示す一つの選択肢として、Kotlin Multiplatformで何かを作成し、その結果をチームで議論するために持ち寄ることに時間を割くことができます。プロトタイプは、ゼロから作成し、アプリケーションに必要な機能を実証するテストプロジェクトのようなものが良いでしょう。
-[KtorとSQLDelightを使用したマルチプラットフォームアプリの作成 – チュートリアル](multiplatform-ktor-sqldelight.md)は、このプロセスの優れたガイドになります。
+## サンプルプロジェクトを作成して実証する {id="offer-proof-by-creating-a-sample-project"}
 
-現在のプロジェクトで実験することで、より関連性の高い例を作成できるかもしれません。
-Kotlinで実装された既存の機能を一つ選んでクロスプラットフォーム化したり、既存のプロジェクトに新しいマルチプラットフォームモジュールを作成して、バックログの下の方にある優先度の低い機能を選び、共有モジュールで実装したりすることもできます。
+理論も重要ですが、最終的には実践に移すことが最も重要です。提案の説得力を高め、マルチプラットフォームモバイルアプリ開発の可能性を示すための1つの選択肢として、ある程度時間を割いて[Kotlin Multiplatformで何かを作成](https://kotlinlang.org/docs/mpp-get-started.html)し、その成果を持ち寄ってチームで議論してみるという方法があります。プロトタイプは、ゼロから作成したテストプロジェクトのようなものでも構いません。アプリケーションに必要な機能が実証できるものを作成しましょう。
+[KtorとSQLDelightを使用したマルチプラットフォームアプリの作成 – チュートリアル](multiplatform-ktor-sqldelight.md)が、このプロセスの優れた手引きとなります。
+
+現在のプロジェクトで実験してみることで、より関連性の高い例を作成できる場合もあります。
+Kotlinで実装された既存の機能を1つ取り上げてクロスプラットフォーム化することもできますし、既存のプロジェクト内に新しいMultiplatform Moduleを作成し、バックログの優先度が低い機能を選んで共通モジュールに実装してみることもできます。
 [AndroidアプリケーションをiOSで動作させる – チュートリアル](multiplatform-integrate-in-existing-app.md)では、サンプルプロジェクトに基づいたステップバイステップのガイドを提供しています。
 
 ## チームからのマルチプラットフォーム開発に関する質問に備える {id="prepare-for-questions-about-multiplatform-development-from-your-team"}
 
-提案がいかに詳細であっても、チームからは多くの質問が出るでしょう。注意深く耳を傾け、根気強くすべてに答えるようにしてください。質問の多くは、日常の業務でKotlinを見慣れていないiOSチームから出ることが予想されます。以下のよくある質問リストが役に立つはずです。
+どれほど詳細に提案を準備したとしても、チームからは多くの質問が出るはずです。注意深く耳を傾け、根気強くすべてに答えられるように努めましょう。質問の大半は、日常の開発業務でKotlinを見慣れていないiOSチーム側から寄せられることが予想されます。以下に挙げるよくある質問のリストが参考になるでしょう。
 
-### Q: クロスプラットフォーム技術に基づいたアプリケーションはApp Storeで拒否される可能性があると聞きました。このリスクを冒す価値はありますか？ {id="q-i-heard-applications-based-on-cross-platform-technologies-can-be-rejected-from-the-app-store-is-taking-this-risk-worth-it"}
+### Q: クロスプラットフォーム技術に基づくアプリケーションはApp Storeでリジェクトされる可能性があると聞きました。そのリスクを冒す価値はありますか？ {id="q-i-heard-applications-based-on-cross-platform-technologies-can-be-rejected-from-the-app-store-is-taking-this-risk-worth-it"}
 
-A: Apple Storeにはアプリケーションの公開に関する厳格なガイドラインがあります。制限の一つに、アプリの機能を紹介したり変更したりするコードをダウンロード、インストール、または実行してはならないというものがあります（[App Store Review Guideline 2.5.2](https://developer.apple.com/app-store/review/guidelines/#software-requirements)）。これは一部のクロスプラットフォーム技術には当てはまりますが、Kotlin Multiplatformには当てはまりません。共有されたKotlinコードはKotlin/Nativeによってネイティブバイナリにコンパイルされ、通常のiOSフレームワークとしてアプリに同梱されます。動的なコード実行機能は提供しません。
+A: Apple Storeには、アプリケーションの公開に関する厳格なガイドラインがあります。制限の1つとして、アプリはアプリの機能や特徴を導入または変更するコードをダウンロード、インストール、または実行してはならないとされています（[App Store Review Guideline 2.5.2](https://developer.apple.com/app-store/review/guidelines/#software-requirements)）。これは一部のクロスプラットフォーム技術には該当しますが、Kotlin Multiplatformには該当しません。共有Kotlinコードは[Kotlin/Native](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html)によってネイティブバイナリにコンパイルされ、通常のiOSフレームワークとしてアプリにバンドルされるため、動的なコード実行の機能は提供されません。
 
-### Q: マルチプラットフォームプロジェクトはGradleでビルドされますが、Gradleは学習曲線が非常に急峻です。プロジェクトの構成に多くの時間を費やす必要があるということでしょうか？ {id="gradle-time-spent"}
+### Q: マルチプラットフォームプロジェクトはGradleでビルドされますが、Gradleの学習コストは非常に高いです。これは、プロジェクトの設定を試行錯誤するのに多くの時間を費やさなければならなくなることを意味しますか？ {id="gradle-time-spent"}
 
-A: 実際にはその必要はありません。Kotlinモバイルアプリケーションのビルドに関するワークプロセスを整理する方法はいくつかあります。まず、Androidエンジニアのみがビルドを担当し、iOSチームはコードを書くだけ、あるいは生成されたアーティファクトを利用するだけにすることもできます。また、Gradleの操作が必要なタスクを扱う際に、ワークショップを企画したりペアプログラミングを実践したりすることで、チームのGradleスキルを向上させることもできます。マルチプラットフォームプロジェクトにおけるチームワークの構成方法をいくつか検討し、チームに最も適したものを選択してください。
+A: 実際にはその必要はありません。Kotlinモバイルアプリケーションの構築に関する作業プロセスを編成する方法はさまざまです。まず、Androidエンジニアのみがビルドを担当し、iOSチームはコードを書くだけ、あるいは成果物のアーティファクトを利用するだけにすることもできます。また、Gradleを扱う必要があるタスクに取り組む際には、ワークショップを開催したりペアプログラミングを実践したりすることで、チームのGradleスキルを向上させることも可能です。[マルチプラットフォームプロジェクトのチームワークを編成するさまざまな方法](https://kotlinlang.org/docs/multiplatform/multiplatform-project-configuration.html)を確認し、チームに最も適したものを選択できます。
 
-Androidチームのみが共有コードを扱う場合、iOSデベロッパーはKotlinを学ぶ必要さえありません。しかし、全員が共有コードに貢献する次の段階に進む準備ができたとき、その移行に多くの時間はかかりません。SwiftとKotlinの構文や機能の類似性により、共有Kotlinコードの読み書きを学ぶのに必要な労力は大幅に軽減されます。[Kotlin Koans](https://play.kotlinlang.org/koans/overview)（Kotlinの構文やイディオムに慣れるための一連の演習）で自分自身で試してみてください。
+チームのAndroid側のみが共通コードを扱う場合、iOSエンジニアはKotlinを学ぶ必要さえありません。しかし、チームが全員で共通コードにコントリビュートする次の段階に進む準備ができた場合でも、その移行にはそれほど時間はかかりません。SwiftとKotlinの構文や機能の類似性により、共有Kotlinコードの読み書きを習得するために必要な作業は大幅に軽減されます。Kotlinの構文といくつかのイディオムに慣れるための一連のエクササイズである[Kotlin Koansをご自身で試してみて](https://play.kotlinlang.org/koans/overview)ください。
 
-2023年末、JetBrainsは[Amper](https://blog.jetbrains.com/blog/2023/11/09/amper-improving-the-build-tooling-user-experience/)を発表しました。これは使いやすさ、オンボーディング、IDEサポートに焦点を当てた新しい実験的なプロジェクト構成ツールです。Amperの機能について詳しく知るには、その[チュートリアル](kotlin-toolchain.md)をご覧ください。
+JetBrainsは、Amperの公式な進化形でありKotlinプロジェクトの統合エントリーポイントである[Kotlin Toolchain](https://kotlinlang.org/docs/multiplatform/kotlin-toolchain.html)を開発中です。これは、プロジェクトの作成、ビルド、実行、テスト、公開を行うための単一の`kotlin`コマンドを提供します。Kotlin Toolchainは現在Alpha版であり活発に開発が進められているため、本番のKotlin Multiplatformプロジェクトを設定する確立された選択肢としては、引き続きGradleが利用されています。
 
-### Q: Kotlin Multiplatformはプロダクションレディ（本番環境対応）ですか？ {id="q-is-kotlin-multiplatform-production-ready"}
+### Q: Kotlin Multiplatformは本番環境で使用できる準備ができていますか？ {id="q-is-kotlin-multiplatform-production-ready"}
 
-A: 2023年11月に、Kotlin Multiplatformが[Stable（安定版）](https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/)になったことを発表しました。つまり、現在は本番環境で完全に使用できる状態です。
+A: はい。Kotlin Multiplatformは2023年11月より[Stable（安定版）](https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/)となっており、スタートアップからグローバル企業に至るまでの組織によって本番環境で使用されています。[Kotlin Multiplatformの導入事例](https://kotlinlang.org/case-studies/)には、Google、Duolingo、McDonald's、Booking.com、Philips、Sony、Cash App、Boltなどの企業が紹介されています。
 
-### Q: アプリのビジネスロジックを実装するためのマルチプラットフォームライブラリが不足しています。ネイティブの代替案を見つける方がはるかに簡単です。なぜKotlin Multiplatformを選ぶべきなのでしょうか？ {id="not-enough-libraries"}
+チームは、選択したビジネスロジックを共有することで[Kotlin Multiplatformを段階的に導入](https://blog.jetbrains.com/kotlin/2026/04/helping-decision-makers-say-yes-to-kmp/)することも、Compose Multiplatformによる共有UIを含め、より広範に使用することもできます。さらに多くの[実際のKotlinおよびCompose Multiplatformのユースケース](https://kotlinlang.org/docs/multiplatform/use-cases-examples.html)をご覧ください。
 
-A: Kotlin Multiplatformのエコシステムは活況を呈しており、世界中の多くのKotlinデベロッパーによって育まれています。KMPライブラリの数が数年でいかに急速に増加しているかを見てみてください。
+### Q: iOSエンジニアがKotlin Multiplatformプロジェクトにコントリビュートするには、Kotlinを学ぶ必要がありますか？ {id="q-do-ios-developers-need-to-learn-kotlin-to-contribute-to-a-kotlin-multiplatform-project"}
+
+A: 必ずしもそうではありません。AndroidまたはKotlinエンジニアが共通コードを保守し、iOSエンジニアは生成された共有モジュールを標準的なiOSフレームワークとして利用するようにプロジェクトをセットアップできます。チームが後からiOSエンジニアも共通コードに直接コントリビュートすべきだと判断した場合は、段階的にKotlinを学習できます。KotlinとSwiftには多くの言語概念や構文パターンに共通点があるため、移行は比較的容易です。
+
+### Q: iOSエンジニアはKotlin MultiplatformとともにSwiftUIやUIKitを使い続けることができますか？ {id="q-can-ios-developers-continue-using-swiftui-or-uikit-with-kotlin-multiplatform"}
+
+A: はい。[Kotlin Multiplatformでは、ネイティブiOS UIフレームワークを置き換える必要はありません](kmp-for-ios.topic#myth-adopting-kotlin-multiplatform-means-no-more-swift)。Kotlinでビジネスロジックやデータロジックを共有しながら、iOSインターフェースは完全にSwiftUIまたはUIKitで構築し続けることができます。UIも共有したいチームには、Compose Multiplatformを使用する選択肢もあります。
+
+### Q: iOSエンジニアは共有Kotlinコードの問題をどのようにデバッグしますか？ {id="q-how-do-ios-developers-debug-problems-in-shared-kotlin-code"}
+
+A: [Kotlin Multiplatformのツールは、iOSアプリケーションで使用される共有Kotlinコードのデバッグをサポートしています](kmp-for-ios.topic)。また、チームは共有モジュールの責任をどのように分散させるかも決定する必要があります。すべてのモバイルエンジニアが共有コードにコントリビュートするチームもあれば、最初はKotlinの経験がある開発者に所有権を割り当て、徐々にコントリビューターのグループを拡大していくチームもあります。
+
+### Q: Kotlin Multiplatformを採用するということは、AndroidチームとiOSチームを統合することを意味しますか？ {id="q-does-adopting-kotlin-multiplatform-mean-combining-the-android-and-ios-teams"}
+
+A: 必ずしもそうではありません。Kotlin Multiplatformはいくつかのコラボレーションモデルをサポートしています。プラットフォームチームは独立したままで特定のモジュールを共有することもできますし、開発者が徐々に共通コードの共同所有へと移行していくこともできます。適切なモデルは、既存のチーム構造や、プロジェクトがどれだけのコードを共有する予定であるかによって異なります。
+
+### Q: アプリのビジネスロジックを実装するためのマルチプラットフォームライブラリが十分になく、ネイティブの代替手段を見つける方がはるかに簡単です。なぜKotlin Multiplatformを選ぶべきなのでしょうか？ {id="not-enough-libraries"}
+
+A: Kotlin Multiplatformのエコシステムは活況を呈しており、世界中の多くのKotlin開発者によって育てられています。長年にわたるKMPライブラリの数の急速な増加をご覧ください。
 
 ![長年にわたるKotlin Multiplatformライブラリの数](kmp-libraries-over-years.png){width=700}
 
-また、Kotlin Multiplatformのオープンソースコミュニティにおいて、iOSデベロッパーとして参加するには絶好の機会です。iOSの経験は需要が高く、iOS固有の貢献によって認知を得るチャンスが豊富にあります。
+また、[Kotlin Multiplatformライブラリ](https://klibs.io/)を参照して、ターゲットプラットフォームをサポートし、ユースケースに適合するライブラリを見つけることもできます。
 
-チームがマルチプラットフォーム・モバイル開発を深掘りすればするほど、質問はより興味深く複雑なものになるでしょう。答えがわからなくても心配しないでください。Kotlin Multiplatformには、Kotlin Slackに [#multiplatform](https://slack-chats.kotlinlang.org/c/multiplatform) という専用チャンネルを持つ大規模で協力的なコミュニティがあり、すでに利用している多くの開発者が助けてくれます。また、チームから寄せられた最も一般的な質問を[私たちに共有](mailto:kotlin.multiplatform.feedback@kotlinlang.org)していただければ非常に幸いです。その情報は、ドキュメントでカバーすべきトピックを理解するのに役立ちます。
+さらに、Kotlin Multiplatformオープンソースコミュニティに参加するiOSエンジニアにとっても絶好の機会です。iOSの経験に対する需要が高く、iOS特有のコントリビューションで認知を得る機会が豊富にあるためです。
+
+チームがマルチプラットフォームモバイル開発を深く掘り下げるほど、より興味深く複雑な質問が出てくるでしょう。答えがわからなくても心配はいりません。Kotlin MultiplatformにはKotlin Slack上に大規模で協力的なコミュニティがあり、専用の[#multiplatform](https://slack-chats.kotlinlang.org/c/multiplatform)チャンネルでは、すでに利用している多くの開発者からサポートを受けることができます。また、チームから最も多く寄せられた質問を[私たちに共有](mailto:kotlin.multiplatform.feedback@kotlinlang.org)していただければ幸いです。この情報は、ドキュメントでどのようなトピックを取り上げる必要があるかを把握するのに役立ちます。
+
+**要点:** iOS開発、Gradle、ツール群、ライブラリ、本番対応状況に関する懸念に早い段階で対処することで、Kotlin Multiplatform導入における共通の障壁を取り除くことができます。
 
 ## 適応期間中のチームをサポートする {id="support-your-team-during-the-adaptation-period"}
 
-Kotlin Multiplatformの使用を決定した後、チームが技術を試行錯誤する適応期間があります。そして、あなたの任務はまだ終わりではありません！チームメイトに継続的なサポートを提供することで、チームが技術に没頭し、最初の成果を上げるまでにかかる時間を短縮できます。
+Kotlin Multiplatformの採用を決定した後、チームがこのテクノロジーを試行錯誤する適応期間に入ります。あなたの役割はまだ終わりではありません！チームメンバーへの継続的なサポートを提供することで、チームがテクノロジーを深く理解し、最初の成果を達成するまでにかかる時間を短縮できます。
 
 この段階でチームをサポートするためのヒントをいくつか紹介します。
 
-* 前の段階で受けた質問を「Kotlin Multiplatform：よくある質問（FAQ）」Wikiページにまとめ、チームで共有する。
-* *#kotlin-multiplatform-support* Slackチャンネルを作成し、そこで最もアクティブなユーザーになる。
-* ポップコーンとピザを用意して、Kotlin Multiplatformに関する教育的またはインスピレーションを与える動画を鑑賞するインフォーマルなチームビルディングイベントを開催する。おすすめの動画をいくつか紹介します：
+* 前の段階で質問された内容を「Kotlin Multiplatform: よくある質問（FAQ）」Wikiページにまとめ、チームと共有する。
+* _#kotlin-multiplatform-support_ Slackチャンネルを作成し、そこで最もアクティブなユーザーになる。
+* ポップコーンやピザを用意して、Kotlin Multiplatformに関する教育的またはインスピレーションを与える動画を視聴するカジュアルなチームビルディングイベントを開催する。おすすめの動画は以下の通りです。
    * [Getting Started With KMP: Build Apps for iOS and Android With Shared Logic and Native UIs](https://www.youtube.com/live/zE2LIAUisRI?si=V1cn1Pr-0Sjmjzeu) 
    * [Build Apps for iOS, Android, and Desktop With Compose Multiplatform](https://www.youtube.com/live/IGuVIRZzVTk?si=WFI3GelN7UDjfP97) 
    * [iOS Development With Kotlin Multiplatform: Tips and Tricks](https://www.youtube.com/watch?v=eFzy1BRtHps) 
    * [Kotlin Multiplatform for Teams by Kevin Galligan](https://www.youtube.com/watch?v=-tJvCOfJesk)
 
-現実には、人々の心や考えを1日や1週間で変えることはおそらく不可能です。しかし、同僚のニーズに対する忍耐強さと注意深さは、間違いなく結果をもたらすでしょう。
+現実問題として、人々の気持ちや考えを1日や1週間で変えることはおそらくできないでしょう。しかし、忍耐強く同僚のニーズに気を配ることで、間違いなく成果がもたらされます。
 
-JetBrainsチームは、[Kotlin Multiplatformに関する皆さんの体験談](mailto:kotlin.multiplatform.feedback@kotlinlang.org)をお待ちしています。
+JetBrainsチームは、[Kotlin Multiplatformの導入体験に関する皆様のストーリー](mailto:kotlin.multiplatform.feedback@kotlinlang.org)をお待ちしています。
 
-_この記事の作成にあたり協力してくださった[Touchlabチーム](https://touchlab.co)に感謝いたします。_
+_この記事の作成にご協力いただいた[Touchlabチーム](https://touchlab.co)に感謝いたします。_
+
+## 次のステップ {id="next-steps"}
+
+チームでKotlin Multiplatformを評価する準備ができたら、プロジェクトに最も適したパスを選択してください。
+
+### Kotlin Toolchainを試す {id="try-kotlin-toolchain"}
+
+[Kotlin Toolchain入門ガイド](kotlin-toolchain.md)に従って、最初のKotlin Multiplatformプロジェクトの設定、ビルド、実行を行ってください。
+
+### Kotlin Multiplatformを試す {id="try-kotlin-multiplatform"}
+
+最初のマルチプラットフォームアプリケーションを作成して実行する方法については、[Kotlin Multiplatformの基礎](get-started.topic)を参照してください。
+
+### 既存のプロジェクトにKotlin Multiplatformを追加する {id="add-kotlin-multiplatform-to-an-existing-project"}
+
+適切な機能やビジネスロジックの一部を共有コードに移行することから段階的に始めます。既存のアプリケーションを書き直すことなくKotlin Multiplatformを導入する方法については、[移行と統合のガイド](https://kotlinlang.org/docs/multiplatform/multiplatform-integrate-in-existing-app.html)に従ってください。
+
+### ロジックとUIの両方を共有する {id="share-both-logic-and-ui"}
+
+チームがアプリケーションロジックだけでなくユーザーインターフェースコードも共有したい場合は、[Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html)をご確認ください。
+
+### Kotlin Multiplatformがチームに適しているかを評価する {id="evaluate-whether-kotlin-multiplatform-is-right-for-your-team"}
+
+チームがまだ導入を検討中の場合は、以下のリソースを参照してください。
+
+* [Kotlin Multiplatformとは？](https://kotlinlang.org/docs/multiplatform/kmp-overview.html)
+* [Kotlin Multiplatformを採用してプロジェクトを加速させる10の理由](https://kotlinlang.org/docs/multiplatform/multiplatform-reasons-to-try.html)
+* [本番環境におけるKotlinおよびCompose Multiplatform: 実際のユースケース](https://kotlinlang.org/docs/multiplatform/use-cases-examples.html)
+* [Kotlin Multiplatformの導入事例](https://kotlinlang.org/case-studies/)
+
+## よくある質問 {id="frequently-asked-questions"}
+
+### Q: 開発チームにKotlin Multiplatformを導入するにはどうすればよいですか？ {id="q-how-do-i-introduce-kotlin-multiplatform-to-my-development-team"}
+
+**A:** まず、Kotlin Multiplatformがプロジェクトのどのような問題を解決できるかを特定することから始めます。コード共有の仕組みを説明し、類似した企業の事例を提示し、より広範な導入を提案する前に小さな概念実証（PoC）でアプローチを検証します。
+
+### Q: チームはどのようにKotlin Multiplatformの導入を開始すべきですか？ {id="q-how-should-a-team-start-adopting-kotlin-multiplatform"}
+
+**A:** ネットワーク処理、データハンドリング、バリデーション、プラットフォーム間で共有されるその他のビジネスロジックなど、既存プロジェクトの小さく明確に定義された部分から始めます。Kotlin Multiplatformは段階的な導入をサポートしているため、最初からアプリケーションを書き直したり、すべてのコードを共有したりする必要はありません。
+
+### Q: 本番環境でKotlin Multiplatformを使用している企業はどこですか？ {id="q-which-companies-use-kotlin-multiplatform-in-production"}
+
+**A:** Kotlin Multiplatformを使用している企業には、Google、Duolingo、McDonald's、Booking.com、Sony、Philips、Cash App、Bolt、9GAGなどがあり、幅広い業界やプロジェクトアーキテクチャにわたっています。その他の例については、[Kotlin Multiplatformの事例紹介](https://kotlinlang.org/case-studies/?type=multiplatform)ページをご覧ください。
+
+### Q: チームがKotlin Multiplatformを試すことを決定した後、どこから始めるべきですか？ {id="q-where-should-i-start-after-my-team-decides-to-try-kotlin-multiplatform"}
+
+**A:** [Kotlin Multiplatformクイックスタート](quickstart.md)から始めるか、小さな概念実証（PoC）アプリケーションを構築してください。既存のAndroidプロジェクトの場合は、[移行チュートリアル](https://kotlinlang.org/docs/multiplatform/multiplatform-integrate-in-existing-app.html)に従って、適切なロジックを段階的に共有モジュールへ移行してください。

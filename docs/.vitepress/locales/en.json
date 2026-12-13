@@ -292,7 +292,7 @@
   "kmp.multiplatform-journal": "Multiplatform journal",
   "kmp.cross-platform-mobile-development": "Cross-platform mobile development",
   "kmp.native-and-cross-platform": "Native and cross-platform mobile development",
-  "kmp.cross-platform-frameworks": "Six popular cross-platform app development frameworks",
+  "kmp.cross-platform-frameworks": "Seven popular cross-platform app development frameworks",
   "kmp.use-cases-examples": "How teams use Kotlin Multiplatform in production",
   "kmp.multiplatform-reasons-to-try": "Reasons to adopt Kotlin Multiplatform",
   "kmp.kotlin-multiplatform-flutter": "Kotlin Multiplatform and Flutter",
@@ -744,5 +744,6 @@
   "coroutines.coroutines-tutorial-loading-progress-with-flow": "Show loading progress with a flow",
   "coroutines.coroutines-tutorial-channelflow": "Emit concurrent results",
   "coroutines.coroutines-tutorial-exceptions": "Handle exceptions",
-  "kmp.compose-background-tasks": "Background tasks"
+  "kmp.compose-background-tasks": "Background tasks",
+  "kmp.multiplatform-ios-umbrella-module-placement": "Umbrella module placement"
 }

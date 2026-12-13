@@ -325,7 +325,7 @@
   "kmp.multiplatform-journal": "Multiplatformジャーナル",
   "kmp.cross-platform-mobile-development": "クロスプラットフォームモバイル開発",
   "kmp.native-and-cross-platform": "ネイティブおよびクロスプラットフォームモバイル開発",
-  "kmp.cross-platform-frameworks": "6つの人気クロスプラットフォームアプリ開発フレームワーク",
+  "kmp.cross-platform-frameworks": "人気のクロスプラットフォームアプリ開発フレームワーク7選",
   "kmp.use-cases-examples": "チームが本番環境でKotlin Multiplatformをどのように使用しているか",
   "kmp.multiplatform-reason-to-try": "Kotlin Multiplatformを採用する理由",
   "kmp.kotlin-multiplatform-flutter": "Kotlin MultiplatformとFlutter",
@@ -802,5 +802,6 @@
   "coroutines.coroutines-tutorial-loading-progress-with-flow": "Flowで読み込み進捗を表示する",
   "coroutines.coroutines-tutorial-channelflow": "並行処理の結果を送信する",
   "coroutines.coroutines-tutorial-exceptions": "例外を処理する",
-  "kmp.compose-background-tasks": "バックグラウンドタスク"
+  "kmp.compose-background-tasks": "バックグラウンドタスク",
+  "kmp.multiplatform-ios-umbrella-module-placement": "アンブレラモジュールの配置"
 }

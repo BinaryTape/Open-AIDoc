@@ -1,12 +1,12 @@
 # 測試
 
-要使用測試支援類別，請匯入擴充套件程式庫：
+若要使用測試支援類別，請匯入擴充套件程式庫：
 
 ```kotlin
-testImplementation("io.coil-kt.coil3:coil-test:3.6.3")
+testImplementation("io.coil-kt.coil3:coil-test:3.7.0")
 ```
 
-`coil-test` 包含 `FakeImageLoaderEngine`，可以將其新增至您的 `ImageLoader` 中，以攔截所有傳入的 `ImageRequest` 並傳回自訂的 `ImageResult`。這對於測試非常有用，因為它能使圖片載入變為同步（從主執行緒執行）且一致。透過使用 `FakeImageLoaderEngine`，`ImageLoader` 將避免所有通常用於載入圖片的記憶體快取、執行緒跳轉、磁碟/網路 I/O 擷取以及圖片解碼。以下是一個範例：
+`coil-test` 包含一個 `FakeImageLoaderEngine`，可將其新增至你的 `ImageLoader` 中，用以攔截所有傳入的 `ImageRequest` 並回傳自訂的 `ImageResult`。這在測試時非常實用，因為它能讓圖片載入變成同步（從主執行緒執行）且結果一致。透過使用 `FakeImageLoaderEngine`，`ImageLoader` 將免除通常載入圖片時所需的所有記憶體快取、執行緒切換、磁碟／網路 I/O 擷取以及圖片解碼。以下為範例：
 
 ```kotlin
 val engine = FakeImageLoaderEngine.Builder()
@@ -19,9 +19,9 @@ val imageLoader = ImageLoader.Builder(context)
     .build()
 ```
 
-`ColorImage` 對於測試非常有用，因為它可以根據其寬度/高度繪製彩色方塊或以顏色填充畫布，且在所有平台皆受支援。
+`ColorImage` 在測試中非常有用，因為它可以根據設定的寬度／高度繪製一個著色方塊，或是使用顏色填滿畫布，而且它在所有平台上均受到支援。
 
-此策略與 [Paparazzi](https://github.com/cashapp/paparazzi) 搭配使用效果極佳，可在沒有實體裝置或模擬器的情況下進行 UI 螢幕截圖測試：
+這個策略非常適合與 [Paparazzi](https://github.com/cashapp/paparazzi) 搭配使用，無需實體裝置或模擬器即可對 UI 進行螢幕截圖測試：
 
 ```kotlin
 class PaparazziTest {
