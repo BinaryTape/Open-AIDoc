@@ -84,9 +84,11 @@ describe('the sidebar counts the pages read of a tracked group', () => {
     expect(count).toBe('0/7')
   })
 
-  it('counts the four groups kr.tree tracks', () => {
+  it('counts every group the trees track', () => {
     const counts = JSON.stringify(sidebarOf('zh-Hans')).match(/ws-progress-counter[^>]*>[^<]*</g)
-    expect(counts?.map((c) => c.match(/>([^<]*)</)![1])).toEqual(['0/7', '0/9', '0/5', '0/4'])
+    // The four Kotlin tour groups of kr.tree, then the coroutines tutorial
+    // that kc.tree (included in the Kotlin sidebar) tracks since December 2026
+    expect(counts?.map((c) => c.match(/>([^<]*)</)![1])).toEqual(['0/7', '0/9', '0/5', '0/4', '0/7'])
   })
 
   it('names the pages without the language, so the progress is shared', () => {

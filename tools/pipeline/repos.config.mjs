@@ -1,3 +1,4 @@
+import { springAiStrategy } from "./sync-strategies/strategy-spring-ai.mjs";
 import { coilStrategy } from "./sync-strategies/strategy-coil.mjs";
 import { koinStrategy } from "./sync-strategies/strategy-koin.mjs";
 import { sqlDelightStrategy } from "./sync-strategies/strategy-sqldelight.mjs";
@@ -209,6 +210,23 @@ export const REPOS = [
       dest: "docs/public/coil",
     },
     syncStrategy: coilStrategy,
+  },
+  {
+    id: "spring-ai",
+    docType: "spring-ai",
+    sidebarId: "spring-ai",
+    repo: "spring-projects/spring-ai",
+    // The release docs.spring.io/spring-ai/reference shows. main has rewritten
+    // docs that are not released yet (2.1-SNAPSHOT): move the tag on each release.
+    branch: "v2.1.0",
+    cloneDir: "spring-ai-repo",
+    sourceDocRoot: "./spring-ai-docs/src/main/antora/modules/ROOT/pages",
+    lastCheckFile: ".github/last_check_spring-ai.txt",
+    assets: {
+      src: "spring-ai-docs/src/main/antora/modules/ROOT/images",
+      dest: "docs/public/spring-ai",
+    },
+    syncStrategy: springAiStrategy,
   },
 ];
 

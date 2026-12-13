@@ -104,6 +104,7 @@ function getTitleFromMarkdown(framework: string, rootDir: string, filePath: stri
         // Docusaurus falls back to the first H1 when a page sets no title.
         case 'Docusaurus' : const { data, content: body } = matter(content); return data.title || body.match(/^# (.+)$/m)?.[1] || null;
         case 'Writerside' : return getWritersideTitle(content) || null;
+        case 'Antora' : return content.match(/^# (.+)$/m)?.[1] || null;
         default : break;
     }
 }

@@ -60,11 +60,12 @@ describe('translate tool: the upstreams of the pipeline', () => {
     for (const repoConfig of REPOS) {
       const upstream = upstreams.find((u) => u.id === repoConfig.id)!
       expect(upstream.docType).toBe(repoConfig.docType)
-      expect(`origin/${upstream.branch}`).toBe(repoConfig.branch)
+      // A branch (origin/main) or a release tag (v2.1.0)
+      expect(upstream.branch).toBe(repoConfig.branch.replace(/^origin\//, ''))
     }
     // Was doc-restructuring-master, a branch left behind since Kotlin/kotlinx.serialization#3055
     expect(upstreams.find((u) => u.id === 'kotlinx-serialization')!.source).toBe('Kotlin/kotlinx.serialization@master')
-    expect(PROJECTS.map((p) => p.name)).toEqual(['kotlin', 'kmp', 'ktor', 'koin', 'sqldelight', 'koog', 'coil'])
+    expect(PROJECTS.map((p) => p.name)).toEqual(['kotlin', 'kmp', 'ktor', 'koin', 'sqldelight', 'koog', 'coil', 'spring-ai'])
   })
 
   it('reads Koin from insert-koin.io/llms-full.txt, as the pipeline does, not the stale docs/ of the repository', async () => {

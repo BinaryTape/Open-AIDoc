@@ -24,7 +24,8 @@ const git = {
   // The configured branch (origin/x), which is not always the default one
   clone: async (url, p, b) => execa("git", ["clone", "--branch", b.replace(/^origin\//, ""), url, p]),
   update: async (p, b) => {
-    await execa("git", ["fetch", "--all"], { cwd: p });
+    // --tags: a pinned release tag (Spring AI) need not be on a branch fetched
+    await execa("git", ["fetch", "--all", "--tags"], { cwd: p });
     await execa("git", ["reset", "--hard", b], { cwd: p });
     await execa("git", ["clean", "-fd"], { cwd: p });
   },

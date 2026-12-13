@@ -24,6 +24,7 @@ export const ROOT_SIDEBAR_DOC_TYPES = [
   'kmp',
   'koog',
   'coil',
+  'spring-ai',
 ] as const
 
 export type RootSidebarDocType = (typeof ROOT_SIDEBAR_DOC_TYPES)[number]
