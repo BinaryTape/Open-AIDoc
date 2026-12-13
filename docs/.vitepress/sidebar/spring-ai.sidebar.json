@@ -1,1 +1,655 @@
-[]
+[
+  {
+    "text": "spring-ai.index",
+    "link": "",
+    "items": [
+      {
+        "text": "spring-ai.concepts",
+        "link": "concepts"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "spring-ai.getting-started",
+    "link": "getting-started"
+  },
+  {
+    "text": "spring-ai.group.reference",
+    "items": [
+      {
+        "text": "spring-ai.api.chatclient",
+        "link": "api/chatclient",
+        "items": [
+          {
+            "text": "spring-ai.api.advisors",
+            "link": "api/advisors",
+            "items": [
+              {
+                "text": "spring-ai.api.advisors-recursive",
+                "link": "api/advisors-recursive"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.prompt",
+        "link": "api/prompt"
+      },
+      {
+        "text": "spring-ai.api.usage-handling",
+        "link": "api/usage-handling"
+      },
+      {
+        "text": "spring-ai.api.structured-output",
+        "link": "api/structured-output",
+        "items": [
+          {
+            "text": "spring-ai.api.structured-output.validation",
+            "link": "api/structured-output/validation"
+          },
+          {
+            "text": "spring-ai.api.structured-output.native",
+            "link": "api/structured-output/native"
+          },
+          {
+            "text": "spring-ai.api.structured-output.converters",
+            "link": "api/structured-output/converters"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.multimodality",
+        "link": "api/multimodality"
+      },
+      {
+        "text": "spring-ai.api",
+        "link": "api/",
+        "items": [
+          {
+            "text": "spring-ai.api.chatmodel",
+            "link": "api/chatmodel",
+            "items": [
+              {
+                "text": "spring-ai.api.chat.comparison",
+                "link": "api/chat/comparison"
+              },
+              {
+                "text": "spring-ai.api.chat.bedrock-converse",
+                "link": "api/chat/bedrock-converse"
+              },
+              {
+                "text": "spring-ai.api.chat.anthropic-chat",
+                "link": "api/chat/anthropic-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.azure-openai-chat",
+                "link": "api/chat/azure-openai-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.deepseek-chat",
+                "link": "api/chat/deepseek-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.dmr-chat",
+                "link": "api/chat/dmr-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.google-genai-chat",
+                "link": "api/chat/google-genai-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.groq-chat",
+                "link": "api/chat/groq-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.mistralai-chat",
+                "link": "api/chat/mistralai-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.minimax-chat",
+                "link": "api/chat/minimax-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.nvidia-chat",
+                "link": "api/chat/nvidia-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.ollama-chat",
+                "link": "api/chat/ollama-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.perplexity-chat",
+                "link": "api/chat/perplexity-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.oci-genai-chat",
+                "link": "api/chat/oci-genai-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.openai-chat",
+                "link": "api/chat/openai-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.openai-responses-chat",
+                "link": "api/chat/openai-responses-chat"
+              },
+              {
+                "text": "spring-ai.api.chat.jinfer-chat",
+                "link": "api/chat/jinfer-chat"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.embeddings",
+            "link": "api/embeddings",
+            "items": [
+              {
+                "text": "spring-ai.api.bedrock",
+                "link": "api/bedrock",
+                "items": [
+                  {
+                    "text": "spring-ai.api.embeddings.bedrock-cohere-embedding",
+                    "link": "api/embeddings/bedrock-cohere-embedding"
+                  },
+                  {
+                    "text": "spring-ai.api.embeddings.bedrock-titan-embedding",
+                    "link": "api/embeddings/bedrock-titan-embedding"
+                  }
+                ],
+                "collapsed": true
+              },
+              {
+                "text": "spring-ai.api.embeddings.azure-openai-embeddings",
+                "link": "api/embeddings/azure-openai-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.google-genai-embeddings-text",
+                "link": "api/embeddings/google-genai-embeddings-text"
+              },
+              {
+                "text": "spring-ai.api.embeddings.mistralai-embeddings",
+                "link": "api/embeddings/mistralai-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.oci-genai-embeddings",
+                "link": "api/embeddings/oci-genai-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.ollama-embeddings",
+                "link": "api/embeddings/ollama-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.onnx",
+                "link": "api/embeddings/onnx"
+              },
+              {
+                "text": "spring-ai.api.embeddings.openai-embeddings",
+                "link": "api/embeddings/openai-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.postgresml-embeddings",
+                "link": "api/embeddings/postgresml-embeddings"
+              },
+              {
+                "text": "spring-ai.api.embeddings.jinfer-embeddings",
+                "link": "api/embeddings/jinfer-embeddings"
+              },
+              {
+                "text": "spring-ai.group.vertexai",
+                "items": [
+                  {
+                    "text": "spring-ai.api.embeddings.vertexai-embeddings-text",
+                    "link": "api/embeddings/vertexai-embeddings-text"
+                  },
+                  {
+                    "text": "spring-ai.api.embeddings.vertexai-embeddings-multimodal",
+                    "link": "api/embeddings/vertexai-embeddings-multimodal"
+                  }
+                ],
+                "collapsed": true
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.imageclient",
+            "link": "api/imageclient",
+            "items": [
+              {
+                "text": "spring-ai.api.image.azure-openai-image",
+                "link": "api/image/azure-openai-image"
+              },
+              {
+                "text": "spring-ai.api.image.openai-image",
+                "link": "api/image/openai-image"
+              },
+              {
+                "text": "spring-ai.api.image.stabilityai-image",
+                "link": "api/image/stabilityai-image"
+              },
+              {
+                "text": "spring-ai.api.image.google-genai-image",
+                "link": "api/image/google-genai-image"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.audio",
+            "link": "api/audio",
+            "items": [
+              {
+                "text": "spring-ai.api.audio.transcriptions",
+                "link": "api/audio/transcriptions",
+                "items": [
+                  {
+                    "text": "spring-ai.api.audio.transcriptions.azure-openai-transcriptions",
+                    "link": "api/audio/transcriptions/azure-openai-transcriptions"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.transcriptions.openai-transcriptions",
+                    "link": "api/audio/transcriptions/openai-transcriptions"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.transcriptions.google-genai-transcriptions",
+                    "link": "api/audio/transcriptions/google-genai-transcriptions"
+                  }
+                ],
+                "collapsed": true
+              },
+              {
+                "text": "spring-ai.api.audio.speech",
+                "link": "api/audio/speech",
+                "items": [
+                  {
+                    "text": "spring-ai.api.audio.speech.openai-speech",
+                    "link": "api/audio/speech/openai-speech"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.speech.elevenlabs-speech",
+                    "link": "api/audio/speech/elevenlabs-speech"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.speech.google-genai-speech",
+                    "link": "api/audio/speech/google-genai-speech"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.transcriptions.jinfer-transcriptions",
+                    "link": "api/audio/transcriptions/jinfer-transcriptions"
+                  }
+                ],
+                "collapsed": true
+              },
+              {
+                "text": "spring-ai.api.audio.speech-2",
+                "link": "api/audio/speech",
+                "items": [
+                  {
+                    "text": "spring-ai.api.audio.speech.openai-speech-2",
+                    "link": "api/audio/speech/openai-speech"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.speech.elevenlabs-speech-2",
+                    "link": "api/audio/speech/elevenlabs-speech"
+                  },
+                  {
+                    "text": "spring-ai.api.audio.speech.jinfer-speech",
+                    "link": "api/audio/speech/jinfer-speech"
+                  }
+                ],
+                "collapsed": true
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.moderation",
+            "link": "api/moderation",
+            "items": [
+              {
+                "text": "spring-ai.api.moderation.openai-moderation",
+                "link": "api/moderation/openai-moderation"
+              },
+              {
+                "text": "spring-ai.api.moderation.mistral-ai-moderation",
+                "link": "api/moderation/mistral-ai-moderation"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.decision",
+            "link": "api/decision",
+            "items": [
+              {
+                "text": "spring-ai.api.decision.ollama-decision",
+                "link": "api/decision/ollama-decision"
+              },
+              {
+                "text": "spring-ai.api.decision.openai-decision",
+                "link": "api/decision/openai-decision"
+              },
+              {
+                "text": "spring-ai.api.decision.systemone-decision",
+                "link": "api/decision/systemone-decision"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.chat-memory",
+        "link": "api/chat-memory"
+      },
+      {
+        "text": "spring-ai.api.session",
+        "link": "api/session",
+        "items": [
+          {
+            "text": "spring-ai.api.session.concepts",
+            "link": "api/session/concepts"
+          },
+          {
+            "text": "spring-ai.api.session.event-filter",
+            "link": "api/session/event-filter"
+          },
+          {
+            "text": "spring-ai.api.session.compaction",
+            "link": "api/session/compaction"
+          },
+          {
+            "text": "spring-ai.api.session.recall",
+            "link": "api/session/recall"
+          },
+          {
+            "text": "spring-ai.api.session.system-messages",
+            "link": "api/session/system-messages"
+          },
+          {
+            "text": "spring-ai.api.session.chat-client",
+            "link": "api/session/chat-client"
+          },
+          {
+            "text": "spring-ai.api.session.jdbc",
+            "link": "api/session/jdbc"
+          },
+          {
+            "text": "spring-ai.api.session.extending",
+            "link": "api/session/extending"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.tools",
+        "link": "api/tools",
+        "items": [
+          {
+            "text": "spring-ai.api.tools.tool-calling-advisor",
+            "link": "api/tools/tool-calling-advisor"
+          },
+          {
+            "text": "spring-ai.api.tools.tool-search-tool",
+            "link": "api/tools/tool-search-tool"
+          },
+          {
+            "text": "spring-ai.api.tools.tool-call-confirmation",
+            "link": "api/tools/tool-call-confirmation"
+          },
+          {
+            "text": "spring-ai.api.tools.chatmodel-tool-calling",
+            "link": "api/tools/chatmodel-tool-calling"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.mcp.mcp-overview",
+        "link": "api/mcp/mcp-overview",
+        "items": [
+          {
+            "text": "spring-ai.api.mcp.mcp-client-boot-starter-docs",
+            "link": "api/mcp/mcp-client-boot-starter-docs"
+          },
+          {
+            "text": "spring-ai.api.mcp.mcp-server-boot-starter-docs",
+            "link": "api/mcp/mcp-server-boot-starter-docs",
+            "items": [
+              {
+                "text": "spring-ai.api.mcp.mcp-stdio-sse-server-boot-starter-docs",
+                "link": "api/mcp/mcp-stdio-sse-server-boot-starter-docs"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-streamable-http-server-boot-starter-docs",
+                "link": "api/mcp/mcp-streamable-http-server-boot-starter-docs"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-stateless-server-boot-starter-docs",
+                "link": "api/mcp/mcp-stateless-server-boot-starter-docs"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-modern-server-boot-starter-docs",
+                "link": "api/mcp/mcp-modern-server-boot-starter-docs"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "spring-ai.api.mcp.mcp-security",
+            "link": "api/mcp/mcp-security"
+          },
+          {
+            "text": "spring-ai.api.mcp.mcp-annotations-overview",
+            "link": "api/mcp/mcp-annotations-overview",
+            "items": [
+              {
+                "text": "spring-ai.api.mcp.mcp-annotations-client",
+                "link": "api/mcp/mcp-annotations-client"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-annotations-server",
+                "link": "api/mcp/mcp-annotations-server"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-annotations-special-params",
+                "link": "api/mcp/mcp-annotations-special-params"
+              },
+              {
+                "text": "spring-ai.api.mcp.mcp-annotations-examples",
+                "link": "api/mcp/mcp-annotations-examples"
+              }
+            ],
+            "collapsed": true
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.retrieval-augmented-generation",
+        "link": "api/retrieval-augmented-generation",
+        "items": [
+          {
+            "text": "spring-ai.api.etl-pipeline",
+            "link": "api/etl-pipeline"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.api.testing",
+        "link": "api/testing"
+      },
+      {
+        "text": "spring-ai.api.vectordbs",
+        "link": "api/vectordbs",
+        "items": [
+          {
+            "text": "spring-ai.api.vectordbs.azure",
+            "link": "api/vectordbs/azure"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.azure-cosmos-db",
+            "link": "api/vectordbs/azure-cosmos-db"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.bedrock-knowledge-base",
+            "link": "api/vectordbs/bedrock-knowledge-base"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.apache-cassandra",
+            "link": "api/vectordbs/apache-cassandra"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.chroma",
+            "link": "api/vectordbs/chroma"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.couchbase",
+            "link": "api/vectordbs/couchbase"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.elasticsearch",
+            "link": "api/vectordbs/elasticsearch"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.gemfire",
+            "link": "api/vectordbs/gemfire"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.mariadb",
+            "link": "api/vectordbs/mariadb"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.milvus",
+            "link": "api/vectordbs/milvus"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.mongodb",
+            "link": "api/vectordbs/mongodb"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.neo4j",
+            "link": "api/vectordbs/neo4j"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.opensearch",
+            "link": "api/vectordbs/opensearch"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.oracle",
+            "link": "api/vectordbs/oracle"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.pgvector",
+            "link": "api/vectordbs/pgvector"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.pinecone",
+            "link": "api/vectordbs/pinecone"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.qdrant",
+            "link": "api/vectordbs/qdrant"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.redis",
+            "link": "api/vectordbs/redis"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.typesense",
+            "link": "api/vectordbs/typesense"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.weaviate",
+            "link": "api/vectordbs/weaviate"
+          },
+          {
+            "text": "spring-ai.api.vectordbs.s3-vector-store",
+            "link": "api/vectordbs/s3-vector-store"
+          }
+        ],
+        "collapsed": true
+      },
+      {
+        "text": "spring-ai.observability",
+        "link": "observability/"
+      },
+      {
+        "text": "spring-ai.api.docker-compose",
+        "link": "api/docker-compose"
+      },
+      {
+        "text": "spring-ai.group.testing",
+        "items": [
+          {
+            "text": "spring-ai.api.testcontainers",
+            "link": "api/testcontainers"
+          }
+        ],
+        "collapsed": true
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "spring-ai.group.guides",
+    "items": [
+      {
+        "text": "spring-ai.awesome-spring-ai",
+        "href": "https://github.com/spring-ai-community/awesome-spring-ai"
+      },
+      {
+        "text": "spring-ai.guides.getting-started-mcp",
+        "link": "guides/getting-started-mcp"
+      },
+      {
+        "text": "spring-ai.guides.dynamic-tool-search",
+        "link": "guides/dynamic-tool-search"
+      },
+      {
+        "text": "spring-ai.guides.llm-as-judge",
+        "link": "guides/llm-as-judge"
+      },
+      {
+        "text": "spring-ai.api.chat.prompt-engineering-patterns",
+        "link": "api/chat/prompt-engineering-patterns"
+      },
+      {
+        "text": "spring-ai.api.effective-agents",
+        "link": "api/effective-agents"
+      },
+      {
+        "text": "spring-ai.building-agents-with-spring-ai-by-aws",
+        "href": "https://catalog.workshops.aws/java-spring-ai-agents"
+      },
+      {
+        "text": "spring-ai.building-agents-with-spring-ai-and-agentcore-by-aws",
+        "href": "https://catalog.workshops.aws/java-spring-ai-agentcore"
+      },
+      {
+        "text": "spring-ai.spring-ai-for-beginners-by-microsoft",
+        "href": "https://github.com/microsoft/Spring-AI-for-Beginners"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "spring-ai.upgrade-notes",
+    "link": "upgrade-notes",
+    "items": [
+      {
+        "text": "spring-ai.api.chat.anthropic-migration",
+        "link": "api/chat/anthropic-migration"
+      }
+    ],
+    "collapsed": false
+  }
+]
