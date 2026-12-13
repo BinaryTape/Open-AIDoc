@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -106,6 +106,62 @@ describe('translateFiles', () => {
     expect(generateContent).not.toHaveBeenCalled()
     expect(pending).toEqual({})
     expect(existsSync(join(dir, 'docs/ja/demo/gone.md'))).toBe(false)
+  })
+})
+
+// Four sections of 25 000 characters: past PART_CHARS, so translated two at a time.
+describe('translateFiles, for a page too long for one request', () => {
+  const longSection = (n: number) => section(n, `Prose ${n}. ${'x'.repeat(25_000)}`)
+  const LONG = ['[//]: # (title: Guide)', '', ...[1, 2, 3, 4].map(longSection)].join('\n')
+  // Translates the sections a request holds, as a model would (the prompt
+  // indents the first line of the source, so a heading is not matched at ^)
+  const translateParts = async ({ contents }: { contents: string }) => {
+    const numbers = [...contents.matchAll(/## Section (\d+)$/gm)].map((match) => Number(match[1]))
+    const title = contents.includes('(title: Guide)') ? ['[//]: # (title: 指南)', ''] : []
+    return reply([...title, ...numbers.map((n) => section(n, `正文 ${n}。`))].join('\n'))
+  }
+  let rejects: string
+
+  beforeAll(() => {
+    writeFileSync(join(dir, 'clone/docs/long.md'), LONG)
+  })
+
+  beforeEach(() => {
+    rejects = mkdtempSync(join(tmpdir(), 'rejected-'))
+    process.env.TRANSLATION_REJECTS_DIR = rejects
+  })
+
+  afterEach(() => {
+    delete process.env.TRANSLATION_REJECTS_DIR
+    rmSync(rejects, { recursive: true, force: true })
+  })
+
+  it('translates it in parts and writes them joined in order', async () => {
+    generateContent.mockImplementation(translateParts)
+
+    const { translatedPaths, pending } = await translateFiles(repoConfig, [{ file: 'docs/long.md', langs: ['ja'] }])
+
+    expect(generateContent).toHaveBeenCalledTimes(2)
+    expect(pending).toEqual({})
+    expect(translatedPaths).toHaveLength(1)
+    const written = readFileSync(join(dir, 'docs/ja/demo/long.md'), 'utf8')
+    expect([...written.matchAll(/正文 (\d)。/g)].map((match) => match[1])).toEqual(['1', '2', '3', '4'])
+    expect(written.startsWith('[//]: # (title: 指南)')).toBe(true)
+  })
+
+  it('asks again only for a rejected part, and keeps the rejected text', async () => {
+    let calls = 0
+    generateContent.mockImplementation(async (request: { contents: string }) =>
+      ++calls === 2 ? reply(`## Section 3\n\n${SUMMARY}\n\n\`\`\`kotlin\nval x3 = 3\n`) : translateParts(request))
+
+    const { translatedPaths, pending } = await translateFiles(repoConfig, [{ file: 'docs/long.md', langs: ['ja'] }])
+
+    expect(generateContent).toHaveBeenCalledTimes(3)
+    expect(pending).toEqual({})
+    expect(translatedPaths).toHaveLength(1)
+    expect(readFileSync(join(rejects, 'reasons.tsv'), 'utf8')).toBe(
+      'ja\tdocs/long.md\t1\tincomplete translation (part 2/2): unclosed code block; code blocks 0/2; Markdown headings lost once parsed 1\n')
+    expect(readFileSync(join(rejects, 'ja/docs/long.md.1.md'), 'utf8')).toContain(SUMMARY)
   })
 })
 

@@ -105,6 +105,8 @@ jobs:
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           REPO: ${{ matrix.repo }}
+          # Translations that failed the checks, kept to see what went wrong
+          TRANSLATION_REJECTS_DIR: ${{ runner.temp }}/rejected
         run: |
           for attempt in 1 2; do
             node --import tsx tools/pipeline/docs-pipeline.mjs translate \
@@ -126,6 +128,15 @@ jobs:
           # Checkpoints and pending files live under .github/
           include-hidden-files: true
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload rejected translations
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rejected-${{ matrix.repo }}
+          path: ${{ runner.temp }}/rejected
+          if-no-files-found: ignore
           retention-days: 7
 
   finalize:
