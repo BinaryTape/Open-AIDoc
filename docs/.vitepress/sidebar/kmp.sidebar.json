@@ -458,7 +458,22 @@
       },
       {
         "text": "kmp.multiplatform-project-configuration",
-        "link": "multiplatform-project-configuration"
+        "link": "multiplatform-project-configuration",
+        "items": [
+          {
+            "text": "kmp.multiplatform-project-module-configurations",
+            "link": "multiplatform-project-module-configurations"
+          },
+          {
+            "text": "kmp.multiplatform-project-repository-configurations",
+            "link": "multiplatform-project-repository-configurations"
+          },
+          {
+            "text": "kmp.multiplatform-project-code-sharing-workflow",
+            "link": "multiplatform-project-code-sharing-workflow"
+          }
+        ],
+        "collapsed": true
       }
     ],
     "collapsed": true
@@ -487,6 +502,10 @@
       {
         "text": "kmp.multiplatform-ios-integration-overview",
         "link": "multiplatform-ios-integration-overview"
+      },
+      {
+        "text": "kmp.multiplatform-ios-umbrella-module-placement",
+        "link": "multiplatform-ios-umbrella-module-placement"
       },
       {
         "text": "kmp.multiplatform-direct-integration",

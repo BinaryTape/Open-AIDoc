@@ -325,7 +325,7 @@
   "kmp.multiplatform-journal": "多平台日志",
   "kmp.cross-platform-mobile-development": "跨平台移动开发",
   "kmp.native-and-cross-platform": "原生与跨平台移动开发",
-  "kmp.cross-platform-frameworks": "六个流行的跨平台应用开发框架",
+  "kmp.cross-platform-frameworks": "七款热门跨平台应用开发框架",
   "kmp.use-cases-examples": "团队如何在生产环境中使用 Kotlin Multiplatform",
   "kmp.multiplatform-reasons-to-try": "采用 Kotlin Multiplatform 的理由",
   "kmp.kotlin-multiplatform-flutter": "Kotlin Multiplatform 与 Flutter",
@@ -801,5 +801,6 @@
   "coroutines.coroutines-tutorial-loading-progress-with-flow": "使用 Flow 显示加载进度",
   "coroutines.coroutines-tutorial-channelflow": "并发发出结果",
   "coroutines.coroutines-tutorial-exceptions": "处理异常",
-  "kmp.compose-background-tasks": "后台任务"
+  "kmp.compose-background-tasks": "后台任务",
+  "kmp.multiplatform-ios-umbrella-module-placement": "Umbrella 模块放置"
 }

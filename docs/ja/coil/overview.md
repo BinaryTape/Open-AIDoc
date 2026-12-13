@@ -1,23 +1,23 @@
 ![Coil](/coil/coil_full_colored.svg)
 
-[Android](https://www.android.com/) および [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) のための画像読み込みライブラリです。Coil の特徴は以下の通りです：
+[Android](https://www.android.com/) および [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 向けの画像読み込みライブラリです。Coil には以下の特徴があります：
 
-- **高速**: Coil は、メモリとディスクのキャッシング、画像のダウンサンプリング、リクエストの自動一時停止/キャンセルなど、数多くの最適化を行います。
-- **軽量**: Coil は Kotlin、Coroutines、Okio にのみ依存しており、Google の R8 コードシュリンカーとシームレスに動作します。
-- **使いやすさ**: Coil の API は Kotlin の言語機能を活用しており、シンプルでボイラープレートを最小限に抑えています。
-- **モダン**: Coil は Kotlin ファーストであり、Compose、Coroutines、Okio、OkHttp、Ktor などの最新のライブラリと相互運用可能です。
+- **高速**: Coil はメモリやディスクのキャッシュ、画像のダウンサンプリング、リクエストの自動一時停止／キャンセルなど、多くの最適化を行います。
+- **軽量**: Coil が依存しているのは Kotlin、Coroutines、Okio のみで、Google の R8 コードシュリンカーともシームレスに動作します。
+- **使いやすい**: Coil の API は Kotlin の言語機能を活用しており、シンプルで定型コード（ボイラープレート）を最小限に抑えられます。
+- **モダン**: Coil は Kotlin ファーストであり、Compose、Coroutines、Okio、OkHttp、Ktor などのモダンなライブラリとシームレスに連携します。
 
-Coil は **Co**routine **I**mage **L**oader の略称です。
+Coil は **Co**routine **I**mage **L**oader の頭字語です。
 
-翻訳: [日本語](README-ja.md), [한국어](README-ko.md), [Русский](README-ru.md), [Svenska](README-sv.md), [Türkçe](README-tr.md), [中文](README-zh.md), [پارسی](README-fa.md), [O'zbekcha](README-uz.md)
+Translations: [日本語](README-ja.md), [한국어](README-ko.md), [Русский](README-ru.md), [Svenska](README-sv.md), [Türkçe](README-tr.md), [中文](README-zh.md), [پارسی](README-fa.md), [O'zbekcha](README-uz.md)
 
 ## クイックスタート {id="quick-start"}
 
-Compose ライブラリと [ネットワークライブラリ](https://coil-kt.github.io/coil/network/) をインポートします：
+Compose ライブラリと[ネットワークライブラリ](https://coil-kt.github.io/coil/network/)をインポートします：
 
 ```kotlin
-implementation("io.coil-kt.coil3:coil-compose:3.6.3")
-implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")
+implementation("io.coil-kt.coil3:coil-compose:3.7.0")
+implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
 ```
 
 画像を読み込むには、`AsyncImage` コンポーザブルを使用します：
@@ -28,8 +28,6 @@ AsyncImage(
     contentDescription = null,
 )
 ```
-
-Coil の [詳細なドキュメントはこちら](https://coil-kt.github.io/coil/getting_started/) をご覧ください。
 
 ## ライセンス {id="license"}
 

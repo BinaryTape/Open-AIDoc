@@ -1,12 +1,12 @@
 # テスト
 
-テストサポートクラスを使用するには、拡張ライブラリをインポートします：
+テストサポートクラスを使用するには、拡張ライブラリをインポートします。
 
 ```kotlin
-testImplementation("io.coil-kt.coil3:coil-test:3.6.3")
+testImplementation("io.coil-kt.coil3:coil-test:3.7.0")
 ```
 
-`coil-test` には `FakeImageLoaderEngine` が含まれています。これを `ImageLoader` に追加することで、すべての受信 `ImageRequest` をインターセプトし、カスタムの `ImageResult` を返すことができます。これは、画像の読み込みを同期（メインスレッドから実行）かつ一貫性のあるものにできるため、テストにおいて有用です。`FakeImageLoaderEngine` を使用することで、`ImageLoader` は、通常の画像読み込みで行われるメモリキャッシュ、スレッドの切り替え（thread jumping）、ディスク/ネットワーク I/O フェッチ、および画像デコードなどの処理をすべて回避します。例を以下に示します：
+`coil-test` には `FakeImageLoaderEngine` が含まれており、これを `ImageLoader` に追加することで、すべての受信 `ImageRequest` をインターセプトし、カスタムの `ImageResult` を返すように設定できます。これにより画像の読み込みが（メインスレッドから）同期的かつ一貫したものになるため、テスト時に非常に便利です。`FakeImageLoaderEngine` を使用することで、`ImageLoader` は画像の読み込み時に通常行われるメモリキャッシュ、スレッドの切り替え、ディスク/ネットワーク I/O のフェッチ、および画像のデコードをすべてスキップします。以下に例を示します。
 
 ```kotlin
 val engine = FakeImageLoaderEngine.Builder()
@@ -19,9 +19,9 @@ val imageLoader = ImageLoader.Builder(context)
     .build()
 ```
 
-`ColorImage` は、その幅や高さに応じて色付きのボックスを描画したり、キャンバスを単色で塗りつぶしたりすることができ、すべてのプラットフォームでサポートされているため、テストに便利です。
+`ColorImage` は、幅や高さに応じて色付きのボックスを描画したりキャンバスを単色で塗りつぶしたりでき、すべてのプラットフォームでサポートされているためテストに役立ちます。
 
-この戦略は、実機やエミュレータを使用せずに UI のスクリーンショットテストを行う [Paparazzi](https://github.com/cashapp/paparazzi) と組み合わせて使用するのに非常に適しています：
+このアプローチは、実機やエミュレータを使用せずに UI のスクリーンショットテストを行える [Paparazzi](https://github.com/cashapp/paparazzi) と組み合わせる際にも非常に効果的です。
 
 ```kotlin
 class PaparazziTest {

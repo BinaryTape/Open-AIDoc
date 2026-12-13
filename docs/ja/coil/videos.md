@@ -5,10 +5,10 @@
 動画フレームのサポートを追加するには、拡張ライブラリをインポートします:
 
 ```kotlin
-implementation("io.coil-kt.coil3:coil-video:3.6.3")
+implementation("io.coil-kt.coil3:coil-video:3.7.0")
 ```
 
-Coil はサービスローダーを介して自動的に `VideoFrameDecoder.Factory` を登録します。サービスローディングを無効にしている場合は、`ImageLoader` のコンポーネントレジストリにファクトリを追加してください:
+Coil はサービスローダーを介して `VideoFrameDecoder.Factory` を自動的に登録します。サービスローディングを無効にしている場合は、`ImageLoader` のコンポーネントレジストリにファクトリを追加してください:
 
 ```kotlin
 val imageLoader = ImageLoader.Builder(context)
@@ -18,7 +18,7 @@ val imageLoader = ImageLoader.Builder(context)
     .build()
 ```
 
-このデコーダーは、MIME タイプが `video/` で始まるソースを自動的に処理します。Coil は認識可能なファイル拡張子からこの MIME タイプを推測できます。ソースの MIME タイプが見つからない場合や正しくない場合は、リクエストに対して明示的にデコーダーを設定してください:
+このデコーダーは、MIME タイプが `video/` で始まるソースを自動的に処理します。Coil は認識されたファイル拡張子からこの MIME タイプを推測できます。ソースの MIME タイプが欠落しているか正しくない場合は、リクエストに対して明示的にデコーダーを設定してください:
 
 ```kotlin
 imageView.load("/path/to/video") {
@@ -34,7 +34,7 @@ imageView.load("/path/to/video.mp4") {
 }
 ```
 
-正確なフレーム番号を指定するには、`videoFrameIndex` を使用します（API レベル 28 が必要です）:
+正確なフレーム番号を指定するには、`videoFrameIndex` を使用します（API レベル 28 が必要）:
 
 ```kotlin
 imageView.load("/path/to/video.mp4") {
@@ -42,11 +42,11 @@ imageView.load("/path/to/video.mp4") {
 }
 ```
 
-動画の総再生時間に対するパーセンテージに基づいて動画フレームを選択するには、`videoFramePercent` を使用します:
+動画の合計再生時間のパーセンテージに基づいて動画フレームを選択するには、`videoFramePercent` を使用します:
 
 ```kotlin
 imageView.load("/path/to/video.mp4") {
-    videoFramePercent(0.5)  // 動画の再生時間の中間にあるフレームを抽出
+    videoFramePercent(0.5)  // 動画の再生時間の中央にあるフレームを抽出
 }
 ```
 

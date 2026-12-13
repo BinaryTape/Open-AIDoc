@@ -1,5 +1,5 @@
 {
-  "version": "efd5c40053a03c3399c16652c7baa99fab59da96",
+  "version": "144a92486979b80edd915e17b902ff9b1426d074",
   "files": {
     "docs/intro/choosing-your-style.md": "e3ed13313a91afb780049f39d75810a2d63b2e5b6dc0e599aabcfc838b51b47a",
     "docs/intro/core-concepts.md": "1aee9094ce16382e9c3a002e41392eb2ca68af99befd5e1938cf0a5f2799b4fc",
@@ -78,11 +78,11 @@
     "docs/support/embedded.md": "561dde8808aabab86ac3071bbaa70b484d15236f2b82c08d6d6061137daddeb0",
     "docs/support/index.md": "c2c24f54909997109825b1440eb39c797c9ef0290fc62284868326ea5be82148",
     "docs/support/releases.md": "c0ab19cf5a1f2a05520703885b1366439fb7582f3c1f4322e1ea2968be842b0a",
-    "docs/tooling/ai-agents.md": "898b0e5d2c49fa6266518559082e2e7f13d094f1615bd258a16748f6a66d3d38",
+    "docs/tooling/ai-agents.md": "fdfc94e10b0ca01bb29f6b01ce9e26d7ef52f42157980ec516acae59f93eef9b",
     "docs/tooling/ide-plugin.md": "728b747446ac255a0c92fb14a420c961b235ae8c0a0a1cc757f0c465ac74ab3b",
     "docs/tooling/index.md": "f19ecd694eb3bd30aa4f83b3bffce209bbb83542c56f2ec3026fc3d033936ce7",
     "docs/tooling/monitor.md": "0bd40240712ae2c2e7d0712d8490b82ee534ddb8f25687082aa1c1c5d8656c4b",
     "docs/tooling/production-monitoring.md": "4db03b5c7239aa5a063501800037bed934271516684a85b441d2f403268dbaea",
-    "llms.txt": "8500743fa815a4a0f9621879339426996d129bd718eb749927a5699cc42767cb"
+    "llms.txt": "84156dc0f2e90f2c459f24226d1bfbcb9af6dfe1ffe869250b34497774715e4e"
   }
 }

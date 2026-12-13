@@ -2,46 +2,50 @@
 
 <no-index/>
 
-このチュートリアルでは、Kotlin/JSと[React](https://reactjs.org/)フレームワークを使用してブラウザアプリケーションを構築する方法を学びます。以下の内容を扱います。
+このチュートリアルでは、Kotlin/JSと[React](https://reactjs.org/)フレームワークを使用してブラウザアプリケーションを構築する方法を学びます。具体的には以下の内容を扱います。
 
-* 一般的なReactアプリケーションの構築に伴う典型的なタスクの実行。
-* 可読性を損なうことなく概念を簡潔かつ統一的に表現するために、[KotlinのDSL](type-safe-builders.md)をどのように活用できるかの探索（これにより、完全なアプリケーションをすべてKotlinで記述できます）。
-* 既存のnpmコンポーネントの使い方、外部ライブラリの利用、および完成したアプリケーションの公開方法の習得。
+* 一般的なReactアプリケーションの構築に伴う典型的なタスクを実行する。
+* [KotlinのDSL](type-safe-builders.md)を使用して、可読性を損なうことなく概念を簡潔かつ統一的に表現し、完全にKotlinだけで本格的なアプリケーションを作成する方法を学ぶ。
+* 既存のnpmコンポーネントの使用方法、外部ライブラリの利用方法、そして完成したアプリケーションの公開方法を学ぶ。
 
-作成する成果物は、[KotlinConf](https://kotlinconf.com/)イベント向けの、カンファレンストークへのリンクを備えた*KotlinConf Explorer* Webアプリです。ユーザーは1つのページですべてのトークを視聴し、視聴済みか未視聴かをマークできます。
+成果物として、[KotlinConf](https://kotlinconf.com/)カンファレンスのトークへのリンクを備えた、専用のWebアプリ *KotlinConf Explorer* を作成します。ユーザーは1つのページですべてのトークを視聴し、視聴済みか未視聴かをマークできるようになります。
 
-このチュートリアルは、Kotlinの既有の知識と、HTMLおよびCSSに関する基本的な知識があることを前提としています。Reactの基本概念を理解していればサンプルコードの理解に役立ちますが、必須ではありません。
+このチュートリアルは、Kotlinの事前知識と、HTMLおよびCSSの基本的な知識があることを前提としています。Reactの基本概念を理解していればサンプルコードの理解に役立ちますが、必須ではありません。
 
-> 完成したアプリケーションは[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/finished)から入手できます。
+> 完成版のアプリケーションは[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/finished)から入手できます。
 >
 {style="note"}
 
 ## 始める前に {id="before-you-start"}
 
 1. 最新バージョンの[IntelliJ IDEA](https://www.jetbrains.com/idea/download/)をダウンロードしてインストールします。
-2. [プロジェクトテンプレート](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle)をクローンし、IntelliJ IDEAで開きます。テンプレートには、必要なすべての設定と依存関係が含まれる基本的なKotlin Multiplatform Gradleプロジェクトが含まれています。
+2. [プロジェクトテンプレート](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle)をクローンし、IntelliJ IDEAで開きます。テンプレートには、必要なすべての構成と依存関係を含む基本的なKotlin Multiplatform Gradleプロジェクトが含まれています。
 
-   * `build.gradle.kts`ファイル内の依存関係とタスク:
+   * `build.gradle.kts`ファイルの依存関係とタスク:
    
    ```kotlin
-   dependencies {
-       // React, React DOM + Wrappers
-       implementation(enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:1.0.0-pre.430"))
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-react")
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-react-dom")
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // React, React DOM + Wrappers
+               implementation(enforcedPlatform("org.jetbrains.kotlin-wrappers:kotlin-wrappers-bom:2026.11.5"))
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-react")
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-react-dom")
    
-       // Kotlin React Emotion (CSS)
-       implementation("org.jetbrains.kotlin-wrappers:kotlin-emotion")
+               // Kotlin React Emotion (CSS)
+               implementation("org.jetbrains.kotlin-wrappers:kotlin-emotion")
    
-       // Video Player
-       implementation(npm("react-player", "^2.12.0"))
+               // Video Player
+               npm("react-player", "^2.12.0")
    
-       // Share Buttons
-       implementation(npm("react-share", "^4.4.1"))
+               // Share Buttons
+               npm("react-share", "^4.4.1")
    
-       // Coroutines & serialization
-       implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
-       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+               // Coroutines & serialization
+               implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:%coroutinesEapVersion%")
+               implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:%serializationVersion%")
+           }
+       }
    }
    ```
 
@@ -62,9 +66,9 @@
    ```
    {validate="false"}
 
-   Kotlin/JSプロジェクトをビルドすると、すべてのコードとその依存関係が、プロジェクト名と同じ`confexplorer.js`という1つのJavaScriptファイルに自動的にバンドルされます。一般的な[JavaScriptの慣習](https://faqs.skillcrush.com/article/176-where-should-js-script-tags-be-linked-in-html-documents)に従い、スクリプトの前にブラウザがすべてのページ要素を確実に読み込むよう、bodyのコンテンツ（`root` divを含む）が最初に読み込まれます。
+   Kotlin/JSプロジェクトをビルドすると、すべてのコードとその依存関係が、プロジェクト名と同じ`confexplorer.js`という単一のJavaScriptファイルに自動的にバンドルされます。一般的な[JavaScriptの慣例](https://faqs.skillcrush.com/article/176-where-should-js-script-tags-be-linked-in-html-documents)に従い、スクリプトより前にブラウザがすべてのページ要素を読み込めるように、bodyのコンテンツ（`root` divを含む）が先に読み込まれます。
 
-* `src/jsMain/kotlin/Main.kt`内のコードスニペット:
+* `src/jsMain/kotlin/Main.kt`のコードスニペット:
 
    ```kotlin
    import kotlinx.browser.document
@@ -74,11 +78,11 @@
    }
    ```
 
-### 開発サーバーの実行 {id="run-the-development-server"}
+### 開発サーバーを実行する {id="run-the-development-server"}
 
-デフォルトで、Kotlin Multiplatform Gradleプラグインには組み込みの`webpack-dev-server`のサポートが付属しているため、サーバーを手動でセットアップすることなくIDEからアプリケーションを実行できます。
+デフォルトで、Kotlin Multiplatform Gradleプラグインには組み込みの`webpack-dev-server`のサポートが用意されているため、サーバーを手動でセットアップすることなくIDEからアプリケーションを実行できます。
 
-プログラムがブラウザで正常に実行されることをテストするには、IntelliJ IDEA内のGradleツールウィンドウから`run`または`browserDevelopmentRun`タスク（`other`または`kotlin browser`ディレクトリ内にあります）を実行して開発サーバーを起動します。
+プログラムがブラウザで正常に実行されることをテストするには、IntelliJ IDEA内のGradleツールウィンドウから`run`または`browserDevelopmentRun`タスク（`other`または`kotlin browser`ディレクトリ内にあります）を実行して、開発サーバーを起動します。
 
 ![Gradleタスク一覧](browser-development-run.png){width=700}
 
@@ -88,19 +92,19 @@
 
 ![空白の赤いページ](red-page.png){width=700}
 
-### ホットリロード / 継続的コンパイルモードを有効にする {id="enable-hot-reload-continuous-mode"}
+### ホットリロード / 継続的モードを有効にする {id="enable-hot-reload-continuous-mode"}
 
-変更を加えるたびに手動でプロジェクトをコンパイルして実行する必要がないように、*[継続的コンパイル（continuous compilation）](dev-server-continuous-compilation.md)*モードを設定します。続行する前に、実行中の開発サーバーのインスタンスをすべて停止してください。
+変更を加えるたびに手動でプロジェクトをコンパイルして実行する必要がないよう、_[継続的コンパイル（continuous compilation）](dev-server-continuous-compilation.md)_ モードを設定します。進める前に、実行中の開発サーバーインスタンスをすべて停止してください。
 
-1. Gradleの`run`タスクを初めて実行した後にIntelliJ IDEAが自動生成する実行構成を編集します。
+1. Gradleの`run`タスクを初めて実行した後にIntelliJ IDEAが自動生成した実行構成（Run configuration）を編集します。
 
    ![実行構成の編集](edit-configurations-continuous.png){width=700}
 
-2. **Run/Debug Configurations**ダイアログで、実行構成の引数（Arguments）に`--continuous`オプションを追加します。
+2. **Run/Debug Configurations**ダイアログで、実行構成の引数（arguments）に`--continuous`オプションを追加します。
 
    ![継続的モードの有効化](continuous-mode.png){width=700}
 
-   変更を適用したら、IntelliJ IDEA内の**Run**ボタンを使用して開発サーバーを再起動できます。ターミナルからGradleの継続的ビルドを実行する場合は、代わりに`./gradlew run --continuous`を使用します。
+   変更を適用したら、IntelliJ IDEA内の**Run**ボタンを使用して開発サーバーを再起動できます。ターミナルから継続的Gradleビルドを実行する場合は、代わりに`./gradlew run --continuous`を使用します。
 
 3. この機能をテストするには、Gradleタスクの実行中に`Main.kt`ファイル内でページの色を青に変更します。
 
@@ -108,17 +112,17 @@
    document.bgColor = "blue"
    ```
 
-   プロジェクトが自動的に再コンパイルされ、リロード後にブラウザのページが新しい色になります。
+   プロジェクトが自動的に再コンパイルされ、リロード後にブラウザページが新しい色に変わります。
 
-開発プロセス中は、開発サーバーを継続的モードで実行したままにしておくことができます。変更を加えると、自動的にリビルドされてページがリロードされます。
+開発中は、開発サーバーを継続的モードで実行したままにしておくことができます。変更を加えると、自動的にリビルドされてページがリロードされます。
 
-> この時点のプロジェクトの状態は、`master`ブランチの[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/master)で確認できます。
+> この状態のプロジェクトは、`master`ブランチの[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/master)にあります。
 >
 {style="note"}
 
 ## Webアプリの下書きを作成する {id="create-a-web-app-draft"}
 
-### Reactで最初の静的ページを追加する {id="add-the-first-static-page-with-react"}
+### Reactを使用して最初の静的ページを追加する {id="add-the-first-static-page-with-react"}
 
 アプリにシンプルなメッセージを表示させるには、`Main.kt`ファイルのコードを以下のように置き換えます。
 
@@ -147,19 +151,19 @@ fun main() {
 ```
 {validate="false"}
 
-* `render()`関数は、[kotlin-react-dom](https://github.com/JetBrains/kotlin-wrappers/tree/master/kotlin-react-dom)に対して、[フラグメント（fragment）](https://reactjs.org/docs/fragments.html)内の最初のHTML要素を`root`要素にレンダリングするよう指示します。この要素はテンプレートに含まれていた`src/jsMain/resources/index.html`で定義されているコンテナです。
-* コンテンツは`<h1>`ヘッダーであり、HTMLをレンダリングするために型安全なDSLを使用しています。
-* `h1`はラムダパラメータを受け取る関数です。文字列リテラルの前に`+`記号を付けると、[演算子オーバーロード](operator-overloading.md)を利用して実際に`unaryPlus()`関数が呼び出されます。これにより、囲んでいるHTML要素に文字列が追加されます。
+* `render()`関数は、[kotlin-react-dom](https://github.com/JetBrains/kotlin-wrappers/tree/master/kotlin-react-dom)に対して、[フラグメント（fragment）](https://reactjs.org/docs/fragments.html)内の最初のHTML要素を`root`要素にレンダリングするよう指示します。この要素は、テンプレートに含まれていた`src/jsMain/resources/index.html`で定義されているコンテナです。
+* コンテンツは`<h1>`ヘッダーであり、タイプセーフなDSLを使用してHTMLをレンダリングしています。
+* `h1`はラムダパラメータを受け取る関数です。文字列リテラルの前に`+`記号を付けると、[演算子オーバーロード](operator-overloading.md)を利用して`unaryPlus()`関数が呼び出されます。これにより、囲んでいるHTML要素に文字列が追加されます。
 
-プロジェクトが再コンパイルされると、ブラウザにこのHTMLページが表示されます。
+プロジェクトが再コンパイルされると、ブラウザに次のHTMLページが表示されます。
 
 ![HTMLページの例](hello-react-js.png){width=700}
 
-### HTMLをKotlinの型安全なHTML DSLに変換する {id="convert-html-to-kotlin-s-typesafe-html-dsl"}
+### HTMLをKotlinのタイプセーフなHTML DSLに変換する {id="convert-html-to-kotlin-s-typesafe-html-dsl"}
 
-React用のKotlin [ラッパー（wrappers）](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-react/README.md)には、純粋なKotlinコードでHTMLを記述できるようにする[ドメイン特化言語（DSL）](type-safe-builders.md)が用意されています。この点において、これはJavaScriptの[JSX](https://reactjs.org/docs/introducing-jsx.html)に似ています。ただし、このマークアップはKotlinであるため、自動補完や型チェックなど、静的型付け言語のすべてのメリットを享受できます。
+React用のKotlin [ラッパー（wrappers）](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-react/README.md)には、純粋なKotlinコードでHTMLを記述できるようにする[ドメイン特化言語（DSL）](type-safe-builders.md)が付属しています。この点では、JavaScriptの[JSX](https://reactjs.org/docs/introducing-jsx.html)と似ています。しかし、マークアップがKotlinであるため、自動補完や型チェックなど、静的型付け言語のすべてのメリットを享受できます。
 
-作成予定のWebアプリの従来のHTMLコードと、その型安全なKotlin版を比較してみましょう。
+作成予定のWebアプリの従来のHTMLコードと、それに対応するKotlinのタイプセーフな記述を比較してみてください。
 
 <tabs>
 <tab title="HTML">
@@ -222,13 +226,13 @@ div {
 
 Kotlinコードをコピーし、`main()`関数内の`Fragment.create()`関数呼び出しを更新して、先ほどの`h1`タグを置き換えます。
 
-ブラウザがリロードされるのを待ちます。ページは以下のようになるはずです。
+ブラウザがリロードされるのを待ちます。ページは次のようになります。
 
 ![Webアプリの下書き](website-draft.png){width=700}
 
-### マークアップ内でKotlin構文を使用して動画を追加する {id="add-videos-using-kotlin-constructs-in-markup"}
+### マークアップ内でKotlinの構文を使用して動画を追加する {id="add-videos-using-kotlin-constructs-in-markup"}
 
-このDSLを使ってKotlinでHTMLを記述することには、いくつかの利点があります。ループ、条件分岐、コレクション、文字列補間など、通常のKotlinの構文を使用してアプリを操作できます。
+このDSLを使用してKotlinでHTMLを記述することには、いくつかの利点があります。ループ、条件分岐、コレクション、文字列補間など、通常のKotlin構文を使用してアプリを操作できます。
 
 ハードコードされた動画のリストを、Kotlinオブジェクトのリストに置き換えてみましょう。
 
@@ -243,7 +247,7 @@ Kotlinコードをコピーし、`main()`関数内の`Fragment.create()`関数�
    )
    ```
 
-2. 未視聴の動画用と視聴済みの動画用の2つのリストを作成します。`Main.kt`のファイルレベルに以下の宣言を追加します。
+2. 未視聴の動画用と視聴済みの動画用に、それぞれ2つのリストを用意します。`Main.kt`のファイルレベルに次の宣言を追加します。
 
    ```kotlin
    val unwatchedVideos = listOf(
@@ -257,7 +261,7 @@ Kotlinコードをコピーし、`main()`関数内の`Fragment.create()`関数�
    )
    ```
 
-3. これらの動画をページ上で使用するために、Kotlinの`for`ループを記述して未視聴の`Video`オブジェクトのコレクションを反復処理します。「Videos to watch」の下にある3つの`p`タグを次のスニペットに置き換えます。
+3. これらの動画をページで使用するために、Kotlinの`for`ループを記述して未視聴の`Video`オブジェクトのコレクションを反復処理します。"Videos to watch"の下にある3つの`p`タグを次のスニペットに置き換えます。
 
    ```kotlin
    for (video in unwatchedVideos) {
@@ -267,7 +271,7 @@ Kotlinコードをコピーし、`main()`関数内の`Fragment.create()`関数�
    }
    ```
    
-4. 同様の手順を適用して、「Videos watched」に続く単一のタグのコードも変更します。
+4. 同様の手順で、"Videos watched"に続く単一のタグのコードも変更します。
 
    ```kotlin
    for (video in watchedVideos) {
@@ -277,11 +281,11 @@ Kotlinコードをコピーし、`main()`関数内の`Fragment.create()`関数�
    }
    ```
 
-ブラウザがリロードされるのを待ちます。レイアウトは以前と同じままになるはずです。ループが正しく機能していることを確認するために、リストに動画をいくつか追加してみてもよいでしょう。
+ブラウザがリロードされるのを待ちます。レイアウトは以前と同じままのはずです。リストに動画をいくつか追加してみて、ループが正しく機能していることを確認できます。
 
-### 型安全なCSSでスタイルを追加する {id="add-styles-with-typesafe-css"}
+### タイプセーフなCSSでスタイルを追加する {id="add-styles-with-typesafe-css"}
 
-[Emotion](https://emotion.sh/docs/introduction)ライブラリ用の[kotlin-emotion](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-emotion/)ラッパーを使用すると、JavaScriptにおけるHTMLのすぐ隣でCSS属性（動的な属性も含む）を指定できるようになります。概念的には、これは[CSS-in-JS](https://reactjs.org/docs/faq-styling.html#what-is-css-in-js)のKotlin版のようなものです。DSLを使用する利点は、Kotlinのコード構文を使用してフォーマットルールを表現できる点です。
+[Emotion](https://emotion.sh/docs/introduction)ライブラリ用の[kotlin-emotion](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-emotion/)ラッパーを使用すると、JavaScriptにおけるHTMLのすぐそばでCSS属性（動的な属性も含む）を指定できるようになります。概念的には[CSS-in-JS](https://reactjs.org/docs/faq-styling.html#what-is-css-in-js)に似ていますが、それをKotlinで行うことができます。DSLを使用する利点は、Kotlinのコード構文を使用してフォーマットルールを表現できる点にあります。
 
 このチュートリアルのテンプレートプロジェクトには、`kotlin-emotion`を使用するために必要な依存関係がすでに含まれています。
 
@@ -294,9 +298,9 @@ dependencies {
 }
 ```
 
-`kotlin-emotion`を使用すると、HTML要素である`div`や`h3`の内部に`css`ブロックを指定し、そこでスタイルを定義できます。
+`kotlin-emotion`を使用すると、HTML要素の`div`や`h3`の内部に`css`ブロックを指定し、そこでスタイルを定義できます。
 
-動画プレイヤーをページの右上に移動するために、CSSを使用して動画プレイヤーのコード（スニペット内の最後の`div`）を調整します。
+動画プレーヤーをページの右上隅に移動するには、CSSを使用して動画プレーヤーのコード（スニペット内の最後の`div`）を次のように調整します。
 
 ```kotlin
 div {
@@ -314,17 +318,17 @@ div {
 }
 ```
 
-他のスタイルも自由にお試しください。たとえば、`fontFamily`を変更したり、UIに`color`を追加したりできます。
+他のスタイルも自由に試してみてください。例えば、`fontFamily`を変更したり、UIに`color`を追加したりできます。
 
-## アプリコンポーネントを設計する {id="design-app-components"}
+## アプリのコンポーネントを設計する {id="design-app-components"}
 
-Reactにおける基本的な構成要素は*[コンポーネント（components）](https://reactjs.org/docs/components-and-props.html)*と呼ばれます。コンポーネント自体も、他のより小さなコンポーネントから構成できます。コンポーネントを組み合わせることで、アプリケーションを構築します。コンポーネントを汎用的かつ再利用可能になるように構造化すれば、コードやロジックを重複させることなく、アプリの複数の部分で使い回すことができます。
+Reactにおける基本的な構成要素は_[コンポーネント（components）](https://reactjs.org/docs/components-and-props.html)_ と呼ばれます。コンポーネント自体も、より小さな他のコンポーネントで構成できます。コンポーネントを組み合わせることで、アプリケーションを構築していきます。汎用的で再利用可能なコンポーネントを構築すれば、コードやロジックを重複させることなくアプリの複数の部分で使用できるようになります。
 
-`render()`関数の内容は、一般的に基本コンポーネントを記述します。現在のアプリケーションのレイアウトは次のようになっています。
+`render()`関数の内容は、一般的に基本的なコンポーネントを表します。現在のアプリケーションのレイアウトは次のようになっています。
 
 ![現在のレイアウト](current-layout.png){width=700}
 
-アプリケーションを個々のコンポーネントに分解すると、各コンポーネントがそれぞれの役割を処理する、より構造化されたレイアウトになります。
+アプリケーションを個々のコンポーネントに分解すると、各コンポーネントが自身の責務を処理する、より構造化されたレイアウトになります。
 
 ![コンポーネントによる構造化されたレイアウト](structured-layout.png){width=700}
 
@@ -332,10 +336,10 @@ Reactにおける基本的な構成要素は*[コンポーネント（components
 
 ### メインコンポーネントを追加する {id="add-the-main-component"}
 
-アプリケーションの構造の作成を開始するには、まず`root`要素へのレンダリングを担当するメインコンポーネントである`App`を明示的に指定します。
+アプリケーションの構造を作成し始めるために、まずは`root`要素へレンダリングするためのメインコンポーネントである`App`を明示的に指定します。
 
 1. `src/jsMain/kotlin`フォルダに新しい`App.kt`ファイルを作成します。
-2. このファイル内に次のスニペットを追加し、`Main.kt`から型安全なHTMLをその中に移動します。
+2. このファイル内に次のスニペットを追加し、`Main.kt`からタイプセーフなHTMLを移動します。
 
    ```kotlin
    import kotlinx.coroutines.async
@@ -355,13 +359,13 @@ Reactにおける基本的な構成要素は*[コンポーネント（components
    import react.dom.html.ReactHTML.img
    
    val App = FC<Props> {
-       // 最初のh1タグから始まる型安全なHTMLをここに配置します！
+       // 最初のh1タグから始まるタイプセーフなHTMLをここに配置します！
    }
    ```
    
    `FC`関数は[関数コンポーネント（function component）](https://reactjs.org/docs/components-and-props.html#function-and-class-components)を作成します。
 
-3. `Main.kt`ファイルで、`main()`関数を次のように更新します。
+3. `Main.kt`ファイルの`main()`関数を次のように更新します。
 
    ```kotlin
    fun main() {
@@ -376,7 +380,7 @@ Reactの概念の詳細については、[ドキュメントとガイド](https:
 
 ### リストコンポーネントを抽出する {id="extract-a-list-component"}
 
-`watchedVideos`と`unwatchedVideos`のリストにはそれぞれ動画のリストが含まれているため、1つの再利用可能なコンポーネントを作成し、リストに表示されるコンテンツのみを調整するのが合理的です。
+`watchedVideos`リストと`unwatchedVideos`リストはどちらも動画のリストを含んでいるため、単一の再利用可能なコンポーネントを作成し、リストに表示されるコンテンツのみを調整するのが合理的です。
 
 `VideoList`コンポーネントは`App`コンポーネントと同じパターンに従います。`FC`ビルダー関数を使用し、`unwatchedVideos`リストのコードを含めます。
 
@@ -421,9 +425,9 @@ Reactの概念の詳細については、[ドキュメントとガイド](https:
 
 ### コンポーネント間でデータを渡すためのpropsを追加する {id="add-props-to-pass-data-between-components"}
 
-`VideoList`コンポーネントを再利用するためには、異なるコンテンツを取り込めるようにする必要があります。コンポーネントへの属性としてアイテムのリストを渡す機能を追加できます。Reactでは、これらの属性を*props*と呼びます。コンポーネントのpropsがReactで変更されると、フレームワークはそのコンポーネントを自動的に再レンダリングします。
+`VideoList`コンポーネントを再利用するため、異なるコンテンツを取り込めるようにする必要があります。コンポーネントの属性としてアイテムのリストを渡す機能を追加できます。Reactでは、これらの属性は _props_ と呼ばれます。Reactでは、コンポーネントのpropsが変更されると、フレームワークが自動的にそのコンポーネントを再レンダリングします。
 
-`VideoList`には、表示する動画のリストを含むpropが必要です。`VideoList`コンポーネントに渡すことができるすべてのpropsを保持するインターフェースを定義します。
+`VideoList`の場合、表示する動画のリストを含むpropが必要になります。`VideoList`コンポーネントに渡すことができるすべてのpropsを保持するインターフェースを定義します。
 
 1. `VideoList.kt`ファイルに次の定義を追加します。
 
@@ -432,7 +436,7 @@ Reactの概念の詳細については、[ドキュメントとガイド](https:
        var videos: List<Video>
    }
    ```
-   [external](js-interop.md#external-modifier)修飾子は、インターフェースの実装が外部から提供されることをコンパイラに伝え、宣言からJavaScriptコードを生成しないようにします。
+   [external](js-interop.md#external-modifier)修飾子は、インターフェースの実装が外部から提供されることをコンパイラに伝えるため、宣言からJavaScriptコードを生成しようとしません。
 
 2. `VideoList`のクラス定義を調整して、パラメータとして`FC`ブロックに渡されるpropsを利用するようにします。
 
@@ -447,10 +451,10 @@ Reactの概念の詳細については、[ドキュメントとガイド](https:
    }
    ```
 
-   `key`属性は、Reactレンダラーが`props.videos`の値が変更されたときに何をすべきかを判断するのに役立ちます。リストのどの部分を更新する必要があり、どの部分をそのまま維持するかを決定するためにkeyを使用します。リストとkeyの詳細については、[Reactガイド](https://reactjs.org/docs/lists-and-keys.html)を参照してください。
+   `key`属性は、`props.videos`の値が変更されたときにReactレンダラーが何を行うべきかを判断するのに役立ちます。Reactはキーを使用して、リストのどの部分を更新する必要があり、どの部分が同じままでよいかを判断します。リストとキーの詳細については、[Reactガイド](https://reactjs.org/docs/lists-and-keys.html)を参照してください。
 
-3. `App`コンポーネントで、子コンポーネントが適切な属性でインスタンス化されていることを確認します。`App.kt`で、`h3`要素の下にある2つのループを、`unwatchedVideos`と`watchedVideos`の属性を伴う`VideoList`の呼び出しに置き換えます。
-   Kotlin DSLでは、`VideoList`コンポーネントに属するブロック内でこれらを割り当てます。
+3. `App`コンポーネントで、子コンポーネントが適切な属性でインスタンス化されていることを確認します。`App.kt`で、`h3`要素の下にある2つのループを、`unwatchedVideos`と`watchedVideos`の属性を指定した`VideoList`の呼び出しに置き換えます。
+   Kotlin DSLでは、`VideoList`コンポーネントに属するブロック内でそれらを割り当てます。
 
    ```kotlin
    h3 {
@@ -487,19 +491,19 @@ p {
 // . . .
 ```
 
-ブラウザウィンドウでリストアイテムの1つをクリックすると、次のようなアラートウィンドウに動画に関する情報が表示されます。
+ブラウザウィンドウでリストアイテムの1つをクリックすると、次のようなアラートウィンドウで動画に関する情報が表示されます。
 
 ![ブラウザのアラートウィンドウ](alert-window.png){width=700}
 
-> `onClick`関数をラムダとして直接定義することは簡潔であり、プロトタイピングに非常に便利です。ただし、Kotlin/JSにおける等価性（equality）の[現在の動作](https://youtrack.jetbrains.com/issue/KT-15101)により、パフォーマンスの観点からはクリックハンドラーを渡すための最も最適化された方法ではありません。レンダリングパフォーマンスを最適化したい場合は、関数を変数に格納して渡すことを検討してください。
+> `onClick`関数をラムダとして直接定義すると簡潔になり、プロトタイピングには非常に便利です。ただし、Kotlin/JSにおける等価性の[現在の仕組み](https://youtrack.jetbrains.com/issue/KT-15101)により、パフォーマンスの観点からは、クリックハンドラーを渡す方法として最適化されているとは言えません。レンダリングのパフォーマンスを最適化したい場合は、関数を変数に格納して渡すことを検討してください。
 >
 {style="tip"}
 
-### 値を保持するstate（状態）を追加する {id="add-state-to-keep-values"}
+### 値を保持するためのstateを追加する {id="add-state-to-keep-values"}
 
-単にユーザーにアラートを表示する代わりに、選択した動画を▶の三角形で強調表示する機能を追加できます。それを行うには、このコンポーネントに固有の*state*（状態）を導入します。
+単にユーザーにアラートを表示するだけでなく、選択した動画を▶の三角マークで強調表示する機能を追加してみましょう。これを行うには、このコンポーネント固有の _state_ を導入します。
 
-StateはReactにおける中核的な概念の1つです。モダンなReact（いわゆる*Hooks API*を使用）では、stateは[`useState`フック](https://reactjs.org/docs/hooks-state.html)を使用して表現されます。
+State（状態）はReactの中核となる概念の1つです。モダンなReact（いわゆる _Hooks API_ を使用するもの）では、stateは[`useState`フック](https://reactjs.org/docs/hooks-state.html)を使用して表現されます。
 
 1. `VideoList`宣言の先頭に次のコードを追加します。
 
@@ -511,9 +515,9 @@ StateはReactにおける中核的な概念の1つです。モダンなReact（�
    ```
    {validate="false"}
 
-   * `VideoList`関数コンポーネントはstate（現在の関数呼び出しから独立した値）を保持します。Stateはnull許容であり、`Video?`型を持ちます。そのデフォルト値は`null`です。
-   * Reactの`useState()`関数は、関数の複数の呼び出しにわたってstateを追跡するようにフレームワークに指示します。たとえば、デフォルト値を指定した場合でも、Reactはデフォルト値が最初にのみ割り当てられるように保証します。stateが変化すると、コンポーネントは新しいstateに基づいて再レンダリングされます。
-   * `by`キーワードは、`useState()`が[委任プロパティ（delegated property）](delegated-properties.md)として機能することを示します。他の変数と同様に、値を読み書きします。`useState()`の背後にある実装が、stateを機能させるために必要な仕組みを処理します。
+   * 関数コンポーネント`VideoList`はstate（現在の関数呼び出しから独立した値）を保持します。stateはnull許容型であり、`Video?`型を持ちます。デフォルト値は`null`です。
+   * Reactの`useState()`関数は、関数の複数回の呼び出しにわたってstateを追跡するようフレームワークに指示します。例えば、デフォルト値を指定しても、Reactはデフォルト値が最初にのみ割り当てられるように保証します。stateが変化すると、コンポーネントは新しいstateに基づいて再レンダリングされます。
+   * `by`キーワードは、`useState()`が[委譲プロパティ（delegated property）](delegated-properties.md)として機能することを示します。他の変数と同様に、値の読み取りと書き込みができます。`useState()`の背後にある実装が、stateを機能させるために必要な仕組みを処理します。
 
    Stateフックの詳細については、[Reactドキュメント](https://reactjs.org/docs/hooks-state.html)を確認してください。
 
@@ -537,28 +541,28 @@ StateはReactにおける中核的な概念の1つです。モダンなReact（�
    }
    ```
 
-   * ユーザーが動画をクリックすると、その値が`selectedVideo`変数に割り当てられます。
-   * 選択されたリストエントリがレンダリングされるときに、先頭に三角形が付加されます。
+   * ユーザーが動画をクリックすると、その値が`selectedVideo`変数に代入されます。
+   * 選択されたリストエントリがレンダリングされる際、先頭に三角マークが付加されます。
 
 状態管理の詳細については、[React FAQ](https://reactjs.org/docs/faq-state.html)を参照してください。
 
-ブラウザを確認し、リスト内のアイテムをクリックして、すべてが正しく機能していることを確認します。
+ブラウザを確認し、リスト内のアイテムをクリックして、すべてが正しく動作していることを確認します。
 
 ## コンポーネントを組み合わせる {id="compose-components"}
 
-現在、2つの動画リストは別々に動作しています。つまり、各リストが選択された動画を個別に追跡しています。そのため、プレイヤーが1つしかないにもかかわらず、ユーザーは未視聴リストと視聴済みリストの両方で同時に1つずつ動画を選択できてしまいます。
+現在、2つの動画リストはそれぞれ独立して動作しています。つまり、各リストが選択された動画を個別に追跡しています。プレーヤーは1つしかないにもかかわらず、未視聴リストで1つ、視聴済みリストで1つの計2つの動画を選択できてしまいます。
 
-![両方のリストで同時に2つの動画が選択されている](two-videos-select.png){width=700}
+![両方のリストで2つの動画が同時に選択されている](two-videos-select.png){width=700}
 
-リスト自体は、自身の内部と兄弟リストの内部の両方でどの動画が選択されているかを追跡することはできません。その理由は、選択された動画が*リスト*のstateではなく、*アプリケーション*のstateの一部であるためです。つまり、個々のコンポーネントからstateを*リフトアップ（引き上げ）*する必要があります。
+リスト自体は、自身の内部と兄弟リストの内部の両方でどの動画が選択されているかを追跡することはできません。なぜなら、選択された動画は _リスト_ の状態ではなく、_アプリケーション_ の状態の一部だからです。これは、個々のコンポーネントから状態を _リフトアップ（持ち上げ）_ する必要があることを意味します。
 
-### Stateをリフトアップする {id="lift-state"}
+### 状態のリフトアップ（Lift state） {id="lift-state"}
 
-Reactでは、propsは親コンポーネントからその子コンポーネントにのみ渡せるようになっています。これにより、コンポーネント同士が直接密結合するのを防ぎます。
+Reactでは、propsは親コンポーネントからその子コンポーネントにしか渡せないようになっています。これにより、コンポーネント同士が密結合するのを防ぎます。
 
-あるコンポーネントが兄弟コンポーネントのstateを変更したい場合は、親コンポーネントを経由して行う必要があります。その時点で、そのstateはもはやいずれの子コンポーネントにも属さず、それらを統括する親コンポーネントに属することになります。
+コンポーネントが兄弟コンポーネントの状態を変更したい場合は、親を経由して行う必要があります。その時点で、状態はどの子コンポーネントにも属さなくなり、包括的な親コンポーネントに属することになります。
 
-コンポーネントからその親コンポーネントへとstateを移行させるプロセスは、*Stateのリフトアップ（lifting state）*と呼ばれます。作成中のアプリでは、`App`コンポーネントのstateとして`currentVideo`を追加します。
+コンポーネントからその親へと状態を移行するプロセスを _状態のリフトアップ（lifting state）_ と呼びます。アプリに適用するため、`App`コンポーネントに状態として`currentVideo`を追加します。
 
 1. `App.kt`で、`App`コンポーネントの定義の先頭に以下を追加します。
 
@@ -570,10 +574,10 @@ Reactでは、propsは親コンポーネントからその子コンポーネン�
    }
    ```
 
-   `VideoList`コンポーネントはstateを追跡する必要がなくなりました。代わりに、現在の動画をpropとして受け取ります。
+   `VideoList`コンポーネントは状態を追跡する必要がなくなりました。代わりに現在の動画をpropとして受け取ります。
 
 2. `VideoList.kt`の`useState()`呼び出しを削除します。
-3. `VideoList`コンポーネントが選択された動画をpropとして受け取れるように準備します。そのためには、`selectedVideo`を含むように`VideoListProps`インターフェースを拡張します。
+3. `VideoList`コンポーネントが選択された動画をpropとして受け取れるように準備します。そのために、`VideoListProps`インターフェースを拡張して`selectedVideo`を含めます。
 
    ```kotlin
    external interface VideoListProps : Props {
@@ -582,7 +586,7 @@ Reactでは、propsは親コンポーネントからその子コンポーネン�
    }
    ```
 
-4. 三角形の条件を変更し、`state`の代わりに`props`を使用するようにします。
+4. 三角マークの条件を変更して、`state`の代わりに`props`を使用するようにします。
 
    ```kotlin
    if (video == props.selectedVideo) {
@@ -592,11 +596,11 @@ Reactでは、propsは親コンポーネントからその子コンポーネン�
 
 ### ハンドラーを渡す {id="pass-handlers"}
 
-現時点ではpropに値を代入する方法がないため、`onClick`関数は現在の設定のままでは動作しません。親コンポーネントのstateを変更するには、再びstateをリフトアップする必要があります。
+現時点ではpropに値を代入する方法がないため、`onClick`関数は現在の設定のままでは機能しません。親コンポーネントの状態を変更するには、状態を再度リフトアップする必要があります。
 
-Reactでは、stateは常に親から子へと流れます。そのため、子コンポーネントのいずれかから*アプリケーション*のstateを変更するには、ユーザーインタラクションを処理するロジックを親コンポーネントに移動し、そのロジックをpropとして渡す必要があります。Kotlinでは、変数が[関数型](lambdas.md#function-types)を持てることを思い出してください。
+Reactでは、状態は常に親から子へと流れます。そのため、子コンポーネントのいずれかから _アプリケーション_ の状態を変更するには、ユーザーの操作を処理するロジックを親コンポーネントに移動し、そのロジックをpropとして渡す必要があります。Kotlinでは変数が[関数型](lambdas.md#function-types)を持てることを思い出してください。
 
-1. `VideoListProps`インターフェースを再度拡張し、`Video`を受け取って`Unit`を返す関数である変数`onSelectVideo`を含めます。
+1. `VideoListProps`インターフェースを再度拡張して、`Video`を受け取って`Unit`を返す関数である変数`onSelectVideo`を含めます。
 
    ```kotlin
    external interface VideoListProps : Props {
@@ -615,11 +619,11 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    
    これで、`VideoList`コンポーネントから`selectedVideo`変数を削除できます。
 
-3. `App`コンポーネントに戻り、2つの動画リストのそれぞれに対して`selectedVideo`と`onSelectVideo`のハンドラーを渡します。
+3. `App`コンポーネントに戻り、2つの動画リストのそれぞれに`selectedVideo`と`onSelectVideo`用のハンドラーを渡します。
 
    ```kotlin
    VideoList {
-       videos = unwatchedVideos // および watchedVideos
+       videos = unwatchedVideos // およびそれぞれ watchedVideos
        selectedVideo = currentVideo
        onSelectVideo = { video ->
            currentVideo = video
@@ -627,17 +631,17 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-4. 視聴済み動画リストに対しても前のステップを繰り返します。
+4. 視聴済み動画リストに対しても前の手順を繰り返します。
 
-ブラウザに戻り、動画を選択したときに重複することなく2つのリスト間で選択が切り替わることを確認してください。
+ブラウザに戻り、動画を選択したときに、重複することなく選択が2つのリスト間を移動することを確認します。
 
-## さらにコンポーネントを追加する {id="add-more-components"}
+## コンポーネントをさらに追加する {id="add-more-components"}
 
-### 動画プレイヤーコンポーネントを抽出する {id="extract-the-video-player-component"}
+### 動画プレーヤーコンポーネントを抽出する {id="extract-the-video-player-component"}
 
-これで、現在はプレースホルダー画像となっている動画プレイヤーという、独立した別のコンポーネントを作成できます。動画プレイヤーは、トークのタイトル、トークの登壇者、および動画へのリンクを知る必要があります。この情報はすでに各`Video`オブジェクトに含まれているため、propとして渡してその属性にアクセスできます。
+これで、現在はプレースホルダー画像になっている動画プレーヤーという、独立した別のコンポーネントを作成できるようになりました。動画プレーヤーは、トークのタイトル、トークの講演者、および動画へのリンクを把握する必要があります。この情報はすでに各`Video`オブジェクトに含まれているため、propとして渡してその属性にアクセスできます。
 
-1. 新しい`VideoPlayer.kt`ファイルを作成し、`VideoPlayer`コンポーネントの次の実装を追加します。
+1. 新しい`VideoPlayer.kt`ファイルを作成し、`VideoPlayer`コンポーネントの以下の実装を追加します。
 
    ```kotlin
    import csstype.*
@@ -669,9 +673,9 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-2. `VideoPlayerProps`インターフェースが`VideoPlayer`コンポーネントはnull非許容の`Video`を受け取ることを指定しているため、`App`コンポーネントでこれに応じて適切に処理するようにします。
+2. `VideoPlayerProps`インターフェースで`VideoPlayer`コンポーネントがnull非許容の`Video`を受け取るよう指定されているため、`App`コンポーネントでそれに応じた処理を行う必要があります。
 
-   `App.kt`で、動画プレイヤー用の以前の`div`スニペットを次のように置き換えます。
+   `App.kt`で、動画プレーヤー用の以前の`div`スニペットを次のように置き換えます。
 
    ```kotlin
    currentVideo?.let { curr ->
@@ -681,17 +685,17 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-   [`let`スコープ関数](scope-functions.md#let)により、`state.currentVideo`がnullでない場合にのみ`VideoPlayer`コンポーネントが追加されるようになります。
+   [`let`スコープ関数](scope-functions.md#let)により、`VideoPlayer`コンポーネントは`state.currentVideo`がnullでない場合にのみ追加されるようになります。
 
-リストのエントリをクリックすると動画プレイヤーが表示され、クリックしたエントリの情報が設定されるようになります。
+リスト内のエントリをクリックすると動画プレーヤーが表示され、クリックされたエントリの情報が設定されるようになります。
 
 ### ボタンを追加して連携させる {id="add-a-button-and-wire-it"}
 
 ユーザーが動画を視聴済みまたは未視聴としてマークし、2つのリスト間で移動できるようにするために、`VideoPlayer`コンポーネントにボタンを追加します。
 
-このボタンは2つの異なるリスト間で動画を移動させるため、状態変化を処理するロジックを`VideoPlayer`から*リフトアップ*し、親からpropとして渡す必要があります。ボタンは動画が視聴されたかどうかに基づいて見た目を変える必要があります。これもpropとして渡す必要がある情報です。
+このボタンは動画を2つの異なるリスト間で移動させるため、状態変更を処理するロジックを`VideoPlayer`から _リフトアップ_ し、親からpropとして渡す必要があります。ボタンの見た目は、動画が視聴済みかどうかに応じて変える必要があります。これもpropとして渡す必要がある情報です。
 
-1. `VideoPlayer.kt`内の`VideoPlayerProps`インターフェースを拡張して、これら2つのケース用のプロパティを含めます。
+1. `VideoPlayer.kt`の`VideoPlayerProps`インターフェースを拡張して、これら2つのケース用のプロパティを含めます。
 
    ```kotlin
    external interface VideoPlayerProps : Props {
@@ -720,13 +724,13 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-   スタイルを動的に変更できるKotlin CSS DSLの助けを借りて、基本的なKotlinの`if`式を使用してボタンの色を変更できます。
+   動的にスタイルを変更できるKotlin CSS DSLのおかげで、基本的なKotlinの`if`式を使用してボタンの色を変更できます。
 
-### 動画リストをアプリケーションのstateに移動する {id="move-video-lists-to-the-application-state"}
+### 動画リストをアプリケーション状態に移動する {id="move-video-lists-to-the-application-state"}
 
-次に、`App`コンポーネントでの`VideoPlayer`の使用箇所を調整します。ボタンがクリックされたら、動画を未視聴リストから視聴済みリストへ、またはその逆へと移動させる必要があります。これらのリストは実際に変更されるようになったため、これらをアプリケーションのstateに移動します。
+次に、`App`コンポーネントにおける`VideoPlayer`の利用箇所を調整します。ボタンがクリックされたら、未視聴リストから視聴済みリストへ、またはその逆へと動画を移動させる必要があります。これらのリストは実際に変更される可能性があるため、アプリケーション状態（application state）に移動します。
 
-1. `App.kt`で、`App`コンポーネントの先頭に`useState()`を呼び出す次のプロパティを追加します。
+1. `App.kt`で、`useState()`呼び出しを含む以下のプロパティを`App`コンポーネントの先頭に追加します。
 
    ```kotlin
    val App = FC<Props> {
@@ -744,8 +748,8 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-2. すべてのデモデータが`watchedVideos`と`unwatchedVideos`のデフォルト値に直接含まれているため、ファイルレベルの宣言は不要になりました。`Main.kt`で、`watchedVideos`と`unwatchedVideos`の宣言を削除します。
-3. 動画プレイヤーに属する`App`コンポーネント内の`VideoPlayer`の呼び出し箇所を、次のようになるように変更します。
+2. すべてのデモデータが`watchedVideos`および`unwatchedVideos`のデフォルト値に直接含まれるようになったため、ファイルレベルの宣言は不要になります。`Main.kt`から`watchedVideos`と`unwatchedVideos`の宣言を削除します。
+3. `App`コンポーネント内の動画プレーヤーに対応する`VideoPlayer`の呼び出し箇所を、次のように変更します。
 
    ```kotlin
    VideoPlayer {
@@ -763,34 +767,38 @@ Reactでは、stateは常に親から子へと流れます。そのため、子�
    }
    ```
 
-ブラウザに戻り、動画を選択してボタンを数回押してみてください。動画が2つのリスト間を行き来します。
+ブラウザに戻り、動画を選択してボタンを数回押してみます。動画が2つのリスト間を行き来します。
 
 ## npmのパッケージを使用する {id="use-packages-from-npm"}
 
-アプリを実用的にするには、実際に動画を再生する動画プレイヤーと、コンテンツを共有できるようにするためのいくつかのボタンが必要です。
+アプリを実際に使えるものにするには、動画を実際に再生する動画プレーヤーと、コンテンツを共有するためのいくつかのボタンが必要です。
 
-Reactには豊富なエコシステムがあり、これらの機能を自作する代わりに使用できる既製のコンポーネントが多数存在します。
+Reactには豊富なエコシステムがあり、この機能を自前で構築する代わりに使用できる既製のコンポーネントが多数存在します。
 
-### 動画プレイヤーコンポーネントを追加する {id="add-the-video-player-component"}
+### 動画プレーヤーコンポーネントを追加する {id="add-the-video-player-component"}
 
-プレースホルダーの動画コンポーネントを実際のYouTubeプレイヤーに置き換えるには、npmの`react-player`パッケージを使用します。動画を再生でき、プレイヤーの外観を制御できます。
+プレースホルダーの動画コンポーネントを実際のYouTubeプレーヤーに置き換えるには、npmの`react-player`パッケージを使用します。このパッケージは動画を再生でき、プレーヤーの外観を制御することもできます。
 
 コンポーネントのドキュメントとAPIの説明については、GitHubの[README](https://www.npmjs.com/package/react-player)を参照してください。
 
-1. `build.gradle.kts`ファイルを確認します。`react-player`パッケージがすでに含まれているはずです。
+1. `build.gradle.kts`ファイルを確認します。`react-player`パッケージはすでに含まれているはずです。
 
    ```kotlin
-   dependencies {
-       // ...
-       // Video Player
-       implementation(npm("react-player", "^2.12.0"))
-       // ...
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // ...
+               // Video Player
+               npm("react-player", "^2.12.0")
+               // ...
+           }
+       }
    }
    ```
 
-   ご覧のように、npmの依存関係はビルドファイルの`dependencies`ブロックで`npm()`関数を使用することでKotlin/JSプロジェクトに追加できます。その後、Gradleプラグインがこれらの依存関係のダウンロードとインストールを自動的に処理します。その際、プラグインにバンドルされている[Yarn](https://yarnpkg.com/)パッケージマネージャーのインストールが使用されます。
+   ご覧のとおり、対応するソースセットの`dependencies`ブロックで`npm()`関数を使用することで、Kotlin/JSプロジェクトにnpm依存関係を追加できます。その後、Gradleプラグインがこれらの依存関係のダウンロードとインストールを自動的に処理します。その際、バンドルされている独自の[Yarn](https://yarnpkg.com/)パッケージマネージャーのインストールが使用されます。
 
-2. Reactアプリケーションの内部からこのJavaScriptパッケージを使用するには、[外部宣言（external declarations）](js-interop.md)を提供することで、何を期待すべきかをKotlinコンパイラに伝える必要があります。
+2. Reactアプリケーション内からJavaScriptパッケージを使用するには、[外部宣言（external declaration）](js-interop.md)を提供して、何を期待すべきかをKotlinコンパイラに伝える必要があります。
 
    新しい`ReactYouTube.kt`ファイルを作成し、次のコンテンツを追加します。
 
@@ -804,13 +812,13 @@ Reactには豊富なエコシステムがあり、これらの機能を自作す
    external val ReactPlayer: ComponentClass<dynamic>
    ```
 
-   コンパイラは`ReactPlayer`のような外部宣言を検出すると、対応するクラスの実装が依存関係によって提供されていると想定し、そのためのコードを生成しません。
+   コンパイラは`ReactPlayer`のような外部宣言を見つけると、対応するクラスの実装が依存関係によって提供されていると見なし、それに対するコードを生成しません。
 
-   最後の2行は、JavaScriptの`require("react-player").default;`のようなインポートと同等です。これらは、コンポーネントが実行時に確実に`ComponentClass<dynamic>`に適合することをコンパイラに伝えます。
+   最後の2行は、JavaScriptの`require("react-player").default;`のようなインポートと同等です。これらは、実行時にコンポーネントが`ComponentClass<dynamic>`に適合することを確信しているとコンパイラに伝えます。
 
-ただし、この構成では、`ReactPlayer`が受け入れるpropsのジェネリック型が`dynamic`に設定されています。これは、コンパイラがあらゆるコードを受け入れることを意味し、実行時にエラーが発生するリスクがあります。
+ただし、この構成では、`ReactPlayer`が受け入れるpropsのジェネリック型が`dynamic`に設定されています。つまり、コンパイラは任意のコードを受け入れるため、実行時にエラーが発生するリスクがあります。
 
-より良い代替手段は、この外部コンポーネントのpropsにどのようなプロパティが属するかを指定する`external interface`を作成することです。propsのインターフェースについては、コンポーネントの[README](https://www.npmjs.com/package/react-player)で確認できます。この場合、`url`と`controls`のpropsを使用します。
+より良い代替策は、この外部コンポーネントのpropsにどのようなプロパティが属しているかを指定する`external interface`を作成することです。propsのインターフェースについては、コンポーネントの[README](https://www.npmjs.com/package/react-player)で確認できます。この場合、`url`と`controls`プロパティを使用します。
 
 1. `dynamic`を外部インターフェースに置き換えて、`ReactYouTube.kt`の内容を調整します。
 
@@ -829,7 +837,7 @@ Reactには豊富なエコシステムがあり、これらの機能を自作す
    }
    ```
 
-2. これで、新しい`ReactPlayer`を使用して`VideoPlayer`コンポーネント内の灰色のプレースホルダーの長方形を置き換えることができます。`VideoPlayer.kt`で、`img`タグを次のスニペットに置き換えます。
+2. 新しい`ReactPlayer`を使用して、`VideoPlayer`コンポーネントの灰色のプレースホルダー四角形を置き換えることができます。`VideoPlayer.kt`で、`img`タグを次のスニペットに置き換えます。
 
    ```kotlin
    ReactPlayer {
@@ -840,21 +848,25 @@ Reactには豊富なエコシステムがあり、これらの機能を自作す
 
 ### ソーシャル共有ボタンを追加する {id="add-social-share-buttons"}
 
-アプリケーションのコンテンツを共有する簡単な方法は、メッセンジャーやメール用のソーシャル共有ボタンを配置することです。これにも既製のReactコンポーネント、例えば[react-share](https://github.com/nygardk/react-share/blob/master/README.md)を使用できます。
+アプリケーションのコンテンツを共有する簡単な方法は、メッセンジャーやメール用のソーシャル共有ボタンを配置することです。これにも、例えば[react-share](https://github.com/nygardk/react-share/blob/master/README.md)のような市販のReactコンポーネントを使用できます。
 
 1. `build.gradle.kts`ファイルを確認します。このnpmライブラリはすでに含まれているはずです。
 
    ```kotlin
-   dependencies {
-       // ...
-       // Share Buttons
-       implementation(npm("react-share", "^4.4.1"))
-       // ...
+   kotlin {
+       sourceSets {
+           jsMain.dependencies {
+               // ...
+               // Share Buttons
+               npm("react-share", "^4.4.1")
+               // ...
+           }
+       }
    }
    ```
 
-2. Kotlinから`react-share`を使用するには、さらにいくつかの基本的な外部宣言を記述する必要があります。[GitHub上の例](https://github.com/nygardk/react-share/blob/master/demo/Demo.tsx#L61)を見ると、共有ボタンは例えば`EmailShareButton`と`EmailIcon`という2つのReactコンポーネントで構成されていることがわかります。異なるタイプの共有ボタンやアイコンはすべて同じようなインターフェースを持っています。
-   動画プレイヤーで行ったのと同じ方法で、各コンポーネントの外部宣言を作成します。
+2. Kotlinから`react-share`を使用するには、さらに基本的な外部宣言を記述する必要があります。[GitHubのサンプル](https://github.com/nygardk/react-share/blob/master/demo/Demo.tsx#L61)を見ると、例えば共有ボタンは`EmailShareButton`と`EmailIcon`という2つのReactコンポーネントで構成されていることがわかります。異なるタイプの共有ボタンやアイコンも、すべて同じ種類のインターフェースを持っています。
+   動画プレーヤーに対して既に行ったのと同様に、各コンポーネントの外部宣言を作成します。
 
    新しい`ReactShare.kt`ファイルに次のコードを追加します。
 
@@ -917,36 +929,36 @@ Reactには豊富なエコシステムがあり、これらの機能を自作す
    // . . .
    ```
 
-これでブラウザを確認し、ボタンが実際に機能するかどうかを確認できます。ボタンをクリックすると、動画のURLが表示された*共有ウィンドウ*が現れるはずです。ボタンが表示されない、または機能しない場合は、広告やソーシャルメディアのブロッカーを無効にする必要があるかもしれません。
+ブラウザを確認し、ボタンが実際に機能するかどうかを確認できるようになりました。ボタンをクリックすると、動画のURLを含む _共有ウィンドウ_ が表示されるはずです。ボタンが表示されない、または機能しない場合は、広告やソーシャルメディアのブロッカーを無効にする必要があるかもしれません。
 
 ![共有ウィンドウ](social-buttons.png){width=700}
 
-[react-share](https://github.com/nygardk/react-share/blob/master/README.md#features)で利用可能な他のソーシャルネットワーク用の共有ボタンを使って、このステップを自由に試してみてください。
+[react-share](https://github.com/nygardk/react-share/blob/master/README.md#features)で利用可能な他のソーシャルネットワーク用の共有ボタンを使用して、この手順を自由に繰り返してみてください。
 
 ## 外部REST APIを使用する {id="use-an-external-rest-api"}
 
 アプリ内のハードコードされたデモデータを、REST APIからの実際のデータに置き換えることができるようになりました。
 
-このチュートリアル用には、[小規模なAPI](https://my-json-server.typicode.com/kotlin-hands-on/kotlinconf-json/videos/1)が用意されています。単一のエンドポイント`videos`のみを提供し、リストから要素にアクセスするために数値パラメータを受け取ります。ブラウザでこのAPIにアクセスすると、APIから返されるオブジェクトが`Video`オブジェクトと同じ構造を持っていることがわかります。
+このチュートリアル用には、[小規模なAPI](https://my-json-server.typicode.com/kotlin-hands-on/kotlinconf-json/videos/1)が用意されています。単一のエンドポイント`videos`のみを提供し、リストから要素にアクセスするための数値パラメータを受け取ります。ブラウザでこのAPIにアクセスすると、APIから返されるオブジェクトが`Video`オブジェクトと同じ構造を持っていることがわかります。
 
 ### KotlinからJS機能を使用する {id="use-js-functionality-from-kotlin"}
 
-ブラウザにはすでに多種多様な[Web API](https://developer.mozilla.org/en-US/docs/Web/API)が備わっています。Kotlin/JSにはこれらのAPI用のラッパーが標準で含まれているため、Kotlin/JSからもそれらを使用できます。一例として、HTTPリクエストを行うために使用される[Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)があります。
+ブラウザにはすでに多種多様な[Web API](https://developer.mozilla.org/en-US/docs/Web/API)が備わっています。Kotlin/JSにはこれらのAPI用のラッパーが標準で含まれているため、Kotlin/JSからも利用できます。一例として、HTTPリクエストを作成するために使用される[fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)があります。
 
-最初の潜在的な問題は、`fetch()`のようなブラウザAPIがノンブロッキング操作を実行するために[コールバック](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)を使用することです。複数のコールバックを次々に実行する必要がある場合、それらをネストする必要があります。当然のことながら、コードのインデントが深くなり、機能が互いに積み重なっていくため、可読性が低下します。
+最初の潜在的な問題は、`fetch()`のようなブラウザAPIがノンブロッキング処理を実行するために[コールバック](https://developer.mozilla.org/en-US/docs/Glossary/Callback_function)を使用することです。複数のコールバックを順次実行する場合、それらをネストする必要があります。当然ながらコードのインデントが深くなり、機能が次々と積み重なっていくため、可読性が低下します。
 
 これを克服するために、そのような機能に対するより優れたアプローチであるKotlinのコルーチンを使用できます。
 
-2つ目の問題は、JavaScriptの動的型付けの性質から生じます。外部APIから返されるデータの型については何の保証もありません。これを解決するために、`kotlinx.serialization`ライブラリを使用できます。
+2つ目の問題は、JavaScriptの動的型付けという性質から生じます。外部APIから返されるデータの型に関する保証がありません。これを解決するために、`kotlinx.serialization`ライブラリを使用できます。
 
-`build.gradle.kts`ファイルを確認します。関連するスニペットはすでに存在するはずです。
+`build.gradle.kts`ファイルを確認します。関連するスニペットはすでに存在しているはずです。
 
 ```kotlin
 dependencies {
     // . . .
 
     // Coroutines & serialization
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:%coroutinesEapVersion%")
 }
 ```
 
@@ -954,9 +966,9 @@ dependencies {
 
 外部APIを呼び出すと、JSON形式のテキストが返されますが、これを操作可能なKotlinオブジェクトに変換する必要があります。
 
-[`kotlinx.serialization`](https://github.com/Kotlin/kotlinx.serialization)は、JSON文字列からKotlinオブジェクトへのこのような変換を記述できるようにするライブラリです。
+[`kotlinx.serialization`](https://github.com/Kotlin/kotlinx.serialization)は、JSON文字列からKotlinオブジェクトへのこうした変換を記述できるようにするライブラリです。
 
-1. `build.gradle.kts`ファイルを確認します。対応するスニペットはすでに存在するはずです。
+1. `build.gradle.kts`ファイルを確認します。対応するスニペットはすでに存在しているはずです。
 
    ```kotlin
    plugins {
@@ -968,11 +980,11 @@ dependencies {
        // . . .
 
        // Serialization
-       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.0")
+       implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:%serializationVersion%")
    }
    ```
 
-2. 最初の動画を取得する準備として、シリアライゼーションライブラリに`Video`クラスについて知らせる必要があります。`Main.kt`で、その定義に`@Serializable`アノテーションを追加します。
+2. 最初の動画を取得するための準備として、シリアライゼーションライブラリに`Video`クラスについて知らせる必要があります。`Main.kt`で、その定義に`@Serializable`アノテーションを追加します。
 
    ```kotlin
    @Serializable
@@ -999,13 +1011,13 @@ suspend fun fetchVideo(id: Int): Video {
 }
 ```
 
-* *中断関数（suspending function）*である`fetchVideo()`は、指定された`id`を持つ動画をAPIから取得します。このレスポンスには少し時間がかかる場合があるため、結果を`await()`します。次に、コールバックを使用する`text()`がレスポンスから本文を読み取ります。その後、その完了を`await()`します。
+* _中断関数（Suspending function）_ `fetch()`は、指定された`id`を持つ動画をAPIから取得します。このレスポンスには時間がかかる可能性があるため、結果を`await()`します。次に、コールバックを使用する`text()`がレスポンスから本文を読み取ります。その後、その完了を`await()`します。
 * 関数の値を返す前に、それを`kotlinx.coroutines`の関数である`Json.decodeFromString`に渡します。これにより、リクエストから受け取ったJSONテキストが、適切なフィールドを持つKotlinオブジェクトに変換されます。
-* `window.fetch`の関数呼び出しは`Promise`オブジェクトを返します。通常であれば、`Promise`が解決されて結果が利用可能になったときに呼び出されるコールバックハンドラーを定義する必要があります。しかし、コルーチンを使用すると、それらのPromiseを`await()`できます。`await()`のような関数が呼び出されると、メソッドはその実行を一時停止（中断）します。その実行は、`Promise`が解決可能になると再開されます。
+* `window.fetch`関数の呼び出しは`Promise`オブジェクトを返します。通常であれば、`Promise`が解決されて結果が利用可能になったときに呼び出されるコールバックハンドラーを定義する必要があります。しかし、コルーチンを使用すれば、それらのPromiseを`await()`できます。`await()`のような関数が呼び出されると、メソッドはその実行を停止（中断）します。`Promise`が解決可能になると、その実行が再開されます。
 
 ユーザーに動画の選択肢を提供するために、上記と同じAPIから25本の動画を取得する`fetchVideos()`関数を定義します。すべてのリクエストを並行して実行するには、Kotlinのコルーチンによって提供される[`async`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/async.html)機能を使用します。
 
-1. 次の実装を`App.kt`に追加します。
+1. `App.kt`に次の実装を追加します。
 
    ```kotlin
    suspend fun fetchVideos(): List<Video> = coroutineScope {
@@ -1017,9 +1029,9 @@ suspend fun fetchVideo(id: Int): Video {
    }
    ```
 
-   [構造化された並行性（structured concurrency）](https://kotlinlang.org/docs/coroutines-basics.html#structured-concurrency)の原則に従い、実装は`coroutineScope`でラップされています。これにより、25個の非同期タスク（リクエストごとに1つ）を開始し、それらすべてが完了するのを待つことができます。
+   [構造化並行性（structured concurrency）](https://kotlinlang.org/docs/coroutines-basics.html#structured-concurrency)の原則に従い、実装は`coroutineScope`でラップされます。これにより、25個の非同期タスク（リクエストごとに1つ）を開始し、それらすべてが完了するのを待つことができます。
 
-2. これでアプリケーションにデータを追加できます。`mainScope`の定義を追加し、次のスニペットで始まるように`App`コンポーネントを変更します。デモ値を`emptyList()`のインスタンスに置き換えることも忘れないでください。
+2. アプリケーションにデータを追加できるようになりました。`mainScope`の定義を追加し、`App`コンポーネントが次のスニペットで始まるように変更します。デモ値も`emptyList()`のインスタンスに置き換えることを忘れないでください。
 
    ```kotlin
    val mainScope = MainScope()
@@ -1039,39 +1051,39 @@ suspend fun fetchVideo(id: Int): Video {
    ```
    {validate="false"}
 
-   * [`MainScope()`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-main-scope.html)はKotlinの構造化された並行性モデルの一部であり、非同期タスクを実行するためのスコープを作成します。
-   * `useEffectOnce`はもう1つのReact*フック*（具体的には、[useEffect](https://reactjs.org/docs/hooks-effect.html)フックの簡略版）です。これは、コンポーネントが*副作用（side effect）*を実行することを示します。自身をレンダリングするだけでなく、ネットワーク経由での通信も行います。
+   * [`MainScope()`](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-main-scope.html)はKotlinの構造化並行性モデルの一部であり、非同期タスクが実行されるスコープを作成します。
+   * `useEffectOnce`はもう1つのReact _フック（hook）_ です（具体的には、[useEffect](https://reactjs.org/docs/hooks-effect.html)フックの簡易版です）。これは、コンポーネントが _副作用（side effect）_ を実行することを示します。自身をレンダリングするだけでなく、ネットワーク経由で通信も行います。
 
-ブラウザを確認します。アプリケーションに実際のデータが表示されるはずです。
+ブラウザを確認します。アプリケーションに実際のデータが表示されているはずです。
 
 ![APIから取得したデータ](website-api-data.png){width=700}
 
-ページを読み込むと、次のようになります。
+ページを読み込むと、次の処理が行われます。
 
 * `App`コンポーネントのコードが呼び出されます。これにより、`useEffectOnce`ブロック内のコードが開始されます。
-* `App`コンポーネントは、視聴済みおよび未視聴の動画の空リストとともにレンダリングされます。
-* APIリクエストが完了すると、`useEffectOnce`ブロックがそれを`App`コンポーネントのstateに割り当てます。これにより、再レンダリングがトリガーされます。
-* `App`コンポーネントのコードが再び呼び出されますが、`useEffectOnce`ブロックは2回目は*実行されません*。
+* `App`コンポーネントは、視聴済みおよび未視聴の動画用の空のリストでレンダリングされます。
+* APIリクエストが完了すると、`useEffectOnce`ブロックがそれを`App`コンポーネントのstateに代入します。これにより、再レンダリングがトリガーされます。
+* `App`コンポーネントのコードが再度呼び出されますが、`useEffectOnce`ブロックは2回目は実行 _されません_。
 
-コルーチンの仕組みについて詳しく理解したい場合は、[コルーチンに関するチュートリアル](coroutines-and-flows-tutorial.md)を確認してください。
+コルーチンの仕組みをより深く理解したい場合は、[コルーチンに関するチュートリアル](coroutines-and-flows-tutorial.md)を確認してください。
 
-## 本番環境およびクラウドへデプロイする {id="deploy-to-production-and-the-cloud"}
+## 本番環境およびクラウドへのデプロイ {id="deploy-to-production-and-the-cloud"}
 
-いよいよアプリケーションをクラウドに公開し、他のユーザーがアクセスできるようにします。
+いよいよ、アプリケーションをクラウドに公開して、他の人がアクセスできるようにするときが来ました。
 
-### 本番用ビルドをパッケージングする {id="package-a-production-build"}
+### 本番用ビルドのパッケージ化 {id="package-a-production-build"}
 
-すべての成果物を本番モードでパッケージングするには、IntelliJ IDEAのツールウィンドウから、または`./gradlew build`を実行して、Gradleの`build`タスクを実行します。これにより、DCE（デッドコード削除）などのさまざまな改善が適用された、最適化されたプロジェクトビルドが生成されます。
+本番モードですべてのアセットをパッケージ化するには、IntelliJ IDEAのツールウィンドウから、または`./gradlew build`を実行して、Gradleの`build`タスクを実行します。これにより、DCE（デッドコード削除 / dead code elimination）などのさまざまな改善が適用された、最適化されたプロジェクトビルドが生成されます。
 
-ビルドが完了すると、デプロイに必要なすべてのファイルが`/build/dist`に見つかります。これらには、アプリケーションの実行に必要なJavaScriptファイル、HTMLファイル、およびその他のリソースが含まれています。これらを静的HTTPサーバーに配置したり、GitHub Pagesを使用して配信したり、任意のクラウドプロバイダーでホストしたりできます。
+ビルドが完了すると、デプロイに必要なすべてのファイルが`/build/dist`に見つかります。これらには、アプリケーションの実行に必要なJavaScriptファイル、HTMLファイル、およびその他のリソースが含まれます。これらを静的HTTPサーバーに配置したり、GitHub Pagesを使用して配信したり、任意のクラウドプロバイダーでホストしたりできます。
 
-### Herokuへデプロイする {id="deploy-to-heroku"}
+### Herokuへのデプロイ {id="deploy-to-heroku"}
 
-Herokuを使用すると、独自のドメインで到達可能なアプリケーションを非常に簡単に立ち上げることができます。無料枠（または開発用プラン）で開発目的には十分でしょう。
+Herokuを使用すると、独自のドメインでアクセス可能なアプリケーションを非常に簡単に立ち上げることができます。無料枠（提供されている場合）でも開発目的には十分です。
 
 1. [アカウントを作成](https://signup.heroku.com/)します。
 2. [CLIクライアントのインストールと認証](https://devcenter.heroku.com/articles/heroku-cli)を行います。
-3. プロジェクトのルートディレクトリにいる状態で、ターミナルで以下のコマンドを実行してGitリポジトリを作成し、Herokuアプリを紐付けます。
+3. プロジェクトのルートディレクトリでターミナルから次のコマンドを実行し、Gitリポジトリを作成してHerokuアプリを紐付けます。
 
    ```bash
    git init
@@ -1080,14 +1092,14 @@ Herokuを使用すると、独自のドメインで到達可能なアプリケ�
    git commit -m "initial commit"
    ```
 
-4. Heroku上で実行される通常のJVMアプリケーション（KtorやSpring Bootなどで記述されたもの）とは異なり、このアプリは適切に配信する必要がある静的なHTMLページとJavaScriptファイルを生成します。プログラムを適切に配信するために、必要なbuildpackを調整できます。
+4. Herokuで実行される通常のJVMアプリケーション（例えばKtorやSpring Bootで記述されたもの）とは異なり、このアプリは適切に配信する必要がある静的HTMLページとJavaScriptファイルを生成します。プログラムを適切に配信するために、必要なビルドパック（buildpacks）を調整できます。
 
    ```bash
    heroku buildpacks:set heroku/gradle
    heroku buildpacks:add https://github.com/heroku/heroku-buildpack-static.git
    ```
 
-5. `heroku/gradle` buildpackが正常に実行されるためには、`build.gradle.kts`ファイル内に`stage`タスクが存在する必要があります。このタスクは`build`タスクと同等であり、対応するエイリアスはファイルの末尾にすでに含まれています。
+5. `heroku/gradle`ビルドパックが適切に実行されるようにするには、`build.gradle.kts`ファイルに`stage`タスクが必要です。このタスクは`build`タスクと同等であり、対応するエイリアスはファイルの末尾にすでに含まれています。
 
    ```kotlin
    // Heroku Deployment
@@ -1096,7 +1108,7 @@ Herokuを使用すると、独自のドメインで到達可能なアプリケ�
    }
    ```
 
-6. `buildpack-static`を設定するために、プロジェクトルートに新しい`static.json`ファイルを追加します。
+6. `buildpack-static`を構成するために、プロジェクトルートに新しい`static.json`ファイルを追加します。
 7. ファイル内に`root`プロパティを追加します。
 
    ```xml
@@ -1106,7 +1118,7 @@ Herokuを使用すると、独自のドメインで到達可能なアプリケ�
    ```
    {validate="false"}
 
-8. これで、例えば以下のコマンドを実行してデプロイをトリガーできます。
+8. これで、例えば次のコマンドを実行してデプロイをトリガーできます。
 
    ```bash
    git add -A
@@ -1114,15 +1126,15 @@ Herokuを使用すると、独自のドメインで到達可能なアプリケ�
    git push heroku master
    ```
 
-> mainブランチ以外からプッシュする場合は、`git push heroku feature-branch:main`のように、リモートの`main`にプッシュするようにコマンドを調整してください。
+> main以外のブランチからプッシュする場合は、`git push heroku feature-branch:main`のようにコマンドを調整して`main`リモートにプッシュしてください。
 >
 {style="tip"}
 
 デプロイが成功すると、インターネット上でアプリケーションにアクセスするために使用できるURLが表示されます。
 
-![本番環境へのWebアプリのデプロイ](deployment-to-production.png){width=700}
+![Webアプリの本番環境へのデプロイ](deployment-to-production.png){width=700}
 
-> この時点のプロジェクトの状態は、`finished`ブランチの[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/finished)で確認できます。
+> この状態のプロジェクトは、`finished`ブランチの[こちら](https://github.com/kotlin-hands-on/web-app-react-kotlin-js-gradle/tree/finished)にあります。
 >
 {style="note"}
 
@@ -1130,24 +1142,24 @@ Herokuを使用すると、独自のドメインで到達可能なアプリケ�
 
 ### さらに機能を追加する {initial-collapse-state="collapsed" collapsible="true" id="add-more-features"}
 
-完成したアプリを出発点として、React、Kotlin/JSなどの分野のより高度なトピックを探索できます。
+完成したアプリを出発点として、ReactやKotlin/JSなどの領域のより高度なトピックを探求できます。
 
-* **検索**。検索フィールドを追加して、タイトルや登壇者などでトークのリストをフィルタリングできます。[ReactでHTMLフォーム要素がどのように機能するか](https://reactjs.org/docs/forms.html)について学びましょう。
-* **永続化**。現在、ページがリロードされるたびに視聴者のウォッチリストが失われます。Kotlinで利用可能なWebフレームワーク（[Ktor](https://ktor.io/)など）の1つを使用して、独自のバックエンドを構築することを検討してください。あるいは、[クライアントに情報を保存する](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)方法を調べてみるのもよいでしょう。
-* **複雑なAPI**。多数のデータセットやAPIが利用可能です。アプリケーションにあらゆる種類のデータを取り込むことができます。たとえば、[猫の写真](https://thecatapi.com/)のビジュアライザーや、[著作権フリーのストック写真API](https://unsplash.com/developers)を構築できます。
+* **検索**。検索フィールドを追加して、タイトルや著者などでトークのリストを絞り込むことができます。[ReactでHTMLフォーム要素がどのように機能するか](https://reactjs.org/docs/forms.html)を学びましょう。
+* **永続化**。現在、このアプリケーションはページがリロードされるたびに視聴者のウォッチリストの記録を失います。Kotlinで利用可能なWebフレームワーク（[Ktor](https://ktor.io/)など）を使用して独自のバックエンドを構築することを検討してください。または、[クライアントに情報を保存する方法](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)を調べてみるのもよいでしょう。
+* **複雑なAPI**。多数のデータセットやAPIが利用可能です。あらゆる種類のデータをアプリケーションに取り込むことができます。例えば、[猫の写真](https://thecatapi.com/)のビジュアライザーや、[ロイヤリティフリーのストックフォトAPI](https://unsplash.com/developers)を構築できます。
 
-### スタイルを改善する：レスポンシブとグリッド {initial-collapse-state="collapsed" collapsible="true" id="improve-the-style-responsiveness-and-grids"}
+### スタイルを改善する: レスポンシブ対応とグリッド {initial-collapse-state="collapsed" collapsible="true" id="improve-the-style-responsiveness-and-grids"}
 
-アプリケーションのデザインはまだ非常にシンプルで、モバイルデバイスや狭いウィンドウではあまり見栄えがよくありません。アプリをよりアクセスしやすくするために、CSS DSLをさらに探索してください。
+アプリケーションのデザインはまだ非常にシンプルであり、モバイルデバイスや幅の狭いウィンドウでは見栄えがよくありません。アプリをより使いやすくアクセシブルにするために、CSS DSLをさらに探求してみてください。
 
-### コミュニティに参加して助けを得る {initial-collapse-state="collapsed" collapsible="true" id="join-the-community-and-get-help"}
+### コミュニティに参加して支援を受ける {initial-collapse-state="collapsed" collapsible="true" id="join-the-community-and-get-help"}
 
-問題を報告して助けを得るための最良の方法は、[kotlin-wrappersの課題トラッカー](https://github.com/JetBrains/kotlin-wrappers/issues)です。問題に関するチケットが見つからない場合は、お気軽に新しいチケットを作成してください。また、公式の[Kotlin Slack](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)に参加することもできます。`#javascript`や`#react`のチャンネルがあります。
+問題を報告したり支援を受けたりする最良の方法は、[kotlin-wrappersの課題トラッカー（issue tracker）](https://github.com/JetBrains/kotlin-wrappers/issues)です。問題に対応するチケットが見つからない場合は、遠慮なく新しく起票してください。また、公式の[Kotlin Slack](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)に参加することもできます。`#javascript`や`#react`のチャンネルがあります。
 
 ### コルーチンについてさらに学ぶ {initial-collapse-state="collapsed" collapsible="true" id="learn-more-about-coroutines"}
 
-並行コードを記述する方法についての詳細を知りたい場合は、[コルーチンに関するチュートリアル](coroutines-and-flows-tutorial.md)を確認してください。
+並行処理コードを記述する方法について詳しく知りたい場合は、[コルーチンに関するチュートリアル](coroutines-and-flows-tutorial.md)を確認してください。
 
 ### Reactについてさらに学ぶ {initial-collapse-state="collapsed" collapsible="true" id="learn-more-about-react"}
 
-Reactの基本的な概念とそれらがKotlinにどのように変換されるかを理解できたので、[Reactのドキュメント](https://react.dev/learn)で説明されている他の概念をKotlinに変換してみることができます。
+Reactの基本的な概念と、それらがKotlinにどのように変換されるかを理解できたので、[Reactのドキュメント](https://react.dev/learn)で説明されている他の概念もKotlinに変換して試してみてください。

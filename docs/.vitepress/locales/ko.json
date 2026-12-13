@@ -326,7 +326,7 @@
   "kmp.multiplatform-journal": "멀티플랫폼 저널",
   "kmp.cross-platform-mobile-development": "크로스 플랫폼 모바일 개발",
   "kmp.native-and-cross-platform": "네이티브 및 크로스 플랫폼 모바일 개발",
-  "kmp.cross-platform-frameworks": "인기 있는 6가지 크로스 플랫폼 앱 개발 프레임워크",
+  "kmp.cross-platform-frameworks": "7가지 인기 크로스 플랫폼 앱 개발 프레임워크",
   "kmp.use-cases-examples": "팀이 프로덕션에서 Kotlin Multiplatform을 사용하는 방법",
   "kmp.kotlin-multiplatform-flutter": "Kotlin Multiplatform 및 Flutter",
   "kmp.programming-languages-cross-platform": "크로스 플랫폼 개발을 위한 프로그래밍 언어",
@@ -801,5 +801,6 @@
   "coroutines.coroutines-tutorial-loading-progress-with-flow": "Flow로 로딩 진행 상황 표시",
   "coroutines.coroutines-tutorial-channelflow": "동시 결과 방출",
   "coroutines.coroutines-tutorial-exceptions": "예외 처리",
-  "kmp.compose-background-tasks": "백그라운드 작업"
+  "kmp.compose-background-tasks": "백그라운드 작업",
+  "kmp.multiplatform-ios-umbrella-module-placement": "Umbrella 모듈 배치"
 }

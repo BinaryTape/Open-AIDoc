@@ -5,10 +5,10 @@
 若要新增影片影格支援，請匯入擴充程式庫：
 
 ```kotlin
-implementation("io.coil-kt.coil3:coil-video:3.6.3")
+implementation("io.coil-kt.coil3:coil-video:3.7.0")
 ```
 
-Coil 會透過其 service loader 自動註冊 `VideoFrameDecoder.Factory`。如果您已停用 service loading，請將該工廠新增至 `ImageLoader` 的元件註冊表中：
+Coil 會透過其 service loader 自動地註冊 `VideoFrameDecoder.Factory`。如果您已停用 service loading，請將此工廠新增至 `ImageLoader` 的組建註冊表：
 
 ```kotlin
 val imageLoader = ImageLoader.Builder(context)
@@ -18,7 +18,7 @@ val imageLoader = ImageLoader.Builder(context)
     .build()
 ```
 
-解碼器會自動處理 MIME 類型開頭為 `video/` 的來源。Coil 可以從已識別的副檔名推論此 MIME 類型。如果來源缺少或具有不正確的 MIME 類型，請明確為該請求設定解碼器：
+解碼器會自動地處理 MIME 類型以 `video/` 開頭的來源。Coil 可以從可識別的副檔名推論出此 MIME 類型。如果來源缺少 MIME 類型或 MIME 類型不正確，請為該請求明確設定解碼器：
 
 ```kotlin
 imageView.load("/path/to/video") {
@@ -34,7 +34,7 @@ imageView.load("/path/to/video.mp4") {
 }
 ```
 
-若要指定精確的影格編號，請使用 `videoFrameIndex`（需要 API 級別 28）：
+若要指定精確的影格編號，請使用 `videoFrameIndex`（需要 API 等級 28）：
 
 ```kotlin
 imageView.load("/path/to/video.mp4") {
@@ -42,11 +42,11 @@ imageView.load("/path/to/video.mp4") {
 }
 ```
 
-若要根據影片總長度的百分比選取影片影格，請使用 `videoFramePercent`：
+若要根據影片總時長的百分比選取影片影格，請使用 `videoFramePercent`：
 
 ```kotlin
 imageView.load("/path/to/video.mp4") {
-    videoFramePercent(0.5)  // 擷取影片長度中間的影格
+    videoFramePercent(0.5)  // 擷取影片總時長中間位置的影格
 }
 ```
 
