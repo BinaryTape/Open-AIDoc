@@ -5,11 +5,5 @@
       "zh-Hans"
     ],
     "reason": "incomplete translation: unclosed code block"
-  },
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrade-notes.md": {
-    "langs": [
-      "ja"
-    ],
-    "reason": "fetch failed"
   }
 }
