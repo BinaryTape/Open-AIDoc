@@ -239,6 +239,42 @@ afterEach(() => {
 
 // ─── Scenarios ───────────────────────────────────────────────────────────────
 
+// Spring AI: AsciiDoc pages in an Antora module, released by tags off any branch
+const ANTORA_MODULE = 'spring-ai-docs/src/main/antora'
+const antoraPage = (title: string, body: string) => `= ${title}\n\n${body}\n`
+
+function setUpAntora() {
+  const dir = join(root, 'upstream', 'antora')
+  const module = ANTORA_MODULE
+  const page = antoraPage
+  mkdirSync(dir, { recursive: true })
+  git(dir, 'init', '-q', '-b', 'main')
+  commitUpstream('antora', {
+    [`${module}/antora.yml`]: 'name: ai\nversion: true\nasciidoc:\n  attributes:\n    product: Demo AI\n',
+    [`${module}/modules/ROOT/nav.adoc`]: '* xref:index.adoc[Overview]\n* Reference\n** xref:api/chat.adoc[]\n',
+    [`${module}/modules/ROOT/pages/index.adoc`]: page('Overview', 'Welcome to {product}.\n\nimage::diagram.svg[Diagram]'),
+    [`${module}/modules/ROOT/pages/api/chat.adoc`]: page('Chat API', 'See xref:index.adoc[the overview].\n\n== Usage\n\nCall `chat()`.'),
+    [`${module}/modules/ROOT/images/diagram.svg`]: '<svg xmlns="http://www.w3.org/2000/svg"/>',
+  }, 'release docs')
+  // The release commit is tagged off any branch, as release builds do
+  const tagRelease = (tag: string, files: Record<string, string>) => {
+    git(dir, 'switch', '-q', '--detach')
+    const sha = commitUpstream('antora', files, `release ${tag}`)
+    git(dir, 'tag', tag)
+    git(dir, 'switch', '-q', 'main')
+    return sha
+  }
+  const v1 = tagRelease('v1.0.0', { [`${module}/antora.yml`]: 'name: ai\nversion: \'1.0\'\nasciidoc:\n  attributes:\n    product: Demo AI\n' })
+  commitUpstream('antora', { [`${module}/modules/ROOT/pages/unreleased.adoc`]: page('Unreleased', 'Not out yet.') }, 'docs for next release')
+  const antora = {
+    id: 'antora', docType: 'antora', sidebarId: 'antora', repo: 'test/antora', branch: 'v1.0.0',
+    cloneDir: 'antora-repo', sourceDocRoot: `./${module}/modules/ROOT/pages`, lastCheckFile: '.github/last_check_antora.txt',
+    assets: { src: `${module}/modules/ROOT/images`, dest: 'docs/public/antora' },
+    syncStrategy: springAiStrategy,
+  }
+  return { antora, tagRelease, v1 }
+}
+
 describe('docs pipeline', () => {
   it('translates every document on the first run and pushes one commit', async () => {
     await run()
@@ -331,34 +367,9 @@ describe('docs pipeline', () => {
   // Spring AI: AsciiDoc pages in an Antora module, pinned to a release tag
   // because main holds docs for a release that is not out yet
   it('syncs an Antora repository at a release tag, converting its pages to Markdown', async () => {
-    const dir = join(root, 'upstream', 'antora')
-    const module = 'spring-ai-docs/src/main/antora'
-    const page = (title: string, body: string) => `= ${title}\n\n${body}\n`
-    mkdirSync(dir, { recursive: true })
-    git(dir, 'init', '-q', '-b', 'main')
-    commitUpstream('antora', {
-      [`${module}/antora.yml`]: 'name: ai\nversion: true\nasciidoc:\n  attributes:\n    product: Demo AI\n',
-      [`${module}/modules/ROOT/nav.adoc`]: '* xref:index.adoc[Overview]\n* Reference\n** xref:api/chat.adoc[]\n',
-      [`${module}/modules/ROOT/pages/index.adoc`]: page('Overview', 'Welcome to {product}.\n\nimage::diagram.svg[Diagram]'),
-      [`${module}/modules/ROOT/pages/api/chat.adoc`]: page('Chat API', 'See xref:index.adoc[the overview].\n\n== Usage\n\nCall `chat()`.'),
-      [`${module}/modules/ROOT/images/diagram.svg`]: '<svg xmlns="http://www.w3.org/2000/svg"/>',
-    }, 'release docs')
-    // The release commit is tagged off any branch, as release builds do
-    const tagRelease = (tag: string, files: Record<string, string>) => {
-      git(dir, 'switch', '-q', '--detach')
-      const sha = commitUpstream('antora', files, `release ${tag}`)
-      git(dir, 'tag', tag)
-      git(dir, 'switch', '-q', 'main')
-      return sha
-    }
-    const v1 = tagRelease('v1.0.0', { [`${module}/antora.yml`]: 'name: ai\nversion: \'1.0\'\nasciidoc:\n  attributes:\n    product: Demo AI\n' })
-    commitUpstream('antora', { [`${module}/modules/ROOT/pages/unreleased.adoc`]: page('Unreleased', 'Not out yet.') }, 'docs for next release')
-    const antora = {
-      id: 'antora', docType: 'antora', sidebarId: 'antora', repo: 'test/antora', branch: 'v1.0.0',
-      cloneDir: 'antora-repo', sourceDocRoot: `./${module}/modules/ROOT/pages`, lastCheckFile: '.github/last_check_antora.txt',
-      assets: { src: `${module}/modules/ROOT/images`, dest: 'docs/public/antora' },
-      syncStrategy: springAiStrategy,
-    }
+    const module = ANTORA_MODULE
+    const page = antoraPage
+    const { antora, tagRelease, v1 } = setUpAntora()
 
     await runPipeline({ repos: [antora], repoUrl })
 
@@ -390,6 +401,33 @@ describe('docs pipeline', () => {
     expect(markdownCalls()).toHaveLength(2 * LANGS.length)
     expect(readSite('docs/ja/antora/api/chat.md')).toContain('`stream()`')
     expect(readSite('docs/ja/antora/unreleased.md')).toContain('[ja] Not out yet.')
+  })
+
+  // The pages are converted before translation: a run that only retries
+  // pending pages must convert them too, or they are dropped as missing
+  it('retries the pending pages of an Antora repository with no new release', async () => {
+    const { antora } = setUpAntora()
+    // The default language fails: the site has no such page at all
+    override = (source, lang) => (lang === 'zh-Hans' && source.includes('Call `chat()`') ? 'チャットの説明。' : undefined)
+    const chatEntry = () => JSON.parse(readSite('docs/.vitepress/sidebar/antora.sidebar.json'))[1].items[0]
+
+    await runPipeline({ repos: [antora], repoUrl })
+
+    expect(existsSync(siteFile('docs/antora/api/chat.md'))).toBe(false)
+    // Its sidebar entry leads to the official page meanwhile, not to a 404
+    expect(chatEntry()).toEqual({ text: 'antora.api.chat', href: 'https://docs.spring.io/spring-ai/reference/api/chat.html' })
+    expect(Object.keys(JSON.parse(readSite('.github/last_check_antora.pending.json')))).toEqual([
+      `${ANTORA_MODULE}/modules/ROOT/pages/api/chat.md`,
+    ])
+
+    override = () => undefined
+    generateContent.mockClear()
+    await runPipeline({ repos: [antora], repoUrl })
+
+    expect(markdownCalls()).toHaveLength(1)
+    expect(readSite('docs/antora/api/chat.md')).toContain('[zh-Hans] See [the overview](../index.md).')
+    expect(chatEntry()).toEqual({ text: 'antora.api.chat', link: 'api/chat' })
+    expect(existsSync(siteFile('.github/last_check_antora.pending.json'))).toBe(false)
   })
 
   // Upstream rewrote kotlinx.serialization's docs branch, dropping the commit
