@@ -4,10 +4,11 @@ import { kotlinRewriteHref } from "./link-rewrites/kotlin.link-rewrite";
 import { koogRewriteHref } from "./link-rewrites/koog.link-rewrite";
 import { ktorRewriteHref } from "./link-rewrites/ktor.link-rewrite";
 import { kmpRewriteHref } from "./link-rewrites/kmp.link-rewrite";
+import { springAiRewriteHref } from "./link-rewrites/spring-ai.link-rewrite";
 import { DOC_FRAMEWORKS, type DocFramework } from "./doc-frameworks";
 
 export type DocsItemConfig = {
-    type: "koin" | "kotlin" | "sqldelight" | "ktor" | "kmp" | "koog" |  "coil";
+    type: "koin" | "kotlin" | "sqldelight" | "ktor" | "kmp" | "koog" |  "coil" | "spring-ai";
     title: string;
     path: string;
     framework: DocFramework;
@@ -62,6 +63,13 @@ export const DocsTypeConfig: { [key: string]: DocsItemConfig } = {
         path: "/coil/",
         framework: DOC_FRAMEWORKS.coil,
         rewriteHref: coilRewriteHref
+    },
+    "spring-ai": {
+        type: "spring-ai",
+        title: "Spring AI",
+        path: "/spring-ai/",
+        framework: DOC_FRAMEWORKS["spring-ai"],
+        rewriteHref: springAiRewriteHref
     }
 }
 

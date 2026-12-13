@@ -63,6 +63,7 @@
     - Writerside 示例：`kotlinStrategy`、`kmpStrategy`（处理 `.topic`、生成 Writerside 侧边栏）。Writerside 页面里的 `<include>` 必须在翻译前展开：在 `postDetect` 中把文档拍平到一个目录后调用 `expandIncludesForTask(task, 目录, 相对路径)`（`tools/pipeline/utils/writerside-include.mjs`）。它会展开所有引用，并把「引用了本次改动页面」的页面也加入翻译列表；无法展开的引用会保留原样并在日志里警告。
     - MkDocs 示例：`koogStrategy`、`sqlDelightStrategy`、`coilStrategy`（从 `mkdocs.yml` 生成侧边栏；coil 把上游首页 `index.md` 对应到本站的 `overview`）。
     - Docusaurus 示例：`koinStrategy`（一般是纯 Markdown 目录结构）。
+    - Antora（AsciiDoc）示例：`springAiStrategy`。在 `postDetect` 里用 `tools/pipeline/processors/AsciidocProcessor.mjs` 把 `.adoc` 转成 `.md`（展开 include、替换 `antora.yml` 里的属性、把 `xref:` 改成相对 `.md` 链接），翻译的是转换后的 Markdown；侧边栏由 `nav.adoc` 生成。上游 main 上是未发布版本的文档时，`branch` 可以写发布标签（如 `v2.1.0`），每次发布后手动改成新标签。
 - 如需自定义，复制一个最接近的策略文件，新建例如 `tools/pipeline/sync-strategies/strategy-xxx.mjs`：
   ```js
   import { defaultStrategy } from "./strategy.mjs";

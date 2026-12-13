@@ -13,6 +13,7 @@ export const DOC_FRAMEWORKS = {
   kmp: 'Writerside',
   koog: 'MKDocs',
   coil: 'MKDocs',
+  'spring-ai': 'Antora',
 } as const
 
 export type DocFramework = (typeof DOC_FRAMEWORKS)[keyof typeof DOC_FRAMEWORKS]

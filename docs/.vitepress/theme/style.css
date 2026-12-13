@@ -422,6 +422,14 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   margin: 0;
 }
 
+/* Spring AI's diagrams are drawn for docs.spring.io's light page: dark lines
+   and text on a transparent background, unreadable on the dark theme. */
+.dark .Layout.doc-framework--antora .vp-doc img[src$=".svg"] {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px;
+}
+
 /*
  * A diff's + and - lines and Critic marks, with Material for MkDocs' colours
  * (SQLDelight, P2-83; plugins/shiki/shiki-remove-diff-marker.ts).

@@ -1,0 +1,155 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import {
+  convertAntoraPage,
+  loadAntoraModule,
+  parseAntoraNav,
+  sidebarLink,
+  withCallouts,
+} from '../tools/pipeline/processors/AsciidocProcessor.mjs'
+import { mapSpringAiDocPath, springAiOfficialUrl } from '../tools/pipeline/sync-strategies/strategy-spring-ai.mjs'
+
+// docs.spring.io/spring-ai is an Antora site: its AsciiDoc pages are converted
+// to Markdown before they are translated (tools/pipeline/processors/AsciidocProcessor.mjs).
+let antora: string
+let module: Awaited<ReturnType<typeof loadAntoraModule>>
+
+beforeAll(async () => {
+  antora = mkdtempSync(join(tmpdir(), 'antora-'))
+  mkdirSync(join(antora, 'modules/ROOT/pages/chatclient'), { recursive: true })
+  mkdirSync(join(antora, 'modules/ROOT/partials'), { recursive: true })
+  writeFileSync(join(antora, 'antora.yml'), "name: ai\nasciidoc:\n  attributes:\n    spring-ai-version: '2.1.0'\n")
+  writeFileSync(join(antora, 'modules/ROOT/partials/note.adoc'), 'NOTE: Included from a partial.\n')
+  module = await loadAntoraModule(antora)
+})
+
+afterAll(() => rmSync(antora, { recursive: true, force: true }))
+
+const convert = (source: string, page = 'chatclient/basics', pageTitles = new Map<string, string>()) =>
+  convertAntoraPage(source, { page, module, pageTitles, imageBase: '/spring-ai/' })
+
+describe('Spring AI: AsciiDoc to Markdown', () => {
+  it('keeps the title and gives each section its Antora id', () => {
+    expect(convert('= Basics\n\n== Creating a ChatClient\n\nText.\n\n=== Using `ChatClient.Builder`\n')).toBe(
+      '# Basics\n\n## Creating a ChatClient {#_creating_a_chatclient}\n\nText.\n\n### Using `ChatClient.Builder` {#_using_chatclient_builder}\n',
+    )
+  })
+
+  it('keeps an id set by hand', () => {
+    expect(convert('= T\n\n[[chat-options]]\n== Chat Options\n')).toContain('## Chat Options {#chat-options}')
+  })
+
+  it('links pages relative to this one, as Antora resolves xrefs from the module root', () => {
+    const titles = new Map([['rag/index', 'Retrieval Augmented Generation']])
+    expect(convert('= T\n\nSee xref:rag/index.adoc#_custom_template[the template] and xref:rag/index.adoc[].\n', 'chatclient/basics', titles)).toContain(
+      'See [the template](../rag/index.md#_custom_template) and [Retrieval Augmented Generation](../rag/index.md).',
+    )
+    expect(convert('= T\n\nxref:chatclient/defaults.adoc[Defaults]\n')).toContain('[Defaults](./defaults.md)')
+    // xref::page (empty component and module) is the same module
+    expect(convert('= T\n\nxref::api/mcp.adoc#x[MCP]\n')).toContain('[MCP](../api/mcp.md#x)')
+  })
+
+  it('resolves a link to a section by its title', () => {
+    expect(convert('= T\n\n== Chat Properties\n\nSee <<Chat Properties>> and <<_chat_properties,these>>.\n')).toContain(
+      'See [Chat Properties](#_chat_properties) and [these](#_chat_properties).',
+    )
+  })
+
+  it('reads the attributes of antora.yml and the partials', () => {
+    const md = convert('= T\n\nVersion {spring-ai-version}.\n\ninclude::partial$note.adoc[]\n')
+    expect(md).toContain('Version 2.1.0.')
+    expect(md).toContain('::: info\nIncluded from a partial.\n:::')
+  })
+
+  it('turns admonitions into containers, nesting the outer one with more colons', () => {
+    expect(convert('= T\n\nTIP: Use a builder.\n')).toContain('::: tip\nUse a builder.\n:::')
+    expect(convert('= T\n\n[WARNING]\n.Careful\n====\nOuter.\n\nNOTE: Inner.\n====\n')).toContain(
+      ':::: warning Careful\nOuter.\n\n::: info\nInner.\n:::\n::::',
+    )
+  })
+
+  it('makes [tabs] of code blocks a code group', () => {
+    const md = convert('= T\n\n[tabs]\n======\nMaven::\n+\n[source,xml]\n----\n<dependency/>\n----\n\nGradle::\n+\n[source,groovy]\n----\nimplementation "x"\n----\n======\n')
+    expect(md).toContain('::: code-group\n\n```xml [Maven]\n<dependency/>\n```\n\n```groovy [Gradle]\nimplementation "x"\n```\n\n:::')
+  })
+
+  it('writes the callouts of a code block as comments the list after it can be matched with', () => {
+    expect(withCallouts('call(); // <1>\nnext(); <2>', 'java')).toBe('call(); // (1)\nnext(); // (2)')
+    expect(withCallouts('<a/> <!--1-->', 'xml')).toBe('<a/> <!-- (1) -->')
+    expect(withCallouts('key: value # <1>', 'yaml')).toBe('key: value # (1)')
+    // Not a callout: a generic type at the end of the line
+    expect(withCallouts('List<String>', 'java')).toBe('List<String>')
+    // The list after it is numbered once, not "1. (1)"
+    expect(convert('= T\n\n[source,java]\n----\ncall(); // <1>\n----\n<1> Calls it.\n')).toContain('```\n\n1. Calls it.')
+  })
+
+  it('writes simple tables as Markdown and others as HTML that keeps Markdown in its cells', () => {
+    expect(convert('= T\n\n|===\n|Name |Default\n\n|`a` |1\n|===\n')).toContain('| Name | Default |\n| --- | --- |\n| `a` | 1 |')
+    const html = convert('= T\n\n[cols="1,1"]\n|===\n|Property\n|Description\n\n|`x`\na|\n* one\n* two\n|===\n')
+    expect(html).toContain('<table>')
+    expect(html).toContain('<td>\n\n- one\n- two\n\n</td>')
+  })
+
+  it('points images at the site copy of the module images', () => {
+    expect(convert('= T\n\nimage::spring-ai-api.jpg[API, width=600]\n')).toContain('![API](/spring-ai/spring-ai-api.jpg)')
+  })
+
+  it('writes characters, not entities, except those Markdown or Vue would read as markup', () => {
+    expect(convert("= T\n\nIt's -- `Map<String, Object>` and a <b> tag.\n")).toContain('It’s — `Map<String, Object>` and a &lt;b&gt; tag.')
+  })
+})
+
+describe('Spring AI: nav.adoc to a sidebar', () => {
+  const nav = [
+    '* Overview',
+    '** xref:index.adoc[What is Spring AI]',
+    '* Core Features',
+    '** xref:chatclient/index.adoc[ChatClient]',
+    '*** xref:chatclient/basics.adoc[Creating a Client]',
+    '** https://docs.spring.io/spring-ai/docs/current/api/[Javadoc]',
+  ].join('\n')
+
+  it('nests the entries, links directory pages with a trailing slash, and names each label in the locale files', () => {
+    const { nodes, translateKeys } = parseAntoraNav(nav, { docType: 'spring-ai' })
+    expect(nodes).toEqual([
+      { text: 'spring-ai.group.overview', collapsed: false, items: [{ text: 'spring-ai.index', link: '' }] },
+      {
+        text: 'spring-ai.group.core-features',
+        collapsed: false,
+        items: [
+          { text: 'spring-ai.chatclient', link: 'chatclient/', collapsed: true, items: [{ text: 'spring-ai.chatclient.basics', link: 'chatclient/basics' }] },
+          { text: 'spring-ai.javadoc', href: 'https://docs.spring.io/spring-ai/docs/current/api/' },
+        ],
+      },
+    ])
+    expect(translateKeys.get('spring-ai.chatclient.basics')).toBe('Creating a Client')
+  })
+
+  it('links a page this site does not have to docs.spring.io', () => {
+    const { nodes } = parseAntoraNav(nav, { docType: 'spring-ai', isLocal: (p) => p !== 'chatclient/basics', officialUrl: springAiOfficialUrl })
+    expect(nodes[1].items[0].items[0]).toEqual({
+      text: 'spring-ai.chatclient.basics',
+      href: 'https://docs.spring.io/spring-ai/reference/chatclient/basics.html',
+    })
+  })
+
+  it('maps page paths', () => {
+    expect(sidebarLink('index')).toBe('')
+    expect(sidebarLink('chatclient/index')).toBe('chatclient/')
+    expect(mapSpringAiDocPath('spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/basics.adoc')).toBe(
+      'spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/basics.md',
+    )
+    expect(springAiOfficialUrl('chatclient/index')).toBe('https://docs.spring.io/spring-ai/reference/chatclient/')
+  })
+})
+
+describe('Spring AI: the page title', () => {
+  it('takes another id when a section has the one VitePress would give it', () => {
+    expect(convert('= Defining Tools\n\n[[defining-tools]]\n== Defining Tools\n')).toBe(
+      '---\ntitle: "Defining Tools"\n---\n\n# Defining Tools {#_title}\n\n## Defining Tools {#defining-tools}\n',
+    )
+    expect(convert('= Defining Tools\n\n== Overview\n')).toMatch(/^# Defining Tools\n/)
+  })
+})

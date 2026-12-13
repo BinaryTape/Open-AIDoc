@@ -27,6 +27,7 @@ const DISPLAY_NAMES = {
   sqldelight: 'SQLDelight',
   koog: 'Koog',
   coil: 'Coil',
+  'spring-ai': 'Spring AI',
 };
 
 // Upstreams the pipeline reads as a snapshot (their strategy has a `source`),
