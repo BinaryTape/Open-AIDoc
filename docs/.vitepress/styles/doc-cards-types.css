@@ -68,3 +68,13 @@
   );
   --card-icon-url: url("/img/ktor_logo.png");
 }
+
+.spring-ai {
+  --card-color: #6db33f;
+  --card-gradient: linear-gradient(
+    135deg,
+    rgba(109, 179, 63, 0.08) 0%,
+    rgba(109, 179, 63, 0.16) 100%
+  );
+  --card-icon-url: url("/img/spring_ai_logo.svg");
+}

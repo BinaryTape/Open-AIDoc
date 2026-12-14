@@ -12,6 +12,7 @@ export const NAV_ITEMS: Array<{ text: string; link: string }> = [
   { text: 'Koin', link: '/koin/intro/' },
   { text: 'SQLDelight', link: '/sqldelight/index' },
   { text: 'Coil', link: '/coil/overview' },
+  { text: 'Spring AI', link: '/spring-ai/' },
 ]
 
 /**

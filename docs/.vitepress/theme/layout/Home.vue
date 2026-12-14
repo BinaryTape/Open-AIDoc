@@ -55,6 +55,13 @@ const docCardConfig = computed(() => [
         description: t('homepage.card.coil.description'),
         tags: [t('homepage.card.coil.tag.crossplatform'), t('homepage.card.coil.tag.imageloadder')],
     },
+    {
+        href: 'spring-ai/',
+        docType: 'spring-ai',
+        title: 'Spring AI',
+        description: t('homepage.card.spring-ai.description'),
+        tags: [t('homepage.card.spring-ai.tag.java'), t('homepage.card.spring-ai.tag.ai')],
+    },
 ])
 
 const sponsors = [
