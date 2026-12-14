@@ -26,6 +26,12 @@ describe('stripWrapperFence', () => {
     const translated = ['```xml', '<topic title="框架">', '</topic>'].join('\n')
     expect(stripWrapperFence(translated, topicSource)).toBe(['<topic title="框架">', '</topic>'].join('\n'))
   })
+
+  it('removes the indented closing fence of the prompt, repeated after a page ending in a nested list', () => {
+    const source = ['# Advisors', '', '```java', 'var a = 1;', '```', '', '- In 1.0 M3:', '', '  - The map is immutable.'].join('\n')
+    const translated = ['# Advisors', '', '```java', 'var a = 1;', '```', '', '- 在 1.0 M3 中：', '', '  - Map 是不可变的。', '', '    ```'].join('\n')
+    expect(stripWrapperFence(translated, source)).toBe(translated.split('\n').slice(0, -2).join('\n') + '\n')
+  })
 })
 
 describe('cleanupTranslation', () => {
