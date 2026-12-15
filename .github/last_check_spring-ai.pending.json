@@ -1,0 +1,8 @@
+{
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  }
+}

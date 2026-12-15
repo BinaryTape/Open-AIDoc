@@ -10,6 +10,7 @@ import { applySourceAnchors } from "./utils/heading-anchors.mjs";
 import { applySourceLinkAnchors } from "./utils/link-anchors.mjs";
 import { restoreTitleComment } from "./utils/title-comment.mjs";
 import { unwrapCodedTags } from "./utils/coded-tags.mjs";
+import { fixKoreanParticle, restoreEscapedGt } from "./utils/script-fixes.mjs";
 import { stripWrapperFence } from "./utils/wrapper-fence.mjs";
 import { checkTranslation } from "./utils/translation-check.mjs";
 import { splitSource } from "./utils/split-source.mjs";
@@ -466,7 +467,7 @@ async function translateSource(filePath, targetLang, source, done) {
     const translated = cleanupTranslation(await callGemini(prepareTranslationPrompt(part, targetLang), targetLang), part);
     // A part is checked on its own: one cut short fails here, where the
     // whole page could still pass with only one part's code blocks missing.
-    const problems = parts.length > 1 ? checkTranslation(translated, part) : [];
+    const problems = parts.length > 1 ? checkTranslation(translated, part, targetLang) : [];
     if (problems.length > 0) {
       const reason = `incomplete translation${label}: ${problems.join("; ")}`;
       saveRejected(filePath, targetLang, translated, reason);
@@ -486,10 +487,14 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null, fra
   translated = restoreTitleComment(translated, source).content;
   // ...and a <path> wrapped in backticks shows the tag instead of the path.
   translated = unwrapCodedTags(translated, source).content;
+  // ...a list item starting "&gt;=" written ">=" becomes a nested callout...
+  translated = restoreEscapedGt(translated, source).content;
+  // ...and Japanese now and then gets the Korean particle 의 for の.
+  if (targetLang === "ja") translated = fixKoreanParticle(translated).content;
 
   // A summary, a truncated page or an invented stub is not written; the
   // current translation, if any, stays until a complete one arrives.
-  const problems = checkTranslation(translated, source);
+  const problems = checkTranslation(translated, source, targetLang);
   if (problems.length > 0) {
     const reason = `incomplete translation: ${problems.join("; ")}`;
     saveRejected(filePath, targetLang, translated, reason);

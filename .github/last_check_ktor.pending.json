@@ -1,0 +1,8 @@
+{
+  "topics/full-stack-development-with-kotlin-multiplatform.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  }
+}

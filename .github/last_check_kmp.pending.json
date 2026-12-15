@@ -1,0 +1,50 @@
+{
+  "topics/compose-multiplatform-new-project.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "topics/configure-teamcity-for-kmp.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "topics/multiplatform-cocoapods-xcode.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "topics/multiplatform-expect-actual.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "topics/multiplatform-project-recommended-structure.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "topics/multiplatform-upgrade-app.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "topics/whats-new-compose-110.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "topics/whats-new-compose-111.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  }
+}
