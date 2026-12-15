@@ -9,6 +9,7 @@
  * paragraph, a reworded link) and only flag losses a reader would notice.
  */
 import MarkdownIt from 'markdown-it'
+import { changedCodeBlocks, untranslatedSentences } from './code-check.mjs'
 import { simplifiedLeftovers } from './script-fixes.mjs'
 
 const FENCE_LINE = /^\s*(```|~~~)/
@@ -100,6 +101,16 @@ export function checkTranslation(translated, source, lang) {
   const simplified = lang === 'zh-Hant' ? simplifiedLeftovers(translated, source) : 0
   if (simplified >= 2) {
     strong.push(`simplified Chinese characters ${simplified}`)
+  }
+
+  // Code a model rewrote while translating the text around it (P3-59), and
+  // English it left next to its translation (P3-62). One is enough: the page
+  // still builds and reads well, and nothing else would notice.
+  for (const problem of changedCodeBlocks(translated, source)) {
+    if (!strong.includes(problem)) strong.push(problem)
+  }
+  for (const sentence of untranslatedSentences(translated, source)) {
+    strong.push(`English sentence kept: ${sentence.slice(0, 80)}`)
   }
 
   // One weak signal alone is too noisy: a translation may legitimately merge
