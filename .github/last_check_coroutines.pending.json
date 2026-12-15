@@ -5,6 +5,12 @@
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
   },
+  "docs/coroutines-flow-operators.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: code differs from the source, an old translation (P3-59, P3-61)"
+  },
   "docs/exception-handling.md": {
     "langs": [
       "ja"

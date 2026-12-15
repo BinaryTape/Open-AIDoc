@@ -5,11 +5,18 @@
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
   },
+  "topics/compose-rtl.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: emoji lost from a code sample (P3-59)"
+  },
   "topics/configure-teamcity-for-kmp.md": {
     "langs": [
-      "ja"
+      "ja",
+      "zh-Hans"
     ],
-    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+    "reason": "manual: the Korean particle 의 in place of の (P3-63); an English sentence kept next to its translation (P3-62)"
   },
   "topics/multiplatform-cocoapods-xcode.md": {
     "langs": [
@@ -17,11 +24,23 @@
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
   },
+  "topics/multiplatform-connect-to-apis.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
+  },
   "topics/multiplatform-expect-actual.md": {
     "langs": [
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "topics/multiplatform-ktor-sqldelight.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
   },
   "topics/multiplatform-project-recommended-structure.md": {
     "langs": [
@@ -31,15 +50,17 @@
   },
   "topics/multiplatform-upgrade-app.md": {
     "langs": [
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63); code changed in translation (P3-59)"
   },
   "topics/whats-new-compose-110.md": {
     "langs": [
-      "ja"
+      "ja",
+      "zh-Hant"
     ],
-    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+    "reason": "manual: the Korean particle 의 in place of の (P3-63); an English sentence kept next to its translation (P3-62)"
   },
   "topics/whats-new-compose-111.md": {
     "langs": [

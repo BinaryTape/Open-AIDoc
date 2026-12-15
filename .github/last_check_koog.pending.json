@@ -1,4 +1,10 @@
 {
+  "docs/docs/features/chat-memory/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
+  },
   "docs/docs/model-capabilities.md": {
     "langs": [
       "ja"
@@ -10,5 +16,11 @@
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/docs/tools/tool-descriptor-schemer.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
   }
 }
