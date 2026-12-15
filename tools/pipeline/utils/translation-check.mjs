@@ -9,6 +9,7 @@
  * paragraph, a reworded link) and only flag losses a reader would notice.
  */
 import MarkdownIt from 'markdown-it'
+import { simplifiedLeftovers } from './script-fixes.mjs'
 
 const FENCE_LINE = /^\s*(```|~~~)/
 
@@ -54,9 +55,10 @@ export function structureOf(text) {
 /**
  * @param {string} translated
  * @param {string} source
+ * @param {string} [lang] - Target language, for checks of its script
  * @returns {string[]} Problems found; empty when the translation looks complete
  */
-export function checkTranslation(translated, source) {
+export function checkTranslation(translated, source, lang) {
   const src = structureOf(source)
   const out = structureOf(translated)
   const strong = []
@@ -91,6 +93,13 @@ export function checkTranslation(translated, source) {
   const lost = lostHeadings(translated, source)
   if (lost > 0) {
     strong.push(`Markdown headings lost once parsed ${lost}`)
+  }
+
+  // Simplified characters in a Traditional Chinese page (P3-63): a glossary
+  // entry in the wrong script, or the model slipping. One may be a quote.
+  const simplified = lang === 'zh-Hant' ? simplifiedLeftovers(translated, source) : 0
+  if (simplified >= 2) {
+    strong.push(`simplified Chinese characters ${simplified}`)
   }
 
   // One weak signal alone is too noisy: a translation may legitimately merge
