@@ -1,0 +1,74 @@
+{
+  "docs/annotations.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/compatibility-guide-13.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
+  },
+  "docs/compatibility-guide-14.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
+  },
+  "docs/compatibility-guide-15.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
+  },
+  "docs/compatibility-guide-16.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
+  },
+  "docs/js-react.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "docs/mapping-strings-from-c.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/native-migration-guide.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "docs/roadmap.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/using-builders-with-builder-inference.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/whatsnew1530.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/whatsnew18.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  }
+}
