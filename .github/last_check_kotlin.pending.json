@@ -5,6 +5,13 @@
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
   },
+  "docs/async-programming.md": {
+    "langs": [
+      "ja",
+      "ko"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
+  },
   "docs/compatibility-guide-13.md": {
     "langs": [
       "ja"
@@ -29,11 +36,29 @@
     ],
     "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
   },
+  "docs/competitive-programming.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: code differs from the source, an old translation (P3-59, P3-61)"
+  },
+  "docs/delegated-properties.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
+  },
   "docs/js-react.md": {
     "langs": [
       "zh-Hant"
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "docs/kotlin-tour-intermediate-lambdas-receiver.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
   },
   "docs/mapping-strings-from-c.md": {
     "langs": [
@@ -47,11 +72,23 @@
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
   },
+  "docs/power-assert.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: code differs from the source, an old translation (P3-59, P3-61)"
+  },
   "docs/roadmap.md": {
     "langs": [
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/scope-functions.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
   },
   "docs/using-builders-with-builder-inference.md": {
     "langs": [
@@ -70,5 +107,12 @@
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/whatsnew21.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: code changed in translation (P3-59)"
   }
 }

@@ -4,5 +4,31 @@
       "zh-Hant"
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "topics/server-engines.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: YAML sample written in HOCON style (P3-59)"
+  },
+  "topics/server-http2.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: YAML sample written in HOCON style (P3-59)"
+  },
+  "topics/server-ssl.md": {
+    "langs": [
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: YAML sample written in HOCON style (P3-59)"
+  },
+  "topics/whats-new-340.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: an English sentence kept next to its translation (P3-62)"
   }
 }
