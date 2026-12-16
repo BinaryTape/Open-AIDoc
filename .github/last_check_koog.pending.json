@@ -20,6 +20,15 @@
     ],
     "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
   },
+  "docs/docs/examples/UnityMcp.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: code \\n and line breaks swapped in a string template (P3-66)"
+  },
   "docs/docs/features/chat-memory/index.md": {
     "langs": [
       "zh-Hant"
