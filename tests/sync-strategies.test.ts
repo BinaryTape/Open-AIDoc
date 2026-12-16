@@ -316,6 +316,23 @@ describe('kmp strategy', () => {
     expect(task.files).toEqual(['topics/quickstart.md', 'topics/shipathon-starter-guide.md'])
   })
 
+  it('fills {src} code blocks from the snippets directory named in writerside.cfg at the root of the clone', async () => {
+    // As in multiplatform-ktor-sqldelight: the cfg is at the root, not in topics/
+    write('writerside.cfg', '<ihp version="2.0">\n    <topics dir="topics"/>\n    <snippets src="snippets"/>\n</ihp>\n')
+    write('snippets/multiplatform-tutorial/Entity.kt', 'package x\n\n@Serializable\ndata class RocketLaunch(\n    val id: Int,\n)\n')
+    write('topics/tutorials/multiplatform-ktor-sqldelight.md', [
+      '[//]: # (title: Tutorial)', '', '2. Declare the data classes:', '',
+      '   ```kotlin', '   ```', '   {src="multiplatform-tutorial/Entity.kt" collapsible="true" include-lines="3-6"}', '', 'Next.', '',
+    ].join('\n'))
+
+    const task = { files: ['topics/tutorials/multiplatform-ktor-sqldelight.md'] }
+    await kmpStrategy.postDetect({ id: 'kmp', cloneDir: clone, sidebarId: 'kmp' }, task)
+
+    expect(read('topics/multiplatform-ktor-sqldelight.md')).toContain(
+      '   ```kotlin\n   @Serializable\n   data class RocketLaunch(\n       val id: Int,\n   )\n   ```'
+    )
+  })
+
   it('publishes every page without a tree, or with one listing none', async () => {
     expect(await kmpStrategy.getPublishedPages(clone)).toBe(null)
     write('mpd.tree', '<instance-profile id="mpd"/>\n')
