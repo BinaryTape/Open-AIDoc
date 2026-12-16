@@ -76,6 +76,12 @@
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
   },
+  "topics/compose-previews.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: an English sentence kept next to its translation (P3-61)"
+  },
   "topics/compose-rtl.md": {
     "langs": [
       "zh-Hant"
