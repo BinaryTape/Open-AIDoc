@@ -1,4 +1,16 @@
 {
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/deepseek-chat.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: a link dropped (P3-61)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/openai-chat.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a code line missing from an old translation (P3-61)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.md": {
     "langs": [
       "zh-Hant"
