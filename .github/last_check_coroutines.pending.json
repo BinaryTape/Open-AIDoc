@@ -7,9 +7,10 @@
   },
   "docs/coroutines-flow-operators.md": {
     "langs": [
+      "ja",
       "zh-Hans"
     ],
-    "reason": "manual: code differs from the source, an old translation (P3-59, P3-61)"
+    "reason": "manual: code differs from the source, an old translation (P3-59, P3-61); a link dropped or pointed somewhere else (P3-60)"
   },
   "docs/exception-handling.md": {
     "langs": [

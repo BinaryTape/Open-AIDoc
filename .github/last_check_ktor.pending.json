@@ -1,9 +1,40 @@
 {
+  "topics/client-response-validation.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
+  },
   "topics/full-stack-development-with-kotlin-multiplatform.md": {
     "langs": [
       "zh-Hant"
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "topics/migration-from-express-js.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: an inline tag dropped (P3-60)"
+  },
+  "topics/server-configuration-file.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: an inline tag dropped (P3-60)"
+  },
+  "topics/server-create-and-configure.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: an inline tag dropped (P3-60)"
+  },
+  "topics/server-development-mode.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: an inline tag dropped (P3-60)"
   },
   "topics/server-engines.md": {
     "langs": [
@@ -16,6 +47,12 @@
       "zh-Hant"
     ],
     "reason": "manual: YAML sample written in HOCON style (P3-59)"
+  },
+  "topics/server-responses.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
   },
   "topics/server-ssl.md": {
     "langs": [
