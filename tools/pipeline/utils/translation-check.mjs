@@ -10,6 +10,7 @@
  */
 import MarkdownIt from 'markdown-it'
 import { changedCodeBlocks, untranslatedSentences } from './code-check.mjs'
+import { changedTableRows, lostInlineTags, lostLinks, unpairedBackticks } from './markup-check.mjs'
 import { simplifiedLeftovers } from './script-fixes.mjs'
 
 const FENCE_LINE = /^\s*(```|~~~)/
@@ -111,6 +112,25 @@ export function checkTranslation(translated, source, lang) {
   }
   for (const sentence of untranslatedSentences(translated, source)) {
     strong.push(`English sentence kept: ${sentence.slice(0, 80)}`)
+  }
+
+  // Markup a model changed in one language (P3-60): a link target rewritten
+  // or dropped, an inline tag lost, a code span left open, a table row cut
+  // short by a "|" written for "&VerticalLine;".
+  const links = lostLinks(translated, source)
+  if (links.length > 0) {
+    strong.push(`links lost or changed ${links.length}: ${links.slice(0, 3).join(', ')}`)
+  }
+  for (const tag of lostInlineTags(translated, source)) {
+    strong.push(`inline tags ${tag}`)
+  }
+  const backticks = unpairedBackticks(translated, source)
+  if (backticks > 0) {
+    strong.push(`unpaired backticks ${backticks}`)
+  }
+  const rows = changedTableRows(translated, source)
+  if (rows.length > 0) {
+    strong.push(`table rows with other cells ${rows.join(', ')}`)
   }
 
   // One weak signal alone is too noisy: a translation may legitimately merge
