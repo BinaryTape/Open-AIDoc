@@ -36,9 +36,15 @@ describe('checkTranslation', () => {
     expect(checkTranslation(faithful, source)).toEqual([])
   })
 
-  it('accepts merged paragraphs and a dropped link', () => {
-    const merged = faithful.replace('\n\nIntro paragraph.', ' 简介。').replace('[the API](api-1.md)', 'the API')
-    expect(checkTranslation(merged, source)).toEqual([])
+  it('accepts merged paragraphs and a repeated link dropped once', () => {
+    const twice = source.replace('Intro paragraph.', 'Intro paragraph, see [the API](api-1.md).')
+    const merged = faithful.replace('[the API](api-1.md)', 'the API').replace('\n\nIntro paragraph.', ' 简介，见 [the API](api-1.md)。')
+    expect(checkTranslation(merged, twice)).toEqual([])
+  })
+
+  it('rejects a link dropped, or pointed somewhere else (P3-60)', () => {
+    expect(checkTranslation(faithful.replace('[the API](api-1.md)', 'the API'), source)).toEqual(['links lost or changed 1: api-1.md'])
+    expect(checkTranslation(faithful.replace('(api-2.md)', '(api-two.md)'), source)).toEqual(['links lost or changed 1: api-2.md'])
   })
 
   it('rejects a summary of the page', () => {

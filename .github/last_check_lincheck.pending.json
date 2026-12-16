@@ -1,0 +1,9 @@
+{
+  "docs/lincheck-getting-started.md": {
+    "langs": [
+      "ko",
+      "zh-Hans"
+    ],
+    "reason": "manual: a code span left open (P3-60)"
+  }
+}

@@ -36,6 +36,12 @@
     ],
     "reason": "manual: a list item starting \"&gt;=\" was translated as \">=\", a nested callout (P3-55)"
   },
+  "docs/compatibility-guide-21.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
+  },
   "docs/competitive-programming.md": {
     "langs": [
       "ja"
@@ -48,11 +54,25 @@
     ],
     "reason": "manual: code changed in translation (P3-59)"
   },
+  "docs/idioms.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
+  },
   "docs/js-react.md": {
     "langs": [
       "zh-Hant"
     ],
     "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+  },
+  "docs/k2-compiler-migration-guide.md": {
+    "langs": [
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: \"&VerticalLine;\" written \"|\", a table row cut short (P3-60)"
   },
   "docs/kotlin-tour-intermediate-lambdas-receiver.md": {
     "langs": [
@@ -65,6 +85,12 @@
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/native-binary-options.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: a link missing from an old translation (P3-60, P3-61)"
   },
   "docs/native-migration-guide.md": {
     "langs": [
@@ -90,11 +116,31 @@
     ],
     "reason": "manual: code changed in translation (P3-59)"
   },
+  "docs/standard-input.md": {
+    "langs": [
+      "ko",
+      "zh-Hant"
+    ],
+    "reason": "manual: a code span left open (P3-60)"
+  },
   "docs/using-builders-with-builder-inference.md": {
     "langs": [
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/whatsnew14.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
+  },
+  "docs/whatsnew1420.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
   },
   "docs/whatsnew1530.md": {
     "langs": [
@@ -102,11 +148,23 @@
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
   },
+  "docs/whatsnew16.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a code span left open (P3-60)"
+  },
   "docs/whatsnew18.md": {
     "langs": [
       "ja"
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
+  },
+  "docs/whatsnew20.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
   },
   "docs/whatsnew21.md": {
     "langs": [
