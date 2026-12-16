@@ -148,10 +148,8 @@ LLM 클라이언트를 사용하여 프롬프트를 실행하려면 다음 단�
         when (frame) {
             is StreamFrame.TextDelta -> print(frame.text)
             is StreamFrame.ReasoningDelta -> print("[Reasoning] ${frame.text}")
-            is StreamFrame.ToolCallComplete -> println("
-Tool call: ${frame.name}")
-            is StreamFrame.End -> println("
-[done] Reason: ${frame.finishReason}")
+            is StreamFrame.ToolCallComplete -> println("\nTool call: ${frame.name}")
+            is StreamFrame.End -> println("\n[done] Reason: ${frame.finishReason}")
             else -> {} // 필요한 경우 다른 프레임 타입 처리
         }
     }
@@ -195,11 +193,9 @@ Tool call: ${frame.name}")
                 case StreamFrame.ReasoningDelta reasoning ->
                         System.out.print("[Reasoning] " + reasoning.getText());
                 case StreamFrame.ToolCallComplete toolCall ->
-                        System.out.println("
-Tool call: " + toolCall.getName());
+                        System.out.println("\nTool call: " + toolCall.getName());
                 case StreamFrame.End end ->
-                        System.out.println("
-[done] Reason: " + end.getFinishReason());
+                        System.out.println("\n[done] Reason: " + end.getFinishReason());
                 default -> {} // 다른 프레임 타입 처리
             }
         }

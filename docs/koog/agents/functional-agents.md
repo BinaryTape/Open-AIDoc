@@ -38,8 +38,7 @@
     ```kotlin
     val strategy = functionalStrategy<String, String> { input ->
         val response = requestLLM(input)
-        response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
     }
 
     val mathAgent = AIAgent(
@@ -101,8 +100,7 @@ The answer to 12 × 9 is 108.
     -->
     ```kotlin
     fun Message.Assistant.text(): String =
-        parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
 
     val strategy = functionalStrategy<String, String> { input ->
         // 第一次 LLM 调用根据用户输入生成初稿
@@ -219,8 +217,7 @@ To calculate the product of 12 and 9, we multiply these two numbers together.
         }
 
         // 当不再有工具调用时，从响应中提取并返回助手消息内容
-        response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
     }
 
     val mathAgentWithTools = AIAgent(

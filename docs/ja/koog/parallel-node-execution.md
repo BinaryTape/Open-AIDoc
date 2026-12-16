@@ -187,8 +187,7 @@ val nodeBestJoke by parallel<String, String>(
          model = OpenAIModels.Chat.GPT4o
          appendPrompt {
             system("You are a comedy critic. Select the best joke.")
-            user("Here are three jokes: ${jokes.joinToString("
-\n")}")
+            user("Here are three jokes: ${jokes.joinToString("\n\n")}")
          }
          val response = requestLLMStructured<JokeRating>()
          response.getOrNull()!!.data.bestJokeIndex
@@ -305,9 +304,7 @@ val strategy = strategy("best-joke") {
                      """
                             Here are three jokes about the same topic:
 
-                            ${jokes.mapIndexed { index, joke -> "Joke $index:
-$joke" }.joinToString("
-\n")}
+                            ${jokes.mapIndexed { index, joke -> "Joke $index:\n$joke" }.joinToString("\n\n")}
 
                             Select the best joke and explain why it's the best.
                             """.trimIndent()

@@ -148,10 +148,8 @@ LLM 客户端旨在直接与 LLM 提供者交互。
         when (frame) {
             is StreamFrame.TextDelta -> print(frame.text)
             is StreamFrame.ReasoningDelta -> print("[推理] ${frame.text}")
-            is StreamFrame.ToolCallComplete -> println("
-工具调用：${frame.name}")
-            is StreamFrame.End -> println("
-[完成] 原因：${frame.finishReason}")
+            is StreamFrame.ToolCallComplete -> println("\n工具调用：${frame.name}")
+            is StreamFrame.End -> println("\n[完成] 原因：${frame.finishReason}")
             else -> {} // 如果需要，处理其他帧类型
         }
     }
@@ -195,11 +193,9 @@ LLM 客户端旨在直接与 LLM 提供者交互。
                 case StreamFrame.ReasoningDelta reasoning ->
                         System.out.print("[推理] " + reasoning.getText());
                 case StreamFrame.ToolCallComplete toolCall ->
-                        System.out.println("
-工具调用：" + toolCall.getName());
+                        System.out.println("\n工具调用：" + toolCall.getName());
                 case StreamFrame.End end ->
-                        System.out.println("
-[完成] 原因：" + end.getFinishReason());
+                        System.out.println("\n[完成] 原因：" + end.getFinishReason());
                 default -> {} // 处理其他帧类型
             }
         }

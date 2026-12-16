@@ -11,7 +11,9 @@
  * and the caller only runs this on files whose upstream actually contains `\n`.
  */
 
-const FENCE = /^\s{0,3}(`{3,}|~{3,})(.*)$/
+// Any indent: MkDocs tabs and admonitions indent their fences four spaces or
+// more, and the code inside them is code all the same.
+const FENCE = /^\s*(`{3,}|~{3,})(.*)$/
 // A rewritten escape splits one line into two; more than a handful of joins
 // means the delimiter count is telling us something else.
 const MAX_JOIN = 8
@@ -24,7 +26,9 @@ export function restoreEscapedNewlines(markdown) {
   const output = []
   let repaired = 0
   let fence = null
-  let rawString = false
+  // Inside a fence, the raw strings and string templates still open where a
+  // line starts. Those really do span lines; a plain string cannot.
+  let carried = []
 
   for (let index = 0; index < lines.length; index++) {
     let line = lines[index]
@@ -34,18 +38,12 @@ export function restoreEscapedNewlines(markdown) {
       const [, marker, info] = fenceMatch
       if (!fence) fence = marker
       else if (marker[0] === fence[0] && marker.length >= fence.length && !info.trim()) fence = null
+      carried = []
       output.push(line)
       continue
     }
 
-    // Kotlin raw strings really do span lines; leave everything inside one be.
-    if (fence && countRawStringDelimiters(line) % 2 === 1) rawString = !rawString
-    if (rawString) {
-      output.push(line)
-      continue
-    }
-
-    const isOpen = fence ? hasUnclosedQuote : hasUnclosedCode
+    const isOpen = fence ? (text) => scanCode(text, carried).at(-1) === null : hasUnclosedCode
     if (isOpen(line)) {
       // Absorb following lines until the delimiter closes again, and commit
       // only if it does. A line that never closes was not split by the escape
@@ -65,42 +63,69 @@ export function restoreEscapedNewlines(markdown) {
       }
     }
 
+    if (fence) {
+      carried = scanCode(line, carried)
+      // A string left open is not ours to explain; start the next line afresh.
+      if (carried.at(-1) === null) carried = []
+    }
     output.push(line)
   }
 
   return { content: output.join('\n'), repaired }
 }
 
-/** A code-fence line that opens a plain string literal without closing it. */
-function hasUnclosedQuote(line) {
-  const withoutRaw = line.replaceAll('"""', '')
-  return countUnescaped(withoutRaw, '"') % 2 === 1
+/**
+ * What is still open at the end of a line of code, given what was open at its
+ * start: each entry is a plain string (null), a string template's brace depth,
+ * or a raw string ('raw'). Template expressions hold strings of their own
+ * (`"Jokes: ${jokes.joinToString("\n")}"`), so the quotes inside `${…}` are
+ * matched there rather than against the outer string, and the quotes of a raw
+ * string are text. A line that ends with a plain string on top was split.
+ */
+function scanCode(text, start) {
+  const open = [...start]
+  for (let i = 0; i < text.length; i++) {
+    const character = text[i]
+    const top = open.at(-1)
+    if (top !== null && text.startsWith('"""', i)) {
+      if (top === 'raw') open.pop()
+      else open.push('raw')
+      i += 2
+      continue
+    }
+    if (top === 'raw') {
+      if (character === '$' && text[i + 1] === '{') {
+        open.push(1)
+        i++
+      }
+      continue
+    }
+    if (character === '\\') {
+      i++
+      continue
+    }
+    if (top === null) {
+      if (character === '"') open.pop()
+      else if (character === '$' && text[i + 1] === '{') {
+        open.push(1)
+        i++
+      }
+      continue
+    }
+    if (character === '"') open.push(null)
+    else if (typeof top === 'number' && character === '{') open[open.length - 1]++
+    else if (typeof top === 'number' && character === '}' && --open[open.length - 1] === 0) open.pop()
+  }
+  return open
 }
 
 /**
  * A prose line that opens an inline code span without closing it. Only runs of
- * one or two backticks delimit inline code; a longer run is a fence, including
- * the indented fences inside list items that the block scanner above skips.
+ * one or two backticks delimit inline code; a longer run is a fence.
  */
 function hasUnclosedCode(line) {
   // Blank out escapes rather than deleting them: dropping the `\n` between
   // two backticks would glue them into one run and hide the open span.
   const runs = line.replace(/\\./g, '  ').match(/`+/g) ?? []
   return runs.filter((run) => run.length <= 2).length % 2 === 1
-}
-
-function countRawStringDelimiters(line) {
-  return line.split('"""').length - 1
-}
-
-function countUnescaped(line, character) {
-  let count = 0
-  for (let i = 0; i < line.length; i++) {
-    if (line[i] === '\\') {
-      i++
-      continue
-    }
-    if (line[i] === character) count++
-  }
-  return count
 }

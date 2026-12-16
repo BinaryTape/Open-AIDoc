@@ -235,8 +235,7 @@ Koog フレームワークには 3 つのタイプのツールがあります。
         }
     
         override suspend fun execute(args: Book): String {
-            println("${args.title} by ${args.author}:
- ${args.description}")
+            println("${args.title} by ${args.author}:\n ${args.description}")
             return "Done"
         }
     }

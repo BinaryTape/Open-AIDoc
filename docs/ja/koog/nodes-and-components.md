@@ -982,8 +982,7 @@ Kotlin では、[transform()](api:agents-core::ai.koog.agents.core.dsl.builder.A
     -->
     ```kotlin
     val lengthNode by nodeLLMRequest("llmRequest").transform<Int> { assistantMessage ->
-        assistantMessage.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }.length
+        assistantMessage.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }.length
     }
 
     edge(nodeStart forwardTo lengthNode)
@@ -1121,10 +1120,8 @@ APIでは、オプションのパラメータを使用して実行を微調整�
         .withInput(String.class)
         .withOutput(String.class)
         .withTask(userQuery ->
-            "You are a helpful assistant that can answer questions about various topics.
-" +
-            "Please help with the following query:
-" +
+            "You are a helpful assistant that can answer questions about various topics.\n" +
+            "Please help with the following query:\n" +
             userQuery)
         .parallelTools(false)
         .assistantResponseRepeatMax(3)
@@ -1207,16 +1204,11 @@ APIでは、オプションのパラメータを使用して実行を微調整�
         .limitedTools(List.of(runTestsTool, analyzeTool, readFileTool))
         .withInput(String.class)
         .withVerification(codeToVerify ->
-            "You are a code reviewer. Please verify that the following code meets all requirements:
-" +
-            "1. It compiles without errors
-" +
-            "2. All tests pass
-" +
-            "3. It follows the project's coding standards
-\n" +
-            "Code to verify:
-" +
+            "You are a code reviewer. Please verify that the following code meets all requirements:\n" +
+            "1. It compiles without errors\n" +
+            "2. All tests pass\n" +
+            "3. It follows the project's coding standards\n\n" +
+            "Code to verify:\n" +
             codeToVerify)
         .parallelTools(false)
         .assistantResponseRepeatMax(3)
