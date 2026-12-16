@@ -50,8 +50,7 @@
     // 這將執行實際的 LLM 請求
     val firstTime = measureTimeMillis {
         val firstResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("First response: $text")
     }
     println("First execution took: ${firstTime}ms")
@@ -60,8 +59,7 @@
     // 這將立即從快取傳回結果
     val secondTime = measureTimeMillis {
         val secondResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("Second response: $text")
     }
     println("Second execution took: ${secondTime}ms")

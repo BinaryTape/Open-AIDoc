@@ -148,10 +148,8 @@ LLMクライアントを使用してプロンプトを実行するには、以�
         when (frame) {
             is StreamFrame.TextDelta -> print(frame.text)
             is StreamFrame.ReasoningDelta -> print("[Reasoning] ${frame.text}")
-            is StreamFrame.ToolCallComplete -> println("
-Tool call: ${frame.name}")
-            is StreamFrame.End -> println("
-[done] Reason: ${frame.finishReason}")
+            is StreamFrame.ToolCallComplete -> println("\nTool call: ${frame.name}")
+            is StreamFrame.End -> println("\n[done] Reason: ${frame.finishReason}")
             else -> {} // 必要に応じて他のフレームタイプを処理する
         }
     }
@@ -195,11 +193,9 @@ Tool call: ${frame.name}")
                 case StreamFrame.ReasoningDelta reasoning ->
                         System.out.print("[Reasoning] " + reasoning.getText());
                 case StreamFrame.ToolCallComplete toolCall ->
-                        System.out.println("
-Tool call: " + toolCall.getName());
+                        System.out.println("\nTool call: " + toolCall.getName());
                 case StreamFrame.End end ->
-                        System.out.println("
-[done] Reason: " + end.getFinishReason());
+                        System.out.println("\n[done] Reason: " + end.getFinishReason());
                 default -> {} // 他のフレームタイプを処理する
             }
         }

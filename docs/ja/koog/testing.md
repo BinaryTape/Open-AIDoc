@@ -941,8 +941,7 @@ dependencies {
             }
 
             handleError {
-                println("[DEBUG_LOG] An error occurred: ${it.message}
-${it.stackTraceToString()}")
+                println("[DEBUG_LOG] An error occurred: ${it.message}\n${it.stackTraceToString()}")
                 true
             }
 

@@ -50,8 +50,7 @@ KotlinまたはJavaでキャッシュされたプロンプトエグゼキュー�
     // これは実際のLLMリクエストを実行します
     val firstTime = measureTimeMillis {
         val firstResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("First response: $text")
     }
     println("First execution took: ${firstTime}ms")
@@ -60,8 +59,7 @@ KotlinまたはJavaでキャッシュされたプロンプトエグゼキュー�
     // これはキャッシュから即座に結果を返します
     val secondTime = measureTimeMillis {
         val secondResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("Second response: $text")
     }
     println("Second execution took: ${secondTime}ms")

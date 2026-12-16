@@ -45,4 +45,54 @@ describe('restoreEscapedNewlines', () => {
     const fine = ['Use `trimIndent()` here.', '', '```kotlin', 'val a = "x"', '```'].join('\n')
     expect(restoreEscapedNewlines(fine)).toEqual({ content: fine, repaired: 0 })
   })
+
+  it('rejoins a literal inside a fence indented under a tab (P3-66)', () => {
+    const broken = ['=== "Kotlin"', '', '     ```kotlin', '     println("Hello,', 'world!")', '     ```'].join('\n')
+    const { content, repaired } = restoreEscapedNewlines(broken)
+
+    expect(repaired).toBe(1)
+    expect(content).toContain('println("Hello,\\nworld!")')
+  })
+
+  it('rejoins a literal split inside a string template (P3-66)', () => {
+    const broken = ['```kotlin', 'user("Jokes: ${jokes.joinToString("', '\\n")}")', '```'].join('\n')
+    const { content, repaired } = restoreEscapedNewlines(broken)
+
+    expect(repaired).toBe(1)
+    expect(content).toContain('user("Jokes: ${jokes.joinToString("\\n\\n")}")')
+  })
+
+  it('rejoins a literal split inside a template of a raw string (P3-66)', () => {
+    const broken = [
+      '```kotlin',
+      'user(',
+      '    """',
+      '    ${jokes.mapIndexed { index, joke -> "Joke $index:',
+      '$joke" }.joinToString("',
+      '\\n")}',
+      '    """.trimIndent()',
+      ')',
+      '```',
+    ].join('\n')
+    const { content, repaired } = restoreEscapedNewlines(broken)
+
+    expect(repaired).toBe(2)
+    expect(content).toContain('    ${jokes.mapIndexed { index, joke -> "Joke $index:\\n$joke" }.joinToString("\\n\\n")}')
+  })
+
+  it('leaves a template lambda spanning lines alone', () => {
+    const fine = [
+      '```kotlin',
+      'system("Tools: ${tools.joinToString("\\n") {',
+      '    it.name + ": " + it.description',
+      '}}")',
+      '```',
+    ].join('\n')
+    expect(restoreEscapedNewlines(fine).repaired).toBe(0)
+  })
+
+  it('leaves a balanced template with quotes inside alone', () => {
+    const fine = ['```kotlin', 'println("Joke $index: ${joke.text.replace("a", "b")}")', '```'].join('\n')
+    expect(restoreEscapedNewlines(fine).repaired).toBe(0)
+  })
 })

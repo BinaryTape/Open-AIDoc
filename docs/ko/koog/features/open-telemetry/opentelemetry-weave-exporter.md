@@ -60,8 +60,7 @@ Weave 내보내기를 활성화하려면 **OpenTelemetry 피처(feature)**를 �
         println("Running agent with Weave tracing")
     
         val result = agent.run("Tell me a joke about programming")
-        println("Result: $result
-See traces on https://wandb.ai/$entity/$projectName/weave/traces")
+        println("Result: $result\nSee traces on https://wandb.ai/$entity/$projectName/weave/traces")
     }
     ```
     <!--- KNIT example-weave-exporter-01.kt -->
@@ -110,8 +109,7 @@ See traces on https://wandb.ai/$entity/$projectName/weave/traces")
         System.out.println("Running agent with Weave tracing");
 
         var result = agent.run("Tell me a joke about programming");
-        System.out.println("Result: " + result + "
-See traces on https://wandb.ai/" + entity + "/" + projectName + "/weave/traces");
+        System.out.println("Result: " + result + "\nSee traces on https://wandb.ai/" + entity + "/" + projectName + "/weave/traces");
     }
     ```
     <!--- KNIT exampleWeaveExporterJava01.java -->

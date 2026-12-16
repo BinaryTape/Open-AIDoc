@@ -100,13 +100,11 @@ Koogの**ストリーミングAPI**を使用すると、**LLMの出力を逐次�
                 is StreamFrame.TextDelta -> print(frame.text)
                 is StreamFrame.ReasoningDelta -> print("[Reasoning] text=${frame.text} summary=${frame.summary}")
                 is StreamFrame.ToolCallComplete -> {
-                    println("
-🔧 Tool call: ${frame.name} args=${frame.content}")
+                    println("\n🔧 Tool call: ${frame.name} args=${frame.content}")
                     // オプションで遅延パースが可能：
                     // val json = frame.contentJson
                 }
-                is StreamFrame.End -> println("
-[END] reason=${frame.finishReason}")
+                is StreamFrame.End -> println("\n[END] reason=${frame.finishReason}")
                 else -> {} // 他のフレームタイプ（TextComplete, ToolCallDeltaなど）を処理
             }
         }
@@ -157,12 +155,10 @@ Koogの**ストリーミングAPI**を使用すると、**LLMの出力を逐次�
                     System.out.print("[Reasoning] text=" + reasoning.getText()
                         + " summary=" + reasoning.getSummary());
                 } else if (frame instanceof StreamFrame.ToolCallComplete toolCall) {
-                    System.out.println("
-Tool call: " + toolCall.getName()
+                    System.out.println("\nTool call: " + toolCall.getName()
                         + " args=" + toolCall.getContent());
                 } else if (frame instanceof StreamFrame.End end) {
-                    System.out.println("
-[END] reason=" + end.getFinishReason());
+                    System.out.println("\n[END] reason=" + end.getFinishReason());
                 }
                 // 他のフレームタイプ（TextComplete, ToolCallDeltaなど）を処理
             }
@@ -318,13 +314,11 @@ Tool call: " + toolCall.getName()
                 }
                 is StreamFrame.ReasoningComplete -> {
                     // 完全な推論にアクセス
-                    println("
-Complete reasoning: ${frame.content.joinToString("")}")
+                    println("\nComplete reasoning: ${frame.content.joinToString("")}")
                     println("Summary: ${frame.summary?.joinToString("") ?: "N/A"}")
                 }
                 is StreamFrame.TextDelta -> print(frame.text)
-                is StreamFrame.End -> println("
-[END]")
+                is StreamFrame.End -> println("\n[END]")
                 else -> {}
             }
         }
@@ -385,8 +379,7 @@ Complete reasoning: ${frame.content.joinToString("")}")
                     }
                 } else if (frame instanceof StreamFrame.ReasoningComplete complete) {
                     // 完全な推論にアクセス
-                    System.out.println("
-Complete reasoning: "
+                    System.out.println("\nComplete reasoning: "
                         + String.join("", complete.getContent()));
                     System.out.println("Summary: "
                         + (complete.getSummary() != null
@@ -394,8 +387,7 @@ Complete reasoning: "
                 } else if (frame instanceof StreamFrame.TextDelta delta) {
                     System.out.print(delta.getText());
                 } else if (frame instanceof StreamFrame.End) {
-                    System.out.println("
-[END]");
+                    System.out.println("\n[END]");
                 }
             }
 
@@ -438,9 +430,7 @@ Complete reasoning: "
 
         // または、Endの後にすべてのテキストを1つのStringにまとめる：
         val fullText = frames.collectText()
-        println("
----
-$fullText")
+        println("\n---\n$fullText")
     }
     ```
     <!--- KNIT example-streaming-api-03.kt -->
@@ -491,9 +481,7 @@ $fullText")
             @Override
             public void onComplete() {
                 // fullTextにすべてのテキストが含まれる（collectTextに相当）
-                System.out.println("
----
-" + fullText);
+                System.out.println("\n---\n" + fullText);
             }
         });
 
@@ -523,8 +511,7 @@ $fullText")
     ```kotlin
     handleEvents {
         onToolCallStarting { context ->
-            println("
-🔧 Using ${context.toolName} with ${context.toolArgs}... ")
+            println("\n🔧 Using ${context.toolName} with ${context.toolArgs}... ")
         }
 
         onLLMStreamingFrameReceived { context ->
@@ -568,8 +555,7 @@ $fullText")
     ```java
     .install(EventHandler.Feature, config -> {
         config.onToolCallStarting(ctx -> {
-            System.out.println("
-Using " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
+            System.out.println("\nUsing " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
         });
 
         config.onLLMStreamingFrameReceived(ctx -> {
@@ -899,8 +885,7 @@ Using " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
         companion object { const val NAME = "book" }
     
         override suspend fun execute(args: Book): String {
-            println("${args.title} by ${args.author}:
- ${args.description}")
+            println("${args.title} by ${args.author}:\n ${args.description}")
             return "Done"
         }
     }
@@ -923,8 +908,7 @@ Using " + ctx.getToolName() + " with " + ctx.getToolArgs() + "... ");
             @LLMDescription("Author of the book") String author,
             @LLMDescription("Description of the book") String description
         ) {
-            System.out.println(title + " by " + author + ":
- " + description);
+            System.out.println(title + " by " + author + ":\n " + description);
             return "Done";
         }
     }

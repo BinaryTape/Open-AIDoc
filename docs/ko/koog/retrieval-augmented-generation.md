@@ -160,15 +160,12 @@ Koog는 검색 증강 생성 (Retrieval-augmented generation, RAG)을 위한 빌
             return "다음에 대한 관련 문서를 찾을 수 없습니다: $query"
         }
 
-        val response = StringBuilder("${results.size}개의 관련 문서를 찾았습니다:
-\n")
+        val response = StringBuilder("${results.size}개의 관련 문서를 찾았습니다:\n\n")
         results.forEachIndexed { index, result ->
             val content = Files.readString(result.document)
             response.append("문서 ${index + 1}: ${result.document.fileName}")
-            response.append(" (점수: ${"%.2f".format(result.score.value)})
-")
-            response.append("내용: $content
-\n")
+            response.append(" (점수: ${"%.2f".format(result.score.value)})\n")
+            response.append("내용: $content\n\n")
         }
         return response.toString()
     }

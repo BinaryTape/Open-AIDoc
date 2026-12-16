@@ -38,8 +38,7 @@ Kotlin에서는 `functionalStrategy {...}` DSL 메서드를 사용하는 것이 
     ```kotlin
     val strategy = functionalStrategy<String, String> { input ->
         val response = requestLLM(input)
-        response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
     }
 
     val mathAgent = AIAgent(
@@ -101,8 +100,7 @@ The answer to 12 × 9 is 108.
     -->
     ```kotlin
     fun Message.Assistant.text(): String =
-        parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
 
     val strategy = functionalStrategy<String, String> { input ->
         // 첫 번째 LLM 호출은 사용자 입력을 기반으로 초기 초안을 생성합니다.
@@ -219,8 +217,7 @@ Koog에서는 이러한 기능을 [도구(tools)](../tools/index.md)로 노출�
         }
 
         // 남은 도구 호출이 없으면, 응답에서 어시스턴트 메시지 내용을 추출하여 반환합니다.
-        response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
     }
 
     val mathAgentWithTools = AIAgent(

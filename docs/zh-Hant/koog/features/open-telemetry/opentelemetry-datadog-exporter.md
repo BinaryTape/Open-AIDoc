@@ -65,8 +65,7 @@ export DD_SITE="datadoghq.eu"
         println("Running agent with Datadog tracing")
 
         val result = agent.run("Tell me a joke about programming")
-        println("Result: $result
-See traces in Datadog LLM Observability")
+        println("Result: $result\nSee traces in Datadog LLM Observability")
     }
     ```
     <!--- KNIT example-datadog-exporter-01.kt -->
@@ -101,8 +100,7 @@ See traces in Datadog LLM Observability")
         System.out.println("Running agent with Datadog tracing");
 
         var result = agent.run("Tell me a joke about programming");
-        System.out.println("Result: " + result + "
-See traces in Datadog LLM Observability");
+        System.out.println("Result: " + result + "\nSee traces in Datadog LLM Observability");
     }
     ```
     <!--- KNIT exampleDatadogExporterJava01.java -->

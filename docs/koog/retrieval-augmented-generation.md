@@ -160,15 +160,12 @@ Koog 提供了检索增强生成 (RAG) 的构建块：嵌入文本、存储嵌�
             return "未找到与以下内容相关的文档：$query"
         }
 
-        val response = StringBuilder("找到 ${results.size} 份相关文档：
-\n")
+        val response = StringBuilder("找到 ${results.size} 份相关文档：\n\n")
         results.forEachIndexed { index, result ->
             val content = Files.readString(result.document)
             response.append("文档 ${index + 1}: ${result.document.fileName}")
-            response.append(" (评分: ${"%.2f".format(result.score.value)})
-")
-            response.append("内容: $content
-\n")
+            response.append(" (评分: ${"%.2f".format(result.score.value)})\n")
+            response.append("内容: $content\n\n")
         }
         return response.toString()
     }

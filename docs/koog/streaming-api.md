@@ -100,13 +100,11 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
                 is StreamFrame.TextDelta -> print(frame.text)
                 is StreamFrame.ReasoningDelta -> print("[Reasoning] text=${frame.text} summary=${frame.summary}")
                 is StreamFrame.ToolCallComplete -> {
-                    println("
-🔧 工具调用: ${frame.name} 参数=${frame.content}")
+                    println("\n🔧 工具调用: ${frame.name} 参数=${frame.content}")
                     // 可选：进行延迟解析：
                     // val json = frame.contentJson
                 }
-                is StreamFrame.End -> println("
-[END] 原因=${frame.finishReason}")
+                is StreamFrame.End -> println("\n[END] 原因=${frame.finishReason}")
                 else -> {} // 处理其他类型的帧（TextComplete、ToolCallDelta 等）
             }
         }
@@ -157,12 +155,10 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
                     System.out.print("[Reasoning] text=" + reasoning.getText()
                         + " summary=" + reasoning.getSummary());
                 } else if (frame instanceof StreamFrame.ToolCallComplete toolCall) {
-                    System.out.println("
-工具调用: " + toolCall.getName()
+                    System.out.println("\n工具调用: " + toolCall.getName()
                         + " 参数=" + toolCall.getContent());
                 } else if (frame instanceof StreamFrame.End end) {
-                    System.out.println("
-[END] 原因=" + end.getFinishReason());
+                    System.out.println("\n[END] 原因=" + end.getFinishReason());
                 }
                 // 处理其他类型的帧（TextComplete、ToolCallDelta 等）
             }
@@ -318,13 +314,11 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
                 }
                 is StreamFrame.ReasoningComplete -> {
                     // 访问完整的推理内容
-                    println("
-完整推理过程: ${frame.content.joinToString("")}")
+                    println("\n完整推理过程: ${frame.content.joinToString("")}")
                     println("摘要: ${frame.summary?.joinToString("") ?: "无"}")
                 }
                 is StreamFrame.TextDelta -> print(frame.text)
-                is StreamFrame.End -> println("
-[END]")
+                is StreamFrame.End -> println("\n[END]")
                 else -> {}
             }
         }
@@ -385,8 +379,7 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
                     }
                 } else if (frame instanceof StreamFrame.ReasoningComplete complete) {
                     // 访问完整的推理内容
-                    System.out.println("
-完整推理过程: "
+                    System.out.println("\n完整推理过程: "
                         + String.join("", complete.getContent()));
                     System.out.println("摘要: "
                         + (complete.getSummary() != null
@@ -394,8 +387,7 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
                 } else if (frame instanceof StreamFrame.TextDelta delta) {
                     System.out.print(delta.getText());
                 } else if (frame instanceof StreamFrame.End) {
-                    System.out.println("
-[END]");
+                    System.out.println("\n[END]");
                 }
             }
 
@@ -439,9 +431,7 @@ Koog 的**流式传输 API** 允许您以 Kotlin 中的 `Flow<StreamFrame>` 或 
 
         // 或者在结束后将所有文本收集到一个字符串中：
         val fullText = frames.collectText()
-        println("
----
-$fullText")
+        println("\n---\n$fullText")
     }
     ```
     <!--- KNIT example-streaming-api-03.kt -->
@@ -492,9 +482,7 @@ $fullText")
             @Override
             public void onComplete() {
                 // fullText 现在包含所有文本（等效于 collectText）
-                System.out.println("
----
-" + fullText);
+                System.out.println("\n---\n" + fullText);
             }
         });
 
@@ -524,8 +512,7 @@ $fullText")
     ```kotlin
     handleEvents {
         onToolCallStarting { context ->
-            println("
-🔧 正在使用 ${context.toolName}，参数为 ${context.toolArgs}... ")
+            println("\n🔧 正在使用 ${context.toolName}，参数为 ${context.toolArgs}... ")
         }
 
         onLLMStreamingFrameReceived { context ->
@@ -569,8 +556,7 @@ $fullText")
     ```java
     .install(EventHandler.Feature, config -> {
         config.onToolCallStarting(ctx -> {
-            System.out.println("
-正在使用 " + ctx.getToolName() + "，参数为 " + ctx.getToolArgs() + "... ");
+            System.out.println("\n正在使用 " + ctx.getToolName() + "，参数为 " + ctx.getToolArgs() + "... ");
         });
 
         config.onLLMStreamingFrameReceived(ctx -> {
@@ -900,8 +886,7 @@ $fullText")
         companion object { const val NAME = "book" }
     
         override suspend fun execute(args: Book): String {
-            println("${args.title} 作者 ${args.author}:
- ${args.description}")
+            println("${args.title} 作者 ${args.author}:\n ${args.description}")
             return "完成"
         }
     }
@@ -924,8 +909,7 @@ $fullText")
             @LLMDescription("作者") String author,
             @LLMDescription("描述") String description
         ) {
-            System.out.println(title + " 作者 " + author + ":
- " + description);
+            System.out.println(title + " 作者 " + author + ":\n " + description);
             return "完成";
         }
     }

@@ -86,8 +86,7 @@ GOAP 規劃器涉及三個主要概念：
                 }
                 requestLLM()
             }
-            state.copy(hasOutline = true, outline = response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text })
+            state.copy(hasOutline = true, outline = response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text })
         }
 
         action(
@@ -99,13 +98,11 @@ GOAP 規劃器涉及三個主要概念：
             // 使用 LLM 撰寫草稿
             val response = ctx.llm.writeSession {
                 appendPrompt {
-                    user("根據此大綱撰寫文章：
-${state.outline}")
+                    user("根據此大綱撰寫文章：\n${state.outline}")
                 }
                 requestLLM()
             }
-            state.copy(hasDraft = true, draft = response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text })
+            state.copy(hasDraft = true, draft = response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text })
         }
 
         action(
@@ -117,13 +114,11 @@ ${state.outline}")
             // 使用 LLM 審查草稿
             val response = ctx.llm.writeSession {
                 appendPrompt {
-                    user("審查這篇文章並提出改進建議：
-${state.draft}")
+                    user("審查這篇文章並提出改進建議：\n${state.draft}")
                 }
                 requestLLM()
             }
-            println("審查回饋：${response.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }}")
+            println("審查回饋：${response.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }}")
             state.copy(hasReview = true)
         }
 
@@ -252,8 +247,7 @@ ${state.draft}")
                 .execute((context, state) -> {
                     String response = context.llm().writeSession(session -> {
                         session.appendPrompt(prompt -> {
-                            prompt.user("根據此大綱撰寫文章：
-" + state.outline);
+                            prompt.user("根據此大綱撰寫文章：\n" + state.outline);
                             return null;
                         });
                         return session.requestLLM().getParts().stream()
@@ -273,8 +267,7 @@ ${state.draft}")
                 .execute((context, state) -> {
                     String response = context.llm().writeSession(session -> {
                         session.appendPrompt(prompt -> {
-                            prompt.user("審查這篇文章並提出改進建議：
-" + state.draft);
+                            prompt.user("審查這篇文章並提出改進建議：\n" + state.draft);
                             return null;
                         });
                         return session.requestLLM().getParts().stream()

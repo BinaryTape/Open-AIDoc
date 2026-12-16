@@ -50,8 +50,7 @@ Kotlin 또는 Java에서 캐싱된 프롬프트 실행기를 생성하려면 다
     // 이 과정에서 실제 LLM 요청이 수행됩니다.
     val firstTime = measureTimeMillis {
         val firstResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = firstResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("First response: $text")
     }
     println("First execution took: ${firstTime}ms")
@@ -60,8 +59,7 @@ Kotlin 또는 Java에서 캐싱된 프롬프트 실행기를 생성하려면 다
     // 캐시에서 즉시 결과를 반환합니다.
     val secondTime = measureTimeMillis {
         val secondResponse = cachedExecutor.execute(prompt, OpenAIModels.Chat.GPT4o)
-        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { it.text }
+        val text = secondResponse.parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { it.text }
         println("Second response: $text")
     }
     println("Second execution took: ${secondTime}ms")

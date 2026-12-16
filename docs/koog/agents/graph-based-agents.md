@@ -160,8 +160,7 @@ graph TB
     **/
     -->
     ```kotlin
-    onMessageParts(MessagePart.Text::class) transformed { it.joinToString("
-") { part -> part.text } }
+    onMessageParts(MessagePart.Text::class) transformed { it.joinToString("\n") { part -> part.text } }
     ```
     <!--- KNIT example-graph-agents-02.kt -->
 
@@ -176,8 +175,7 @@ graph TB
     **/
     -->
     ```kotlin
-    onCondition { it is Message.Assistant } transformed { (it as Message.Assistant).parts.filterIsInstance<MessagePart.Text>().joinToString("
-") { part -> part.text } }
+    onCondition { it is Message.Assistant } transformed { (it as Message.Assistant).parts.filterIsInstance<MessagePart.Text>().joinToString("\n") { part -> part.text } }
     ```
     <!--- KNIT example-graph-agents-03.kt -->
 

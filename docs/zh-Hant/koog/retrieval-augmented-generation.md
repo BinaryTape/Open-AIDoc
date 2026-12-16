@@ -160,15 +160,12 @@ Koog 提供檢索增強生成 (RAG) 的建置區塊：嵌入文本、存儲已�
             return "No relevant documents found for: $query"
         }
 
-        val response = StringBuilder("Found ${results.size} relevant documents:
-\n")
+        val response = StringBuilder("Found ${results.size} relevant documents:\n\n")
         results.forEachIndexed { index, result ->
             val content = Files.readString(result.document)
             response.append("Document ${index + 1}: ${result.document.fileName}")
-            response.append(" (score: ${"%.2f".format(result.score.value)})
-")
-            response.append("Content: $content
-\n")
+            response.append(" (score: ${"%.2f".format(result.score.value)})\n")
+            response.append("Content: $content\n\n")
         }
         return response.toString()
     }
