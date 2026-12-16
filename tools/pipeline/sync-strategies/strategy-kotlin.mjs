@@ -14,6 +14,20 @@ import {copyVersionFile as copyVariables} from "../utils/version-file.mjs";
 const REDUNDANT_FILES = ["kotlin-mascot.md", "debugging.md"];
 
 /**
+ * The Kotlin tree links Multiplatform pages by their kotlinlang.org address
+ * (https://kotlinlang.org/docs/multiplatform/x.html), as kotlinlang.org links
+ * them within the site. Point them at this site's KMP docs, or keep the
+ * address for a page it lacks (P3-52).
+ * @param {string} href
+ */
+export function multiplatformHref(href) {
+    const match = /^https:\/\/kotlinlang\.org\/docs\/multiplatform\/([^#?]+)\.html([#?].*)?$/.exec(href);
+    if (!match) return href;
+    const [, page, suffix = ""] = match;
+    return fs.pathExistsSync(`docs/kmp/${page}.md`) ? `/kmp/${page}${suffix}` : href;
+}
+
+/**
  * SyncStrategy of the Kotlin documentation family: Writerside docs whose
  * topics (<root>/topics/**) are flattened into <root>/, with one .tree
  * there; their pages all go to docs/kotlin/.
@@ -87,7 +101,7 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
             // Each repository of the family has one tree in its docs directory (kr.tree, kc.tree, ...)
             const tree = await findTree(repoPath);
             if (tree) {
-                await syncSidebar(tree, repoConfig.sidebarId);
+                await syncSidebar(tree, repoConfig.sidebarId, "", multiplatformHref);
             } else {
                 console.warn(`  ⚠️  Warning: no .tree file found in ${path.join(repoPath, root)}`);
             }

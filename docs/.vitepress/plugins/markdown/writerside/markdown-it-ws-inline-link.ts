@@ -2,6 +2,7 @@ import type MarkdownIt from 'markdown-it'
 import { SITE_LOCALES } from '../../../locales.config'
 import { DOCS_TYPES, DocsTypeConfig } from '../../../docs.config'
 import path from 'path'
+import { officialSiteRoute } from '../../../link-rewrites/official-sites'
 
 export interface RewriteLinkOptions {
   rewriteHref: (env, href: string) => string
@@ -18,6 +19,9 @@ const rewiteOptions: RewriteLinkOptions = {
     // The sync pipeline wrote some links as `//server-plugins` (an empty doc
     // name). A host without a dot is no site: read it as `/<doc>/server-plugins`.
     href = href.replace(/^\/\/(?=[^/.?#]+(?:[?#]|$))/, `/${docType}/`)
+
+    const local = officialSiteRoute(env, href)
+    if (local) return local
 
     const rewriteForDocType = DocsTypeConfig[docType].rewriteHref
     if (rewriteForDocType) {
@@ -93,7 +97,8 @@ export function markdownItRewriteLinks(md: MarkdownIt) {
         token.content = rewriteHtmlAttributes(
           token.content,
           ["src", "href"],
-          (val) => rewiteOptions.rewriteHref(state.env, val)
+          (val) => rewiteOptions.rewriteHref(state.env, val),
+          (val) => officialSiteRoute(state.env, val)
         )
       }
 
@@ -117,9 +122,10 @@ export function markdownItRewriteLinks(md: MarkdownIt) {
         token.content = token.content.replace(
           /<(a|Links)\s+([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*?)>/gi,
           (match, tag, beforeHref, hrefValue, afterHref) => {
-            // External URLs do not need site-local rewriting.
+            // External URLs stay, except a page of an official site we have.
             if (hrefValue.startsWith('http')) {
-              return match
+              const local = officialSiteRoute(state.env, hrefValue)
+              return local ? `<${tag} ${beforeHref}href="${local}"${afterHref}>` : match
             }
 
             // 使用与其他链接相同的逻辑处理href路径
@@ -164,7 +170,7 @@ export function markdownItRewriteLinks(md: MarkdownIt) {
   });
 }
 
-function rewriteHtmlAttributes(content, attrNames, rewriteFn) {
+function rewriteHtmlAttributes(content, attrNames, rewriteFn, rewriteExternal) {
   return content.replace(
     // 匹配任意标签中的指定属性
     new RegExp(
@@ -172,9 +178,10 @@ function rewriteHtmlAttributes(content, attrNames, rewriteFn) {
       "gi"
     ),
     (match, before, value) => {
-      // External URLs do not need site-local rewriting.
+      // External URLs stay, except a page of an official site we have.
       if (/^https?:/i.test(value)) {
-        return match
+        const local = rewriteExternal(value)
+        return local ? match.replace(value, local) : match
       }
       const newValue = rewriteFn(value)
       // 保留原属性名

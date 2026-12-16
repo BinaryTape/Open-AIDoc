@@ -1106,7 +1106,7 @@
           },
           {
             "text": "kotlin.multiplatform-gradle-dsl",
-            "href": "https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html"
+            "href": "/kmp/multiplatform-dsl-reference"
           },
           {
             "text": "kotlin.gradle-binary-compatibility-validation",
