@@ -143,6 +143,34 @@ const CODE_BLOCK_TAG = /<code-block\b([^>]*?)\s+src="([^"]+)"([^>]*?)\s*\/>/g;
  * @param {string} snippetsPath - Directory `src` is relative to
  * @param {string} [label] - Page named in the report
  */
+/**
+ * The snippets directory of a Writerside docs directory: `<snippets src="…"/>`
+ * (kotlin-web-site, KMP) or `<snippets dir="…"/>` (lincheck) of its
+ * writerside.cfg, relative to it. Null when it names none.
+ * @param {string} docsPath - The directory holding writerside.cfg
+ */
+export function snippetsDirOf(docsPath) {
+    const cfg = path.join(docsPath, "writerside.cfg");
+    if (!fs.existsSync(cfg)) return null;
+    const src = /<snippets\s+(?:src|dir)="([^"]+)"/.exec(fs.readFileSync(cfg, "utf-8"));
+    return src ? path.join(docsPath, src[1]) : null;
+}
+
+/**
+ * Fill the ```…``` {src="x"} blocks of every Markdown page in a flat
+ * directory from the snippets directory, as Writerside does.
+ * @param {string} docsPath - A flat directory of pages
+ * @param {string} snippetsPath - Directory `src` is relative to
+ */
+export async function expandCodeSnippetsInDir(docsPath, snippetsPath) {
+    for (const doc of fs.readdirSync(docsPath).filter((doc) => doc.endsWith(".md"))) {
+        const docPath = path.join(docsPath, doc);
+        const content = fs.readFileSync(docPath, "utf-8");
+        const expanded = await expandCodeSnippets(content, snippetsPath, doc);
+        if (expanded !== content) fs.writeFileSync(docPath, expanded, "utf-8");
+    }
+}
+
 export async function expandCodeBlockTags(content, snippetsPath, label = "") {
     const ranges = codeBlockRanges(content);
     let out = "";

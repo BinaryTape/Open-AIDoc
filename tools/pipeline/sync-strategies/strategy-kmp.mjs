@@ -4,7 +4,7 @@ import path from "path";
 import fs from "fs-extra";
 import {processTopicFileAsync} from "../processors/TopicProcessor.mjs";
 import {syncSidebar} from "../processors/SidebarProcessor.mjs";
-import {processMarkdownFile} from "../processors/MarkdownProcessor.mjs";
+import {expandCodeSnippetsInDir, processMarkdownFile, snippetsDirOf} from "../processors/MarkdownProcessor.mjs";
 import {expandIncludesForTask} from "../utils/writerside-include.mjs";
 import {movedPagesFromTree, pagesOfTree} from "../utils/moved-pages.mjs";
 import {syncLabels} from "../utils/writerside-labels.mjs";
@@ -82,6 +82,14 @@ export const kmpStrategy = {
 
         console.log(`  Running KMP postDetect: Expand includes - ${repoPath}`);
         expandIncludesForTask(task, docsPath, "topics");
+
+        // Writerside fills ```…``` {src="x"} blocks from the snippets
+        // directory named in writerside.cfg, which is at the root of the clone
+        const snippetsPath = snippetsDirOf(repoPath);
+        if (snippetsPath) {
+            console.log(`  Running KMP postDetect: Expand code snippets from ${snippetsPath}`);
+            await expandCodeSnippetsInDir(docsPath, snippetsPath);
+        }
 
         console.log(` Running KMP postDetect: Process markdown files - ${repoPath}`);
         const docs = await fs.readdir(docsPath);

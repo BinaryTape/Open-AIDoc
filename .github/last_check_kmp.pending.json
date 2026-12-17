@@ -113,6 +113,15 @@
     ],
     "reason": "manual: the Korean particle 의 in place of の (P3-63)"
   },
+  "topics/multiplatform-integrate-in-existing-app.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: a code block left empty, {src} snippets now filled (P3-56)"
+  },
   "topics/multiplatform-ios-integration-overview.md": {
     "langs": [
       "zh-Hant"
@@ -121,9 +130,12 @@
   },
   "topics/multiplatform-ktor-sqldelight.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: code changed in translation (P3-59)"
+    "reason": "manual: code changed in translation (P3-59); manual: a code block left empty, {src} snippets now filled (P3-56)"
   },
   "topics/multiplatform-project-recommended-structure.md": {
     "langs": [

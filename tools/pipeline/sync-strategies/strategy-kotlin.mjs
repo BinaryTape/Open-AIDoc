@@ -7,7 +7,7 @@ import {syncSidebar} from "../processors/SidebarProcessor.mjs";
 import {expandIncludesForTask} from "../utils/writerside-include.mjs";
 import {movedPagesFromTree, pagesOfTree} from "../utils/moved-pages.mjs";
 import {syncLabels} from "../utils/writerside-labels.mjs";
-import {expandCodeSnippets} from "../processors/MarkdownProcessor.mjs";
+import {expandCodeSnippetsInDir, snippetsDirOf} from "../processors/MarkdownProcessor.mjs";
 import {copyVersionFile as copyVariables} from "../utils/version-file.mjs";
 
 // Upstream pages the site leaves out
@@ -138,12 +138,7 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
             const snippetsPath = snippetsDirOf(docsPath);
             if (snippetsPath) {
                 console.log(`  Running Kotlin postDetect: Expand code snippets from ${snippetsPath}`);
-                for (const doc of (await fs.readdir(docsPath)).filter(doc => doc.endsWith(".md"))) {
-                    const docPath = path.join(docsPath, doc);
-                    const content = await fs.readFile(docPath, "utf-8");
-                    const expanded = await expandCodeSnippets(content, snippetsPath, doc);
-                    if (expanded !== content) await fs.writeFile(docPath, expanded, "utf-8");
-                }
+                await expandCodeSnippetsInDir(docsPath, snippetsPath);
             }
 
             console.log(` Running Kotlin postDetect: Convert topic files - ${repoPath}`);
@@ -186,18 +181,7 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
     };
 }
 
-/**
- * The snippets directory of a Writerside docs directory: `<snippets src="…"/>`
- * (kotlin-web-site) or `<snippets dir="…"/>` (lincheck) of its writerside.cfg,
- * relative to it. Null when it names none.
- * @param {string} docsPath
- */
-export function snippetsDirOf(docsPath) {
-    const cfg = path.join(docsPath, "writerside.cfg");
-    if (!fs.pathExistsSync(cfg)) return null;
-    const src = /<snippets\s+(?:src|dir)="([^"]+)"/.exec(fs.readFileSync(cfg, "utf-8"));
-    return src ? path.join(docsPath, src[1]) : null;
-}
+export {snippetsDirOf};
 
 /** kotlin-web-site, kotlinx.coroutines, dokka, lincheck, api-guidelines: docs in docs/ */
 export const kotlinStrategy = kotlinFamilyStrategy("docs", (repoConfig) =>
