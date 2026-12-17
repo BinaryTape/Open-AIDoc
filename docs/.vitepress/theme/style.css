@@ -857,3 +857,25 @@ html.dark .vp-doc img[src$="#only-light"] {
   font-weight: 600;
   line-height: 28px;
 }
+
+/* Markdown definition lists, "term" then ": definition" (P2-96): the term on its own
+   line, the definition indented under it, as Writerside and MkDocs show them. */
+.vp-doc dl {
+  margin: 16px 0;
+}
+.vp-doc dt {
+  margin-top: 16px;
+  font-weight: 600;
+}
+.vp-doc dt:first-child {
+  margin-top: 0;
+}
+.vp-doc dd {
+  margin: 4px 0 0 24px;
+}
+.vp-doc dd > :first-child {
+  margin-top: 0;
+}
+.vp-doc dd > :last-child {
+  margin-bottom: 0;
+}
