@@ -19,15 +19,17 @@ describe('Writerside titled headings', () => {
       '## 通用选项 {id="common-options"}\n\n### -Xallow-kotlin-package {id="xallow"}\n<primary-label ref="experimental-general"/>\n\nText.'
     )
     expect(errors).toEqual([])
-    expect(html).toContain('<TopicTitle id="xallow" level="3" title="-Xallow-kotlin-package" labelRef="experimental-general"/>')
+    // The title in the slot, rendered as any heading's, with its # link (P2-92)
+    expect(html).toContain('<TopicTitle id="xallow" level="3" title="-Xallow-kotlin-package" labelRef="experimental-general">-Xallow-kotlin-package <a class="header-anchor" href="#xallow" aria-label="Permalink to “-Xallow-kotlin-package”">&#8203;</a></TopicTitle>')
   })
 
   it('escapes heading text so quotes cannot break the page', async () => {
     const { html, errors } = await renderAsVueTemplate(
-      '### Use "quoted" <names> & \'more\'\n<primary-label ref="experimental-general"/>\n\nText.'
+      // The title is in the page as any heading's (P2-92), where a raw tag is an element as well
+      '### Use "quoted" & \'more\'\n<primary-label ref="experimental-general"/>\n\nText.'
     )
     expect(errors).toEqual([])
-    expect(html).toContain(`title="Use &quot;quoted&quot; &lt;names&gt; &amp; 'more'"`)
+    expect(html).toContain(`title="Use &quot;quoted&quot; &amp; 'more'"`)
   })
 
   it('renders the repaired compiler option heading', async () => {
@@ -44,7 +46,8 @@ describe('Writerside titled headings', () => {
     for (const block of ['{id=new-stable-features}', "{id='new-stable-features'}", '{id="new-stable-features"}']) {
       const { html, errors } = await renderAsVueTemplate(`## 新功能 ${block}\n\n<primary-label ref="stable"/>\n\nText.`)
       expect(errors, block).toEqual([])
-      expect(html, block).toContain('<TopicTitle id="new-stable-features" level="2" title="新功能" labelRef="stable"/>')
+      expect(html, block).toContain('<TopicTitle id="new-stable-features" level="2" title="新功能" labelRef="stable">新功能 <a class="header-anchor" href="#new-stable-features"')
+      expect(html, block).not.toContain('{id')
     }
   })
 })

@@ -97,7 +97,7 @@ describe('secondary labels on a page', () => {
 
   it('keeps a primary label heading as it is, the row under it', async () => {
     const html = await render('## 新功能 {id=new-experimental-features}\n\n### Lombok 现已进入 Alpha 阶段 {id="lombok"}\n\n<primary-label ref="alpha"/>\n<secondary-label ref="compiler"/>\n\n正文。\n')
-    expect(html).toContain('<TopicTitle id="lombok" level="3" title="Lombok 现已进入 Alpha 阶段" labelRef="alpha"/><div class="ws-labels"><span class="ws-label ws-label--black">Compiler</span></div>')
+    expect(html).toContain('<TopicTitle id="lombok" level="3" title="Lombok 现已进入 Alpha 阶段" labelRef="alpha">Lombok 现已进入 Alpha 阶段 <a class="header-anchor" href="#lombok" aria-label="Permalink to “Lombok 现已进入 Alpha 阶段”">&#8203;</a></TopicTitle><div class="ws-labels"><span class="ws-label ws-label--black">Compiler</span></div>')
   })
 
   it('renders the labels of a topic under its title, with their description', async () => {
