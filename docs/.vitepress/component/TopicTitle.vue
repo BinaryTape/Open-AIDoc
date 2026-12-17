@@ -34,6 +34,8 @@ const shortText = computed(() => label.value?.shortName && label.value.shortName
 const colorClass = computed(() => labelColorClass(label.value))
 // The heading carries the label too (data-ws-label*), for the outline: theme/OutlineItem.vue only sees the heading
 
+// The default slot holds a labelled heading's rendered title and # link
+// (markdown-it-ws-topicTitle.ts, P2-92); the page's title passes only `title`.
 const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}` : '')
 </script>
 
@@ -50,7 +52,7 @@ const levelClass = computed(() => props.level ? `ws-topic-title--h${props.level}
         :data-ws-label-short="labelRef ? shortText : undefined"
         :data-ws-label-class="labelRef ? colorClass : undefined"
         :data-ws-label-description="label?.description"
-    >{{ props.title }}</component>
+    ><slot>{{ props.title }}</slot></component>
     <!-- Under the page's title (no level, or 1 where a label made the H1 a TopicTitle):
          "Edit page · Last modified" (P2-2); inside the root,
          which a second root would turn into a fragment on every labelled heading -->

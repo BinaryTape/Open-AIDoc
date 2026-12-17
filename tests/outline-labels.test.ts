@@ -7,8 +7,9 @@ vi.mock('vitepress', () => ({ useData: () => ({ page: ref({ relativePath: 'kotli
 const { default: TopicTitle } = await import('../docs/.vitepress/component/TopicTitle.vue')
 const { default: OutlineItem } = await import('../docs/.vitepress/theme/OutlineItem.vue')
 
-const render = (component: any, props: Record<string, unknown>) =>
-  renderToString(createSSRApp({ render: () => h(component, props) }))
+// Without the fragment markers of a slot: TopicTitle shows `title` as its slot's fallback
+const render = async (component: any, props: Record<string, unknown>) =>
+  (await renderToString(createSSRApp({ render: () => h(component, props) }))).replace(/<!--\[-->|<!--\]-->/g, '')
 
 /** A heading element as the outline reads it in the browser: its data-* attributes. */
 const element = (html: string) => {

@@ -28,10 +28,13 @@ export default function markdownItMkCodeTabs(md: any) {
     // Group names only have to be unique within one page, and a per-document
     // counter keeps them stable across builds.
     const groupName = groupNamer()
-    state.src = transformLines(state.src.split('\n'), groupName).join('\n')
+    // A tab's title is inline Markdown, as in Material ("Stable Modules (`1.4.0`)", P2-92);
+    // its own copy of env, so rendering a title leaves nothing behind for the page.
+    const renderTitle = (title: string) => md.renderInline(title, { ...state.env })
+    state.src = transformLines(state.src.split('\n'), groupName, renderTitle).join('\n')
   }
 
-  function transformLines(lines: string[], groupName: () => string): string[] {
+  function transformLines(lines: string[], groupName: () => string, renderTitle: (title: string) => string): string[] {
     const output: string[] = []
     let index = 0
     let fence: string | null = null
@@ -67,9 +70,12 @@ export default function markdownItMkCodeTabs(md: any) {
       })
       output.push(`${group.indent}<div class="ws-tablist">`)
       group.tabs.forEach((tab, tabIndex) => {
-        const title = escapeAttribute(tab.title)
+        // One line: the label has to stay inside this HTML block
+        const title = renderTitle(tab.title).replace(/\n/g, ' ')
+        // The text alone, still escaped, for the attribute
+        const plain = title.replace(/<[^>]*>/g, '')
         output.push(
-          `${group.indent}<label class="ws-tab" data-title="${title}" for="${name}-${tabIndex}">${title}</label>`
+          `${group.indent}<label class="ws-tab" data-title="${plain}" for="${name}-${tabIndex}">${title}</label>`
         )
       })
       output.push(`${group.indent}</div>`)
@@ -84,7 +90,7 @@ export default function markdownItMkCodeTabs(md: any) {
       for (const tab of group.tabs) {
         output.push(`${group.indent}<div class="ws-tabcontent">`)
         output.push('')
-        const transformed = transformLines(tab.content, groupName)
+        const transformed = transformLines(tab.content, groupName, renderTitle)
         output.push(...transformed.map((contentLine) => contentLine ? group.indent + contentLine : ''))
         output.push('')
         output.push(`${group.indent}</div>`)
@@ -200,12 +206,4 @@ function groupNamer(): () => string {
 function tabControl(side: 'prev' | 'next', chevron: 'left' | 'right'): string {
   return `<div class="mk-tabs-control mk-tabs-control--${side}" hidden>` +
     `<button class="mk-tabs-button" type="button" tabindex="-1" aria-hidden="true"><span class="vpi-chevron-${chevron}"></span></button></div>`
-}
-
-function escapeAttribute(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
 }
