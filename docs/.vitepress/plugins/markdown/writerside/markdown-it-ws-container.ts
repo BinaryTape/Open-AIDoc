@@ -2,6 +2,7 @@
 import markdownItContainer from 'markdown-it-container'
 import { isWritersideDoc } from '../../../utils/doctype-utils'
 import { calloutClass, calloutLabel, isCalloutType, type CalloutType } from '../../../utils/ws-callout'
+import { parseCodeBlockAttrs } from '../../../utils/code-block-attrs'
 
 // Writerside callouts. A blockquote followed by a `{style="note|tip|warning"}`
 // line (or ending with a `> {style="…"}` line) becomes a callout of that
@@ -12,7 +13,6 @@ import { calloutClass, calloutLabel, isCalloutType, type CalloutType } from '../
 // CRLF, the production build on Linux LF.
 
 const QUOTE_LINE = /^([ \t]*)>/
-const ATTR_LIST = /^\{((?:[ \t]*[\w-]+="[^"]*")+)[ \t]*\}$/
 const FENCE = /^[ \t]*(`{3,}|~{3,})/
 
 export default function markdownItWsContainer(md: any) {
@@ -148,8 +148,8 @@ function stripQuoteMarker(line: string): string {
   return line.replace(/^[ \t]*>[ \t]?/, '')
 }
 
+// The same parser as code block attribute lines, so both accept every
+// spacing Writerside does: `{ style = "note" }`, `{style ="note"}` (P2-70).
 function parseAttrList(line: string | undefined): Record<string, string> | null {
-  const match = line?.trim().match(ATTR_LIST)
-  if (!match) return null
-  return Object.fromEntries([...match[1].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]))
+  return line === undefined ? null : parseCodeBlockAttrs(line)
 }
