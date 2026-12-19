@@ -51,6 +51,7 @@ import markdownItMKInclude from "../plugins/markdown/mkdocs/markdown-it-mk-Inclu
 
 // ===== Common plugins =====
 import markdownItRemoveScript from "../plugins/markdown/common/markdown-it-remove-script"
+import markdownItMarketplaceButton from "../plugins/markdown/common/markdown-it-marketplace-button"
 import markdownItRemoveContributeUrl from "../plugins/markdown/common/markdown-it-remove-contribute-url"
 import markdownItRemoveComments from "../plugins/markdown/common/markdown-it-remove-comments"
 import markdownItHtmlLinkLevel from "../plugins/markdown/common/markdown-it-html-link-level"
@@ -166,6 +167,7 @@ export function registerMarkdownPlugins(md: any) {
   // Common plugins
   md.use(markdownItRemoveContributeUrl)
   md.use(markdownItRemoveScript)
+  md.use(markdownItMarketplaceButton)
   md.use(markdownItCollapsed)
   md.use(markdownItRemoveComments)
   md.use(markdownItHtmlLinkLevel)
