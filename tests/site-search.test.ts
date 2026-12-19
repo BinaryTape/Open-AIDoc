@@ -22,4 +22,22 @@ describe('the site search', () => {
     expect(search('ja')).toMatchObject({ options: { translations: { button: { buttonText: '検索' } } } })
     expect(search('ko')).toMatchObject({ options: { translations: { button: { buttonText: '검색' } } } })
   })
+
+  // DocSearch 4 reads its labels only from these places; one set anywhere
+  // else is ignored and the box shows the English label ("Clear")
+  it('sets its labels where DocSearch 4 reads them', () => {
+    const locales = generateAllLocales()
+    const modal = (key: string) => (locales[key].themeConfig!.search as any).options.translations.modal
+    const known = ['searchBox', 'newConversation', 'footer', 'errorScreen', 'startScreen', 'noResultsScreen', 'resultsScreen', 'askAiScreen']
+    for (const key of Object.keys(locales)) {
+      for (const k of Object.keys(modal(key))) expect(known, `${key} modal.${k}`).toContain(k)
+      expect(modal(key).searchBox.clearButtonTitle, key).toBeTruthy()
+      expect(modal(key).noResultsScreen.noResultsText, key).toBeTruthy()
+    }
+    expect(modal('root')).toMatchObject({
+      searchBox: { clearButtonTitle: '清除', closeButtonText: '关闭' },
+      noResultsScreen: { noResultsText: '没有找到相关结果' },
+    })
+    expect(modal('ja')).toMatchObject({ searchBox: { clearButtonTitle: 'クリア' } })
+  })
 })
