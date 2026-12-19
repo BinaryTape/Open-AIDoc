@@ -35,7 +35,7 @@ describe('the site search', () => {
       expect(modal(key).noResultsScreen.noResultsText, key).toBeTruthy()
     }
     expect(modal('root')).toMatchObject({
-      searchBox: { clearButtonTitle: '清除', closeButtonText: '关闭' },
+      searchBox: { clearButtonTitle: '清除', closeButtonText: '关闭', searchInputLabel: '搜索' },
       noResultsScreen: { noResultsText: '没有找到相关结果' },
     })
     expect(modal('ja')).toMatchObject({ searchBox: { clearButtonTitle: 'クリア' } })

@@ -91,6 +91,7 @@ export function generateSearchConfig(localeKey: string): DefaultTheme.AlgoliaSea
           closeButtonText: t.close,
           closeButtonAriaLabel: t.close,
           placeholderText: t.placeholder,
+          searchInputLabel: t.button.buttonText,
         },
         noResultsScreen: { noResultsText: t.noResults, suggestedQueryText: t.suggestedQuery },
         errorScreen: t.error,
