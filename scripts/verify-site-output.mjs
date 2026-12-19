@@ -40,6 +40,14 @@ for (const file of htmlFiles) {
   const placeholders = visibleUndefined(html)
   if (placeholders > 0) errors.push(`${relativeFile}: shows "undefined" where content is missing (${placeholders})`)
 
+  // Every code block of Mermaid source is inside a <MermaidDiagram>, which
+  // draws it in the browser (P1-14)
+  const mermaidSources = bodyHtml.split('class="language-mermaid').length - 1
+  const mermaidDiagrams = bodyHtml.split('class="mermaid-diagram"').length - 1
+  if (mermaidSources !== mermaidDiagrams) {
+    errors.push(`${relativeFile}: ${mermaidSources} Mermaid code blocks but ${mermaidDiagrams} diagrams`)
+  }
+
   if (relativeFile !== '404.html') {
     assertIncludes(
       html,
