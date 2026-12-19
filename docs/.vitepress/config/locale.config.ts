@@ -1,7 +1,7 @@
 import type { LocaleConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
 import { generateNav } from './nav.config'
-import { generateSearchConfig } from './search.config'
+import { generateSearchTheme } from './search.config'
 import { THEME_TRANSLATIONS, getEditLinkPattern } from './theme.config'
 import generateSidebar from './sidebar.config'
 import { SiteLocaleConfig } from '../locales.config'
@@ -69,10 +69,7 @@ function generateLocaleThemeConfig(localeKey: string): DefaultTheme.Config {
     langMenuLabel: translations.language,
     skipToContentLabel: translations.skipToContent,
     notFound: translations.notFound,
-    search: {
-      provider: 'algolia',
-      options: generateSearchConfig(localeKey),
-    },
+    search: generateSearchTheme(localeKey),
   }
 }
 
