@@ -40,6 +40,10 @@ for (const file of htmlFiles) {
   const placeholders = visibleUndefined(html)
   if (placeholders > 0) errors.push(`${relativeFile}: shows "undefined" where content is missing (${placeholders})`)
 
+  // VitePress leaves the search box out of every page unless the top-level
+  // themeConfig sets `search` (P2-103)
+  assertIncludes(bodyHtml, 'class="VPNavBarSearchButton"', `${relativeFile}: no search box in the nav bar`)
+
   if (relativeFile !== '404.html') {
     assertIncludes(
       html,

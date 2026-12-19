@@ -90,3 +90,14 @@ export function generateSearchConfig(localeKey: string): DefaultTheme.AlgoliaSea
     }
   }
 }
+
+/**
+ * The `search` entry of a theme config. VitePress puts the search box in the
+ * pages only when the top-level `themeConfig` has one (its build-time
+ * `__ALGOLIA__` switch reads nothing else), so config.mts sets it as well as
+ * every locale; a locale's own entry then picks that language's labels.
+ * Without the top-level one the site had no search from January 2026.
+ */
+export function generateSearchTheme(localeKey: string) {
+  return { provider: 'algolia' as const, options: generateSearchConfig(localeKey) }
+}
