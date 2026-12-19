@@ -81,7 +81,7 @@ export function generateSearchConfig(localeKey: string): DefaultTheme.AlgoliaSea
     ...BASE_ALGOLIA_OPTIONS,
     placeholder: t.placeholder,
     // In DocSearch 4's nesting: labels set anywhere else are ignored, and
-    // the search box shows them in English (P2-103)
+    // the search box shows them in English (P2-102)
     translations: {
       button: t.button,
       modal: {

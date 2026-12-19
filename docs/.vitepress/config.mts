@@ -109,7 +109,7 @@ export default defineConfig({
   // Global theme configuration
   themeConfig: {
     outline: [2, 3],
-    // VitePress builds the search box in only if this is set here (P2-103)
+    // VitePress builds the search box in only if this is set here (P2-102)
     search: generateSearchTheme('zh-Hans'),
     logo: '/img/logo.png',
     socialLinks: [
