@@ -4,23 +4,25 @@
 
 <tldr>
 <var name="example_name" value="client-websockets-serialization"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 与 [ContentNegotiation](client-serialization.md) 插件类似，WebSockets 允许你按特定格式序列化/反序列化文本帧。Ktor 客户端开箱即用支持以下格式：JSON、XML、CBOR 和 ProtoBuf。
 
 ## 添加依赖项 {id="add_dependencies"}
 
-在使用 kotlinx.serialization 转换器之前，你需要按照 [Setup](https://github.com/Kotlin/kotlinx.serialization#setup) 部分中的说明添加 Kotlin 序列化插件。
+在使用 kotlinx.serialization 转换器之前，你需要按照[设置](https://github.com/Kotlin/kotlinx.serialization#setup)部分中所述添加 Kotlin 序列化插件。
 
 ### JSON {id="add_json_dependency"}
 
-要序列化/反序列化 JSON 数据，可以选择以下库之一：kotlinx.serialization、Gson 或 Jackson。
+要序列化/反序列化 JSON 数据，你可以选择以下库之一：kotlinx.serialization、Gson 或 Jackson。
 
 <Tabs group="json-libraries">
 <TabItem title="kotlinx.serialization" group-key="kotlinx">
@@ -29,19 +31,20 @@
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-json"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.json"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -56,19 +59,20 @@
 
 <var name="artifact_name" value="ktor-serialization-gson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.gson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -83,19 +87,20 @@
 
 <var name="artifact_name" value="ktor-serialization-jackson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.jackson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -112,19 +117,20 @@
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-xml"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.xml"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -138,19 +144,20 @@
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-cbor"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.cbor"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -164,19 +171,20 @@
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-protobuf"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.protobuf"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -191,7 +199,7 @@
 <Tabs group="json-libraries">
 <TabItem title="kotlinx.serialization" group-key="kotlinx">
 
-要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 JSON 序列化器，请创建一个带有 `Json` 形参的 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
+要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 JSON 序列化器，请传入 `Json` 实参创建 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
 
 ```kotlin
 import io.ktor.serialization.kotlinx.*
@@ -235,7 +243,7 @@ install(WebSockets) {
 
 ### XML 序列化器 {id="register_xml"}
 
-要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 XML 序列化器，请创建一个带有 `XML` 形参的 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
+要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 XML 序列化器，请传入 `XML` 实参创建 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
 
 ```kotlin
 import nl.adaptivity.xmlutil.serialization.*
@@ -246,7 +254,7 @@ install(WebSockets) {
 ```
 
 ### CBOR 序列化器 {id="register_cbor"}
-要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 CBOR 序列化器，请创建一个带有 `Cbor` 形参的 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
+要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 CBOR 序列化器，请传入 `Cbor` 实参创建 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
 
 ```kotlin
 import io.ktor.serialization.kotlinx.cbor.*
@@ -257,7 +265,7 @@ install(WebSockets) {
 ```
 
 ### ProtoBuf 序列化器 {id="register_protobuf"}
-要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 ProtoBuf 序列化器，请创建一个带有 `ProtoBuf` 形参的 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
+要在 WebSockets [配置](client-websockets.topic#install_plugin)中注册 ProtoBuf 序列化器，请传入 `ProtoBuf` 实参创建 `KotlinxWebsocketSerializationConverter` 实例，并将该实例赋值给 `contentConverter` 属性：
 
 ```kotlin
 import io.ktor.serialization.kotlinx.protobuf.*
@@ -267,10 +275,10 @@ install(WebSockets) {
 }
 ```
 
-## 接收和发送数据 {id="receive_send_data"}
+## 接收与发送数据 {id="receive_send_data"}
 ### 创建数据类 {id="create_data_class"}
 
-要在对象与文本帧之间进行序列化/反序列化，你需要创建一个数据类，例如：
+要将文本帧序列化为对象或从对象反序列化文本帧，你需要创建一个数据类，例如：
 
 ```kotlin
 data class Customer(val id: Int, val firstName: String, val lastName: String)
@@ -283,7 +291,7 @@ data class Customer(val id: Int, val firstName: String, val lastName: String)
 data class Customer(val id: Int, val firstName: String, val lastName: String)
 ```
 
-要详细了解 `kotlinx.serialization`，请参阅 [Kotlin 序列化指南](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serialization-guide.md)。
+要了解有关 `kotlinx.serialization` 的更多信息，请参阅 [Kotlin 序列化指南](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/serialization-guide.md)。
 
 ### 发送数据 {id="send_data"}
 
@@ -297,7 +305,7 @@ client.webSocket(method = HttpMethod.Get, host = "127.0.0.1", port = 8080, path 
 
 ### 接收数据 {id="receive_data"}
 
-要接收并转换文本帧的内容，请调用接受数据类作为参数的 `receiveDeserialized` 函数：
+要接收并转换文本帧的内容，请调用接受数据类作为形参的 `receiveDeserialized` 函数：
 
 ```kotlin
 client.webSocket(method = HttpMethod.Get, host = "127.0.0.1", port = 8080, path = "/customer/1") {

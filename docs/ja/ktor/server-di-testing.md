@@ -7,17 +7,19 @@
 <b>必要な依存関係</b>: <code>io.ktor:ktor-server-di</code>
 </p>
 <var name="example_name" value="server-di"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 [依存性注入（DI）プラグイン](server-dependency-injection.md)は、テストを簡素化するためのツールを提供します。
 
-アプリケーションモジュールを読み込む前に、依存関係をオーバーライドできます。
+アプリケーションモジュールをロードする前に、依存関係をオーバーライドできます。
 
 ```kotlin
 fun test() = testApplication {
@@ -30,7 +32,7 @@ fun test() = testApplication {
 }
 ```
 
-上記の例における `loadServices()` は、アプリケーションのモジュールをブートストラップする関数です。たとえば、ルートやサービスを登録する関数であり、`application.yaml` の `modules` に記述される内容と同等です。
+上記の例において、`loadServices()` はアプリケーションのモジュールをブートストラップする関数です。例えば、ルートやサービスを登録する関数であり、`application.yaml` の `modules` にリストされているものと同等です。
 
 ### テストでの設定の読み込み {id="loading-configuration-in-tests"}
 
@@ -40,7 +42,7 @@ fun test() = testApplication {
 fun test() = testApplication {
   // デフォルトの設定ファイルパスからプロパティを読み込む
   configure()
-  // オーバーライドを適用して複数のファイルを読み込む
+  // オーバーライドを指定して複数のファイルを読み込む
   configure("root-config.yaml", "test-overrides.yaml")
 }
 ```

@@ -5,29 +5,31 @@
 
 <tldr>
 <var name="example_name" value="http3-netty"/>
+
 <p>
-    <b>程式碼範例</b>:
+    <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-了解如何在 Ktor 中使用 Netty 伺服器引擎啟用並配置實驗性 HTTP/3 支援。
+了解如何在 Ktor 中透過 Netty 伺服器引擎啟用並配置實驗性 HTTP/3 支援。
 </link-summary>
 
 [HTTP/3](https://www.rfc-editor.org/rfc/rfc9114.html) 是一種透過 [QUIC](https://www.rfc-editor.org/rfc/rfc9000.html) 而非 TCP 運行的 HTTP 協定。
 
-Ktor 透過 [Netty 伺服器引擎](server-engines.md#) 提供實驗性 HTTP/3 支援。
+Ktor 透過 [Netty 伺服器引擎](server-engines.md#) 提供實驗性的 HTTP/3 支援。
 
-> HTTP/3 支援使用實驗性 Ktor API。若要使用它，請加入 `ExperimentalKtorApi`。
+> HTTP/3 支援使用實驗性 Ktor API。若要使用它，請加入宣告 `ExperimentalKtorApi`。
 > 
 {style="note"}
 
 ## 啟用 HTTP/3 {id="ssl"}
 
-HTTP/3 始終使用 TLS，因此您需要配置至少一個 [SSL 連接器](server-ssl.md)。
+HTTP/3 一律使用 TLS，因此您需要配置至少一個 [SSL 連接器](server-ssl.md)。
 
 若要啟用 HTTP/3，請在 Netty 引擎配置中呼叫 `enableHttp3()` 函式：
 
@@ -60,15 +62,15 @@ fun main(args: Array<String>) {
 }
 ```
 
-對於每個 SSL 連接器，Ktor 都會透過 UDP 將 HTTP/3 端點繫結到相同的主機和連接埠。HTTP/1.1 和 HTTP/2 則繼續在該連接埠上使用 TCP。
+對於每個 SSL 連接器，Ktor 都會透過 UDP 將 HTTP/3 端點繫結至相同的主機與連接埠。HTTP/1.1 與 HTTP/2 則繼續在該連接埠上使用 TCP。
 
-> 如需配置憑證和 SSL 連接器的更多資訊，請參閱 [Ktor Server 中的 SSL 與憑證](server-ssl.md)。
+> 如需更多關於配置憑證與 SSL 連接器的資訊，請參閱 [Ktor Server 中的 SSL 與憑證](server-ssl.md)。
 > 
 {style="tip"}
 
 ## 配置 HTTP/3 {id="enable"}
 
-若要自訂 HTTP/3 與 QUIC 行為，請使用 `enableHttp3()` 配置區塊內的可用選項：
+若要自訂 HTTP/3 與 QUIC 的行為，請使用 `enableHttp3()` 配置區塊內的可用選項：
 
 ```kotlin
 enableHttp3 {
@@ -92,35 +94,35 @@ enableHttp3 {
 
 預設為 `null`。
 
-指定用於 QUIC 位址驗證的 `QuicTokenHandler`。使用 `HmacQuicTokenHandler` 可啟用基於 HMAC 的重試權杖 (retry token)。
+指定用於 QUIC 位址驗證的 `QuicTokenHandler`。使用 `HmacQuicTokenHandler` 來啟用基於 HMAC 的重試權杖。
 </def>
 <def>
 <title><code>quicMaxIdleTimeout</code></title>
 
 預設為 `30.seconds`。
 
-指定 QUIC 連線在關閉前可維持閒置的最長時間。必須大於 `0`。
+指定 QUIC 連線在關閉前可保持閒置的時間長度。必須大於 `0`。
 </def>
 <def>
 <title><code>quicInitialMaxData</code></title>
 
 預設為 `10_000_000`。
 
-指定連線最大資料限制的初始值。必須大於 `0`。
+指定連線的最大資料限制初始值。必須大於 `0`。
 </def>
 <def>
 <title><code>quicInitialMaxStreamDataBidirectionalLocal</code></title>
 
 預設為 `1_000_000`。
 
-指定本機發起的雙向串流的初始流量控制限制。必須大於 `0`。
+指定本機發起的雙向串流初始流量控制限制。必須大於 `0`。
 </def>
 <def>
 <title><code>quicInitialMaxStreamDataBidirectionalRemote</code></title>
 
 預設為 `1_000_000`。
 
-指定遠端發起的雙向串流的初始流量控制限制。必須大於 `0`。
+指定遠端發起的雙向串流初始流量控制限制。必須大於 `0`。
 </def>
 <def>
 <title><code>quicInitialMaxStreamsBidirectional</code></title>
@@ -134,21 +136,21 @@ enableHttp3 {
 
 預設為 `1`。
 
-指定 HTTP/3 端點的 UDP socket 數量。大於 `1` 的值需要平台支援 `SO_REUSEPORT`。
+指定 HTTP/3 端點的 UDP 通訊端（socket）數量。大於 `1` 的數值需要平台支援 `SO_REUSEPORT`。
 </def>
 <def>
 <title><code>udpReceiveBufferSize</code></title>
 
 預設為 `0`。
 
-以位元組為單位指定 UDP 接收緩衝區 (`SO_RCVBUF`) 大小。若設定為 `0`，作業系統將使用其預設值。
+以位元組為單位指定 UDP 接收緩衝區（`SO_RCVBUF`）大小。若設定為 `0`，作業系統將使用其預設值。
 </def>
 <def>
 <title><code>udpSendBufferSize</code></title>
 
 預設為 `0`。
 
-以位元組為單位指定 UDP 傳送緩衝區 (`SO_SNDBUF`) 大小。若設定為 `0`，作業系統將使用其預設值。
+以位元組為單位指定 UDP 傳送緩衝區（`SO_SNDBUF`）大小。若設定為 `0`，作業系統將使用其預設值。
 </def>
 </deflist>
 
@@ -156,7 +158,7 @@ enableHttp3 {
 
 ## 配置 QUIC 伺服器編解碼器 {id="quic-server-codec"}
 
-如需進階 Netty 配置，請使用 `configureQuicServerCodec` 選項來自訂底層的 `QuicServerCodecBuilder`：
+對於進階 Netty 配置，請使用 `configureQuicServerCodec` 選項自訂底層的 `QuicServerCodecBuilder`：
 
 ```kotlin
 enableHttp3 {

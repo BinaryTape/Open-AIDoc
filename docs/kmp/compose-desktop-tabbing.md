@@ -1,15 +1,22 @@
-[//]: # (title: Tab 键导航与键盘焦点)
-<web-summary>了解如何在 Compose Multiplatform 桌面端中使用 Tab 键在组件之间进行导航。</web-summary>
+[//]: # (title: Tab 导航与键盘焦点)
+<web-summary>了解如何在 Compose Multiplatform 桌面端使用 Tab 键在组件之间导航。</web-summary>
 
-在 Compose Multiplatform 桌面端中，您可以使用 <shortcut>Tab</shortcut> 快捷键导航到下一个组件，使用 <shortcut>Shift+Tab</shortcut> 导航到上一个组件。
+在 Compose Multiplatform 桌面端中，你可以使用 <shortcut>Tab</shortcut> 键盘快捷键导航到下一个组件，使用 <shortcut>Shift+Tab</shortcut> 导航到上一个组件。
 
-## 默认 Tab 键导航 {id="default-tab-navigation"}
+> 本指南中的示例均为可运行的桌面应用程序。若要尝试运行：
+> 1. 使用 [Kotlin Multiplatform IDE 插件](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)或[在线向导](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)创建一个 Compose Multiplatform 项目。
+> 2. 打开桌面端入口点文件。例如 `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`。
+> 3. 将其内容替换为所提供的示例。
+>
+{style="note" id="desktop-snippets-intro"}
 
-默认情况下，Tab 键导航允许用户按照组件出现的顺序在可获得焦点的组件之间移动。此功能默认启用，不需要任何额外代码。
+## 默认 Tab 导航 {id="default-tab-navigation"}
 
-可获得焦点的组件包括在其实现中使用了 `clickable()`、`selectable()`、`toggleable()` 或 `focusable()` 修饰符的任何内容。例如：文本字段、按钮、滑块、导航项、具有非 null 回调的选择控件，以及 `Card()`、`Surface()` 和 `ListItem()` 的 `onClick` 重载。
+默认情况下，Tab 导航允许用户按照可聚焦组件的出现顺序在它们之间切换。此功能默认启用，无需编写任何额外代码。
 
-以下是一个窗口，用户可以使用标准快捷键在五个文本字段之间进行导航：
+可聚焦组件包括在其实现中使用了 `clickable()`、`selectable()`、`toggleable()` 或 `focusable()` 修饰符的任何组件。例如：文本字段、按钮、滑块、导航项、带有非空回调的选择控件，以及 `Card()`、`Surface()` 和 `ListItem()` 的 `onClick` 重载。
+
+以下是一个窗口示例，用户可以使用标准快捷键在五个文本字段之间进行导航：
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -56,13 +63,13 @@ fun main() = application {
 
 <img src="compose-desktop-tab-navigation-default.animated.gif" alt="Default tab order" width="450" preview-src="compose-desktop-tab-navigation-default.png"/>
 
-## 自定义可获得焦点的组件 {id="custom-focusable-components"}
+## 自定义可聚焦组件 {id="custom-focusable-components"}
 
-要将默认不可聚焦的组件包含在 Tab 键顺序中，请应用 `focusable()` 修饰符。
+若要将默认不可聚焦的组件纳入 Tab 顺序中，请应用 `focusable()` 修饰符。
 
-要更改组件获得焦点时的外观，请将 `MutableInteractionSource` 传递给 `focusable()` 修饰符，通过 `collectIsFocusedAsState()` 从中读取焦点状态，并使用该状态更改组件的样式：例如不同的背景、边框或任何其他高亮显示。要使组件对键盘按键做出反应，请使用 `onKeyEvent()` 修饰符处理按键事件。
+若要在组件获得焦点时改变其外观，请将 `MutableInteractionSource` 传递给 `focusable()` 修饰符，通过 `collectIsFocusedAsState()` 从中读取焦点状态，并使用该状态来更改组件的样式：例如使用不同的背景、边框或任何其他高亮显示。若要使组件响应键盘按键，请使用 `onKeyEvent()` 修饰符处理按键事件。
 
-以下示例将 `Box()` 可组合项转换为类似于按钮的组件。该 Box 在获得焦点时会高亮显示，按下 <shortcut>输入</shortcut> 键或 <shortcut>空格</shortcut> 键会触发相关操作：
+以下示例将 `Box()` 可组合项转变为类似按钮的组件。该 Box 在获得焦点时会高亮显示，按下 <shortcut>Enter</shortcut> 或 <shortcut>Space</shortcut> 键将触发相关操作：
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -176,14 +183,14 @@ fun FocusableBox(
 
 <img src="compose-desktop-tab-navigation-custom-focusable.animated.gif" alt="A custom focusable component" width="450" preview-src="compose-desktop-tab-navigation-custom-focusable.png"/>
 
-## 自定义 Tab 键顺序 {id="custom-tab-order"}
+## 自定义 Tab 顺序 {id="custom-tab-order"}
 
-要按非出现顺序移动焦点，请结合使用两个修饰符：
+若要按不同于显示顺序的方式移动焦点，请结合使用两个修饰符：
 
-* `focusRequester()` 将 `FocusRequester` 句柄附加到可聚焦组件。如果该组件[默认不可聚焦](#custom-focusable-components)，请在 `focusRequester()` *之后*应用 `focusable()` 修饰符。
-* `focusProperties()` 设置 Tab 键顺序中的 `next` 和 `previous` 元素：即通过按下 <shortcut>Tab</shortcut> 或 <shortcut>Shift+Tab</shortcut> 获得焦点的带有 `FocusRequester` 句柄的组件。
+* `focusRequester()` 用于将 `FocusRequester` 句柄附加到可聚焦组件上。如果该组件[默认不可聚焦](#custom-focusable-components)，请在 `focusRequester()` _之后_ 应用 `focusable()` 修饰符。
+* `focusProperties()` 用于设置 Tab 顺序中的 `next` 和 `previous` 元素：即按下 <shortcut>Tab</shortcut> 或 <shortcut>Shift+Tab</shortcut> 时获得焦点的、带有 `FocusRequester` 句柄的组件。
 
-以下示例为五个文本字段中的每一个创建了一个 `FocusRequester`，并反转了默认的 Tab 键顺序：
+以下示例为五个文本字段分别创建了一个 `FocusRequester`，并反转了默认的 Tab 顺序：
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -244,9 +251,9 @@ fun main() = application {
 
 ## 通过代码移动焦点 {id="moving-focus-from-code"}
 
-要在没有用户交互的情况下使组件获得焦点，请使用 `focusRequester()` 修饰符将 `FocusRequester` 附加到可聚焦组件，并调用 `FocusRequester.requestFocus()`。如果该组件[默认不可聚焦](#custom-focusable-components)，则应在 `focusRequester()` *之后*应用 `focusable()` 修饰符。
+若要在无需用户交互的情况下使组件获得焦点，请使用 `focusRequester()` 修饰符将 `FocusRequester` 附加到可聚焦组件，并调用 `FocusRequester.requestFocus()`。如果该组件[默认不可聚焦](#custom-focusable-components)，则应在 `focusRequester()` _之后_ 应用 `focusable()` 修饰符。
 
-在以下示例中，一个按钮会将焦点移动到文本字段，然后移回其自身：
+在以下示例中，一个按钮将焦点移动到文本字段，然后再移回自身：
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -319,11 +326,11 @@ fun main() = application {
 
 <img src="compose-desktop-tab-navigation-move-focus-from-code.animated.gif" alt="Moving focus from code" width="450" preview-src="compose-desktop-tab-navigation-move-focus-from-code.png"/>
 
-### 组件出现时使其获得焦点 {id="focusing-a-component-when-it-appears"}
+### 在组件出现时使其获得焦点 {id="focusing-a-component-when-it-appears"}
 
-表单和对话框通常会立即聚焦到第一个输入，以便用户无需使用鼠标即可开始输入。在此用例中，请从 `LaunchedEffect(Unit)` 块请求焦点，该块在组件进入组合（composition）后运行一次。
+表单和对话框通常会立即聚焦其第一个输入框，以便用户无需借助鼠标即可直接开始输入。在这种用例中，请在 `LaunchedEffect(Unit)` 块中请求焦点，该块会在组件进入组合（composition）后运行一次。
 
-在以下示例中，第一个文本字段在窗口打开后立即获得焦点：
+在以下示例中，窗口一打开，第一个文本字段就会立即获得焦点：
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -381,9 +388,9 @@ fun main() = application {
 
 <img src="compose-desktop-tab-navigation-focus-on-appearance.animated.gif" alt="Focus text field on appearance" width="450" preview-src="compose-desktop-tab-navigation-focus-on-appearance.png"/>
 
-## 从多行文本字段中移动焦点 {id="moving-focus-from-multiline-text-fields"}
+## 从多行文本字段移动焦点 {id="moving-focus-from-multiline-text-fields"}
 
-在多行文本字段中，按 <shortcut>Tab</shortcut> 键会插入制表符，而不是将焦点移动到下一个组件：
+在多行文本字段中，按下 <shortcut>Tab</shortcut> 键会插入制表符（Tab 字符），而不是将焦点移至下一个组件：
 
 ```kotlin
 Column {
@@ -398,7 +405,7 @@ Column {
 }
 ```
 
-这是一个已知问题，[CMP-5822](https://youtrack.jetbrains.com/issue/CMP-5822)。它会影响任何接受多行的文本字段，这也是默认行为。作为一种解决方法，可以使用 `onPreviewKeyEvent` 修饰符拦截 <shortcut>Tab</shortcut> 键，并使用来自 `LocalFocusManager` 的 `FocusManager` 移动焦点：
+这是一个已知问题，参见 [CMP-5822](https://youtrack.jetbrains.com/issue/CMP-5822)。该问题会影响所有接受多行的文本字段（这也是默认行为）。作为临时解决办法，可以使用 `onPreviewKeyEvent` 修饰符拦截 <shortcut>Tab</shortcut> 键，并使用来自 `LocalFocusManager` 的 `FocusManager` 移动焦点：
 
 ```kotlin
 import androidx.compose.foundation.layout.Column
@@ -448,7 +455,7 @@ fun Modifier.moveFocusOnTab(): Modifier {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="fun Modifier.moveFocusOnTab() { focusManager.moveFocus("}
 
-## 下一步 {id="what-s-next"}
+## 后续步骤 {id="what-s-next"}
 
 * 详细了解如何处理[键盘事件](compose-desktop-keyboard.md)。
 * 了解[不同平台上的无障碍支持](compose-desktop-accessibility.md)。

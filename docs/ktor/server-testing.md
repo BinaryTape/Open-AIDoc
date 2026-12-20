@@ -4,15 +4,15 @@
 
 <tldr>
 <p>
-<b>必需的依赖项</b>：<code>io.ktor:ktor-server-test-host</code>、<code>org.jetbrains.kotlin:kotlin-test</code>
+<b>所需依赖项</b>：<code>io.ktor:ktor-server-test-host</code>、<code>org.jetbrains.kotlin:kotlin-test</code>
 </p>
 </tldr>
 
 <link-summary>
-了解如何使用专用的测试引擎测试您的服务器应用程序。
+了解如何使用专用的测试引擎来测试你的服务器应用程序。
 </link-summary>
 
-Ktor 提供了测试引擎，无需启动真实的 Web 服务器或绑定到套接字即可直接运行应用程序调用。请求在内部进行处理，与运行完整的服务器相比，这使得测试更快且更可靠。
+Ktor 提供了一个测试引擎，无需启动真实的 Web 服务器或绑定到套接字即可直接运行应用程序调用。请求在内部进行处理，与运行完整的服务器相比，这使得测试速度更快且更加可靠。
 
 ## 添加依赖项 {id="add-dependencies"}
 
@@ -52,17 +52,17 @@ Ktor 提供了测试引擎，无需启动真实的 Web 服务器或绑定到套�
 
 > 对于 [Native 服务器](server-native.md#add-dependencies)测试，请将这些构件添加到 `nativeTest` 源集中。
 
-## 测试概述 {id="overview"}
+## 测试概览 {id="overview"}
 
-您可以使用 [`testApplication {}`](https://api.ktor.io/ktor-server-test-host/io.ktor.server.testing/test-application.html) 函数和所提供的 [HTTP 客户端](client-create-and-configure.md)测试 Ktor 应用程序。典型工作流包含以下步骤：
+你可以使用 [`testApplication {}`](https://api.ktor.io/ktor-server-test-host/io.ktor.server.testing/test-application.html) 函数以及所提供的 [HTTP 客户端](client-create-and-configure.md)来测试 Ktor 应用程序。典型的工作流程包含以下步骤：
 
 1. 使用 `testApplication {}` [定义测试](#junit-test-class)。
-2. [配置并运行应用程序的测试实例](#configure-test-app)。
+2. [配置并运行](#configure-test-app)应用程序的测试实例。
 3. （可选）[配置 HTTP 客户端](#configure-client)。
-4. 使用客户端向测试应用程序[发出 HTTP 请求](#make-request)并接收响应。
-5. 使用 `kotlin.test` 中的断言[验证响应](#assert)，包括状态码、标头和正文内容。
+4. 使用客户端向测试应用程序[发起 HTTP 请求](#make-request)并接收响应。
+5. 使用来自 `kotlin.test` 的断言[验证响应](#assert)，包括状态码、标头和正文内容。
 
-以下示例测试了一个简单的 Ktor 应用程序，该应用程序使用纯文本响应 `GET /` 请求：
+以下示例测试了一个简单的 Ktor 应用程序，该程序以纯文本响应 `GET /` 请求：
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -121,19 +121,19 @@ fun Application.module() {
 
 ## 设置 JUnit 测试类 {id="junit-test-class"}
 
-在为 Ktor 应用程序编写测试之前，请先创建一个测试文件和 JUnit 测试类。
+在为 Ktor 应用程序编写测试之前，请先创建一个测试文件和一个 JUnit 测试类。
 
 <procedure>
 
 1. 在项目中找到或创建 `src/test/kotlin` 目录。
 2. 创建一个新的 Kotlin 文件（例如 `ApplicationTest.kt`）。
-3. 定义包含测试的 Kotlin 类：
+3. 定义一个将包含测试的 Kotlin 类：
     ```kotlin 
     class ApplicationTest {
         // 测试函数放在这里
     }
     ```
-4. 添加带有 `@Test` 注解的测试函数。在测试内部，使用 `testApplication {}` 函数在测试环境中运行应用程序：
+4. 添加一个带有 `@Test` 注解的测试函数。在测试内部，使用 `testApplication {}` 函数在测试环境中运行应用程序：
    ```kotlin 
     class ApplicationTest {
         @Test
@@ -144,77 +144,49 @@ fun Application.module() {
     ```
 </procedure>
 
-`testApplication {}` 函数是 Ktor 中服务器端测试的入口点。它会创建一个隔离的测试环境，在不启动真实 Web 服务器的情况下运行应用程序，并提供预配置的 HTTP 客户端以发出请求并断言响应。
+`testApplication {}` 函数是 Ktor 中服务器测试的入口点。它会创建一个隔离的测试环境，在不启动真实 Web 服务器的情况下运行应用程序，并提供一个预配置的 HTTP 客户端以发起请求并断言响应。
 
-在 `testApplication {}` 代码块中，您可以配置测试应用程序的行为方式，例如加载哪些模块、公开哪些路由、如何设置环境或模拟哪些外部服务。
+在 `testApplication {}` 块内，你可以配置测试应用程序的行为方式，例如要加载哪些模块、公开哪些路由、如何设置环境，或者模拟哪些外部服务。
 
-以下部分介绍了可用的配置选项。
+下一节将介绍可用的配置选项。
 
 ## 配置测试应用程序 {id="configure-test-app"}
 
-配置测试应用程序时，您可以：
+在配置测试应用程序时，你可以：
 
 - [添加应用程序模块](#add-modules)
 - [添加路由](#add-routing)
 - [自定义环境](#environment)
 - [模拟外部服务](#external-services)
 
-> 默认情况下，配置的测试应用程序会在[首次客户端调用](#make-request)时启动。
-> （可选）您可以调用 `startApplication()` 函数手动启动应用程序。
-> 如果您需要测试应用程序的[生命周期事件](server-events.md#predefined-events)，这可能会很有用。
+> 默认情况下，配置的测试应用程序会在[第一次客户端调用](#make-request)时启动。
+> （可选）你也可以调用 `startApplication()` 函数手动启动应用程序。
+> 如果你需要测试应用程序的[生命周期事件](server-events.md#predefined-events)，这可能会非常有用。
 
 ### 添加应用程序模块 {id="add-modules"}
 
-[模块](server-modules.md)必须加载到测试应用程序中，可以通过[显式加载它们](#explicit-module-loading)，也可以通过[配置环境](#configure-env)。
+[模块](server-modules.md)必须通过[显式加载它们](#explicit-module-loading)或[配置环境](#configure-env)加载到测试应用程序中。
 
-#### 显式模块加载 {id="explicit-module-loading"}
+#### 显式加载模块 {id="explicit-module-loading"}
 
-要手动将模块添加到测试应用程序中，请使用 `application {}` 代码块：
+要手动向测试应用程序添加模块，请使用 `application {}` 块：
 
 ```kotlin
-package com.example
-
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.application.Application
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testModule1() = testApplication {
-        application {
-            module1()
-            module2()
-        }
-        val response = client.get("/module1")
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertEquals("Hello from 'module1'!", response.bodyAsText())
+@Test
+fun testModule1() = testApplication {
+    application {
+        module1()
+        module2()
     }
-
-    @Test
-    fun testAccessApplicationInstance() = testApplication {
-        lateinit var configuredApplication: Application
-
-        application {
-            configuredApplication = this
-        }
-
-        startApplication()
-
-        // 访问 application 属性
-        val app: Application = application
-
-        // 断言它是同一个实例
-        assertSame(configuredApplication, app)
-    }
+    val response = client.get("/module1")
+    assertEquals(HttpStatusCode.OK, response.status)
+    assertEquals("Hello from 'module1'!", response.bodyAsText())
 }
 ```
 
 #### 从配置文件加载模块 {id="configure-env"}
 
-要从配置文件加载模块，请使用 `environment {}` 代码块为测试指定配置文件：
+要从配置文件加载模块，请使用 `environment {}` 块为测试指定配置文件：
 
 ```kotlin
 @Test
@@ -227,11 +199,11 @@ fun testHello() = testApplication {
 }
 ```
 
-当您需要在测试期间模拟不同环境或使用自定义配置设置时，此方法非常有用。
+当你需要在测试期间模拟不同环境或使用自定义配置设置时，此方法非常有用。
 
 ### 访问应用程序实例 {id="access-application"}
 
-在 `application {}` 代码块中，您可以访问正在配置的 `Application` 实例：
+在 `application {}` 块内，你可以访问正在配置的 `Application` 实例：
 
 ```kotlin
 testApplication {
@@ -241,56 +213,34 @@ testApplication {
     }
 }
 ```
-此外，`testApplication` 作用域公开了 `application` 属性，该属性返回测试所使用的同一个 `Application` 实例。这允许您直接从测试代码检查应用程序或与其进行交互。
+此外，`testApplication` 作用域还公开了 `application` 属性，该属性返回测试所使用的同一个 `Application` 实例。这允许你直接在测试代码中检查或与应用程序进行交互。
 
 ```kotlin
-package com.example
+@Test
+fun testAccessApplicationInstance() = testApplication {
+    lateinit var configuredApplication: Application
 
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.application.Application
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testModule1() = testApplication {
-        application {
-            module1()
-            module2()
-        }
-        val response = client.get("/module1")
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertEquals("Hello from 'module1'!", response.bodyAsText())
+    application {
+        configuredApplication = this
     }
 
-    @Test
-    fun testAccessApplicationInstance() = testApplication {
-        lateinit var configuredApplication: Application
+    startApplication()
 
-        application {
-            configuredApplication = this
-        }
+    // 访问 application 属性
+    val app: Application = application
 
-        startApplication()
-
-        // 访问 application 属性
-        val app: Application = application
-
-        // 断言它是同一个实例
-        assertSame(configuredApplication, app)
-    }
+    // 断言它们是同一个实例
+    assertSame(configuredApplication, app)
 }
 ```
 
-> 在调用 `startApplication()` 或发出首次客户端请求之前访问 `application` 属性会返回 `Application` 实例，但该实例可能尚未启动。
+> 在调用 `startApplication()` 或发起第一个客户端请求之前访问 `application` 属性会返回 `Application` 实例，但该实例可能尚未启动。
 > 
 {style="note"}
 
 ### 添加路由 {id="add-routing"}
 
-您可以使用 `routing {}` 代码块将路由添加到测试应用程序中。此方法对于无需加载完整模块即可测试路由，或添加测试专用端点非常有用。
+你可以使用 `routing {}` 块向测试应用程序添加路由。这种方法适用于在不加载完整模块的情况下测试路由，或者添加特定于测试的端点。
 
 以下示例添加了用于在测试中初始化用户会话的 `/login-test` 端点：
 
@@ -324,7 +274,7 @@ fun testHello() = testApplication {
 }
 ```
 
-或者，您可以使用 [`MapApplicationConfig`](https://api.ktor.io/ktor-server-core/io.ktor.server.config/-map-application-config/index.html) 以编程方式提供配置属性。当您需要在应用程序启动前访问应用程序配置时，这非常有用。
+或者，你也可以使用 [`MapApplicationConfig`](https://api.ktor.io/ktor-server-core/io.ktor.server.config/-map-application-config/index.html) 以编程方式提供配置属性。当需要在应用程序启动之前访问应用程序配置时，这会非常有用。
 
 ```kotlin
 @Test
@@ -337,7 +287,7 @@ fun testDevEnvironment() = testApplication {
 
 ### 模拟外部服务 {id="external-services"}
 
-您可以使用 `externalServices {}` 函数模拟外部服务。在其代码块内，为您要模拟的每个服务使用 `hosts() {}` 函数。在 `hosts() {}` 代码块中，您可以通过定义路由和安装插件来配置充当模拟服务的 `Application`。
+你可以使用 `externalServices {}` 函数来模拟外部服务。在其块内，为你想要模拟的每个服务使用 `hosts() {}` 函数。在 `hosts() {}` 块中，你可以通过定义路由和安装插件来配置一个充当模拟服务的 `Application`。
 
 以下示例模拟了来自 Google API 的 JSON 响应：
 
@@ -371,7 +321,7 @@ fun testHello() = testApplication {
 `testApplication {}` 函数通过 `client` 属性提供了一个已配置的 HTTP 客户端。
 要自定义客户端并安装其他插件，请使用 `createClient {}` 函数。
 
-例如，您可以安装 [`ContentNegotiation`](client-serialization.md) 插件以在 `POST/PUT` 请求中[发送 JSON 数据](#json-data)：
+例如，你可以安装 [`ContentNegotiation`](client-serialization.md) 插件以便在 `POST/PUT` 请求中[发送 JSON 数据](#json-data)：
 
 ```kotlin
 @Test
@@ -387,9 +337,9 @@ fun testPostCustomer() = testApplication {
 }
 ```
 
-## 发出请求 {id="make-request"}
+## 发起请求 {id="make-request"}
 
-使用配置好的客户端[发出请求](client-requests.md)并[接收响应](client-responses.md)。
+使用配置好的客户端[发起请求](client-requests.md)并[接收响应](client-responses.md)。
 
 以下示例测试了处理 `POST` 请求的 `/customer` 端点：
 
@@ -415,7 +365,7 @@ fun testPostCustomer() = testApplication {
 
 ## 断言结果 {id="assert"}
 
-接收到响应后，您可以使用 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库中的断言验证结果：
+收到响应后，你可以使用来自 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库的断言来验证结果：
 
 ```kotlin
 @Test
@@ -441,7 +391,7 @@ fun testPostCustomer() = testApplication {
 
 ### 发送表单数据 {id="form-data"}
 
-要在测试请求中发送表单数据，请使用 [`header()`](client-requests.md#headers) 和 [`setBody()`](client-requests.md#body) 函数设置 `Content-Type` 标头与请求正文。
+要在测试请求中发送表单数据，请使用 [`header()`](client-requests.md#headers) 和 [`setBody()`](client-requests.md#body) 函数设置 `Content-Type` 标头以及请求正文。
 
 #### 键/值对 {id="x-www-form-urlencoded"}
 
@@ -503,9 +453,9 @@ fun Application.main() {
 
 > 有关完整的代码示例，请参阅 [post-form-parameters](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/post-form-parameters)。
 
-#### Multipart 表单数据 {id="multipart-form-data"}
+#### 多部分表单数据 (Multipart form data) {id="multipart-form-data"}
 
-您可以使用 `multipart/form-data` 内容类型构建 multipart 表单数据并测试文件上传：
+你可以使用 `multipart/form-data` 内容类型来构建多部分表单数据并测试文件上传：
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -612,7 +562,7 @@ fun Application.main() {
 
 要在 `POST/PUT` 请求中序列化和反序列化 JSON 数据，请为新客户端安装 [`ContentNegotiation`](client-serialization.md) 插件。
 
-在请求内部，您可以使用 `contentType()` 函数指定 `Content-Type` 标头，并使用 `setBody()` 函数指定请求正文。
+在请求内部，你可以使用 `contentType()` 函数指定 `Content-Type` 标头，并使用 `setBody()` 函数指定请求正文。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -690,7 +640,7 @@ data class Customer(val id: Int, val firstName: String, val lastName: String)
 
 要在请求之间保留 Cookie，请为新客户端安装 [`HttpCookies`](client-cookies.md) 插件。
 
-在以下示例中，由于保留了 Cookie，每次请求后重新加载计数都会递增：
+在以下示例中，由于保留了 Cookie，每次请求后重新加载计数都会增加：
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -781,36 +731,25 @@ fun Application.main() {
 要测试 [HTTPS 端点](server-ssl.md)，请使用 [`URLBuilder.protocol`](client-requests.md#url) 属性设置请求协议：
 
 ```kotlin
-package com.example
-
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testRoot() = testApplication {
-        application {
-            module()
-        }
-        val response = client.get("/") {
-            url {
-                protocol = URLProtocol.HTTPS
-            }
-        }
-        assertEquals("Hello, world!", response.bodyAsText())
+@Test
+fun testRoot() = testApplication {
+    application {
+        module()
     }
+    val response = client.get("/") {
+        url {
+            protocol = URLProtocol.HTTPS
+        }
+    }
+    assertEquals("Hello, world!", response.bodyAsText())
 }
-
 ```
 
 > 有关完整的示例，请参阅 [ssl-engine-main](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/ssl-engine-main)。
 
 ## 测试 WebSocket {id="testing-ws"}
 
-您可以使用 [`WebSockets`](client-websockets.topic) 客户端插件测试 [WebSocket 对话](server-websockets.md)：
+你可以使用 [`WebSockets`](client-websockets.topic) 客户端插件来测试 [WebSocket 对话](server-websockets.md)：
 
 ```kotlin
 package com.example
@@ -846,9 +785,9 @@ class ModuleTest {
 
 ## 使用 HttpClient 进行端到端测试 {id="end-to-end"}
 
-您可以使用 [Ktor HTTP 客户端](client-create-and-configure.md)对服务器应用程序进行完整的端到端测试。
+你可以使用 [Ktor HTTP 客户端](client-create-and-configure.md)对服务器应用程序进行完整的端到端测试。
 
-在下面的示例中，HTTP 客户端向 `TestServer` 发出测试请求：
+在下面的示例中，HTTP 客户端向 `TestServer` 发起测试请求：
 
 ```kotlin
 import e2e.TestServer
@@ -869,4 +808,4 @@ class EmbeddedServerTest: TestServer() {
 }
 ```
 
-> 有关完整的端到端测试示例，请参阅 [embedded-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server) 以及 [e2e](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/e2e)。
+> 有关完整的端到端测试示例，请参阅 [embedded-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server) 和 [e2e](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/e2e)。

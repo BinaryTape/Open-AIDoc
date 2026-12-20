@@ -1,19 +1,19 @@
 <!--- TEST_NAME ExceptionsGuideTest -->
 <contribute-url>https://github.com/Kotlin/kotlinx.coroutines/edit/master/docs/topics/</contribute-url>
 
-[//]: # (title: 協程例外處理)
+[//]: # (title: 協同程式例外處理)
 
-本節涵蓋例外處理以及因例外而起的取消。
-我們已經知道，已取消的協程會在懸掛點 (suspension points) 拋出 [CancellationException]，且該例外會被協程機制忽略。這裡我們來看看如果在取消期間拋出例外，或是同一個協程的多個子協程拋出例外會發生什麼事。
+本節涵蓋例外處理以及因例外引起的取消。
+我們已經知道，被取消的協同程式會在暫停點拋出 [CancellationException]，且協同程式的內部機制會忽略它。在此我們將探討如果在取消過程中拋出例外，或者同一個協同程式的多個子協同程式拋出例外時會發生什麼情況。
 
-## 例外傳播 (Exception propagation) {id="exception-propagation"}
+## 例外傳播 {id="exception-propagation"}
 
-協程產生器 (Coroutine builders) 分為兩類：自動傳播例外 ([launch]) 或向使用者公開例外 ([async] 與 [produce])。
-當這些產生器用於建立一個 *根 (root)* 協程（即不是另一個協程的 *子* 協程）時，前者將例外視為 **未捕獲 (uncaught)** 例外，類似於 Java 的 `Thread.uncaughtExceptionHandler`；而後者則依賴使用者來取用最終的例外，例如透過 [await][Deferred.await] 或 [receive][ReceiveChannel.receive]（[produce] 與 [receive][ReceiveChannel.receive] 在 [通道 (Channels)](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/channels.md) 章節中介紹）。
+協同程式建構器分為兩種形式：自動傳播例外（[launch]）或將例外暴露給使用者（[async] 與 [produce]）。
+當使用這些建構器建立「根（_root_）」協同程式（即不是另一個協同程式的「子（_child_）」協同程式）時，前者建構器會將例外視為**未捕獲（uncaught）**例外，類似於 Java 的 `Thread.uncaughtExceptionHandler`；而後者則仰賴使用者來取用最終的例外，例如透過 [await][Deferred.await] 或 [receive][ReceiveChannel.receive]（[produce] 與 [receive][ReceiveChannel.receive] 於 [Channels](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/channels.md) 一節中介紹）。
 
-這可以透過一個使用 [GlobalScope] 建立根協程的簡單範例來示範：
+這可以透過一個使用 [GlobalScope] 建立根協同程式的簡單範例來示範：
 
-> [GlobalScope] 是一個微妙的 API，可能會以非預期的方式產生負面影響。為整個應用程式建立根協程是 `GlobalScope` 少數合法的用法之一，因此你必須使用 `@OptIn(DelicateCoroutinesApi::class)` 明確選擇加入使用 `GlobalScope`。
+> [GlobalScope] 是一個精細且脆弱的 API，可能會以意想不到的方式產生副作用。為整個應用程式建立根協同程式是 `GlobalScope` 少數合理的少見用法之一，因此你必須明確使用 `@OptIn(DelicateCoroutinesApi::class)` 來選擇性加入使用 `GlobalScope`。
 >
 {style="note"}
 
@@ -23,15 +23,15 @@ import kotlinx.coroutines.*
 //sampleStart
 @OptIn(DelicateCoroutinesApi::class)
 fun main() = runBlocking {
-    val job = GlobalScope.launch { // 使用 launch 的根協程
+    val job = GlobalScope.launch { // 使用 launch 的根協同程式
         println("Throwing exception from launch")
-        throw IndexOutOfBoundsException() // 將由 Thread.defaultUncaughtExceptionHandler 列印到主控台
+        throw IndexOutOfBoundsException() // 將由 Thread.defaultUncaughtExceptionHandler 列印至主控台
     }
     job.join()
     println("Joined failed job")
-    val deferred = GlobalScope.async { // 使用 async 的根協程
+    val deferred = GlobalScope.async { // 使用 async 的根協同程式
         println("Throwing exception from async")
-        throw ArithmeticException() // 不會列印任何內容，依賴使用者呼叫 await
+        throw ArithmeticException() // 不會印出任何內容，仰賴使用者呼叫 await
     }
     try {
         deferred.await()
@@ -44,11 +44,11 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-01.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-01.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-01.kt)獲取完整程式碼。
 >
 {style="note"}
 
-此程式碼的輸出為（搭配 [偵錯 (debug)](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/coroutine-context-and-dispatchers.md#debugging-coroutines-and-threads)）：
+此程式碼的輸出為（搭配 [debug](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/coroutine-context-and-dispatchers.md#debugging-coroutines-and-threads)）：
 
 ```text
 Throwing exception from launch
@@ -62,16 +62,16 @@ Caught ArithmeticException
 
 ## CoroutineExceptionHandler {id="coroutineexceptionhandler"}
 
-可以自訂將 **未捕獲** 例外列印到主控台的預設行為。
-*根* 協程上的 [CoroutineExceptionHandler] 上下文元素可用於此根協程及其所有子協程的通用 `catch` 區塊，並在其中進行自訂例外處理。
+自訂將**未捕獲**例外列印至主控台的預設行為是可行的。
+根協同程式上的 [CoroutineExceptionHandler] 上下文元素可用作該根協同程式及其所有子協同程式的通用 `catch` 區塊，以執行自訂的例外處理。
 它類似於 [`Thread.uncaughtExceptionHandler`](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html#setUncaughtExceptionHandler-java.lang.Thread.UncaughtExceptionHandler-)。
-你無法在 `CoroutineExceptionHandler` 中從例外中恢復。當處理常式被呼叫時，協程已經帶著對應的例外完成了。通常，處理常式用於記錄例外、顯示某種錯誤訊息、終止及/或重啟應用程式。
+你無法在 `CoroutineExceptionHandler` 中從例外中復原。當此處理常式被呼叫時，協同程式已經伴隨相應的例外完成。通常，該處理常式用於記錄例外、顯示某種錯誤訊息、終止和/或重新啟動應用程式。
 
-`CoroutineExceptionHandler` 僅在 **未捕獲** 例外（即未以任何其他方式處理的例外）上被叫用。
-特別是，所有 *子* 協程（在另一個 [Job] 的上下文中建立的協程）都會將其例外的處理委派給其父協程，父協程也會委派給其父協程，依此類推直到根協程，因此安裝在它們上下文中的 `CoroutineExceptionHandler` 永遠不會被使用。 
-此外， [async] 產生器總是會捕獲所有例外並將其呈現在產生的 [Deferred] 物件中，因此它的 `CoroutineExceptionHandler` 也沒有作用。
+`CoroutineExceptionHandler` 僅在**未捕獲**例外上被叫用 &mdash; 即未以任何其他方式處理的例外。
+特別是，所有「子」協同程式（在另一個 [Job] 的上下文中建立的協同程式）都會將其例外的處理委派給其父協同程式，而父協同程式又會委派給其父協同程式，依此類推直到根協同程式，因此安裝在其上下文中的 `CoroutineExceptionHandler` 永遠不會被使用。
+除此之外，[async] 建構器總是會捕獲所有例外並將其表示在產生的 [Deferred] 物件中，因此其 `CoroutineExceptionHandler` 同樣不會生效。
 
-> 在監督作用域 (supervision scope) 中執行的協程不會將例外傳播給其父協程，因此不受此規則約束。本文後續的 [監督 (Supervision)](#supervision) 章節提供了更多細節。
+> 在監督作用域（supervision scope）中執行的協同程式不會將例外傳播給其父協同程式，因此不受此規則限制。本文後續的[監督](#supervision)一節提供了更多詳細資訊。
 >
 {style="note"}  
 
@@ -84,11 +84,11 @@ fun main() = runBlocking {
     val handler = CoroutineExceptionHandler { _, exception -> 
         println("CoroutineExceptionHandler got $exception") 
     }
-    val job = GlobalScope.launch(handler) { // 根協程，在 GlobalScope 中執行
+    val job = GlobalScope.launch(handler) { // 根協同程式，在 GlobalScope 中執行
         throw AssertionError()
     }
-    val deferred = GlobalScope.async(handler) { // 同樣是根協程，但使用 async 而非 launch
-        throw ArithmeticException() // 不會列印任何內容，依賴使用者呼叫 deferred.await()
+    val deferred = GlobalScope.async(handler) { // 也是根協同程式，但使用 async 代替 launch
+        throw ArithmeticException() // 不會印出任何內容，仰賴使用者呼叫 deferred.await()
     }
     joinAll(job, deferred)
 //sampleEnd    
@@ -96,7 +96,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-02.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-02.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-02.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -108,10 +108,10 @@ CoroutineExceptionHandler got java.lang.AssertionError
 
 <!--- TEST-->
 
-## 取消與例外 (Cancellation and exceptions) {id="cancellation-and-exceptions"}
+## 取消與例外 {id="cancellation-and-exceptions"}
 
-取消與例外密切相關。協程內部使用 `CancellationException` 進行取消，這些例外會被所有處理常式忽略，因此它們應僅作為額外偵錯資訊的來源（可透過 `catch` 區塊取得）。
-當使用 [Job.cancel] 取消協程時，它會終止，但不會取消其父協程。
+取消與例外密切相關。協同程式內部使用 `CancellationException` 來進行取消，這些例外會被所有處理常式忽略，因此它們僅應作為額外偵錯資訊的來源，並可透過 `catch` 區塊獲取。
+當使用 [Job.cancel] 取消協同程式時，它會終止，但不會取消其父協同程式。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -139,7 +139,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-03.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-03.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-03.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -153,15 +153,14 @@ Parent is not cancelled
 
 <!--- TEST-->
 
-如果協程遇到 `CancellationException` 以外的例外，它會使用該例外取消其父協程。 
-此行為無法被覆寫，並用於為 [結構化並行 (structured concurrency)](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/composing-suspending-functions.md#structured-concurrency-with-async) 提供穩定的協程階層結構。
-子協程不使用 [CoroutineExceptionHandler] 實作。
+如果協同程式遇到除 `CancellationException` 以外的例外，它會以該例外取消其父協同程式。
+這種行為無法被覆寫，並用於為[結構化並行](https://github.com/Kotlin/kotlinx.coroutines/blob/master/docs/composing-suspending-functions.md#structured-concurrency-with-async)提供穩定的協同程式階層結構。[CoroutineExceptionHandler] 的實作不會用於子協同程式。
 
-> 在這些範例中， [CoroutineExceptionHandler] 總是安裝在於 [GlobalScope] 中建立的協程上。將例外處理常式安裝在於主 [runBlocking] 作用域中啟動的協程上是沒有意義的，因為儘管安裝了處理常式，但當其子協程因例外完成時，主協程總是被取消。
+> 在這些範例中，[CoroutineExceptionHandler] 總是安裝在於 [GlobalScope] 中建立的協同程式上。將例外處理常式安裝在於主 [runBlocking] 作用域內啟動的協同程式上是沒有意義的，因為當其子協同程式因例外而完成時，無論是否安裝了處理常式，主協同程式總是會被取消。
 >
 {style="note"}
 
-原始例外僅在父協程的所有子協程都終止後，才會由父協程處理，如下列範例所示。
+原始例外僅在其所有子協同程式終止時才由父協同程式處理，如下面的範例所示。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -173,18 +172,18 @@ fun main() = runBlocking {
         println("CoroutineExceptionHandler got $exception") 
     }
     val job = GlobalScope.launch(handler) {
-        launch { // 第一個子協程
+        launch { // 第一個子協同程式
             try {
                 delay(Long.MAX_VALUE)
             } finally {
-                withContext(NonCancellable) {
+                nonCancellable {
                     println("Children are cancelled, but exception is not handled until all children terminate")
                     delay(100)
                     println("The first child finished its non cancellable block")
                 }
             }
         }
-        launch { // 第二個子協程
+        launch { // 第二個子協同程式
             delay(10)
             println("Second child throws an exception")
             throw ArithmeticException()
@@ -196,7 +195,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-04.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-04.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-04.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -211,10 +210,10 @@ CoroutineExceptionHandler got java.lang.ArithmeticException
 
 <!--- TEST-->
 
-## 例外聚合 (Exceptions aggregation) {id="exceptions-aggregation"}
+## 例外聚合 {id="exceptions-aggregation"}
 
-當一個協程的多個子協程因例外失敗時，一般規則是「第一個例外獲勝」，因此第一個例外會被處理。
-第一個例外之後發生的所有額外例外都會作為被抑制 (suppressed) 的例外附加到第一個例外上。 
+當一個協同程式的多個子協同程式因例外而失敗時，通用規則是「首個例外獲勝」，因此第一個例外會被處理。
+在第一個例外之後發生的所有額外例外，都會作為被抑制的例外（suppressed exceptions）附加到第一個例外上。
 
 <!--- INCLUDE
 import kotlinx.coroutines.exceptions.*
@@ -232,7 +231,7 @@ fun main() = runBlocking {
     val job = GlobalScope.launch(handler) {
         launch {
             try {
-                delay(Long.MAX_VALUE) // 當另一個同級協程因 IOException 失敗時，它會被取消
+                delay(Long.MAX_VALUE) // 當另一個同級協同程式因 IOException 失敗時，它會被取消
             } finally {
                 throw ArithmeticException() // 第二個例外
             }
@@ -248,7 +247,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-05.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-05.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-05.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -260,12 +259,12 @@ CoroutineExceptionHandler got java.io.IOException with suppressed [java.lang.Ari
 
 <!--- TEST-->
 
-> 請注意，此機制目前僅在 Java 1.7+ 版本上運作。 
+> 請注意，此機制目前僅在 Java 版本 1.7+ 上有效。
 > JS 和 Native 的限制是暫時的，未來將會解除。
 >
 {style="note"}
 
-取消例外是透明的，且預設會被解包 (unwrapped)：
+取消例外是透明的，且預設會被解包：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -278,7 +277,7 @@ fun main() = runBlocking {
         println("CoroutineExceptionHandler got $exception")
     }
     val job = GlobalScope.launch(handler) {
-        val innerJob = launch { // 這整個協程堆疊都將被取消
+        val innerJob = launch { // 整個協同程式堆疊都將被取消
             launch {
                 launch {
                     throw IOException() // 原始例外
@@ -289,7 +288,7 @@ fun main() = runBlocking {
             innerJob.join()
         } catch (e: CancellationException) {
             println("Rethrowing CancellationException with original cause")
-            throw e // 重新拋出取消例外，但原始的 IOException 仍會到達處理常式  
+            throw e // 重新拋出取消例外，但原始的 IOException 仍會傳遞至處理常式  
         }
     }
     job.join()
@@ -298,7 +297,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-exceptions-06.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-06.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-exceptions-06.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -311,18 +310,18 @@ CoroutineExceptionHandler got java.io.IOException
 
 <!--- TEST-->
 
-## 監督 (Supervision) {id="supervision"}
+## 監督 {id="supervision"}
 
-如前所述，取消是一種在整個協程階層中傳播的雙向關係。讓我們來看看需要單向取消傳播的情況。 
+正如我們先前所學，協同程式的失敗是一種在整個協同程式階層結構中雙向傳播的關係。讓我們來看看需要單向失敗傳播的情況。
 
-這種需求的一個好例子是其作用域中定義了 Job 的 UI 元件。如果 UI 的任何子任務失敗，並不總是需要取消（實際上是終止）整個 UI 元件；但如果 UI 元件被銷毀（且其 Job 被取消），則必須取消所有子 Job，因為它們的結果已不再需要。
+這種需求的一個典型範例是在其作用域中定義了 job 的 UI 組建。如果 UI 的任何子任務失敗，並不一定總是需要取消（實際上是終止）整個 UI 組建；但如果 UI 組建被銷毀（且其 job 被取消），則有必要取消所有子 job，因為它們的結果已不再需要。
 
-另一個例子是衍生多個子 Job 的伺服器處理程序，它需要 *監督* 它們的執行、追蹤它們的失敗，並且只重啟失敗的 Job。
+另一個範例是產生多個子 job 的伺服器處理序，它需要「監督（_supervise_）」這些 job 的執行，追蹤它們的失敗，並僅重新啟動失敗的 job。
 
-### 監督 Job (Supervision job) {id="supervision-job"}
+### 監督 Job {id="supervision-job"}
 
-[SupervisorJob][SupervisorJob()] 可用於這些目的。 
-它類似於一般的 [Job][Job()]，唯一的例外是取消僅向**下**傳播。這可以透過下列範例輕鬆示範：
+[SupervisorJob][SupervisorJob()] 可用於這些用途。
+它類似於常規的 [Job][Job()]，唯一的例外是子協同程式的失敗或取消不會傳播給監督 job 或其其他子協同程式。這可以透過以下範例輕鬆展示：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -331,15 +330,15 @@ fun main() = runBlocking {
 //sampleStart
     val supervisor = SupervisorJob()
     with(CoroutineScope(coroutineContext + supervisor)) {
-        // 啟動第一個子協程 —— 在此範例中忽略其例外（實務上請勿這樣做！）
+        // 啟動第一個子協同程式 -- 在此範例中其例外被忽略（實務上請勿這樣做！）
         val firstChild = launch(CoroutineExceptionHandler { _, _ ->  }) {
             println("The first child is failing")
             throw AssertionError("The first child is cancelled")
         }
-        // 啟動第二個子協程
+        // 啟動第二個子協同程式
         val secondChild = launch {
             firstChild.join()
-            // 第一個子協程的取消不會傳播給第二個子協程
+            // 第一個子協同程式的取消不會傳播給第二個子協同程式
             println("The first child is cancelled: ${firstChild.isCancelled}, but the second one is still active")
             try {
                 delay(Long.MAX_VALUE)
@@ -348,7 +347,7 @@ fun main() = runBlocking {
                 println("The second child is cancelled because the supervisor was cancelled")
             }
         }
-        // 等待第一個子協程失敗並完成
+        // 等待直到第一個子協同程式失敗並完成
         firstChild.join()
         println("Cancelling the supervisor")
         supervisor.cancel()
@@ -359,7 +358,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-supervision-01.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-01.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-01.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -374,9 +373,9 @@ The second child is cancelled because the supervisor was cancelled
 
 <!--- TEST-->
 
-### 監督作用域 (Supervision scope) {id="supervision-scope"}
+### 監督作用域 {id="supervision-scope"}
 
-我們可以使用 [supervisorScope][_supervisorScope] 來代替 [coroutineScope][_coroutineScope] 進行 *限定作用域* 的並行。它僅向一個方向傳播取消，並且只有在自身失敗時才會取消所有子協程。它也會像 [coroutineScope][_coroutineScope] 一樣，在完成前等待所有子協程。
+對於「限定作用域（_scoped_）」的並行，我們可以使用 [supervisorScope][_supervisorScope] 來代替 [coroutineScope][_coroutineScope]。它僅在單一方向傳播取消，且僅在自身失敗時才取消其所有子協同程式。它也會像 [coroutineScope][_coroutineScope] 一樣，在完成之前等待所有子協同程式。
 
 ```kotlin
 import kotlin.coroutines.*
@@ -394,7 +393,7 @@ fun main() = runBlocking {
                     println("The child is cancelled")
                 }
             }
-            // 透過 yield 給予子協程執行並列印的機會 
+            // 使用 yield 讓子協同程式有機會執行並輸出
             yield()
             println("Throwing an exception from the scope")
             throw AssertionError()
@@ -407,7 +406,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-supervision-02.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-02.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-02.kt)獲取完整程式碼。
 >
 {style="note"}
 
@@ -422,12 +421,13 @@ Caught an assertion error
 
 <!--- TEST-->
 
-#### 監督協程中的例外 (Exceptions in supervised coroutines) {id="exceptions-in-supervised-coroutines"}
+#### 被監督協同程式中的例外 {id="exceptions-in-supervised-coroutines"}
 
-常規 Job 與監督 Job (supervisor jobs) 之間的另一個關鍵區別是例外處理。
-每個子協程都應透過例外處理機制自行處理其例外。
-這種區別源於子協程的失敗不會傳播給父協程。
-這意味著直接在 [supervisorScope][_supervisorScope] 內啟動的協程 *確實* 會以與根協程相同的方式使用安裝在其作用域中的 [CoroutineExceptionHandler]（詳見 [CoroutineExceptionHandler](#coroutineexceptionhandler) 章節）。 
+常規 job 與監督 job 之間的另一個關鍵差異在於例外處理。
+每個子協同程式都應透過例外處理機制自行處理其例外。
+這種差異源於子協同程式的失敗不會傳播給父協同程式的事實。
+這意味著直接在 [supervisorScope][_supervisorScope] 內啟動的協同程式，使用安裝在其作用域中的 [CoroutineExceptionHandler] 的方式，與根協同程式完全相同
+（詳情請參閱 [CoroutineExceptionHandler](#coroutineexceptionhandler) 一節）。
 
 ```kotlin
 import kotlin.coroutines.*
@@ -451,7 +451,7 @@ fun main() = runBlocking {
 ```
 {kotlin-runnable="true" kotlin-min-compiler-version="1.3"}
 <!--- KNIT example-supervision-03.kt -->
-> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-03.kt)取得完整程式碼。
+> 你可以在[此處](https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/jvm/test/guide/example-supervision-03.kt)獲取完整程式碼。
 >
 {style="note"}
 

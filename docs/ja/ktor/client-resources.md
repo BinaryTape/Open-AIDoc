@@ -12,64 +12,68 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="client-type-safe-requests"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-Resources プラグインを使用して型安全なリクエストを行う方法を学びます。
+Resourcesプラグインを使用して型安全なリクエストを行う方法を学びます。
 </link-summary>
 
-Ktor は、型安全な[クライアントリクエスト](client-requests.md)を行うための `%plugin_name%` プラグインを提供しています。
-これを実現するには、サーバーエンドポイントを表すクラスを定義し、それに `@Resource` キーワードでアノテーションを付与します。
+Ktorは、型安全な[クライアントリクエスト](client-requests.md)を行うための`%plugin_name%`プラグインを提供しています。
+これを実現するには、サーバーのエンドポイントを表すクラスを定義し、それらに`@Resource`アノテーションを付与します。
 
-リソースクラスは `kotlinx.serialization` を使用して、プロパティをパスパラメータおよびクエリパラメータに変換します。
+リソースクラスは、`kotlinx.serialization`を使用してプロパティをパスパラメータおよびクエリパラメータに変換します。
 
-> サーバー側では、Ktor は[型安全なルーティング](server-resources.md)を提供しています。
+> サーバー側では、Ktorは[型安全なルーティング](server-resources.md)を提供しています。
 >
 {style="tip"}
 
 ## 依存関係の追加 {id="add_dependencies"}
 
-### kotlinx.serialization の追加 {id="add_serialization"}
+### kotlinx.serializationの追加 {id="add_serialization"}
 
-`Resources` プラグインは `kotlinx.serialization` に依存しています。[`kotlinx.serialization` セットアップガイド](https://github.com/Kotlin/kotlinx.serialization#setup)の説明に従って、Kotlin シリアライゼーションプラグインを有効にしてください。
+`Resources`プラグインは`kotlinx.serialization`に依存しています。[`kotlinx.serialization`セットアップガイド](https://github.com/Kotlin/kotlinx.serialization#setup)の説明に従って、Kotlinシリアライゼーションプラグインを有効にしてください。
 
-### %plugin_name% の依存関係の追加 {id="add_plugin_dependencies"}
+### %plugin_name%の依存関係を追加 {id="add_plugin_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
+    <code>%plugin_name%</code>を使用するには、ビルドスクリプトに<code>%artifact_name%</code>アーティファクトを追加します。
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
         <code-block lang="XML" code="            &lt;dependency&gt;&#10;                &lt;groupId&gt;io.ktor&lt;/groupId&gt;&#10;                &lt;artifactId&gt;%artifact_name%-jvm&lt;/artifactId&gt;&#10;                &lt;version&gt;${ktor_version}&lt;/version&gt;&#10;            &lt;/dependency&gt;"/>
     </TabItem>
 </Tabs>
+
 <tip>
-    Ktor クライアントで必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="Learn how to add client dependencies to an existing project.">クライアントの依存関係の追加</Links>を参照してください。
+    Ktorクライアントに必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="Learn how to add client dependencies to an existing project.">クライアントの依存関係を追加する</Links>を参照してください。
 </tip>
 
-## %plugin_name% のインストール {id="install_plugin"}
+## %plugin_name%のインストール {id="install_plugin"}
 
-`%plugin_name%` プラグインをインストールするには、[クライアント設定ブロック](client-create-and-configure.md#configure-client)で `install` 関数に渡します:
+`%plugin_name%`プラグインをインストールするには、[クライアント設定ブロック](client-create-and-configure.md#configure-client)内で`install`関数に渡します。
 
 ```kotlin
 import io.ktor.client.*
@@ -83,12 +87,12 @@ val client = HttpClient(CIO) {
 
 ## リソースクラスの作成 {id="resource_classes"}
 
-各リソースクラスには `@Resource` アノテーションを付与する必要があります。
-以下では、単一のパスセグメントの定義、クエリパラメータやパスパラメータなど、いくつかのリソースクラスの例を見ていきます。
+各リソースクラスには`@Resource`アノテーションを付与する必要があります。 
+以下では、単一のパスセグメントの定義、クエリパラメータやパスパラメータの定義など、いくつかのリソースクラスの例を見ていきます。
 
-### リソース URL {id="resource_url"}
+### リソースURL {id="resource_url"}
 
-以下の例は、`/articles` パスに応答するリソースを指定する `Articles` クラスを定義する方法を示しています。
+以下の例は、`/articles`パスで応答するリソースを指定する`Articles`クラスを定義する方法を示しています。
 
 ```kotlin
 import io.ktor.resources.*
@@ -99,7 +103,7 @@ class Articles()
 
 ### クエリパラメータを持つリソース {id="resource_query_param"}
 
-以下の `Articles` クラスは、[クエリパラメータ](server-requests.md#query_parameters)として機能する `sort` 文字列プロパティを持ち、`sort` クエリパラメータを伴う `/articles?sort=new` パスに応答するリソースを定義できます。
+以下の`Articles`クラスには、[クエリパラメータ](server-requests.md#query_parameters)として機能する`sort`文字列プロパティがあり、`sort`クエリパラメータを持つ`/articles?sort=new`というパスで応答するリソースを定義できます。
 
 ```kotlin
 @Resource("/articles")
@@ -108,8 +112,8 @@ class Articles(val sort: String? = "new")
 
 ### ネストされたクラスを持つリソース {id="resource_nested"}
 
-クラスをネストすることで、複数のパスセグメントを含むリソースを作成できます。この場合、ネストされたクラスには外部クラスの型のプロパティが必要であることに注意してください。
-以下の例は、`/articles/new` パスに応答するリソースを示しています。
+クラスをネストして、複数のパスセグメントを含むリソースを作成できます。この場合、ネストされたクラスには外部クラスの型を持つプロパティが必要であることに注意してください。
+以下の例は、`/articles/new`パスで応答するリソースを示しています。
 
 ```kotlin
 @Resource("/articles")
@@ -121,7 +125,7 @@ class Articles() {
 
 ### パスパラメータを持つリソース {id="resource_path_param"}
 
-以下の例は、パスセグメントにマッチし、それを `id` という名前のパラメータとしてキャプチャする[ネストされた](#resource_nested) `{id}` 整数[パスパラメータ](server-routing.md#path_parameter)を追加する方法を示しています。
+以下の例では、パスセグメントにマッチし、それを`id`という名前のパラメータとしてキャプチャする[ネストされた](#resource_nested)整数の`{id}`[パスパラメータ](server-routing.md#path_parameter)を追加する方法を示します。
 
 ```kotlin
 @Resource("/articles")
@@ -131,11 +135,11 @@ class Articles() {
 }
 ```
 
-例として、このリソースは `/articles/12` へのリクエストに使用できます。
+例として、このリソースは`/articles/12`で応答するために使用できます。
 
-### 例: CRUD 操作用のリソース {id="example_crud"}
+### 例: CRUD操作用のリソース {id="example_crud"}
 
-以下の例では、CRUD 操作用の `Articles` リソースを作成します:
+次の例では、CRUD操作用の`Articles`リソースを作成します。
 
 ```kotlin
 @Resource("/articles")
@@ -151,19 +155,19 @@ class Articles() {
 }
 ```
 
-このリソースは、すべての記事の一覧取得、新しい記事の投稿、および既存記事の編集に使用できます。
+このリソースは、すべての記事の一覧取得、新しい記事の投稿、既存の記事の編集に使用できます。
 
 次のセクションでは、このリソースを使用して[型安全なリクエストを行う](#make_requests)方法を示します。
 
-> 完全なサンプルコードについては、[client-type-safe-requests](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-type-safe-requests) を参照してください。
+> 完全な例については、[client-type-safe-requests](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-type-safe-requests)を参照してください。
 >
 {style="tip"}
 
-## 型安全なリクエストの実行 {id="make_requests"}
+## 型安全なリクエストを行う {id="make_requests"}
 
-型付けされたリソースに対して[リクエストを送信する](client-requests.md)には、`request()`、`get()`、`post()`、`put()` などのリクエスト関数にリソースクラスのインスタンスを渡します。
+型付けされたリソースに対して[リクエストを行う](client-requests.md)には、`request()`、`get()`、`post()`、`put()`などのリクエスト関数にリソースクラスのインスタンスを渡します。
 
-以下の例では、`/articles` パスにリクエストを送信します:
+次の例では、`/articles`パスに対してリクエストを行います。
 
 ```kotlin
 @Resource("/articles")
@@ -180,7 +184,7 @@ fun main() {
 }
 ```
 
-以下の例では、[例: CRUD 操作用のリソース](#example_crud) で作成した `Articles` リソースに対して型付けされたリクエストを送信します。
+次の例では、[例: CRUD操作用のリソース](#example_crud)で作成した`Articles`リソースに対して型付けされたリクエストを行います。
 
 ```kotlin
 fun main() {
@@ -205,9 +209,9 @@ fun main() {
 }
 ```
 
-[`defaultRequest()`](client-default-request.md) 関数は、すべてのリクエストに対するデフォルト URL を指定します。
+[`defaultRequest()`](client-default-request.md)関数は、すべてのリクエストに対するデフォルトのURLを指定します。
 
-> クライアントプラグインや計装（インストルメンテーション）を開発する際、`RESOURCE` リクエスト属性を介して型安全なリクエストに使用されたリソースインスタンスにアクセスできます:
+> クライアントプラグインやインストルメンテーションを開発する際、`RESOURCE`リクエスト属性を通じて型安全なリクエストに使用されたリソースインスタンスにアクセスできます。
 >  ```kotlin
 >  onRequest { call, _ ->
 >    val resource = call.attributes.getOrNull(RESOURCE)
@@ -216,6 +220,6 @@ fun main() {
 > 
 {style="tip"}
 
-> 完全なサンプルコードについては、[client-type-safe-requests](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-type-safe-requests) を参照してください。
+> 完全な例については、[client-type-safe-requests](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-type-safe-requests)を参照してください。
 >
 {style="tip"}

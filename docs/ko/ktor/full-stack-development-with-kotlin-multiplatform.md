@@ -3,15 +3,15 @@
        title="Kotlin Multiplatform으로 풀스택 애플리케이션 구축하기" id="full-stack-development-with-kotlin-multiplatform">
 <show-structure for="chapter, procedure" depth="2"/>
 <web-summary>
-    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 배워보세요. 이 튜토리얼에서는
-    Kotlin Multiplatform을 활용하여 Android, iOS 및 데스크톱용 앱을 빌드하고, Ktor를 사용해 데이터를 손쉽게
-    처리하는 방법을 알아봅니다.
+    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 알아봅니다. 이 튜토리얼에서는
+    Kotlin Multiplatform을 사용하여 Android, iOS 및 데스크톱용으로 빌드하고, Ktor를 사용하여 데이터를 손쉽게
+    처리하는 방법을 배웁니다.
 </web-summary>
 <link-summary>
-    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 배워보세요.
+    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 알아봅니다.
 </link-summary>
 <card-summary>
-    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 배워보세요.
+    Kotlin과 Ktor를 사용하여 크로스 플랫폼 풀스택 애플리케이션을 개발하는 방법을 알아봅니다.
 </card-summary>
 <tldr>
     <var name="example_name" value="full-stack-task-manager"/>
@@ -22,64 +22,59 @@
         </a>
     </p>
     <p>
-        <b>사용된 플러그인</b>: <Links href="server-routing.md" summary="Routing은 서버 애플리케이션에서 수신 요청을 처리하기 위한 핵심 플러그인입니다.">Routing</Links>,
+        <b>사용된 플러그인</b>: <Links href="server-routing.md" summary="Routing은 서버 애플리케이션에서 들어오는 요청을 처리하기 위한 핵심 플러그인입니다.">Routing</Links>,
         <a href="https://kotlinlang.org/api/kotlinx.serialization/">kotlinx.serialization</a>,
-        <Links href="server-serialization.md" summary="ContentNegotiation 플러그인은 클라이언트와 서버 간의 미디어 타입 협상과 특정 형식으로 콘텐츠를 직렬화/역직렬화하는 두 가지 주요 목적을 수행합니다.">Content Negotiation</Links>,
+        <Links href="server-serialization.md" summary="ContentNegotiation 플러그인은 클라이언트와 서버 간의 미디어 타입 협상과 특정 형식의 콘텐츠 직렬화/역직렬화라는 두 가지 주요 목적을 수행합니다.">Content Negotiation</Links>,
         <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a>,
         <a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html">Kotlin Multiplatform</a>
     </p>
 </tldr>
 <p>
-    이 문서에서는 매끄러운 데이터 처리를 위해 Ktor를 활용하면서 Android, iOS,
-    웹(Web), 데스크톱(Desktop) 플랫폼에서 실행되는 Kotlin 풀스택 애플리케이션을 개발하는 방법을 알아봅니다.
+    이 글에서는 Ktor를 활용하여 원활하게 데이터를 처리하면서 Android, iOS,
+    웹 및 데스크톱 플랫폼에서 실행되는 풀스택 애플리케이션을 Kotlin으로 개발하는 방법을 알아봅니다.
 </p>
 <p>이 튜토리얼을 마치면 다음 작업을 수행할 수 있게 됩니다:</p>
 <list>
     <li><a
             href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html">
-        Kotlin Multiplatform</a>을 사용해 풀스택 애플리케이션을 생성합니다.
+        Kotlin Multiplatform</a>을 사용하여 풀스택 애플리케이션 생성.
     </li>
-    <li>IntelliJ IDEA로 생성된 프로젝트의 구조를 이해합니다.</li>
-    <li>Ktor 서비스를 호출하는 <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a> 클라이언트를
-        생성합니다.
+    <li>IntelliJ IDEA로 생성된 프로젝트 이해.</li>
+    <li>Ktor 서비스를 호출하는 <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a> 클라이언트 생성.
     </li>
-    <li>설계의 여러 계층에 걸쳐 공통 타입을 재사용합니다.</li>
-    <li>멀티플랫폼 라이브러리를 올바르게 포함하고 구성합니다.</li>
+    <li>설계의 여러 계층에 걸쳐 공유 타입 재사용.</li>
+    <li>멀티플랫폼 라이브러리를 올바르게 포함하고 구성.</li>
 </list>
 <p>
-    이전 튜토리얼들에서는 작업 관리자(Task Manager) 예제를 사용하여
-    <Links href="server-requests-and-responses.topic" summary="작업 관리자 애플리케이션을 빌드하며 Kotlin과 Ktor에서 라우팅, 요청 처리, 매개변수 사용의 기초를 배워보세요.">요청을 처리하고</Links>,
-    <Links href="server-create-restful-apis.topic" summary="JSON 파일을 생성하는 RESTful API 예제를 통해 Kotlin과 Ktor를 사용하여 백엔드 서비스를 구축하는 방법을 배워보세요.">RESTful API를 생성하고</Links>,
-    <Links href="server-integrate-database.md" summary="Exposed SQL 라이브러리를 사용하여 Ktor 서비스를 데이터베이스 리포지토리에 연결하는 프로세스를 배워보세요.">Exposed를 사용해 데이터베이스를 통합</Links>했습니다.
-    이때는 Ktor의 기본 개념 학습에 집중할 수 있도록 클라이언트 애플리케이션을 최대한 단순하게 유지했습니다.
+    이전 튜토리얼에서는 작업 관리자(Task Manager) 예제를 사용하여
+    <Links href="server-requests-and-responses.topic" summary="작업 관리자 애플리케이션을 빌드하며 Kotlin 및 Ktor에서 라우팅, 요청 처리 및 매개변수의 기본 사항을 알아봅니다.">요청을 처리</Links>하고,
+    <Links href="server-create-restful-apis.topic" summary="JSON 파일을 생성하는 RESTful API 예제를 통해 Kotlin과 Ktor를 사용하여 백엔드 서비스를 구축하는 방법을 알아봅니다.">RESTful API를 생성</Links>하고,
+    <Links href="server-integrate-database.md" summary="Exposed SQL 라이브러리를 사용하여 Ktor 서비스를 데이터베이스 리포지토리에 연결하는 과정을 알아봅니다.">Exposed를 사용하여 데이터베이스를 통합</Links>했습니다.
+    Ktor의 기초를 배우는 데 집중할 수 있도록 클라이언트 애플리케이션은 최대한 단순하게 유지했습니다.
 </p>
 <p>
-    이제 표시할 데이터를 가져오기 위해 Ktor 서비스를 사용하면서 Android, iOS, 웹, 데스크톱 플랫폼을 대상으로 하는 클라이언트를 빌드하게 됩니다.
-    가능한 한 클라이언트와 서버 간에 데이터 타입을 공유하여 개발 속도를 높이고 오류 발생 가능성을 줄일 것입니다.
+    이번에는 Android, iOS, 웹 및 데스크톱 플랫폼을 대상으로 하는 클라이언트를 만들고, Ktor 서비스를 사용하여 표시할 데이터를 가져옵니다. 가능한 모든 곳에서 클라이언트와 서버 간에 데이터 타입을 공유하여 개발 속도를 높이고 오류 발생 가능성을 줄입니다.
 </p>
 <chapter title="사전 요구 사항" id="prerequisites">
     <p>
-        이전 문서들과 마찬가지로 IntelliJ IDEA를 IDE로 사용합니다. 환경을 설치하고 구성하려면
+        이전 글과 마찬가지로 IntelliJ IDEA를 IDE로 사용합니다. 환경을 설치하고 구성하려면
         <a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/quickstart.html">
             Kotlin Multiplatform 빠른 시작(quickstart)
         </a>
-        을 참고하세요.
+        을 참조하세요.
     </p>
     <p>
         Compose Multiplatform을 처음 사용하는 경우, 이 튜토리얼을 시작하기 전에
         <a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html">
             Compose Multiplatform 시작하기
         </a>
-        튜토리얼을 먼저 완료하는 것을 권장합니다. 작업의 복잡도를 낮추기 위해
-        단일 클라이언트 플랫폼에만 집중해도 좋습니다. 예를 들어 iOS를 사용해 본 적이 없다면 데스크톱이나 Android 개발에 집중하는 것이 현명할 수 있습니다.
+        튜토리얼을 먼저 완료하는 것을 권장합니다. 작업의 복잡도를 낮추기 위해 단일 클라이언트 플랫폼에 집중할 수도 있습니다. 예를 들어, iOS를 사용해 본 적이 없다면 데스크톱이나 Android 개발에 집중하는 것이 좋습니다.
     </p>
 </chapter>
-<chapter title="새 프로젝트 생성" id="create-project">
+<chapter title="새 프로젝트 생성하기" id="create-project">
     <p>
         Ktor 프로젝트 생성기 대신 IntelliJ IDEA의 Kotlin Multiplatform 프로젝트 마법사를 사용합니다.
-        이를 통해 클라이언트와 서비스로 확장할 수 있는 기본 멀티플랫폼 프로젝트가 생성됩니다. 클라이언트는 SwiftUI와 같은 네이티브 UI 라이브러리를 사용할 수도 있지만, 이 튜토리얼에서는
-        <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a>을 사용하여
-        모든 플랫폼을 위한 공유 UI를 생성합니다.
+        이를 통해 클라이언트와 서비스로 확장할 수 있는 기본 멀티플랫폼 프로젝트를 생성합니다. 클라이언트는 SwiftUI와 같은 네이티브 UI 라이브러리를 사용할 수도 있지만, 이 튜토리얼에서는 <a href="https://www.jetbrains.com/lp/compose-multiplatform/">Compose Multiplatform</a>을 사용하여 모든 플랫폼을 위한 공유 UI를 만듭니다.
     </p>
     <procedure id="generate-project">
         <step>
@@ -112,12 +107,9 @@
         <step>
             <p>
                 대상 플랫폼으로
-                <ui-path>Android</ui-path>
-                ,
-                <ui-path>Desktop</ui-path>
-                ,
-                <ui-path>Web</ui-path>
-                ,
+                <ui-path>Android</ui-path>,
+                <ui-path>Desktop</ui-path>,
+                <ui-path>Web</ui-path>,
                 <ui-path>Server</ui-path>
                 를 선택합니다.
             </p>
@@ -126,9 +118,9 @@
             <p>
                 Mac을 사용하는 경우
                 <ui-path>iOS</ui-path>
-                도 함께 선택합니다. 이때
+                도 함께 선택합니다.
                 <ui-path>Share UI</ui-path>
-                옵션이 선택되어 있는지 확인하세요.
+                옵션이 선택되어 있는지 확인합니다.
                 <img style="block" src="full_stack_development_tutorial_create_project.png"
                      alt="Kotlin Multiplatform 마법사 설정" width="706" border-effect="rounded"/>
             </p>
@@ -141,7 +133,7 @@
         </step>
     </procedure>
 </chapter>
-<chapter title="서비스 실행" id="run-service">
+<chapter title="서비스 실행하기" id="run-service">
     <procedure id="run-service-procedure">
         <step>
             IntelliJ IDEA에서
@@ -166,7 +158,7 @@
         <step>
             <p>
                 <a href="http://0.0.0.0:8080/">http://0.0.0.0:8080/</a>으로 이동하여 애플리케이션을 엽니다.
-                브라우저에 Ktor가 보낸 메시지가 표시되어야 합니다.
+                브라우저에 Ktor로부터 전달된 메시지가 표시되어야 합니다.
                 <img src="full_stack_development_tutorial_run.png"
                      alt="Ktor 서버 브라우저 응답" width="706"
                      border-effect="rounded" style="block"/>
@@ -177,7 +169,7 @@
 <chapter title="프로젝트 살펴보기" id="examine-project">
     <p>
         <Path>server</Path>
-        폴더는 프로젝트 내 3개의 Kotlin 모듈 중 하나입니다. 나머지 둘은
+        폴더는 프로젝트에 포함된 세 개의 Kotlin 모듈 중 하나입니다. 나머지 두 개는
         <Path>core</Path>
         와
         <Path>app</Path>
@@ -186,47 +178,44 @@
     <p>
         <Path>server</Path>
         모듈의 구조는 <a href="https://start.ktor.io/">Ktor Project
-        Generator</a>에서 생성된 구조와 매우 유사합니다.
-        플러그인 및 의존성을 선언하는 전용 빌드 파일과 Ktor 서비스를 빌드하고 시작하는 코드가 포함된 소스 세트가 있습니다:
+        Generator</a>로 생성된 구조와 매우 유사합니다.
+        플러그인과 종속성을 선언하기 위한 전용 빌드 파일과 Ktor 서비스를 빌드하고 시작하는 코드가 포함된 소스 세트가 있습니다:
     </p>
     <img src="full_stack_development_tutorial_server_folder.png"
-         alt="Kotlin Multiplatform 프로젝트의 server 폴더 내용" width="300"
+         alt="Kotlin Multiplatform 프로젝트 내의 server 폴더 내용" width="300"
          border-effect="line"/>
     <p>
         <Path>Application.kt</Path>
-         파일의 라우팅 명령을 살펴보면 <code>sayHello()</code> 함수가 호출되는 것을 볼 수 있습니다:
+        파일의 라우팅 명령을 살펴보면, <code>sayHello()</code> 함수가 호출되는 것을 확인할 수 있습니다:
     </p>
     <code-block lang="kotlin" code="            fun Application.module() {&#10;                routing {&#10;                    get(&quot;/&quot;) {&#10;                        call.respondText(sayHello(&quot;Ktor&quot;))&#10;                    }&#10;                }&#10;            }"/>
     <p>
         <code>sayHello()</code> 함수는
         <Path>core</Path>
-        모듈에 정의되어 있습니다. 이곳은 서버와 모든 다양한 클라이언트 플랫폼 간에 공유될 공통 코드를 두는 곳입니다.
+        모듈에 정의되어 있습니다. 이 모듈은 서버와 서로 다른 모든 클라이언트 플랫폼 간에 공유할 공통 코드를 배치하는 곳입니다.
     </p>
     <p>
-       <Path>app/shared/src/commonMain</Path> 모듈 내의 <Path>Greeting.kt</Path> 파일을 열어보면 그곳에서도
+       <Path>app/shared/src/commonMain</Path> 모듈 내의 <Path>Greeting.kt</Path> 파일을 열어보면, 그곳에서도
         <code>sayHello()</code> 함수가 사용되고 있음을 확인할 수 있습니다:
     </p>
     <code-block lang="kotlin" code="            class Greeting {&#10;                private val platform = getPlatform()&#10;&#10;                fun greet(): String {&#10;                    return sayHello(platform.name)&#10;                }&#10;            }"/>
     <p>
-        <Path>app</Path> 모듈에는 다음 서브모듈들이 포함되어 있습니다:
+        <Path>app</Path> 모듈에는 다음과 같은 서브모듈이 포함되어 있습니다:
     </p>
     <list>
         <li>
-            <Path>androidApp</Path>, <Path>desktopApp</Path>, <Path>iosApp</Path>, <Path>webApp</Path> 서브모듈은
-            각각 Android, 데스크톱, iOS, 웹 클라이언트 앱을 위한 플랫폼별 코드를 포함합니다. 현재는
-            이 클라이언트 앱들 중 어느 것도 Ktor 서비스에 연결되어 있지 않습니다.
+            <Path>androidApp</Path>, <Path>desktopApp</Path>, <Path>iosApp</Path>, <Path>webApp</Path> 서브모듈에는 각각 Android, 데스크톱, iOS, 웹 클라이언트 앱을 위한 플랫폼별 코드가 포함되어 있습니다. 현재 이 클라이언트 앱들 중 어느 것도 Ktor 서비스에 연결되어 있지 않습니다.
         </li>
         <li>
             <p>
                 <Path>shared</Path>
-                서브모듈에는 클라이언트를 제공하고자 하는 각 플랫폼에 대한 소스 세트가 포함되어 있습니다. 이는
+                서브모듈에는 클라이언트를 제공하려는 각 플랫폼에 대한 소스 세트가 포함되어 있습니다. 이는
                 <Path>commonMain</Path>
-                내에 선언된 타입들이 대상 플랫폼마다 달라지는 기능을 필요로 하기 때문입니다.
+                내에 선언된 타입이 대상 플랫폼에 따라 달라지는 기능을 필요로 하기 때문입니다.
             </p>
             <p>
-                예를 들어 <code>Greeting</code> 타입에서 현재 플랫폼의 이름은 <a
-                    href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-connect-to-apis.html">expect
-                및 actual 선언</a>을 통해 플랫폼별 API를 사용하여 검색됩니다.
+                예를 들어, <code>Greeting</code> 타입에서는 <a
+                    href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/multiplatform-connect-to-apis.html">expected 및 actual 선언</a>을 통해 플랫폼별 API를 사용하여 현재 플랫폼의 이름을 가져옵니다.
             </p>
             <p>
                 <Path>shared</Path>
@@ -240,8 +229,7 @@
                 </tab>
             </tabs>
             <p>
-                그런 다음 각 대상 플랫폼은 아래와 같이 <code>getPlatform()</code> 함수의 <code>actual</code> 선언을
-                제공합니다:
+                그런 다음, 아래와 같이 각 대상 플랫폼에서 <code>getPlatform()</code> 함수의 <code>actual</code> 선언을 제공합니다:
             </p>
             <tabs>
                 <tab title="Platform.ios.kt" id="iosMain">
@@ -260,10 +248,9 @@
         </li>
     </list>
 </chapter>
-<chapter title="클라이언트 애플리케이션 실행" id="run-client-app">
+<chapter title="클라이언트 애플리케이션 실행하기" id="run-client-app">
     <p>
-        대상 플랫폼의 실행 구성을 실행하여 클라이언트 애플리케이션을 구동할 수 있습니다.
-        iOS Simulator에서 애플리케이션을 실행하려면 아래 단계를 따르세요:
+        해당 대상의 실행 구성을 실행하여 클라이언트 애플리케이션을 실행할 수 있습니다. iOS 시뮬레이터에서 애플리케이션을 실행하려면 다음 단계를 따르세요:
     </p>
     <procedure id="run-ios-app-procedure">
         <step>
@@ -284,69 +271,68 @@
         </step>
         <step>
             <p>
-                iOS 앱을 실행하면 내부적으로 Xcode로 빌드된 후 iOS Simulator에서 실행됩니다.
+                iOS 앱을 실행하면 내부적으로 Xcode로 빌드되어 iOS 시뮬레이터에서 시작됩니다.
                 앱에는 클릭 시 이미지를 토글하는 버튼이 표시됩니다.
                 <img style="block" src="full_stack_development_tutorial_run_ios.gif"
-                     alt="iOS Simulator에서 앱 실행하기" width="300" border-effect="rounded"/>
+                     alt="iOS 시뮬레이터에서 앱 실행" width="300" border-effect="rounded"/>
             </p>
             <p>
                 버튼을 처음 누르면 버튼 텍스트에 현재 플랫폼의 세부 정보가 추가됩니다. 이를 구현한 코드는
                 <Path>app/shared/src/commonMain/kotlin/com/example/ktor/App.kt</Path>
-                에서 찾을 수 있습니다:
+                에서 확인할 수 있습니다:
             </p>
             <code-block lang="kotlin" code="                @Composable&#10;                @Preview&#10;                fun App() {&#10;                    MaterialTheme {&#10;                        var showContent by remember { mutableStateOf(false) }&#10;                        Column(&#10;                            modifier = Modifier&#10;                                .background(MaterialTheme.colorScheme.primaryContainer)&#10;                                .safeContentPadding()&#10;                                .fillMaxSize(),&#10;                            horizontalAlignment = Alignment.CenterHorizontally,&#10;                        ) {&#10;                            Button(onClick = { showContent = !showContent }) {&#10;                                Text(&quot;Click me!&quot;)&#10;                            }&#10;                            AnimatedVisibility(showContent) {&#10;                                val greeting = remember { Greeting().greet() }&#10;                                Column(&#10;                                    modifier = Modifier.fillMaxWidth(),&#10;                                    horizontalAlignment = Alignment.CenterHorizontally,&#10;                                ) {&#10;                                    Image(painterResource(Res.drawable.compose_multiplatform), null)&#10;                                    Text(&quot;Compose: $greeting&quot;)&#10;                                }&#10;                            }&#10;                        }&#10;                    }&#10;                }"/>
             <p>
-                이것은 컴포저블(composable) 함수이며, 이 문서의 뒷부분에서 수정할 예정입니다. 지금은 이 함수가 UI를 표시하고 공통 <code>Platform</code> 인터페이스를 구현한 플랫폼별 클래스를 사용하는
-                공유 <code>Greeting</code> 타입을 활용하고 있다는 점만 이해하면 충분합니다.
+                이것은 컴포저블(composable) 함수이며, 이 글의 뒷부분에서 수정하게 됩니다. 지금은 UI를 표시하고 공유된 <code>Greeting</code> 타입을 활용하며, 이 타입이 다시 공통 <code>Platform</code> 인터페이스를 구현하는 플랫폼별 클래스를 사용한다는 점만 이해하면 됩니다.
             </p>
         </step>
     </procedure>
     <p>
-        이제 생성된 프로젝트의 구조를 이해했으므로, 작업 관리자 기능을 단계적으로 추가할 수 있습니다.
+        생성된 프로젝트의 구조를 이해했으므로, 이제 작업 관리자 기능을 점진적으로 추가할 수 있습니다.
     </p>
 </chapter>
-<chapter title="모델 타입 추가" id="add-model-types">
+<chapter title="모델 타입 추가하기" id="add-model-types">
     <p>
-        먼저 모델 타입을 추가하고 클라이언트와 서버 모두에서 접근할 수 있도록 설정합니다.
+        먼저 모델 타입을 추가하고 클라이언트와 서버 모두에서 접근할 수 있는지 확인합니다.
     </p>
     <procedure id="add-model-types-procedure">
         <step>
             <Path>gradle/libs.versions.toml</Path>
-            로 이동하여 다음 <code>kotlinx.serialization</code> 의존성을 정의합니다:
+            로 이동하여 다음 <code>kotlinx.serialization</code> 종속성을 정의합니다:
             <code-block lang="toml" code="[versions]&#10;kotlinx-serialization-json = &quot;1.11.0&quot;&#10;&#10;[libraries]&#10;kotlinx-serialization-json = { module = &quot;org.jetbrains.kotlinx:kotlinx-serialization-json&quot;, version.ref = &quot;kotlinx-serialization-json&quot; }&#10;&#10;[plugins]&#10;kotlinSerialization = { id = &quot;org.jetbrains.kotlin.plugin.serialization&quot;, version.ref = &quot;kotlin&quot; }"/>
         </step>
         <step>
             <p>
                 <Path>core/build.gradle.kts</Path>
-                로 이동하여 serialization 플러그인을 추가합니다:
+                로 이동하여 직렬화(serialization) 플러그인을 추가합니다:
             </p>
             <code-block lang="kotlin" code="plugins {&#10;    //...&#10;    alias(libs.plugins.kotlinSerialization)&#10;}"/>
         </step>
         <step>
             <p>
-                동일한 파일에서
+                같은 파일에서
                 <Path>commonMain</Path>
-                소스 세트에 새 의존성을 추가합니다:
+                소스 세트에 새 종속성을 추가합니다:
             </p>
             <code-block lang="kotlin" code="    sourceSets {&#10;        commonMain.dependencies {&#10;            // put your Multiplatform dependencies here&#10;            implementation(libs.kotlinx.serialization.json)&#10;        }&#10;        //...&#10;    }"/>
         </step>
         <step>
             IntelliJ IDEA에서
             <ui-path>Build | Sync Project with Gradle Files</ui-path>
-            를 선택하여 변경 사항을 적용합니다. Gradle import가 완료되면
+            를 선택하여 업데이트를 적용합니다. Gradle 가져오기가 완료되면
             <Path>Task.kt</Path>
-            파일이 정상적으로 컴파일될 것입니다.
+            파일이 성공적으로 컴파일되는 것을 확인할 수 있습니다.
         </step>
         <step>
             <Path>core/src/commonMain/kotlin/com/example/ktor</Path>
             로 이동하여
             <Path>model</Path>
-            이라는 새 패키지를 만듭니다.
+            이라는 새 패키지를 생성합니다.
         </step>
         <step>
             새 패키지 안에
             <Path>Task.kt</Path>
-            라는 새 파일을 만듭니다.
+            라는 새 파일을 생성합니다.
         </step>
         <step>
             <p>
@@ -354,15 +340,15 @@
                 <code>Task</code>
                 클래스에는 <code>kotlinx.serialization</code> 라이브러리의
                 <code>Serializable</code>
-                타입으로 어노테이션을 추가합니다:
+                타입으로 어노테이션을 지정합니다:
             </p>
             <code-block lang="kotlin" code="package com.example.ktor.model&#10;&#10;import kotlinx.serialization.Serializable&#10;&#10;enum class Priority {&#10;    Low, Medium, High, Vital&#10;}&#10;&#10;@Serializable&#10;data class Task(&#10;    val name: String,&#10;    val description: String,&#10;    val priority: Priority&#10;)"/>
         </step>
     </procedure>
 </chapter>
-<chapter title="서버 생성" id="create-server">
+<chapter title="서버 생성하기" id="create-server">
     <p>
-        다음 단계는 작업 관리자를 위한 서버 구현을 작성하는 것입니다.
+        다음 단계는 작업 관리자를 위한 서버 구현을 만드는 것입니다.
     </p>
     <procedure id="create-server-procedure">
         <step>
@@ -381,7 +367,7 @@
         </step>
         <step>
             <p>
-                동일한 패키지에 다음 클래스가 포함된 새 파일
+                같은 패키지 안에 다음 클래스를 포함하는 새 파일
                 <Path>InMemoryTaskRepository.kt</Path>
                 를 생성합니다:
             </p>
@@ -390,30 +376,30 @@
         <step>
             <p>
                 <Path>server/src/main/kotlin/.../Application.kt</Path>
-                로 이동하여 기존 코드를 아래 구현으로 바꿉니다:
+                로 이동하여 기존 코드를 아래 구현으로 교체합니다:
             </p>
             <code-block lang="kotlin" code="package com.example.ktor&#10;&#10;import com.example.ktor.model.InMemoryTaskRepository&#10;import com.example.ktor.model.Priority&#10;import com.example.ktor.model.Task&#10;import io.ktor.http.*&#10;import io.ktor.serialization.*&#10;import io.ktor.serialization.kotlinx.json.*&#10;import io.ktor.server.application.*&#10;import io.ktor.server.engine.*&#10;import io.ktor.server.netty.*&#10;import io.ktor.server.plugins.contentnegotiation.*&#10;import io.ktor.server.plugins.cors.routing.*&#10;import io.ktor.server.request.*&#10;import io.ktor.server.response.*&#10;import io.ktor.server.routing.*&#10;&#10;fun main() {&#10;    embeddedServer(Netty, port = 8080, host = &quot;0.0.0.0&quot;, module = Application::module)&#10;        .start(wait = true)&#10;}&#10;&#10;fun Application.module() {&#10;    install(ContentNegotiation) {&#10;        json()&#10;    }&#10;    install(CORS) {&#10;        allowHeader(HttpHeaders.ContentType)&#10;        allowMethod(HttpMethod.Delete)&#10;        // For ease of demonstration we allow any connections.&#10;        // Don't do this in production.&#10;        anyHost()&#10;    }&#10;    val repository = InMemoryTaskRepository()&#10;&#10;    routing {&#10;        route(&quot;/tasks&quot;) {&#10;            get {&#10;                val tasks = repository.allTasks()&#10;                call.respond(tasks)&#10;            }&#10;            get(&quot;/byName/{taskName}&quot;) {&#10;                val name = call.parameters[&quot;taskName&quot;]&#10;                if (name == null) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                    return@get&#10;                }&#10;                val task = repository.taskByName(name)&#10;                if (task == null) {&#10;                    call.respond(HttpStatusCode.NotFound)&#10;                    return@get&#10;                }&#10;                call.respond(task)&#10;            }&#10;            get(&quot;/byPriority/{priority}&quot;) {&#10;                val priorityAsText = call.parameters[&quot;priority&quot;]&#10;                if (priorityAsText == null) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                    return@get&#10;                }&#10;                try {&#10;                    val priority = Priority.valueOf(priorityAsText)&#10;                    val tasks = repository.tasksByPriority(priority)&#10;&#10;&#10;                    if (tasks.isEmpty()) {&#10;                        call.respond(HttpStatusCode.NotFound)&#10;                        return@get&#10;                    }&#10;                    call.respond(tasks)&#10;                } catch (ex: IllegalArgumentException) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                }&#10;            }&#10;            post {&#10;                try {&#10;                    val task = call.receive&lt;Task&gt;()&#10;                    repository.addOrUpdateTask(task)&#10;                    call.respond(HttpStatusCode.NoContent)&#10;                } catch (ex: IllegalStateException) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                } catch (ex: JsonConvertException) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                }&#10;            }&#10;            delete(&quot;/{taskName}&quot;) {&#10;                val name = call.parameters[&quot;taskName&quot;]&#10;                if (name == null) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                    return@delete&#10;                }&#10;                if (repository.removeTask(name)) {&#10;                    call.respond(HttpStatusCode.NoContent)&#10;                } else {&#10;                    call.respond(HttpStatusCode.NotFound)&#10;                }&#10;            }&#10;        }&#10;    }&#10;}"/>
             <p>
-                이 구현은 단순성을 위해 모든 라우팅 코드를 <code>Application.module()</code> 함수 안에 배치했다는 점을 제외하면 이전 튜토리얼과 매우 유사합니다.
+                이 구현은 단순성을 위해 모든 라우팅 코드를 <code>Application.module()</code> 함수 안에 배치했다는 점을 제외하면 이전 튜토리얼의 구현과 매우 유사합니다.
             </p>
             <p>
-                이 코드를 입력하고 import를 추가하면 여러 컴파일러 오류가 발생하는데, 이는 웹 클라이언트와의 통신을 위한 <Links href="server-cors.md" summary="필수 의존성: io.ktor:%artifact_name% 코드 예제: %example_name% 네이티브 서버 지원: ✅">CORS</Links> 플러그인을 포함하여 의존성으로 추가해야 하는 여러 Ktor 플러그인을 코드가 사용하고 있기 때문입니다.
+                이 코드를 입력하고 import를 추가하면 여러 컴파일러 오류가 발생하는데, 이는 웹 클라이언트와의 통신을 위한 <Links href="server-cors.md" summary="필수 종속성: io.ktor:%artifact_name% 코드 예제: %example_name% 네이티브 서버 지원: ✅">CORS</Links> 플러그인을 포함하여 종속성으로 추가해야 하는 여러 Ktor 플러그인을 코드가 사용하고 있기 때문입니다.
             </p>
         </step>
         <step>
-            <Path>settings.gradle.kts</Path>를 열고 Ktor 버전 카탈로그를 가져옵니다:
-            <code-block lang="kotlin" code="dependencyResolutionManagement {&#10;    versionCatalogs {&#10;        create(&quot;ktorLibs&quot;).from(&quot;io.ktor:ktor-version-catalog:3.6.1&quot;)&#10;    }&#10;}"/>
+            <Path>settings.gradle.kts</Path>를 열고 Ktor 버전 카탈로그(version catalog)를 가져옵니다:
+            <code-block lang="kotlin" code="dependencyResolutionManagement {&#10;    versionCatalogs {&#10;        create(&quot;ktorLibs&quot;).from(&quot;io.ktor:ktor-version-catalog:3.6.3&quot;)&#10;    }&#10;}"/>
         </step>
         <step>
             <p>
                 서버 모듈 빌드 파일(
                 <Path>server/build.gradle.kts</Path>
-                )을 열고 다음 의존성을 추가합니다:
+                )을 열고 다음 종속성을 추가합니다:
             </p>
             <code-block lang="kotlin" code="dependencies {&#10;    //...&#10;    implementation(ktorLibs.serialization.kotlinx.json)&#10;    implementation(ktorLibs.server.contentNegotiation)&#10;    implementation(ktorLibs.server.cors)&#10;}"/>
         </step>
         <step>
-            다시 한 번 메인 메뉴에서 <ui-path>Build | Sync Project with Gradle Files</ui-path>를 선택합니다.
+            메인 메뉴에서 다시 한 번 <ui-path>Build | Sync Project with Gradle Files</ui-path>를 선택합니다.
             가져오기가 완료되면 <code>ContentNegotiation</code> 타입과 <code>json()</code> 함수에 대한 import가 올바르게 작동하는 것을 확인할 수 있습니다.
         </step>
         <step>
@@ -421,18 +407,17 @@
         </step>
         <step>
             <p>
-                <a href="http://0.0.0.0:8080/tasks"></a>
-                및 <a href="http://0.0.0.0:8080/tasks/byPriority/Medium"></a>
-                으로 이동하여 JSON 형식의 작업 데이터가 포함된 서버 응답을 확인합니다.
+                <a href="http://0.0.0.0:8080/tasks"></a> 및
+                <a href="http://0.0.0.0:8080/tasks/byPriority/Medium"></a>으로 이동하여 JSON 형식의 작업이 포함된 서버 응답을 확인합니다.
                 <img style="block" src="full_stack_development_tutorial_run_server.gif"
                      width="707" border-effect="rounded" alt="브라우저에서의 서버 응답"/>
             </p>
         </step>
     </procedure>
 </chapter>
-<chapter title="클라이언트 생성" id="create-client">
+<chapter title="클라이언트 생성하기" id="create-client">
     <p>
-        클라이언트가 서버에 접근할 수 있도록 하려면 Ktor Client를 포함해야 합니다. 여기에는 세 가지 유형의 의존성이 필요합니다:
+        클라이언트가 서버에 접근할 수 있도록 하려면 Ktor Client를 포함해야 합니다. 여기에는 세 가지 유형의 종속성이 관련됩니다:
     </p>
     <list>
         <li>Ktor Client의 핵심 기능.</li>
@@ -442,16 +427,16 @@
     <procedure id="create-client-procedure">
         <step>
             <Path>app/shared/build.gradle.kts</Path>
-            로 이동하여 다음 의존성을 추가합니다:
+            로 이동하여 다음 종속성을 추가합니다:
             <code-block lang="kotlin" code="kotlin {&#10;    //...&#10;    sourceSets {&#10;        androidMain.dependencies {&#10;            //...&#10;            implementation(ktorLibs.client.android)&#10;        }&#10;        commonMain.dependencies {&#10;            //...&#10;            implementation(ktorLibs.client.core)&#10;            implementation(ktorLibs.client.contentNegotiation)&#10;            implementation(ktorLibs.serialization.kotlinx.json)&#10;        }&#10;        jvmMain.dependencies {&#10;            implementation(ktorLibs.client.cio)&#10;        }&#10;        iosMain.dependencies {&#10;            implementation(ktorLibs.client.darwin)&#10;        }&#10;        wasmJsMain.dependencies {&#10;            implementation(ktorLibs.client.js)&#10;        }&#10;    }&#10;}"/>
             <p>
-                이 작업이 완료되면 클라이언트가 Ktor Client를 감싸는 얇은 래퍼 역할을 할 <code>TaskApi</code> 타입을 추가할 수 있습니다.
+                이 작업이 완료되면 클라이언트가 Ktor Client를 감싸는 얇은 래퍼(wrapper) 역할을 하도록 <code>TaskApi</code> 타입을 추가할 수 있습니다.
             </p>
         </step>
         <step>
             메인 메뉴에서
             <ui-path>Build | Sync Project with Gradle Files</ui-path>를 선택하여
-            빌드 파일의 변경 사항을 반영합니다.
+            빌드 파일의 변경 사항을 적용합니다.
         </step>
         <step>
             <Path>app/shared/src/commonMain/kotlin/com/example/ktor</Path>
@@ -467,14 +452,12 @@
             </p>
             <code-block lang="kotlin" code="package com.example.ktor.network&#10;&#10;import io.ktor.client.HttpClient&#10;import io.ktor.client.plugins.contentnegotiation.ContentNegotiation&#10;import io.ktor.client.plugins.defaultRequest&#10;import io.ktor.serialization.kotlinx.json.json&#10;import kotlinx.serialization.json.Json&#10;&#10;fun createHttpClient() = HttpClient {&#10;    install(ContentNegotiation) {&#10;        json(Json {&#10;            encodeDefaults = true&#10;            isLenient = true&#10;            coerceInputValues = true&#10;            ignoreUnknownKeys = true&#10;        })&#10;    }&#10;    defaultRequest {&#10;        host = &quot;1.2.3.4&quot; // Replace with the IP address of your current machine.&#10;        port = 8080&#10;    }&#10;}"/>
             <p>
-                <code>1.2.3.4</code>를 현재 컴퓨터의 IP 주소로 바꿉니다. Android 가상 기기(AVD)나
-                iOS Simulator에서 실행되는 코드에서는 <code>0.0.0.0</code> 또는 <code>localhost</code>로의
-                호출이 불가능합니다.
+                <code>1.2.3.4</code>를 현재 머신의 IP 주소로 교체하세요. Android Virtual Device나 iOS 시뮬레이터에서 실행되는 코드에서는 <code>0.0.0.0</code> 또는 <code>localhost</code>로 호출할 수 없습니다.
             </p>
             <tip>
                 <p><b>IP 주소 확인 방법:</b></p>
                 <p>
-                    모바일 시뮬레이터는 <code>localhost</code>에 접근할 수 없으므로 실제 컴퓨터의 IP 주소가 필요합니다.
+                    모바일 시뮬레이터는 <code>localhost</code>에 접근할 수 없으므로 머신의 실제 IP 주소가 필요합니다.
                     IP 주소를 확인하려면 다음 명령 중 하나를 실행하세요:
                 </p>
                 <list>
@@ -488,7 +471,7 @@
             <p>
                 동일한
                 <Path>app/shared/.../network</Path>
-                패키지 안에 다음 구현을 포함하는 새
+                패키지에 다음 구현이 포함된 새
                 <Path>TaskApi.kt</Path>
                 파일을 만듭니다:
             </p>
@@ -498,8 +481,7 @@
             <p>
                 <Path>app/shared/.../App.kt</Path>
                 로 이동하여 코드를 아래 구현으로 교체합니다.
-                이 코드는 <code>TaskApi</code> 타입을 사용하여 서버에서 작업 목록을 가져온 다음,
-                각 작업의 이름을 컬럼에 표시합니다:
+                이 코드는 <code>TaskApi</code> 타입을 사용하여 서버에서 작업 목록을 가져온 다음, 각 작업의 이름을 열(column) 형태로 표시합니다:
             </p>
             <code-block lang="kotlin" code="package com.example.ktor&#10;&#10;import com.example.ktor.network.TaskApi&#10;import com.example.ktor.network.createHttpClient&#10;import com.example.ktor.model.Task&#10;import androidx.compose.foundation.layout.Column&#10;import androidx.compose.foundation.layout.fillMaxSize&#10;import androidx.compose.foundation.layout.safeContentPadding&#10;import androidx.compose.material3.Button&#10;import androidx.compose.material3.MaterialTheme&#10;import androidx.compose.material3.Text&#10;import androidx.compose.runtime.*&#10;import androidx.compose.ui.Alignment&#10;import androidx.compose.ui.Modifier&#10;import kotlinx.coroutines.launch&#10;&#10;@Composable&#10;fun App() {&#10;    MaterialTheme {&#10;        val httpClient = createHttpClient()&#10;        val taskApi = remember { TaskApi(httpClient) }&#10;        val tasks = remember { mutableStateOf(emptyList&lt;Task&gt;()) }&#10;        val scope = rememberCoroutineScope()&#10;&#10;        Column(&#10;            modifier = Modifier&#10;                .safeContentPadding()&#10;                .fillMaxSize(),&#10;            horizontalAlignment = Alignment.CenterHorizontally,&#10;        ) {&#10;            Button(onClick = {&#10;                scope.launch {&#10;                    tasks.value = taskApi.getAllTasks()&#10;                }&#10;            }) {&#10;                Text(&quot;Fetch Tasks&quot;)&#10;            }&#10;            for (task in tasks.value) {&#10;                Text(task.name)&#10;            }&#10;        }&#10;    }&#10;}"/>
         </step>
@@ -516,12 +498,12 @@
                      alt="iOS에서 실행 중인 앱" width="363" border-effect="rounded"/>
             </p>
             <note>
-                이 데모에서는 명확한 설명을 위해 과정을 단순화했습니다. 실제 애플리케이션에서는 암호화되지 않은 데이터를 네트워크를 통해 전송하지 않도록 주의해야 합니다.
+                이 데모에서는 명확성을 위해 과정을 단순화했습니다. 실제 애플리케이션에서는 네트워크를 통해 암호화되지 않은 데이터를 전송하지 않는 것이 매우 중요합니다.
             </note>
         </step>
         <step>
             <p>
-                Android 플랫폼에서는 애플리케이션에 명시적으로 네트워킹 권한을 부여하고 일반 텍스트(cleartext) 송수신을 허용해야 합니다. 이러한 권한을 활성화하려면
+                Android 플랫폼에서는 애플리케이션에 명시적으로 네트워킹 권한을 부여하고 일반 텍스트(cleartext)로 데이터를 송수신할 수 있도록 허용해야 합니다. 이러한 권한을 활성화하려면
                 <Path>app/androidApp/src/main/AndroidManifest.xml</Path>
                 을 열고 다음 설정을 추가합니다:
             </p>
@@ -530,7 +512,7 @@
         <step>
             <p>
                 <ui-path>app.androidApp</ui-path> 실행 구성을 사용하여 Android 애플리케이션을 실행합니다.
-                이제 Android 클라이언트도 정상적으로 실행되는 것을 확인할 수 있습니다:
+                이제 Android 클라이언트도 실행되는 것을 확인할 수 있습니다:
                 <img style="block" src="full_stack_development_tutorial_run_android.png"
                      alt="Android에서 실행 중인 앱" width="350" />
             </p>
@@ -567,30 +549,27 @@
         </step>
     </procedure>
 </chapter>
-<chapter title="UI 개선" id="improve-ui">
+<chapter title="UI 개선하기" id="improve-ui">
     <p>
-        이제 클라이언트가 서버와 통신하고 있지만, 아직 UI가 미흡합니다.
+        클라이언트가 이제 서버와 통신하고 있지만, 아직 매력적인 UI라고 보기는 어렵습니다.
     </p>
     <procedure id="improve-ui-procedure">
         <step>
             <p>
                 <Path>app/shared/src/commonMain/.../ktor</Path>
-                에 있는
+                에 위치한
                 <Path>App.kt</Path>
-                파일을 열고 기존 <code>App</code>을 아래의 <code>App</code> 및 <code>TaskCard</code>
-                컴포저블로 교체합니다:
+                파일을 열고 기존 <code>App</code>을 아래의 <code>App</code> 및 <code>TaskCard</code> 컴포저블로 교체합니다:
             </p>
             <code-block lang="kotlin" collapsed-title-line-number="31" collapsible="true" code="package com.example.ktor&#10;&#10;import com.example.ktor.network.TaskApi&#10;import com.example.ktor.model.Priority&#10;import com.example.ktor.model.Task&#10;import androidx.compose.foundation.layout.Column&#10;import androidx.compose.foundation.layout.Row&#10;import androidx.compose.foundation.layout.Spacer&#10;import androidx.compose.foundation.layout.fillMaxSize&#10;import androidx.compose.foundation.layout.fillMaxWidth&#10;import androidx.compose.foundation.layout.padding&#10;import androidx.compose.foundation.layout.safeContentPadding&#10;import androidx.compose.foundation.layout.width&#10;import androidx.compose.foundation.lazy.LazyColumn&#10;import androidx.compose.foundation.lazy.items&#10;import androidx.compose.foundation.shape.CornerSize&#10;import androidx.compose.foundation.shape.RoundedCornerShape&#10;import androidx.compose.material3.Card&#10;import androidx.compose.material3.MaterialTheme&#10;import androidx.compose.material3.OutlinedButton&#10;import androidx.compose.material3.Text&#10;import androidx.compose.runtime.*&#10;import androidx.compose.ui.Modifier&#10;import androidx.compose.ui.text.font.FontWeight&#10;import androidx.compose.ui.unit.dp&#10;import androidx.compose.ui.unit.sp&#10;import com.example.ktor.network.createHttpClient&#10;import kotlinx.coroutines.launch&#10;&#10;@Composable&#10;fun App() {&#10;    MaterialTheme {&#10;        val httpClient = createHttpClient()&#10;        val taskApi = remember { TaskApi(httpClient) }&#10;        var tasks by remember { mutableStateOf(emptyList&lt;Task&gt;()) }&#10;        val scope = rememberCoroutineScope()&#10;&#10;        LaunchedEffect(Unit) {&#10;            tasks = taskApi.getAllTasks()&#10;        }&#10;&#10;        LazyColumn(&#10;            modifier = Modifier&#10;                .safeContentPadding()&#10;                .fillMaxSize()&#10;        ) {&#10;            items(tasks) { task -&gt;&#10;                TaskCard(&#10;                    task,&#10;                    onDelete = {&#10;                        scope.launch {&#10;                            taskApi.removeTask(it)&#10;                            tasks = taskApi.getAllTasks()&#10;                        }&#10;                    },&#10;                    onUpdate = {&#10;                    }&#10;                )&#10;            }&#10;        }&#10;    }&#10;}&#10;&#10;@Composable&#10;fun TaskCard(&#10;    task: Task,&#10;    onDelete: (Task) -&gt; Unit,&#10;    onUpdate: (Task) -&gt; Unit&#10;) {&#10;    fun pickWeight(priority: Priority) = when (priority) {&#10;        Priority.Low -&gt; FontWeight.SemiBold&#10;        Priority.Medium -&gt; FontWeight.Bold&#10;        Priority.High, Priority.Vital -&gt; FontWeight.ExtraBold&#10;    }&#10;&#10;    Card(&#10;        modifier = Modifier.fillMaxWidth().padding(4.dp),&#10;        shape = RoundedCornerShape(CornerSize(4.dp))&#10;    ) {&#10;        Column(modifier = Modifier.padding(10.dp)) {&#10;            Text(&#10;                &quot;${task.name}: ${task.description}&quot;,&#10;                fontSize = 20.sp,&#10;                fontWeight = pickWeight(task.priority)&#10;            )&#10;&#10;            Row {&#10;                OutlinedButton(onClick = { onDelete(task) }) {&#10;                    Text(&quot;Delete&quot;)&#10;                }&#10;                Spacer(Modifier.width(8.dp))&#10;                OutlinedButton(onClick = { onUpdate(task) }) {&#10;                    Text(&quot;Update&quot;)&#10;                }&#10;            }&#10;        }&#10;    }&#10;}"/>
             <p>
                 이 구현을 통해 클라이언트는 이제 기본적인 기능을 갖추게 됩니다.
             </p>
             <p>
-                <code>LaunchedEffect</code> 타입을 사용하여 시작 시 모든 작업을 로드하고, <code>LazyColumn</code>
-                컴포저블을 통해 사용자가 작업을 스크롤하여 볼 수 있도록 합니다.
+                <code>LaunchedEffect</code> 타입을 사용하여 시작 시 모든 작업을 로드하며, <code>LazyColumn</code> 컴포저블을 통해 사용자가 작업을 스크롤할 수 있습니다.
             </p>
             <p>
-                마지막으로 별도의 <code>TaskCard</code> 컴포저블을 작성했으며, 이는 내부적으로 <code>Card</code>를
-                사용하여 각 <code>Task</code>의 세부 정보를 표시합니다. 작업을 삭제하고 업데이트할 수 있는 버튼도 추가되었습니다.
+                마지막으로 별도의 <code>TaskCard</code> 컴포저블을 작성하여 <code>Card</code>를 통해 각 <code>Task</code>의 세부 정보를 표시합니다. 작업을 삭제하고 수정할 수 있는 버튼도 추가되었습니다.
             </p>
         </step>
         <step>
@@ -603,35 +582,33 @@
         </step>
     </procedure>
 </chapter>
-<chapter title="업데이트 기능 추가" id="add-update-functionality">
+<chapter title="수정 기능 추가하기" id="add-update-functionality">
     <p>
-        클라이언트를 완성하기 위해 작업 세부 정보를 업데이트할 수 있는 기능을 추가합니다.
+        클라이언트를 완성하기 위해 작업 세부 정보를 수정할 수 있는 기능을 추가합니다.
     </p>
     <procedure id="add-update-func-procedure">
         <step>
             <Path>app/shared/src/commonMain/.../ktor</Path>
-            에 있는
+            의
             <Path>App.kt</Path>
             파일로 이동합니다.
         </step>
         <step>
             <p>
-                아래와 같이 <code>UpdateTaskDialog</code> 컴포저블과 필요한 import 문을 추가합니다:
+                아래와 같이 <code>UpdateTaskDialog</code> 컴포저블과 필요한 import를 추가합니다:
             </p>
             <code-block lang="kotlin" code="import androidx.compose.material3.TextField&#10;import androidx.compose.material3.TextFieldDefaults&#10;import androidx.compose.ui.graphics.Color&#10;import androidx.compose.ui.window.Dialog&#10;&#10;@Composable&#10;fun UpdateTaskDialog(&#10;    task: Task,&#10;    onConfirm: (Task) -&gt; Unit&#10;) {&#10;    var description by remember { mutableStateOf(task.description) }&#10;    var priorityText by remember { mutableStateOf(task.priority.toString()) }&#10;    val colors = TextFieldDefaults.colors(&#10;        focusedTextColor = Color.Blue,&#10;        focusedContainerColor = Color.White,&#10;    )&#10;&#10;    Dialog(onDismissRequest = {}) {&#10;        Card(&#10;            modifier = Modifier.fillMaxWidth().padding(4.dp),&#10;            shape = RoundedCornerShape(CornerSize(4.dp))&#10;        ) {&#10;            Column(modifier = Modifier.padding(10.dp)) {&#10;                Text(&quot;Update ${task.name}&quot;, fontSize = 20.sp)&#10;                TextField(&#10;                    value = description,&#10;                    onValueChange = { description = it },&#10;                    label = { Text(&quot;Description&quot;) },&#10;                    colors = colors&#10;                )&#10;                TextField(&#10;                    value = priorityText,&#10;                    onValueChange = { priorityText = it },&#10;                    label = { Text(&quot;Priority&quot;) },&#10;                    colors = colors&#10;                )&#10;                OutlinedButton(onClick = {&#10;                    val newTask = Task(&#10;                        task.name,&#10;                        description,&#10;                        try {&#10;                            Priority.valueOf(priorityText)&#10;                        } catch (e: IllegalArgumentException) {&#10;                            Priority.Low&#10;                        }&#10;                    )&#10;                    onConfirm(newTask)&#10;                }) {&#10;                    Text(&quot;Update&quot;)&#10;                }&#10;            }&#10;        }&#10;    }&#10;}"/>
             <p>
-                이 컴포저블은 대화상자(dialog box)로 <code>Task</code>의 세부 정보를 표시합니다. <code>description</code>과
-                <code>priority</code>는 수정할 수 있도록 <code>TextField</code> 컴포저블 내에 배치됩니다. 사용자가 업데이트 버튼을 누르면 <code>onConfirm()</code> 콜백이 트리거됩니다.
+                이 컴포저블은 대화상자(dialog box)에 <code>Task</code>의 세부 정보를 표시합니다. <code>description</code>과 <code>priority</code>는 <code>TextField</code> 컴포저블 내에 배치되어 수정할 수 있습니다. 사용자가 수정 버튼을 누르면 <code>onConfirm()</code> 콜백이 트리거됩니다.
             </p>
         </step>
         <step>
             <p>
-                동일한 파일에서 <code>App</code> 컴포저블을 업데이트합니다:
+                같은 파일에서 <code>App</code> 컴포저블을 업데이트합니다:
             </p>
             <code-block lang="kotlin" code="@Composable&#10;fun App() {&#10;    MaterialTheme {&#10;        val httpClient = createHttpClient()&#10;        val taskApi = remember { TaskApi(httpClient) }&#10;        var tasks by remember { mutableStateOf(emptyList&lt;Task&gt;()) }&#10;        val scope = rememberCoroutineScope()&#10;        var currentTask by remember { mutableStateOf&lt;Task?&gt;(null) }&#10;&#10;        LaunchedEffect(Unit) {&#10;            tasks = taskApi.getAllTasks()&#10;        }&#10;&#10;        if (currentTask != null) {&#10;            UpdateTaskDialog(&#10;                currentTask!!,&#10;                onConfirm = {&#10;                    scope.launch {&#10;                        taskApi.updateTask(it)&#10;                        tasks = taskApi.getAllTasks()&#10;                    }&#10;                    currentTask = null&#10;                }&#10;            )&#10;        }&#10;&#10;        LazyColumn(modifier = Modifier&#10;            .safeContentPadding()&#10;            .fillMaxSize()&#10;        ) {&#10;            items(tasks) { task -&gt;&#10;                TaskCard(&#10;                    task,&#10;                    onDelete = {&#10;                        scope.launch {&#10;                            taskApi.removeTask(it)&#10;                            tasks = taskApi.getAllTasks()&#10;                        }&#10;                    },&#10;                    onUpdate = {&#10;                        currentTask = task&#10;                    }&#10;                )&#10;            }&#10;        }&#10;    }&#10;}"/>
             <p>
-                선택된 현재 작업을 나타내는 추가 상태를 저장합니다. 이 값이 null이 아니면 <code>UpdateTaskDialog</code> 컴포저블을 호출하며, 이때 <code>onConfirm()</code> 콜백은
-                <code>TaskApi</code>를 사용하여 서버에 POST 요청을 보내도록 설정됩니다.
+                여기에서는 선택된 현재 작업을 나타내는 추가 상태를 저장합니다. 이 값이 null이 아니면 <code>UpdateTaskDialog</code> 컴포저블을 호출하고, <code>onConfirm()</code> 콜백에는 <code>TaskApi</code>를 사용하여 서버에 POST 요청을 전송하도록 설정합니다.
             </p>
             <p>
                 마지막으로 <code>TaskCard</code> 컴포저블을 생성할 때 <code>onUpdate()</code> 콜백을 사용하여 <code>currentTask</code> 상태 변수를 설정합니다.
@@ -640,27 +617,27 @@
         <step>
             클라이언트 애플리케이션을 다시 실행합니다. 이제 버튼을 사용하여 각 작업의 세부 정보를 업데이트할 수 있습니다.
             <img style="block" src="full_stack_development_tutorial_update_task.gif"
-                 alt="Android에서 작업 삭제하기" width="350" border-effect="rounded"/>
+                 alt="Android에서 작업 삭제 및 수정" width="350" border-effect="rounded"/>
         </step>
     </procedure>
 </chapter>
 <chapter title="다음 단계" id="next-steps">
     <p>
-        이 문서에서는 Kotlin Multiplatform 애플리케이션의 맥락에서 Ktor를 사용하는 방법을 배웠습니다. 이제 다양한 플랫폼을 대상으로 하는 여러 서비스와 클라이언트가 포함된 프로젝트를 생성할 수 있습니다.
+        이 글에서는 Kotlin Multiplatform 애플리케이션의 맥락에서 Ktor를 사용해 보았습니다. 이제 다양한 플랫폼을 대상으로 여러 서비스와 클라이언트를 포함하는 프로젝트를 생성할 수 있습니다.
     </p>
     <p>
-        살펴본 바와 같이 코드 중복이나 낭비 없이 기능을 구축할 수 있습니다. 프로젝트의 모든 계층에서 필요한 타입은
+        지금까지 살펴본 것처럼 코드 중복이나 불필요한 반복 없이 기능을 구축할 수 있습니다. 프로젝트의 모든 계층에서 필요한 타입은
         <Path>core</Path>
-        멀티플랫폼 모듈에 둘 수 있습니다. 서비스에서만 필요한 기능은
+        멀티플랫폼 모듈에 배치할 수 있습니다. 서비스에서만 필요한 기능은
         <Path>server</Path>
         모듈에 배치하고, 클라이언트에서만 필요한 기능은
         <Path>app</Path>
         모듈에 배치합니다.
     </p>
     <p>
-        이러한 형태의 개발에는 클라이언트와 서버 기술 모두에 대한 지식이 불가피하게 요구됩니다. 하지만 <a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html">Kotlin
+        이러한 방식의 개발에는 필연적으로 클라이언트와 서버 기술 모두에 대한 지식이 필요합니다. 하지만 <a href="https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html">Kotlin
         Multiplatform</a> 라이브러리와 <a href="https://www.jetbrains.com/lp/compose-multiplatform/">
-        Compose Multiplatform</a>을 활용하면 새로 배워야 할 학습량을 최소화할 수 있습니다. 처음에는 단일 플랫폼에만 집중하더라도 애플리케이션에 대한 수요가 늘어남에 따라 다른 플랫폼을 쉽게 추가할 수 있습니다.
+        Compose Multiplatform</a>을 사용하면 새로 배워야 하는 학습량을 최소화할 수 있습니다. 처음에는 단일 플랫폼에만 집중하더라도, 애플리케이션에 대한 수요가 늘어남에 따라 다른 플랫폼을 손쉽게 추가할 수 있습니다.
     </p>
 </chapter>
 </topic>

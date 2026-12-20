@@ -1617,6 +1617,10 @@
     "collapsed": true
   },
   {
+    "text": "kotlin.security",
+    "link": "security"
+  },
+  {
     "text": "kotlin.other-resources",
     "items": [
       {
@@ -1704,10 +1708,6 @@
       {
         "text": "kotlin.kotlin-pdf",
         "link": "kotlin-pdf"
-      },
-      {
-        "text": "kotlin.security",
-        "link": "security"
       },
       {
         "text": "kotlin.press-kit",

@@ -1,56 +1,58 @@
 [//]: # (title: クラス)
 
-> クラスを作成する前に、目的がデータの保存であるなら [データクラス](data-classes.md) の使用を検討してください。
-> あるいは、既存のクラスを最初から作り直すのではなく、[拡張](extensions.md) で既存のクラスを拡張することを考えてみましょう。
+> クラスを作成する前に、以下のことを検討してください：
+> * データを格納するには[データクラス](data-classes.md)を使用する。データクラスには、元のインスタンスを変更することなく変更されたコピーを作成できる[`copy()` 関数](data-classes.md#copying)が用意されています。
+> * 最初から新しいクラスを作成するのではなく、[拡張](extensions.md)を使用して既存のクラスを拡張する。
 >
 {style="tip"}
 
-他のオブジェクト指向言語と同様に、Kotlin では、再利用可能で構造化されたコードのために、データ（プロパティ）と振る舞い（関数）をカプセル化するために *クラス* を使用します。
+他のオブジェクト指向言語と同様に、Kotlinでは再利用可能で構造化されたコードのために、_クラス_ を使用してデータ（プロパティ）と振る舞い（メンバ関数）をカプセル化します。プロパティはオブジェクトのデータを保持し、[メンバ関数はそのデータを操作します](#member-functions-and-state)。
 
-クラスはオブジェクトの設計図（ブループリント）またはテンプレートであり、[コンストラクタ](#constructors-and-initializer-blocks) を介して作成します。[インスタンスを作成](#creating-instances) すると、その設計図に基づいた具体的なオブジェクトを作成することになります。
+クラスはオブジェクトの設計図またはテンプレートであり、[コンストラクタ](#constructors-and-initializer-blocks)を介して作成します。[クラスのインスタンスを作成する](#creating-instances)ことは、その設計図に基づいて具体的なオブジェクトを作成することを意味します。
 
-Kotlin はクラスを宣言するための簡潔な構文を提供します。クラスを宣言するには、`class` キーワードの後にクラス名を記述します。
+Kotlinは、クラスを宣言するための簡潔な構文を提供しています。クラスを宣言するには、`class` キーワードに続けてクラス名を記述します：
 
 ```kotlin
 class Person { /*...*/ }
 ```
 
-クラス宣言は以下で構成されます： 
-* **クラスヘッダー**: 以下を含みますが、これらに限定されません：
+クラス宣言は以下で構成されます：
+* **クラスヘッダー**（以下を含むがこれらに限定されません）：
   * `class` キーワード
   * クラス名
-  * 型パラメータ（もしあれば）
-  * [プライマリコンストラクタ](#primary-constructor)（オプション）
-* **クラスボディ**（オプション）: 波括弧 `{}` で囲まれ、次のような **クラスメンバー** を含みます：
+  * 型パラメータ（存在する場合）
+  * [プライマリコンストラクタ](#primary-constructor)（省略可能）
+* **クラスボディ**（省略可能）：波括弧 `{}` で囲まれ、以下のような**クラスメンバ**を含みます：
   * [セカンダリコンストラクタ](#secondary-constructors)
   * [初期化ブロック](#initializer-blocks)
   * [関数](functions.md)
   * [プロパティ](properties.md)
-  * [ネストしたクラスと内部クラス](nested-classes.md)
+  * [ネストしたクラスとインナークラス](nested-classes.md)
   * [オブジェクト宣言](object-declarations.md)
 
-クラスヘッダーとボディの両方を最小限に抑えることができます。クラスにボディがない場合は、波括弧 `{}` を省略できます。
+クラスヘッダーとボディはどちらも必要最小限に抑えることができます。
+クラスにボディがない場合は、波括弧 `{}` を省略できます：
 
 ```kotlin
-// プライマリコンストラクタを持つが、ボディのないクラス 
+// プライマリコンストラクタを持つが、ボディを持たないクラス
 class Person(val name: String, var age: Int)
 ```
 
-以下は、ヘッダーとボディを持つクラスを宣言し、そこから [インスタンスを作成](#creating-instances) する例です：
+以下は、ヘッダーとボディを持つクラスを宣言し、そこから[インスタンスを作成する](#creating-instances)例です：
 
 ```kotlin
-// name プロパティを初期化する
-// プライマリコンストラクタを持つ Person クラス
+// nameプロパティを初期化する
+// プライマリコンストラクタを持つPersonクラス
 class Person(val name: String) {
-    // age プロパティを持つクラスボディ
+    // ageプロパティを持つクラスボディ
     var age: Int = 0
 }
 
 fun main() {
-    // コンストラクタを呼び出して Person クラスのインスタンスを作成する
+    // コンストラクタを呼び出してPersonクラスのインスタンスを作成
     val person = Person("Alice")
 
-    // インスタンスのプロパティにアクセスする
+    // インスタンスのプロパティにアクセス
     println(person.name)
     // Alice
     println(person.age)
@@ -61,49 +63,51 @@ fun main() {
 
 ## インスタンスの作成 {id="creating-instances"}
 
-インスタンスは、プログラム内で操作するための実際のオブジェクトを構築するために、クラスを設計図として使用するときに作成されます。
+インスタンスは、プログラム内で実際に操作するオブジェクトを構築するための設計図としてクラスを使用するときに作成されます。
 
-クラスのインスタンスを作成するには、[関数](functions.md) を呼び出すのと同様に、クラス名の後に括弧 `()` を付けます。
+クラスのインスタンスを作成するには、[関数](functions.md)を呼び出すのと同様に、クラス名の後に丸括弧 `()` を記述します：
 
 ```kotlin
-// Person クラスのインスタンスを作成する
+// Personクラスのインスタンスを作成
 val anonymousUser = Person()
 ```
 
-Kotlin では、以下の方法でインスタンスを作成できます：
+Kotlinでは、以下の方法でインスタンスを作成できます：
 
-* **引数なし** (`Person()`): デフォルト値がクラスで宣言されている場合、それらを使用してインスタンスを作成します。
+* **引数なし** (`Person()`): クラス内で宣言されている場合、デフォルト値を使用してインスタンスを作成します。
 * **引数あり** (`Person(value)`): 特定の値を渡してインスタンスを作成します。
 
-作成したインスタンスは、ミュータブル（`var`）またはリードオンリー（`val`）の [変数](basic-syntax.md#variables) に代入できます。
+作成したインスタンスは、可変（`var`）または読み取り専用（`val`）の[変数](basic-syntax.md#variables)に代入できます：
 
 ```kotlin
 // デフォルト値を使用してインスタンスを作成し、
-// ミュータブルな変数に代入する
+// 可変変数に代入
 var anonymousUser = Person()
 
 // 特定の値を渡してインスタンスを作成し、
-// リードオンリーな変数に代入する
+// 読み取り専用変数に代入
 val namedUser = Person("Joe")
 ```
 
-インスタンスは、[`main()` 関数](basic-syntax.md#program-entry-point) 内、他の関数内、または別のクラス内など、必要な場所で作成できます。さらに、別の関数内でインスタンスを作成し、その関数を `main()` から呼び出すこともできます。
+インスタンスは、[`main()` 関数](basic-syntax.md#program-entry-point)内、他の関数内、または別のクラス内など、必要な場所ならどこでも作成できます。
+さらに、別の関数内でインスタンスを作成し、その関数を `main()` から呼び出すことも可能です。
 
-次のコードは、名前を保存するためのプロパティを持つ `Person` クラスを宣言しています。また、デフォルトのコンストラクタ値と特定の値の両方を使用してインスタンスを作成する方法も示しています。
+以下のコードは、名前を格納するためのプロパティを持つ `Person` クラスを宣言しています。
+また、デフォルトコンストラクタの値と特定の値の両方を使用してインスタンスを作成する方法も示しています：
 
 ```kotlin
-// デフォルト値で name を初期化する
+// nameをデフォルト値で初期化する
 // プライマリコンストラクタを持つクラスヘッダー
 class Person(val name: String = "Sebastian")
 
 fun main() {
-    // デフォルトのコンストラクタ値を使用してインスタンスを作成する
+    // デフォルトコンストラクタの値を使用してインスタンスを作成
     val anonymousUser = Person()
 
-    // 特定の値を渡してインスタンスを作成する
+    // 特定の値を渡してインスタンスを作成
     val namedUser = Person("Joe")
 
-    // インスタンスの name プロパティにアクセスする
+    // インスタンスのnameプロパティにアクセス
     println(anonymousUser.name)
     // Sebastian
     println(namedUser.name)
@@ -112,45 +116,126 @@ fun main() {
 ```
 {kotlin-runnable="true" id="create-instance-of-a-class"}
 
-> Kotlin では、他のオブジェクト指向プログラミング言語とは異なり、クラスのインスタンスを作成するときに `new` キーワードを使用する必要はありません。
+> 他のオブジェクト指向プログラミング言語とは異なり、Kotlinではクラスのインスタンスを作成する際に `new` キーワードを必要としません。
 >
 {style="note"}
 
-ネストしたクラス、内部クラス、および匿名内部クラスのインスタンス作成に関する情報は、[ネストしたクラス](nested-classes.md) セクションを参照してください。
+ネストしたクラス、インナークラス、および無名インナークラスのインスタンス作成の詳細については、[ネストしたクラス](nested-classes.md)のセクションを参照してください。
+
+## メンバ関数と状態 {id="member-functions-and-state"}
+
+クラスはそのデータを[プロパティ](properties.md)に格納し、振る舞いを[メンバ関数](functions.md#member-functions)で定義します。
+インスタンスの _状態（state）_ とは、クラス自身によって宣言された、あるいはスーパークラスから継承された、[バッキングフィールド](properties.md#backing-fields)を持つプロパティに格納されている値の集合のことです。
+
+他のすべてのメンバは状態を保持せず、バッキングフィールドが格納している状態を読み書きすることしかできません。これには、メンバ関数や、他のプロパティから値を計算する[カスタムゲッターまたはセッター](properties.md#custom-getters-and-setters)を持つプロパティが含まれます。
+
+`var` で宣言されたプロパティは可変であるため、メンバ関数でそれらを読み書きできます。
+各インスタンスは独自の状態を保持するため、あるインスタンスを変更しても他のインスタンスには影響しません：
+
+```kotlin
+// 可変のbalanceプロパティを持つクラス
+class BankAccount(val owner: String, var balance: Int = 0) {
+    // 状態を更新するメンバ関数
+    fun deposit(amount: Int) {
+        balance += amount
+    }
+
+    // 有効な場合にのみ状態を更新し、
+    // 更新が成功したかどうかを返すメンバ関数
+    fun withdraw(amount: Int): Boolean {
+        if (amount > balance) return false
+        balance -= amount
+        return true
+    }
+
+    // 状態を読み取るメンバ関数
+    fun describe(): String = "$owner has $balance coins"
+}
+
+fun main() {
+    val alice = BankAccount("Alice")
+    val bob = BankAccount("Bob", balance = 50)
+
+    // aliceインスタンスの状態を更新
+    alice.deposit(100)
+    println(alice.describe())
+    // Alice has 100 coins
+
+    // 引き出しに失敗した場合は状態が変更されない
+    println(alice.withdraw(500))
+    // false
+    println(alice.describe())
+    // Alice has 100 coins
+
+    // 引き出しに成功すると状態が更新される
+    println(alice.withdraw(30))
+    // true
+    println(alice.describe())
+    // Alice has 70 coins
+
+    // bobインスタンスは独自の独立した状態を維持する
+    println(bob.describe())
+    // Bob has 50 coins
+}
+```
+{kotlin-runnable="true" id="class-member-functions-state"}
+
+`val` プロパティは読み取り専用であるため、メンバ関数で再代入することはできません。
+上記の例の `owner` のように、インスタンスの生存期間中に一定である必要があるデータには `val` を使用してください。変更されるデータには `var` を使用します：
+
+```kotlin
+class BankAccount(val owner: String, var balance: Int = 0) {
+    fun rename(newOwner: String) {
+        // owner = newOwner // エラー: valは再代入できません
+        balance = 0 // OK: balanceはvarです
+    }
+}
+```
+
+> `val` 変数に代入されたインスタンスでメンバ関数を呼び出しても、そのインスタンスの状態が変更される可能性があります。`val` は _変数_ を読み取り専用にするものであり、それが指しているオブジェクトを変更不可能にするわけではありません。
+>
+{style="note"}
+
+プロパティの読み書きを制御する（例えば無効な値を拒否するなど）には、[カスタムゲッターまたはセッター](properties.md#custom-getters-and-setters)を定義します。状態をクラスの外部から隠したままにするには、プロパティを `private` に設定し、代わりにメンバ関数を公開します。詳細については、[可視性修飾子](visibility-modifiers.md)を参照してください。
 
 ## コンストラクタと初期化ブロック {id="constructors-and-initializer-blocks"}
 
-クラスのインスタンスを作成するとき、そのコンストラクタの 1 つを呼び出します。Kotlin のクラスは、1 つの [_プライマリコンストラクタ_](#primary-constructor) と、1 つ以上の [_セカンダリコンストラクタ_](#secondary-constructors) を持つことができます。
+クラスのインスタンスを作成する際、そのコンストラクタのいずれかを呼び出します。Kotlinのクラスは、1つの[_プライマリコンストラクタ_](#primary-constructor)と、1つ以上の[_セカンダリコンストラクタ_](#secondary-constructors)を持つことができます。
 
-プライマリコンストラクタは、クラスを初期化する主な方法です。クラスヘッダーで宣言します。セカンダリコンストラクタは、追加の初期化ロジックを提供します。クラスボディで宣言します。
+プライマリコンストラクタは、クラスを初期化する主な方法です。
+クラスヘッダーで宣言します。
+セカンダリコンストラクタは、追加の初期化ロジックを提供します。
+クラスボディで宣言します。
 
-プライマリコンストラクタとセカンダリコンストラクタはどちらもオプションですが、クラスには少なくとも 1 つのコンストラクタが必要です。
+プライマリコンストラクタとセカンダリコンストラクタはどちらも省略可能です。コンストラクタを明示的に宣言していないクラスでも、パラメータを持たない暗黙のプライマリコンストラクタを持ちます。詳細については、[コンストラクタのないクラス](#classes-without-constructors)を参照してください。
 
 ### プライマリコンストラクタ {id="primary-constructor"}
 
-プライマリコンストラクタは、インスタンスが [作成される](#creating-instances) ときに、その初期状態をセットアップします。
+プライマリコンストラクタは、インスタンスが[作成された](#creating-instances)ときの初期状態を設定します。
+プライマリコンストラクタの宣言はパラメータをリストアップするだけであり、コードを含めることはできません。プライマリコンストラクタの実行中に実行する必要があるコードは、クラスボディ内の[初期化ブロック](#initializer-blocks)に追加してください。
 
-プライマリコンストラクタを宣言するには、クラス名の後のクラスヘッダーに配置します。
-
-```kotlin
-class Person constructor(name: String) { /*...*/ }
-```
-
-プライマリコンストラクタに [アノテーション](annotations.md) や [可視性モディファイア](visibility-modifiers.md#constructors) がない場合は、`constructor` キーワードを省略できます。
+プライマリコンストラクタを宣言するには、クラスヘッダーのクラス名の後に配置します：
 
 ```kotlin
-class Person(name: String) { /*...*/ }
+class Person constructor(name: String) { /* クラスボディ */ }
 ```
 
-プライマリコンストラクタは、パラメータをプロパティとして宣言できます。リードオンリーなプロパティを宣言するには引数名の前に `val` キーワードを使用し、ミュータブルなプロパティには `var` キーワードを使用します。
+プライマリコンストラクタに[アノテーション](annotations.md)や[可視性修飾子](visibility-modifiers.md#constructors)がない場合は、`constructor` キーワードを省略できます：
 
 ```kotlin
-class Person(val name: String, var age: Int) { /*...*/ }
+class Person(name: String) { /* クラスボディ */ }
 ```
 
-これらのコンストラクタパラメータプロパティはインスタンスの一部として保存され、クラスの外部からアクセス可能です。
+プライマリコンストラクタでは、パラメータをプロパティとして宣言できます。引数名の前に `val` キーワードを使用すると読み取り専用プロパティになり、`var` キーワードを使用すると可変プロパティになります：
 
-また、プロパティではないプライマリコンストラクタパラメータを宣言することも可能です。これらのパラメータには前に `val` や `var` が付かないため、インスタンスには保存されず、クラスボディ内でのみ利用可能です。
+```kotlin
+class Person(val name: String, var age: Int) { /* クラスボディ */ }
+```
+
+これらのコンストラクタパラメータプロパティはインスタンスの一部として格納され、クラスの外部からアクセスできます。
+
+プロパティではないプライマリコンストラクタパラメータを宣言することも可能です。
+これらのパラメータの前には `val` や `var` が付いていないため、インスタンスには格納されず、クラスボディ内でのみ使用できます：
 
 ```kotlin
 // プロパティでもあるプライマリコンストラクタパラメータ
@@ -160,7 +245,7 @@ class PersonWithProperty(val name: String) {
     }
 }
 
-// プライマリコンストラクタパラメータのみ（プロパティとして保存されない）
+// プライマリコンストラクタパラメータのみ（プロパティとして格納されない）
 class PersonWithAssignment(name: String) {
     // 後で使用できるようにプロパティに代入する必要がある
     val displayName: String = name
@@ -171,33 +256,50 @@ class PersonWithAssignment(name: String) {
 }
 ```
 
-プライマリコンストラクタで宣言されたプロパティは、クラスの [メンバー関数](functions.md) からアクセスできます。
+プライマリコンストラクタで宣言されたプロパティには、クラスの[メンバ関数](functions.md#member-functions)からアクセスできます：
 
 ```kotlin
 // プロパティを宣言するプライマリコンストラクタを持つクラス
 class Person(val name: String, var age: Int) {
-    // クラスプロパティにアクセスするメンバー関数
+    // クラスプロパティにアクセスするメンバ関数
     fun introduce(): String {
         return "Hi, I'm $name and I'm $age years old."
     }
+
+    // クラスプロパティを更新するメンバ関数
+    fun celebrateBirthday() {
+        age++
+    }
+}
+
+fun main() {
+    val person = Person("Alice", 29)
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 29 years old.
+
+    // インスタンスのageプロパティを更新
+    person.celebrateBirthday()
+    println(person.introduce())
+    // Hi, I'm Alice and I'm 30 years old.
 }
 ```
+{kotlin-runnable="true" id="class-member-function-properties"}
 
-プライマリコンストラクタのプロパティにデフォルト値を割り当てることもできます。
+プライマリコンストラクタのプロパティにデフォルト値を割り当てることもできます：
 
 ```kotlin
-class Person(val name: String = "John", var age: Int = 30) { /*...*/ }
+class Person(val name: String = "John", var age: Int = 30) { /* クラスボディ */ }
 ```
 
-[インスタンス作成](#creating-instances) 時にコンストラクタに値が渡されない場合、プロパティはデフォルト値を使用します。
+[インスタンス作成](#creating-instances)時にコンストラクタに値が渡されない場合、プロパティはデフォルト値を使用します：
 
 ```kotlin
-// name と age のデフォルト値を含む
+// nameとageのデフォルト値を含む
 // プライマリコンストラクタを持つクラス
 class Person(val name: String = "John", var age: Int = 30)
 
 fun main() {
-    // デフォルト値を使用してインスタンスを作成する
+    // デフォルト値を使用してインスタンスを作成
     val person = Person()
     println("Name: ${person.name}, Age: ${person.age}")
     // Name: John, Age: 30
@@ -205,70 +307,74 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-primary-constructor"}
 
-プライマリコンストラクタのパラメータを使用して、クラスボディ内で直接追加のクラスプロパティを初期化できます。
+プライマリコンストラクタのパラメータを使用して、クラスボディ内で追加のクラスプロパティを直接初期化できます：
 
 ```kotlin
-// name と age のデフォルト値を含む
+// nameとageのデフォルト値を含む
 // プライマリコンストラクタを持つクラス
 class Person(
     val name: String = "John",
     var age: Int = 30
 ) {
     // プライマリコンストラクタのパラメータから
-    // description プロパティを初期化する
+    // descriptionプロパティを初期化
     val description: String = "Name: $name, Age: $age"
 }
 
 fun main() {
-    // Person クラスのインスタンスを作成する
+    // Personクラスのインスタンスを作成
     val person = Person()
-    // description プロパティにアクセスする
+    // descriptionプロパティにアクセス
     println(person.description)
     // Name: John, Age: 30
 }
 ```
 {kotlin-runnable="true" id="class-with-default-values"}
 
-関数と同様に、コンストラクタ宣言で [末尾のカンマ](coding-conventions.md#trailing-commas) を使用できます。
+関数と同様に、コンストラクタ宣言でも[末尾のカンマ](coding-conventions.md#trailing-commas)を使用できます：
 
 ```kotlin
 class Person(
     val name: String,
     val lastName: String,
     var age: Int,
-) { /*...*/ }
+) { /* クラスボディ */ }
 ```
+
+インスタンス作成時に初期化コードを実行したい場合は、クラスボディ内の[初期化ブロック](#initializer-blocks)を使用します。
 
 ### 初期化ブロック {id="initializer-blocks"}
 
-プライマリコンストラクタはクラスを初期化し、そのプロパティを設定します。ほとんどの場合、これは単純なコードで処理できます。
+プライマリコンストラクタはクラスを初期化し、そのプロパティを設定します。
+ほとんどの場合、これは単純なコードで処理できます。
 
-[インスタンス作成](#creating-instances) 中に、より複雑な操作を実行する必要がある場合は、そのロジックをクラスボディ内の *初期化ブロック* に配置します。これらのブロックは、プライマリコンストラクタの実行時に実行されます。
+[インスタンス作成](#creating-instances)時により複雑な処理を実行する必要がある場合は、クラスボディ内の _初期化ブロック_ にそのロジックを配置します。これらのブロックは、プライマリコンストラクタの実行時に実行されます。
 
-初期化ブロックは、`init` キーワードの後に波括弧 `{}` を付けて宣言します。初期化中に実行したいコードを波括弧の中に記述します。
+初期化ブロックは、`init` キーワードに続けて波括弧 `{}` で宣言します。
+初期化中に実行したいコードを波括弧の中に記述します：
 
 ```kotlin
-// name と age を初期化するプライマリコンストラクタを持つクラス
+// nameとageを初期化するプライマリコンストラクタを持つクラス
 class Person(val name: String, var age: Int) {
     init {
-        // 初期化ブロックはインスタンスの作成時に実行される
+        // インスタンス作成時に初期化ブロックが実行される
         println("Person created: $name, age $age.")
     }
 }
 
 fun main() {
-    // Person クラスのインスタンスを作成する
+    // Personクラスのインスタンスを作成
     Person("John", 30)
     // Person created: John, age 30.
 }
 ```
 {kotlin-runnable="true" id="class-with-initializer-block"}
 
-必要な数だけ初期化ブロック（`init {}`）を追加できます。これらは、プロパティの初期化子と共に、クラスボディに現れる順序で実行されます。
+初期化ブロック（`init {}`）は必要なだけ追加できます。これらは、プロパティの初期化子とともに、クラスボディに出現する順序で実行されます：
 
 ```kotlin
 //sampleStart
-// name と age を初期化するプライマリコンストラクタを持つクラス
+// nameとageを初期化するプライマリコンストラクタを持つクラス
 class Person(val name: String, var age: Int) {
     // 最初の初期化ブロック
     init {
@@ -276,7 +382,7 @@ class Person(val name: String, var age: Int) {
         println("Person created: $name, age $age.")
     }
 
-    // 2 番目の初期化ブロック
+    // 2番目の初期化ブロック
     init {
         // 最初の初期化ブロックの後に実行される
         if (age < 18) {
@@ -288,7 +394,7 @@ class Person(val name: String, var age: Int) {
 }
 
 fun main() {
-    // Person クラスのインスタンスを作成する
+    // Personクラスのインスタンスを作成
     Person("John", 30)
     // Person created: John, age 30.
     // John is an adult.
@@ -297,9 +403,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-second-initializer-block"}
 
-初期化ブロックではプライマリコンストラクタのパラメータを使用できます。例えば、上記のコードでは、最初の初期化子と 2 番目の初期化子の両方で、プライマリコンストラクタからの `name` と `age` パラメータを使用しています。
+初期化ブロックでは、プライマリコンストラクタのパラメータを使用できます。例えば上記のコードでは、1番目と2番目の初期化ブロックがプライマリコンストラクタの `name` と `age` パラメータを使用しています。
 
-`init` ブロックの一般的なユースケースはデータのバリデーションです。例えば、[`require` 関数](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html) を呼び出すことによって行います：
+`init` ブロックの一般的な使用例の1つは、データのバリデーション（検証）です。例えば、[`require` 関数](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html)を呼び出します：
 
 ```kotlin
 class Person(val age: Int) {
@@ -311,68 +417,70 @@ class Person(val age: Int) {
 
 ### セカンダリコンストラクタ {id="secondary-constructors"}
 
-Kotlin では、セカンダリコンストラクタは、プライマリコンストラクタ以外にクラスが持つことができる追加のコンストラクタです。セカンダリコンストラクタは、クラスを初期化するための複数の方法が必要な場合や、[Java との相互運用性](java-to-kotlin-interop.md) のために役立ちます。
+Kotlinでは、セカンダリコンストラクタはクラスがプライマリコンストラクタに加えて持つことができる追加のコンストラクタです。
+セカンダリコンストラクタは、クラスを初期化する方法が複数必要な場合や、[Javaとの相互運用性](java-to-kotlin-interop.md)のために役立ちます。
 
-セカンダリコンストラクタを宣言するには、クラスボディ内で `constructor` キーワードを使用し、括弧 `()` 内にコンストラクタパラメータを記述します。波括弧 `{}` 内にコンストラクタのロジックを追加します。
+セカンダリコンストラクタを宣言するには、クラスボディ内で `constructor` キーワードを使用し、丸括弧 `()` 内にコンストラクタパラメータを指定します。
+波括弧 `{}` 内にコンストラクタロジックを追加します：
 
 ```kotlin
-// name と age を初期化するプライマリコンストラクタを持つクラスヘッダー
+// nameとageを初期化するプライマリコンストラクタを持つクラスヘッダー
 class Person(val name: String, var age: Int) {
 
-    // age を String として受け取り、
-    // それを Int に変換するセカンダリコンストラクタ
+    // ageをStringとして受け取り、
+    // Intに変換するセカンダリコンストラクタ
     constructor(name: String, age: String) : this(name, age.toIntOrNull() ?: 0) {
         println("$name created with converted age: ${this.age}")
     }
 }
 
 fun main() {
-    // age を String として受け取るセカンダリコンストラクタを使用する
+    // ageをStringとして受け取るセカンダリコンストラクタを使用
     Person("Bob", "8")
     // Bob created with converted age: 8
 }
 ```
 {kotlin-runnable="true" id="class-with-secondary-constructor"}
 
-> `age.toIntOrNull() ?: 0` という式はエルビス演算子を使用しています。詳細については、[Null 安全性](null-safety.md#elvis-operator) を参照してください。
+> `age.toIntOrNull() ?: 0` という式はElvis演算子を使用しています。詳細については、[Null安全](null-safety.md#elvis-operator)を参照してください。
 >
 {style="tip"}
 
-上記のコードでは、セカンダリコンストラクタは `this` キーワードを介してプライマリコンストラクタに委譲し、`name` と整数に変換された `age` の値を渡しています。
+上記のコードでは、セカンダリコンストラクタは [`this` キーワード](this-expressions.md)を介してプライマリコンストラクタに委譲し、`name` と整数に変換された `age` の値を渡しています。`this` は現在のインスタンスを参照するため、`this.age` は作成中のインスタンスの `age` プロパティにアクセスします。
 
-Kotlin では、セカンダリコンストラクタはプライマリコンストラクタに委譲する必要があります。この委譲により、セカンダリコンストラクタのロジックが実行される前に、すべてのプライマリコンストラクタの初期化ロジックが確実に実行されます。
+クラスにプライマリコンストラクタがある場合、すべてのセカンダリコンストラクタは直接または間接的にプライマリコンストラクタへ委譲する必要があります。この委譲により、セカンダリコンストラクタのロジックが実行される前に、すべてのプライマリコンストラクタの初期化ロジックが確実に実行されます。
 
-コンストラクタの委譲には以下の種類があります： 
-* **直接的**: セカンダリコンストラクタが即座にプライマリコンストラクタを呼び出す場合。
-* **間接的**: あるセカンダリコンストラクタが別のセカンダリコンストラクタを呼び出し、それが最終的にプライマリコンストラクタに委譲する場合。
+コンストラクタの委譲には次の2通りがあります：
+* **直接委譲**: セカンダリコンストラクタがプライマリコンストラクタを直接呼び出します。
+* **間接委譲**: あるセカンダリコンストラクタが別のセカンダリコンストラクタを呼び出し、それが巡り巡ってプライマリコンストラクタへ委譲します。
 
-直接的および間接的な委譲がどのように機能するかを示す例を以下に示します：
+以下は、直接委譲と間接委譲がどのように機能するかを示す例です：
 
 ```kotlin
-// name と age を初期化するプライマリコンストラクタを持つクラスヘッダー
+// nameとageを初期化するプライマリコンストラクタを持つクラスヘッダー
 class Person(
     val name: String,
     var age: Int
 ) {
-    // プライマリコンストラクタへの 
-    // 直接的な委譲を行うセカンダリコンストラクタ
+    // プライマリコンストラクタへの直接委譲を行う
+    // セカンダリコンストラクタ
     constructor(name: String) : this(name, 0) {
         println("Person created with default age: $age and name: $name.")
     }
 
-    // 間接的な委譲を行うセカンダリコンストラクタ： 
-    // this("Bob") -> constructor(name: String) -> primary constructor
+    // 間接委譲を行うセカンダリコンストラクタ: 
+    // this("Bob") -> constructor(name: String) -> プライマリコンストラクタ
     constructor() : this("Bob") {
         println("New person created with default age: $age and name: $name.")
     }
 }
 
 fun main() {
-    // 直接的な委譲に基づくインスタンス作成
+    // 直接委譲に基づいてインスタンスを作成
     Person("Alice")
     // Person created with default age: 0 and name: Alice.
 
-    // 間接的な委譲に基づくインスタンス作成
+    // 間接委譲に基づいてインスタンスを作成
     Person()
     // Person created with default age: 0 and name: Bob.
     // New person created with default age: 0 and name: Bob.
@@ -380,12 +488,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-delegation"}
 
-初期化ブロック（`init {}`）を持つクラスでは、これらのブロック内のコードはプライマリコンストラクタの一部になります。セカンダリコンストラクタは最初にプライマリコンストラクタに委譲するため、すべての初期化ブロックとプロパティ初期化子はセカンダリコンストラクタのボディよりも前に実行されます。クラスにプライマリコンストラクタがない場合でも、委譲は暗黙的に発生します：
+初期化ブロック（`init {}`）を持つクラスでは、これらのブロック内のコードはプライマリコンストラクタの一部となります。
+セカンダリコンストラクタはまずプライマリコンストラクタに委譲するため、セカンダリコンストラクタのボディが実行される前に、すべての初期化ブロックとプロパティ初期化子が実行されます。クラスにプライマリコンストラクタがない場合でも、この委譲は暗黙的に発生します：
 
 ```kotlin
-// プライマリコンストラクタのないクラスヘッダー
+// プライマリコンストラクタを持たないクラスヘッダー
 class Person {
-    // 初期化ブロックはインスタンスの作成時に実行される
+    // インスタンス作成時に実行される初期化ブロック
     init {
         // セカンダリコンストラクタの前に実行される
         println("1. First initializer block runs")
@@ -399,42 +508,43 @@ class Person {
 }
 
 fun main() {
-    // Person クラスのインスタンスを作成する
+    // Personクラスのインスタンスを作成
     Person(1)
     // 1. First initializer block runs
-    // 2. Person 1 created
+    // 2. Person 1 is created
 }
 ```
 {kotlin-runnable="true" id="class-delegation-sequence"}
 
 ### コンストラクタのないクラス {id="classes-without-constructors"}
 
-コンストラクタ（プライマリまたはセカンダリ）を宣言していないクラスには、パラメータのない暗黙的なプライマリコンストラクタがあります。
+コンストラクタ（プライマリまたはセカンダリ）を一切宣言していないクラスには、パラメータのない暗黙のプライマリコンストラクタが存在します：
 
 ```kotlin
-// 明示的なコンストラクタのないクラス
+// 明示的なコンストラクタを持たないクラス
 class Person {
-    // プライマリまたはセカンダリコンストラクタが宣言されていない
+    // プライマリコンストラクタもセカンダリコンストラクタも宣言されていない
 }
 
 fun main() {
-    // 暗黙的なプライマリコンストラクタを使用して 
-    // Person クラスのインスタンスを作成する
+    // 暗黙のプライマリコンストラクタを使用して
+    // Personクラスのインスタンスを作成
     val person = Person()
 }
 ```
 
-この暗黙的なプライマリコンストラクタの可視性は public であり、どこからでもアクセスできることを意味します。クラスに公開コンストラクタを持たせたくない場合は、デフォルト以外の可視性を持つ空のプライマリコンストラクタを宣言してください。
+この暗黙のプライマリコンストラクタの可視性は `public` であり、どこからでもアクセスできることを意味します。
+クラスにパブリックコンストラクタを持たせたくない場合は、デフォルト以外の可視性を持つ空のプライマリコンストラクタを宣言してください：
 
 ```kotlin
 class Person private constructor() { /*...*/ }
 ```
 
-> JVM では、すべてのプライマリコンストラクタパラメータにデフォルト値がある場合、コンパイラはそれらのデフォルト値を使用する引数なしのコンストラクタを暗黙的に提供します。
+> JVM上では、プライマリコンストラクタのすべてのパラメータにデフォルト値がある場合、コンパイラはそれらのデフォルト値を使用する引数なしのコンストラクタを暗黙的に提供します。
 > 
-> これにより、引数なしのコンストラクタを介してクラスインスタンスを作成する [Jackson](https://github.com/FasterXML/jackson) や [Spring Data JPA](https://spring.io/projects/spring-data-jpa) などのライブラリで Kotlin を使いやすくなります。
+> これにより、引数なしコンストラクタを通じてクラスインスタンスを作成する [Jackson](https://github.com/FasterXML/jackson) や [Spring Data JPA](https://spring.io/projects/spring-data-jpa) などのライブラリをKotlinで利用しやすくなります。
 >
-> 次の例では、Kotlin はデフォルト値 `""` を使用する引数なしのコンストラクタ `Person()` を暗黙的に提供します。
+> 次の例では、Kotlinはデフォルト値 `""` を使用する引数なしのコンストラクタ `Person()` を暗黙的に提供します：
 > 
 > ```kotlin
 > class Person(val personName: String = "")
@@ -444,79 +554,149 @@ class Person private constructor() { /*...*/ }
 
 ## 継承 {id="inheritance"}
 
-Kotlin におけるクラスの継承を使用すると、既存のクラス（ベースクラス）から新しいクラス（派生クラス）を作成し、そのプロパティと関数を継承しながら、振る舞いを追加または変更できます。
+Kotlinにおけるクラスの継承を使用すると、既存のクラス（基底クラス）から新しいクラス（派生クラス）を作成し、そのプロパティや関数を継承しつつ、振る舞いを追加または変更できます。
 
-継承の階層や `open` キーワードの使用方法に関する詳細は、[継承](inheritance.md) セクションを参照してください。
+派生クラスにプライマリコンストラクタがある場合、基底クラスはそのパラメータに従ってそのプライマリコンストラクタで初期化される必要があります。
+
+派生クラスにプライマリコンストラクタがない場合、すべての[セカンダリコンストラクタ](#secondary-constructors)が基底クラス自体を初期化しなければなりません。各セカンダリコンストラクタは、基底クラスのコンストラクタ引数を伴う `super` キーワードを持つか、基底クラスを初期化する同じクラスの別のセカンダリコンストラクタに委譲する必要があります：
+
+```kotlin
+// 継承可能（open）な基底クラス
+open class Person(val name: String) {
+    init {
+        println("Person $name created")
+    }
+}
+
+// プライマリコンストラクタを持たない派生クラス
+class Student : Person {
+    var school: String
+
+    // superキーワードを使用して
+    // 基底クラスを初期化するセカンダリコンストラクタ
+    constructor(name: String) : super(name) {
+        school = "Unknown"
+    }
+
+    // スーパークラスを呼び出す別の
+    // セカンダリコンストラクタに委譲するセカンダリコンストラクタ
+    constructor(name: String, school: String) : this(name) {
+        this.school = school
+    }
+}
+
+fun main() {
+    val alice = Student("Alice")
+    // Person Alice created
+    println(alice.school)
+    // Unknown
+
+    val bob = Student("Bob", "Engineering University")
+    // Person Bob created
+    println(bob.school)
+    // Engineering University
+}
+```
+{kotlin-runnable="true" id="class-super-constructor"}
+
+異なるセカンダリコンストラクタから基底クラスの異なるコンストラクタを呼び出すことができます。
+
+継承階層と `open` キーワードの使用方法に関する詳細については、[継承](inheritance.md)のセクションを参照してください。
 
 ## 抽象クラス {id="abstract-classes"}
 
-Kotlin において、抽象クラス（abstract class）は直接インスタンス化できないクラスです。これらは、実際の振る舞いを定義する他のクラスによって継承されるように設計されています。この振る舞いは *実装（implementation）* と呼ばれます。
+Kotlinにおける抽象クラスとは、直接インスタンス化できないクラスのことです。抽象クラスは、実際の振る舞いを定義する他のクラスによって継承されるように設計されています。この振る舞いの定義は _実装_ と呼ばれます。
 
-抽象クラスは抽象プロパティや抽象関数を宣言でき、それらはサブクラスで実装されなければなりません。
+抽象クラスは、サブクラスで実装しなければならない抽象プロパティや抽象関数を宣言できます。
 
-抽象クラスもコンストラクタを持つことができます。これらのコンストラクタはクラスプロパティを初期化し、サブクラスに必要なパラメータを強制します。抽象クラスを宣言するには `abstract` キーワードを使用します。
+抽象クラスもコンストラクタを持つことができます。
+これらのコンストラクタは、クラスプロパティを初期化し、サブクラスに必要なパラメータを強制します。
+抽象クラスを宣言するには、`abstract` キーワードを使用します：
 
 ```kotlin
 abstract class Person(val name: String, val age: Int)
 ```
 
-抽象クラスは、抽象メンバーと非抽象メンバー（プロパティと関数）の両方を持つことができます。メンバーを抽象として宣言するには、明示的に `abstract` キーワードを使用する必要があります。
+抽象クラスは、抽象メンバと非抽象メンバ（プロパティおよび関数）の両方を持つことができます。
+メンバを抽象として宣言するには、明示的に `abstract` キーワードを使用する必要があります。
 
-抽象クラスや抽象関数には `open` キーワードを付ける必要はありません。なぜなら、それらはデフォルトで暗黙的に継承可能だからです。`open` キーワードの詳細については、[継承](inheritance.md#open-keyword) を参照してください。
+抽象クラスや抽象関数はデフォルトで暗黙的に継承可能であるため、`open` キーワードを付与する必要はありません。
+`open` キーワードの詳細については、[継承](inheritance.md#open-keyword)を参照してください。
 
-抽象メンバーは抽象クラス内に実装を持ちません。サブクラスまたは継承クラスにおいて、`override` 関数またはプロパティを使用して実装を定義します。
+抽象メンバは、抽象クラス内には実装を持ちません。
+サブクラスまたは継承クラスで、`override` 関数またはプロパティを使用して実装を定義します：
 
 ```kotlin
-// name と age を宣言するプライマリコンストラクタを持つ抽象クラス
+// nameとageを宣言するプライマリコンストラクタを持つ抽象クラス
 abstract class Person(
     val name: String,
     val age: Int
 ) {
-    // 抽象メンバー 
-    // 実装は提供されず、
-    // サブクラスで実装されなければならない
+    // 抽象メンバ
+    // 実装は提供せず、
+    // サブクラスで実装する必要がある
     abstract fun introduce()
 
-    // 非抽象メンバー（実装を持つ）
+    // 非抽象メンバ（実装を持つ）
     fun greet() {
         println("Hello, my name is $name.")
     }
 }
 
-// 抽象メンバーの実装を提供するサブクラス
+// 抽象メンバの実装を提供するサブクラス
 class Student(
     name: String,
     age: Int,
     val school: String
 ) : Person(name, age) {
+    // サブクラス独自の状態を保持する可変プロパティ
+    var credits: Int = 0
+
+    // 状態を更新するメンバ関数
+    fun enroll(course: String, courseCredits: Int) {
+        credits += courseCredits
+        println("$name enrolled in $course.")
+    }
+
     override fun introduce() {
-        println("I am $name, $age years old, and I study at $school.")
+        println("I am $name, $age years old, and I study at $school with $credits credits.")
     }
 }
 
 fun main() {
-    // Student クラスのインスタンスを作成する
+    // Studentクラスのインスタンスを作成
     val student = Student("Alice", 20, "Engineering University")
     
-    // 非抽象メンバーを呼び出す
+    // 非抽象メンバを呼び出す
     student.greet()
     // Hello, my name is Alice.
     
-    // オーバーライドされた抽象メンバーを呼び出す
+    // オーバーライドされた抽象メンバを呼び出す
     student.introduce()
-    // I am Alice, 20 years old, and I study at Engineering University.
+    // I am Alice, 20 years old, and I study at Engineering University with 0 credits.
+
+    // インスタンスの状態を更新
+    student.enroll("Thermodynamics", 5)
+    // Alice enrolled in Thermodynamics.
+    student.enroll("Linear Algebra", 3)
+    // Alice enrolled in Linear Algebra.
+
+    // 更新された状態を出力
+    student.introduce()
+    // I am Alice, 20 years old, and I study at Engineering University with 8 credits.
 }
 ```
 {kotlin-runnable="true" id="abstract-class"}
 
 ## コンパニオンオブジェクト {id="companion-objects"}
 
-Kotlin では、各クラスに 1 つの [コンパニオンオブジェクト](object-declarations.md#companion-objects) を持たせることができます。コンパニオンオブジェクトは、クラスのインスタンスを作成せずにクラス名を使用してそのメンバーにアクセスできるようにするオブジェクト宣言の一種です。
+Kotlinでは、各クラスに1つの[コンパニオンオブジェクト](object-declarations.md#companion-objects)を持たせることができます。
+コンパニオンオブジェクトはオブジェクト宣言の一種であり、クラスのインスタンスを作成することなく、クラス名を使用してそのメンバにアクセスできるようにします。
 
-クラスのインスタンスを作成せずに呼び出せる関数を作成する必要があり、かつその関数が論理的にクラスに関連付けられている（ファクトリ関数など）場合、クラス内のコンパニオン [オブジェクト宣言](object-declarations.md) の内部でそれを宣言できます。
+クラスのインスタンスを作成せずに呼び出せるものの、論理的にはそのクラスに関連している関数（ファクトリ関数など）を作成する必要がある場合を考えてみましょう。その場合、クラス内のコンパニオン[オブジェクト宣言](object-declarations.md)の中にその関数を宣言できます：
 
 ```kotlin
-// name プロパティを宣言するプライマリコンストラクタを持つクラス
+// nameプロパティを宣言するプライマリコンストラクタを持つクラス
 class Person(
     val name: String
 ) {
@@ -535,6 +715,6 @@ fun main() {
 ```
 {kotlin-runnable="true" id="class-with-companion-object"}
 
-クラス内にコンパニオンオブジェクトを宣言すると、クラス名のみを修飾子として使用してそのメンバーにアクセスできます。
+クラス内にコンパニオンオブジェクトを宣言すると、クラス名のみを修飾子として使用してそのメンバにアクセスできます。
 
-詳細については、[コンパニオンオブジェクト](object-declarations.md#companion-objects) を参照してください。
+詳細については、[コンパニオンオブジェクト](object-declarations.md#companion-objects)を参照してください。

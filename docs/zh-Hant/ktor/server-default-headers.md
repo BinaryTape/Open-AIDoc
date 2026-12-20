@@ -11,33 +11,36 @@
 
 <tldr>
 <p>
-<b>必要相依性</b>：<code>io.ktor:%artifact_name%</code>
+<b>必要相依性</b>: <code>io.ktor:%artifact_name%</code>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許您在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links> 支援</b>：✅
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，可讓你在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>: ✅
 </p>
+
 </tldr>
 
-[%plugin_name%](%plugin_api_link%) 外掛程式會將標準的 `Server` 與 `Date` 標頭新增至每個回應中。此外，您還可以提供額外的預設標頭並覆寫 `Server` 標頭。
+[%plugin_name%](%plugin_api_link%) 外掛程式會將標準的 `Server` 與 `Date` 標頭加入每個回應中。此外，你還可以提供額外的預設標頭並覆寫 `Server` 標頭。
 
 ## 新增相依性 {id="add_dependencies"}
 
 <p>
-    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的建置指令碼中：
+    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至你的建置指令碼：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a>來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a>來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -48,8 +51,8 @@
 ## 安裝 %plugin_name% {id="install_plugin"}
 
 <p>
-    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至您的應用程式，請在指定的 <Links href="server-modules.md" summary="模組允許您透過將路由分組來組織應用程式結構。">模組</Links> 中將其傳遞給 <code>install</code> 函式。
-    以下範例展示如何安裝 <code>%plugin_name%</code>：
+    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至你的應用程式，請在指定的 <Links href="server-modules.md" summary="模組可讓你透過分組路由來建構應用程式。">模組</Links>中將其傳遞給 <code>install</code> 函式。
+    以下範例示範如何安裝 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -67,12 +70,13 @@
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
     <code>%plugin_name%</code> 外掛程式也可以<a href="server-plugins.md#install-route">安裝到特定路由</a>。
-    如果您需要為不同的應用程式資源設定不同的 <code>%plugin_name%</code> 配置，這將會非常實用。
+    如果你需要針對不同的應用程式資源使用不同的 <code>%plugin_name%</code> 配置，這會非常有用。
 </p>
 
-## 設定 %plugin_name% {id="configure"}
+## 配置 %plugin_name% {id="configure"}
 ### 新增額外標頭 {id="add"}
 若要自訂預設標頭清單，請使用 `header(name, value)` 函式將所需的標頭傳遞給 `install`。`name` 參數接受 `HttpHeaders` 值，例如：
 ```kotlin
@@ -80,7 +84,7 @@
         header(HttpHeaders.ETag, "7c876b7e")
     }
 ```
-若要新增自訂標頭，請將其名稱作為字串值傳入：
+若要新增自訂標頭，請將其名稱作為字串值傳遞：
 ```kotlin
     install(DefaultHeaders) {
         header("Custom-Header", "Some value")
@@ -94,4 +98,4 @@
         header(HttpHeaders.Server, "Custom")
     }
 ```
-請注意，基於效能考量，`Date` 標頭已被快取，無法透過使用 `%plugin_name%` 來進行覆寫。
+請注意，基於效能考量，`Date` 標頭已進行快取，無法透過 `%plugin_name%` 覆寫。

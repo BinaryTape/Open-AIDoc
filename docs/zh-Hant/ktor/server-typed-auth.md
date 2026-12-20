@@ -1,4 +1,4 @@
-[//]: # (title: 型別安全驗證)
+[//]: # (title: 型別安全的驗證)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="experimental"/>
@@ -13,32 +13,32 @@
 </tldr>
 
 <link-summary>
-型別安全驗證方案 API 將 principal 型別繫結至路由，讓您無需進行轉換或 null 檢查即可讀取非 null 的 principal。
+型別安全的驗證方案 API 將 Principal 型別繫結至路由，讓你可以讀取非 null 的 Principal，無需進行轉換或 null 檢查。
 </link-summary>
 
-Ktor 提供了型別安全驗證方案 API，將驗證方案繫結至 principal 型別。您只需建立一次方案，將該方案傳遞給路由，便能在無需轉換或 null 檢查的情況下讀取 principal。
+Ktor 提供型別安全的驗證方案 API，將驗證方案與 Principal 型別相繫結。你只需建立一次方案，將該方案傳遞給路由，即可在無需轉換或 null 檢查的情況下讀取 Principal。
 
-> 此 API 是 [`install(Authentication)`](server-auth.md) 做法的替代方案。這兩種 API 均可在同一個應用程式中使用，且您可以將使用其中一種 API 的路由巢狀嵌入使用另一種 API 的路由中。
+> 此 API 是 [`install(Authentication)`](server-auth.md) 方式的替代方案。這兩種 API 可以在同一個應用程式中使用，且你可以將使用其中一種 API 的路由巢狀嵌入到使用另一種 API 的路由中。
 > 
 {style="tip"}
 
 ## 新增相依性 {id="add_dependencies"}
 
-若要使用型別化驗證，請將 `ktor-server-auth` 構件新增至您的建置指令碼：
+若要使用型別化驗證，請將 `ktor-server-auth` 構件新增至你的建置指令碼中：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -50,19 +50,20 @@ Ktor 提供了型別安全驗證方案 API，將驗證方案繫結至 principal 
 
 <var name="artifact_name" value="ktor-server-auth-jwt"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.server.auth.jwt"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -74,19 +75,20 @@ Ktor 提供了型別安全驗證方案 API，將驗證方案繫結至 principal 
 
 <var name="artifact_name" value="ktor-server-auth-api-key"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.server.auth.apiKey"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor version catalog</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -94,9 +96,9 @@ Ktor 提供了型別安全驗證方案 API，將驗證方案繫結至 principal 
     </TabItem>
 </Tabs>
 
-## 啟用此 API {id="prerequisites"}
+## 啟用 API {id="prerequisites"}
 
-此 API 標記為 `@ExperimentalKtorApi`，因此您必須選擇加入 (opt in)：
+該 API 標記有 `@ExperimentalKtorApi`，因此你必須選擇啟用：
 
 ```kotlin
 @OptIn(ExperimentalKtorApi::class)
@@ -115,9 +117,9 @@ kotlin {
 }
 ```
 
-## 定義 principal {id="principal"}
+## 定義 Principal {id="principal"}
 
-Principal 代表應用程式與已驗證呼叫者關聯的身分或其他資訊。Principal 型別必須為非 null。
+Principal 代表應用程式與已通過驗證的呼叫者關聯的身分或其他資訊。Principal 型別必須為非 null。
 
 ```kotlin
 data class User(
@@ -128,7 +130,7 @@ data class User(
 
 ## 建立方案 {id="create-scheme"}
 
-每種驗證方法都提供一個工廠函式，該函式接受 principal 型別、名稱和設定區塊。`validate {}` 區塊會傳回您的 principal 型別，或在憑據被拒絕時傳回 `null`：
+每種驗證方法都提供了一個工廠函式，接受 Principal 型別、名稱以及配置區塊。`validate {}` 區塊會傳回你的 Principal 型別，若憑據被拒絕則傳回 `null`：
 
 ```kotlin
 val jwtAuth = jwt<User>("my-jwt") {
@@ -144,24 +146,24 @@ val jwtAuth = jwt<User>("my-jwt") {
 }
 ```
 
-此工廠會傳回一個值。將其儲存並傳遞給需要它的路由。
+工廠函式會傳回一個值。將其儲存並傳遞給需要它的路由。
 
-| 工廠函式 | 構件 | 備註 |
+| 工廠函式                                | 構件                       | 備註                                    |
 |-------------------------------------|----------------------------|-----------------------------------------|
-| `basic<P>()` | `ktor-server-auth` | 請參閱 [Ktor Server 中的基本驗證](server-basic-auth.md) |
-| `digest<P>()` | `ktor-server-auth` | 僅限 JVM。請參閱 [Ktor Server 中的摘要驗證](server-digest-auth.md) |
-| `bearer<P>()` | `ktor-server-auth` | 請參閱 [Ktor Server 中的 Bearer 驗證](server-bearer-auth.md) |
-| `form<P>()` | `ktor-server-auth` | 請參閱 [Ktor Server 中的表單驗證](server-form-based-auth.md) |
-| `session<S, P>()` | `ktor-server-auth` | 請參閱[型別安全工作階段驗證](server-typed-session-auth.md) |
-| `apiKey<P>()` | `ktor-server-auth-api-key` | 請參閱 [API 金鑰驗證](server-api-key-auth.md) |
-| `jwt<P>()` | `ktor-server-auth-jwt` | 僅限 JVM。請參閱 [JSON Web Tokens](server-jwt.md) |
-| `oauth2()`, `oauth2Session<P, S>()` | `ktor-server-auth` | 請參閱 [OAuth 2.0 流程](server-oauth2-flows.md) |
+| `basic<P>()`                        | `ktor-server-auth`         | 請參閱 [Ktor Server 中的 Basic 驗證](server-basic-auth.md)            |
+| `digest<P>()`                       | `ktor-server-auth`         | 僅限 JVM。請參閱 [Ktor Server 中的 Digest 驗證](server-digest-auth.md) |
+| `bearer<P>()`                       | `ktor-server-auth`         | 請參閱 [Ktor Server 中的 Bearer 驗證](server-bearer-auth.md)           |
+| `form<P>()`                         | `ktor-server-auth`         | 請參閱 [Ktor Server 中基於表單的驗證](server-form-based-auth.md)       |
+| `session<S, P>()`                   | `ktor-server-auth`         | 請參閱 [型別安全的 Session 驗證](server-typed-session-auth.md)    |
+| `apiKey<P>()`                       | `ktor-server-auth-api-key` | 請參閱 [API Key 驗證](server-api-key-auth.md)          |
+| `jwt<P>()`                          | `ktor-server-auth-jwt`     | 僅限 JVM。請參閱 [JSON Web Tokens](server-jwt.md)         |
+| `oauth2()`, `oauth2Session<P, S>()` | `ktor-server-auth`         | 請參閱 [OAuth 2.0 流程](server-oauth2-flows.md)          |
 
-方案名稱必須是唯一的。如果您使用相同名稱建立了兩個不同的方案，當路由嘗試使用第二個方案時將會失敗。
+方案名稱必須具備唯一性。如果你建立了兩個同名但不同的方案，當路由嘗試使用第二個方案時將會失敗。
 
 ## 保護路由 {id="protect-routes"}
 
-若要保護路由，請將方案傳遞至 `authenticateWith()` 函式。在該區塊內部，`call.principal` 具有該方案所定義的 principal 型別，且保證為非 null：
+若要保護路由，請將方案傳遞給 `authenticateWith()` 函式。在此區塊內，`call.principal` 具有該方案所定義的 Principal 型別，且保證為非 null：
 
 ```kotlin
 routing {
@@ -176,7 +178,7 @@ routing {
 
 ## 將驗證設為選用 {id="optional"}
 
-當路由需要同時為已登入和匿名呼叫者提供服務時，請使用 `authenticateWithOptional()` 函式。在該區塊內部，使用 `call.principalOrNull` 來存取 principal：
+當路由需要同時為已登入和匿名呼叫者提供服務時，請使用 `authenticateWithOptional()` 函式。在此區塊內，使用 `call.principalOrNull` 來存取 Principal：
 
 ```kotlin
 routing {
@@ -189,13 +191,13 @@ routing {
 }
 ```
 
-不帶憑據的請求會成功，並使 `call.principalOrNull` 保持為 `null`。帶有無效憑據的請求仍會失敗。
+沒有憑據的請求會執行成功，並使 `call.principalOrNull` 為 `null`。帶有無效憑據的請求則仍然會失敗。
 
-## 接受多個方案 {id="any-of"}
+## 接受多種方案 {id="any-of"}
 
-使用 `authenticateWithAnyOf()` 函式在同一個路由上接受多個方案。Ktor 會依照您列出的順序嘗試各個方案，第一個成功的方案將提供 principal。
+使用 `authenticateWithAnyOf()` 函式可在同一個路由上接受多種方案。Ktor 會依你列出的順序嘗試這些方案，並由第一個成功的方案提供 Principal。
 
-所有方案產生的 principal 必須符合您在呼叫時宣告的通用型別：
+所有方案都必須產生符合共同型別的 Principal，該型別由你在呼叫時宣告：
 
 ```kotlin
 interface AppUser {
@@ -222,15 +224,15 @@ routing {
 }
 ```
 
-> 在 `authenticateWithAnyOf()` 內部，僅有 `call.principal` 可用。屬於單一方案的額外功能（例如[工作階段方案](server-typed-session-auth.md)中的 `call.session`）則無法使用。
+> 在 `authenticateWithAnyOf()` 內部，僅 `call.principal` 可用。屬於單一方案的額外屬性（例如在 [Session 方案](server-typed-session-auth.md) 中的 `call.session`）則無法使用。
 >
 {style="note"}
 
 ## 允許匿名呼叫者 {id="anonymous"}
 
-使用 `orAnonymous()` 函式建構一個為無憑據呼叫者提供服務的方案。不帶憑據的請求將取得您的區塊所傳回的 principal。帶有無效憑據的請求仍會失敗。
+使用 `orAnonymous()` 函式可以建置一個為無憑據呼叫者提供服務的方案。沒有憑據的請求將取得你區塊所傳回的 Principal。帶有無效憑據的請求則仍然會失敗。
 
-結果會是一個其 principal 型別為兩者之通用超型別 (common supertype) 的方案：
+其結果是一個方案，其 Principal 型別為兩者的共同超型別：
 
 ```kotlin
 interface Identity
@@ -259,9 +261,9 @@ routing {
 }
 ```
 
-## 轉換 principal {id="map-principal"}
+## 轉換 Principal {id="map-principal"}
 
-使用 `mapPrincipal()` 函式將 principal 轉換為另一種型別，例如從資料庫載入使用者記錄：
+使用 `mapPrincipal()` 函式可將 Principal 轉換為另一種型別，例如從資料庫中載入使用者記錄：
 
 ```kotlin
 data class AppUser(val id: String, val email: String)
@@ -273,11 +275,11 @@ val appAuth = jwtAuth.mapPrincipal { jwtUser ->
 }
 ```
 
-轉換僅在方案產生 principal 之後執行。如果轉換傳回 `null`，請求將會被拒絕並傳回 `401 Unauthorized`。
+轉換作業僅在該方案已產生 Principal 後才會執行。如果轉換傳回 `null`，該請求將被拒絕並回應 `401 Unauthorized`。
 
 ## 檢查角色 {id="roles"}
 
-角色檢查為自選啟用 (opt-in)。定義實作 `AuthenticationRole` 的角色型別，然後使用 `withRoles()` 建構具備角色感知能力的方案：
+角色檢查為自選啟用。定義一個實作 `AuthenticationRole` 的角色型別，然後使用 `withRoles()` 建置具備角色感知的方案：
 
 ```kotlin
 enum class Role : AuthenticationRole {
@@ -289,7 +291,7 @@ val roleAuth = jwtAuth.withRoles { user ->
 }
 ```
 
-`withRoles {}` 區塊會在每次驗證成功的請求中執行。您可以用它從資料庫、快取或 principal 本身載入角色。
+`withRoles {}` 區塊會在驗證成功後，於每個請求上執行。可用它從資料庫、快取或 Principal 本身載入角色。
 
 使用 `roles` 參數宣告路由所需的角色：
 
@@ -304,9 +306,9 @@ routing {
 }
 ```
 
-通過驗證但缺少所需角色的呼叫者會收到 `403 Forbidden`。呼叫者必須具備集合中的所有角色，而非僅具備其中之一。
+通過驗證但缺少必要角色的呼叫者會收到 `403 Forbidden`。呼叫者必須具備集合中的所有角色，而不僅僅是其中之一。
 
-傳入 `roles = null` 可解析角色但不強制要求任何角色。這在處理常式自行做出判斷時非常有用：
+傳遞 `roles = null` 可以在不要求任何角色的情況下解析角色。當處理常式自行決定時，這非常有用：
 
 ```kotlin
 authenticateWith(roleAuth, roles = null) {
@@ -320,16 +322,16 @@ authenticateWith(roleAuth, roles = null) {
 }
 ```
 
-`roles` 屬性僅存在於具備角色感知能力的路由內部。在由一般方案保護的路由上，它將無法通過編譯。
+`roles` 屬性僅存在於具備角色感知的路由內部。在受一般方案保護的路由上，它將無法通過編譯。
 
 ## 處理失敗情況 {id="failures"}
 
-可能發生兩種失敗情況，且它們是分開處理的：
+可能發生的錯誤有兩種情況，並且會分別處理：
 
 * `onUnauthorized` 在驗證失敗時執行。預設回應為 `401 Unauthorized`。
-* `onForbidden` 在驗證成功但呼叫者缺少所需角色時執行。預設回應為 `403 Forbidden`。
+* `onForbidden` 在驗證成功但呼叫者缺少必要角色時執行。預設回應為 `403 Forbidden`。
 
-在方案上設定處理常式，以涵蓋使用該方案的每個路由：
+在方案上設定處理常式，以涵蓋所有使用該方案的路由：
 
 ```kotlin
 val jwtAuth = jwt<User>("my-jwt") {
@@ -351,7 +353,7 @@ val roleAuth = jwtAuth.withRoles(
 }
 ```
 
-或者在單一路由上設定處理常式，這將會覆寫方案層級的設定：
+或者在單一路由上設定處理常式，這會覆寫方案層級的設定：
 
 ```kotlin
 authenticateWith(
@@ -373,11 +375,11 @@ Ktor 依以下順序尋找未授權處理常式：
 
 1. 傳遞給 `authenticateWith()` 的處理常式。
 2. 在方案上設定的 `onUnauthorized` 處理常式。
-3. 提供者的預設挑戰機制 (challenge)。
+3. 提供者的預設質詢（challenge）。
 
-如果它們都未回應，請求將失敗並傳回 `401 Unauthorized`。
+如果皆未回應，請求將失敗並傳回 `401 Unauthorized`。
 
-對於 `authenticateWithAnyOf()`，處理常式會接收一個將方案名稱對應至失敗原因的 Map，讓您可以回報每個方案失敗的原因：
+對於 `authenticateWithAnyOf()`，處理常式會接收一個將方案名稱對應至失敗原因的 Map，因此你可以回報每個方案失敗的原因：
 
 ```kotlin
 authenticateWithAnyOf<AppUser>(
@@ -392,9 +394,9 @@ authenticateWithAnyOf<AppUser>(
 }
 ```
 
-## 與傳統 API 結合 {id="mixing"}
+## 與傳統 API 結合使用 {id="mixing"}
 
-這兩種驗證 API 均可在同一個應用程式中使用。您可以將型別安全路由巢狀嵌入由指定名稱的提供者 API 保護的路由中，或將基於提供者的路由巢狀嵌入型別安全路由中：
+這兩種驗證 API 均可在同一個應用程式中使用。你可以將型別安全的路由巢狀嵌入到由具名提供者 API 保護的路由內，或將基於提供者的路由巢狀嵌入到型別安全路由內：
 
 ```kotlin
 routing {
@@ -426,7 +428,7 @@ routing {
 
 ## 限制 {id="limitations"}
 
-* 此 API 處於實驗階段。它可能會在次要版本中變更。
-* 此 API 使用 Kotlin 上下文參數 (context parameters)，需要 Kotlin 2.4.0 或 `-Xcontext-parameters` 編譯器選項。
-* `authenticateWithAnyOf()` 函式僅提供 `call.principal`。特定於方案的屬性（例如 `call.session`）在其中無法使用。
-* 目前沒有與 LDAP 提供者等效的型別安全版本。請改為在型別化的 `validate {}` 區塊內部呼叫 [`ldapAuthenticate()`](server-ldap.md)。
+* 此 API 仍處於實驗階段（experimental）。可能會在次要版本中有所變更。
+* 此 API 使用 Kotlin 上下文參數，需要 Kotlin 2.4.0 或 `-Xcontext-parameters` 編譯器選項。
+* `authenticateWithAnyOf()` 函式僅提供 `call.principal`。方案特有的屬性（例如 `call.session`）在其中無法使用。
+* 目前沒有與 LDAP 提供者等效的型別安全版本。請改在具型別的 `validate {}` 區塊內呼叫 [`ldapAuthenticate()`](server-ldap.md)。

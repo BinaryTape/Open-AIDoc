@@ -13,46 +13,50 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="resource-routing"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
-<link-summary>Resourcesプラグインを使用すると、型安全なルーティングを実装できます。</link-summary>
+<link-summary>Resources プラグインを使用すると、型安全なルーティングを実装できます。</link-summary>
 
-Ktorは、型安全な[ルーティング](server-routing.md)を実装できる [Resources](https://api.ktor.io/ktor-resources/io.ktor.resources/-resources/index.html) プラグインを提供しています。これを行うには、型付きルートとして機能するクラスを作成し、そのクラスに `@Resource` キーワードでアノテーションを付加する必要があります。なお、`@Resource` アノテーションは kotlinx.serialization ライブラリによって提供される `@Serializable` の振る舞いを持ちます。
+Ktor は、型安全な[ルーティング](server-routing.md)を実装するための [Resources](https://api.ktor.io/ktor-resources/io.ktor.resources/-resources/index.html) プラグインを提供しています。これを実現するには、型付きルートとして機能するクラスを作成し、そのクラスに `@Resource` キーワードでアノテーションを付与する必要があります。なお、`@Resource` アノテーションには kotlinx.serialization ライブラリによって提供される `@Serializable` の振る舞いが含まれています。
 
-> Ktorクライアントは、サーバーに対して[型付きリクエスト](client-resources.md)を送信する機能を提供します。
+> Ktor クライアントには、サーバーに対して[型付きリクエスト](client-resources.md)を送信する機能が備わっています。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 ### kotlinx.serialization の追加 {id="add_serialization"}
 
-[リソースクラス](#resource_classes)は `@Serializable` の振る舞いを持つ必要があるため、[Setup](https://github.com/Kotlin/kotlinx.serialization#setup) セクションで説明されているようにKotlinシリアライゼーションプラグインを追加する必要があります。
+[リソースクラス](#resource_classes)は `@Serializable` の振る舞いを持つ必要があるため、[セットアップ (Setup)](https://github.com/Kotlin/kotlinx.serialization#setup) セクションの説明に従って Kotlin serialization プラグインを追加する必要があります。
 
 ### %plugin_name% 依存関係の追加 {id="add_plugin_dependencies"}
 
 <p>
     <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
             Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
             Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
@@ -64,15 +68,16 @@ Ktorは、型安全な[ルーティング](server-routing.md)を実装できる 
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
-    次の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、
+    指定した<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内で <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
 </p>
 <list>
     <li>
         <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
+        <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -88,10 +93,10 @@ Ktorは、型安全な[ルーティング](server-routing.md)を実装できる 
 
 <snippet id="resource_classes_server">
 
-各リソースクラスには `@Resource` アノテーションを付加する必要があります。
-以下では、単一のパスセグメントの定義、クエリパラメータやパスパラメータなど、リソースクラスのいくつかの例を見ていきます。
+各リソースクラスには `@Resource` アノテーションを付与する必要があります。
+以下では、単一のパスセグメントの定義、クエリパラメータやパスパラメータなど、いくつかのリソースクラスの例を見ていきます。
 
-### リソースのURL {id="resource_url"}
+### リソース URL {id="resource_url"}
 
 以下の例は、`/articles` パスに応答するリソースを指定する `Articles` クラスを定義する方法を示しています。
 
@@ -104,16 +109,16 @@ class Articles()
 
 ### クエリパラメータを持つリソース {id="resource_query_param"}
 
-以下の `Articles` クラスには、[クエリパラメータ](server-requests.md#query_parameters)として機能する文字列プロパティ `sort` があり、`sort` クエリパラメータを持つパス `/articles?sort=new` に応答するリソースを定義できます。
+以下の `Articles` クラスには、[クエリパラメータ](server-requests.md#query_parameters)として機能する `sort` 文字列プロパティがあり、`/articles?sort=new` のように `sort` クエリパラメータが付いたパスに応答するリソースを定義できます。
 
 ```kotlin
 @Resource("/articles")
 class Articles(val sort: String? = "new")
 ```
 
-### ネストされたクラスを持つリソース {id="resource_nested"}
+### ネストしたクラスを持つリソース {id="resource_nested"}
 
-クラスをネストして、複数のパスセグメントを含むリソースを作成できます。この場合、ネストされたクラスには外部クラスの型を持つプロパティが必要であることに注意してください。
+クラスをネストして、複数のパスセグメントを含むリソースを作成できます。この場合、ネストされたクラスには外部クラスの型のプロパティを持たせる必要があることに注意してください。
 以下の例は、`/articles/new` パスに応答するリソースを示しています。
 
 ```kotlin
@@ -136,13 +141,13 @@ class Articles() {
 }
 ```
 
-例として、このリソースは `/articles/12` への応答に使用できます。
+例として、このリソースは `/articles/12` に応答するために使用できます。
 
 </snippet>
 
-### 例: CRUD操作用のリソース {id="example_crud"}
+### 例: CRUD 操作用のリソース {id="example_crud"}
 
-上記の例をまとめて、CRUD操作用の `Articles` リソースを作成してみましょう。
+上記の例をまとめ、CRUD 操作用の `Articles` リソースを作成してみましょう。
 
 ```kotlin
 @Resource("/articles")
@@ -158,13 +163,13 @@ class Articles(val sort: String? = "new") {
 }
 ```
 
-このリソースは、すべての記事の一覧表示、新しい記事の投稿、編集などに使用できます。次のセクションで、このリソースに対する[ルートハンドラーの定義](#define_route)方法を見ていきます。
+このリソースは、すべての記事の一覧表示、新しい記事の投稿、記事の編集などに使用できます。次の章では、このリソースの[ルートハンドラーを定義する](#define_route)方法について説明します。
 
-> 完全な例はこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。
+> 完全なサンプルコードはこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。
 
 ## ルートハンドラーの定義 {id="define_route"}
 
-型付きリソースに対する[ルートハンドラーを定義](server-routing.md#define_route)するには、動詞関数（`get`、`post`、`put` など）にリソースクラスを渡す必要があります。
+型付きリソースの[ルートハンドラーを定義する](server-routing.md#define_route)には、リソースクラスを HTTP 動詞関数（`get`、`post`、`put` など）に渡す必要があります。
 例えば、以下のルートハンドラーは `/articles` パスに応答します。
 
 ```kotlin
@@ -182,7 +187,7 @@ fun Application.module() {
 }
 ```
 
-以下の例は、[例: CRUD操作用のリソース](#example_crud) で作成した `Articles` リソースに対してルートハンドラーを定義する方法を示しています。ルートハンドラー内では、パラメータとして `Article` にアクセスし、そのプロパティ値を取得できる点に注意してください。
+以下の例は、[例: CRUD 操作用のリソース](#example_crud) で作成した `Articles` リソースのルートハンドラーを定義する方法を示しています。ルートハンドラー内では、`Article` にパラメータとしてアクセスし、そのプロパティ値を取得できる点に注目してください。
 
 ```kotlin
 fun Application.module() {
@@ -201,7 +206,7 @@ fun Application.module() {
             call.respondText("An article is saved", status = HttpStatusCode.Created)
         }
         get<Articles.Id> { article ->
-            // idが ${article.id} の記事を表示 ...
+            // ID が ${article.id} の記事を表示 ...
             call.respondText("An article with id ${article.id}", status = HttpStatusCode.OK)
         }
         get<Articles.Id.Edit> { article ->
@@ -220,55 +225,55 @@ fun Application.module() {
 }
 ```
 
-各エンドポイントでのリクエスト処理に関するヒントをいくつか紹介します。
+各エンドポイントのリクエスト処理に関するいくつかのポイントを以下に示します。
 
 - `get<Articles>`
 
    このルートハンドラーは、`sort` クエリパラメータに従ってソートされたすべての記事を返すことが想定されています。
-   例えば、これはすべての記事を含む[HTMLページ](server-responses.md#html)や[JSONオブジェクト](server-responses.md#object)になります。
+   例えば、すべての記事を含む [HTML ページ](server-responses.md#html) や [JSON オブジェクト](server-responses.md#object) などが考えられます。
 
 - `get<Articles.New>`
 
-   このエンドポイントは、新しい記事を作成するためのフィールドを含む[Webフォーム](server-responses.md#html)を応答として返します。
+   このエンドポイントは、新しい記事を作成するためのフィールドを含む [Web フォーム](server-responses.md#html) を返します。
 - `post<Articles>`
 
-   `post<Articles>` エンドポイントは、Webフォームを使用して送信された[パラメータ](server-requests.md#form_parameters)を受け取ることが想定されています。
-   Ktorでは、`ContentNegotiation` プラグインを使用してJSONデータを[オブジェクト](server-requests.md#objects)として受け取ることもできます。
+   `post<Articles>` エンドポイントは、Web フォームを使用して送信された[パラメータ](server-requests.md#form_parameters)を受け取ることが想定されています。
+   Ktor では、`ContentNegotiation` プラグインを使用して JSON データを[オブジェクト](server-requests.md#objects)として受け取ることも可能です。
 - `get<Articles.Id>`
 
-   このルートハンドラーは、指定された識別子を持つ記事を返すことが想定されています。
-   これは記事を表示する[HTMLページ](server-responses.md#html)や、記事データを含む[JSONオブジェクト](server-responses.md#object)になります。
+   このルートハンドラーは、指定された識別子（ID）を持つ記事を返すことが想定されています。
+   これは、記事を表示する [HTML ページ](server-responses.md#html) または記事データを含む [JSON オブジェクト](server-responses.md#object) のいずれかになります。
 - `get<Articles.Id.Edit>`
 
-  このエンドポイントは、既存の記事を編集するためのフィールドを含む[Webフォーム](server-responses.md#html)を応答として返します。
+  このエンドポイントは、既存の記事を編集するためのフィールドを含む [Web フォーム](server-responses.md#html) を返します。
 - `put<Articles.Id>`
 
-   `post<Articles>` エンドポイントと同様に、`put` ハンドラーはWebフォームを使用して送信された[フォームパラメータ](server-requests.md#form_parameters)を受け取ります。
+   `post<Articles>` エンドポイントと同様に、`put` ハンドラーは Web フォームを使用して送信された[フォームパラメータ](server-requests.md#form_parameters)を受け取ります。
 - `delete<Articles.Id>`
 
    このルートハンドラーは、指定された識別子を持つ記事を削除します。
 
-完全な例はこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。
+完全なサンプルコードはこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。
 
 ## リソースからのリンクの構築 {id="resource_links"}
 
-リソース定義はルーティングに使用するだけでなく、リンクの構築にも使用できます。
-これは_リバースルーティング_（reverse routing）と呼ばれることもあります。
-リソースからのリンクの構築は、[HTML DSL](server-html-dsl.md) で作成されたHTMLドキュメントにリンクを追加する必要がある場合や、[リダイレクトレスポンス](server-responses.md#redirect)を生成する必要がある場合に役立ちます。
+リソース定義はルーティングだけでなく、リンクを構築するためにも使用できます。
+これは_リバースルーティング (reverse routing)_と呼ばれることもあります。
+リソースからリンクを構築することは、[HTML DSL](server-html-dsl.md) で作成された HTML ドキュメントにこれらのリンクを追加する場合や、[リダイレクトレスポンス](server-responses.md#redirect)を生成する必要がある場合に役立ちます。
 
-`Resources` プラグインは `Application` をオーバーロードされた [href](https://api.ktor.io/ktor-server-resources/io.ktor.server.resources/href.html) メソッドで拡張し、`Resource` からリンクを生成できるようにします。例えば、以下のコードスニペットは[上記で定義した](#example_crud) `Edit` リソース用のリンクを作成します。
+`Resources` プラグインは、`Resource` からリンクを生成できるオーバーロードされた [href](https://api.ktor.io/ktor-server-resources/io.ktor.server.resources/href.html) メソッドで `Application` を拡張します。例えば、以下のコードスニペットは[上記で定義した](#example_crud) `Edit` リソース用のリンクを作成します。
 
 ```kotlin
 val link: String = href(Articles.Id.Edit(Articles.Id(id = 123)))
 ```
 
-祖父母にあたる `Articles` リソースがデフォルト値 `new` を持つ `sort` クエリパラメータを定義しているため、`link` 変数には以下が含まれます。
+親の親である `Articles` リソースがデフォルト値 `new` を持つ `sort` クエリパラメータを定義しているため、`link` 変数には以下が含まれます。
 
 ```
 /articles/123/edit?sort=new
 ```
 
-ホストとプロトコルを指定するURLを生成するには、`href` メソッドに `URLBuilder` を渡すことができます。
+ホストとプロトコルを指定する URL を生成するには、`href` メソッドに `URLBuilder` を渡します。
 この例に示すように、`URLBuilder` を使用して追加のクエリパラメータを指定することもできます。
 
 ```kotlin
@@ -285,7 +290,7 @@ https://ktor.io/articles?token=123
 
 ### 例 {id="example_build_links"}
 
-以下の例は、リソースから構築されたリンクをHTMLレスポンスに追加する方法を示しています。
+以下の例は、リソースから構築されたリンクを HTML レスポンスに追加する方法を示しています。
 
 ```kotlin
 get {
@@ -316,4 +321,4 @@ get {
 }
 ```
 
-完全な例はこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。
+完全なサンプルコードはこちらで確認できます: [resource-routing](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/resource-routing)。

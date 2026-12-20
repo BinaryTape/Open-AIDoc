@@ -1,6 +1,6 @@
 # Gradle
 
-より高度なカスタマイズを行うには、Gradle DSLを使用してデータベースを明示的に宣言できます。
+より高度なカスタマイズを行うために、Gradle DSLを使用して明示的にデータベースを宣言できます。
 
 ## SQLDelightの設定 {id="sqldelight-configuration"}
 
@@ -13,7 +13,7 @@
     sqldelight {
       databases {
         create("MyDatabase") {
-          // データベースの設定をここに記述します。
+          // Database configuration here.
         }
       }
     }
@@ -23,7 +23,7 @@
     sqldelight {
       databases {
         MyDatabase {
-          // データベースの設定をここに記述します。
+          // Database configuration here.
         }
       }
     }
@@ -35,13 +35,13 @@
 
 型: `Property<Boolean>`
 
-Nativeターゲット用。sqliteを自動的にリンクするかどうかを指定します。
-これは、プロジェクトがダイナミックフレームワーク（最近のKMPバージョンでのデフォルト）にコンパイルされる際に、sqliteをリンクするために必要なメタデータを追加します。
+Kotlin/Nativeターゲット用です。sqliteを自動的にリンクするかどうかを設定します。
+プロジェクトがダイナミックフレームワーク（最近のバージョンのKMPではデフォルト）にコンパイルされる際に、sqliteをリンクするために必要なメタデータを追加します。
 
-スタティックフレームワークの場合、このフラグは効果がないことに注意してください。
-プロジェクトをインポートするXcodeビルドで、リンカーフラグに `-lsqlite3` を追加する必要があります。
-あるいは、cocoapodsプラグインを介して [sqlite3](https://cocoapods.org/pods/sqlite3) podへの[プロジェクト依存関係を追加](https://kotlinlang.org/docs/native-cocoapods-libraries.html)してください。
-他に有効な可能性のあるオプションとして、cocoapodsの [`spec.libraries` 設定](https://guides.cocoapods.org/syntax/podspec.html#libraries) に `sqlite3` を追加する方法があります。例（Gradle Kotlin DSLの場合）: `extraSpecAttributes["libraries"] = "'c++', 'sqlite3'"`。
+なお、スタティックフレームワークの場合、このフラグは効果がありません。
+プロジェクトをインポートするXcodeのビルド側で、リンカーフラグに `-lsqlite3` を追加する必要があります。
+または、cocoapodsプラグインを介して[sqlite3](https://cocoapods.org/pods/sqlite3) podに[プロジェクト依存関係を追加](https://kotlinlang.org/docs/native-cocoapods-libraries.html)します。
+他に機能する可能性のある方法として、cocoapodsの[`spec.libraries` 設定](https://guides.cocoapods.org/syntax/podspec.html#libraries)に `sqlite3` を追加することもできます（例：Gradle Kotlin DSLの場合 `extraSpecAttributes["libraries"] = "'c++', 'sqlite3'"`）。
 
 デフォルトは `true` です。
 
@@ -54,13 +54,13 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
     linkSqlite = true
     ```
 
-## データベースの設定 {id="database-configuration"}
+## データベース設定 {id="database-configuration"}
 
 ### `packageName` {id="packagename"}
 
 型: `Property<String>`
 
-データベースクラスに使用されるパッケージ名。
+データベースクラスに使用されるパッケージ名です。
 
 === "Kotlin"
     ```kotlin
@@ -77,9 +77,9 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
 
 型: `ConfigurableFileCollection`
 
-プラグインが `.sq` および `.sqm` ファイルを検索するフォルダのコレクション。
+プラグインが `.sq` および `.sqm` ファイルを検索するフォルダのコレクションです。
 
-デフォルトは `src/[prefix]main/sqldelight` です。prefixは適用されているKotlinプラグインによって異なり、例えばマルチプラットフォームの場合は `common` になります。
+デフォルトは `src/[prefix]main/sqldelight` で、プレフィックスは適用されているKotlinプラグインによって異なります（例：マルチプラットフォームの場合は `common`）。
 
 === "Kotlin"
     ```kotlin
@@ -92,7 +92,7 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
 
 #### `srcDirs(vararg objects: Any)` {id="srcdirsvararg-objects-any"}
 
-プラグインが `.sq` および `.sqm` ファイルを検索するオブジェクトのコレクション。
+プラグインが `.sq` および `.sqm` ファイルを検索するオブジェクトのコレクションです。
 
 === "Kotlin"
     ```kotlin
@@ -109,8 +109,8 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
 
 型: `DirectoryProperty`
 
-プロジェクトルートからの相対パスで、`.db` スキーマファイルを保存するディレクトリ。
-これらのファイルは、マイグレーションの結果が最新のスキーマを持つデータベースになることを検証するために使用されます。
+プロジェクトルートからの相対パスで、`.db` スキーマファイルを保存するディレクトリです。
+これらのファイルは、マイグレーションによって最新のスキーマを持つデータベースが生成されることを検証するために使用されます。
 
 デフォルトは `null` です。
 `null` の場合、マイグレーション検証タスクは作成されません。
@@ -130,7 +130,7 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
 
 型: `Project`
 
-オプションで、他のGradleプロジェクトへのスキーマ依存関係を指定します[（以下を参照）](#schema-dependencies)。
+必要に応じて、他のGradleプロジェクトに対するスキーマ依存関係を指定します（[下記参照](#schema-dependencies)）。
 
 === "Kotlin"
     ```kotlin
@@ -147,12 +147,12 @@ Nativeターゲット用。sqliteを自動的にリンクするかどうかを�
 
 型: `String` または `Provider<MinimalExternalModuleDependency>`
 
-ターゲットとするSQL方言（ダイアレクト）。ダイアレクトはGradleの依存関係を使用して選択します。
-これらの依存関係は `app.cash.sqldelight:{dialect module}:{{ versions.sqldelight }}` のように指定できます。
-利用可能なダイアレクトについては以下を参照してください。
+対象とするSQLダイアレクト（方言）です。ダイアレクトはGradle依存関係を使用して選択します。
+これらの依存関係は `app.cash.sqldelight:{dialect module}:{{ versions.sqldelight }}` として指定できます。
+利用可能なダイアレクトは下記を参照してください。
 
-Androidプロジェクトの場合、SQLiteのバージョンは `minSdk` に基づいて自動的に選択されます。
-それ以外の場合、デフォルトは SQLite 3.18 です。
+Androidプロジェクトの場合、SQLiteバージョンは `minSdk` に基づいて自動的に選択されます。
+それ以外の場合は、デフォルトでSQLite 3.18になります。
 
 利用可能なダイアレクト:
 
@@ -169,6 +169,7 @@ Androidプロジェクトの場合、SQLiteのバージョンは `minSdk` に基
 * SQLite 3.38: `sqlite-3-38-dialect`
 * SQLite 3.39: `sqlite-3-39-dialect`
 * SQLite 3.44: `sqlite-3-44-dialect`
+* SQLite 3.45: `sqlite-3-45-dialect`
 
 === "Kotlin"
     ```kotlin
@@ -185,7 +186,7 @@ Androidプロジェクトの場合、SQLiteのバージョンは `minSdk` に基
 
 型: `Property<Boolean>`
 
-trueに設定すると、マイグレーションファイルにエラーがある場合にビルドプロセス中に失敗します。
+trueに設定すると、マイグレーションファイルにエラーがある場合、ビルドプロセス中に失敗します。
 
 デフォルトは `false` です。
 
@@ -204,7 +205,7 @@ trueに設定すると、マイグレーションファイルにエラーがあ�
 
 型: `Property<Boolean>`
 
-trueに設定すると、SQLDelightは `IS` を使用した際のNULL許容型の値との等価比較を置き換えません。
+trueに設定すると、SQLDelightは `IS` を使用した等価比較において、null許容型の値への置き換えを行いません。
 
 デフォルトは `false` です。
 
@@ -223,7 +224,7 @@ trueに設定すると、SQLDelightは `IS` を使用した際のNULL許容型�
 
 型: `Property<Boolean>`
 
-trueに設定すると、SQLDelightは非同期ドライバで使用するためのサスペンドクエリメソッド（suspending query methods）を生成します。
+trueに設定すると、SQLDelightは非同期ドライバーで使用するためのsuspendクエリメソッドを生成します。
 
 デフォルトは `false` です。
 
@@ -242,7 +243,7 @@ trueに設定すると、SQLDelightは非同期ドライバで使用するため
 
 型: `Property<Boolean>`
 
-trueに設定すると、各マイグレーションが適用されたかのように、`.sqm` ファイルからデータベースのスキーマが派生されます。
+trueに設定すると、各マイグレーションが適用されたかのように、`.sqm` ファイルからデータベースのスキーマが導出されます。
 falseの場合、スキーマは `.sq` ファイルで定義されます。
 
 デフォルトは `false` です。
@@ -262,9 +263,9 @@ falseの場合、スキーマは `.sq` ファイルで定義されます。
 
 型: `Property<Boolean>`
 
-trueに設定すると、SQLDelightは `SELECT *` ステートメントを、結果として得られる実際の各カラムを明示的に参照するように書き換えます。
+trueに設定すると、SQLDelightは `SELECT *` 文を書き換えて、結果となる実際の各カラムを明示的に参照するようにします。
 
-例えば、以下の `getAll` クエリは
+たとえば、以下の `getAll` クエリは
 ```sql
 CREATE TABLE hockey_player (
   id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
@@ -275,7 +276,7 @@ CREATE TABLE hockey_player (
 getAll:
 SELECT * FROM hockey_player;
 ```
-`SELECT hockey_player.id, hockey_player.name, hockey_player.number FROM hockey_player;` のように書き換えられます。
+`SELECT hockey_player.id, hockey_player.name, hockey_player.number FROM hockey_player;` に書き換えられます。
 
 デフォルトは `true` です。
 
@@ -294,15 +295,15 @@ SELECT * FROM hockey_player;
 
 型: `SetProperty<String>`
 
-生成されたモデルおよび展開された `SELECT *` プロジェクションから除外する `table.column` 値のセット。
-テーブル名とカラム名は、SQLDelightのスキーマソースと同じ大文字小文字を使用する必要があります。
-これはコード生成にのみ影響し、SQLスキーマや生成されるマイグレーション出力は変更しません。
+生成されたモデルおよび展開された `SELECT *` プロジェクションから除外する `table.column` 値のセットです。
+テーブル名とカラム名は、SQLDelightスキーマソースと同じ大文字・小文字を使用する必要があります。
+これはコード生成にのみ影響し、SQLスキーマや生成されるマイグレーションの出力は変更しません。
 
-これは、後続のスキーママイグレーションでカラムを削除する前に、生成されたKotlin APIを更新するために使用できます。
-設定されたテーブルやカラムが存在しない場合、またはモデルにバインドされたインサート、`SELECT` 結果カラム、または `RETURNING` 句がコード生成から除外されたカラムを明示的にリストしている場合、SQLDelightはコンパイルに失敗します。
-これはコード生成のみの設定であるため、削除されるまでの間、既存の除外されたカラムを書き込みから省略できるようにする責任はアプリケーション側にあります（例：NULL許容カラムにする、またはデフォルト値を設定するなど）。
+これは、後続のスキーママイグレーションでカラムが削除（DROP）される前に、生成されるKotlin APIを先行して更新するために使用できます。
+設定されたテーブルまたはカラムが存在しない場合、あるいはモデルにバインドされたINSERT、`SELECT` の結果カラム、または `RETURNING` 句でコード生成除外カラムが明示的に指定されている場合、SQLDelightはコンパイルエラーを発生させます。
+これはコード生成のみに影響するため、カラムが削除されるまでの間、まだ存在している除外カラムを書き込みから省略できるようにする責任はアプリケーション側にあります（例：null許容カラムにする、またはデフォルト値を設定するなど）。
 
-もし `.sq` ファイルに `CREATE TABLE` スキーマ定義が含まれている場合は、物理的なスキーママイグレーションで削除されるまで、スキーマ定義内に除外対象のカラムを保持しておいてください。カラムへの明示的なクエリ参照は削除しますが、スキーマソースは現在のデータベースの形状を反映したままにしておきます。
+`.sq` ファイルに `CREATE TABLE` スキーマ定義が含まれている場合は、物理的なスキーママイグレーションによって削除されるまで、スキーマ定義内にその除外カラムを残しておいてください。そのカラムへの明示的なクエリ参照は削除しますが、スキーマソースは現在のデータベース構造を反映したままにしておきます。
 
 デフォルトは空です。
 

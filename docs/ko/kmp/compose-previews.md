@@ -1,127 +1,154 @@
-[//]: # (title: Compose UI 프리뷰)
+[//]: # (title: Compose UI 미리보기)
 
-에뮬레이터를 실행하지 않고도 IDE(IntelliJ IDEA 및 Android Studio)에서 렌더링된 UI를 확인할 수 있도록 _프리뷰(preview)_ 컴포저블을 만들 수 있습니다.
-이 [Jetpack Compose 핵심 기능](https://developer.android.com/develop/ui/compose/tooling/previews)을 사용하면 다양한 구성에서 테스트 데이터를 사용하여 개별 컴포넌트를 쉽게 시각화할 수 있습니다.
-또한, [Compose Hot Reload](compose-hot-reload.md)를 사용하면 데스크톱 JVM 타겟에서 실행 중인 라이브 애플리케이션에 코드 변경 사항이 즉시 반영되는 것을 확인할 수 있습니다.
+에뮬레이터를 실행하지 않고도 IDE(IntelliJ IDEA 및 Android Studio)에서 UI가 렌더링된 모습을 확인하기 위해 컴포저블에 `@Preview`를 추가할 수 있습니다:
 
-> Kotlin 멀티플랫폼 프로젝트의 공통 코드(common code)에서 Compose 프리뷰를 활성화하려면, 프리뷰가 Android 라이브러리에 의존하므로 Android 타겟이 필요합니다.
+![IDE에서 컴포저블 미리보기](compose-preview-split.png){width=700 style="block"}
+
+[핵심 Jetpack Compose `@Preview` 어노테이션](https://developer.android.com/develop/ui/compose/tooling/previews)을 사용하면 다양한 구성에서 테스트 데이터로 개별 컴포넌트를 시각화할 수 있습니다.
+또한 [Compose Hot Reload](compose-hot-reload.md)를 사용하여 데스크톱 JVM 타깃에서 실행 중인 라이브 애플리케이션에 코드 변경 사항이 즉각 반영되는 것을 확인할 수 있습니다.
+
+> Kotlin Multiplatform 프로젝트의 공통 코드에서 Compose 미리보기를 활성화하려면 Android 타깃이 필요합니다. 미리보기가 Android 라이브러리에 의존하기 때문입니다.
 > 
 {style="note"}
 
-Compose 멀티플랫폼은 처음에 제한적인 `@Preview` 어노테이션을 커스텀 라이브러리로 구현했으나, 버전 1.10.0부터는 원본 AndroidX 어노테이션이 완전히 멀티플랫폼화됨에 따라 기존 구현은 지원 중단(deprecated)되었습니다.
+Compose Multiplatform 1.10.0부터 기존의 AndroidX `@Preview` 어노테이션이 멀티플랫폼을 지원합니다.
+이는 이전 버전의 [제한적인 구현](#deprecated-annotation)을 대체합니다.
 
-이 페이지에서는 다음 내용을 확인할 수 있습니다:
+이 페이지에서는 다음 내용을 다룹니다:
 
-* 다양한 프로젝트 구성의 공통 코드에서 [프리뷰를 활성화하는 방법](#preview-setup)
-* 추가 파라미터를 사용하여 [프리뷰를 사용하고 커스텀하는 방법](#use-previews)
-* Compose 멀티플랫폼, AGP 및 어노테이션의 [지원되는 조합 개요](#supported-configurations)
+* 다양한 프로젝트 구성에 따라 공통 코드에서 [미리보기를 활성화하는 방법](#preview-setup)
+* 추가 매개변수를 사용하여 [미리보기를 사용하고 커스터마이즈하는 방법](#use-previews)
+* Compose Multiplatform, AGP 및 어노테이션의 [지원되는 조합에 대한 개요](#alternative-configurations)
 
-## 프리뷰 설정 {id="preview-setup"}
+## 미리보기 설정 {id="preview-setup"}
 
-처음부터 시작하는 경우, 미리 구성되어 제공되는 IDE 마법사를 사용하여 **새 프로젝트**를 생성할 수 있습니다.
+### 새 프로젝트 {id="new-project"}
 
-시작하려면 IntelliJ IDEA와 Android Studio에서 모두 사용 가능한 [Kotlin Multiplatform IDE 플러그인](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)을 설치하기만 하면 됩니다.
-새 프로젝트에는 `@Preview` 어노테이션이 추가된, 바로 사용할 수 있는 `App` 함수가 포함되어 있습니다:
+처음부터 시작하는 경우, 미리보기 지원이 사전 구성되어 제공되는 IDE 마법사를 사용하여 새 프로젝트를 생성하세요:
 
-![IDE의 프리뷰 컴포저블](compose-preview-split.png){width=700 style="block"}
+1. IntelliJ IDEA와 Android Studio 모두에서 사용할 수 있는 [Kotlin Multiplatform IDE 플러그인](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)을 설치합니다.
+2. Kotlin Multiplatform 빠른 시작 가이드의 [프로젝트 생성 섹션](quickstart.md#create-a-project)을 따릅니다.
 
-**기존 프로젝트**에서 프리뷰 지원을 활성화하려면 KMP 모듈의 `build.gradle.kts` 파일에 필요한 의존성을 추가하세요:
+마법사로 생성된 새 프로젝트에는 `@Preview`가 지정된 `App()` 함수가 포함되어 있습니다:
 
-1. `commonMain` 소스 세트에 대한 어노테이션 의존성: Compose 멀티플랫폼 버전에 따라 이전 것 또는 새로운 것을 추가합니다.
-2. 클래스패스(classpath)의 툴링(tooling) 의존성: Android 구성에 따라 선언 방식이 달라집니다.
+![IDE에서 컴포저블 미리보기](compose-preview-split-wizard.png){width=700 style="block"}
 
-어노테이션 의존성은 `@Preview` 구현체 중 하나를 가리켜야 합니다. 예시:
+### 기존 프로젝트 {id="existing-project"}
+
+기존 프로젝트에서 미리보기 지원을 활성화하려면 다음과 같이 진행합니다:
+
+> 이 설정은 프로젝트가 다음과 같이 구성되어 있다고 가정합니다:
+> * Compose Multiplatform 1.10 이상.
+> * Android가 AGP 9.0 이상으로 구성됨.
+> 
+> 대체 구성에 대해서는 [해당 섹션](#alternative-configurations)에서 설명합니다.
+>
+{style="quote"}
+
+1. 공유 UI가 포함된 KMP 모듈의 `build.gradle.kts` 파일에 필요한 의존성을 추가합니다:
+   * `commonMain` 소스 세트를 위한 어노테이션 의존성:
+
+     ```kotlin
+     kotlin {
+         sourceSets {
+             commonMain.dependencies {
+                 implementation("org.jetbrains.compose.ui:ui-tooling-preview:%org.jetbrains.compose%")
+             }
+         }
+     }
+     ```
+
+   * Android 런타임 클래스패치의 tooling 의존성. 최상위 `dependencies {}` 블록에 의존성을 선언합니다:
+
+     ```kotlin
+     dependencies {
+         androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:%org.jetbrains.compose%")
+     }
+     ```
+
+2. 컴포저블에 `@Preview` 어노테이션을 추가합니다:
+
+   ```kotlin
+   import androidx.compose.foundation.layout.Box
+   import androidx.compose.material3.Text
+   import androidx.compose.runtime.Composable
+   import androidx.compose.ui.tooling.preview.Preview
+   
+   @Preview(widthDp = 50, heightDp = 50)
+   @Composable
+   fun SquareComposablePreview() {
+       Box {
+           Text("Hello World")
+       }
+   }
+   ```
+
+미리보기를 보려면 에디터를 **Split** 또는 **Design** 모드로 전환하세요:
+
+![IDE에서 컴포저블 미리보기](compose-preview-split-existing-project.png){width=700 style="block"}
+
+미리보기가 비어 있는 경우 프로젝트를 빌드하거나 Gradle 파일과 동기화(sync)하세요.
+
+## 미리보기 사용 {id="use-previews"}
+
+Compose Multiplatform은 Android tooling에서 제공하는 모든 미리보기 기능을 지원합니다.
+미리보기를 대화형(interactive)으로 동작하게 만들거나, 미리보기를 이미지로 복사하거나, 서로 다른 매개변수를 가진 동일한 `@Preview` 컴포저블의 여러 버전을 표시할 수 있습니다.
+
+사용 가능한 기능에 대한 자세한 내용은 [미리보기에 대한 Android 가이드](https://developer.android.com/develop/ui/compose/tooling/previews)를 확인하세요.
+
+<video src="compose_preview_interactive_mode.mp4" alt="Interactive mode" width="350" preview-src="compose_preview_interactive_mode.png"/>
+
+추가 매개변수를 구성하여 디자인 타임 미리보기에서 `@Composable` 함수가 렌더링되는 방식을 제어할 수 있습니다.
+`androidx.compose.ui.tooling.preview.Preview` 어노테이션은 Android에서와 마찬가지로 공통 코드에서도 동일한 매개변수를 지원합니다. 예를 들면 다음과 같습니다:
+
+* `name`: 미리보기의 표시 이름입니다.
+* `group`: 미리보기의 그룹 이름으로, 관련된 미리보기를 논리적으로 구성하고 선택적으로 표시할 수 있습니다.
+* `widthDp`: 최대 너비([dp](https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp) 단위)입니다.
+* `heightDp`: 최대 높이(dp 단위)입니다.
+* `locale`: 애플리케이션의 현재 로케일입니다.
+* `fontScale`: 기본 밀도 스케일링을 기준으로 한 글꼴 배율입니다.
+* `showBackground`: 미리보기에 기본 배경색을 적용할지 여부를 결정하는 플래그입니다.
+
+> 사용 가능한 매개변수의 전체 목록은 [Android 문서](https://developer.android.com/develop/ui/compose/tooling/previews#preview-parameters)에 설명되어 있습니다.
+> 
+{style="tip"}
+
+`androidx.compose.ui.tooling.preview` 패키지는 공통 코드에서 다른 미리보기 도구도 제공합니다:
+* 멀티미리보기(Multipreview) 어노테이션: `@PreviewLightDark`, `@PreviewScreenSizes`, `@PreviewFontScale`.
+* 미리보기에 샘플 데이터를 전달하기 위한 `PreviewParameterProvider`와 함께 사용하는 `@PreviewParameter` 어노테이션.
+
+## 대체 구성 {id="alternative-configurations"}
+
+이전 버전의 Compose Multiplatform 및 Android Gradle Plugin에서도 미리보기를 활성화할 수 있습니다:
+
+* Compose Multiplatform 1.10 이상에서 [지원 중단된 `@Preview` 어노테이션](#deprecated-annotation)을 사용하고 Android가 AGP 9.0 이상으로 구성된 경우.
+* Compose Multiplatform 1.10 이상에서 새 어노테이션 또는 [지원 중단된 `@Preview` 어노테이션](#deprecated-annotation)을 사용하고 Android가 AGP 8.x로 구성된 경우.
+* Compose Multiplatform 1.9에서 [지원 중단된 `@Preview` 어노테이션](#deprecated-annotation)을 사용하고 Android가 AGP 8.x로 구성된 경우.
+
+AGP 8.x를 사용하는 경우 `androidRuntimeClasspath` 대신 `debugImplementation`을 사용하여 [tooling 의존성을 선언](#existing-project)하세요.
+
+### 지원 중단된 어노테이션 (Compose Multiplatform 1.10.0 미만 버전용) {id="deprecated-annotation"}
+
+`org.jetbrains.compose.ui.tooling.preview.Preview`는 Android 전용 환경을 에뮬레이트한 최초의 멀티플랫폼 `@Preview` 어노테이션 구현입니다.
+제한된 수의 매개변수를 지원하지만 기본적인 미리보기 기능을 제공합니다.
+공유 코드에서 이를 사용하려면 [`commonMain` 소스 세트에 런타임 의존성을 추가](#existing-project)하세요:
 
 ```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 새로운 어노테이션, CMP 1.10.0 이상에서 사용 가능
-            implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.10.0")
-            // 새로운 어노테이션을 임포트하려면:
-            // import androidx.compose.ui.tooling.preview.Preview
-
-            // 이전 어노테이션, CMP 1.10.0에서 지원 중단됨
-            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:1.10.0")
-            // 이전 어노테이션을 임포트하려면:
-            // import org.jetbrains.compose.ui.tooling.preview.Preview
+            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:<your-CMP-version>")
         }
     }
 }
 ```
 
-툴링 의존성은 사용 중인 [Android 타겟 구성](#android-target-configurations)에 따라 공통 코드 모듈의 `build.gradle.kts` 파일에 있는 루트 `dependencies {}` 블록에 다음 두 가지 방법 중 하나로 선언해야 합니다:
+이 어노테이션은 Compose Multiplatform 1.10부터 지원 중단되었습니다(deprecated). 컴파일러는 이를 사용할 때마다 경고를 출력합니다.
 
-* `com.android.application` 또는 `com.android.library` 플러그인을 사용하는 경우:
+## 다음 단계 {id="what-s-next"}
 
-    ```kotlin
-    dependencies {
-        debugImplementation("org.jetbrains.compose.ui:ui-tooling:1.10.0")
-    }
-    ```
-* `com.android.kotlin.multiplatform.library` 플러그인을 사용하는 경우:
-
-    ```kotlin
-    dependencies {
-        androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:1.10.0")
-    }
-    ```
-
-## 프리뷰 사용 {id="use-previews"}
-
-Compose 멀티플랫폼은 Android 툴링에서 제공하는 전체 프리뷰 기능을 사용할 수 있게 해줍니다.
-프리뷰를 대화형(interactive)으로 만들거나, 프리뷰를 이미지로 복사하거나, 동일한 `@Preview` 컴포저블을 서로 다른 파라미터로 여러 버전을 표시할 수 있습니다.
-사용 가능한 기능에 대한 자세한 내용은 [Android 프리뷰 가이드](https://developer.android.com/develop/ui/compose/tooling/previews)를 확인하세요.
-
-<video src="compose_preview_interactive_mode.mp4" alt="Interactive mode" width="350" preview-src="compose_preview_interactive_mode.png"/>
-
-추가 파라미터를 구성하여 디자인 타임 프리뷰에서 `@Composable` 함수가 렌더링되는 방식을 제어할 수 있습니다. Compose 멀티플랫폼은 `@Preview` 어노테이션에 대해 다음 파라미터를 지원합니다:
-
-* `name`: 프리뷰의 표시 이름입니다.
-* `group`: 프리뷰의 그룹 이름으로, 관련 프리뷰의 논리적 구성 및 선택적 표시를 가능하게 합니다.
-* `widthDp`: 최대 너비([dp](https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp) 단위)입니다.
-* `heightDp`: 최대 높이(dp 단위)입니다.
-* `locale`: 애플리케이션의 현재 로케일(locale)입니다.
-* `showBackground`: 프리뷰에 기본 배경색을 적용할지 여부를 결정하는 플래그입니다.
-* `backgroundColor`: 프리뷰의 배경색을 정의하는 32비트 ARGB 색상 정수입니다.
-
-## 지원되는 구성 {id="supported-configurations"}
-
-의존성 버전과 프로젝트 구성 스타일에 따라 Compose 프리뷰를 활성화하는 데 사용할 수 있는 몇 가지 지원 조합이 있습니다:
-
-* Compose 멀티플랫폼 1.9: 이전 `@Preview` 어노테이션을 사용하며 Android가 `androidTarget {}`으로 구성된 경우.
-* Compose 멀티플랫폼 1.10: 이전 `@Preview` 어노테이션을 사용하며 Android가 `androidTarget {}`으로 구성된 경우.
-* Compose 멀티플랫폼 1.10: 새로운 `@Preview` 어노테이션을 사용하며 Android가 `androidTarget {}`으로 구성된 경우.
-* Compose 멀티플랫폼 1.10: 새로운 `@Preview` 어노테이션을 사용하며 AGP 9.0과 함께 `androidLibrary {}`로 Android가 구성된 경우.
-  KMP 앱 업그레이드에 대한 자세한 내용은 [AGP 9.0 마이그레이션 가이드](multiplatform-project-agp-9-migration.md)를 참조하세요.
-
-> IntelliJ IDEA의 AGP 9.0 지원은 곧 제공될 예정이며, 2026년 1분기로 예상됩니다.
->
-{style="note"}
-
-### 사용 가능한 어노테이션 {id="available-annotations"}
-
-Compose 멀티플랫폼에서는 두 가지 `@Preview` 어노테이션을 사용할 수 있습니다:
-
-* `androidx.compose.ui.tooling.preview.Preview`
-  * 이는 원래 Android Jetpack 어노테이션이었으나, Compose 멀티플랫폼 1.10부터 멀티플랫폼으로 제작되었습니다. 공통 코드에서 Android 선언의 모든 파라미터를 지원합니다.
-  * 필요한 런타임 의존성은 `org.jetbrains.compose.ui:ui-tooling-preview`입니다.
-  * 앞으로 사용을 권장하는 어노테이션입니다.
-* `org.jetbrains.compose.ui.tooling.preview.Preview`
-  * Android 전용 환경을 에뮬레이션하여 구현된 최초의 멀티플랫폼 어노테이션입니다. 지원하는 파라미터 수는 제한적이지만 기본적인 프리뷰 기능을 제공합니다.
-  * 필요한 런타임 의존성은 `org.jetbrains.compose.components:components-ui-tooling-preview`입니다.
-  * 이 어노테이션은 Compose 멀티플랫폼 1.10에서 지원 중단되었습니다.
-
-공유 코드에서 이러한 어노테이션 중 하나를 사용하려면 [위에서 설명한 대로](#preview-setup) `commonMain` 소스 세트에 적절한 런타임 의존성을 추가하세요.
-
-### Android 타겟 구성 {id="android-target-configurations"}
-
-프로젝트에서 Android Gradle 플러그인 8.x를 사용하는 경우, 프로젝트의 Kotlin 멀티플랫폼 파트는 Android 애플리케이션(`com.android.application`) 또는 Android 라이브러리(`com.android.library`) 플러그인을 사용해야 하며, Android 구성은 `build.gradle.kts` 파일의 `androidTarget {}` 블록에 포함됩니다.
-
-Android Gradle 플러그인 9.0의 경우, Android 구성을 위한 `androidLibrary {}` 블록을 도입한 새로운 [KMP Android 라이브러리 플러그인](https://developer.android.com/kotlin/multiplatform/plugin)(`com.android.kotlin.multiplatform.library`)이 있습니다. 이 플러그인을 AGP 8.x와 함께 사용하는 것도 가능하지만, 해당 조합은 알려진 문제가 있어 권장되지 않습니다.
-
-> AGP 9.0은 최신 안정 버전의 Android Studio에서 지원되지만, IntelliJ IDEA에서는 아직 지원되지 않으며 2026년 1분기에 지원될 예정입니다.
->
-{style="note"}
-
-AGP 9.0으로 업그레이드하는 방법에 대한 자세한 내용은 [마이그레이션 가이드](multiplatform-project-agp-9-migration.md)를 참조하세요.
+* [Compose Hot Reload](compose-hot-reload.md)를 사용하여 실행 중인 데스크톱 앱에서 코드 변경 사항을 확인해 보세요.
+* [Compose Multiplatform UI를 테스트하는 방법](compose-test.md)을 알아보세요.
+* [Compose Multiplatform과 Jetpack Compose의 관계](compose-multiplatform-and-jetpack-compose.md)에 대해 알아보세요.
+* [프로젝트를 AGP 9.0으로 마이그레이션하는 방법](multiplatform-project-agp-9-migration.md)을 알아보세요.
+* [미리보기에 대한 Android 가이드](https://developer.android.com/develop/ui/compose/tooling/previews)를 살펴보세요.

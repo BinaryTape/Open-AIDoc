@@ -1,6 +1,6 @@
 [//]: # (title: 支援的平台)
 
-Ktor 伺服器可用於 Kotlin 支援的以下平台：
+Ktor 伺服器可在以下 Kotlin 支援的平台上使用：
 - JVM
 - [Native](server-native.md)
    > 在 Kotlin/Native 專案中使用 Ktor 需要

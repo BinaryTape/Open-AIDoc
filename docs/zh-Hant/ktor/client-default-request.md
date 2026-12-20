@@ -5,19 +5,21 @@
 
 <tldr>
 <var name="example_name" value="client-default-request"/>
+
 <p>
-    <b>程式碼範例</b>:
+    <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-DefaultRequest 外掛程式可讓您為所有請求設定預設參數。
+DefaultRequest 外掛程式允許你為所有請求配置預設參數。
 </link-summary>
 
-[`DefaultRequest`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) 外掛程式可讓您為所有[請求](client-requests.md)設定預設參數：指定基礎 URL、新增標頭、配置查詢參數等等。
+[`DefaultRequest`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) 外掛程式允許你為所有[請求](client-requests.md)配置預設參數：指定基礎 URL、新增標頭、配置查詢參數等等。
 
 ## 新增相依性 {id="add_dependencies"}
 
@@ -53,7 +55,7 @@ val client = HttpClient(CIO) {
 
 ### 替換現有配置 {id="default_request_replace"}
 
-如果已經安裝了 `DefaultRequest` 外掛程式，您可以透過以下其中一種方式替換其現有配置：
+如果已經安裝了 `DefaultRequest` 外掛程式，你可以透過以下任一種方式替換其現有配置：
 
 - 使用 `defaultRequest()` 函式的 `replace` 參數：
 
@@ -79,7 +81,7 @@ val client = HttpClient(CIO) {
 
 ### 基礎 URL {id="url"}
 
-`DefaultRequest` 可讓您配置 URL 的基礎部分，該部分會與[請求 URL](client-requests.md#url) 進行合併。
+`DefaultRequest` 允許你配置 URL 的基礎部分，該部分會與[請求 URL](client-requests.md#url) 進行合併。
 例如，下方的 `url` 函式為所有請求指定了一個基礎 URL：
 
 ```kotlin
@@ -88,24 +90,25 @@ defaultRequest {
 }
 ```
 
-如果您使用具有上述配置的用戶端發送以下請求，……
+如果你使用具有上述配置的用戶端發起以下請求，...
 
 ```kotlin
 val response: HttpResponse = client.get("welcome.html")
 ```
 
-……產生的 URL 將會是：`https://ktor.io/docs/welcome.html`。
-若要了解基礎 URL 與請求 URL 如何合併，請參閱 [DefaultRequest](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html)。
+... 產生的完整 URL 將會是：`https://ktor.io/docs/welcome.html`。
+若要了解基礎 URL 與請求 URL 是如何合併的，請參閱 [DefaultRequest](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html)。
 
-> 基礎 URL 路徑必須以結尾斜線結尾。否則，根據 [RFC 3986](https://www.rfc-editor.org/rfc/rfc3986#section-5.2)
-> 的 URL 解析規則，請求路徑將會取代基礎路徑的最後一個片段——例如，`path("v1")` 會被視為檔案，並在附加請求路徑時被捨棄，而 `path("v1/")` 則會保留為目錄前綴。
+> 基礎 URL 路徑必須以尾隨斜線結尾。否則，根據 [RFC 3986](https://www.rfc-editor.org/rfc/rfc3986#section-5.2) 的
+> URL 解析規則，請求路徑將會替換基礎路徑的最後一個片段——例如，當附加請求路徑時，
+> `path("v1")` 會被視為檔案並被丟棄，而 `path("v1/")` 則會被保留為目錄前綴。
 >
 {style="note"}
 
 ### URL 參數 {id="url-params"}
 
-`url` 函式還允許您分別指定 URL 組件，例如：
-- HTTP scheme；
+`url` 函式也允許你分別指定 URL 組成部分，例如：
+- HTTP 配置配置協定 (scheme)；
 - 主機名稱；
 - 基礎 URL 路徑；
 - 查詢參數。
@@ -121,7 +124,7 @@ url {
 
 ### 標頭 {id="headers"}
 
-若要為每個請求新增特定標頭，請使用 `header` 函式：
+若要為每個請求新增特定的標頭，請使用 `header` 函式：
 
 ```kotlin
 defaultRequest {
@@ -129,7 +132,7 @@ defaultRequest {
 }
 ```
 
-為了避免重複標頭，您可以使用 `appendIfNameAbsent`、`appendIfNameAndValueAbsent` 和 `contains` 函式：
+為了避免重複新增標頭，你可以使用 `appendIfNameAbsent`、`appendIfNameAndValueAbsent` 以及 `contains` 函式：
 
 ```kotlin
 defaultRequest {
@@ -143,15 +146,16 @@ defaultRequest {
 >
 {style="note"}
 
-您可以[使用 Unix domain socket 建置個別請求](client-requests.md#specify-a-unix-domain-socket)，
+你可以[使用 Unix domain socket 建置單一請求](client-requests.md#specify-a-unix-domain-socket)，
 但也可以使用 socket 參數來配置預設請求。
 
-為此，請將包含 socket 路徑的 `unixSocket` 呼叫傳遞給 `defaultRequest` 函式，例如：
+若要做到這一點，請將包含 socket 路徑的 `unixSocket` 呼叫傳遞給 `defaultRequest` 函式，
+例如：
 
 ```kotlin
 val client = HttpClient(CIO)
 
-// 發送單一請求至 Unix domain socket
+// 向 Unix domain socket 發送單一請求
 val response: HttpResponse = client.get("/") {
     unixSocket("/tmp/test-unix-socket-ktor.sock")
 }
@@ -169,8 +173,8 @@ val response: HttpResponse = clientDefault.get("/")
 ## 範例 {id="example"}
 
 以下範例使用了下列 `DefaultRequest` 配置：
-* `url` 函式定義了 HTTP scheme、主機、基礎 URL 路徑以及查詢參數。
-* `header` 函式為所有請求新增自訂標頭。
+* `url` 函式定義了 HTTP scheme、主機、基礎 URL 路徑和查詢參數。
+* `header` 函式為所有請求新增了一個自訂標頭。
 
 ```kotlin
 val client = HttpClient(CIO) {
@@ -186,11 +190,11 @@ val client = HttpClient(CIO) {
 }
 ```
 
-此用戶端所發出的以下請求僅指定了後續的路徑片段，並會自動套用為 `DefaultRequest` 所配置的參數：
+此用戶端發起的下列請求僅指定了後續的路徑片段，並會自動地套用為 `DefaultRequest` 所配置的參數：
 
 ```kotlin
 val response: HttpResponse = client.get("welcome.html")
 println(response.status)
 ```
 
-您可以在此處找到完整的範例：[client-default-request](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-default-request)。
+你可以在此處找到完整範例：[client-default-request](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-default-request)。

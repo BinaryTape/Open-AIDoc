@@ -5,19 +5,21 @@
 
 <tldr>
 <var name="example_name" value="client-default-request"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
 DefaultRequest プラグインを使用すると、すべてのリクエストに対するデフォルトのパラメータを設定できます。
 </link-summary>
 
-[`DefaultRequest`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) プラグインを使用すると、すべての[リクエスト](client-requests.md)に対するデフォルトパラメータを設定できます。ベース URL の指定、ヘッダーの追加、クエリパラメータの設定などが行えます。
+[`DefaultRequest`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) プラグインを使用すると、ベース URL の指定、ヘッダーの追加、クエリパラメータの設定など、すべての[リクエスト](client-requests.md)に対するデフォルトパラメータを設定できます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
@@ -53,7 +55,7 @@ val client = HttpClient(CIO) {
 
 ### 既存の設定の置き換え {id="default_request_replace"}
 
-`DefaultRequest` プラグインがすでにインストールされている場合、以下のいずれかの方法で既存の設定を置き換えることができます。
+`DefaultRequest` プラグインが既にインストールされている場合は、次のいずれかの方法で既存の設定を置き換えることができます。
 
 - `defaultRequest()` 関数の `replace` パラメータを使用する:
 
@@ -80,7 +82,7 @@ val client = HttpClient(CIO) {
 ### ベース URL {id="url"}
 
 `DefaultRequest` を使用すると、[リクエスト URL](client-requests.md#url) とマージされる URL のベース部分を設定できます。
-たとえば、以下の `url` 関数はすべてのリクエストのベース URL を指定します。
+例えば、以下の `url` 関数はすべてのリクエストのベース URL を指定します。
 
 ```kotlin
 defaultRequest {
@@ -88,16 +90,16 @@ defaultRequest {
 }
 ```
 
-上記の設定を行ったクライアントを使用して以下のリクエストを行うと、...
+上記の設定を行ったクライアントを使用して次のリクエストを行うと、...
 
 ```kotlin
 val response: HttpResponse = client.get("welcome.html")
 ```
 
-... 解決される URL は次のようになります: `https://ktor.io/docs/welcome.html`。
-ベース URL とリクエスト URL がどのようにマージされるかについては、[DefaultRequest](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) を参照してください。
+... 結果の URL は `https://ktor.io/docs/welcome.html` になります。
+ベース URL とリクエスト URL がどのようにマージされるかについて詳しくは、[DefaultRequest](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins/-default-request/index.html) を参照してください。
 
-> ベース URL のパスは末尾のスラッシュで終わる必要があります。そうでない場合、[RFC 3986](https://www.rfc-editor.org/rfc/rfc3986#section-5.2) の URL 解決ルールに従って、リクエストパスによってベースパスの最後のセグメントが置き換えられます。たとえば、`path("v1")` はファイルとして扱われ、リクエストパスが追加されたときに破棄されますが、`path("v1/")` はディレクトリプレフィックスとして保持されます。
+> ベース URL のパスの末尾にはスラッシュが必要です。そうでない場合、[RFC 3986](https://www.rfc-editor.org/rfc/rfc3986#section-5.2) の URL 解決ルールに従って、リクエストパスがベースパスの最後のセグメントを置き換えてしまいます。例えば、`path("v1")` はファイルとして扱われ、リクエストパスが追加されると削除されますが、`path("v1/")` はディレクトリプレフィックスとして保持されます。
 >
 {style="note"}
 
@@ -128,7 +130,7 @@ defaultRequest {
 }
 ```
 
-ヘッダーの重複を避けるために、`appendIfNameAbsent`、`appendIfNameAndValueAbsent`、`contains` 関数を使用できます。
+ヘッダーの重複を避けるために、`appendIfNameAbsent`、`appendIfNameAndValueAbsent`、および `contains` 関数を使用できます。
 
 ```kotlin
 defaultRequest {
@@ -142,14 +144,14 @@ defaultRequest {
 >
 {style="note"}
 
-[Unix ドメインソケットを使用して個別のリクエストを構築](client-requests.md#specify-a-unix-domain-socket)することもできますが、ソケットパラメータを持つデフォルトリクエストを設定することも可能です。
+[Unix ドメインソケットを使用して個々のリクエストを作成](client-requests.md#specify-a-unix-domain-socket)することもできますが、ソケットパラメータを指定してデフォルトリクエストを設定することも可能です。
 
-これを行うには、たとえばソケットへのパスを指定した `unixSocket` を `defaultRequest` 関数内で呼び出します。
+これを行うには、ソケットへのパスを指定した `unixSocket` の呼び出しを `defaultRequest` 関数に渡します。例えば、次のようにします。
 
 ```kotlin
 val client = HttpClient(CIO)
 
-// Unix ドメインソケットへ単一のリクエストを送信
+// Unix ドメインソケットへの単一リクエストの送信
 val response: HttpResponse = client.get("/") {
     unixSocket("/tmp/test-unix-socket-ktor.sock")
 }
@@ -167,8 +169,8 @@ val response: HttpResponse = clientDefault.get("/")
 ## 例 {id="example"}
 
 以下の例では、次の `DefaultRequest` 設定を使用しています。
-* `url` 関数で HTTP スキーム、ホスト、ベース URL パス、クエリパラメータを定義しています。
-* `header` 関数ですべてのリクエストにカスタムヘッダーを追加しています。
+* `url` 関数は、HTTP スキーム、ホスト、ベース URL パス、およびクエリパラメータを定義します。
+* `header` 関数は、すべてのリクエストにカスタムヘッダーを追加します。
 
 ```kotlin
 val client = HttpClient(CIO) {
@@ -184,7 +186,7 @@ val client = HttpClient(CIO) {
 }
 ```
 
-このクライアントによる以下のリクエストは後半のパスセグメントのみを指定しており、`DefaultRequest` に設定されたパラメータが自動的に適用されます。
+このクライアントによって行われる以下のリクエストでは、後続のパスセグメントのみを指定しており、`DefaultRequest` に設定されたパラメータが自動的に適用されます。
 
 ```kotlin
 val response: HttpResponse = client.get("welcome.html")

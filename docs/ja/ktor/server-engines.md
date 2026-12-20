@@ -3,21 +3,21 @@
 <show-structure for="chapter" depth="3"/>
 
 <link-summary>
-ネットワークリクエストを処理するエンジンについて学びます。
+ネットワークリクエストを処理するエンジンについて説明します。
 </link-summary>
 
-Ktorサーバーアプリケーションを実行するには、まずサーバーを[作成](server-create-and-configure.topic)および設定する必要があります。
-サーバー設定にはさまざまな項目が含まれます:
+Ktorサーバーアプリケーションを実行するには、まずサーバーを[作成](server-create-and-configure.topic)して設定する必要があります。
+サーバー設定には、以下のようなさまざまな設定項目が含まれます:
 
-- ネットワークリクエストを処理するための[エンジン](#supported-engines)
-- サーバーへのアクセスに使用されるホストとポートの値
-- SSL設定
+- ネットワークリクエストを処理するための[エンジン](#supported-engines)。
+- サーバーへのアクセスに使用されるホストとポートの値。
+- SSL設定。
 
 ## サポートされているプラットフォーム {id="supported-engines"}
 
-以下の表は、各エンジンでサポートされているプラットフォームの一覧です:
+以下の表は、各エンジンがサポートしているプラットフォームの一覧です:
 
-| エンジン                                  | プラットフォーム                                                               | HTTP/2 |
+| エンジン                                  | プラットフォーム                                                           | HTTP/2 |
 |-------------------------------------------|----------------------------------------------------------------------------|--------|
 | `Netty`                                   | JVM                                                                        | ✅      |
 | `Jetty`                                   | JVM                                                                        | ✅      |
@@ -38,19 +38,18 @@ Ktorサーバーアプリケーションを実行するには、まずサーバ�
 
 <var name="artifact_name" value="ktor-server-netty"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.server.netty"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
-            Ktorバージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
-            Ktorバージョンカタログ</a>を使用しています。
+            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -58,16 +57,16 @@ Ktorサーバーアプリケーションを実行するには、まずサーバ�
     </TabItem>
 </Tabs>
 
-## サーバー作成方法の選択 {id="choose-create-server"}
+## サーバーの作成方法の選択 {id="choose-create-server"}
 
 Ktorサーバーアプリケーションは、[2つの方法で作成および実行](server-create-and-configure.topic#embedded)できます:
 
-* コード内で手軽にサーバーパラメータを渡せる[`embeddedServer`](#embeddedServer)を使用する
-* 外部の<Path>application.conf</Path>または<Path>application.yaml</Path>ファイルから設定を読み込む[`EngineMain`](#EngineMain)を使用する
+* コード内でサーバーパラメータをすばやく渡すために[`embeddedServer`](#embeddedServer)を使用する
+* 外部の<Path>application.conf</Path>または<Path>application.yaml</Path>ファイルから設定を読み込むために[`EngineMain`](#EngineMain)を使用する
 
 ### embeddedServer {id="embeddedServer"}
 
-[`embeddedServer()`](https://api.ktor.io/ktor-server-core/io.ktor.server.engine/embedded-server.html)関数は、特定のタイプのエンジンを作成するためのエンジンファクトリを受け取ります。以下の例では、[`Netty`](https://api.ktor.io/ktor-server-netty/io.ktor.server.netty/-netty/index.html)ファクトリを渡してNettyエンジンでサーバーを実行し、`8080`ポートでリッスンします:
+[`embeddedServer()`](https://api.ktor.io/ktor-server-core/io.ktor.server.engine/embedded-server.html)関数は、特定のタイプのエンジンを作成するために使用されるエンジンファクトリを受け取ります。以下の例では、[`Netty`](https://api.ktor.io/ktor-server-netty/io.ktor.server.netty/-netty/index.html)ファクトリを渡してNettyエンジンでサーバーを実行し、`8080`ポートでリッスンします:
 
 ```kotlin
 import io.ktor.server.response.*
@@ -88,7 +87,7 @@ fun main(args: Array<String>) {
 
 ### EngineMain {id="EngineMain"}
 
-`EngineMain`は、サーバーを実行するためのエンジンを表します。以下のエンジンを使用できます:
+`EngineMain`はサーバーを実行するためのエンジンを表します。以下のエンジンを使用できます:
 
 * `io.ktor.server.netty.EngineMain`
 * `io.ktor.server.jetty.jakarta.EngineMain`
@@ -97,7 +96,7 @@ fun main(args: Array<String>) {
 
 #### サーバーの作成と起動 {id="creating-and-starting-the-server"}
 
-`EngineMain.main()`関数は、選択したエンジンでサーバーを起動し、外部の[設定ファイル](server-configuration-file.topic)で指定された[アプリケーションモジュール](server-modules.md)を読み込むために使用されます。以下の例では、アプリケーションの`main`関数がサーバーを起動します:
+`EngineMain.main()`関数は、選択したエンジンでサーバーを起動し、外部[設定ファイル](server-configuration-file.topic)で指定された[アプリケーションモジュール](server-modules.md)を読み込みます。以下の例では、アプリケーションの`main`関数がサーバーを起動します:
 
 <Tabs>
 <TabItem title="Application.kt">
@@ -182,11 +181,11 @@ mainClassName = "io.ktor.server.netty.EngineMain"
 </TabItem>
 </Tabs>
 
-#### 起動せずにサーバーインスタンスを作成する {id="createServer"}
+#### サーバーを起動せずにインスタンスを作成する {id="createServer"}
 
-`EngineMain.main()`を直接呼び出して即座にサーバーを起動するだけでなく、代わりにサーバーを起動せずに`EmbeddedServer`インスタンスを返す`EngineMain.createServer()`を呼び出すこともできます。
+`EngineMain.main()`を直接呼び出してサーバーを即座に起動する代わりに、サーバーを起動せずに`EmbeddedServer`インスタンスを返す`EngineMain.createServer()`を呼び出すこともできます。
 
-このアプローチにより、リクエストの受け付けを開始する前に、`.start()`や`.stop()`を呼び出すタイミングを制御したり、サーバーに対する各種操作を実行したりできます。
+このアプローチにより、サーバーがリクエストの受け付けを開始する前に、いつ`.start()`や`.stop()`を呼び出すか、あるいはサーバーに対する何らかの操作を実行するかを制御できます。
 
 ```Kotlin
 // Nettyを使用した例
@@ -196,71 +195,45 @@ server.start(wait = true)
 ```
 ## エンジンの設定 {id="configure-engine"}
 
-このセクションでは、エンジン固有のさまざまなオプションを指定する方法について説明します。
+このセクションでは、エンジン固有のさまざまなオプションを指定する方法について見ていきます。
 
 ### コード内での設定 {id="embedded-server-configure"}
 
 <p>
-    <code>embeddedServer</code>関数では、<code>configure</code>パラメータを使用してエンジン固有のオプションを渡すことができます。このパラメータには、すべてのエンジンに共通し、
-    <a href="https://api.ktor.io/ktor-server-core/io.ktor.server.engine/-application-engine/-configuration/index.html">
-        ApplicationEngine.Configuration
-    </a>
-    クラスによって公開されているオプションが含まれます。
+    <code>embeddedServer</code>関数を使用すると、<code>configure</code>パラメータを使用してエンジン固有のオプションを渡すことができます。このパラメータには、すべてのエンジンで共通であり、<a href="https://api.ktor.io/ktor-server-core/io.ktor.server.engine/-application-engine/-configuration/index.html">ApplicationEngine.Configuration</a>クラスによって公開されているオプションが含まれます。
 </p>
 <p>
-    以下の例は、<code>Netty</code>エンジンを使用してサーバーを設定する方法を示しています。<code>configure</code>ブロック内で、ホストとポートを指定する<code>connector</code>を定義し、さまざまなサーバーパラメータをカスタマイズしています:
+    以下の例は、<code>Netty</code>エンジンを使用してサーバーを設定する方法を示しています。<code>configure</code>ブロック内で、ホストとポートを指定する<code>connector</code>を定義し、さまざまなサーバーパラメータをカスタマイズします:
 </p>
 <code-block lang="kotlin" code="import io.ktor.server.response.*&#10;import io.ktor.server.routing.*&#10;import io.ktor.server.engine.*&#10;import io.ktor.server.netty.*&#10;&#10;fun main(args: Array&lt;String&gt;) {&#10;    embeddedServer(Netty, configure = {&#10;        connectors.add(EngineConnectorBuilder().apply {&#10;            host = &quot;127.0.0.1&quot;&#10;            port = 8080&#10;        })&#10;        connectionGroupSize = 2&#10;        workerGroupSize = 5&#10;        callGroupSize = 10&#10;        shutdownGracePeriod = 2000&#10;        shutdownTimeout = 3000&#10;    }) {&#10;        routing {&#10;            get(&quot;/&quot;) {&#10;                call.respondText(&quot;Hello, world!&quot;)&#10;            }&#10;        }&#10;    }.start(wait = true)&#10;}"/>
 <p>
     <code>connectors.add()</code>メソッドは、指定されたホスト（<code>127.0.0.1</code>）とポート（<code>8080</code>）を持つコネクタを定義します。
 </p>
-<p>これらのオプションに加えて、その他のエンジン固有のプロパティを設定することもできます。</p>
+<p>これらのオプションに加えて、他のエンジン固有のプロパティも設定できます。</p>
 <chapter title="Netty" id="netty-code">
     <p>
-        Netty固有のオプションは、
-        <a href="https://api.ktor.io/ktor-server-netty/io.ktor.server.netty/-netty-application-engine/-configuration/index.html">
-            NettyApplicationEngine.Configuration
-        </a>
-        クラスによって公開されています。
+        Netty固有のオプションは、<a href="https://api.ktor.io/ktor-server-netty/io.ktor.server.netty/-netty-application-engine/-configuration/index.html">NettyApplicationEngine.Configuration</a>クラスによって公開されています。
     </p>
     <code-block lang="kotlin" code="        import io.ktor.server.engine.*&#10;        import io.ktor.server.netty.*&#10;&#10;        fun main() {&#10;            embeddedServer(Netty, configure = {&#10;                requestQueueLimit = 16&#10;                shareWorkGroup = false&#10;                configureBootstrap = {&#10;                    // ...&#10;                }&#10;                responseWriteTimeoutSeconds = 10&#10;            }) {&#10;                // ...&#10;            }.start(true)&#10;        }"/>
 </chapter>
 <chapter title="Jetty" id="jetty-code">
     <p>
-        Jetty固有のオプションは、
-        <a href="https://api.ktor.io/ktor-server-jetty-jakarta/io.ktor.server.jetty.jakarta/-jetty-application-engine-base/-configuration/index.html">
-            JettyApplicationEngineBase.Configuration
-        </a>
-        クラスによって公開されています。
+        Jetty固有のオプションは、<a href="https://api.ktor.io/ktor-server-jetty-jakarta/io.ktor.server.jetty.jakarta/-jetty-application-engine-base/-configuration/index.html">JettyApplicationEngineBase.Configuration</a>クラスによって公開されています。
     </p>
-    <p><a href="https://www.eclipse.org/jetty/javadoc/jetty-11/org/eclipse/jetty/server/Server.html">Server</a>インスタンスへのアクセスを提供する
-        <a href="https://api.ktor.io/ktor-server-jetty-jakarta/io.ktor.server.jetty.jakarta/-jetty-application-engine-base/-configuration/configure-server.html">
-            configureServer
-        </a>
-        ブロック内でJettyサーバーを設定できます。
+    <p><a href="https://www.eclipse.org/jetty/javadoc/jetty-11/org/eclipse/jetty/server/Server.html">Server</a>インスタンスへのアクセスを提供する<a href="https://api.ktor.io/ktor-server-jetty-jakarta/io.ktor.server.jetty.jakarta/-jetty-application-engine-base/-configuration/configure-server.html">configureServer</a>ブロック内でJettyサーバーを設定できます。
     </p>
     <p>
-        接続がクローズされるまでにアイドル状態でいられる期間を指定するには、<code>idleTimeout</code>プロパティを使用します。
+        接続が切断されるまでにアイドル状態でいられる期間を指定するには、<code>idleTimeout</code>プロパティを使用します。
     </p>
     <code-block lang="kotlin" code="        import io.ktor.server.engine.*&#10;        import io.ktor.server.jetty.jakarta.*&#10;&#10;        fun main() {&#10;            embeddedServer(Jetty, configure = {&#10;                configureServer = { // this: Server -&amp;gt;&#10;                    // ...&#10;                }&#10;                idleTimeout = 30.seconds&#10;            }) {&#10;                // ...&#10;            }.start(true)&#10;        }"/>
 </chapter>
 <chapter title="CIO" id="cio-code">
-    <p>CIO固有のオプションは、
-        <a href="https://api.ktor.io/ktor-server-cio/io.ktor.server.cio/-c-i-o-application-engine/-configuration/index.html">
-            CIOApplicationEngine.Configuration
-        </a>
-        クラスによって公開されています。
+    <p>CIO固有のオプションは、<a href="https://api.ktor.io/ktor-server-cio/io.ktor.server.cio/-c-i-o-application-engine/-configuration/index.html">CIOApplicationEngine.Configuration</a>クラスによって公開されています。
     </p>
     <code-block lang="kotlin" code="        import io.ktor.server.engine.*&#10;        import io.ktor.server.cio.*&#10;&#10;        fun main() {&#10;            embeddedServer(CIO, configure = {&#10;                connectionIdleTimeoutSeconds = 45&#10;            }) {&#10;                // ...&#10;            }.start(true)&#10;        }"/>
 </chapter>
 <chapter title="Tomcat" id="tomcat-code">
-    <p>Tomcatをエンジンとして使用する場合、
-        <a href="https://tomcat.apache.org/tomcat-10.1-doc/api/org/apache/catalina/startup/Tomcat.html">Tomcat</a>
-        インスタンスへのアクセスを提供する
-        <a href="https://api.ktor.io/ktor-server-tomcat-jakarta/io.ktor.server.tomcat.jakarta/-tomcat-application-engine/-configuration/configure-tomcat.html">
-            configureTomcat
-        </a>
-        プロパティを使用して設定できます。
+    <p>Tomcatをエンジンとして使用する場合は、<a href="https://tomcat.apache.org/tomcat-10.1-doc/api/org/apache/catalina/startup/Tomcat.html">Tomcat</a>インスタンスへのアクセスを提供する<a href="https://api.ktor.io/ktor-server-tomcat-jakarta/io.ktor.server.tomcat.jakarta/-tomcat-application-engine/-configuration/configure-tomcat.html">configureTomcat</a>プロパティを使用して設定できます。
     </p>
     <code-block lang="kotlin" code="        import io.ktor.server.engine.*&#10;        import io.ktor.server.tomcat.jakarta.*&#10;&#10;        fun main() {&#10;            embeddedServer(Tomcat, configure = {&#10;                configureTomcat = { // this: Tomcat -&amp;gt;&#10;                    // ...&#10;                }&#10;            }) {&#10;                // ...&#10;            }.start(true)&#10;        }"/>
 </chapter>
@@ -268,8 +241,7 @@ server.start(wait = true)
 ### 設定ファイル内での設定 {id="engine-main-configure"}
 
 <p>
-    <code>EngineMain</code>を使用する場合、
-    <code>ktor.deployment</code>グループ内ですべてのエンジンに共通のオプションを指定できます。
+    <code>EngineMain</code>を使用する場合は、<code>ktor.deployment</code>グループ内ですべてのエンジンに共通のオプションを指定できます。
 </p>
 <Tabs group="config">
     <TabItem title="application.conf" group-key="hocon" id="engine-main-conf">
@@ -281,7 +253,7 @@ server.start(wait = true)
 </Tabs>
 <chapter title="Netty" id="netty-file">
     <p>
-        設定ファイル内の<code>ktor.deployment</code>グループでNetty固有のオプションを設定することもできます:
+        また、<code>ktor.deployment</code>グループ内の設定ファイルでNetty固有のオプションを設定することもできます:
     </p>
     <Tabs group="config">
         <TabItem title="application.conf" group-key="hocon" id="application-conf-1">

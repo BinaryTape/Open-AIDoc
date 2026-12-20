@@ -2,34 +2,36 @@
 
 <tldr>
 <var name="example_name" value="embedded-server-native"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。
+Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。
 </link-summary>
 
-Ktorは[Kotlin/Native](https://kotlinlang.org/docs/native-overview.html)をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。現在、Kotlin/Native環境でKtorサーバーを実行することには、以下の制限事項があります:
-* サーバーは`embeddedServer`を使用して[作成する必要がある](server-create-and-configure.topic)
-* [CIOエンジン](server-engines.md)のみがサポートされている
-* リバースプロキシなしの[HTTPS](server-ssl.md)はサポートされていない
+Ktor は [Kotlin/Native](https://kotlinlang.org/docs/native-overview.html) をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。現在、Kotlin/Native で Ktor サーバーを実行する際には、以下の制限事項があります:
+* [サーバーは `embeddedServer` を使用して作成する](server-create-and-configure.topic)必要がある
+* [CIO エンジン](server-engines.md)のみがサポートされている
+* リバースプロキシなしの [HTTPS](server-ssl.md) はサポートされていない
 
-> Kotlin/NativeプロジェクトでKtorを使用するには、[新しいメモリマネージャー](https://kotlinlang.org/docs/native-memory-manager.html)が必要です。これはKotlin 1.7.20以降でデフォルトで有効になっています。
+> Kotlin/Native プロジェクトで Ktor を使用するには、[新しいメモリマネージャー](https://kotlinlang.org/docs/native-memory-manager.html)が必要です。これは Kotlin 1.7.20 以降でデフォルトで有効になっています。
 >
 {id="newmm-note" style="note"}
 
 ## 依存関係の追加 {id="add-dependencies"}
 
-Kotlin/NativeプロジェクトのKtorサーバーには、少なくとも2つの依存関係が必要です:
+Kotlin/Native プロジェクトの Ktor サーバーには、少なくとも 2 つの依存関係が必要です:
 * `ktor-server-core`（コア依存関係）
-* `ktor-server-cio`（CIOエンジン）
+* `ktor-server-cio`（CIO エンジン）
 
-以下の例では、<Path>build.gradle.kts</Path>ファイルの`nativeMain`ソースセットに依存関係を追加します:
+以下の例では、<Path>build.gradle.kts</Path> ファイルの `nativeMain` ソースセットに依存関係を追加します:
 
 ```kotlin
 kotlin {
@@ -43,11 +45,11 @@ kotlin {
 ```
 
 <note>
-    上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
-    Ktorバージョンカタログ</a>を使用しています。
+    上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+    Ktor バージョンカタログ</a> を使用しています。
 </note>
 
-ネイティブサーバーを[テスト](server-testing.md)するには、`nativeTest`ソースセットに`ktor-server-test-host`アーティファクトを追加します:
+ネイティブサーバーを[テスト](server-testing.md)するには、`nativeTest` ソースセットに `ktor-server-test-host` アーティファクトを追加します:
 
 ```kotlin
 kotlin {
@@ -62,7 +64,7 @@ kotlin {
 
 ## ネイティブターゲットの設定 {id="native-target"}
 
-必要なネイティブターゲットを指定し、`binaries`プロパティを使用して[ネイティブバイナリを宣言](https://kotlinlang.org/docs/mpp-build-native-binaries.html)します:
+必要なネイティブターゲットを指定し、`binaries` プロパティを使用して[ネイティブバイナリを宣言](https://kotlinlang.org/docs/mpp-build-native-binaries.html)します:
 
 ```kotlin
 kotlin {
@@ -88,10 +90,10 @@ kotlin {
 }
 ```
 
-> 完全な例については、[embedded-server-native](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server-native)を参照してください。
+> 完全な例については、[embedded-server-native](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server-native) を参照してください。
 >
 {style="tip"}
 
 ## 次のステップ {id="create-server"}
 
-Gradleビルドスクリプトを設定したら、続けて[Ktorサーバーの作成](server-create-and-configure.topic)に進むことができます。
+Gradle ビルドスクリプトを設定したら、続けて [Ktor サーバーの作成](server-create-and-configure.topic)に進むことができます。

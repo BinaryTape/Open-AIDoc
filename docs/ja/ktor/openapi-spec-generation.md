@@ -22,21 +22,21 @@
 </p>
 </tldr>
 
-Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕様を構築するサポートを提供しています。
+Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕様を構築する機能を提供します。
 
-この機能は以下を通じて利用できます:
-* OpenAPIコンパイラー拡張（Ktor Gradleプラグインに含まれる）: コンパイル時にルーティングコードを解析し、実行時にOpenAPIメタデータを登録するKotlinコードを生成します。
-* ルーティングアノテーションのランタイムAPI: 実行中のアプリケーション内でルートに直接OpenAPIメタデータを付加します。
+この機能は以下を通じて利用できます。
+* OpenAPIコンパイラ拡張（Ktor Gradleプラグインに含まれる）：コンパイル時にルーティングコードを解析し、実行時にOpenAPIメタデータを登録するKotlinコードを生成します。
+* ルーティングアノテーションランタイムAPI：実行中のアプリケーション内でルートに直接OpenAPIメタデータをアタッチします。
 
-これらを片方または両方使用し、[OpenAPI](server-openapi.md)および[SwaggerUI](server-swagger-ui.md)プラグインと組み合わせることで、インタラクティブなAPIドキュメントを提供できます。
+これらのいずれか、または両方を使用し、[OpenAPI](server-openapi.md)プラグインや[SwaggerUI](server-swagger-ui.md)プラグインと組み合わせることで、インタラクティブなAPIドキュメントを提供できます。
 
-> OpenAPI Gradle拡張にはKotlin 2.2.20が必要です。他のバージョンを使用するとコンパイルエラーが発生する可能性があります。
+> OpenAPI Gradle拡張にはKotlin 2.2.20が必要です。他のバージョンを使用すると、コンパイルエラーが発生する可能性があります。
 >
 {style="note"}
 
 ## 依存関係の追加 {id="add-dependencies"}
 
-* OpenAPIメタデータの生成を有効にするには、Ktorコンパイラープラグインをプロジェクトに適用します。
+* OpenAPIメタデータの生成を有効にするには、Ktorコンパイラプラグインをプロジェクトに適用します。
 
   <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin" id="add-ktor-plugin-gradle-kotlin">
@@ -59,9 +59,9 @@ Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕�
     </TabItem>
     <TabItem title="Maven" group-key="maven" id="add-ktor-plugin-maven">
 
-    Gradleとは異なり、MavenはKtorコンパイラープラグインの組み込み統合を提供していません。OpenAPI仕様の生成を有効にするには、コンパイラープラグインを手動で設定する必要があります。
+    Gradleとは異なり、MavenはKtorコンパイラプラグインの組み込み統合を提供していません。OpenAPI仕様の生成を有効にするには、コンパイラプラグインを手動で設定する必要があります。
 
-    1. Ktor Mavenプラグインを適用します（アプリケーションの実行とパッケージ化に必要です）:
+    1. Ktor Mavenプラグインを適用します（アプリケーションの実行とパッケージ化に必要です）：
        ```xml
        <build>
            <plugins>
@@ -73,7 +73,7 @@ Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕�
            </plugins>
        </build>
        ```
-    2. コンパイラープラグインはJARファイルとして利用可能である必要があります。安定した場所に自動的にダウンロードしてコピーするために、以下の設定を追加します:
+    2. コンパイラプラグインはJARファイルとして利用可能である必要があります。これを自動的にダウンロードし、安定した場所にコピーするために以下の設定を追加します：
 
        ```xml
        <plugin>
@@ -103,7 +103,7 @@ Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕�
        </plugin>
        ```
   
-    3. Kotlinコンパイラーを設定します:
+    3. Kotlinコンパイラを設定します：
 
        ```xml
        <plugin>
@@ -166,7 +166,7 @@ Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕�
    </TabItem>
   </Tabs>
 
-* ランタイムルートアノテーションを使用するには、ビルドスクリプトに `%artifact_name%` アーティファクトを追加します:
+* ランタイムルーティングアノテーションを使用するには、ビルドスクリプトに `%artifact_name%` アーティファクトを追加します：
 
   <Tabs group="languages">
       <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -186,16 +186,15 @@ Ktorは、1つ以上のドキュメントソースから実行時にOpenAPI仕�
       </TabItem>
   </Tabs>
 
-## OpenAPIコンパイラー拡張の設定 {id="configure-the-extension"}
+## OpenAPIコンパイラ拡張の設定 {id="configure-the-extension"}
 
-OpenAPIコンパイラー拡張は、コンパイル時にルーティングメタデータを収集する方法を制御します。
-最終的なOpenAPIドキュメント自体を定義するわけではありません。
+OpenAPIコンパイラ拡張は、コンパイル時にルーティングメタデータを収集する方法を制御します。最終的なOpenAPIドキュメント自体を定義するものではありません。
 
-コンパイル中、プラグインはルーティング宣言、コードパターン、およびコメントから派生したメタデータを登録するために、OpenAPIランタイムAPIを使用するKotlinコードを生成します。
+コンパイル中にプラグインは、ルーティング宣言、コードパターン、コメントから導出されたメタデータを登録するために、OpenAPIランタイムAPIを使用するKotlinコードを生成します。
 
-APIのタイトル、バージョン、サーバー、セキュリティスキーム、詳細なスキーマなどの一般的なOpenAPI情報は、[仕様が生成される際](#generate-and-serve-the-specification)に実行時に提供されます。
+APIのタイトル、バージョン、サーバー、セキュリティスキーム、詳細なスキーマなどの一般的なOpenAPI情報は、[仕様が生成されるとき](#generate-and-serve-the-specification)に実行時に提供されます。
 
-コンパイラープラグイン拡張を設定するには、<Path>build.gradle.kts</Path> ファイル内の `ktor` 拡張ブロックの中で `openApi {}` ブロックを使用します:
+コンパイラプラグイン拡張を設定するには、<Path>build.gradle.kts</Path>ファイルの`ktor`拡張ブロック内で`openApi {}`ブロックを使用します：
 
 ```kotlin
 ktor {
@@ -212,27 +211,26 @@ ktor {
 <deflist>
 <def>
 <title><code>enabled</code></title>
-OpenAPIルートアノテーションコード生成を有効または無効にします。デフォルトは <code>false</code> です。
+OpenAPIルートアノテーションのコード生成を有効または無効にします。デフォルトは<code>false</code>です。
 </def>
 <def>
 <title><code>codeInferenceEnabled</code></title>
-コンパイラーがルーティングコードからOpenAPIメタデータを推論しようとするかどうかを制御します。デフォルトは <code>true</code> です。推論によって不正確な結果が生じる場合や、アノテーションを使用して明示的にメタデータを定義したい場合は、このオプションを無効にしてください。
-詳細については、<a href="#code-inference">コード推論ルール</a>を参照してください。
+コンパイラがルーティングコードからOpenAPIメタデータを推論しようとするかどうかを制御します。デフォルトは<code>true</code>です。推論によって不正確な結果が生成される場合や、アノテーションを使用してメタデータを明示的に定義したい場合は、このオプションを無効にしてください。詳細については、<a href="#code-inference">コード推論ルール</a>を参照してください。
 </def>
 <def>
 <title><code>onlyCommented</code></title>
-コメントアノテーションを含むルートのみにメタデータ生成を制限します。デフォルトは <code>false</code> であり、明示的に <code>@ignore</code> とマークされているものを除き、すべてのルーティング呼び出しが処理されます。
+メタデータ生成を、コメントアノテーションを含むルートのみに制限します。デフォルトは<code>false</code>で、<code>@ignore</code>で明示的にマークされたものを除き、すべてのルーティング呼び出しが処理されます。
 </def>
 </deflist>
 
 ### ルーティング構造の解析 {id="routing-structure-analysis"}
 
-Ktorコンパイラープラグインは、サーバールーティングDSLを解析してAPIの構造的な形状を決定します。この解析はルート宣言のみに基づいて行われ、ルートハンドラーの内容は検査されません。
+Ktorコンパイラプラグインは、サーバーのルーティングDSLを解析して、APIの構造的な形状を決定します。この解析はルート宣言のみに基づいて行われ、ルートハンドラーの内部は検査しません。
 
-ルーティングAPIツリー内のセレクターから、以下が自動的に推論されます:
+ルーティングAPIツリー内のセレクターから、以下が自動的に推論されます：
 - マージされたパス（例: `/api/v1/users/{id}`）
-- HTTPメソッド（`GET` や `POST` など）
-- パスパラメーター
+- HTTPメソッド（`GET`や`POST`など）
+- パスパラメータ
 
 ```kotlin
 routing {
@@ -244,29 +242,29 @@ routing {
 }
 ```
 
-リクエストパラメーター、ボディ、レスポンスはルートラムダ内で処理されるため、コンパイラーはルーティング構造だけから完全なOpenAPI記述を推論することはできません。生成されるメタデータを充実させるために、Ktorは一般的なリクエスト処理パターンに基づく[アノテーション](#annotate-routes)と[自動推論](#code-inference)をサポートしています。
+リクエストパラメータ、ボディ、レスポンスはルートラムダの内部で処理されるため、コンパイラはルーティング構造だけから完全なOpenAPI記述を推論することはできません。生成されるメタデータを充実させるために、Ktorは一般的なリクエスト処理パターンに基づく[アノテーション](#annotate-routes)および[自動推論](#code-inference)をサポートしています。
 
 ### コード推論 {id="code-inference"}
 
-コード推論が有効になっている場合、コンパイラープラグインは一般的なKtorの使用パターンを認識し、同等のランタイムアノテーションを自動的に生成します。
+コード推論が有効な場合、コンパイラプラグインは一般的なKtorの使用パターンを認識し、同等のランタイムアノテーションを自動的に生成します。
 
-次の表は、サポートされている推論ルールの概要です:
+サポートされている推論ルールの概要は以下の表のとおりです：
 
-| ルール | 説明 | 入力 | 出力 (annotateスコープから) |
+| ルール | 説明 | 入力 | 出力 (annotateスコープ内) |
 |---------------------|----------------------------------------------------------------|----------------------------------------------------------------------------|--------------------------------------------------------------------------|
-| リクエストボディ | `ContentNegotiation` の読み取りからリクエストボディスキーマを提供 | `call.receive<T>()` | `requestBody { schema = jsonSchema<T>() }` |
-| レスポンスボディ | `ContentNegotiation` の書き込みからレスポンスボディスキーマを提供 | `call.respond<T>()` | `responses { HttpStatusCode.OK { schema = jsonSchema<T>() } }` |
-| レスポンスヘッダー | レスポンス用のカスタムヘッダーを含める | `call.response.header("X-Foo", "Bar")` | `responses { HttpStatusCode.OK { headers { header("X-Foo", "Bar") } } }` |
-| パスパラメーター | パスパラメーターの参照を検出 | `call.parameters["id"]` | `parameters { path("id") }` |
-| クエリパラメーター | クエリパラメーターの参照を検出 | `call.queryParameters["name"]` | `parameters { query("name") }` |
-| リクエストヘッダー | リクエストヘッダーの参照を検出 | `call.request.headers["X-Foo"]` | `parameters { header("X-Foo") }` |
-| Resources APIルート | ResourcesルーティングAPIの呼び出し構造を推論 | `call.get<List> { /**/ }; @Resource("/list") class List(val name: String)` | `parameters { query("name") }` |
+| Request Body | `ContentNegotiation` の読み取りからリクエストボディのスキーマを提供 | `call.receive<T>()` | `requestBody { schema = jsonSchema<T>() }` |
+| Response Body | `ContentNegotiation` の書き込みからレスポンスボディのスキーマを提供 | `call.respond<T>()` | `responses { HttpStatusCode.OK { schema = jsonSchema<T>() } }` |
+| Response Headers | レスポンス用のカスタムヘッダーを含める | `call.response.header("X-Foo", "Bar")` | `responses { HttpStatusCode.OK { headers { header("X-Foo", "Bar") } } }` |
+| Path Parameters | パスパラメータの参照を検出 | `call.parameters["id"]` | `parameters { path("id") }` |
+| Query Parameters | クエリパラメータの参照を検出 | `call.queryParameters["name"]` | `parameters { query("name") }` |
+| Request Headers | リクエストヘッダーの参照を検出 | `call.request.headers["X-Foo"]` | `parameters { header("X-Foo") }` |
+| Resource API routes | ResourcesルーティングAPIの呼び出し構造を推論 | `call.get<List> { /**/ }; @Resource("/list") class List(val name: String)` | `parameters { query("name") }` |
 
-推論は可能な限り抽出された関数を追跡し、典型的なリクエストおよびレスポンスフローに対して一貫したドキュメントを生成しようとします。
+推論は可能な限り抽出された関数も追跡し、典型的なリクエストおよびレスポンスフローに対して一貫したドキュメントの生成を試みます。
 
-#### 特定のエンドポイントで推論を無効にする {id="disable-inference-for-an-endpoint"}
+#### エンドポイントの推論を無効にする {id="disable-inference-for-an-endpoint"}
 
-特定のエンドポイントで推論によって不正確なメタデータが生成される場合、`ignore` マーカーを追加することでそのエンドポイントを除外できます:
+特定のエンドポイントで推論によって不正確なメタデータが生成される場合は、`ignore`マーカーを追加して除外できます：
 
 ```kotlin
 // ignore!
@@ -275,22 +273,22 @@ get("/comments") {
 }
 ```
 
-## ルートのアノテーション {id="annotate-routes"}
+## ルートにアノテーションを付ける {id="annotate-routes"}
 
-仕様を充実させるために、Ktorはルートにアノテーションを付加する2つの方法をサポートしています:
+仕様を充実させるために、Ktorはルートにアノテーションを付ける2つの方法をサポートしています：
 
-- コンパイラープラグインによって解析される[コメントベースのアノテーション](#comment-annotations)
-- `.describe {}` DSLを使用して定義される[ランタイムルートアノテーション](#runtime-route-annotations)
+- コンパイラプラグインによって解析される[コメントベースのアノテーション](#comment-annotations)
+- `.describe {}` DSLを使用して定義される[ランタイムルーティングアノテーション](#runtime-route-annotations)
 
-どちらか一方のアプローチを使用することも、両方を組み合わせることもできます。
+どちらか一方を使用することも、両方を組み合わせることもできます。
 
 ### コメントベースのルートアノテーション {id="comment-annotations"}
 
-コメントベースのアノテーションは、コードから推論できないメタデータを提供し、既存のルートとシームレスに統合されます。
+コメントベースのアノテーションは、コードから推論できないメタデータを提供し、既存のルートとシームレスに統合できます。
 
-メタデータは、行の先頭にキーワードを配置し、その後にコロン（`:`）と値を記述することによって定義されます。
+メタデータは、行の先頭にキーワードを配置し、コロン（`:`）と値を続けることで定義します。
 
-コメントはルート宣言に直接付加できます:
+ルート宣言に直接コメントを付けることができます：
 
 ```kotlin
 /**
@@ -315,12 +313,12 @@ get("/{id}") {
 #### フォーマットルール {id="formatting-rules"}
 
 - キーワードは行の先頭になければなりません。
-- コロン（`:`）でキーワードと値を区切ります。
+- コロン（`:`）でキーワードとその値を区切ります。
 - 複数形（例: `Tags`、`Responses`）を使用すると、グループ化された定義が可能です。
 - 単数形（例: `Tag`、`Response`）もサポートされています。
 - トップレベルの箇条書き（`-`）は任意であり、フォーマットにのみ影響します。
 
-以下のバリエーションは同等です:
+以下のバリエーションは同等です：
 
 ```kotlin
 /**
@@ -339,10 +337,10 @@ get("/{id}") {
 | タグ | フォーマット | 説明 |
 |----------------|-------------------------------------------------|----------------------------------|
 | `Tag` | `Tag: name` | エンドポイントをタグでグループ化 |
-| `Path` | `Path: [Type] name description` | パスパラメーター |
-| `Query` | `Query: [Type] name description` | クエリパラメーター |
-| `Header` | `Header: [Type] name description` | ヘッダーパラメーター |
-| `Cookie` | `Cookie: [Type] name description` | クッキーパラメーター |
+| `Path` | `Path: [Type] name description` | パスパラメータ |
+| `Query` | `Query: [Type] name description` | クエリパラメータ |
+| `Header` | `Header: [Type] name description` | ヘッダーパラメータ |
+| `Cookie` | `Cookie: [Type] name description` | Cookieパラメータ |
 | `Body` | `Body: contentType [Type] description` | リクエストボディ |
 | `Response` | `Response: code contentType [Type] description` | レスポンス定義 |
 | `Deprecated` | `Deprecated: reason` | エンドポイントを非推奨としてマーク |
@@ -350,17 +348,17 @@ get("/{id}") {
 | `Security` | `Security: scheme` | セキュリティ要件 |
 | `ExternalDocs` | `ExternalDocs: href` | 外部ドキュメントへのリンク |
 
-### ランタイムルートアノテーション {id="runtime-route-annotations"}
+### ランタイムルーティングアノテーション {id="runtime-route-annotations"}
 
 <primary-label ref="experimental"/>
 
-動的ルーティング、インターセプター、条件ロジックを使用している場合など、コンパイル時解析では不十分な場合、`.describe {}` 拡張関数を使用して実行時にルートへ直接OpenAPI操作メタデータを付加できます。
+動的ルーティング、インターセプター、条件分岐ロジックを使用している場合など、コンパイル時の解析が不十分な場合は、`.describe {}` 拡張関数を使用して実行時にルートへ直接OpenAPIの操作（Operation）メタデータをアタッチできます。
 
-アノテーションが付加された各ルートは、生成されたOpenAPI仕様における単一のHTTP操作（例: `GET /users`）を表すOpenAPI [Operationオブジェクト](https://swagger.io/specification/#operation-object)を定義します。メタデータは実行時にルーティングツリーに付加され、OpenAPIおよびSwagger UIプラグインによって利用されます。
+アノテーションが付けられた各ルートは、生成されるOpenAPI仕様における単一のHTTP操作（例: `GET /users`）を表すOpenAPIの[Operationオブジェクト](https://swagger.io/specification/#operation-object)を定義します。メタデータは実行時にルーティングツリーへアタッチされ、OpenAPIプラグインおよびSwagger UIプラグインによって利用されます。
 
-`.describe {}` DSLはOpenAPI仕様に直接マッピングされます。プロパティ名と構造は、パラメーター、リクエストボディ、レスポンス、セキュリティ要件、サーバー、コールバック、仕様拡張（`x-*`）を含む、Operationオブジェクトに対して定義されたフィールドに対応しています。
+`.describe {}` DSLはOpenAPI仕様に直接マッピングされます。プロパティ名と構造は、パラメータ、リクエストボディ、レスポンス、セキュリティ要件、サーバー、コールバック、仕様拡張（`x-*`）など、Operationオブジェクトに対して定義されているフィールドに対応しています。
 
-ランタイムルートアノテーションAPIは実験的（experimental）であり、`@OptIn(ExperimentalKtorApi::class)` を使用したオプトインが必要です:
+ランタイムルーティングアノテーションAPIは実験的（Experimental）であり、`@OptIn(ExperimentalKtorApi::class)` を使用したオプトインが必要です：
 
 ```kotlin
                 @OptIn(ExperimentalKtorApi::class)
@@ -399,11 +397,11 @@ get("/{id}") {
 >
 {style="tip"}
 
-ランタイムアノテーションは、コンパイラーが生成したメタデータおよびコメントベースのメタデータとマージされます。同じOpenAPIフィールドが複数のソースによって定義されている場合、ランタイムアノテーションによって提供された値が[優先](#metadata-precedence)されます。
+ランタイムアノテーションは、コンパイラによって生成されたメタデータおよびコメントベースのメタデータとマージされます。同じOpenAPIフィールドが複数のソースで定義されている場合、ランタイムアノテーションによって提供された値が[優先](#metadata-precedence)されます。
 
 ## OpenAPI仕様からルートを非表示にする {id="hide-routes-from-the-openapi-specification"}
 
-生成されるOpenAPIドキュメントからルートとその子ルートを除外するには、`Route.hide()` 関数を使用します:
+生成されるOpenAPIドキュメントからルートおよびその子ルートを除外するには、`Route.hide()` 関数を使用します：
 
 ```kotlin
 @OptIn(ExperimentalKtorApi::class)
@@ -412,17 +410,17 @@ get("/routes") {
 }.hide()
 ```
 
-これは、公開すべきではない内部用、管理用、診断用のエンドポイントや、[OpenAPI仕様自体を生成](#assemble-and-serve-the-specification)するために使用されるルートに対して便利です。
+これは、公開すべきではない内部、管理用、診断用のエンドポイントや、[OpenAPI仕様を生成](#assemble-and-serve-the-specification)するために使用されるルート自体を除外するのに便利です。
 
-OpenAPIおよびSwagger UIプラグインは自動的に `.hide()` を呼び出すため、それらのルートは生成されるドキュメントから除外されます。
+OpenAPIプラグインおよびSwagger UIプラグインは自動的に `.hide()` を呼び出すため、それらのルートは結果のドキュメントから除外されます。
 
 ## スキーマ推論 {id="schema-inference"}
 
-Ktorは、OpenAPI仕様を構築する際にリクエストタイプおよびレスポンスタイプのJSONスキーマを自動的に生成します。デフォルトでは、データクラス上の `kotlinx-serialization` ディスクリプターを使用して型参照からスキーマが推論されます。これにより、余分な労力をかけることなく、最も一般的なデータモデルを文書化できます。
+Ktorは、OpenAPI仕様を構築する際に、リクエストおよびレスポンス型のJSONスキーマを自動的に生成します。デフォルトでは、データクラス上の `kotlinx-serialization` ディスクリプタを使用し、型の参照からスキーマが推論されます。これにより、余分な手間をかけずに一般的なデータモデルのほとんどをドキュメント化できます。
 
 ### アノテーションによるスキーマのカスタマイズ {id="customize-schemas-with-annotations"}
 
-データクラスに [`@JsonSchema`](https://api.ktor.io/ktor-openapi-schema/io.ktor.openapi/-json-schema/index.html) アノテーションを追加することで、自動生成されたJSONスキーマのフィールドをオーバーライドできます。これにより、説明の追加やプロパティの必須マーク付けなどを行うことができます:
+データクラスに [`@JsonSchema`](https://api.ktor.io/ktor-openapi-schema/io.ktor.openapi/-json-schema/index.html) アノテーションを追加することで、自動生成されたJSONスキーマのフィールドをオーバーライドできます。これにより、説明を追加したり、プロパティを必須としてマークしたりできます：
 
 ```kotlin
 @JsonSchema.Description("Represents a news article")
@@ -434,7 +432,7 @@ data class Article(
 
 ### リフレクションベースのスキーマ推論の使用 {id="use-reflection-based-schema-inference"}
 
-`kotlinx-serialization` の代わりにJacksonやGsonを使用しているプロジェクトでは、リフレクションベースのスキーマ推論を使用できます。これを行うには、OpenAPIまたはSwaggerUIプラグインの `Routing` ソースで `schemaInference` フィールドを設定します:
+`kotlinx-serialization` の代わりにJacksonやGsonを使用しているプロジェクトでは、リフレクションベースのスキーマ推論を使用できます。これを行うには、OpenAPIまたはSwaggerUIプラグインの `Routing` ソースで `schemaInference` フィールドを設定します：
 
 ```kotlin
 openAPI("docs") {
@@ -451,9 +449,9 @@ openAPI("docs") {
 
 直接サポートされていないアノテーションや命名規則を処理するために、カスタムの `SchemaReflectionAdapter` を提供できます。
 
-`SchemaReflectionAdapter` は `ReflectionJsonSchemaInference` のフィールドであり、プロパティ名、無視されるフィールド、null許容性のルールなどのデフォルト動作をオーバーライドできます。
+`SchemaReflectionAdapter` は `ReflectionJsonSchemaInference` のフィールドであり、プロパティ名、無視されるフィールド、null許容性のルールなどのデフォルトの動作をオーバーライドできます。
 
-たとえば、Gsonの `@SerializedName` アノテーションをサポートするように動作をカスタマイズできます:
+例えば、Gsonの `@SerializedName` アノテーションをサポートするように動作をカスタマイズできます：
 
 ```kotlin
 ReflectionJsonSchemaInference(object : SchemaReflectionAdapter {
@@ -467,28 +465,28 @@ ReflectionJsonSchemaInference(object : SchemaReflectionAdapter {
 
 ### カスタムスキーマの提供 {id="custom-schemas"}
 
-自動スキーマ推論やアノテーションでは不十分な場合、[`JsonSchema`](https://api.ktor.io/ktor-openapi-schema/io.ktor.openapi/-json-schema/index.html) クラスを使用して手動でJSONスキーマを構築できます。
+自動スキーマ推論やアノテーションでは不十分な場合は、[`JsonSchema`](https://api.ktor.io/ktor-openapi-schema/io.ktor.openapi/-json-schema/index.html) クラスを使用して手動でJSONスキーマを構築できます。
 
-これにより、型、フォーマット、ネストされた構造、またはタプル風の配列定義のための `prefixItems` などの高度な構造を含め、サポートされているすべてのスキーマプロパティを明示的に定義できます。
+これにより、型、フォーマット、ネストした構造、またはタプル風の配列定義用の `prefixItems` などの高度な構造など、サポートされているすべてのスキーマプロパティを明示的に定義できます。
 
 利用可能なプロパティの完全なリストについては、[`JsonSchema` APIドキュメント](https://api.ktor.io/ktor-openapi-schema/io.ktor.openapi/-json-schema/index.html)を参照してください。
 
-## 仕様の生成と提供 {id="generate-and-serve-the-specification"}
+## 仕様の生成と配信 {id="generate-and-serve-the-specification"}
 
-OpenAPI仕様は、ランタイムルートアノテーションとコンパイラープラグインによって生成されたメタデータから実行時に組み立てられます。
+OpenAPI仕様は、ランタイムルーティングアノテーションとコンパイラプラグインによって生成されたメタデータから実行時に組み立てられます。
 
-以下の方法で仕様を公開できます:
+仕様は以下の方法で公開できます：
 
-- [OpenAPIドキュメントを手動で組み立てて提供する](#assemble-and-serve-the-specification)。
-- [OpenAPI](server-openapi.md)または[SwaggerUI](server-swagger-ui.md)プラグインを使用して、仕様とインタラクティブなドキュメントを提供する。
+- [OpenAPIドキュメントを手動で組み立てて配信する](#assemble-and-serve-the-specification)。
+- [OpenAPI](server-openapi.md)プラグインまたは[SwaggerUI](server-swagger-ui.md)プラグインを使用して仕様とインタラクティブなドキュメントを配信する。
 
-### 仕様の組み立てと提供 {id="assemble-and-serve-the-specification"}
+### 仕様の組み立てと配信 {id="assemble-and-serve-the-specification"}
 
-実行時に完全なOpenAPIドキュメントを組み立てるには、`OpenApiDoc` インスタンスを作成し、仕様に含めるべきルートを指定します。
+実行時に完全なOpenAPIドキュメントを組み立てるには、`OpenApiDoc` インスタンスを作成し、仕様に含めるルートを提供します。
 
-ドキュメントは、コンパイラーが生成したメタデータとルーティングツリーからのランタイムルートアノテーションから組み立てられます。結果として得られる `OpenApiDoc` インスタンスは、常にアプリケーションの現在の状態を反映します。
+ドキュメントは、コンパイラによって生成されたメタデータと、ルーティングツリーのランタイムルーティングアノテーションから組み立てられます。結果として得られる `OpenApiDoc` インスタンスには、常にアプリケーションの現在の状態が反映されます。
 
-通常、ルートハンドラーからドキュメントを構築し、それを直接レスポンスとして返します:
+通常、ルートハンドラー内からドキュメントを構築し、それを直接レスポンスとして返します：
 
 ```kotlin
 
@@ -497,11 +495,11 @@ OpenAPI仕様は、ランタイムルートアノテーションとコンパイ�
             call.respond(doc)
 ```
 
-この例では、OpenAPIドキュメントは [`ContentNegotiation`](server-serialization.md) プラグインを使用してシリアライズされます。これには、JSONシリアライザー（例: `kotlinx.serialization`）がインストールされていることが前提となります。
+この例では、OpenAPIドキュメントは[`ContentNegotiation`](server-serialization.md)プラグインを使用してシリアライズされます。これは、JSONシリアライザー（例: `kotlinx.serialization`）がインストールされていることを前提としています。
 
-追加のビルドステップや生成ステップは必要ありません。ルートやアノテーションへの変更は、次回仕様がリクエストされたときに自動的に反映されます。
+追加のビルドや生成ステップは必要ありません。ルートやアノテーションへの変更は、次回仕様がリクエストされたときに自動的に反映されます。
 
-> シリアライズを明示的に行いたい場合や、`ContentNegotiation` への依存を避けたい場合は、ドキュメントを手動でエンコードしてJSONで応答することができます:
+> シリアライズを明示的に行いたい場合や、`ContentNegotiation` への依存を避けたい場合は、ドキュメントを手動でエンコードしてJSONをレスポンスとして返すことができます：
 > 
 > ```kotlin
 > call.respondText(
@@ -512,20 +510,20 @@ OpenAPI仕様は、ランタイムルートアノテーションとコンパイ�
 >
 {style="note"}
 
-### インタラクティブなドキュメントの提供 {id="serve-interactive-documentation"}
+### インタラクティブなドキュメントの配信 {id="serve-interactive-documentation"}
 
-インタラクティブなUIを通じてOpenAPI仕様を公開するには、[OpenAPI](server-openapi.md)および[Swagger UI](server-swagger-ui.md)プラグインを使用します。
+インタラクティブなUIを介してOpenAPI仕様を公開するには、[OpenAPI](server-openapi.md)プラグインおよび[Swagger UI](server-swagger-ui.md)プラグインを使用します。
 
-両方のプラグインは実行時に仕様を組み立て、ルーティングツリーからメタデータを直接読み取ることができます。
-これらは、ドキュメントのレンダリング方法において異なります:
-- OpenAPIプラグインはサーバー上でドキュメントをレンダリングし、事前生成されたHTMLを提供します。
-- Swagger UIプラグインはOpenAPI仕様をJSONまたはYAMLとして提供し、Swagger UIを使用してブラウザー内でUIをレンダリングします。
+どちらのプラグインも実行時に仕様を組み立て、ルーティングツリーからメタデータを直接読み取ることができます。
+ドキュメントのレンダリング方法が異なります：
+- OpenAPIプラグインは、サーバー側でドキュメントをレンダリングし、事前生成されたHTMLを配信します。
+- Swagger UIプラグインは、OpenAPI仕様をJSONまたはYAMLとして配信し、Swagger UIを使用してブラウザ側でUIをレンダリングします。
 
 ```kotlin
-// OpenAPI UIを提供
+// OpenAPI UIを配信
 openAPI("/openApi")
 
-// Swagger UIを提供
+// Swagger UIを配信
 swaggerUI("/swaggerUI") {
     info = OpenApiInfo("My API", "1.0")
     source = OpenApiDocSource.Routing(
@@ -536,16 +534,16 @@ swaggerUI("/swaggerUI") {
 
 ### メタデータの優先順位 {id="metadata-precedence"}
 
-最終的なOpenAPI仕様は、複数のソースから提供されたメタデータをマージすることによって実行時に組み立てられます。
+最終的なOpenAPI仕様は、複数のソースから提供されたメタデータをマージすることで実行時に組み立てられます。
 
-以下のソースが順番に適用されます:
+以下のソースが順に適用されます：
 
-1. コンパイラー生成のメタデータ（以下を含む）:
+1. コンパイラ生成メタデータ（以下を含む）：
     - [ルーティング構造の解析](#routing-structure-analysis)
     - [コード推論](#code-inference)
 2. [コメントベースのルートアノテーション](#comment-annotations)
-3. [ランタイムルートアノテーション](#runtime-route-annotations)
+3. [ランタイムルーティングアノテーション](#runtime-route-annotations)
 
-同じOpenAPIフィールドが複数のソースによって定義されている場合、ランタイムアノテーションによって提供された値が、コメントベースのアノテーションおよびコンパイラー生成メタデータよりも優先されます。
+同じOpenAPIフィールドが複数のソースで定義されている場合、ランタイムアノテーションによって提供された値が、コメントベースのアノテーションおよびコンパイラ生成メタデータよりも優先されます。
 
-明示的にオーバーライドされていないメタデータは保持され、最終的なドキュメントにマージされます。
+明示的にオーバーライドされていないメタデータは保持され、最終ドキュメントにマージされます。

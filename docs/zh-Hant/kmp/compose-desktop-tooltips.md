@@ -1,14 +1,21 @@
 [//]: # (title: 工具提示)
 
-您可以使用 `TooltipArea` 可組合項將工具提示新增至任何組件。`TooltipArea` 類似於 `Box` 組件，且可以顯示工具提示。
+你可以使用 `TooltipArea` composable 為任何組建新增工具提示。`TooltipArea` 類似於 `Box` 組建，並且可以顯示工具提示。
 
-`TooltipArea` 可組合項具有以下主要參數：
+> 本指南中的範例皆為可執行的桌面應用程式。若要試用：
+> 1. 使用 [Kotlin Multiplatform IDE 外掛程式](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)或[線上精靈](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)建立 Compose Multiplatform 專案。
+> 2. 開啟桌面入口點檔案。例如 `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`。
+> 3. 將其內容替換為所提供的範例。
+>
+{style="note" id="desktop-snippets-intro"}
 
-* `tooltip`：工具提示的可組合內容。
-* `tooltipPlacement`：定義工具提示的位置。您可以指定錨點（滑鼠游標或組件）、偏移量以及對齊方式。
+`TooltipArea` composable 具有以下主要參數：
+
+* `tooltip`：工具提示的 composable 內容。
+* `tooltipPlacement`：定義工具提示的位置。你可以指定錨點（滑鼠游標或組建）、偏移量以及對齊。
 * `delayMillis`：顯示工具提示前的延遲時間（以毫秒為單位）。預設值為 500 ms。
 
-以下範例展示如何建立一個包含按鈕清單的簡單視窗，每個按鈕都封裝在 `TooltipArea` 中。當您將游標暫留於按鈕上時，會出現顯示按鈕名稱的工具提示。將此程式碼新增至 `jvmMain/kotlin` 中的 `main.kt` 檔案：
+以下範例示範如何建立一個簡單的視窗，其中包含一系列按鈕，每個按鈕都包裝在 `TooltipArea` 中。當你將滑鼠懸停在按鈕上時，會出現顯示該按鈕名稱的工具提示。請將此程式碼新增至 `jvmMain/kotlin` 中的 `main.kt` 檔案：
 
 ```kotlin
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -39,10 +46,10 @@ fun main() = singleWindowApplication(
     val buttons = listOf("Button A", "Button B", "Button C", "Button D", "Button E", "Button F")
     Column(Modifier.fillMaxSize(), Arrangement.spacedBy(5.dp)) {
         buttons.forEachIndexed { index, name ->
-            // 將按鈕封裝在 TooltipArea 中
+            // 將按鈕包裝在 TooltipArea 中
             TooltipArea(
                 tooltip = {
-                    // 可組合的工具提示內容：
+                    // Composable 工具提示內容：
                     Surface(
                         modifier = Modifier.shadow(4.dp),
                         color = Color(255, 255, 210),
@@ -72,8 +79,8 @@ fun main() = singleWindowApplication(
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="TooltipArea(tooltip = { Surface( "}
 
-<img src="compose-desktop-tooltips.animated.gif" alt="Tooltips" width="288" preview-src="compose-desktop-tooltips.png"/>
+<img src="compose-desktop-tooltips.animated.gif" alt="工具提示" width="288" preview-src="compose-desktop-tooltips.png"/>
 
-## 接下來要做什麼？ {id="what-s-next"}
+## 下一步？ {id="what-s-next"}
 
-探索關於 [其他桌面組件](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop) 的教學。
+探索有關[其他桌面組建](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)的教學。

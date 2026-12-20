@@ -12,19 +12,21 @@
 <p>
 <b>程式碼範例</b>：<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-basic">auth-basic</a>、<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-basic-hash-table">auth-basic-hash-table</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許您在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>：✅
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，可讓你在無需額外執行階段或虛擬機器的情況下執行伺服器。">原生伺服器</Links>支援</b>：✅
 </p>
+
 </tldr>
 
-Basic 驗證機制是 [HTTP 架構](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication)的一部分，用於存取控制與驗證。在此機制中，使用者憑據會以使用 Base64 編碼的使用者名稱/密碼配對形式傳輸。
+基本驗證機制（Basic authentication scheme）是用於存取控制與驗證的 [HTTP 架構](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication) 的一部分。在此機制中，使用者憑證會以使用 Base64 編碼的使用者名稱/密碼配對形式傳輸。
 
-Ktor 允許您使用基本驗證來登入使用者並保護特定[路由](server-routing.md)。您可以在 [Ktor Server 中的驗證與授權](server-auth.md)章節中取得關於 Ktor 驗證的一般資訊。
+Ktor 允許你使用基本驗證來登入使用者並保護特定[路由](server-routing.md)。你可以在 [Ktor Server 中的驗證與授權](server-auth.md)章節中取得關於 Ktor 驗證的一般資訊。
 
-> 鑑於基本驗證以明文形式傳遞使用者名稱和密碼，您需要使用 [HTTPS/TLS](server-ssl.md) 來保護敏感資訊。
+> 鑑於基本驗證是以純文字形式傳遞使用者名稱與密碼，你必須使用 [HTTPS/TLS](server-ssl.md) 來保護機密資訊。
 
 ## 新增相依性 {id="add_dependencies"}
-若要啟用 `basic` 驗證，您需要在組建指令碼中包含 `%artifact_name%` 構件：
+若要啟用 `basic` 驗證，你需要在建置指令碼中包含 `%artifact_name%` 構件：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -48,29 +50,29 @@ Ktor 允許您使用基本驗證來登入使用者並保護特定[路由](server
 
 ## 基本驗證流程 {id="flow"}
 
-基本驗證流程如下所示：
+基本驗證流程如下：
 
 1. 用戶端向伺服器應用程式中的特定[路由](server-routing.md)發出未包含 `Authorization` 標頭的請求。
-2. 伺服器向用戶端回應 `401`（Unauthorized）回應狀態，並使用 `WWW-Authenticate` 回應標頭提供資訊，指出該路由受基本驗證機制保護。典型的 `WWW-Authenticate` 標頭如下所示：
+2. 伺服器向用戶端回應 `401`（Unauthorized）回應狀態，並使用 `WWW-Authenticate` 回應標頭提供資訊，表示該路由受基本驗證機制保護。典型的 `WWW-Authenticate` 標頭如下所示：
    
    ```
    WWW-Authenticate: Basic realm="Access to the '/' path", charset="UTF-8"
    ```
    {style="block"}
    
-   在 Ktor 中，您可以在[設定](#configure-provider) `basic` 驗證提供程式時，使用對應的屬性來指定 realm 與 charset。
+   在 Ktor 中，你可以在[設定](#configure-provider) `basic` 驗證提供者時，使用相應的屬性指定 realm 與 charset。
 
-3. 通常，用戶端會顯示登入對話方塊供使用者輸入憑據。接著，用戶端發出包含以 Base64 編碼的使用者名稱和密碼配對之 `Authorization` 標頭的請求，例如：
+3. 通常，用戶端會顯示登入對話方塊供使用者輸入憑證。接著，用戶端發出包含 `Authorization` 標頭的請求，其中包含使用 Base64 編碼的使用者名稱和密碼組，例如：
    
    ```
    Authorization: Basic amV0YnJhaW5zOmZvb2Jhcg
    ```
    {style="block"}
 
-4. 伺服器[驗證](#configure-provider)用戶端傳送的憑據，並回應所請求的內容。
+4. 伺服器[驗證](#configure-provider)用戶端傳送的憑證，並回應請求的內容。
 
 ## 安裝基本驗證 {id="install"}
-若要安裝 `basic` 驗證提供程式，請在 `install` 區塊內呼叫 [basic](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/basic.html) 函式：
+若要安裝 `basic` 驗證提供者，請在 `install` 區塊內呼叫 [basic](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/basic.html) 函式：
 
 ```kotlin
 import io.ktor.server.application.*
@@ -83,20 +85,20 @@ install(Authentication) {
 }
 ```
 
-您可以選擇性指定[提供程式名稱](server-auth.md#provider-name)，該名稱可用於[驗證指定的路由](#authenticate-route)。
+你可以選擇性地指定一個[提供者名稱](server-auth.md#provider-name)，用於[驗證指定路由](#authenticate-route)。
 
 ## 設定基本驗證 {id="configure"}
 
-若要整體了解如何在 Ktor 中設定不同的驗證提供程式，請參閱[設定驗證](server-auth.md#configure)。在本節中，我們將介紹 `basic` 驗證提供程式的具體設定方式。
+若要大致了解如何在 Ktor 中設定不同的驗證提供者，請參閱[設定驗證](server-auth.md#configure)。在此小節中，我們將探討 `basic` 驗證提供者的具體設定方式。 
 
-### 步驟 1：設定 basic 提供程式 {id="configure-provider"}
+### 步驟 1：設定基本提供者 {id="configure-provider"}
 
 <Tabs group="auth-dsl">
-<TabItem title="具名提供程式" group-key="classic">
+<TabItem title="具名提供者" group-key="classic">
 
-`basic` 驗證提供程式透過 [BasicAuthenticationProvider.Configuration](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-basic-authentication-provider/-config/index.html) 類別公開其設定。在以下範例中，指定了下列設定：
+`basic` 驗證提供者透過 [BasicAuthenticationProvider.Configuration](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-basic-authentication-provider/-config/index.html) 類別公開其設定。在以下範例中，指定了下列設定：
 * `realm` 屬性設定要在 `WWW-Authenticate` 標頭中傳遞的 realm。
-* `validate` 函式驗證使用者名稱與密碼。
+* `validate` 函式用於驗證使用者名稱與密碼。
 
 ```kotlin
 install(Authentication) {
@@ -115,20 +117,22 @@ install(Authentication) {
 }
 ```
    
-`validate` 函式會檢查 `UserPasswordCredential`，並在驗證成功時傳回 `UserIdPrincipal`，若驗證失敗則傳回 `null`。
-> 您也可以使用 [UserHashedTableAuth](#validate-user-hash) 來驗證儲存在保存使用者名稱與密碼雜湊值的記憶體內部表格中的使用者。
+`validate` 函式會檢查 `UserPasswordCredential`，並在驗證成功時傳回 `UserIdPrincipal`，若驗證失敗則傳回 `null`。 
+> 你也可以使用 [UserHashedTableAuth](#validate-user-hash) 來驗證儲存在記憶體資料表（保存使用者名稱與密碼雜湊）中的使用者。
 
 </TabItem>
 <TabItem title="型別安全" group-key="typed">
 
 <note>
     <p>
-        型別安全驗證方案 API 處於實驗階段。它可能會隨時被棄用或變更。需要明確選擇加入（Opt-in）。如需更多詳細資訊，請參閱
+        型別安全驗證機制 API 為實驗性質。它可能會隨時被移除或變更。
+        需要明確選擇加入（Opt-in）。更多詳細資訊請參閱
         <a href="server-typed-auth.md#prerequisites">型別安全驗證文件</a>。
     </p>
 </note>
 
-`basic()` 函式會為您所選擇的主體（principal）型別建立配置。不需要 `install(Authentication)` 步驟：該配置是一個值，您只需將其傳遞給需要的路由即可。
+`basic()` 函式會為你選擇的 principal 型別建立一個配置。這裡不需要執行 `install(Authentication)`
+步驟：該配置是一個值，你可以直接將其傳遞給需要它的路由。
 
 ```kotlin
 data class User(val name: String)
@@ -143,7 +147,7 @@ val basicAuth = basic<User>("auth-basic") {
 }
 ```
 
-`validate` 函式檢查 `UserPasswordCredential` 並傳回您的主體型別，若驗證失敗則傳回 `null`。如需完整的 API，請參閱[型別安全驗證](server-typed-auth.md)。
+`validate` 函式會檢查 `UserPasswordCredential` 並傳回你的 principal 型別，若驗證失敗則傳回 `null`。如需完整 API，請參閱[型別安全驗證](server-typed-auth.md)。
 
 </TabItem>
 </Tabs>
@@ -151,9 +155,9 @@ val basicAuth = basic<User>("auth-basic") {
 ### 步驟 2：保護特定資源 {id="authenticate-route"}
 
 <Tabs group="auth-dsl">
-<TabItem title="具名提供程式" group-key="classic">
+<TabItem title="具名提供者" group-key="classic">
 
-設定 `basic` 提供程式後，您可以使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護應用程式中的特定資源。在驗證成功的情況下，您可以在路由處理常式內使用 `call.principal` 函式擷取經過驗證的 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，並取得經過驗證的使用者名稱。
+設定好 `basic` 提供者後，你可以使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護應用程式中的特定資源。在驗證成功的情況下，你可以在路由處理常式內部使用 `call.principal` 函式擷取已驗證的 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，並取得已驗證使用者的名稱。
 
 ```kotlin
 routing {
@@ -169,7 +173,7 @@ routing {
 </TabItem>
 <TabItem title="型別安全" group-key="typed">
 
-將配置傳遞給 `authenticateWith()`。在區塊內，`call.principal` 即為您的主體型別且絕不為 `null`，因此不需要轉換或 null 檢查：
+將該配置傳遞給 `authenticateWith()`。在此區塊內部，`call.principal` 即為你的 principal 型別且絕不為 `null`，因此不需要進行轉換或 null 檢查：
 
 ```kotlin
 routing {
@@ -186,11 +190,11 @@ routing {
 
 ## 使用 UserHashedTableAuth 進行驗證 {id="validate-user-hash"}
 
-Ktor 允許您使用 [UserHashedTableAuth](#validate-user-hash) 來[驗證](#configure-provider)儲存在保存使用者名稱和密碼雜湊值的記憶體內部表格中的使用者。即使您的資料來源外洩，這也能確保使用者的密碼不會外洩。
+Ktor 允許你使用 [UserHashedTableAuth](#validate-user-hash) 來[驗證](#configure-provider)儲存在記憶體資料表（保存使用者名稱與密碼雜湊）中的使用者。這樣即使你的資料來源外洩，也不會洩漏使用者的原始密碼。
 
-若要使用 `UserHashedTableAuth` 來驗證使用者，請依照下列步驟操作：
+若要使用 `UserHashedTableAuth` 來驗證使用者，請依照以下步驟操作：
 
-1. 使用 [getDigestFunction](https://api.ktor.io/ktor-utils/io.ktor.util/get-digest-function.html) 函式建立具有指定演算法和 salt 提供程式的摘要函式：
+1. 使用 [getDigestFunction](https://api.ktor.io/ktor-utils/io.ktor.util/get-digest-function.html) 函式建立具有指定演算法和加鹽提供者的摘要函式：
    
    ```kotlin
    val digestFunction = getDigestFunction("SHA-256") {
@@ -198,8 +202,8 @@ Ktor 允許您使用 [UserHashedTableAuth](#validate-user-hash) 來[驗證](#con
    }
    ```
 
-2. 初始化 `UserHashedTableAuth` 的新執行個體，並指定下列屬性：
-   * 使用 `table` 屬性提供包含使用者名稱與雜湊密碼的表格。
+2. 初始化 `UserHashedTableAuth` 的新執行個體並指定下列屬性：
+   * 使用 `table` 屬性提供使用者名稱與雜湊密碼的資料表。
    * 將摘要函式指派給 `digester` 屬性。
    
    ```kotlin
@@ -212,7 +216,7 @@ Ktor 允許您使用 [UserHashedTableAuth](#validate-user-hash) 來[驗證](#con
    )
    ```
    
-3. 在 `validate` 函式內，呼叫 [UserHashedTableAuth.authenticate](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-hashed-table-auth/authenticate.html) 函式來驗證使用者，並在憑據有效時傳回 `UserIdPrincipal` 的執行個體：
+3. 在 `validate` 函式內部呼叫 [UserHashedTableAuth.authenticate](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-hashed-table-auth/authenticate.html) 函式來驗證使用者，若憑證有效則傳回 `UserIdPrincipal` 的執行個體：
 
    ```kotlin
    install(Authentication) {

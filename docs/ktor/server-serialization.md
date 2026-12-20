@@ -10,50 +10,54 @@
 
 <tldr>
 <p>
-<b>所需依赖项</b>: <code>io.ktor:%artifact_name%</code>
+<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="json-kotlinx"/>
+
 <p>
-    <b>代码示例</b>:
+    <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在没有额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>：✅
 </p>
+
 </tldr>
 
 <link-summary>
-ContentNegotiation 插件有两个主要用途：在客户端和服务器之间协商媒体类型，以及以特定格式序列化/反序列化内容。
+ContentNegotiation 插件有两个主要用途：在客户端与服务器之间协商媒体类型，以及以特定格式序列化/反序列化内容。
 </link-summary>
 
 [ContentNegotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) 插件有两个主要用途：
-* 在客户端和服务器之间协商媒体类型。为此，它使用 `Accept` 和 `Content-Type` 标头。
+* 在客户端与服务器之间协商媒体类型。为此，它使用 `Accept` 和 `Content-Type` 标头。
 * 以特定格式序列化/反序列化内容。Ktor 开箱即用支持以下格式：JSON、XML、CBOR 和 ProtoBuf。
 
-> 在客户端上，Ktor 提供了用于序列化/反序列化内容的 [ContentNegotiation](client-serialization.md) 插件。
+> 在客户端，Ktor 提供了用于序列化/反序列化内容的 [ContentNegotiation](client-serialization.md) 插件。
 
 ## 添加依赖项 {id="add_dependencies"}
 
 ### ContentNegotiation {id="add_content_negotiation_dependency"}
 
 <p>
-    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 工件添加到您的构建脚本中：
+    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 构件添加到构建脚本中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -61,38 +65,39 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
     </TabItem>
 </Tabs>
 
-请注意，特定格式的序列化器需要额外的工件。例如，kotlinx.serialization 处理 JSON 需要 `ktor-serialization-kotlinx-json` 依赖项。
+请注意，特定格式的序列化器需要额外的构件。例如，kotlinx.serialization 在处理 JSON 时需要 `ktor-serialization-kotlinx-json` 依赖项。
 
 ### 序列化 {id="serialization_dependency"}
 
 <snippet id="add_serialization_dependency">
 
-在使用 kotlinx.serialization 转换器之前，您需要按照 [Setup](https://github.com/Kotlin/kotlinx.serialization#setup) 部分中的说明添加 Kotlin 序列化插件。
+在使用 kotlinx.serialization 转换器之前，你需要按照 [Setup](https://github.com/Kotlin/kotlinx.serialization#setup) 部分所述添加 Kotlin 序列化插件。
 
 #### JSON {id="add_json_dependency"}
 
-要序列化/反序列化 JSON 数据，您可以选择以下库之一：kotlinx.serialization、Gson 或 Jackson。 
+要序列化/反序列化 JSON 数据，可以选择以下库之一：kotlinx.serialization、Gson 或 Jackson。 
 
 <Tabs group="json-libraries">
 <TabItem title="kotlinx.serialization" group-key="kotlinx">
 
-在构建脚本中添加 `ktor-serialization-kotlinx-json` 工件：
+在构建脚本中添加 `ktor-serialization-kotlinx-json` 构件：
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-json"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.json"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -103,23 +108,24 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 </TabItem>
 <TabItem title="Gson" group-key="gson">
 
-在构建脚本中添加 `ktor-serialization-gson` 工件：
+在构建脚本中添加 `ktor-serialization-gson` 构件：
 
 <var name="artifact_name" value="ktor-serialization-gson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.gson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -130,23 +136,24 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 </TabItem>
 <TabItem title="Jackson" group-key="jackson">
 
-在构建脚本中添加 `ktor-serialization-jackson` 工件：
+在构建脚本中添加 `ktor-serialization-jackson` 构件：
 
 <var name="artifact_name" value="ktor-serialization-jackson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.jackson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -163,19 +170,20 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-xml"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.xml"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -189,19 +197,20 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-cbor"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.cbor"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -215,19 +224,20 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-protobuf"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.protobuf"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -240,9 +250,7 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 ## 安装 ContentNegotiation {id="install_plugin"}
 
 <p>
-    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，
-    请将其传递给指定<Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序结构。">模块</Links>中的 <code>install</code> 函数。
-    以下示例展示了如何安装 <code>%plugin_name%</code>：
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，请在指定的<Links href="server-modules.md" summary="模块允许你通过对路由进行分组来构建应用程序结构。">模块</Links>中将其传递给 <code>install</code> 函数。以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -263,7 +271,7 @@ ContentNegotiation 插件有两个主要用途：在客户端和服务器之间�
 
 ## 配置序列化器 {id="configure_serializer"}
 
-Ktor 开箱即用支持以下格式：[JSON](#register_json)、[XML](#register_xml)、[CBOR](#register_cbor)。您还可以实现自己的自定义序列化器。
+Ktor 开箱即用支持以下格式：[JSON](#register_json)、[XML](#register_xml)、[CBOR](#register_cbor)。你还可以实现自定义的序列化器。
 
 ### JSON 序列化器 {id="register_json"}
 
@@ -280,7 +288,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`json` 方法还允许您调整 [JsonBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-builder/) 提供的序列化设置，例如：
+`json` 方法还允许你调整由 [JsonBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-builder/) 提供的序列化设置，例如：
 
 ```kotlin
 
@@ -304,7 +312,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`gson` 方法还允许您调整 [GsonBuilder](https://www.javadoc.io/doc/com.google.code.gson/gson/latest/com.google.gson/com/google/gson/GsonBuilder.html) 提供的序列化设置，例如：
+`gson` 方法还允许你调整由 [GsonBuilder](https://www.javadoc.io/doc/com.google.code.gson/gson/latest/com.google.gson/com/google/gson/GsonBuilder.html) 提供的序列化设置，例如：
 
 ```kotlin
 install(ContentNegotiation) {
@@ -329,7 +337,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`jackson` 方法还允许您调整 [ObjectMapper](https://fasterxml.github.io/jackson-databind/javadoc/2.9/com/fasterxml/jackson/databind/ObjectMapper.html) 提供的序列化设置，例如：
+`jackson` 方法还允许你调整由 [ObjectMapper](https://fasterxml.github.io/jackson-databind/javadoc/2.9/com/fasterxml/jackson/databind/ObjectMapper.html) 提供的序列化设置，例如：
 
 ```kotlin
 install(ContentNegotiation) {
@@ -359,7 +367,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`xml` 方法还允许您访问 XML 序列化设置，例如：
+`xml` 方法还允许你访问 XML 序列化设置，例如：
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -385,7 +393,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`cbor` 方法还允许您访问 [CborBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-cbor/kotlinx.serialization.cbor/-cbor-builder/) 提供的 CBOR 序列化设置，例如：
+`cbor` 方法还允许你访问由 [CborBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-cbor/kotlinx.serialization.cbor/-cbor-builder/) 提供的 CBOR 序列化设置，例如：
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -410,7 +418,7 @@ install(ContentNegotiation) {
 }
 ```
 
-`protobuf` 方法还允许您访问 [ProtoBufBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-protobuf/kotlinx.serialization.protobuf/-proto-buf-builder/) 提供的 ProtoBuf 序列化设置，例如：
+`protobuf` 方法还允许你访问由 [ProtoBufBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-protobuf/kotlinx.serialization.protobuf/-proto-buf-builder/) 提供的 ProtoBuf 序列化设置，例如：
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -426,7 +434,7 @@ install(ContentNegotiation) {
 
 ### 自定义序列化器 {id="register_custom"}
 
-要为指定的 `Content-Type` 注册自定义序列化器，需要调用 `register` 方法。在下面的示例中，注册了两个[自定义序列化器](#implement_custom_serializer)来反序列化 `application/json` 和 `application/xml` 数据：
+要为指定的 `Content-Type` 注册自定义序列化器，需要调用 `register` 方法。在以下示例中，注册了两个[自定义序列化器](#implement_custom_serializer)来反序列化 `application/json` 和 `application/xml` 数据：
 
 ```kotlin
 install(ContentNegotiation) {
@@ -435,15 +443,15 @@ install(ContentNegotiation) {
 }
 ```
 
-## 接收和发送数据 {id="receive_send_data"}
+## 接收与发送数据 {id="receive_send_data"}
 
 ### 创建数据类 {id="create_data_class"}
-要将接收到的数据反序列化为对象，您需要创建一个数据类，例如：
+要将接收到的数据反序列化为对象，你需要创建一个数据类，例如：
 ```kotlin
 data class Customer(val id: Int, val firstName: String, val lastName: String)
 ```
 
-如果您使用 kotlinx.serialization，请确保该类带有 `@Serializable` 注解：
+如果使用 kotlinx.serialization，请确保该类带有 `@Serializable` 注解：
 ```kotlin
 import kotlinx.serialization.*
 @Serializable
@@ -470,7 +478,7 @@ kotlinx.serialization 库支持以下类型的序列化/反序列化：
             call.respondText("Customer stored correctly", status = HttpStatusCode.Created)
 ```
 
-请求的 `Content-Type` 将用于选择处理该请求的[序列化器](#configure_serializer)。以下示例展示了一个包含 JSON 或 XML 数据的示例 [HTTP 客户端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html)请求，该数据会在服务器端转换为 `Customer` 对象：
+请求的 `Content-Type` 将用于选择处理该请求的[序列化器](#configure_serializer)。以下示例展示了一个包含 JSON 或 XML 数据的示例 [HTTP 客户端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html)请求，该数据在服务器端被转换为 `Customer` 对象：
 
 <Tabs>
 <TabItem title="JSON">
@@ -500,7 +508,7 @@ Content-Type: application/xml
 </TabItem>
 </Tabs>
 
-您可以在此处找到完整示例：[json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
+你可以在此处找到完整示例：[json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
 
 ### 发送数据 {id="send_data"}
 要在响应中传递数据对象，可以使用 `respond` 方法：
@@ -512,15 +520,15 @@ routing {
         call.respond(customer)
 ```
 
-在这种情况下，Ktor 使用 `Accept` 标头来选择所需的[序列化器](#configure_serializer)。您可以在此处找到完整示例：[json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
+在这种情况下，Ktor 使用 `Accept` 标头来选择所需的[序列化器](#configure_serializer)。你可以在此处找到完整示例：[json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
 
 ## 实现自定义序列化器 {id="implement_custom_serializer"}
 
-在 Ktor 中，您可以编写自己的[序列化器](#configure_serializer)来序列化/反序列化数据。为此，您需要实现 [ContentConverter](https://api.ktor.io/ktor-serialization/io.ktor.serialization/-content-converter/index.html) 接口：
+在 Ktor 中，你可以编写自己的[序列化器](#configure_serializer)来序列化/反序列化数据。为此，你需要实现 [ContentConverter](https://api.ktor.io/ktor-serialization/io.ktor.serialization/-content-converter/index.html) 接口：
 ```kotlin
 interface ContentConverter {
     suspend fun serialize(contentType: ContentType, charset: Charset, typeInfo: TypeInfo, value: Any): OutgoingContent?
     suspend fun deserialize(charset: Charset, typeInfo: TypeInfo, content: ByteReadChannel): Any?
 }
 ```
-请参阅 [GsonConverter](https://github.com/ktorio/ktor/blob/main/ktor-shared/ktor-serialization/ktor-serialization-gson/jvm/src/GsonConverter.kt) 类作为实现示例。
+有关实现示例，请参阅 [GsonConverter](https://github.com/ktorio/ktor/blob/main/ktor-shared/ktor-serialization/ktor-serialization-gson/jvm/src/GsonConverter.kt) 类。

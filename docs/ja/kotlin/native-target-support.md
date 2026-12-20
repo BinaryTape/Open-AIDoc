@@ -1,93 +1,93 @@
-[//]: # (title: Kotlin/Native でサポートされているターゲットとホスト)
+[//]: # (title: Kotlin/Nativeでサポートされているターゲットとホスト)
 
-このドキュメントでは、Kotlin/Native コンパイラでサポートされているターゲットとホストについて説明します。
+このドキュメントでは、Kotlin/Nativeコンパイラがサポートしているターゲットとホストについて説明します。
 
-> サポートされるターゲットやホストのリスト、Tier の数、およびそれらの機能は、今後の状況に応じて調整される可能性があります。
+> サポートされているターゲットやホストのリスト、ティア（階層）の数、およびそれらの機能は、今後調整される可能性があります。
 >
 {style="tip"}
 
-## ターゲット Tier {id="target-tiers"}
+## ターゲットティア {id="target-tiers"}
 
-Kotlin/Native コンパイラはさまざまなターゲットをサポートしていますが、そのサポートレベルはターゲットによって異なります。
-これらのレベルを明確にするため、コンパイラによるサポート状況に応じてターゲットをいくつかの Tier（階層）に分類しています。
+Kotlin/Nativeコンパイラはさまざまなターゲットをサポートしていますが、そのサポートレベルはターゲットによって異なります。
+これらのレベルを明確にするため、コンパイラによるサポート状況に応じてターゲットをいくつかのティアに分類しています。
 
-各 Tier の表には以下の列があります。
+ティアの表には以下の列があります:
 
-* **Gradle ターゲット名**: Kotlin Multiplatform Gradle プラグインでターゲットを有効にするために使用される[ターゲット名](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html#targets)。
-* **ターゲットトリプル**: [コンパイラで一般的に使用される](https://clang.llvm.org/docs/CrossCompilation.html#target-triple) `<architecture>-<vendor>-<system>-<abi>` 構造に準拠したターゲット名。
-* **テストの実行**: Gradle や IDE でそのまま特別な設定なしにテストを実行できるかどうかを示します（ターゲット自体のために実行される CI テストとは異なります）。
+* **Gradle target name** は、ターゲットを有効にするためにKotlin Multiplatform Gradleプラグインで使用される[ターゲット名](https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html#targets)です。
+* **Target triple** は、[コンパイラが一般的に使用する](https://clang.llvm.org/docs/CrossCompilation.html#target-triple) `<architecture>-<vendor>-<system>-<abi>` 構造に沿ったターゲット名です。
+* **Running tests** は、GradleおよびIDEで特別な設定なしに（out of the box）テストを実行できるかどうかを示します（ターゲット自体のために実行されるCIテストとは異なります）。
   
-  これは、特定のターゲットに対するネイティブホスト上でのみ利用可能です。例えば、`macosArm64` および `iosArm64` のテストは、macOS ARM64 ホスト上でのみ実行できます。
+  これは、その特定のターゲットに対応するネイティブホスト上でのみ利用可能です。たとえば、`macosArm64` および `iosArm64` のテストは、macOS ARM64ホスト上でのみ実行できます。
 
 ### Tier 1 {id="tier-1"}
 
-* このターゲットは、コンパイルおよび実行が可能であることが CI で定期的にテストされています。
-* ソースおよび[コンパイラリリース間のバイナリ互換性](https://youtrack.jetbrains.com/issue/KT-42293)が提供されます。
+* ターゲットは、コンパイルおよび実行が可能であることがCIで定期的にテストされています。
+* [コンパイラリリース間のソースおよびバイナリ互換性](https://youtrack.jetbrains.com/issue/KT-42293)を提供します。
 
-| Gradle ターゲット名      | ターゲットトリプル                 | テストの実行 | 説明                                                   |
+| Gradle target name      | Target triple                 | Running tests | 説明                                                          |
 |-------------------------|-------------------------------|---------------|---------------------------------------------------------------|
-| Apple macOS ホストのみ: |                               |               |                                                               |
-| `macosArm64`            | `aarch64-apple-macos`         | ✅            | Apple Silicon プラットフォーム上の Apple macOS 12.0 以降         |
-| `iosSimulatorArm64`     | `aarch64-apple-ios-simulator` | ✅            | Apple Silicon プラットフォーム上の Apple iOS シミュレーター 15.0 以降 |
-| `iosArm64`              | `aarch64-apple-ios`           |               | ARM64 プラットフォーム上の Apple iOS および iPadOS 15.0 以降        |
+| Apple macOS hosts only: |                               |               |                                                               |
+| `macosArm64`            | `aarch64-apple-macos`         | ✅            | Apple Siliconプラットフォーム上のApple macOS 12.0以降         |
+| `iosSimulatorArm64`     | `aarch64-apple-ios-simulator` | ✅            | Apple Siliconプラットフォーム上のApple iOSシミュレータ 15.0以降 |
+| `iosArm64`              | `aarch64-apple-ios`           |               | ARM64プラットフォーム上のApple iOSおよびiPadOS 15.0以降        |
 
 ### Tier 2 {id="tier-2"}
 
-* このターゲットはコンパイルが可能であることが CI で定期的にテストされていますが、実行が可能であることについては自動テストされていない場合があります。
-* ソースおよび[コンパイラリリース間のバイナリ互換性](https://youtrack.jetbrains.com/issue/KT-42293)を提供できるよう最大限努めています。
+* ターゲットは、コンパイル可能であることがCIで定期的にテストされていますが、実行可能性については自動テストされていない場合があります。
+* [コンパイラリリース間のソースおよびバイナリ互換性](https://youtrack.jetbrains.com/issue/KT-42293)の提供に最大限努めています。
 
-| Gradle ターゲット名      | ターゲットトリプル                     | テストの実行 | 説明                                                      |
+| Gradle target name      | Target triple                     | Running tests | 説明                                                             |
 |-------------------------|-----------------------------------|---------------|------------------------------------------------------------------|
-| `linuxX64`              | `x86_64-unknown-linux-gnu`        | ✅            | x86_64 プラットフォーム上の Linux                                        |
-| `linuxArm64`            | `aarch64-unknown-linux-gnu`       |               | ARM64 プラットフォーム上の Linux                                         |
-| Apple macOS ホストのみ: |                                   |               |                                                                  |
-| `watchosSimulatorArm64` | `aarch64-apple-watchos-simulator` | ✅            | Apple Silicon プラットフォーム上の Apple watchOS シミュレーター 8.0 以降 |
-| `watchosArm64`          | `arm64_32-apple-watchos`          |               | ILP32 を備えた ARM64 プラットフォーム上の Apple watchOS 8.0 以降        |
-| `tvosSimulatorArm64`    | `aarch64-apple-tvos-simulator`    | ✅            | Apple Silicon プラットフォーム上の Apple tvOS シミュレーター 15.0 以降   |
-| `tvosArm64`             | `aarch64-apple-tvos`              |               | ARM64 プラットフォーム上の Apple tvOS 15.0 以降                     |
+| `linuxX64`              | `x86_64-unknown-linux-gnu`        | ✅            | x86_64プラットフォーム上のLinux                                  |
+| `linuxArm64`            | `aarch64-unknown-linux-gnu`       |               | ARM64プラットフォーム上のLinux                                   |
+| Apple macOS hosts only: |                                   |               |                                                                  |
+| `watchosSimulatorArm64` | `aarch64-apple-watchos-simulator` | ✅            | Apple Siliconプラットフォーム上のApple watchOSシミュレータ 8.0以降 |
+| `watchosArm64`          | `arm64_32-apple-watchos`          |               | ILP32を伴うARM64プラットフォーム上のApple watchOS 8.0以降        |
+| `tvosSimulatorArm64`    | `aarch64-apple-tvos-simulator`    | ✅            | Apple Siliconプラットフォーム上のApple tvOSシミュレータ 15.0以降  |
+| `tvosArm64`             | `aarch64-apple-tvos`              |               | ARM64プラットフォーム上のApple tvOS 15.0以降                     |
 
 ### Tier 3 {id="tier-3"}
 
-* このターゲットは、CI でテストされる保証はありません。
-* コンパイラの異なるリリース間でのソースおよびバイナリ互換性は保証できませんが、これらのターゲットに対するそのような変更は非常に稀です。
+* ターゲットがCIでテストされていることは保証されません。
+* コンパイラの異なるリリース間でのソースおよびバイナリの互換性は保証できませんが、これらのターゲットに対するそのような変更は非常に稀です。
 
-> Tier 3 のターゲットは活発に開発されておらず、互換性を破る問題（breaking changes）が含まれる可能性があります。
+> Tier 3ターゲットは積極的な開発が行われておらず、互換性を損なう問題（breaking issues）が発生する可能性があります。
 > 注意して使用してください。
 > 
 {style="warning"}
 
-| Gradle ターゲット名      | ターゲットトリプル                    | テストの実行 | 説明                                                                              |
+| Gradle target name      | Target triple                    | Running tests | 説明                                                                                     |
 |-------------------------|----------------------------------|---------------|------------------------------------------------------------------------------------------|
-| `mingwX64`              | `x86_64-pc-windows-gnu`          | ✅            | [MinGW](https://www.mingw-w64.org) 互換レイヤーを使用した 64 ビット Windows 10 以降 |
-| Apple macOS ホストのみ: |                                  |               |                                                                                          |
-| `watchosDeviceArm64`    | `aarch64-apple-watchos`          |               | ARM64 プラットフォーム上の Apple watchOS 8.0 以降                                           |
-| `iosX64`                | `x86_64-apple-ios-simulator`     |               | x86-64 プラットフォーム上の Apple iOS シミュレーター 15.0 以降                                   |
+| `mingwX64`              | `x86_64-pc-windows-gnu`          | ✅            | [MinGW](https://www.mingw-w64.org)互換レイヤーを使用した64ビットのWindows 10以降        |
+| Apple macOS hosts only: |                                  |               |                                                                                          |
+| `watchosDeviceArm64`    | `aarch64-apple-watchos`          |               | ARM64プラットフォーム上のApple watchOS 8.0以降                                           |
+| `iosX64`                | `x86_64-apple-ios-simulator`     |               | x86-64プラットフォーム上のApple iOSシミュレータ 15.0以降                                  |
 
 ### 非推奨のターゲット {id="deprecated-targets"}
 
-以下のターゲットは非推奨となっており、将来的に削除が予定されています。
+以下のターゲットは非推奨（deprecated）であり、将来の削除が予定されています:
 
-| ターゲット               | 非推奨の開始バージョン | 説明                                                          |
-|----------------------|-------------------|---------------------------------------------------------------|
-| `androidNativeArm32` | Kotlin 2.5.0      | ARM32 プラットフォーム上の [Android NDK](https://developer.android.com/ndk)  |
-| `androidNativeArm64` | Kotlin 2.5.0      | ARM64 プラットフォーム上の [Android NDK](https://developer.android.com/ndk)  |
-| `androidNativeX86`   | Kotlin 2.5.0      | x86 プラットフォーム上の [Android NDK](https://developer.android.com/ndk)    |
-| `androidNativeX64`   | Kotlin 2.5.0      | x86_64 プラットフォーム上の [Android NDK](https://developer.android.com/ndk) |
-| `watchosArm32`       | Kotlin 2.4.20     | ARM32 プラットフォーム上の Apple watchOS デバイス                             |
-| `macosX64`           | Kotlin 2.3.20     | x86_64 プラットフォーム上の Apple macOS                                      |
-| `watchosX64`         | Kotlin 2.3.20     | x86_64 プラットフォーム上の Apple watchOS 64 ビットシミュレーター                   |
-| `tvosX64`            | Kotlin 2.3.20     | x86_64 プラットフォーム上の Apple tvOS シミュレーター                             |
-| `linuxArm32Hfp`      | Kotlin 1.8.20     | ARM32 プラットフォーム上の Linux                                             |
+| ターゲット           | 非推奨となったバージョン | 説明                                                                  |
+|----------------------|-------------------|-----------------------------------------------------------------------|
+| `androidNativeArm32` | Kotlin 2.5.0      | ARM32プラットフォーム上の[Android NDK](https://developer.android.com/ndk)  |
+| `androidNativeArm64` | Kotlin 2.5.0      | ARM64プラットフォーム上の[Android NDK](https://developer.android.com/ndk)  |
+| `androidNativeX86`   | Kotlin 2.5.0      | x86プラットフォーム上の[Android NDK](https://developer.android.com/ndk)    |
+| `androidNativeX64`   | Kotlin 2.5.0      | x86_64プラットフォーム上の[Android NDK](https://developer.android.com/ndk) |
+| `watchosArm32`       | Kotlin 2.4.20     | ARM32プラットフォーム上のApple watchOSデバイス                             |
+| `macosX64`           | Kotlin 2.3.20     | x86_64プラットフォーム上のApple macOS                                      |
+| `watchosX64`         | Kotlin 2.3.20     | x86_64プラットフォーム上のApple watchOS 64ビットシミュレータ              |
+| `tvosX64`            | Kotlin 2.3.20     | x86_64プラットフォーム上のApple tvOSシミュレータ                             |
+| `linuxArm32Hfp`      | Kotlin 1.8.20     | ARM32プラットフォーム上のLinux                                             |
 
-### より低い Apple ターゲットバージョンのサポート {id="supporting-lower-apple-target-versions"}
+### 下位のAppleターゲットバージョンのサポート {id="supporting-lower-apple-target-versions"}
 
-現在、デフォルトでサポートされる Apple ターゲットの最小バージョンは以下の通りです。
+現在、Appleターゲットのデフォルトの最小サポートバージョンは以下の通りです:
 
-* iOS および tvOS: 15.0
+* iOSおよびtvOS: 15.0
 * macOS: 12.0
 * watchOS: 8.0
 
-プロジェクトでデフォルトよりも低いバージョンをサポートする必要がある場合は、ビルドファイルで `freeCompilerArgs` オプションを使用します。
+プロジェクトでデフォルトよりも前のバージョンをサポートする必要がある場合は、ビルドファイルで `freeCompilerArgs` オプションを使用してください:
 
 ```kotlin
 kotlin {
@@ -102,41 +102,45 @@ kotlin {
 }
 ```
 
-### ライブラリ作成者向け {id="for-library-authors"}
+### ライブラリ作者向けの情報 {id="for-library-authors"}
 
-ライブラリ作成者に対しては、Kotlin/Native コンパイラ自体が実施している以上のターゲットのテストや、より厳格な保証を提供することは推奨していません。Native ターゲットのサポートを検討する際は、以下のアプローチをとることができます。
+ライブラリの作者が、Kotlin/Nativeコンパイラが実施している以上のターゲットをテストしたり、より厳格な保証を提供したりすることは推奨されません。ネイティブターゲットのサポートを検討する際は、以下のアプローチを採用できます:
 
-* Tier 1、2、および 3 のすべてのターゲットをサポートする。
-* すぐにテストの実行をサポートしている Tier 1 および Tier 2 のターゲットを定期的にテストする。
+* Tier 1、2、および3のすべてのターゲットをサポートする。
+* すぐにテストを実行できるTier 1および2のターゲットを定期的にテストする。
 
-Kotlin チームは、[kotlinx.coroutines](coroutines-guide.md) や [kotlinx.serialization](serialization.md) などの公式 Kotlin ライブラリでこのアプローチを採用しています。
+Kotlinチームも、公式のKotlinライブラリ（例: [kotlinx.coroutines](coroutines-guide.md) や [kotlinx.serialization](serialization.md)）でこのアプローチを採用しています。
 
 ## ホスト {id="hosts"}
 
-Kotlin/Native コンパイラは以下のホストをサポートしています。
+Kotlin/Nativeコンパイラは以下のホストをサポートしています:
 
-| ホスト OS                                            | 最終バイナリのビルド                        | `.klib` アーティファクトの生成                                            |
+| ホストOS                                           | 最終バイナリのビルド                           | `.klib` アーティファクトの生成                                         |
 |----------------------------------------------------|------------------------------------------------|------------------------------------------------------------------------|
-| Apple Silicon 搭載 macOS (ARM64)                     | サポートされているすべてのターゲット                           | サポートされているすべてのターゲット                                                   |
-| Intel チップ搭載 macOS (x86_64)                      | サポートされているすべてのターゲット                           | サポートされているすべてのターゲット                                                   |
-| x86_64 アーキテクチャの Linux                     | Apple ターゲットを除く、サポートされているすべてのターゲット | サポートされているすべてのターゲット（Apple ターゲットは cinterop 依存関係がない場合のみ） |
-| x86_64 アーキテクチャの Windows (MinGW ツールチェーン) | Apple ターゲットを除く、サポートされているすべてのターゲット | サポートされているすべてのターゲット（Apple ターゲットは cinterop 依存関係がない場合のみ） |
+| Apple Silicon（ARM64）上のmacOS                    | サポートされている任意のターゲット             | サポートされている任意のターゲット                                     |
+| x86_64アーキテクチャのLinux                        | Appleターゲットを除く、サポートされている任意のターゲット | サポートされている任意のターゲット（Appleターゲットはcinterop依存関係がない場合のみ） |
+| x86_64アーキテクチャのWindows（MinGWツールチェーン） | Appleターゲットを除く、サポートされている任意のターゲット | サポートされている任意のターゲット（Appleターゲットはcinterop依存関係がない場合のみ） |
+
+> Kotlin 2.5.0以降、Kotlin/NativeコンパイラはホストとしてのIntelチップ（x86_64）上のmacOSをサポートしなくなりました。
+> Appleターゲット向けにビルドするには、Apple Silicon（ARM64）上のmacOSホストを使用してください。まだホストを移行できない場合は、2.5.0より前のKotlinバージョンを使用し続けてください。
+>
+{style="note"}
 
 ### 最終バイナリのビルド {id="building-final-binaries"}
 
-最終バイナリを生成する場合、[サポートされているターゲット](#target-tiers)向けのコンパイルは**サポートされているホスト**上でのみ行えます。例えば、FreeBSD 上や ARM64 アーキテクチャで動作している Linux マシン上では実行できません。
+最終バイナリを生成するには、_サポートされているホスト_ 上でのみ[サポートされているターゲット](#target-tiers)向けにコンパイルできます。たとえば、FreeBSDやARM64アーキテクチャ上で動作するLinuxマシンではコンパイルできません。
 
-また、Linux や Windows 上で Apple ターゲット向けの最終バイナリをビルドすることもできません。
+LinuxおよびWindows上でAppleターゲット向けの最終バイナリをビルドすることもできません。
 
 ### `.klib` アーティファクトの生成 {id="producing-klib-artifacts"}
 
-一般的に、Kotlin/Native では**サポートされているホスト**であれば、サポートされているターゲット向けの `.klib` アーティファクトを生成できます。
+一般に、Kotlin/Nativeでは、サポートされているターゲット向けの `.klib` アーティファクトを任意の _サポートされているホスト_ で生成できます。
 
-ただし、Linux や Windows 上での Apple ターゲット向けアーティファクトの生成には、依然としていくつかの制限があります。プロジェクトで [cinterop 依存関係](native-c-interop.md)（[CocoaPods](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html) を含む）を使用している場合は、macOS ホストを使用する必要があります。
+ただし、LinuxおよびWindowsでのAppleターゲット向けアーティファクトの生成には、依然としていくつかの制限があります。プロジェクトで[cinterop依存関係](native-c-interop.md)（[CocoaPods](https://kotlinlang.org/docs/multiplatform/multiplatform-cocoapods-overview.html)を含む）を使用している場合は、macOSホストを使用する必要があります。
 
-例えば、x86_64 アーキテクチャで動作している Windows マシン上で `macosArm64` ターゲット用の `.klib` を生成できるのは、cinterop 依存関係が存在しない場合に限られます。
+たとえば、x86_64アーキテクチャ上で動作するWindowsマシンで `macosArm64` ターゲット用の `.klib` を生成できるのは、cinterop依存関係が存在しない場合のみです。
 
 ## 次のステップ {id="what-s-next"}
 
-* [ネイティブ最終バイナリのビルド](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html)
-* [Apple ターゲット向けのコンパイル](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#compilation-for-apple-targets)
+* [最終ネイティブバイナリのビルド](https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html)
+* [Appleターゲット向けのコンパイル](https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html#compilation-for-apple-targets)

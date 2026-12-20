@@ -147,136 +147,130 @@
         "collapsed": true
       },
       {
+        "text": "kmp.multiplatform-ui-development",
+        "items": [
+          {
+            "text": "kmp.compose-multiplatform-entry-points",
+            "link": "compose-multiplatform-entry-points"
+          },
+          {
+            "text": "kmp.layouts",
+            "items": [
+              {
+                "text": "kmp.compose-layout",
+                "link": "compose-layout"
+              },
+              {
+                "text": "kmp.compose-layout-modifiers",
+                "link": "compose-layout-modifiers"
+              },
+              {
+                "text": "kmp.compose-adaptive-layouts",
+                "link": "compose-adaptive-layouts"
+              },
+              {
+                "text": "kmp.compose-popups",
+                "link": "compose-popups"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "kmp.compose-previews",
+            "link": "compose-previews"
+          },
+          {
+            "text": "kmp.compose-lifecycle",
+            "link": "compose-lifecycle"
+          },
+          {
+            "text": "kmp.compose-viewmodel",
+            "link": "compose-viewmodel"
+          },
+          {
+            "text": "kmp.localization",
+            "items": [
+              {
+                "text": "kmp.compose-localize-strings",
+                "link": "compose-localize-strings"
+              },
+              {
+                "text": "kmp.compose-regional-format",
+                "link": "compose-regional-format"
+              },
+              {
+                "text": "kmp.compose-rtl",
+                "link": "compose-rtl"
+              },
+              {
+                "text": "kmp.compose-localization-tests",
+                "link": "compose-localization-tests"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "kmp.navigation",
+            "items": [
+              {
+                "text": "kmp.compose-navigation",
+                "link": "compose-navigation"
+              },
+              {
+                "text": "kmp.compose-navigation-3",
+                "link": "compose-navigation-3"
+              },
+              {
+                "text": "kmp.compose-navigation-routing",
+                "link": "compose-navigation-routing"
+              },
+              {
+                "text": "kmp.compose-navigation-deep-links",
+                "link": "compose-navigation-deep-links"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "kmp.resources",
+            "items": [
+              {
+                "text": "kmp.compose-multiplatform-resources",
+                "link": "compose-multiplatform-resources"
+              },
+              {
+                "text": "kmp.compose-multiplatform-resources-setup",
+                "link": "compose-multiplatform-resources-setup"
+              },
+              {
+                "text": "kmp.compose-multiplatform-resources-usage",
+                "link": "compose-multiplatform-resources-usage"
+              },
+              {
+                "text": "kmp.compose-resource-environment",
+                "link": "compose-resource-environment"
+              }
+            ],
+            "collapsed": true
+          },
+          {
+            "text": "kmp.compose-accessibility",
+            "link": "compose-accessibility"
+          },
+          {
+            "text": "kmp.compose-drag-drop",
+            "link": "compose-drag-drop"
+          },
+          {
+            "text": "kmp.compose-test",
+            "link": "compose-test"
+          }
+        ],
+        "collapsed": true
+      },
+      {
         "text": "kmp.compose-platform-specifics",
         "link": "compose-platform-specifics"
-      },
-      {
-        "text": "kmp.compose-multiplatform-entry-points",
-        "link": "compose-multiplatform-entry-points"
-      },
-      {
-        "text": "kmp.implementing-layouts",
-        "items": [
-          {
-            "text": "kmp.compose-layout",
-            "link": "compose-layout"
-          },
-          {
-            "text": "kmp.compose-layout-modifiers",
-            "link": "compose-layout-modifiers"
-          },
-          {
-            "text": "kmp.compose-adaptive-layouts",
-            "link": "compose-adaptive-layouts"
-          }
-        ],
-        "collapsed": true
-      },
-      {
-        "text": "kmp.compose-previews",
-        "link": "compose-previews"
-      },
-      {
-        "text": "kmp.multiplatform-resources",
-        "items": [
-          {
-            "text": "kmp.compose-multiplatform-resources",
-            "link": "compose-multiplatform-resources"
-          },
-          {
-            "text": "kmp.compose-multiplatform-resources-setup",
-            "link": "compose-multiplatform-resources-setup"
-          },
-          {
-            "text": "kmp.compose-multiplatform-resources-usage",
-            "link": "compose-multiplatform-resources-usage"
-          },
-          {
-            "text": "kmp.compose-resource-environment",
-            "link": "compose-resource-environment"
-          }
-        ],
-        "collapsed": true
-      },
-      {
-        "text": "kmp.compose-lifecycle",
-        "link": "compose-lifecycle"
-      },
-      {
-        "text": "kmp.compose-background-tasks",
-        "link": "compose-background-tasks"
-      },
-      {
-        "text": "kmp.compose-viewmodel",
-        "link": "compose-viewmodel"
-      },
-      {
-        "text": "kmp.navigation",
-        "items": [
-          {
-            "text": "kmp.compose-navigation",
-            "link": "compose-navigation"
-          },
-          {
-            "text": "kmp.compose-navigation-3",
-            "link": "compose-navigation-3"
-          },
-          {
-            "text": "kmp.compose-navigation-routing",
-            "link": "compose-navigation-routing"
-          },
-          {
-            "text": "kmp.compose-navigation-deep-links",
-            "link": "compose-navigation-deep-links"
-          }
-        ],
-        "collapsed": true
-      },
-      {
-        "text": "kmp.compose-drag-drop",
-        "link": "compose-drag-drop"
-      },
-      {
-        "text": "kmp.compose-popups",
-        "link": "compose-popups"
-      },
-      {
-        "text": "kmp.compose-pdf",
-        "link": "compose-pdf"
-      },
-      {
-        "text": "kmp.compose-test",
-        "link": "compose-test"
-      },
-      {
-        "text": "kmp.localization",
-        "items": [
-          {
-            "text": "kmp.compose-localize-strings",
-            "link": "compose-localize-strings"
-          },
-          {
-            "text": "kmp.compose-regional-format",
-            "link": "compose-regional-format"
-          },
-          {
-            "text": "kmp.compose-rtl",
-            "link": "compose-rtl"
-          },
-          {
-            "text": "kmp.compose-localization-tests",
-            "link": "compose-localization-tests"
-          }
-        ],
-        "collapsed": true
-      },
-      {
-        "text": "kmp.compose-accessibility",
-        "link": "compose-accessibility"
-      },
-      {
-        "text": "kmp.compose-share-feature",
-        "link": "compose-share-feature"
       },
       {
         "text": "kmp.ios-specific-features",
@@ -405,8 +399,23 @@
         "collapsed": true
       },
       {
-        "text": "kmp.compose-compiler",
-        "link": "compose-compiler"
+        "text": "kmp.compose-mutliplatform-community-libraries",
+        "link": "compose-mutliplatform-community-libraries",
+        "items": [
+          {
+            "text": "kmp.compose-pdf",
+            "link": "compose-pdf"
+          },
+          {
+            "text": "kmp.compose-share-feature",
+            "link": "compose-share-feature"
+          },
+          {
+            "text": "kmp.compose-background-tasks",
+            "link": "compose-background-tasks"
+          }
+        ],
+        "collapsed": true
       },
       {
         "text": "kmp.compose-compatibility-and-versioning",

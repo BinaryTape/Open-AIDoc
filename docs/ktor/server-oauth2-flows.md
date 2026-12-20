@@ -7,52 +7,52 @@
 
 <tldr>
 <p>
-<b>必需依赖项</b>：<code>io.ktor:%artifact_name%</code>, <code>io.ktor:ktor-server-sessions</code>
+<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>, <code>io.ktor:ktor-server-sessions</code>
 </p>
 </tldr>
 
 <link-summary>
-类型化的 OAuth 2.0 流程会安装其自有的登录和回调路由，并可以通过类型化会话保持用户的登录状态。
+类型化的 OAuth 2.0 流程会安装自己的登录与回调路由，并可以通过类型化 session 保持用户的登录状态。
 </link-summary>
 
-Ktor 在[类型安全身份验证方案 API](server-typed-auth.md) 中提供了两种类型化的 OAuth 2.0 流程：
+Ktor 在[类型安全的身份验证方案 API](server-typed-auth.md) 中提供了两种类型化 OAuth 2.0 流程：
 
-* `oauth2Session` 用于让用户登录、存储会话，并为你提供用于保护应用程序路由的方案。除非有特殊理由，否则建议使用此方案。
-* `oauth2` 用于让用户登录并在回调中将令牌传递给你。它不会保护后续的路由。
+* `oauth2Session` 会将用户登录，存储 session，并为您提供用于保护应用程序路由的方案。除非有特殊原因，否则建议使用此流程。
+* `oauth2` 会将用户登录并在回调中将令牌传递给您。它不会保护后续路由。
 
-流程并不是传递给 `authenticateWith()` 的方案。它是你 `install()` 到路由中的一个值，并且会自动为你创建登录和回调路由。
+流程并不是传递给 `authenticateWith()` 的方案。它是您 `install()` 到路由中的值，并且它会为您创建登录和回调路由。
 
 <note>
     <p>
-        类型安全身份验证方案 API 为实验性功能。它可能随时被废弃或更改。需要显式选择启用（opt-in）。如需了解详情，请参阅
+        类型安全的身份验证方案 API 处于实验阶段。它可能随时被放弃或更改。需要显式选用（Opt-in）。欲了解更多详情，请参阅
         <a href="server-typed-auth.md#prerequisites">类型安全身份验证文档</a>。
     </p>
 </note>
 
-> 本文介绍类型化 API。关于传统的 `oauth` 提供程序，请参阅 [OAuth](server-oauth.md)。
+> 本主题介绍类型化 API。关于传统的 `oauth` 提供程序，请参阅 [OAuth](server-oauth.md)。
 >
 {style="note"}
 
-## 流程工作原理 {id="flow"}
+## 流程的工作原理 {id="flow"}
 
 1. 用户访问登录路径。Ktor 将其重定向到 OAuth 提供程序。
 2. 用户在提供程序处批准所请求的权限。
-3. 提供程序携带授权码重定向回你的回调路径。
-4. Ktor 使用该授权码交换访问令牌。
-5. 对于 `oauth2Session`，Ktor 会存储会话并解析主体 (principal)，然后运行你的回调处理程序。
+3. 提供程序携带授权码重定向回您的回调路径。
+4. Ktor 用该授权码换取访问令牌。
+5. 对于 `oauth2Session`，Ktor 会存储 session 并解析 principal，然后运行您的回调处理程序。
 
-## 使用 oauth2Session 实现用户登录 {id="oauth2-session"}
+## 使用 oauth2Session 登录用户 {id="oauth2-session"}
 
 流程需要一个 [HttpClient](client-create-and-configure.md) 来调用提供程序的令牌端点，因此还需要添加一个客户端引擎依赖项，例如 `io.ktor:ktor-client-cio`。
 
-声明两个类型：路由所使用的主体，以及 Ktor 为调用方存储的会话。
+声明两种类型：您的路由所处理的 principal，以及 Ktor 为调用方存储的 session。
 
 ```kotlin
 data class User(val id: String, val email: String)
 data class UserSession(val accessToken: String)
 ```
 
-然后创建该流程。请注意类型实参的顺序：主体在前，会话在后。
+然后创建该流程。请注意类型实参的顺序：principal 在前，session 在后。
 
 ```kotlin
 val googleAuthorizeUrl =
@@ -87,14 +87,14 @@ val googleAuth = oauth2Session<User, UserSession>("google") {
 }
 ```
 
-`sessions` 代码块承担两项工作：
+`sessions` 块负责两项工作：
 
-* `sessionCreator` 将令牌响应转换为要存储的会话。它在完成令牌交换后立即运行一次。
-* `validate` 将存储的会话转换为主体。它会在每次对受保护路由发起请求时运行。
+* `sessionCreator` 将令牌响应转换为您想要存储的 session。它在完成令牌交换后立即运行一次。
+* `validate` 将存储的 session 转换为 principal。它在对受保护路由的每次请求中都会运行。
 
-两者都是必需的。
+两者皆为必填项。
 
-安装该流程并使用 `flow.session` 保护你的路由：
+安装流程并使用 `flow.session` 保护您的路由：
 
 ```kotlin
 routing {
@@ -111,18 +111,18 @@ routing {
 }
 ```
 
-`install()` 会创建登录路由、创建回调路由，并为会话方案安装 [Sessions](server-sessions.md) 插件。你无需自行安装 `Sessions`。
+`install()` 会创建登录路由、创建回调路由，并为 session 方案安装 [Sessions](server-sessions.md) 插件。您无需自行安装 `Sessions`。
 
-在受保护的路由内部，`call.principal` 为你的 `User`，`call.session` 为你的 `UserSession`。有关可以对会话执行的所有操作，请参阅[类型安全会话身份验证](server-typed-session-auth.md)。
+在受保护的路由内部，`call.principal` 是您的 `User`，而 `call.session` 是您的 `UserSession`。有关可以对 session 执行的所有操作，请参阅[类型安全的 session 身份验证](server-typed-session-auth.md)。
 
-## 受保护的路由不会执行重定向 {id="redirects"}
+## 受保护的路由不会重定向 {id="redirects"}
 
-流程为你创建的路由（登录路径和回调路径）会将未通过身份验证的访客重定向到 OAuth 提供程序。而使用 `authenticateWith(flow.session)` 保护的路由**不会**这样做。缺少有效会话的请求将收到 `401 Unauthorized`。
+该流程为您创建的路由（登录路径和回调路径）会将未通过身份验证的访客重定向到 OAuth 提供程序。但使用 `authenticateWith(flow.session)` 保护的路由**不会**这样做。没有有效 session 的请求将收到 `401 Unauthorized`。
 
-你可以通过两种方式将用户引导至提供程序：
+您有两种方法将用户引导至提供程序：
 
-* 从登录页面链接到 `loginPath`。
-* 在缺少会话时自行重定向到该处：
+* 在您的登录页面中链接到 `loginPath`。
+* 当缺少 session 时自行重定向到该处：
 
   ```kotlin
   val googleAuth = oauth2Session<User, UserSession>("google") {
@@ -141,7 +141,7 @@ routing {
 
 ## 处理登录失败 {id="errors"}
 
-两个处理程序分别涵盖了登录可能失败的两种情况。
+两个处理程序涵盖了登录失败的两种情况。
 
 流程上的 `onUnauthorized` 用于处理 OAuth 错误，例如用户拒绝授权、令牌交换失败、`sessionCreator` 或 `validate` 返回 `null`：
 
@@ -156,7 +156,7 @@ val googleAuth = oauth2Session<User, UserSession>("google") {
 
 ## 使用多个提供程序 {id="provider-lookup"}
 
-设置 `providerLookup` 而非 `settings`，可以根据每个请求选择相应的提供程序。该代码块在路由上下文中运行，因此你可以读取路径、查询参数或请求头：
+设置 `providerLookup` 代替 `settings`，以便按请求选择提供程序。该代码块在路由上下文中运行，因此您可以读取路径、查询形参或请求头：
 
 ```kotlin
 val socialAuth = oauth2Session<User, UserSession>("social") {
@@ -183,11 +183,11 @@ val socialAuth = oauth2Session<User, UserSession>("social") {
 }
 ```
 
-请设置 `settings` 或 `providerLookup` 其中之一，切勿同时设置。
+设置 `settings` 或 `providerLookup` 两者之一即可，不要同时设置。
 
-## 无会话登录 {id="oauth2"}
+## 不使用 session 登录 {id="oauth2"}
 
-当你不需要 Ktor 保护后续路由时（例如，在登录后自行签发 JWT），请使用 `oauth2`。回调处理程序会接收令牌响应：
+当您不需要 Ktor 保护后续路由时（例如，在登录后签发您自己的 JWT），请使用 `oauth2`。回调处理程序将接收令牌响应：
 
 ```kotlin
 val githubAuthorizeUrl =
@@ -217,16 +217,16 @@ routing {
 }
 ```
 
-此处没有 `flow.session`，因此没有任何内容可传递给 `authenticateWith()`。请使用其他方案保护你的路由，例如 [`jwt`](server-jwt.md)。
+此处不存在 `flow.session`，因此没有任何内容可以传递给 `authenticateWith()`。请使用其他方案（例如 [`jwt`](server-jwt.md)）保护您的路由。
 
-## 安全注意事项 {id="security"}
+## 安全说明 {id="security"}
 
-* 切勿将 `clientSecret` 纳入源代码管理中。应从环境变量或你的[配置文件](server-configuration-file.topic)中读取它。
-* 回调会将该会话存储在一个新生成的会话 ID 下，并丢弃随回调请求一同传来的任何会话 ID。这可以防止会话固定（session fixation）攻击。
-* 默认的会话传输机制会将会话数据保存在服务器端，且仅向客户端发送一个 ID。如果切换为按值传输（by-value transport），请添加一个转换器。参见[选择传输机制](server-typed-session-auth.md#transport)。
+* 请勿将 `clientSecret` 提交到源代码管理中。应从环境变量或您的[配置文件](server-configuration-file.topic)中读取它。
+* 回调会在新生成的 session ID 下存储 session，并丢弃随回调请求传入的任何 session ID。这可以防止会话固定（session fixation）攻击。
+* 默认的 session 传输方式将 session 数据保留在服务器上，仅向客户端发送 ID。如果切换到按值传输方式，请添加转换器。请参阅[选择传输方式](server-typed-session-auth.md#transport)。
 
 ## 后续步骤 {id="next"}
 
-* [类型安全身份验证](server-typed-auth.md)涵盖了角色、可选身份验证以及该 API 的其余部分。
-* [类型安全会话身份验证](server-typed-session-auth.md)涵盖了会话、传输机制以及用户退出登录。
-* [OpenID Connect](server-oidc.md) 可根据 OpenID Connect 签发者 URL 自动为你配置这些流程。
+* [类型安全的身份验证](server-typed-auth.md)介绍了角色、可选身份验证以及 API 的其余部分。
+* [类型安全的 session 身份验证](server-typed-session-auth.md)介绍了 session、传输方式以及退出登录。
+* [OpenID Connect](server-oidc.md) 根据 OpenID Connect 颁发者 URL 为您配置这些流程。

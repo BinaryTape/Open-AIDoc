@@ -1,41 +1,41 @@
 [//]: # (title: 非同期制御フローと中断関数)
 
-アプリケーションは、他の作業を処理する前にある操作の完了を待っていると、応答しなくなる（フリーズする）ことがあります。
+アプリケーションは、他の作業を処理する前にある操作の完了を待っていると、応答しなくなる（アンレスポンシブになる）ことがあります。
 
 JVM上では、コードはスレッド上で実行されます。
-イベント処理を担当するスレッドがある操作の完了を待機しなければならない場合、その間は他の作業を行うことができません。
-スレッドを待機させるような操作は、*ブロッキング操作 (blocking operation)* として知られています。
+イベント処理を担当するスレッドがある操作の完了を待たなければならない場合、その間は他の作業を行うことができません。
+スレッドを待機させるような操作は、_ブロッキング操作（blocking operation）_ として知られています。
 
 応答性を維持するために、アプリケーションはある操作が進行中であっても独立した別の作業を継続できるようにする必要があります。
-*非同期制御フロー (Asynchronous control flow)* は、どの作業を継続でき、どの作業が操作の完了を待たなければならないかを決定します。
+_非同期制御フロー（Asynchronous control flow）_ は、どの作業を継続でき、どの作業がその操作の完了を待たなければならないかを決定します。
 
-> 以下のセクションでは、小さな[リマインダーアプリケーション](https://github.com/kotlin-hands-on/suspending-functions-intro)の例を使用して、非同期制御フローを管理するさまざまな方法と、中断関数（suspending functions）によってそれをどのように簡単に表現できるかを説明します。
+> 以下のセクションでは、小さな[リマインダーアプリケーション](https://github.com/kotlin-hands-on/suspending-functions-intro)の例を使用して、非同期制御フローを管理するさまざまな方法と、中断関数（suspending functions）によってそれらをどのように簡単に表現できるようになるかを示します。
 >
-> このサンプル実装は学習目的のものであり、本番環境に対応したものではありません。
-> Kotlinで本番環境対応の非同期コードを記述する方法については、[コルーチンの基本](coroutines-basics.md)を参照してください。
+> このサンプル実装は学習を目的としたものであり、本番環境向けではありません。
+> Kotlinで本番環境向けの非同期コードを書き始めるには、[コルーチンの基礎](coroutines-basics.md)を参照してください。
 >
 {style="note"}
 
-## 並行計算 (Concurrent computations) {id="concurrent-computations"}
+## 並行計算 {id="concurrent-computations"}
 
 非同期制御フローの最も単純な形式は、2つの操作を並行して実行することです。
-一方の操作が完了する前にもう一方が開始できる場合、2つの操作は並行して実行されています。
+一方の操作がもう一方の操作の完了前に開始できる場合、2つの操作は並行して実行されます。
 
-JVMアプリケーションが起動すると、JVMは*メインスレッド*上でその `main()` 関数を呼び出します。
-メインスレッドが他のコードの実行を継続している間に、[`Thread`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) クラスを使用して別のスレッドで別の操作を開始できます。
+JVMアプリケーションが起動すると、JVMは _メインスレッド（main thread）_ 上でその `main()` 関数を呼び出します。
+メインスレッドが他のコードを実行し続けている間に、[`Thread`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) クラスを使用して別のスレッドで別の操作を開始できます。
 
-リマインダーアプリケーションの [`src/main/kotlin/Example1.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example1.kt) では、メインスレッドがユーザー入力の処理を継続している間に、各リマインダーが新しいスレッドで開始されます。
+リマインダーアプリケーションの [`src/main/kotlin/Example1.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example1.kt) では、メインスレッドがユーザー入力を処理し続ける間に、各リマインダーが新しいスレッドで開始されます。
 
 ```kotlin
-// 指定された時間待機した後にリマインダーを出力する新しいスレッドを開始します
+// 指定された時間待機してからリマインダーを出力する新しいスレッドを開始します
 fun scheduleReminder(remindIn: Duration, reminderText: List<String>) {
     Thread {
         // 別スレッドで指定された時間待機します
         Thread.sleep(remindIn.inWholeMilliseconds)
 
-        println(/* reminder text */)
+        println(/* リマインダーのテキスト */)
     }.apply {
-        // リマインダースレッドが終了するまでJVMを実行し続けます
+        // リマインダースレッドが終了するまでJVMを実行したままにします
         isDaemon = false
 
         // スレッドを開始します
@@ -49,9 +49,9 @@ fun main() {
         println("Please enter your input:")
         val input = readlnOrNull() ?: return
 
-        when (/* parsed command */) {
+        when (/* パースされたコマンド */) {
             "remind" -> {
-                // リマインダーが新しいスレッドで開始されます
+                // リマインダーは新しいスレッドで開始されます
                 scheduleReminder(remindInParsed, command)
             }
         }
@@ -59,26 +59,26 @@ fun main() {
 }
 ```
 
-この例では、リマインダーが保留中の間もアプリケーションとの対話を継続できます。
-[`start()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#start()) メソッドは各リマインダースレッドを開始し、`isDaemon` プロパティを `false` に設定することで、すべてのリマインダースレッドが完了するまでJVMが実行を継続します。
-リマインダーがトリガーされると、リマインダースレッドはそのテキストをメインスレッドが他の出力に使用しているのと同じコンソールに出力します。
+この例では、リマインダーが待機中であってもアプリケーションとの対話を継続できます。
+[`start()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#start()) メソッドが各リマインダースレッドを開始し、`isDaemon` プロパティを `false` に設定することで、すべてのリマインダースレッドが終了するまでJVMが実行を継続します。
+リマインダーがトリガーされると、リマインダースレッドはそのテキストを、メインスレッドが他の出力に使用しているのと同じコンソールに出力します。
 
-このアプリケーションには、メインスレッドで一連のフレームを出力する `fun_animation` コマンドもあります。
+このアプリケーションには、メインスレッド上で一連のフレームを出力する `fun_animation` コマンドもあります。
 
 ```kotlin
 "fun_animation" -> {
     for (frame in funAnimationFrames) {
-        // メインスレッドがアニメーションの各フレームを出力します
+        // メインスレッドが各アニメーションフレームを出力します
         println(frame)
 
-        // メインスレッドは次のフレームを出力する前に200ミリ秒待機します
+        // メインスレッドは次のフレームを出力するまで200ミリ秒待機します
         Thread.sleep(200)
     }
 }
 ```
 
 リマインダーはアニメーションと並行して実行されるため、アニメーションの出力中にリマインダーがトリガーされる可能性があります。
-その結果、リマインダーのテキストがアニメーションの途中に現れることがあります。
+その結果、アニメーションの途中にリマインダーのテキストが表示されてしまうことがあります。
 
 ```none
 ==============================
@@ -95,15 +95,15 @@ fun main() {
 ==============================
 ```
 
-このように入り混じってしまう動作（インターリーブ）は、共有リソースへの並行アクセスに関する問題を示しています。
-操作は独立して実行できるものの、互いに干渉し合う可能性があります。
+このようなインターリーブ（交互の混ざり込み）は、共有リソースへの並行アクセスに関する問題を示しています。
+操作は独立して実行できますが、互いに干渉する可能性があります。
 
-実際のアプリケーションでは、並行操作が共有状態を更新するときに同様の干渉が発生する可能性があります。
-たとえば、ある操作がUIレイアウトを再計算している間に、別の操作が表示内容を変更するかもしれません。
-連携（協調）がなければ、どちらの操作が先に終了するかによって結果が左右され、UIが不整合な状態のままになる可能性があります。
-このような予測不可能な干渉は、*競合状態 (race condition)* として知られています。
+実際のアプリケーションでも、並行操作が共有状態を更新する際に同様の干渉が発生することがあります。
+たとえば、ある操作がUIレイアウトを再計算している間に、別の操作が表示内容を変更してしまうような場合です。
+調整が行われないと、どちらの操作が先に終了するかによって結果が左右され、UIが不整合な状態になってしまう可能性があります。
+このような予測不可能な干渉は、_競合状態（race condition）_ として知られています。
 
-このバージョンのリマインダーアプリケーションの完全な実装は次のとおりです。
+このバージョンのリマインダーアプリケーションの完全な実装は以下のとおりです。
 
 ```kotlin
 import kotlin.time.Clock
@@ -221,39 +221,39 @@ private val funAnimationFrames = (
     .replace("#", "\n")
     .split("@")
 ```
-{collapsible="true" collapsed-title="完全な Example1.kt ファイル"}
+{collapsible="true" collapsed-title="Example1.kt の完全なファイル"}
 
-## アクターベースの共有リソース協調 {id="actor-based-shared-resource-coordination"}
+## アクターベースの共有リソース調整 {id="actor-based-shared-resource-coordination"}
 
-並行操作が同じリソースを使用する場合、それらはリソースの使用方法を協調させる必要があります。
+並行操作が同じリソースを使用する場合、その使用方法を調整（コーディネート）する必要があります。
 
-共有リソースへのアクセスを協調させる1つの方法は、*アクターベースのアプローチ (actor-based approach)* を使用することです。このアプローチでは、単一のコンポーネントがリソースへのアクセスを制御し、リクエストを1つずつ処理します。
+共有リソースへのアクセスを調整する1つの方法は、_アクターベースのアプローチ（actor-based approach）_ を使用することです。このアプローチでは、単一のコンポーネントがリソースへのアクセスを制御し、リクエストを1つずつ順番に処理します。
 コンポーネントがすでにリクエストを処理している場合、新しいリクエストはキューで待機します。
 
-> 多くのUIフレームワークは、*UIスレッド*で同様のアプローチを使用しています。
+> 多くのUIフレームワークでは、_UIスレッド（UI thread）_ を用いて同様のアプローチを採用しています。
 > UIスレッドは、UI要素を更新するリクエストを1つずつ処理します。
 >
 {style="tip"}
 
-[`src/main/kotlin/Example2.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example2.kt) では、リマインダーアプリケーションは `SimpleActor` クラスを使用してコンソールへのアクセスを協調させています。
-アクターは、リクエストを受信した順序で専用スレッド上で実行します。
+[`src/main/kotlin/Example2.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example2.kt) では、リマインダーアプリケーションがコンソールへのアクセスを調整するために `SimpleActor` クラスを使用しています。
+アクターは、専用のスレッド上で受信した順序でリクエストを実行します。
 
 ```kotlin
-// リクエストを1つずつ処理することで、共有リソースへのアクセスを協調させます
+// リクエストを1つずつ処理することで、共有リソースへのアクセスを調整します
 class SimpleActor {
     private val requests = mutableListOf<() -> Unit>()
 
     init {
         Thread {
             while (true) {
-                // 利用可能になったときにキューから次のリクエストを取得します
+                // 利用可能になったらキューから次のリクエストを取得します
                 val request = /* ... */
 
                 // リクエストを1つずつ実行します
                 request()
             }
         }.apply {
-            // アクタースレッドが実行中であってもJVMが終了できるようにします
+            // アクタースレッドが実行中であってもJVMの終了を許可します
             isDaemon = true
 
             // アクタースレッドを開始します
@@ -280,7 +280,7 @@ fun scheduleReminder(
     Thread {
         Thread.sleep(remindIn.inWholeMilliseconds)
 
-        val stringToPrint = /* リマインダーテキストを作成します */
+        val stringToPrint = /* リマインダーテキストを作成 */
 
         // リマインダーの出力をアクターに送信します
         printlnActor.sendRequest {
@@ -293,7 +293,7 @@ fun scheduleReminder(
 }
 ```
 
-`fun_animation` コマンドもその出力をアクターに送信し、すべてのアニメーションフレームが単一のリクエストにグループ化されます。
+`fun_animation` コマンドもその出力をアクターに送信し、すべてのアニメーションフレームが単一のリクエストにまとめられます。
 
 ```kotlin
 // アニメーション出力を単一のリクエストとしてアクターに送信します
@@ -305,16 +305,16 @@ fun scheduleReminder(
 }
 ```
 
-この例では、`sendRequest()` 関数はアクターにリクエストを送信し、リクエストの完了を待たずに復帰します。
+この例では、`sendRequest()` 関数はアクターにリクエストを投入し、リクエストの完了を待たずに復帰します。
 
-アクターはリクエストを1つずつ処理します。アクターが別のリクエストを処理している間にリマインダーがトリガーされた場合、その出力リクエストは現在のリクエストが完了するまでキューで待機します。
-これにより、アニメーションの途中にリマインダーのテキストが表示されるなどのインターリーブ問題が防止されます。
+アクターはリクエストを1つずつ処理します。アクターが別のリクエストを処理している最中にリマインダーがトリガーされた場合、その出力リクエストは現在のリクエストが完了するまでキューで待機します。
+これにより、アニメーションの途中にリマインダーテキストが表示されるような、インターリーブの問題が防止されます。
 
-ただし、アクターは自身が処理するリクエストのみを協調させます。
-メインスレッドがいつ処理を続行するかは制御しないため、アクターが以前のリクエストを処理している間も、メインスレッドはユーザー入力を受け付け続けることができます。
-これは、メインスレッドでの作業がそのリクエストの完了に依存している場合に問題となります。
+ただし、アクターは自身が処理するリクエストのみを調整します。
+メインスレッドがいつ処理を続行するかまでは制御しないため、アクターが以前のリクエストを処理している最中でも、メインスレッドはユーザー入力を受け付け続けることができます。
+これは、メインスレッド上の処理がそのリクエストの完了に依存している場合に問題となります。
 
-このバージョンのリマインダーアプリケーションの完全な実装は次のとおりです。
+このバージョンのリマインダーアプリケーションの完全な実装は以下のとおりです。
 
 ```kotlin
 import kotlin.time.Clock
@@ -346,8 +346,8 @@ class SimpleActor {
     /**
      * このアクターのスレッドで実行されるリクエストを送信します。
      *
-     * 特定のアクターに対するリクエストは1つずつ実行され、
-     * 決して並列には実行されません。
+     * 特定のアクターに対するリクエストは、並行して実行されることはなく、
+     * 1つずつ実行されます。
      */
     fun sendRequest(
         request: () -> Unit,
@@ -422,8 +422,10 @@ fun main() {
                     }
                 }
             }
-            "help" -> printHelp()
-            "fun_animation" -> {
+            "help" -> printlnActor.sendRequest {
+                printHelp()
+            }
+            "fun_animation" -> printlnActor.sendRequest {
                 for (frame in funAnimationFrames) {
                     println(frame)
                     Thread.sleep(200) // 200 milliseconds
@@ -487,15 +489,15 @@ private val funAnimationFrames = (
     .replace("#", "\n")
     .split("@")
 ```
-{collapsible="true" collapsed-title="完全な Example2.kt ファイル"}
+{collapsible="true" collapsed-title="Example2.kt の完全なファイル"}
 
-## コールバック (Callbacks) {id="callbacks"}
+## コールバック {id="callbacks"}
 
-非同期操作が完了した後に何らかの作業を開始しなければならない場合、アプリケーションはその後の作業がいつ実行されるかを制御する必要があります。
-その後の作業は*コールバック (callback)* で定義できます。
-コールバックとは、操作の完了後など、特定の条件が満たされたときに後で呼び出してもらうために別の関数に渡す関数のことです。
+非同期操作の完了後に何らかの作業を開始しなければならない場合、アプリケーションはその後の作業がいつ実行されるかを制御する必要があります。
+その後の作業は、_コールバック（callback）_ で定義できます。
+コールバックとは、操作が完了したときなど、指定された条件が満たされたときに後から呼び出すために別の関数に渡す関数のことです。
 
-[`src/main/kotlin/Example3.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example3.kt) では、リマインダーアプリケーションはコールバックを使用して、アニメーションが終了した後にのみユーザー入力の処理を再開します。
+[`src/main/kotlin/Example3.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example3.kt) では、リマインダーアプリケーションはコールバックを使用して、アニメーションが終了した後にのみユーザー入力の処理を再開するようにしています。
 これを実現するために、この例ではユーザー入力を処理するための2つ目の `SimpleActor` を追加しています。
 
 ```kotlin
@@ -524,10 +526,10 @@ fun main() {
 }
 ```
 
-`userInputActor` は、その専用スレッドで `processUserInput()` 関数を呼び出します。
-[アクターベースの共有リソース協調](#actor-based-shared-resource-coordination)の実装における `while` ループとは異なり、`processUserInput()` 関数への各呼び出しは1つのコマンドのみを読み取って処理します。
+`userInputActor` は、その専用スレッド上で `processUserInput()` 関数を呼び出します。
+[アクターベースの共有リソース調整](#actor-based-shared-resource-coordination)の実装における `while` ループとは異なり、`processUserInput()` 関数への各呼び出しは1つのコマンドのみを読み取って処理します。
 
-`remind` コマンド、`help` コマンド、または不明なコマンドを処理した後、関数は別のリクエストを `userInputActor` に送信します。
+`remind` コマンド、`help` コマンド、または不明なコマンドを処理した後、関数は `userInputActor` に別のリクエストを送信します。
 
 ```kotlin
 fun processUserInput(
@@ -545,12 +547,12 @@ fun processUserInput(
 }
 ```
 
-`userInputActor` はコールバックをすぐに呼び出すのではなく、キューに追加します。
-現在の `processUserInput()` 関数の呼び出しは、アクターが次のリクエストを処理する前に復帰（リターン）します。
-これにより、ループの次のイテレーション（反復）を開始するのと同様に、別の入力処理操作が開始されます。
+`userInputActor` はコールバックを即座に呼び出すのではなく、キューに入れます。
+`processUserInput()` 関数の現在の呼び出しは、アクターが次のリクエストを処理する前に戻ります（returnします）。
+これにより、ループの次の反復を開始するのと同様に、別の入力処理操作が開始されます。
 
 `fun_animation` コマンドの場合、アプリケーションはアニメーションが完了するまで次の入力リクエストを遅延させます。
-`printlnActor` に送信されたリクエストは、すべてのアニメーションフレームを出力してから、次のコマンドの処理をリクエストします。
+`printlnActor` に送信されたリクエストは、すべてのアニメーションフレームを出力した後に、次のコマンドの処理をリクエストします。
 
 ```kotlin
 "fun_animation" -> {
@@ -561,8 +563,7 @@ fun processUserInput(
             Thread.sleep(200)
         }
 
-        // アニメーション終了後に次のコマンドを処理する
-        // コールバックを渡します
+        // アニメーション終了後に次のコマンドを処理するコールバックを渡します
         userInputActor.sendRequest {
             processUserInput(printlnActor, userInputActor, doLast)
         }
@@ -587,10 +588,10 @@ fun processUserInput(
 コールバックを使用すると、各実行パスはそれに続く作業を明示的にスケジュールする必要があります。
 アプリケーションは、別の入力処理操作をスケジュールするか、終了時に次の入力処理をスケジュールする非同期操作を開始するか、あるいは最終コールバックを呼び出す必要があります。
 
-制御フローが複雑になるにつれて、これらのアクションのいずれかを省略したり、複数回実行したり、間違った実行パスで実行したりすると、アプリケーションの動作が変わってしまう可能性があります。
-これにより、コードの保守が困難になり、エラーが発生しやすくなります。
+制御フローが複雑になるにつれて、これらのアクションのいずれかを省略したり、複数回実行したり、誤った実行パスで実行したりすると、アプリケーションの動作が変わってしまう可能性があります。
+このため、コードの保守が困難になり、エラーが発生しやすくなります。
 
-このバージョンのリマインダーアプリケーションの完全な実装は次のとおりです。
+このバージョンのリマインダーアプリケーションの完全な実装は以下のとおりです。
 
 ```kotlin
 @file:OptIn(kotlin.concurrent.atomics.ExperimentalAtomicApi::class)
@@ -624,8 +625,8 @@ class SimpleActor {
     /**
      * このアクターのスレッドで実行されるリクエストを送信します。
      *
-     * 特定のアクターに対するリクエストは1つずつ実行され、
-     * 決して並列には実行されません。
+     * 特定のアクターに対するリクエストは、並行して実行されることはなく、
+     * 1つずつ実行されます。
      */
     fun sendRequest(
         request: () -> Unit,
@@ -724,13 +725,13 @@ fun processUserInput(
                     processUserInput(printlnActor, userInputActor, doLast)
                 }
             }
-            /* println アクターが終了時に自身でユーザー入力の読み取りを
-            再スケジュールするため、ここで再スケジュールする必要はありません。 */
+            /* println アクターが完了後に自動で再スケジュールを行うため、
+            ここでユーザー入力の読み取りを再スケジュールする必要はありません。 */
             return
         }
         "quit" -> {
             /* 新しいイテレーションを再スケジュールせずに現在のイテレーションを終了し、
-            代わりにループの *後* に来るコードをスケジュールすることで、
+            代わりにループの「後」に来るコードをスケジュールすることで、
             以前のバージョンの `break` をエミュレートします。 */
             doLast()
             return
@@ -759,7 +760,7 @@ fun main() {
             }
         })
     }
-    // プログラムを生存させ続けます。単にメインスレッドを終了すると、
+    // プログラムを実行状態に保ちます：メインスレッドを単に終了させると、
     // すべてが終了してしまいます。
     while (!shouldTerminate.load()) {
         Thread.sleep(100)
@@ -811,14 +812,14 @@ private val funAnimationFrames = (
     .replace("#", "\n")
     .split("@")
 ```
-{collapsible="true" collapsed-title="完全な Example3.kt ファイル"}
+{collapsible="true" collapsed-title="Example3.kt の完全なファイル"}
 
 ## 制御フローの抽象化 {id="control-flow-abstractions"}
 
-コールバックベースの制御フローをわかりやすくするために、繰り返されるスケジューリングロジックを、ループなどの使い慣れた制御フロー構造を表すヘルパー関数に移行することができます。
+コールバックベースの制御フローを把握しやすくするために、繰り返されるスケジューリングロジックを、ループなどの使い慣れた制御フロー構造を表すヘルパー関数に移動できます。
 
 [`src/main/kotlin/Example4.kt`](https://github.com/kotlin-hands-on/suspending-functions-intro/blob/main/src/main/kotlin/Example4.kt) では、リマインダーアプリケーションは `runInfiniteLoop()` 関数を使用してユーザー入力を非同期に処理します。
-各ループのイテレーションは、ループを継続するか、終了するか、非同期操作の完了後に後で再開するかを決定する `LoopIterationResult` 列挙型の値を返します。
+各ループのイテレーションは `LoopIterationResult` 列挙型の値を返し、これによってループを継続するか、終了するか、あるいは非同期操作の完了後に後から再開するかを決定します。
 
 ```kotlin
 enum class LoopIterationResult {
@@ -861,15 +862,15 @@ fun runInfiniteLoop(
 ```
 
 リマインダーアプリケーションは、その入力処理ロジックを `runInfiniteLoop()` 関数に渡します。
-直ちに継続できる実行パスの場合、ループ内で `continue` を呼び出すのと同様に、イテレーションは `CONTINUE` を返します。
+直ちに続行できる実行パスの場合、ループ内で `continue` を呼び出すのと同様に、イテレーションは `CONTINUE` を返します。
 
 ```kotlin
 val operation = command.removeFirstOrNull()
     ?: return@iteration LoopIterationResult.CONTINUE
 ```
 
-後で再開する操作の場合、イテレーションは `WILL_BE_RESUMED_ASYNCHRONOUSLY` を返します。
-たとえば、`fun_animation` コマンドはアニメーション終了後に次のイテレーションをスケジュールします。
+後から再開する操作の場合、イテレーションは `WILL_BE_RESUMED_ASYNCHRONOUSLY` を返します。
+たとえば、`fun_animation` コマンドはアニメーションが終了した後に次のイテレーションをスケジュールします。
 
 ```kotlin
 "fun_animation" -> {
@@ -889,7 +890,7 @@ val operation = command.removeFirstOrNull()
 }
 ```
 
-最後に、ユーザー入力の処理を停止するには、イテレーションは `BREAK` を返します。
+最後に、ユーザー入力の処理を停止するために、イテレーションは `BREAK` を返します。
 
 ```kotlin
 "quit" -> {
@@ -897,12 +898,12 @@ val operation = command.removeFirstOrNull()
 }
 ```
 
-このように、`runInfiniteLoop()` 関数は、各実行パスが次の操作を直接スケジュールすることを要求するのではなく、ループの継続と終了のためのロジックを一元化します。
+このように、`runInfiniteLoop()` 関数は、各実行パスが直接次の操作をスケジュールすることを要求する代わりに、ループの継続と終了のロジックを一元化します。
 
-ただし、`runInfiniteLoop()` のような関数を使用して制御フローの抽象化を正しく実装するのは困難な場合があります。
-たとえば、この実装では、ループイテレーション、スケジュールコールバック、または `actionOnLoopExit` コールバックからスローされた例外を処理していません。
+しかし、`runInfiniteLoop()` のような関数を使用して制御フローの抽象化を正しく実装するのは困難な場合があります。
+たとえば、この実装では、ループのイテレーション、スケジュールのコールバック、または `actionOnLoopExit` コールバックからスローされた例外を処理していません。
 
-このバージョンのリマインダーアプリケーションの完全な実装は次のとおりです。
+このバージョンのリマインダーアプリケーションの完全な実装は以下のとおりです。
 
 ```kotlin
 @file:OptIn(kotlin.concurrent.atomics.ExperimentalAtomicApi::class)
@@ -938,8 +939,8 @@ class SimpleActor {
     /**
      * このアクターのスレッドで実行されるリクエストを送信します。
      *
-     * 特定のアクターに対するリクエストは1つずつ実行され、
-     * 決して並列には実行されません。
+     * 特定のアクターに対するリクエストは、並行して実行されることはなく、
+     * 1つずつ実行されます。
      */
     fun sendRequest(
         request: RequestType,
@@ -980,7 +981,7 @@ fun scheduleReminder(
     }
 }
 
-// 新しいAPI ///////////////////////////////////////////////////////////////////
+// NEW APIS ///////////////////////////////////////////////////////////////////
 
 enum class LoopIterationResult {
     BREAK,
@@ -995,11 +996,10 @@ enum class LoopIterationResult {
  * 呼び出されるコマンドです。
  *
  * [iteration] はループ本体です。
- * これは `() -> Unit` 型の値を受け取り、それを呼び出すことで
- * 次のイテレーションがスケジュールされます。
- * これを [LoopIterationResult.WILL_BE_RESUMED_ASYNCHRONOUSLY] と組み合わせて使用します。
+ * 呼び出すと次のイテレーションがスケジュールされる、型 `() -> Unit` の値を受け取ります。
+ * これは [LoopIterationResult.WILL_BE_RESUMED_ASYNCHRONOUSLY] と組み合わせて使用します。
  *
- * [actionOnLoopExit] はループが終了したときに一度だけ実行されます。
+ * [actionOnLoopExit] はループが終了したときに実行されます。
  *
  * この関数は、最初のイテレーションをスケジュールした直後に制御を返します。
  */
@@ -1026,7 +1026,7 @@ fun runInfiniteLoop(
     schedule(::helper)
 }
 
-// 新しいAPIの使用法 //////////////////////////////////////////////////////////////
+// NEW API USAGE //////////////////////////////////////////////////////////////
 
 val shouldTerminate = AtomicBoolean(false)
 
@@ -1104,7 +1104,7 @@ fun main() {
             }
         }
     )
-    // プログラムを生存させ続けます。単にメインスレッドを終了すると、
+    // プログラムを実行状態に保ちます：メインスレッドを単に終了させると、
     // すべてが終了してしまいます。
     while (!shouldTerminate.load()) {
         Thread.sleep(100)
@@ -1156,16 +1156,16 @@ private val funAnimationFrames = (
     .replace("#", "\n")
     .split("@")
 ```
-{collapsible="true" collapsed-title="完全な Example4.kt ファイル"}
+{collapsible="true" collapsed-title="Example4.kt の完全なファイル"}
 
-## 中断関数 (Suspending functions) {id="suspending-functions"}
+## 中断関数 {id="suspending-functions"}
 
-[コールバックベースの制御フロー](#callbacks)は、依存する操作の数が増えるにつれて保守が難しくなることがあります。
-Kotlinは、非同期制御フローをわかりやすく順次的な（シーケンシャルな）スタイルで表現できるようにする*中断関数 (suspending functions)* を提供しています。
+[コールバックベースの制御フロー](#callbacks)は、依存する操作の数が増えるにつれて保守が困難になる可能性があります。
+Kotlinは、非同期制御フローを明快でシーケンシャルな（順次的な）スタイルで記述できる _中断関数（suspending functions）_ を提供しています。
 
 コールバックでは、非同期操作に続く作業を個別に定義し、それをコールバックとしてスケジュールします。
-これに対して、中断関数は*中断ポイント (suspension point)* で一時停止し、後でそのポイントから処理を再開できます。
-これにより、後続の各ステップを個別にスケジュールされるコールバックとして表現する必要がなく、使い慣れた制御フロー構造を維持できます。
+これに対して中断関数は、_中断ポイント（suspension point）_ で一時停止し、後からそのポイントから処理を再開できます。
+これにより、後続の各ステップを個別にスケジュールされるコールバックとして表現する必要がなくなり、使い慣れた制御フロー構造をそのまま維持できます。
 
 中断関数を宣言するには、`suspend` キーワードを使用します。
 
@@ -1203,14 +1203,14 @@ suspend fun suspendMain(
 }
 ```
 
-`suspendMain()` 関数は、各実行パスをコールバックで手動で協調させる代わりに、`while` ループ、`continue`、`break` を直接使用できます。
-中断関数では、`return`、`try`、`catch`、`finally` などの使い慣れた構文を使用したり、他の中断関数を呼び出したりすることも可能です。
+`suspendMain()` 関数は、コールバックを使用して各実行パスを手動で調整する代わりに、`while` ループ、`continue`、および `break` を直接使用できます。
+中断関数は、`return`、`try`、`catch`、`finally` などの使い慣れた構文を使用したり、他の中断関数を呼び出したりすることも可能です。
 
-> `runInfiniteLoop()` ヘルパー関数のようないわゆる[制御フローの抽象化](#control-flow-abstractions)でこの動作を再現しようとすると、ますます複雑なスケジューリングロジックが必要になります。
+> `runInfiniteLoop()` ヘルパー関数のような[制御フローの抽象化](#control-flow-abstractions)を使ってこの動作を再現しようとすると、ますます複雑なスケジューリングロジックが必要になります。
 >
 {style="note"}
 
-`fun_animation` コマンドの場合、`suspendCoroutine()` 関数が中断ポイントを作成し、アニメーションの実行中に中断し、終了後に再開します。
+`fun_animation` コマンドでは、`suspendCoroutine()` 関数が中断ポイントを作成し、アニメーションの実行中に処理を中断し、アニメーションが終了した後に再開します。
 
 ```kotlin
 "fun_animation" -> {
@@ -1232,20 +1232,20 @@ suspend fun suspendMain(
 ```
 
 ここで、[`suspendCoroutine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html) 関数は実行を中断し、中断ポイントに続く実行を表す [`Continuation`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/) インターフェースの実装を提供します。
-これは、[制御フローの抽象化](#control-flow-abstractions)にある `runInfiniteLoop()` 関数が、スケジュールする次のループイテレーションを表すために `helper()` 関数を使用しているのと似ています。
+これは、[制御フローの抽象化](#control-flow-abstractions)における `runInfiniteLoop()` 関数が、スケジュールする次のループイテレーションを表すために `helper()` 関数を使用していたのと似ています。
 
-コールバックを使用する場合と比較して、中断関数ではその後の作業を個別に定義する必要がありません。
-コンパイラが中断ポイントに続く実行を表す Continuation（継続）を作成してくれます。
+コールバックを使用する場合と異なり、中断関数では後続の作業を別途定義する必要はありません。
+コンパイラが中断ポイントに続く実行を表す continuation（継続）を自動的に作成します。
 
-アニメーションが終了した後、[`Continuation.resumeWith()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/resume-with.html) 関数が結果とともにその実行を再開します。
-その後、`suspendMain()` 関数は中断ポイントの直後から処理を続行し、次のループイテレーションを開始します。
+アニメーションが終了すると、[`Continuation.resumeWith()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/resume-with.html) 関数が結果を伴ってその実行を再開します。
+その後、`suspendMain()` 関数は中断ポイントから処理を続行し、次のループイテレーションを開始します。
 
-> ここでの `suspendCoroutine()` 関数は、中断の仕組みを実演するためだけに使用されています。
-> [キャンセル](coroutines-cancellation.md)をサポートする必要がある本番コードでは使用しないでください。
+> `suspendCoroutine()` 関数は、ここでは中断の仕組みを説明するためだけに使用されています。
+> [キャンセル](coroutines-cancellation.md)をサポートする必要がある本番環境のコードでは使用しないでください。
 > 
 {style="warning"}
 
-`main()` 関数から中断関数である `suspendMain()` を実行するために、アプリケーションは[_コルーチン (coroutine)_](coroutines-overview.md)を開始します。コルーチンとは、実行を一時停止および再開できる中断可能な計算のことです。
+`main()` 関数から中断関数である `suspendMain()` を実行するために、アプリケーションは [_コルーチン（coroutine）_](coroutines-overview.md) を開始します。コルーチンとは、実行を一時停止および再開できる中断可能な計算のことです。
 `main()` 関数は `suspendMain()` の呼び出しを中断ラムダでラップし、[`startCoroutineUninterceptedOrReturn()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/start-coroutine-unintercepted-or-return.html) 関数を使用してコルーチンを開始します。
 
 ```kotlin
@@ -1259,10 +1259,10 @@ userInputActor.sendRequest {
 }
 ```
 
-中断関数を使用すると、アプリケーションは各実行パスを手動でスケジュールすることなく、非同期操作間の依存関係を表現できます。
-これにより、操作の順序がコード上で明確に保たれ、保守が必要な制御フローロジックの量を減らすことができます。
+中断関数を使用することで、アプリケーションは各実行パスを手動でスケジュールすることなく、非同期操作間の依存関係を表現できます。
+これにより、コード内で操作の順序が一目でわかるようになり、保守が必要な制御フローロジックの量を減らすことができます。
 
-このバージョンのリマインダーアプリケーションの完全な実装は次のとおりです。
+このバージョンのリマインダーアプリケーションの完全な実装は以下のとおりです。
 
 ```kotlin
 @file:OptIn(kotlin.concurrent.atomics.ExperimentalAtomicApi::class)
@@ -1300,8 +1300,8 @@ class SimpleActor {
     /**
      * このアクターのスレッドで実行されるリクエストを送信します。
      *
-     * 特定のアクターに対するリクエストは1つずつ実行され、
-     * 決して並列には実行されません。
+     * 特定のアクターに対するリクエストは、並行して実行されることはなく、
+     * 1つずつ実行されます。
      */
     fun sendRequest(
         request: RequestType,
@@ -1423,7 +1423,7 @@ fun main() {
         )
     }
 
-    // プログラムを生存させ続けます。単にメインスレッドを終了すると、
+    // プログラムを実行状態に保ちます：メインスレッドを単に終了させると、
     // すべてが終了してしまいます。
     while (!shouldTerminate.load()) {
         Thread.sleep(100)
@@ -1475,8 +1475,8 @@ private val funAnimationFrames = (
     .replace("#", "\n")
     .split("@")
 ```
-{collapsible="true" collapsed-title="完全な Example5.kt ファイル"}
+{collapsible="true" collapsed-title="Example5.kt の完全なファイル"}
 
 ## 次のステップ {id="what-s-next"}
 
-コルーチンと、それが非同期および並行プログラミングをどのようにサポートするかについての詳細は、[コルーチン](coroutines-overview.md)を参照してください。
+コルーチンおよびコルーチンが非同期および並行プログラミングをどのようにサポートするかについての詳細は、[コルーチン](coroutines-overview.md)を参照してください。

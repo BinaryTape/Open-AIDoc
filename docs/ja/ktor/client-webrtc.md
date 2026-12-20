@@ -1,4 +1,4 @@
-[//]: # (title: WebRTC クライアント)
+[//]: # (title: WebRTCクライアント)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="experimental"/>
@@ -7,43 +7,43 @@
 <var name="ktor_version_catalog_name" value="ktorLibs.client.webrtc"/>
 <tldr>
     <p>
-        <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
+        <b>必須依存関係</b>: <code>io.ktor:%artifact_name%</code>
     </p>
     <p>
-        <b>サポートされているプラットフォーム</b>: JS/Wasm, Android, iOS, JVM
+        <b>サポートされているプラットフォーム</b>: JS/Wasm、Android、iOS、JVM
     </p>   
     <p>
         <b>コード例</b>: <a href="https://github.com/ktorio/ktor-chat/">ktor-chat</a>
     </p>
 </tldr>
 <link-summary>
-    WebRTC クライアントにより、マルチプラットフォームプロジェクトでリアルタイムのピアツーピア通信が可能になります。
+    WebRTCクライアントにより、マルチプラットフォームプロジェクトでリアルタイムのピアツーピア通信が可能になります。
 </link-summary>
 
-Web Real-Time Communication（WebRTC）は、ブラウザやネイティブアプリでリアルタイムのピアツーピア（Peer-to-Peer）通信を行うための一連の標準規格および API です。
+Web Real-Time Communication（WebRTC）は、ブラウザやネイティブアプリでリアルタイムのピアツーピア通信を行うための一連の標準規格およびAPIです。
 
-Ktor の WebRTC クライアントを使用すると、マルチプラットフォームプロジェクトでリアルタイムのピアツーピア通信を実現できます。WebRTC を活用することで、以下のような機能を構築できます：
+KtorのWebRTCクライアントにより、マルチプラットフォームプロジェクトでリアルタイムのピアツーピア通信が可能になります。WebRTCを使用すると、次のような機能を構築できます。
 
 * ビデオ通話および音声通話
 * マルチプレイヤーゲーム
-* ホワイトボードやエディタなどの共同作業用アプリケーション
-* クライアント間の低遅延データ送受信
+* ホワイトボードやエディタなどのコラボレーションアプリケーション
+* クライアント間の低遅延データ交換
 
 ## 依存関係の追加 {id="add-dependencies"}
 
-`WebRtcClient` を使用するには、ビルドスクリプトに `%artifact_name%` アーティファクトを含める必要があります：
+`WebRtcClient`を使用するには、ビルドスクリプトに`%artifact_name%`アーティファクトを含める必要があります。
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -53,14 +53,14 @@ Ktor の WebRTC クライアントを使用すると、マルチプラットフ�
 
 ## クライアントの作成 {id="create-a-client"}
 
-`WebRtcClient` を作成する際は、ターゲットプラットフォームに基づいてエンジンを選択します：
+`WebRtcClient`を作成する際は、ターゲットプラットフォームに基づいてエンジンを選択します。
 
-* JS/Wasm: `JsWebRtc` はブラウザの [WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API) および [Media Capture and Streams](https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API) API を使用します。
-* Android: `AndroidWebRtc` は事前コンパイルされた [Stream WebRTC library for Android](https://github.com/GetStream/webrtc-android) および Android のメディア API を使用します。
-* iOS: `IosWebRtc` は [WebRTC SDK](https://github.com/webrtc-sdk) およびネイティブの [AVFoundation](https://developer.apple.com/documentation/avfoundation) フレームワークを使用します。
-* JVM: `JvmWebRtc` は [webrtc-java](https://github.com/devopvoid/webrtc-java) によって提供されるネイティブ WebRTC バインディングを使用します。
+* JS/Wasm: `JsWebRtc`は、ブラウザの[WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)および[Media Capture and Streams](https://developer.mozilla.org/en-US/docs/Web/API/Media_Capture_and_Streams_API) APIを使用します。
+* Android: `AndroidWebRtc`は、事前コンパイルされた[Stream WebRTC library for Android](https://github.com/GetStream/webrtc-android)およびAndroidメディアAPIを使用します。
+* iOS: `IosWebRtc`は、[WebRTC SDK](https://github.com/webrtc-sdk)およびネイティブの[AVFoundation](https://developer.apple.com/documentation/avfoundation)フレームワークを使用します。
+* JVM: `JvmWebRtc`は、[webrtc-java](https://github.com/devopvoid/webrtc-java)によって提供されるネイティブWebRTCバインディングを使用します。
 
-その後、`HttpClient` と同様にプラットフォーム固有の設定を指定できます。[ICE](#ice) が正常に機能するためには STUN/TURN サーバーが必要です。[coturn](https://github.com/coturn/coturn) などの既存のソリューションを使用できます：
+その後、`HttpClient`と同様にプラットフォーム固有の設定を指定できます。[ICE](#ice)が正しく動作するにはSTUN/TURNサーバーが必要です。[coturn](https://github.com/coturn/coturn)などの既存のソリューションを使用できます。
 
 <Tabs group="platform" id="create-webrtc-client">
 <TabItem title="JS/Wasm" group-key="js-wasm">
@@ -78,7 +78,7 @@ val jsClient = WebRtcClient(JsWebRtc) {
 
 ```kotlin
 val androidClient = WebRtcClient(AndroidWebRtc) {
-    context = appContext // 必須: Android context の指定
+    context = appContext // 必須: Androidコンテキストを指定
     defaultConnectionConfig = {
         iceServers = listOf(WebRtc.IceServer("stun:stun.l.google.com:19302"))
     }
@@ -91,7 +91,7 @@ val androidClient = WebRtcClient(AndroidWebRtc) {
 
 ```kotlin
 val iosClient = WebRtcClient(IosWebRtc) {
-    // 同様の設定（追加の context は不要）
+    // 同じ設定、追加のコンテキストは不要
 }
 ```
 
@@ -110,79 +110,79 @@ val jvmClient = WebRtcClient(JvmWebRtc) {
 </TabItem>
 </Tabs>
 
-## 接続の作成と SDP ネゴシエーション {id="create-a-connection-and-negotiate-sdp"}
+## 接続の作成とSDPネゴシエーション {id="create-a-connection-and-negotiate-sdp"}
 
-`WebRtcClient` を作成したら、次のステップとしてピア接続（Peer connection）を作成します。
-ピア接続は、2 つのクライアント間のリアルタイム通信を管理する中核となるオブジェクトです。
+`WebRtcClient`を作成した後の次のステップは、ピア接続を作成することです。
+ピア接続は、2つのクライアント間のリアルタイム通信を管理するコアオブジェクトです。
 
-接続を確立するために、WebRTC は Session Description Protocol（SDP）を使用します。これには次の 3 つのステップが含まれます：
+接続を確立するために、WebRTCはSession Description Protocol（SDP）を使用します。これには3つのステップが含まれます。
 
-1. 一方のピア（発信者 / Caller）がオファー（Offer）を作成します。
-2. もう一方のピア（着信者 / Callee）がアンサー（Answer）で応答します。
-3. 双方が互いの記述（Description）を適用してセットアップを完了します。
+1. 一方のピア（発信側 / caller）がオファー（offer）を作成します。
+2. もう一方のピア（着信側 / callee）がアンサー（answer）で応答します。
+3. 両方のピアが互いの記述（Description）を適用してセットアップを完了します。
 
 ```kotlin
-// 発信者が接続とオファーを作成
+// 発信側が接続とオファーを作成
 val caller = jsClient.createPeerConnection()
 val offer = caller.createOffer()
 caller.setLocalDescription(offer)
-// シグナリング機構を介して offer.sdp をリモートピアに送信
+// シグナリング機構を介してリモートピアにoffer.sdpを送信
 
-// 着信者がオファーを受信してアンサーを作成
+// 着信側がオファーを受信してアンサーを作成
 val callee = jsClient.createPeerConnection()
 callee.setRemoteDescription(
     WebRtc.SessionDescription(WebRtc.SessionDescriptionType.OFFER, remoteOfferSdp)
 )
 val answer = callee.createAnswer()
 callee.setLocalDescription(answer)
-// シグナリングを介して answer.sdp を発信者に返信
+// シグナリングを介して発信側にanswer.sdpを返送
 
-// 発信者がアンサーを適用
+// 発信側がアンサーを適用
 caller.setRemoteDescription(
     WebRtc.SessionDescription(WebRtc.SessionDescriptionType.ANSWER, remoteAnswerSdp)
 )
 ```
 
-## ICE Candidate の交換 {id="ice"}
+## ICE candidateの交換 {id="ice"}
 
-SDP ネゴシエーションが完了しても、ピア同士がネットワークを越えてどのように接続するかを見つけ出す必要があります。[Interactive Connectivity Establishment (ICE)](https://ja.wikipedia.org/wiki/Interactive_Connectivity_Establishment) により、ピアはお互いへのネットワーク経路を発見できます。
+SDPネゴシエーションが完了した後も、ピアはネットワークを越えて接続する方法を見つける必要があります。[Interactive Connectivity Establishment（ICE）](https://en.wikipedia.org/wiki/Interactive_Connectivity_Establishment)により、ピア同士が相互のネットワークパスを発見できるようになります。
 
-* 各ピアは自身の ICE Candidate を収集します。
-* これらの Candidate は、選択したシグナリングチャネルを通じて相手のピアに送信される必要があります。
-* 双方が互いの Candidate を追加すると、接続が確立可能になります。
+* 各ピアは自身のICE candidateを収集します。
+* これらのcandidateは、選択したシグナリングチャネルを通じて相手ピアに送信する必要があります。
+* 両方のピアが互いのcandidateを追加すると、接続が確立できます。
 
 ```kotlin
-// ローカル Candidate の収集と送信
+// ローカルのcandidateを収集して送信
 scope.launch {
     caller.iceCandidates.collect { candidate ->
-        // candidate.candidate, candidate.sdpMid, candidate.sdpMLineIndex をリモートピアに送信
+        // リモートピアにcandidate.candidate、candidate.sdpMid、candidate.sdpMLineIndexを送信
     }
 }
 
-// リモート Candidate の受信と追加
+// リモートのcandidateを受信して追加
 callee.addIceCandidate(WebRtc.IceCandidate(candidateString, sdpMid, sdpMLineIndex))
 
-// 必要に応じて、すべての Candidate が収集されるまで待機
+// 任意で、すべてのcandidateが収集されるまで待機
 callee.awaitIceGatheringComplete()
 ```
 
-> Ktor はシグナリング機能を提供していません。オファー、アンサー、および ICE Candidate の交換には、WebSockets、HTTP、またはその他のトランスポートを使用してください。
+> Ktorはシグナリングを提供しません。オファー、アンサー、およびICE candidateの交換には、WebSocket、HTTP、またはその他のトランスポートを使用してください。
 > 
 {style="note"}
 
 ## データチャネルの使用 {id="use-a-data-channel"}
 
-WebRTC はデータチャネル（Data channel）をサポートしており、ピア間で任意のメッセージを交換できます。これは、チャット、マルチプレイヤーゲーム、共同作業ツール、またはクライアント間の低遅延メッセージングに役立ちます。
+WebRTCはデータチャネルをサポートしており、ピア間で任意のメッセージを交換できます。これはチャット、マルチプレイヤーゲーム、コラボレーションツール、またはクライアント間の低遅延メッセージングに役立ちます。
 
 ### チャネルの作成 {id="creating-a-channel"}
 
-一方の側でチャネルを作成するには、`.createDataChannel()` メソッドを使用します：
+一方の側でチャネルを作成するには、`.createDataChannel()`メソッドを使用します。
 
 ```kotlin
 val channel = caller.createDataChannel("chat")
 ```
 
-その後、もう一方の側でデータチャネルのイベントをリッスンできます：
+その後、もう一方の側でデータチャネルのイベントをリッスンできます。
 
 ```kotlin
 scope.launch {
@@ -200,39 +200,39 @@ scope.launch {
 }
 ```
 
-`DataChannelEvent` は以下のイベントを表すことができます：
+`DataChannelEvent`は以下のイベントを表すことができます。
 
-* `Open`: チャネルがデータの送受信準備を完了しました。
-* `Closing`: チャネルがクローズ処理を開始しました。
+* `Open`: チャネルのデータの送受信準備が完了しました。
+* `Closing`: チャネルのクローズが開始されました。
 * `Closed`: チャネルがクローズされました。
-* `BufferedAmountLow`: バッファリングされた送信データの量が `bufferedAmountLowThreshold` 以下に減少しました。
-* `Error`: チャネルでエラーが発生しました。このイベントは JVM では発行されません。送信エラーの場合は、代わりに `WebRtc.IOException` がスローされます。
+* `BufferedAmountLow`: バッファリングされた送信データの量が`bufferedAmountLowThreshold`以下に減少しました。
+* `Error`: チャネルでエラーが発生しました。このイベントはJVMでは送出されません。送信失敗時は代わりに`WebRtc.IOException`がスローされます。
 
-`BufferedAmountLow` を受信するには、チャネルにしきい値を設定します：
+`BufferedAmountLow`を受信するには、チャネルにしきい値を設定します。
 
 ```kotlin
 channel.setBufferedAmountLowThreshold(16 * 1024)
 ```
 
-### メッセージの送受信 {id="sending-and-receiving-messages"}
+### メッセージの送信と受信 {id="sending-and-receiving-messages"}
 
-チャネルは、Kotlin 開発者にとって馴染みのある `Channel` に似た API を使用します：
+チャネルは、Kotlin開発者におなじみの`Channel`のようなAPIを使用します。
 
 ```kotlin
-// メッセージの送信
+// メッセージを送信
 scope.launch { channel.send("hello") }
 
-// メッセージの受信
+// メッセージを受信
 scope.launch { println("received: " + channel.receiveText()) }
 ```
 
 ## メディアトラックの追加と監視 {id="add-and-observe-media-tracks"}
 
-データチャネルに加えて、WebRTC は音声と映像のためのメディアトラックをサポートしています。これにより、ビデオ通話や画面共有などのアプリケーションを構築できます。
+データチャネルに加えて、WebRTCは音声とビデオのメディアトラックをサポートしています。これにより、ビデオ通話や画面共有などのアプリケーションを構築できます。
 
 ### ローカルトラックの作成 {id="creating-local-tracks"}
 
-ローカルデバイス（マイク、カメラ）からの音声トラックや映像トラックをリクエストできます：
+ローカルデバイス（マイク、カメラ）からオーディオトラックまたはビデオトラックを要求できます。
 
 ```kotlin
 val audio = rtcClient.createAudioTrack {
@@ -248,22 +248,22 @@ pc.addTrack(audio)
 pc.addTrack(video)
 ```
 
-メディアキャプチャはプラットフォーム固有です：
+メディアのキャプチャはプラットフォーム固有です。
 
-* Web では、`navigator.mediaDevices.getUserMedia` を使用します。
-* Android では、Camera2 API を使用します。カメラとマイクのパーミッションは個別にリクエストする必要があります。
-* iOS では、AVFoundation API を使用します。こちらも必要なパーミッションを個別にリクエストする必要があります。
-* JVM では、システムのカメラとマイクにアクセスするために [webrtc-java](https://github.com/devopvoid/webrtc-java) を使用します。オペレーティングシステムがユーザーに許可を求めるプロンプトを表示する場合があります。
+* Webでは、`navigator.mediaDevices.getUserMedia`を使用します。
+* Androidでは、Camera2 APIを使用します。カメラとマイクのパーミッションは別途要求する必要があります。
+* iOSでは、AVFoundation APIを使用します。必要なパーミッションも別途要求する必要があります。
+* JVMでは、[webrtc-java](https://github.com/devopvoid/webrtc-java)を使用してシステムのカメラとマイクにアクセスします。OSがユーザーにパーミッションを求めるプロンプトを表示する場合があります。
 
-クライアントは、指定された制約（Constraints）に基づいて最も適切なメディアデバイスを選択します。適切なデバイスが利用できない場合は、`WebRtcMedia.DeviceException` をスローします。
+クライアントは、指定された制約に基づいて最適なメディアデバイスを選択します。適切なデバイスが利用できない場合は、`WebRtcMedia.DeviceException`をスローします。
 
-> `WebRtcClient`、`WebRtcPeerConnection`、`WebRtcMedia.Track` などのインターフェースは `AutoCloseable` を実装しています。リソースが不要になったら `close()` 関数を呼び出して解放してください。
+> `WebRtcClient`、`WebRtcPeerConnection`、`WebRtcMedia.Track`、およびその他のインターフェースは`AutoCloseable`を実装しています。リソースが不要になったら、`close()`関数を呼び出して解放してください。
 > 
 {style="note"}
 
 ### リモートトラックの受信 {id="receiving-remote-tracks"}
 
-リモートメディアトラックをリッスンすることもできます：
+リモートのメディアトラックをリッスンすることもできます。
 
 ```kotlin
 scope.launch {
@@ -278,15 +278,13 @@ scope.launch {
 
 ## プラットフォーム固有のロジック {id="platform-specific-logic"}
 
-この API は高水準の抽象化を提供しますが、プラットフォーム固有の API へのアクセスが必要となるユースケースもあります。
-`.getNative()` 拡張関数を使用して、基盤となる実装を取得できます。
-iOS の `WebRTC-SDK` CocoaPod を除き、プラットフォーム固有のライブラリは推移的ライブラリ（Transitive libraries）として公開されます。
+このAPIは高レベルの抽象化を提供しますが、プラットフォーム固有のAPIへのアクセスが必要となるユースケースもあります。基盤となる実装を取得するには、`.getNative()`拡張関数を使用できます。iOSの`WebRTC-SDK` CocoaPodを除き、プラットフォーム固有のライブラリは推移的ライブラリとして公開されています。
 
 <Tabs group="platform" id="platform-specific-logic-tabs">
 <TabItem title="JS/Wasm" group-key="js-wasm">
 
 ```kotlin
-// DOM API は `kotlin-wrappers` からインポートされます
+// DOM APIは`kotlin-wrappers`からインポートされます
 
 val videoTrack = rtcClient.createVideoTrack()
 val jsStream = MediaStream().apply {
@@ -294,12 +292,12 @@ val jsStream = MediaStream().apply {
     addTrack(nativeTrack)
 }
 
-// 映像のレンダリングを開始
+// ビデオのレンダリングを開始
 val videoElement = document.createElement("video") as HTMLVideoElement
 videoElement.srcObject = jsStream
 videoElement.autoplay = true
 
-// 映像のレンダリングを停止
+// ビデオのレンダリングを停止
 videoElement.srcObject = null
 ```
 
@@ -312,14 +310,14 @@ val eglBase = org.webrtc.EglBase.create() // アプリ内で一意である必�
 val videoTrack = rtcClient.createVideoTrack()
 val nativeTrack: org.webrtc.VideoTrack = videoTrack.getNative()
 
-// 受信したビデオフレームをレンダリングするためのサーフェスを作成
+// 受信ビデオフレームをレンダリングするためのサーフェスを作成
 val renderer = org.webrtc.SurfaceViewRenderer()
 renderer.init(eglBase.eglBaseContext, null)
 
-// 映像のレンダリングを開始
+// ビデオのレンダリングを開始
 videoTrack.addSink(renderer)
 
-// 映像のレンダリングを停止
+// ビデオのレンダリングを停止
 videoTrack.removeSink(renderer)
 renderer.release()
 ```
@@ -332,17 +330,17 @@ renderer.release()
 val videoTrack = rtcClient.createVideoTrack()
 val nativeTrack: RTCVideoTrack = videoTrack.getNative()
 
-// 受信したビデオフレームをレンダリングするためのサーフェスを作成
+// 受信ビデオフレームをレンダリングするためのサーフェスを作成
 val videoView = RTCMTLVideoView() // iOS UIKit View
 
-// 映像のレンダリングを開始
+// ビデオのレンダリングを開始
 nativeTrack.addRenderer(videoView)
 
-// 映像のレンダリングを停止
+// ビデオのレンダリングを停止
 nativeTrack.removeRenderer(videoView)
 ```
 
-`WebRTC-SDK` API を使用するには、手動でインストールする必要があります：
+`WebRTC-SDK` APIを使用するには、手動でインストールする必要があります。
 
 ```kotlin
 // build.gradle.kts
@@ -350,7 +348,7 @@ kotlin {
     cocoapods {
         pod("WebRTC-SDK") {
             version = "137.7151.04" // またはそれ以降
-            // デフォルトのモジュール名は `WebRTC-SDK` ですが、利便性のために変更できます
+            // デフォルトのモジュール名は`WebRTC-SDK`です。利便性のために変更できます
             moduleName = "WebRTC"
             packageName = "WebRTC"
         }
@@ -366,10 +364,10 @@ kotlin {
 val videoTrack = rtcClient.createVideoTrack()
 val nativeTrack: dev.onvoid.webrtc.media.video.VideoTrack = videoTrack.getNative()
 
-// 組み込みのビデオビューはありません。シンクをアタッチし、
-// Swing、JavaFX、Compose、またはその他の UI ツールキットでフレームをレンダリングします。
+// 組み込みのビデオビューはありません。sinkをアタッチし、
+// Swing、JavaFX、Compose、またはその他のUIツールキットでフレームをレンダリングします。
 nativeTrack.addSink { frame ->
-    // frame.buffer を UI に描画し、その後 frame.release() を呼び出します
+    // frame.bufferをUIに描画し、その後frame.release()を実行
 }
 ```
 
@@ -377,27 +375,27 @@ nativeTrack.addSink { frame ->
 </Tabs>
 
 ```kotlin
-// Android、iOS、および JVM では、`getNative()` を使用せずに音声トラックの再生を開始/停止できます
-// ブラウザでは、引き続き <audio/> 要素を作成する必要があります。
+// Android、iOS、JVMでは、`getNative()`を使用せずにオーディオトラックの再生を開始/停止できます
+// ブラウザでは、引き続き<audio/>要素を作成する必要があります。
 
 val audio = rtcClient.createAudioTrack()
-// 音声の再生を開始
+// オーディオの再生を開始
 audio.enable(true)
-// 音声の再生を停止
+// オーディオの再生を停止
 audio.enable(false)
 ```
 
-> これらのスニペットは Compose Multiplatform で使用できますが、そのライフサイクルは考慮されていません。完全な統合方法については、[Ktor Chat](https://github.com/ktorio/ktor-chat) のサンプルを参照してください。
+> これらのスニペットはCompose Multiplatformで使用できますが、そのライフサイクルは考慮されていません。完全な統合については、[Ktor Chat](https://github.com/ktorio/ktor-chat)の例を参照してください。
 > 
 {style="note"}
 
 ## 制限事項 {id="limitations"}
 
-WebRTC クライアントは実験段階（Experimental）であり、以下の制限事項があります：
+WebRTCクライアントは実験的（experimental）であり、以下の制限事項があります。
 
-* **シグナリング:** シグナリング機能は含まれていません。WebSockets や HTTP などを使用して個別に実装する必要があります。
-* **プラットフォームサポート:** クライアントは JavaScript/Wasm、Android、iOS、および JVM デスクトップをサポートしています。Kotlin/Native のサポートは将来のリリースで予定されています。
-* **パーミッション:** パーミッションの管理はアプリケーション側で行う必要があります。ブラウザはマイクとカメラのアクセスについてユーザーに確認を求めます。Android と iOS ではランタイムパーミッションのリクエストが必要です。JVM では、カメラとマイクへのアクセス権限はオペレーティングシステムレベルで付与されます。
-* **JVM の制限事項:** Candidate のプリフェッチはサポートされていません。`iceCandidatePoolSize` は `0` にするか省略する必要があります。`facingMode`、`aspectRatio`、`resizeMode` のビデオ制約はサポートされておらず、設定すると例外がスローされます。`DataChannelEvent.Error` は発行されません。
-* **メディア機能:** 基本的な音声および映像トラックのみがサポートされています。画面共有、デバイス選択、サイマルキャスト（Simulcast）、および高度な RTP 機能はまだ利用できません。
-* **接続統計:** 統計情報は利用可能ですが、プラットフォームごとに異なり、統一されたスキーマには従っていません。
+* **シグナリング:** シグナリングは含まれていません。WebSocketやHTTPなどを使用して別途実装する必要があります。
+* **プラットフォームのサポート:** クライアントはJavaScript/Wasm、Android、iOS、およびJVMデスクトップをサポートしています。Kotlin/Nativeのサポートは将来のリリースで予定されています。
+* **パーミッション:** パーミッションはアプリケーション側で処理する必要があります。ブラウザはマイクやカメラへのアクセス時にユーザーにプロンプトを表示します。AndroidおよびiOSでは実行時パーミッションの要求が必要です。JVMでは、カメラおよびマイクへのアクセスはオペレーティングシステムレベルで許可されます。
+* **JVMの制限事項:** Candidateのプリフェッチはサポートされていません。`iceCandidatePoolSize`は`0`にするか省略する必要があります。`facingMode`、`aspectRatio`、`resizeMode`のビデオ制約はサポートされておらず、設定すると例外がスローされます。`DataChannelEvent.Error`は送出されません。
+* **メディア機能:** 基本的なオーディオおよびビデオトラックのみがサポートされています。画面共有、デバイス選択、サイマルキャスト（simulcast）、高度なRTP機能はまだ利用できません。
+* **接続統計:** 統計情報は利用可能ですが、プラットフォームによって異なり、統一されたスキーマには従っていません。

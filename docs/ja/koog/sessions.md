@@ -1,48 +1,49 @@
-# LLMセッションと手動履歴管理
+# LLMセッションと手動の履歴管理
 
-このページでは、読み取りおよび書き込みセッションの使用方法、会話履歴の管理、および言語モデルへのリクエスト送信方法など、LLMセッションに関する詳細な情報を提供します。
+このページでは、読み取りセッションおよび書き込みセッションの操作方法、会話履歴の管理、大規模言語モデル（LLM）へのリクエスト送信など、LLMセッションに関する詳細情報を提供します。
 
 ## はじめに {id="introduction"}
 
-LLMセッションは、言語モデル（LLM）とやり取りするための構造化された手法を提供する基本的な概念です。これらは会話履歴の管理、LLMへのリクエストの処理、およびツールの実行やレスポンス処理のための統一されたインターフェースを提供します。
+LLMセッションは、言語モデル（LLM）とやり取りするための構造化された方法を提供する基本的な概念です。
+会話履歴を管理し、LLMへのリクエストを処理し、ツールの実行やレスポンスの処理を行うための一貫したインターフェースを提供します。
 
 ## LLMセッションの理解 {id="understanding-llm-sessions"}
 
-LLMセッションは、言語モデルとやり取りするためのコンテキスト（文脈）を表します。これには以下のものがカプセル化されています：
+LLMセッションは、言語モデルと対話するためのコンテキストを表します。セッションには以下がカプセル化されています。
 
 - 会話履歴（プロンプト）
 - 利用可能なツール
-- LLMへのリクエスト送信メソッド
-- 会話履歴の更新メソッド
-- ツールの実行メソッド
+- LLMへリクエストを行うためのメソッド
+- 会話履歴を更新するためのメソッド
+- ツールを実行するためのメソッド
 
-セッションは `AIAgentLLMContext` クラスによって管理され、このクラスが読み取りおよび書き込みセッションを作成するためのメソッドを提供します。
+セッションは `AIAgentLLMContext` クラスによって管理され、このクラスが読み取りセッションおよび書き込みセッションを作成するためのメソッドを提供します。
 
 ### セッションの種類 {id="session-types"}
 
-Koogフレームワークは、2種類のセッションを提供します：
+Koogフレームワークは、2種類のセッションを提供します。
 
-1. **書き込みセッション** (`AIAgentLLMWriteSession`): プロンプトやツールの変更、LLMリクエストの送信、およびツールの実行が可能です。書き込みセッションで行われた変更は、LLMコンテキストに反映（永続化）されます。
+1. **書き込みセッション（Write Sessions）** (`AIAgentLLMWriteSession`): プロンプトやツールの変更、LLMリクエストの実行、ツールの実行が可能です。書き込みセッション内で行われた変更は、LLMコンテキストに永続化されます。
 
-2. **読み取りセッション** (`AIAgentLLMReadSession`): プロンプトやツールへの読み取り専用アクセスを提供します。状態を変更せずに現在の内容を確認するのに適しています。
+2. **読み取りセッション（Read Sessions）** (`AIAgentLLMReadSession`): プロンプトとツールへの読み取り専用アクセスを提供します。変更を加えずに現在の状態を確認する場合に便利です。
 
-主な違いは、書き込みセッションは会話履歴を変更できるのに対し、読み取りセッションは変更できない点です。
+主な違いは、書き込みセッションは会話履歴を変更できますが、読み取りセッションは変更できない点です。
 
 ### セッションのライフサイクル {id="session-lifecycle"}
 
-セッションには定義されたライフサイクルがあります：
+セッションには明確に定義されたライフサイクルがあります。
 
-1. **作成**: `llm.writeSession { ... }` または `llm.readSession { ... }` などを使用してセッションが作成されます。
-2. **アクティブフェーズ**: ラムダブロックが実行されている間、セッションはアクティブです。
-3. **終了**: ラムダブロックが完了すると、セッションは自動的に閉じられます。
+1. **作成（Creation）**: `llm.writeSession { ... }` や `llm.readSession { ... }` などを使用してセッションが作成されます。
+2. **アクティブフェーズ（Active phase）**: ラムダブロックの実行中、セッションはアクティブになります。
+3. **終了（Termination）**: ラムダブロックが完了すると、セッションは自動的に閉じられます。
 
-セッションは `AutoCloseable` インターフェースを実装しており、例外が発生した場合でも適切にクリーンアップされることが保証されます。
+セッションは `AutoCloseable` インターフェースを実装しているため、例外が発生した場合でも適切にクリーンアップされることが保証されます。
 
 ## LLMセッションの操作 {id="working-with-llm-sessions"}
 
 ### セッションの作成 {id="creating-sessions"}
 
-セッションは、`AIAgentLLMContext` クラスのメソッドを使用して作成されます：
+セッションは `AIAgentLLMContext` クラスのメソッドを使用して作成します。
 === "Kotlin"
 
     <!--- INCLUDE
@@ -59,12 +60,12 @@ Koogフレームワークは、2種類のセッションを提供します：
     ```kotlin
     // 書き込みセッションの作成
     llm.writeSession {
-        // セッションのコードをここに記述
+        // ここにセッションのコードを記述
     }
 
     // 読み取りセッションの作成
     llm.readSession {
-        // セッションのコードをここに記述
+        // ここにセッションのコードを記述
     }
     ```
     <!--- KNIT example-sessions-01.kt -->
@@ -90,13 +91,13 @@ Koogフレームワークは、2種類のセッションを提供します：
     ```java
     // 書き込みセッションの作成
     ctx.getLlm().writeSession(session -> {
-        // セッションのコードをここに記述
+        // ここにセッションのコードを記述
         return null;
     });
 
     // 読み取りセッションの作成
     ctx.getLlm().readSession(session -> {
-        // セッションのコードをここに記述
+        // ここにセッションのコードを記述
         return null;
     });
     ```
@@ -104,19 +105,19 @@ Koogフレームワークは、2種類のセッションを提供します：
 
 これらの関数は、セッションのコンテキスト内で実行されるラムダブロックを受け取ります。ブロックが完了すると、セッションは自動的に閉じられます。
 
-### セッションのスコープとスレッド安全性 {id="session-scope-and-thread-safety"}
+### セッションのスコープとスレッドセーフ性 {id="session-scope-and-thread-safety"}
 
-セッションはスレッド安全性を確保するために読み書きロック（read-write lock）を使用します：
+セッションは読み取り/書き込みロック（read-write lock）を使用してスレッドセーフ性を保証します。
 
 - 複数の読み取りセッションを同時にアクティブにできます。
-- 書き込みセッションは一度に1つだけアクティブにできます。
-- 書き込みセッションは、他のすべてのセッション（読み取り・書き込みの両方）をブロックします。
+- 同時にアクティブにできる書き込みセッションは1つだけです。
+- 書き込みセッションは、他のすべてのセッション（読み取りと書き込みの両方）をブロックします。
 
-これにより、並行した変更によって会話履歴が破損しないことが保証されます。
+これにより、並行した変更によって会話履歴が破損するのを防ぎます。
 
 ### セッションプロパティへのアクセス {id="accessing-session-properties"}
 
-セッション内では、プロンプトやツールにアクセスできます：
+セッション内では、プロンプトとツールにアクセスできます。
 
 === "Kotlin"
 
@@ -166,7 +167,7 @@ Koogフレームワークは、2種類のセッションを提供します：
     ```
     <!--- KNIT exampleSessionsJava02.java -->
 
-書き込みセッションでは、これらのプロパティを変更することもできます：
+書き込みセッションでは、これらのプロパティを変更することも可能です。
 
 === "Kotlin"
 
@@ -186,12 +187,12 @@ Koogフレームワークは、2種類のセッションを提供します：
     -->
     ```kotlin
     llm.writeSession {
-        // プロンプトの変更
+        // プロンプトを変更
         appendPrompt {
             user("New user message")
         }
 
-        // ツールの変更
+        // ツールを変更
         tools = newTools
     }
     ```
@@ -221,13 +222,13 @@ Koogフレームワークは、2種類のセッションを提供します：
     -->
     ```java
     ctx.getLlm().writeSession(session -> {
-        // プロンプトの変更
+        // プロンプトを変更
         session.appendPrompt(promptBuilder -> {
             promptBuilder.user("New user message");
             return null;
         });
 
-        // ツールの変更
+        // ツールを変更
         session.setTools(newTools);
         return null;
     });
@@ -236,21 +237,21 @@ Koogフレームワークは、2種類のセッションを提供します：
 
 詳細については、[AIAgentLLMReadSession](api:agents-core::ai.koog.agents.core.agent.session.AIAgentLLMReadSession) および [AIAgentLLMWriteSession](api:agents-core::ai.koog.agents.core.agent.session.AIAgentLLMWriteSession) の詳細なAPIリファレンスを参照してください。
 
-## LLMリクエストの送信 {id="making-llm-requests"}
+## LLMリクエストの実行 {id="making-llm-requests"}
 
 ### 基本的なリクエストメソッド {id="basic-request-methods"}
 
-LLMリクエストを送信するための最も一般的なメソッドは以下の通りです：
+LLMリクエストを実行するための最も一般的なメソッドは以下のとおりです。
 
 1. `requestLLM()`: 現在のプロンプトとツールを使用してLLMにリクエストを送信し、レスポンスを返します。
 
-2. `requestLLMWithoutTools()`: 現在のプロンプトを使用し、ツールは使用せずにLLMにリクエストを送信し、単一のレスポンスを返します。
+2. `requestLLMWithoutTools()`: 現在のプロンプトを使用し、ツールを一切使わずにLLMにリクエストを送信し、単一のレスポンスを返します。
 
 3. `requestLLMForceOneTool()`: 現在のプロンプトとツールを使用してLLMにリクエストを送信し、1つのツールの使用を強制します。
 
-4. `requestLLMOnlyCallingTools()`: ツールのみを使用して処理されるべきリクエストをLLMに送信します。
+4. `requestLLMOnlyCallingTools()`: ツールの呼び出しのみによって処理されるべきリクエストをLLMに送信します。
 
-例：
+例:
 
 === "Kotlin"
 
@@ -267,10 +268,10 @@ LLMリクエストを送信するための最も一般的なメソッドは以�
     -->
     ```kotlin
     llm.writeSession {
-        // ツールを有効にしてリクエストを送信
+        // ツールを有効にしてリクエストを実行
         val response = requestLLM()
 
-        // ツールなしでリクエストを送信
+        // ツールなしでリクエストを実行
         val responseWithoutTools = requestLLMWithoutTools()
     }
     ```
@@ -297,10 +298,10 @@ LLMリクエストを送信するための最も一般的なメソッドは以�
     -->
     ```java
     ctx.getLlm().writeSession(session -> {
-        // ツールを有効にしてリクエストを送信
+        // ツールを有効にしてリクエストを実行
         var response = session.requestLLM();
 
-        // ツールなしでリクエストを送信
+        // ツールなしでリクエストを実行
         var responseWithoutTools = session.requestLLMWithoutTools();
 
         return null;
@@ -308,17 +309,17 @@ LLMリクエストを送信するための最も一般的なメソッドは以�
     ```
     <!--- KNIT exampleSessionsJava04.java -->
 
-### リクエストの仕組み {id="how-requests-work"}
+### リクエストの動作の仕組み {id="how-requests-work"}
 
-LLMリクエストは、いずれかのリクエストメソッドを明示的に呼び出したときに送信されます。理解しておくべき重要なポイントは以下の通りです：
+LLMリクエストは、リクエストメソッドのいずれかを明示的に呼び出したときに実行されます。理解しておくべき重要なポイントは以下のとおりです。
 
 1. **明示的な呼び出し**: リクエストは、`requestLLM()` や `requestLLMWithoutTools()` などのメソッドを呼び出したときにのみ発生します。
-2. **即時実行**: リクエストメソッドを呼び出すと、リクエストは即座に実行され、レスポンスを受信するまでメソッドはブロックされます。
-3. **履歴の自動更新**: 書き込みセッションでは、レスポンスが自動的に会話履歴に追加されます。
+2. **即時実行**: リクエストメソッドを呼び出すと即座にリクエストが送信され、レスポンスを受信するまでメソッドはブロックされます。
+3. **履歴の自動更新**: 書き込みセッションでは、レスポンスが会話履歴に自動的に追加されます。
 
 ### ツールを使用したリクエストメソッド {id="request-methods-with-tools"}
 
-ツールを有効にしてリクエストを送信すると、LLMはテキストレスポンスの代わりにツール呼び出し（tool call）を返すことがあります。リクエストメソッドはこれを透過的に処理します：
+ツールを有効にしてリクエストを送信すると、LLMはテキストレスポンスの代わりにツール呼び出し（tool call）を返す場合があります。リクエストメソッドはこれを透過的に処理します。
 
 === "Kotlin"
 
@@ -338,12 +339,12 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     llm.writeSession {
         val response = requestLLM()
 
-        // レスポンスにはツール呼び出しやテキストが含まれる可能性があります
+        // レスポンスにはツール呼び出しやテキストが含まれる場合があります
         val toolCalls = response.parts.filterIsInstance<MessagePart.Tool.Call>()
         if (toolCalls.isNotEmpty()) {
-            // ツール呼び出しの処理
+            // ツール呼び出しを処理
         } else {
-            // テキストレスポンスの処理
+            // テキストレスポンスを処理
         }
     }
     ```
@@ -373,32 +374,32 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ctx.getLlm().writeSession(session -> {
         var response = session.requestLLM();
 
-        // レスポンスパーツにはツール呼び出しまたはテキストコンテンツが含まれる可能性があります
+        // レスポンスのパートにはツール呼び出しまたはテキストコンテンツが含まれる場合があります
         boolean hasToolCall = response.getParts().stream()
             .anyMatch(p -> p instanceof MessagePart.Tool.Call);
         if (hasToolCall) {
-            // ツール呼び出しの処理
+            // ツール呼び出しを処理
         } else {
-            // テキストレスポンスの処理
+            // テキストレスポンスを処理
         }
         return null;
     });
     ```
     <!--- KNIT exampleSessionsJava05.java -->
 
-実際には、エージェントグラフがこのルーティングを自動的に処理するため、通常はレスポンスの型を手動でチェックする必要はありません。
+実際には、エージェントグラフがこのルーティングを自動的に処理するため、通常はレスポンスの種類を手動でチェックする必要はありません。
 
 ### 構造化リクエストとストリーミングリクエスト {id="structured-and-streaming-requests"}
 
-より高度なユースケースのために、構造化リクエストとストリーミングリクエストのためのメソッドが提供されています：
+より高度なユースケース向けに、構造化リクエストおよびストリーミングリクエスト用のメソッドが用意されています。
 
-1. `requestLLMStructured()`: LLMに対して、特定の構造化されたフォーマットでレスポンスを返すようリクエストします。
+1. `requestLLMStructured()`: 特定の構造化された形式でレスポンスを提供するようLLMにリクエストします。
 
-2. `requestLLMStructuredOneShot()`: `requestLLMStructured()` と同様ですが、再試行や修正は行われません。
+2. `requestLLMStructuredOneShot()`: `requestLLMStructured()` と同様ですが、リトライや修正を行いません。
 
-3. `requestLLMStreaming()`: LLMに対してストリーミングリクエストを送信し、レスポンスチャンクの flow を返します。ストリーミングの詳細については、[ストリーミングAPI](streaming-api.md) のページを参照してください。
+3. `requestLLMStreaming()`: LLMに対してストリーミングリクエストを行い、レスポンスチャンクの Flow を返します。ストリーミングの詳細については、[Streaming API](streaming-api.md) ページを参照してください。
 
-例：
+例:
 
 === "Kotlin"
 
@@ -416,10 +417,10 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```kotlin
     llm.writeSession {
-        // 構造化リクエストを送信
+        // 構造化リクエストを実行
         val structuredResponse = requestLLMStructured<JokeRating>()
 
-        // ストリーミングリクエストを送信
+        // ストリーミングリクエストを実行
         val responseStream = requestLLMStreaming()
         responseStream.collect { chunk ->
             // 各チャンクが到着するたびに処理
@@ -448,10 +449,10 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```java
     ctx.getLlm().writeSession(session -> {
-        // ツールなしのリクエストを送信
+        // ツールなしのリクエストを実行
         var responseWithoutTools = session.requestLLMWithoutTools();
 
-        // ストリーミングリクエストを送信
+        // ストリーミングリクエストを実行
         var responseStream = session.requestLLMStreaming();
         // Flow.Publisher<StreamFrame> からチャンクを処理
         return null;
@@ -463,7 +464,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
 
 ### プロンプトの更新 {id="updating-the-prompt"}
 
-書き込みセッションでは、`appendPrompt` メソッドを使用してプロンプト（会話履歴）にメッセージを追加できます：
+書き込みセッションでは、`appendPrompt` メソッドを使用してプロンプト（会話履歴）にメッセージを追加できます。
 
 === "Kotlin"
 
@@ -488,16 +489,16 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```kotlin
     llm.writeSession {
         appendPrompt {
-            // システムメッセージの追加
+            // システムメッセージを追加
             system("You are a helpful assistant.")
 
-            // ユーザーメッセージの追加
+            // ユーザーメッセージを追加
             user("Hello, can you help me with a coding question?")
 
-            // アシスタントメッセージの追加
+            // アシスタントメッセージを追加
             assistant("Of course! What's your question?")
 
-            // ツール結果の追加
+            // ツールの結果を追加
             toolResult(myToolResult)
         }
     }
@@ -525,16 +526,16 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```java
     ctx.getLlm().writeSession(session -> {
         session.appendPrompt(promptBuilder -> {
-            // システムメッセージの追加
+            // システムメッセージを追加
             promptBuilder.system("You are a helpful assistant.");
 
-            // ユーザーメッセージの追加
+            // ユーザーメッセージを追加
             promptBuilder.user("Hello, can you help me with a coding question?");
 
-            // アシスタントメッセージの追加
+            // アシスタントメッセージを追加
             promptBuilder.assistant("Of course! What's your question?");
 
-            // ツール実行後のフォローアップコンテキストの追加
+            // ツール実行後のフォローアップコンテキストを追加
             promptBuilder.assistant("Tool execution completed successfully.");
             return null;
         });
@@ -543,7 +544,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```
     <!--- KNIT exampleSessionsJava07.java -->
 
-また、`prompt` プロパティに新しい `Prompt` オブジェクトを代入することで、プロンプトを完全に書き換えることも可能です：
+また、`prompt` プロパティに新しい `Prompt` オブジェクトを割り当てることで、プロンプトを完全に書き換えることもできます。
 
 === "Kotlin"
 
@@ -563,7 +564,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```kotlin
     llm.writeSession {
-        // 古いプロンプトを基に新しいプロンプトを作成
+        // 古いプロンプトに基づいて新しいプロンプトを作成
         prompt = prompt.copy(messages = filteredMessages)
     }
     ```
@@ -591,7 +592,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```java
     ctx.getLlm().writeSession(session -> {
         var oldPrompt = session.getPrompt();
-        // プロンプトの再構築と置換（Javaにおける手動書き換えアプローチ）
+        // プロンプトを再構築して置き換え（Javaでの手動書き換えアプローチ）
         session.setPrompt(
             Prompt.builder(oldPrompt.getId())
                 .user("Retained summary of previous conversation")
@@ -602,9 +603,9 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```
     <!--- KNIT exampleSessionsJava08.java -->
 
-### レスポンス時の履歴の自動更新 {id="automatic-history-update-on-response"}
+### レスポンス時の自動的な履歴更新 {id="automatic-history-update-on-response"}
 
-書き込みセッションでLLMリクエストを送信すると、レスポンスは自動的に会話履歴に追加されます：
+書き込みセッションでLLMリクエストを実行すると、レスポンスは会話履歴に自動的に追加されます。
 
 === "Kotlin"
 
@@ -626,10 +627,10 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
             user("What's the capital of France?")
         }
 
-        // リクエストを送信 - レスポンスは自動的に履歴に追加される
+        // リクエストを実行 - レスポンスは自動的に履歴に追加されます
         val response = requestLLM()
 
-        // この時点でプロンプトには、ユーザーメッセージとモデルのレスポンスの両方が含まれている
+        // これでプロンプトにはユーザーメッセージとモデルのレスポンスの両方が含まれます
     }
     ```
     <!--- KNIT example-sessions-09.kt -->
@@ -660,20 +661,20 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
             return null;
         });
 
-        // リクエストを送信 - レスポンスは自動的に履歴に追加される
+        // リクエストを実行 - レスポンスは自動的に履歴に追加されます
         var response = session.requestLLM();
 
-        // この時点でプロンプトには、ユーザーメッセージとモデル의レスポンスの両方が含まれている
+        // これでプロンプトにはユーザーメッセージとモデルのレスポンスの両方が含まれます
         return null;
     });
     ```
     <!--- KNIT exampleSessionsJava09.java -->
 
-この自動的な履歴更新は書き込みセッションの主要な機能であり、会話が自然に流れるようにします。
+この自動履歴更新は書き込みセッションの主要な機能であり、会話が自然に流れるようにします。
 
 ### 履歴の圧縮 {id="history-compression"}
 
-会話が長くなると、履歴が膨大になり、多くのトークンを消費する可能性があります。プラットフォームは履歴を圧縮するためのメソッドを提供しています：
+長時間にわたる会話では、履歴が肥大化して大量のトークンを消費する可能性があります。プラットフォームは履歴を圧縮するためのメソッドを提供しています。
 
 === "Kotlin"
 
@@ -691,7 +692,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```kotlin
     llm.writeSession {
-        // TLDR（要約）アプローチを使用して履歴を圧縮する
+        // TLDRアプローチを使用して履歴を圧縮
         replaceHistoryWithTLDR(HistoryCompressionStrategy.WholeHistory, preserveMemory = true)
     }
     ```
@@ -714,15 +715,15 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     ```
     <!--- KNIT exampleSessionsJava10.java -->
 
-また、ストラテジーグラフ内で `nodeLLMCompressHistory` ノードを使用して、特定のポイントで履歴を圧縮することもできます。
+また、ストラテジーグラフ内の `nodeLLMCompressHistory` ノードを使用して、特定のポイントで履歴を圧縮することもできます。
 
-履歴の圧縮と圧縮戦略に関する詳細は、[履歴の圧縮](history-compression.md)を参照してください。
+履歴の圧縮および圧縮戦略の詳細については、[履歴の圧縮](history-compression.md) を参照してください。
 
-## セッションでのツールの実行 {id="running-tools-in-sessions"}
+## セッション内でのツールの実行 {id="running-tools-in-sessions"}
 
 ### ツールの呼び出し {id="calling-tools"}
 
-書き込みセッションは、ツールを呼び出すためのいくつかのメソッドを提供します：
+書き込みセッションには、ツールを呼び出すためのいくつかのメソッドが用意されています。
 
 1. `callTool(tool, args)`: 参照によってツールを呼び出します。
 
@@ -730,18 +731,18 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
 
 3. `callTool(toolClass, args)`: クラスによってツールを呼び出します。
 
-4. `callToolRaw(toolName, args)`: 名前によってツールを呼び出し、生の文字列の結果を返します。
+4. `callToolRaw(toolName, args)`: 名前によってツールを呼び出し、生の文字列結果を返します。
 
-例：
+例:
 
 === "Kotlin"
 
     <!--- INCLUDE
+    import ai.koog.agents.core.dsl.builder.strategy
+    import ai.koog.agents.core.dsl.builder.node
+    import ai.koog.agents.ext.tool.AskUser
     import ai.koog.agents.core.agent.session.callTool
     import ai.koog.agents.core.agent.session.callToolRaw
-    import ai.koog.agents.core.dsl.builder.node
-    import ai.koog.agents.core.dsl.builder.strategy
-    import ai.koog.agents.ext.tool.AskUser
 
     val myTool = AskUser
     val myArgs = AskUser.Args("this is a string")
@@ -757,16 +758,16 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```kotlin
     llm.writeSession {
-        // 参照によるツールの呼び出し
+        // 参照によってツールを呼び出し
         val result = callTool(myTool, myArgs)
 
-        // 名前によるツールの呼び出し
+        // 名前によってツールを呼び出し
         val result2 = callTool("myToolName", myArgs)
 
-        // クラスによるツールの呼び出し
+        // クラスによってツールを呼び出し
         val result3 = callTool(MyTool::class, myArgs)
 
-        // ツールを呼び出し、生の結果を取得
+        // ツールを呼び出して生の結果を取得
         val rawResult = callToolRaw("myToolName", myArgs)
     }
     ```
@@ -784,7 +785,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     }
     -->
     ```java
-    // Javaでは、グラフストラテジー内の専用のツール実行ノードを使用します。
+    // Javaではグラフストラテジー内で専用のツール実行ノードを使用します。
     var executeTool = AIAgentNode.executeTools("executeTool");
     var sendToolResult = AIAgentNode.llmSendToolResults("sendToolResult");
     ```
@@ -792,7 +793,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
 
 ### ツールの並列実行 {id="parallel-tool-runs"}
 
-複数のツールを並列に実行するために、書き込みセッションは `Flow` の拡張関数を提供します：
+複数のツールを並列に実行するために、書き込みセッションは `Flow` の拡張関数を提供しています。
 
 === "Kotlin"
 
@@ -816,14 +817,14 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     -->
     ```kotlin
     llm.writeSession {
-        // ツールを並列に実行
+        // ツールを並列実行
         parseDataToArgs(data).toParallelToolCalls(MyTool::class).collect { result ->
             // 各結果を処理
         }
 
-        // ツールを並列に実行し、生の結果を取得
+        // ツールを並列実行して生の結果を取得
         parseDataToArgs(data).toParallelToolCallsRaw(MyTool::class).collect { rawResult ->
-            // 各生の結果を処理
+            // 各生結果を処理
         }
     }
     ```
@@ -841,7 +842,7 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
     }
     -->
     ```java
-    // 並列での複数ツール実行に相当するJavaの実装：executeToolsノードを使用します。
+    // 複数ツール実行に対するJavaの同等機能: executeToolsノードを使用します。
     var executeMultipleTools = AIAgentNode.executeTools("executeMultipleTools");
     ```
     <!--- KNIT exampleSessionsJava12.java -->
@@ -850,33 +851,33 @@ LLMリクエストは、いずれかのリクエストメソッドを明示的�
 
 ## ベストプラクティス {id="best-practices"}
 
-LLMセッションを操作する際は、以下のベストプラクティスに従ってください：
+LLMセッションを扱う際は、以下のベストプラクティスに従ってください。
 
-1. **適切なセッションタイプを使用する**: 会話履歴を変更する必要がある場合は書き込みセッションを使用し、読み取るだけでよい場合は読み取りセッションを使用してください。
+1. **適切なセッションタイプを使用する**: 会話履歴を変更する必要がある場合は書き込みセッションを使用し、読み取るだけでよい場合は読み取りセッションを使用します。
 
-2. **セッションを短く保つ**: セッションは特定のタスクに集中させ、リソースを解放するためにできるだけ早く閉じるようにしてください。
+2. **セッションを短く保つ**: セッションは特定のタスクに集中させ、リソースを解放するためにできるだけ早く閉じるようにします。
 
-3. **例外を処理する**: リソースリークを防ぐため、セッション内で例外を適切に処理してください。
+3. **例外を処理する**: リソースリークを防ぐため、セッション内で例外を適切に処理するようにしてください。
 
-4. **履歴のサイズを管理する**: 長時間の会話では、トークンの使用量を減らすために履歴の圧縮を使用してください。
+4. **履歴サイズを管理する**: 長時間の会話では、履歴圧縮を使用してトークン消費量を削減します。
 
-5. **抽象度の高いAPIを優先する**: 可能な場合は、ノードベースのAPI（例：直接セッションを操作する代わりに `nodeLLMRequest` を使用するなど）を利用してください。
+5. **高レベルな抽象化を優先する**: 可能な場合は、セッションを直接操作する代わりに `nodeLLMRequest` などのノードベースのAPIを使用します。
 
-6. **スレッド安全性に留意する**: 書き込みセッションは他のセッションをブロックすることを念頭に置き、書き込み操作は可能な限り短くしてください。
+6. **スレッドセーフ性を意識する**: 書き込みセッションは他のセッションをブロックすることを念頭に置き、書き込み操作はできる限り短く保ちます。
 
-7. **複雑なデータには構造化リクエストを使用する**: LLMに構造化されたデータを返させる必要がある場合は、自由形式のテキストをパースするのではなく、`requestLLMStructured` を使用してください。
+7. **複雑なデータには構造化リクエストを使用する**: LLMに構造化データを返させたい場合は、自由形式のテキストをパースする代わりに `requestLLMStructured` を使用します。
 
-8. **長いレスポンスにはストリーミングを使用する**: 長いレスポンスの場合は、`requestLLMStreaming` を使用してレスポンスが届くたびに逐次処理するようにしてください。
+8. **長いレスポンスにはストリーミングを使用する**: 長いレスポンスの場合は、`requestLLMStreaming` を使用してレスポンスが到着するたびに順次処理します。
 
 ## トラブルシューティング {id="troubleshooting"}
 
-### セッションが既に閉じられている (Session already closed) {id="session-already-closed"}
+### セッションがすでに閉じられている（Session already closed） {id="session-already-closed"}
 
-`Cannot use session after it was closed` のようなエラーが表示される場合、ラムダブロックが完了した後にセッションを使用しようとしています。すべてのセッション操作がセッションブロック内で行われていることを確認してください。
+`Cannot use session after it was closed` などのエラーが表示される場合、ラムダブロックが完了した後にセッションを使用しようとしています。すべてのセッション操作がセッションブロック内で実行されていることを確認してください。
 
-### 履歴が大きすぎる (History too large) {id="history-too-large"}
+### 履歴が大きすぎる（History too large） {id="history-too-large"}
 
-履歴が大きくなりすぎてトークンを大量に消費する場合は、履歴圧縮テクニックを使用してください：
+履歴が肥大化しすぎて大量のトークンを消費する場合は、履歴圧縮手法を使用してください。
 
 === "Kotlin"
 
@@ -894,7 +895,6 @@ LLMセッションを操作する際は、以下のベストプラクティス�
     -->
     ```kotlin
     llm.writeSession {
-        // 直近10メッセージを残して圧縮する
         replaceHistoryWithTLDR(HistoryCompressionStrategy.FromLastNMessages(10), preserveMemory = true)
     }
     ```
@@ -917,15 +917,15 @@ LLMセッションを操作する際は、以下のベストプラクティス�
     ```
     <!--- KNIT exampleSessionsJava13.java -->
 
-詳細は、[履歴の圧縮](history-compression.md)を参照してください。
+詳細については、[履歴の圧縮](history-compression.md) を参照してください。
 
-### ツールが見つからない (Tool not found) {id="tool-not-found"}
+### ツールが見つからない（Tool not found） {id="tool-not-found"}
 
-ツールが見つからないというエラーが表示される場合は、以下を確認してください：
+ツールが見つからないというエラーが表示される場合は、以下を確認してください。
 
 - ツールがツールレジストリに正しく登録されているか。
 - 正しいツール名またはクラスを使用しているか。
 
 ## APIドキュメント {id="api-documentation"}
 
-詳細については、[AIAgentLLMSession](api:agents-core::ai.koog.agents.core.agent.session.AIAgentLLMSession) および [AIAgentLLMContext](api:agents-core::ai.koog.agents.core.agent.context.AIAgentLLMContext) の全リファレンスを参照してください。
+詳細については、完全な [AIAgentLLMSession](api:agents-core::ai.koog.agents.core.agent.session.AIAgentLLMSession) および [AIAgentLLMContext](api:agents-core::ai.koog.agents.core.agent.context.AIAgentLLMContext) のリファレンスを参照してください。

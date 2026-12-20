@@ -1,14 +1,21 @@
 [//]: # (title: 顶层窗口管理)
 
-<web-summary>了解如何在 Compose Multiplatform 桌面端管理顶层窗口：创建和自定义窗口、隐藏到系统托盘以及使用对话框。</web-summary>
+<web-summary>了解如何在 Compose Multiplatform 桌面端中管理顶层窗口：创建与自定义窗口、隐藏到系统托盘以及使用对话框。</web-summary>
 
-Compose Multiplatform 桌面端提供了多种用于管理窗口的功能。您可以将窗口隐藏到系统托盘、使其可拖动、自适应尺寸、更改位置等。
+Compose Multiplatform 桌面端提供了多种管理窗口的功能。你可以将窗口隐藏到托盘、使其可拖动、自适应其大小、更改位置等。
 
-另请参阅新的实验性 [窗口与对话框 API v2](#window-and-dialog-api-v2)。
+另请参阅全新的实验性 [窗口与对话框 API v2](#window-and-dialog-api-v2)。
 
-## 打开和关闭窗口 {id="open-and-close-windows"}
+> 本指南中的示例均为可运行的桌面应用程序。若要尝试其中一个：
+> 1. 使用 [Kotlin Multiplatform IDE 插件](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform) 或 [在线向导](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false) 创建 Compose Multiplatform 项目。
+> 2. 打开桌面端入口点文件。例如 `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`。
+> 3. 将其内容替换为所提供的示例。
+>
+{style="note" id="desktop-snippets-intro"}
 
-您可以使用 `Window()` 函数来创建一个常规窗口。要将其置于可组合作用域中，请在 `application` 入口点中使用 `Window()`：
+## 打开与关闭窗口 {id="open-and-close-windows"}
+
+你可以使用 `Window()` 函数创建常规窗口。若要将其置于可组合作用域中，请在 `application` 入口点中使用 `Window()`：
 
 ```kotlin
 import androidx.compose.ui.window.Window
@@ -16,13 +23,13 @@ import androidx.compose.ui.window.application
 
 fun main() = application {
     Window(onCloseRequest = ::exitApplication) {
-        // 窗口内容
+        // Content of the window
     }
 }
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="application { Window(onCloseRequest = ::exitApplication)"}
 
-作为可组合函数，`Window()` 允许您以声明方式更改其属性。例如，您可以打开一个带有标题的窗口，并在随后更改该标题：
+作为一个可组合函数，`Window()` 允许你以声明式的方式更改其属性。例如，你可以在打开窗口时使用一个标题，稍后再更改该标题：
 
 ```kotlin
 import androidx.compose.material.Button
@@ -50,7 +57,7 @@ fun main() = application {
 
 ### 添加条件 {id="add-conditions"}
 
-您还可以使用简单的 `if` 条件来打开和关闭窗口。在以下代码示例中，应用窗口在完成任务后会自动关闭：
+你还可以使用简单的 `if` 条件来打开和关闭窗口。在以下代码示例中，应用程序窗口会在任务完成后自动关闭：
 
 ```kotlin
 import androidx.compose.material.Text
@@ -67,7 +74,7 @@ fun main() = application {
     var isPerformingTask by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        // 执行一些繁重任务
+        // Do some heavy lifting
         delay(2000) 
         isPerformingTask = false
     }
@@ -93,10 +100,10 @@ fun main() = application {
 
 <img src="compose-window-condition.animated.gif" alt="Windows with conditions" preview-src="compose-window-condition.png" width="600"/>
 
-### 在关闭时请求确认 {id="ask-for-confirmation-on-close"}
+### 关闭时请求确认 {id="ask-for-confirmation-on-close"}
 
-如果您想在应用退出时使用自定义逻辑（例如显示对话框），可以使用 `onCloseRequest` 回调重写关闭操作。
-在以下代码示例中，我们不再使用命令式方法（`window.close()`），而是使用声明式方法，并响应状态更改（`isOpen = false`）来关闭窗口。
+如果你想在应用程序退出时使用自定义逻辑（例如显示对话框），可以通过 `onCloseRequest` 回调来重写关闭操作。
+在以下代码示例中，我们没有使用命令式方法（`window.close()`），而是使用声明式方法，并响应状态变化（`isOpen = false`）来关闭窗口。
 
 ```kotlin
 import androidx.compose.material.Button
@@ -138,25 +145,25 @@ fun main() = application {
 
 <img src="compose-window-ask-to-close.animated.gif" alt="Close with confirmation" preview-src="compose-window-ask-to-close.png" width="600"/>
 
-## 创建单窗口应用 {id="create-a-single-window-application"}
+## 创建单窗口应用程序 {id="create-a-single-window-application"}
 
-对于只有一个顶层窗口的简单应用程序，您不需要包含 `Window()` 可组合项的完整 `application` 入口点 —— `singleWindowApplication()` 函数将两者包装在单次调用中：
+对于只有一个顶层窗口的简单应用程序，你不需要包含 `Window()` 可组合项的完整 `application` 入口点——`singleWindowApplication()` 函数将两者封装为单个调用：
 
 ```kotlin
 import androidx.compose.ui.window.singleWindowApplication
 
 fun main() = singleWindowApplication {
-    // 窗口内容
+    // Content of the window
 }
 ```
 
-如果需要多个顶层窗口、自定义关闭逻辑或在运行时更改窗口属性，请在 `application` 入口点中使用 [`Window()` 可组合项](#open-and-close-windows)。
+如果有多个顶层窗口、自定义关闭逻辑，或需要在运行时更改窗口属性，请在 `application` 入口点中使用 [`Window()` 可组合项](#open-and-close-windows)。
 
 ## 管理窗口状态 {id="manage-window-state"}
 
-`WindowState` 类持有窗口放置、当前位置和尺寸。
-placement 属性允许您指定窗口在屏幕上的放置方式：浮动、最大化/最小化或全屏。
-状态的任何更改都会触发自动重组。要更改窗口状态，请使用回调或在可组合项中对其进行观察：
+`WindowState` 类保存了窗口的放置方式、当前位置和大小。
+placement 属性允许你指定窗口在屏幕上的放置方式：浮动（floating）、最大化/最小化（maximized/minimized）或全屏（fullscreen）。
+状态的任何变化都会触发自动重组。若要更改窗口状态，可以使用回调或在可组合项中对其进行观察：
 
 ```kotlin
 import androidx.compose.foundation.clickable
@@ -235,10 +242,10 @@ fun main() = application {
 
 <img src="compose-window-minimize.animated.gif" alt="Changing the state" preview-src="compose-window-minimize.png" width="600"/>
 
-### 自适应窗口内容尺寸 {id="adapt-window-size-to-its-content"}
+### 使窗口大小自适应其内容 {id="adapt-window-size-to-its-content"}
 
-要在不提前提供维度的情况下根据内容确定窗口大小，请将窗口的一个或两个维度设置为 `Dp.Unspecified`。
-Compose Multiplatform 会自动调整初始窗口大小以适应您的内容：
+若要根据内容确定窗口大小而无需预先提供尺寸，请将窗口的一个或两个尺寸维度设置为 `Dp.Unspecified`。
+Compose Multiplatform 会自动调整初始窗口大小以适配你的内容：
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -276,9 +283,9 @@ fun main() = application {
 
 <img src="compose-window-adaptive-size.png" alt="Adaptive window size" width="451"/>
 
-### 监听状态更改 {id="listen-to-state-changes"}
+### 监听状态变化 {id="listen-to-state-changes"}
 
-如果您需要对状态更改做出反应并将值发送到应用程序的非组合部分（例如写入数据库），可以使用 `snapshotFlow()` 函数。
+若要对状态变化作出响应，并将值发送到应用程序的非可组合部分（例如写入数据库），可以使用 `snapshotFlow()` 函数。
 该函数会捕获可组合项状态的当前值。
 
 ```kotlin
@@ -322,7 +329,7 @@ private fun onWindowRelocate(position: WindowPosition) {
 
 ## 管理多个窗口 {id="manage-multiple-windows"}
 
-要管理多个窗口，您可以为应用程序状态创建一个单独的类，并响应 `mutableStateListOf` 的更改来打开或关闭窗口：
+若要管理多个窗口，可以为应用程序状态创建一个单独的类，并响应 `mutableStateListOf` 的变化来打开或关闭窗口：
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -393,25 +400,24 @@ private class MyWindowState(
 
 <img src="compose-multiple-windows.animated.gif" alt="Multiple windows" preview-src="compose-multiple-windows.png" width="600"/>
 
-有关更复杂的示例，请参阅 [Code Viewer](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/codeviewer) 示例。
+如需更复杂的示例，请参阅 [Code Viewer](https://github.com/JetBrains/compose-multiplatform/tree/master/examples/codeviewer) 示例。
 
 ## 显示对话框 {id="show-dialogs"}
 
-您可以使用 `DialogWindow()` 可组合项来显示一个带有自己标题栏的独立操作系统级窗口。
-这对于确认、文件选择器或用户在继续操作前必须完成的任何交互都非常有用。
+你可以使用 `DialogWindow()` 可组合项显示带有专属标题栏的独立操作系统级窗口。
+这对于确认对话框、文件选择器或用户在继续之前必须完成的任何交互非常有用。
 
-您可以使用实验性的 `modalityType` 参数来控制对话框是否阻止与其他窗口的交互。
-将其设置为 `DialogModalityType` 值之一：
+你可以使用实验性的 `modalityType` 形参来控制对话框是否阻止与其他窗口的交互。将其设置为 `DialogModalityType` 的下列值之一：
 
-* `Modeless` 不会阻止任何其他窗口。
-* `DocumentModal` 会阻止父级顶层窗口及与其关联的任何其他窗口，对话框自身的子孙窗口除外。
-* `ApplicationModal` 会阻止同一应用程序中的所有其他窗口。
+* `Modeless`：不阻止任何其他窗口。
+* `DocumentModal`：阻止父级顶层窗口及依附于它的任何其他窗口，对话框自身的后代窗口除外。
+* `ApplicationModal`：阻止同一应用程序中的所有其他窗口。
 
-> 对于保留在当前窗口内部的叠加层 UI（下拉菜单、工具提示和自定义叠加层），请使用多平台 [Popup()](compose-popups.md) 可组合项。
+> 对于保留在当前窗口内部的覆盖层 UI（下拉菜单、工具提示和自定义覆盖层），请使用跨平台的 [Popup()](compose-popups.md) 可组合项。
 >
 {style="tip"}
 
-以下代码示例结合了一个常规窗口和一个 `ApplicationModal` 对话框：
+以下代码示例将常规窗口与 `ApplicationModal` 对话框结合使用：
 
 ```kotlin
 import androidx.compose.foundation.layout.Box
@@ -432,7 +438,7 @@ import androidx.compose.ui.window.rememberDialogState
 import androidx.compose.ui.window.DialogModalityType
 import androidx.compose.ui.ExperimentalComposeUiApi
 
-// 启用实验性 modalityType
+// Enables experimental modalityType
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() = application {
     Window(
@@ -464,10 +470,9 @@ fun main() = application {
 
 ## 将窗口隐藏到系统托盘 {id="hide-windows-to-the-system-tray"}
 
-默认情况下，关闭窗口会退出应用程序。要改为将窗口隐藏到系统托盘或菜单栏，您可以拦截 `onCloseRequest` 以更改窗口的可视性状态。
+默认情况下，关闭窗口会退出应用程序。若要改为将窗口隐藏到系统托盘或菜单栏，你可以拦截 `onCloseRequest` 来更改窗口的可见性状态。
 
-在以下示例中，关闭窗口会将 `isVisible` 设置为 `false`，从而隐藏窗口并显示系统托盘图标。
-点击托盘图标即可恢复窗口。
+在以下示例中，关闭窗口会将 `isVisible` 设置为 `false`，从而隐藏窗口并显示系统托盘图标。点击托盘图标可恢复窗口。
 
 ```kotlin
 import androidx.compose.material.Text
@@ -489,7 +494,7 @@ fun main() = application {
     var isVisible by remember { mutableStateOf(true) }
 
     Window(
-        // 隐藏窗口而不是关闭应用
+        // Hides the window instead of closing the app
         onCloseRequest = { isVisible = false },
         visible = isVisible,
         title = "Counter",
@@ -530,7 +535,7 @@ object TrayIcon : Painter() {
 
 ## 使窗口区域可拖动 {id="make-window-areas-draggable"}
 
-要为无装饰窗口添加自定义可拖动标题栏或使整个窗口可拖动，可以使用 `WindowDraggableArea()` 可组合项：
+若要为无边框窗口添加自定义的可拖动标题栏，或使整个窗口可拖动，可以使用 `WindowDraggableArea()` 可组合项：
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -554,7 +559,7 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="WindowDraggableArea { Box(Modifier.fillMaxWidth().height(48.dp).background(Color.DarkGray))}"}
 
-`WindowDraggableArea()` 仅能在 `singleWindowApplication()`、`Window()` 和 `DialogWindow()` 可组合项内部使用。要在另一个可组合函数中调用它，请使用 `WindowScope` 作为接收者作用域：
+`WindowDraggableArea()` 仅可在 `singleWindowApplication()`、`Window()` 和 `DialogWindow()` 可组合项内部使用。要在另一个可组合函数中调用它，请使用 `WindowScope` 作为接收者作用域：
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -587,10 +592,10 @@ private fun WindowScope.AppWindowTitleBar() = WindowDraggableArea {
 
 ## 创建透明窗口 {id="create-transparent-windows"}
 
-要创建透明窗口，请向 `Window()` 函数传递两个参数：`transparent=true` 和 `undecorated=true`。
-窗口必须是无装饰的，因为无法对透明窗口进行装饰。
+若要创建透明窗口，请向 `Window()` 函数传递两个形参：`transparent=true` 和 `undecorated=true`。
+窗口必须是无边框的（undecorated），因为透明窗口无法添加装饰边框。
 
-以下代码示例演示了如何结合使用可组合项来创建一个带有圆角的透明窗口：
+以下代码示例展示了如何组合多个可组合项以创建具有圆角的透明窗口：
 
 ```kotlin
 import androidx.compose.foundation.layout.fillMaxSize
@@ -615,13 +620,13 @@ fun main() = application {
             onCloseRequest = { isOpen = false },
             title = "Transparent Window Example",
             transparent = true, 
-            // 透明窗口必须是无装饰的
+            // Transparent window must be undecorated
             undecorated = true, 
         ) {
             Surface(
                 modifier = Modifier.fillMaxSize().padding(5.dp).shadow(3.dp, RoundedCornerShape(20.dp)), 
                 color = Color.Transparent,
-                // 带有圆角的窗口
+                // Window with rounded corners
                 shape = RoundedCornerShape(20.dp) 
             ) {
                 Text("Hello World!", color = Color.White)
@@ -634,7 +639,7 @@ fun main() = application {
 
 ## 使用 Swing 组件 {id="use-swing-components"}
 
-Compose Multiplatform 桌面端在底层使用 Swing，因此您可以直接使用 Swing 创建窗口：
+Compose Multiplatform 桌面端底层使用 Swing，因此你也可以直接使用 Swing 创建窗口：
 
 ```kotlin
 import androidx.compose.ui.awt.ComposeWindow
@@ -647,7 +652,7 @@ fun main() = SwingUtilities.invokeLater {
         size = Dimension(300, 300)
         defaultCloseOperation = JFrame.DISPOSE_ON_CLOSE
         setContent {
-            // 窗口内容
+            // Content of the window
         }
         isVisible = true
     }
@@ -655,7 +660,7 @@ fun main() = SwingUtilities.invokeLater {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="SwingUtilities.invokeLater { ComposeWindow().apply {"}
 
-您还可以使用 `Window()` 可组合项的作用域。在以下代码示例中，`window` 是在 `Window()` 内部创建的 `ComposeWindow`：
+你也可以使用 `Window()` 可组合项的作用域。在以下代码示例中，`window` 是在 `Window()` 内部创建的 `ComposeWindow`：
 
 ```kotlin
 import androidx.compose.runtime.LaunchedEffect
@@ -682,7 +687,7 @@ fun main() = singleWindowApplication {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="LaunchedEffect(Unit) { window.dropTarget = DropTarget().apply"}
 
-如果您需要使用由 Swing 实现的对话框，可以将其包装到可组合函数中：
+如果需要使用在 Swing 中实现的对话框，可以将其包装到可组合函数中：
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -731,19 +736,17 @@ private fun FileDialog(
 ## 窗口与对话框 API v2 {id="window-and-dialog-api-v2"}
 <primary-label ref="Experimental"/>
 
-从 Compose Multiplatform 1.12.0 开始，重新设计的 `WindowState` 和 `DialogState` 类可在 `androidx.compose.ui.window.v2` 子包中使用。
+从 Compose Multiplatform 1.12.0 开始，重新设计的 `WindowState` 和 `DialogState` 类已在 `androidx.compose.ui.window.v2` 子包中提供。
 
-v2 窗口和对话框 API 将请求状态与观察窗口管理器实际应用的状态分离开来。
-它还解锁了以前无法实现的场景，例如根据内容的首选尺寸设置窗口大小，同时在窗口变大时仍允许内容扩展（通过 `fillMaxSize()` 等修饰符）。
-有关详细信息，请参阅[指定尺寸](#specify-size)。
+v2 版本的窗口与对话框 API 将请求状态与观察窗口管理器实际应用的状态分离开来。它还支持了以往无法实现的场景，例如将窗口大小调整为其内容的首选大小（preferred size），同时在窗口变大时仍然允许内容展开（通过 `fillMaxSize()` 等修饰符）。有关详情，请参阅[指定大小](#specify-size)。
 
-v2 API 与本页其余部分描述的现有 API 并存，因此您可以按照自己的节奏迁移各个窗口。
+v2 API 与本文其余部分介绍的现有 API 并存，因此你可以按照自己的节奏迁移各个窗口。
 
-### 指定并观察状态 {id="specify-and-observe-state"}
+### 指定与观察状态 {id="specify-and-observe-state"}
 
-v2 API 显式地将指定所需状态与观察实际状态分离开来。
+v2 API 明确将指定期望状态与观察实际状态区分开来。
 
-要指定窗口的初始状态，请将 provider 传递给 `rememberWindowState()`：
+若要指定窗口的初始状态，请向 `rememberWindowState()` 传递 Provider：
 
 ```kotlin
 import androidx.compose.material.Text
@@ -777,8 +780,7 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="val windowState = rememberWindowState(initialBoundsProvider = WindowBoundsProvider("}
 
-要在创建窗口后请求状态更改，请调用 `WindowState` 上的相应方法。
-您可以直接指定确切的尺寸和位置：
+若要在创建窗口后请求状态更改，请调用 `WindowState` 上的对应方法。你可以直接指定确切的大小和位置：
 
 ```kotlin
 windowState.requestScreen { defaultScreen }
@@ -786,7 +788,7 @@ windowState.requestSize(DpSize(1024.dp, 768.dp))
 windowState.requestPosition(DpOffset(100.dp, 100.dp))
 ```
 
-对于相对定位或动态计算维度，请使用 provider：
+对于相对定位或动态计算尺寸，请使用 Provider：
 
 ```kotlin
 windowState.requestBounds(
@@ -797,8 +799,7 @@ windowState.requestBounds(
 )
 ```
 
-应用请求是异步的。窗口系统可能会调整请求的状态，且实际状态稍后可能会更改，例如在您移动窗口或调整窗口大小时。
-通过 `WindowState.screenId` 和 `WindowState.bounds` 观察窗口的实际状态：
+应用请求是异步的。窗口系统可能会调整所请求的状态，并且实际状态稍后可能会发生变化，例如在你移动窗口或调整窗口大小时。可以通过 `WindowState.screenId` 和 `WindowState.bounds` 观察窗口的实际状态：
 
 ```kotlin
 if (windowState.isInitialized) {
@@ -807,14 +808,13 @@ if (windowState.isInitialized) {
 }
 ```
 
-同样的异步模型也可通过 `DialogState` 和 `rememberDialogState()` 用于对话框。
+对话框也通过 `DialogState` 和 `rememberDialogState()` 支持相同的异步模型。
 
 ### 选择屏幕 {id="choose-a-screen"}
 
-您可以通过向 `rememberWindowState()` 传递 `initialScreenProvider` 或稍后调用 `WindowState.requestScreen()` 来请求窗口应出现的屏幕。
-窗口实际放置的屏幕可以通过 `WindowState.screenId` 观察。
+你可以通过向 `rememberWindowState()` 传递 `initialScreenProvider` 或稍后调用 `WindowState.requestScreen()` 来请求窗口应显示的屏幕。窗口实际所在的屏幕可通过 `WindowState.screenId` 进行观察。
 
-例如，您可以请求将窗口放置在可用宽度至少为 `1024.dp` 的屏幕上，否则回退到默认屏幕：
+例如，你可以请求将窗口放置在可用宽度至少为 `1024.dp` 的屏幕上，并在不满足时回退到默认屏幕：
 
 ```kotlin
 windowState.requestScreen {
@@ -825,29 +825,28 @@ windowState.requestScreen {
 
 ### 指定位置 {id="specify-position"}
 
-要更改窗口位置，请向 `rememberWindowState()` 传递 `initialBoundsProvider` 或稍后调用 `WindowState.requestBounds()`。
-窗口的实际边界可以通过 `WindowState.bounds` 观察。
+若要更改窗口位置，可以向 `rememberWindowState()` 传递 `initialBoundsProvider`，或者稍后调用 `WindowState.requestBounds()`。窗口的实际边界可通过 `WindowState.bounds` 观察。
 
-v2 API 使用 `WindowPositionProvider` 获取有关屏幕和父窗口几何形状的信息。
+v2 API 使用 `WindowPositionProvider` 获取有关屏幕和父窗口几何结构的信息。
 
-对于标准放置，您可以使用内置属性：
+对于标准放置方式，你可以使用内置属性：
 
-* `Default` 应用操作系统的标准层叠行为。
-* `Current` 保持窗口的当前位置。
-* `CenteredOnScreen` 使窗口在屏幕内居中。
-* `CenteredInParentWindow` 使窗口在父窗口内居中。
+* `Default`：应用操作系统的标准级联行为。
+* `Current`：保持窗口的当前位置。
+* `CenteredOnScreen`：将窗口居中显示在屏幕中央。
+* `CenteredInParentWindow`：将窗口居中显示在其父窗口中央。
 
-为了获得更多控制，请使用位置 provider 函数：
+如需更多控制，可以使用位置 Provider 函数：
 
-* `Absolute()` 将窗口起始角放置在指定的 `x` 和 `y` 坐标处。
-* `AlignedToScreen()` 相对于屏幕对齐窗口，并包含可选的偏移量参数。
+* `Absolute()`：将窗口起始角放置在指定的 `x` 和 `y` 坐标处。
+* `AlignedToScreen()`：相对于屏幕对齐窗口，并包含一个可选的 offset 形参。
     ```kotlin
     WindowPositionProvider.AlignedToScreen(
         alignment = Alignment.Center,
         offset = DpOffset(x = 16.dp, y = 16.dp)
     )
     ```
-* `AlignedToParentWindow()` 将窗口锚定到父窗口，通常对对话框很有用。
+* `AlignedToParentWindow()`：将窗口锚定到父窗口，通常用于对话框。
     ```kotlin
     WindowPositionProvider.AlignedToParentWindow(
         // 锚定到父窗口的起始角
@@ -857,15 +856,15 @@ v2 API 使用 `WindowPositionProvider` 获取有关屏幕和父窗口几何形�
     )
     ```
 
-### 指定尺寸 {id="specify-size"}
+### 指定大小 {id="specify-size"}
 
-尺寸也是窗口边界的一部分，因此它通过相同的 `initialBoundsProvider`/`WindowState.requestBounds()` 机制进行配置。
+调整大小也是窗口边界的一部分，因此它通过相同的 `initialBoundsProvider`/`WindowState.requestBounds()` 机制进行配置。
 
-v2 API 使用 `WindowSizeProvider` 获取有关屏幕和父窗口大小的信息，以及查询窗口内容以获取其固有尺寸。
+v2 API 使用 `WindowSizeProvider` 获取有关屏幕和父窗口大小的信息，并查询窗口内容的固有尺寸。
 
-常见的内置选项包括用于特定窗口大小的 `Fixed()` 和用于标准 800×600 dp 大小的 `Default`。
+常用的内置选项包括用于指定具体窗口大小的 `Fixed()` 以及用于标准 800×600 dp 大小的 `Default`。
 
-对于自定义大小，`WindowSizeProvider()` lambda 可以访问屏幕指标，对于对话框，还可以访问父窗口指标：
+对于自定义大小，`WindowSizeProvider()` lambda 可以访问屏幕度量信息，对于对话框还可以访问父窗口度量信息：
 
 ```kotlin
 WindowSizeProvider {
@@ -874,10 +873,7 @@ WindowSizeProvider {
 }
 ```
 
-v2 API 实现了一个常见的需求场景：
-根据内容的首选尺寸设置窗口大小，同时在用户将窗口调大时仍允许内容填充窗口。
-`WindowSizeProvider.Unconstrained` 会计算内容的尺寸，加上窗口边距 (insets)，并将结果限制在可用屏幕尺寸内。
-由于尺寸设置与布局是解耦的，如果用户调整窗口大小，使用 `fillMaxSize()` 的内容仍会扩展以填充窗口。
+v2 API 支持了一种常见的需求场景：将窗口大小调整为其内容的首选大小，同时在用户放大窗口时仍允许内容填满窗口。`WindowSizeProvider.Unconstrained` 会计算内容的大小，加上窗口边距，并将结果限制在可用屏幕大小范围内。由于尺寸计算与布局解耦，当用户调整窗口大小时，使用 `fillMaxSize()` 的内容仍会扩展并填满窗口。
 
 ```kotlin
 WindowBoundsProvider(
@@ -886,8 +882,7 @@ WindowBoundsProvider(
 )
 ```
 
-v2 版本的 `Window()` 和 `DialogWindow()` 可组合项接受 `minSize` 和 `maxSize` 参数。
-在底层窗口管理器支持的情况下，用户将无法调整窗口大小超出 these 边界：
+v2 版本的 `Window()` 和 `DialogWindow()` 可组合项接受 `minSize` 和 `maxSize` 形参。在底层窗口管理器支持的情况下，用户将无法将窗口调整到超出这些边界的尺寸：
 
 ```kotlin
 DialogWindow(
@@ -902,4 +897,4 @@ DialogWindow(
 
 ## 下一步 {id="what-s-next"}
 
-探索关于[其他桌面组件](compose-desktop-components.md)的教程。
+浏览有关[其他桌面端组件](compose-desktop-components.md)的教程。

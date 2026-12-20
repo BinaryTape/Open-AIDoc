@@ -1,4 +1,4 @@
-[//]: # (title: Ktor Client 測試)
+[//]: # (title: Ktor Client 中的測試)
 
 <show-structure for="chapter" depth="3"/>
 
@@ -9,23 +9,25 @@
 <b>必要相依性</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="client-testing-mock"/>
+
 <p>
     <b>程式碼範例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <web-summary>
-Ktor 提供了一個 MockEngine，可在不連線至端點的情況下模擬 HTTP 呼叫。
+Ktor 提供了 MockEngine，可在不連接端點的情況下模擬 HTTP 呼叫。
 </web-summary>
 
 <link-summary>
 了解如何透過 MockEngine 模擬 HTTP 呼叫來測試您的用戶端。
 </link-summary>
 
-Ktor 提供了 [MockEngine](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/index.html)，可在不連線至端點的情況下模擬 HTTP 呼叫。
+Ktor 提供了 [MockEngine](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/index.html)，可在不連接端點的情況下模擬 HTTP 呼叫。
 
 ## 新增相依性 {id="add_dependencies"}
 在使用 `MockEngine` 之前，您需要在建置指令碼中包含 `%artifact_name%` 構件。
@@ -42,15 +44,15 @@ Ktor 提供了 [MockEngine](https://api.ktor.io/ktor-client-mock/io.ktor.client.
     </TabItem>
 </Tabs>
 
-## 用法 {id="usage"}
+## 使用方式 {id="usage"}
 
-### 共用用戶端配置 {id="share-config"}
+### 共用用戶端設定 {id="share-config"}
 
-讓我們來看看如何使用 `MockEngine` 測試用戶端。假設該用戶端具有以下配置：
-* 使用 `CIO` [引擎](client-engines.md)來發送請求。
+讓我們看看如何使用 `MockEngine` 來測試用戶端。假設用戶端具有以下設定：
+* 使用 `CIO` [引擎](client-engines.md)發出請求。
 * 安裝了 [Json](client-serialization.md) 外掛程式以反序列化傳入的 JSON 資料。
 
-若要測試此用戶端，需要將其配置與使用 `MockEngine` 的測試用戶端共用。若要共用配置，您可以建立一個用戶端包裝類別，將引擎作為建構函式參數傳入，並包含該用戶端配置。
+若要測試此用戶端，需要將其設定與使用 `MockEngine` 的測試用戶端共用。若要共用設定，您可以建立一個用戶端包裝類別，該類別接受引擎作為建構函式參數，並包含用戶端設定。
 
 ```kotlin
 @Serializable
@@ -70,7 +72,7 @@ class ApiClient(engine: HttpClientEngine) {
 }
 ```
 
-接著，您可以依照以下方式使用 `ApiClient` 搭配 `CIO` 引擎建立 HTTP 用戶端並發送請求。
+接著，您可以按以下方式使用 `ApiClient` 建立帶有 `CIO` 引擎的 HTTP 用戶端並發出請求。
 
 ```kotlin
 fun main() {
@@ -83,7 +85,7 @@ fun main() {
 
 ### 測試用戶端 {id="test-client"}
 
-若要測試用戶端，您需要建立一個 `MockEngine` 執行個體，並搭配一個能夠檢查請求參數並傳回所需內容（在我們的範例中為 JSON 物件）的處理常式。
+若要測試用戶端，您需要建立一個帶有處理常式的 `MockEngine` 執行個體，該處理常式可以檢查請求參數並以所需的內容回應（在我們的案例中為 JSON 物件）。
 
 ```kotlin
 val mockEngine = MockEngine { request ->
@@ -95,7 +97,7 @@ val mockEngine = MockEngine { request ->
 }
 ```
 
-然後，您可以傳入建立好的 `MockEngine` 來初始化 `ApiClient` 並進行所需的斷言。
+然後，您可以傳遞所建立的 `MockEngine` 來初始化 `ApiClient` 並進行所需的斷言。
 
 ```kotlin
 class ApiClientTest {
@@ -118,8 +120,7 @@ class ApiClientTest {
 
 ### 模擬多個端點 {id="multiple-endpoints"}
 
-當用戶端呼叫多個 URL 時，請使用單一可重複使用的處理常式並根據請求進行分支判斷
-（例如 `request.url.encodedPath` 或主機名稱）。這能使模擬獨立於呼叫順序：
+當用戶端呼叫多個 URL 時，請使用單一可重複使用的處理常式並根據請求進行分支（例如 `request.url.encodedPath` 或主機）。這可讓模擬獨立於呼叫順序：
 
 ```kotlin
 val mockEngine = MockEngine { request ->
@@ -131,14 +132,12 @@ val mockEngine = MockEngine { request ->
 }
 ```
 
-在 `else` 分支中，針對非預期的 URL 拋出失敗，以免測試在缺少模擬時仍然靜默通過。
-當不同主機使用相同的路徑時，您也可以根據 `request.url.host` 進行比對。
+在 `else` 分支中，針對未預期的 URL 回報失敗，如此測試就不會無提示地接受遺漏的模擬。
+當不同主機使用相同的路徑時，您也可以比對 `request.url.host`。
 
 ### 模擬呼叫鏈 {id="call-chain"}
 
-若要依固定順序為連續呼叫傳回不同的回應，請使用
-[`addHandler()`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine-config/add-handler.html) 函式註冊多個處理常式，
-並將 `reuseHandlers` 屬性設定為 `false`，以便每個處理常式僅使用一次：
+若要依固定順序為連續呼叫傳回不同的回應，請使用 [`addHandler()`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine-config/add-handler.html) 函式註冊多個處理常式，並將 `reuseHandlers` 屬性設為 `false` 以僅使用每個處理常式一次：
 
 ```kotlin
 val mockEngine = MockEngine.config {
@@ -150,10 +149,9 @@ val mockEngine = MockEngine.config {
 
 預設情況下，`reuseHandlers` 屬性設定為 `true`，處理常式會循環重複使用。
 
-當 `reuseHandlers` 屬性設定為 `false` 時，處理常式僅會使用一次。如果所有處理常式都已被使用，下一個請求將會因擲出錯誤而被拒絕。
+當 `reuseHandlers` 屬性設定為 `false` 時，處理常式僅使用一次。如果所有處理常式都已被使用，下一個請求將會因擲回錯誤而被拒絕。
 
-對於先建立用戶端、稍後再將回應加入佇列的測試，請使用
-[`MockEngine.Queue`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/-queue/index.html)：
+對於先建置用戶端再將回應排入佇列的測試，請使用 [`MockEngine.Queue`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/-queue/index.html)：
 
 ```kotlin
             val engine = MockEngine.Queue()

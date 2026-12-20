@@ -1,8 +1,0 @@
-{
-  "docs/dokka-maven.md": {
-    "langs": [
-      "ja"
-    ],
-    "reason": "manual: the Korean particle 의 in place of の (P3-63)"
-  }
-}

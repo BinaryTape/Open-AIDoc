@@ -1,4 +1,4 @@
-[//]: # (title: JSON Web Tokens)
+[//]: # (title: JSON Web Token)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="server-plugin"/>
@@ -7,36 +7,38 @@
 
 <tldr>
 <p>
-<b>必需依赖项</b>：<code>io.ktor:ktor-server-auth</code>、<code>io.ktor:ktor-server-auth-jwt</code>
+<b>所需依赖项</b>：<code>io.ktor:ktor-server-auth</code>、<code>io.ktor:ktor-server-auth-jwt</code>
 </p>
 <p>
-<b>代码示例</b>： 
-<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256">auth-jwt-hs256</a>、 
+<b>代码示例</b>：
+<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256">auth-jwt-hs256</a>、
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-rs256">auth-jwt-rs256</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在没有额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">原生服务器</Links>支持</b>：✖️
 </p>
+
 </tldr>
 
 <link-summary>
-%plugin_name% 插件允许您使用 JSON Web Token 对客户端进行身份验证。
+%plugin_name% 插件允许你使用 JSON Web Token 对客户端进行身份验证。
 </link-summary>
 
-[JSON Web Token (JWT)](https://jwt.io/) 是一项开放标准，定义了一种以 JSON 对象形式在各方之间安全传输信息的方式。由于此类信息使用共享密钥（通过 `HS256` 算法）或公钥/私钥对（例如 `RS256`）进行了签名，因此可以被验证和信任。
+[JSON Web Token (JWT)](https://jwt.io/) 是一项开放标准，定义了一种在各方之间以 JSON 对象形式安全传输信息的方式。由于此类信息使用共享密钥（通过 `HS256` 算法）或公钥/私钥对（例如 `RS256`）进行了签名，因此是可验证且可信的。
 
-Ktor 可以处理在 `Authorization` 标头中使用 `Bearer` 模式传递的 JWT，并允许您：
+Ktor 处理通过 `Authorization` 标头以 `Bearer` 模式传递的 JWT，并允许你：
 * 验证 JSON Web Token 的签名；
 * 对 JWT 载荷执行额外的验证。
 
-> 您可以在 [Ktor Server 中的身份验证与授权](server-auth.md)章节中获取关于 Ktor 身份验证与授权的常规信息。
+> 你可以在 [Ktor Server 中的身份验证与授权](server-auth.md)章节中获取有关 Ktor 身份验证与授权的常规信息。
 
-> 如果令牌来自 OpenID Connect 提供商，`Oidc` 插件会从签发者 URL 解析 JWKS 端点，并在密钥轮换时对其进行刷新，因此您无需手动配置 `JwkProvider`。它还会拒绝作为访问令牌提供的 ID 令牌。请参阅 [OpenID Connect 资源服务器](server-oidc-resource-server.md)。
+> 如果令牌来自 OpenID Connect 提供程序，`Oidc` 插件将从颁发者 URL 解析 JWKS 端点，并在密钥轮换时进行刷新，因此你无需手动配置 `JwkProvider`。它还会拒绝作为访问令牌提供的 ID 令牌。请参阅[OpenID Connect 资源服务器](server-oidc-resource-server.md)。
 >
 {style="tip"}
 
 ## 添加依赖项 {id="add_dependencies"}
-要启用 `JWT` 身份验证，您需要在构建脚本中包含 `ktor-server-auth` 和 `ktor-server-auth-jwt` 构件：
+要启用 `JWT` 身份验证，你需要在构建脚本中包含 `ktor-server-auth` 和 `ktor-server-auth-jwt` 构件：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -51,8 +53,8 @@ Ktor 可以处理在 `Authorization` 标头中使用 `Bearer` 模式传递的 JW
 </Tabs>
 
 ## JWT 授权流程 {id="flow"}
-Ktor 中的 JWT 授权流程大致如下：
-1. 客户端携带凭据向服务器应用程序中的特定身份验证[路由](server-routing.md)发起 `POST` 请求。下面的示例展示了一个通过 JSON 传递凭据的 [HTTP 客户端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) `POST` 请求：
+Ktor 中的 JWT 授权流程可能如下所示：
+1. 客户端携带凭据向服务器应用程序中的特定身份验证[路由](server-routing.md)发送 `POST` 请求。以下示例展示了一个通过 JSON 传递凭据的 [HTTP 客户端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) `POST` 请求：
    ```HTTP
    POST http://localhost:8080/login
    Content-Type: application/json
@@ -62,20 +64,20 @@ Ktor 中的 JWT 授权流程大致如下：
      "password": "foobar"
    }
    ```
-2. 如果凭据有效，服务器将生成一个 JSON Web Token 并使用指定的算法对其进行签名。例如，这可以是使用特定共享密钥的 `HS256`，也可以是使用公钥/私钥对的 `RS256`。
+2. 如果凭据有效，服务器将生成一个 JSON Web Token 并使用指定的算法对其进行签名。例如，这可以是带有指定共享密钥的 `HS256`，也可以是带有公钥/私钥对的 `RS256`。
 3. 服务器将生成的 JWT 发送给客户端。
-4. 客户端现在可以使用 `Bearer` 模式在 `Authorization` 标头中携带 JSON Web Token 向受保护的资源发起请求。
+4. 客户端现在可以使用通过 `Authorization` 标头以 `Bearer` 模式传递的 JSON Web Token，向受保护资源发出请求。
    ```HTTP
    GET http://localhost:8080/hello
    Authorization: Bearer {{auth_token}}
    ```
-5. 服务器接收请求并执行以下验证：
-   * 验证令牌的签名。请注意，[验证方式](#configure-verifier)取决于对令牌签名时所使用的算法。
+5. 服务器接收到请求并执行以下验证：
+   * 验证令牌的签名。请注意，[验证方式](#configure-verifier)取决于对令牌进行签名时使用的算法。
    * 对 JWT 载荷执行[额外验证](#validate-payload)。
-6. 验证完成后，服务器返回受保护资源的内容。
+6. 验证完成后，服务器将返回受保护资源的内容。
 
 ## 安装 JWT {id="install"}
-要安装 `jwt` 身份验证提供程序，请在 `install` 代码块中调用 [jwt](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/jwt.html) 函数：
+要安装 `jwt` 身份验证提供程序，请在 `install` 块内调用 [jwt](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/jwt.html) 函数：
 
 ```kotlin
 import io.ktor.server.application.*
@@ -88,18 +90,18 @@ install(Authentication) {
     }
 }
 ```
-您可以选择指定一个[提供程序名称](server-auth.md#provider-name)，该名称可用于[对指定路由进行身份验证](#authenticate-route)。
+你还可以选择指定[提供程序名称](server-auth.md#provider-name)，该名称可用于[对指定路由进行身份验证](#authenticate-route)。
 
 ## 配置 JWT {id="configure-jwt"}
-在本节中，我们将了解如何在 Ktor 服务器应用程序中使用 JSON Web Token。我们将演示两种对令牌进行签名的方法，因为它们在验证令牌时的机制略有不同：
-* 使用带有指定共享密钥的 `HS256`。
-* 使用带有公钥/私钥对的 `RS256`。
+在本节中，我们将了解如何在 Ktor 服务端应用程序中使用 JSON Web Token。我们将演示两种对令牌进行签名的方法，因为它们验证令牌的方式略有不同：
+* 使用带指定共享密钥的 `HS256`。
+* 使用带公钥/私钥对的 `RS256`。
 
-您可以在此处找到完整的项目：[auth-jwt-hs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256)、[auth-jwt-rs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-rs256)。
+你可以在此处找到完整的项目：[auth-jwt-hs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256)、[auth-jwt-rs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-rs256)。
 
 ### 第 1 步：配置 JWT 设置 {id="jwt-settings"}
 
-要配置 JWT 相关的设置，您可以在[配置文件](server-configuration-file.topic)中创建一个自定义的 `jwt` 组。例如，`application.conf` 文件可能如下所示：
+要配置 JWT 相关设置，你可以在[配置文件](server-configuration-file.topic)中创建自定义的 `jwt` 组。例如，`application.conf` 文件可能如下所示：
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -128,11 +130,11 @@ jwt {
 </TabItem>
 </Tabs>
 
-> 请注意，密钥信息不应以明文形式存储在配置文件中。建议使用[环境变量](server-configuration-file.topic#environment-variables)来指定此类参数。
+> 请注意，机密信息不应以明文形式存储在配置文件中。建议使用[环境变量](server-configuration-file.topic#environment-variables)来指定此类参数。
 >
 {type="warning"}
 
-您可以通过以下方式[在代码中访问这些设置](server-configuration-file.topic#read-configuration-in-code)：
+你可以按以下方式[在代码中访问这些设置](server-configuration-file.topic#read-configuration-in-code)：
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -164,7 +166,7 @@ val myRealm = jwtConfig.property("jwt.realm").getString()
 
 ### 第 2 步：生成令牌 {id="generate"}
 
-要生成 JSON Web Token，您可以使用 [JWTCreator.Builder](https://javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTCreator.Builder.html)。以下代码段展示了如何针对 `HS256` 和 `RS256` 算法执行此操作：
+要生成 JSON Web Token，可以使用 [JWTCreator.Builder](https://javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTCreator.Builder.html)。以下代码段展示了如何针对 `HS256` 和 `RS256` 算法完成此操作：
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -172,7 +174,7 @@ val myRealm = jwtConfig.property("jwt.realm").getString()
 ```kotlin
 post("/login") {
     val user = call.receive<User>()
-    // 检查用户名和密码
+    // Check username and password
     // ...
     val expiresAt = System.currentTimeMillis() + 60000
     val token = JWT.create()
@@ -191,7 +193,7 @@ post("/login") {
 ```kotlin
 post("/login") {
     val user = call.receive<User>()
-    // 检查用户名和密码
+    // Check username and password
     // ...
     val keyId = "6f8856ed-9189-488f-9011-0ff4b6c08edc"
     val publicKey = jwkProvider.get(keyId).publicKey
@@ -219,14 +221,14 @@ post("/login") {
 </Tabs>
 
 1. `post("/login")` 定义了一个用于接收 `POST` 请求的身份验证[路由](server-routing.md)。
-2. `call.receive<User>()` [接收](server-serialization.md#receive_data)作为 JSON 对象发送的用户凭据，并将其转换为 `User` 类对象。
-3. `JWT.create()` 使用指定的 JWT 设置生成令牌，添加包含所接收用户名的自定义 claim，并使用指定的算法对令牌进行签名：
+2. `call.receive<User>()` [接收](server-serialization.md#receive_data)以 JSON 对象形式发送的用户凭据，并将其转换为 `User` 类对象。
+3. `JWT.create()` 使用指定的 JWT 设置生成令牌，添加包含已接收用户名的自定义 claim，并使用指定的算法对令牌进行签名：
    * 对于 `HS256`，使用共享密钥对令牌进行签名。
    * 对于 `RS256`，使用公钥/私钥对。
-4. `call.respond` 将令牌作为 JSON 对象[发送](server-serialization.md#send_data)给客户端。
+4. `call.respond` 以 JSON 对象的形式将令牌[发送](server-serialization.md#send_data)给客户端。
 
 ### 第 3 步：配置 realm {id="realm"}
-`realm` 属性允许您设置在访问[受保护路由](#authenticate-route)时在 `WWW-Authenticate` 标头中传递的领域 (realm)。
+通过 `realm` 属性，你可以设置访问[受保护路由](#authenticate-route)时在 `WWW-Authenticate` 标头中传递的 realm。
 
 ```kotlin
 val myRealm = jwtConfig.property("jwt.realm").getString()
@@ -239,9 +241,9 @@ install(Authentication) {
 
 ### 第 4 步：配置令牌验证程序 {id="configure-verifier"}
 
-`verifier` 函数允许您验证令牌格式及其签名：
-* 对于 `HS256`，您需要传递一个 [JWTVerifier](https://www.javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTVerifier.html) 实例来验证令牌。
-* 对于 `RS256`，您需要传递 [JwkProvider](https://www.javadoc.io/doc/com.auth0/jwks-rsa/latest/com/auth0/jwk/JwkProvider.html)，它指定用于访问验证令牌所需公钥的 JWKS 端点。在我们的示例中，签发者为 `http://0.0.0.0:8080`，因此 JWKS 端点地址将为 `http://0.0.0.0:8080/.well-known/jwks.json`。
+`verifier` 函数允许你验证令牌格式及其签名：
+* 对于 `HS256`，你需要传递一个 [JWTVerifier](https://www.javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTVerifier.html) 实例来验证令牌。
+* 对于 `RS256`，你需要传递 [JwkProvider](https://www.javadoc.io/doc/com.auth0/jwks-rsa/latest/com/auth0/jwk/JwkProvider.html)，它指定了用于访问验证令牌所需公钥的 JWKS 端点。在我们的示例中，颁发者为 `http://0.0.0.0:8080`，因此 JWKS 端点地址为 `http://0.0.0.0:8080/.well-known/jwks.json`。
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -295,7 +297,7 @@ install(Authentication) {
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
 
-1. `validate` 函数允许您对 JWT 载荷执行验证。此函数是必需的：如果您未对其进行配置，提供程序初始化时将抛出 `IllegalArgumentException`。检查 `credential` 形参，它表示一个包含 JWT 载荷的 [JWTCredential](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-credential/index.html) 对象。在下面的示例中，检查了自定义 `username` claim 的值。
+1. `validate` 函数允许你对 JWT 载荷执行验证。此函数是必需的：如果未配置该函数，提供程序初始化将抛出 `IllegalArgumentException`。检查 `credential` 形参，它表示一个 [JWTCredential](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-credential/index.html) 对象并包含 JWT 载荷。在以下示例中，检查了自定义 `username` claim 的值。
    ```kotlin
    install(Authentication) {
        jwt("auth-jwt") {
@@ -312,8 +314,8 @@ install(Authentication) {
    }
    ```
    
-   身份验证成功时，返回 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html)。
-2. `challenge` 函数允许您配置在身份验证失败时发送的响应。
+   身份验证成功时，返回 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html)。 
+2. `challenge` 函数允许你配置在身份验证失败时发送的响应。
    ```kotlin
    install(Authentication) {
        jwt("auth-jwt") {
@@ -331,17 +333,16 @@ install(Authentication) {
 
 <note>
     <p>
-        类型安全身份验证方案 API 目前为实验性功能。它可能随时被废弃或变更。
-        使用需要选择启用（Opt-in）。有关更多详细信息，请参阅
+        类型安全身份验证方案 API 目前为实验性功能。它可能随时被废弃或更改。
+        需要选择启用（Opt-in）。有关更多详细信息，请参阅
         <a href="server-typed-auth.md#prerequisites">类型安全身份验证文档</a>。
     </p>
 </note>
 
-`jwt()` 函数为您所选的主体类型创建一个方案。没有 `install(Authentication)`
-步骤：该方案是一个值，您可以将其传递给需要它的路由。
+`jwt()` 函数为你选择的主体（principal）类型创建一个方案。没有 `install(Authentication)`
+步骤：方案是一个值，你可以将其传递给需要的路由。
 
-在 `validate` 中读取所需的 claim 并返回您自己的类型。然后路由处理程序将直接处理该类型，
-而不是 `JWTPrincipal`：
+在 `validate` 中读取你所需的 claim 并返回你自己的类型。然后路由处理程序将使用该类型而不是 `JWTPrincipal`：
 
 ```kotlin
 data class User(val username: String, val expiresAt: Long?)
@@ -370,7 +371,7 @@ val jwtAuth = jwt<User>("auth-jwt") {
 }
 ```
 
-失败处理程序为 `onUnauthorized` 而不是 `challenge`。有关完整 API，请参阅[类型安全身份验证](server-typed-auth.md)。
+失败处理程序是 `onUnauthorized` 而不是 `challenge`。有关完整 API，请参阅[类型安全身份验证](server-typed-auth.md)。
 
 </TabItem>
 </Tabs>
@@ -380,7 +381,7 @@ val jwtAuth = jwt<User>("auth-jwt") {
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
 
-配置好 `jwt` 提供程序后，您可以使用 **[authenticate](server-auth.md#authenticate-route)** 函数来保护应用程序中的特定资源。在身份验证成功的情况下，您可以在路由处理程序内部使用 `call.principal` 函数检索已验证的 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html)，并获取 JWT 载荷。在下面的示例中，检索了自定义 `username` claim 的值以及令牌过期时间。
+配置 `jwt` 提供程序后，你可以使用 **[authenticate](server-auth.md#authenticate-route)** 函数保护应用程序中的特定资源。身份验证成功时，你可以在路由处理程序内使用 `call.principal` 函数检索已通过身份验证的 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html) 并获取 JWT 载荷。在以下示例中，检索了自定义 `username` claim 的值和令牌过期时间。
 
 ```kotlin
 routing {
@@ -405,7 +406,7 @@ routing {
 </TabItem>
 <TabItem title="Type-safe" group-key="typed">
 
-将该方案传递给 `authenticateWith()`。由于已经在 `validate` 中读取了 claim，因此处理程序可以使用您自己的类型，且不需要进行 null 检查：
+将方案传递给 `authenticateWith()`。由于已在 `validate` 中读取了 claim，因此处理程序可以使用你自己的类型，并且无需进行 null 检查：
 
 ```kotlin
 routing {

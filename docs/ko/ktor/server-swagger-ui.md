@@ -9,33 +9,36 @@
 
 <tldr>
 <p>
-<b>필수 의존성</b>: <code>io.ktor:%artifact_name%</code>
+<b>필수 종속성</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="json-kotlinx-openapi"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가적인 런타임이나 가상 머신 없이 서버를 실행할 수 있습니다.">Native 서버</Links> 지원</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하므로 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있습니다.">네이티브 서버</Links> 지원</b>: ✖️
 </p>
+
 </tldr>
 
 <link-summary>
-SwaggerUI 플러그인을 사용하면 프로젝트에 대한 Swagger UI를 생성할 수 있습니다.
+SwaggerUI 플러그인을 사용하면 프로젝트용 Swagger UI를 생성할 수 있습니다.
 </link-summary>
 
-Ktor를 사용하면 OpenAPI 사양(specification)을 기반으로 프로젝트의 Swagger UI를 생성하고 제공(serve)할 수 있습니다.
-Swagger UI를 통해 브라우저에서 직접 API 엔드포인트를 시각화하고 상호작용할 수 있습니다.
+Ktor를 사용하면 OpenAPI 사양을 기반으로 프로젝트에 맞는 Swagger UI를 생성하고 제공(serve)할 수 있습니다.
+Swagger UI를 통해 브라우저에서 직접 API 엔드포인트를 시각화하고 상호 작용할 수 있습니다.
 
 OpenAPI 사양은 다음 방법 중 하나로 제공할 수 있습니다:
 
-* [기존 YAML 또는 JSON 파일 제공](#static-openapi-file)
-* [OpenAPI 컴파일러 확장 및 런타임 API를 사용하여 런타임에 사양 생성](#generate-runtime-openapi-metadata)
+* [기존 YAML 또는 JSON 파일 제공](#static-openapi-file).
+* [OpenAPI 컴파일러 확장 및 런타임 API를 사용하여 런타임에 사양 생성](#generate-runtime-openapi-metadata).
 
-## 의존성 추가 {id="add_dependencies"}
+## 종속성 추가 {id="add_dependencies"}
 
 Swagger UI를 제공하려면 빌드 스크립트에 `%artifact_name%` 아티팩트를 추가해야 합니다:
 
@@ -43,15 +46,15 @@ Swagger UI를 제공하려면 빌드 스크립트에 `%artifact_name%` 아티팩
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            위 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
+            위 코드 스니펫은 Ktor 종속성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용합니다.
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            위 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
+            위 코드 스니펫은 Ktor 종속성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용합니다.
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -74,11 +77,11 @@ routing {
 }
 ```
 
-플러그인은 먼저 애플리케이션 리소스에서 사양을 찾습니다. 찾지 못한 경우, `java.io.File`을 사용하여 파일 시스템에서 로드하려고 시도합니다.
+플러그인은 먼저 애플리케이션 리소스에서 사양 파일을 찾습니다. 찾지 못한 경우 `java.io.File`을 사용하여 파일 시스템에서 로드를 시도합니다.
 
 ## 런타임 OpenAPI 메타데이터 생성 {id="generate-runtime-openapi-metadata"}
 
-정적 파일에 의존하는 대신 OpenAPI 컴파일러 플러그인과 라우트 어노테이션에서 생성된 메타데이터를 사용하여 런타임에 OpenAPI 사양을 생성할 수 있습니다:
+정적 파일에 의존하는 대신 OpenAPI 컴파일러 플러그인과 라우트 애노테이션에 의해 생성된 메타데이터를 사용하여 런타임에 OpenAPI 사양을 생성할 수 있습니다:
 
 ```kotlin
 swaggerUI("/swaggerUI") {
@@ -97,13 +100,13 @@ swaggerUI("/swaggerUI") {
 
 ## Swagger UI 구성 {id="configure-swagger-ui"}
 
-`swaggerUI {}` 구성 블록을 사용하면 OpenAPI 문서를 구성하고 Swagger UI를 커스터마이징할 수 있습니다.
+`swaggerUI {}` 구성 블록을 사용하면 OpenAPI 문서를 구성하고 Swagger UI를 커스터마이즈할 수 있습니다.
 
 ### 문서 메타데이터 구성 {id="configure-document-metadata"}
 
-구성 블록에서 최상위 OpenAPI 메타데이터를 직접 정의할 수 있습니다.
+구성 블록에서 직접 최상위 OpenAPI 메타데이터를 정의할 수 있습니다.
 
-예를 들어 일반적인 API 정보를 지정하려면 `info`를 사용하고, 태그와 해당 설명을 정의하려면 `tag()`를 사용합니다:
+예를 들어, 일반적인 API 정보를 지정하려면 `info`를 사용하고, 태그 및 설명을 정의하려면 `tag()`를 사용합니다:
 
 ```kotlin
 swaggerUI("/swagger") {
@@ -114,7 +117,7 @@ swaggerUI("/swagger") {
     )
 }
 ```
-또한 서버, 보안 요구 사항, 재사용 가능한 컴포넌트, 외부 문서 및 사양 확장과 같은 기타 최상위 OpenAPI 속성도 구성할 수 있습니다.
+또한 서버(servers), 보안 요구사항(security requirements), 재사용 가능한 컴포넌트(reusable components), 외부 문서(external documentation) 및 사양 확장(specification extensions)과 같은 기타 최상위 OpenAPI 프로퍼티를 구성할 수도 있습니다.
 
 > 사용 가능한 전체 옵션 목록은 [`SwaggerConfig`](https://api.ktor.io/ktor-server-swagger/io.ktor.server.plugins.swagger/-swagger-config/index.html) API 레퍼런스를 참조하세요.
 > 
@@ -122,7 +125,7 @@ swaggerUI("/swagger") {
 
 ### Swagger UI 버전 구성 {id="configure-the-swagger-ui-version"}
 
-기본적으로 Ktor는 사전 정의된 Swagger UI 버전을 사용합니다. 다른 버전을 사용하려면 `version` 속성을 설정하세요:
+기본적으로 Ktor는 사전 정의된 Swagger UI 버전을 사용합니다. 다른 버전을 사용하려면 `version` 프로퍼티를 설정하세요:
 
 ```kotlin
 routing {

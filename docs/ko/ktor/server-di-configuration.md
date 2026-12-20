@@ -4,22 +4,26 @@
 
 <tldr>
 <p>
-<b>필수 의존성</b>: <code>io.ktor:ktor-server-di</code>
+<b>필수 종속성</b>: <code>io.ktor:ktor-server-di</code>
 </p>
 <var name="example_name" value="server-di"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-애플리케이션 구성 파일에서 [의존성 주입(DI) 플러그인](server-dependency-injection.md)을 구성할 수 있습니다. 이러한 설정은 의존성 확인(resolution) 동작에 전역적으로 영향을 미치며, 등록된 모든 의존성에 적용됩니다.
+애플리케이션 구성 파일에서 [의존성 주입(DI) 플러그인](server-dependency-injection.md)을 구성할 수 있습니다. 이러한 설정은 
+의존성 확인(dependency resolution) 동작에 전역적으로 영향을 미치며 등록된 모든 의존성에 적용됩니다.
 
 ### 의존성 키 매핑 {id="dependency-key-mapping"}
 
-`ktor.di.keyMapping` 속성은 의존성 확인 과정에서 키를 일반화하고 매칭하는 방식을 정의합니다. 이는 요청된 타입을 확인할 때 등록된 어떤 의존성을 호환 가능한 것으로 간주할지 결정합니다.
+`ktor.di.keyMapping` 속성은 의존성 확인 과정에서 의존성 키가 어떻게 일반화되고 매칭되는지 정의합니다. 이는
+요청된 타입을 확인할 때 등록된 어떤 의존성을 호환 가능한 것으로 간주할지 결정합니다.
 
 ```yaml
 ktor:
@@ -27,7 +31,7 @@ ktor:
     keyMapping: Supertypes * Nullables * OutTypeArgumentsSupertypes * RawTypes
 ```
 
-위 예제는 DI 플러그인이 사용하는 기본 키 매핑과 일치합니다.
+위의 예제는 DI 플러그인에서 사용하는 기본 키 매핑과 일치합니다.
 
 #### 사용 가능한 키 매핑 옵션 {id="available-key-mapping-options"}
 
@@ -39,7 +43,7 @@ ktor:
 </def>
 <def>
 <title><code>Supertypes</code></title>
-상위 타입(supertype) 중 어느 것으로든 의존성을 확인할 수 있도록 허용합니다.
+상위 타입(supertype) 중 하나를 사용하여 의존성을 확인할 수 있도록 허용합니다.
 </def>
 <def>
 <title><code>Nullables</code></title>
@@ -47,7 +51,7 @@ ktor:
 </def>
 <def>
 <title><code>OutTypeArgumentsSupertypes</code></title>
-<code>out</code> 타입 매개변수에 대한 공변성(covariance)을 허용합니다.
+<code>out</code> 타입 파라미터에 대한 공변성(covariance)을 허용합니다.
 </def>
 <def>
 <title><code>RawTypes</code></title>
@@ -61,9 +65,10 @@ ktor:
 
 #### 키 매핑 옵션 조합 {id="combine-key-mapping-options"}
 
-집합 연산자인 `*`(교집합), `+`(합집합), `()`(그룹화)를 사용하여 키 매핑 옵션을 조합할 수 있습니다.
+집합 연산자인 `*`(교집합), `+`(합집합) 및 `()`(그룹화)를 사용하여 키 매핑 옵션을 조합할 수 있습니다.
 
-다음 예제에서 `List<String>`으로 등록된 의존성은 `Collection<String>`(`Supertypes`), `List` 또는 `List?`(`RawTypes` 및 `Nullables`)로 확인할 수 있습니다:
+다음 예제에서 `List<String>`으로 등록된 의존성은 `Collection<String>`(`Supertypes`), 
+`List` 또는 `List?`(`RawTypes` 및 `Nullables`)로 확인될 수 있습니다.
 
 ```yaml
 ktor:
@@ -71,11 +76,11 @@ ktor:
     keyMapping: Supertypes + (Nullables * RawTypes)
 ```
 
-이 조합은 표현식에 포함되지 않았으므로 `Collection?`으로는 확인되지 않습니다.
+이 조합은 식에 포함되어 있지 않으므로 `Collection?`으로는 확인되지 않습니다.
 
 ### 충돌 해결 정책 {id="conflict-resolution-policy"}
 
-`ktor.di.conflictPolicy` 속성은 동일한 의존성 키에 대해 여러 프로바이더가 등록되었을 때 DI 컨테이너가 동작하는 방식을 제어합니다:
+`ktor.di.conflictPolicy` 속성은 동일한 의존성 키에 대해 여러 프로바이더가 등록되었을 때 DI 컨테이너가 어떻게 동작할지 제어합니다.
 
 ```yaml
 ktor:

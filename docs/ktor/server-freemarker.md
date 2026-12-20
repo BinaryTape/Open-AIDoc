@@ -12,40 +12,44 @@
 
 <tldr>
 <p>
-<b>所需依赖项</b>: <code>io.ktor:%artifact_name%</code>
+<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="freemarker"/>
+
 <p>
-    <b>代码示例</b>:
+    <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>：✖️
 </p>
+
 </tldr>
 
-通过安装 [FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.server.freemarker/-free-marker) 插件，Ktor 允许您在应用程序中使用 [FreeMarker 模板](https://freemarker.apache.org/)作为视图。
+Ktor 允许你通过安装 [FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.server.freemarker/-free-marker) 插件，在应用程序中将 [FreeMarker 模板](https://freemarker.apache.org/)用作视图。
 
 ## 添加依赖项 {id="add_dependencies"}
 
 <p>
     要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 工件添加到构建脚本中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上面的代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a>来指定 Ktor 依赖项。
+            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上面的代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a>来指定 Ktor 依赖项。
+            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 版本目录 (version catalog)</a> 来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -56,7 +60,8 @@
 ## 安装 FreeMarker {id="install_plugin"}
 
 <p>
-    要在应用程序中<a href="server-plugins.md#install">安装</a> <code>%plugin_name%</code> 插件，请将其传递给指定<Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序。">模块</Links>中的 <code>install</code> 函数。
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，
+    请在指定的<Links href="server-modules.md" summary="模块允许你通过对路由进行分组来构建应用程序。">模块</Links>中将其传递给 <code>install</code> 函数。
     以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
@@ -64,7 +69,7 @@
         在 <code>embeddedServer()</code> 函数调用中。
     </li>
     <li>
-        在 <code>Application</code> 类的显式定义的 <code>module()</code> 扩展函数中。
+        在 <code>Application</code> 类上显式定义的 <code>module()</code> 扩展函数中。
     </li>
 </list>
 <Tabs>
@@ -76,11 +81,11 @@
     </TabItem>
 </Tabs>
 
-在 `install` 块内部，您可以[配置](#configure)所需的 [TemplateLoader][freemarker_template_loading] 以加载 FreeMarker 模板。
+在 `install` 块中，你可以[配置](#configure)所需的 [TemplateLoader][freemarker_template_loading] 以加载 FreeMarker 模板。
 
 ## 配置 FreeMarker {id="configure"}
 ### 配置模板加载 {id="template_loading"}
-要加载模板，您需要将所需的 [TemplateLoader][freemarker_template_loading] 类型赋值给 `templateLoader` 属性。例如，以下代码段使 Ktor 能够在相对于当前类路径的 `templates` 包中查找模板：
+要加载模板，需要将所需的 [TemplateLoader][freemarker_template_loading] 类型赋值给 `templateLoader` 属性。例如，以下代码段使 Ktor 能够相对于当前 classpath 查找 `templates` 包中的模板：
 ```kotlin
 import freemarker.cache.*
 import io.ktor.server.application.*
@@ -94,7 +99,7 @@ fun Application.module() {
 ```
 
 ### 在响应中发送模板 {id="use_template"}
-假设您在 `resources/templates` 中包含 `index.ftl` 模板：
+假设你在 `resources/templates` 中有 `index.ftl` 模板：
 ```html
 <html>
     <body>

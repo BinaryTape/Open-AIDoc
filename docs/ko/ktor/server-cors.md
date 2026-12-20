@@ -13,26 +13,30 @@
 <b>필수 의존성</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="cors"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 합니다.">네이티브 서버</Links> 지원</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 해줍니다.">네이티브 서버</Links> 지원</b>: ✅
 </p>
+
 </tldr>
 
-서버에서 [교차 출처 요청(cross-origin requests)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)을 처리해야 하는 경우,
-Ktor의 [CORS](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors.routing/-c-o-r-s.html)
-플러그인을 설치하고 구성해야 합니다. 이 플러그인을 통해 허용할 호스트, HTTP 메서드, 클라이언트에서 설정한 헤더 등을 구성할 수 있습니다.
+서버에서 [교차 출처 요청(cross-origin requests)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)을 처리해야 한다면,
+[CORS](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors.routing/-c-o-r-s.html)
+Ktor 플러그인을 설치하고 구성해야 합니다. 이 플러그인을 사용하면 허용된 호스트, HTTP 메서드, 클라이언트가 설정한 헤더 등을 구성할 수 있습니다.
 
 ## 의존성 추가 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가하세요:
+    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가합니다:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -57,15 +61,15 @@ Ktor의 [CORS](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors.
 
 <p>
     애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면,
-    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
+    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 플러그인을 전달합니다.
     다음 예제는 <code>%plugin_name%</code>을(를) 설치하는 방법을 보여줍니다:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 함수 호출 내부에서 설치.
+        <code>embeddedServer()</code> 함수 호출 내에서 설치합니다.
     </li>
     <li>
-        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내부에서 설치.
+        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내에서 설치합니다.
     </li>
 </list>
 <Tabs>
@@ -76,23 +80,21 @@ Ktor의 [CORS](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors.
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
     <code>%plugin_name%</code> 플러그인은 <a href="server-plugins.md#install-route">특정 라우트에 설치</a>할 수도 있습니다.
-    이는 애플리케이션 리소스마다 서로 다른 <code>%plugin_name%</code> 구성이 필요한 경우 유용할 수 있습니다.
+    이는 애플리케이션 리소스마다 서로 다른 <code>%plugin_name%</code> 구성이 필요할 때 유용할 수 있습니다.
 </p>
 
-> `CORS` 플러그인을 특정 라우트에 설치하는 경우, 해당 라우트에 `options` [핸들러](server-routing.md#define_route)를 추가해야 합니다.
-그래야 Ktor가 CORS 프리플라이트(preflight) 요청에 올바르게 응답할 수 있습니다.
+> 특정 라우트에 `CORS` 플러그인을 설치하는 경우, 해당 라우트에 `options` [핸들러](server-routing.md#define_route)를 추가해야 합니다. 그래야 Ktor가 CORS 프리플라이트(preflight) 요청에 올바르게 응답할 수 있습니다.
 
 ## CORS 구성 {id="configure"}
 
-CORS 관련 구성 설정은 [CORSConfig](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors/-c-o-r-s-config/index.html) 클래스를 통해 제공됩니다.
-이러한 설정을 구성하는 방법을 살펴보겠습니다.
+CORS 관련 구성 설정은 [CORSConfig](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors/-c-o-r-s-config/index.html) 클래스에서 제공합니다. 이러한 설정을 구성하는 방법을 살펴보겠습니다.
 
 ### 개요 {id="overview"}
 
-`8080` 포트에서 수신 대기 중인 서버가 있고, `/customer` [라우트](server-routing.md)가 [JSON](server-serialization.md#send_data) 데이터로 응답한다고 가정해 보겠습니다.
-아래 코드 스니펫은 교차 출처 요청을 발생시키기 위해 다른 포트에서 실행 중인 클라이언트에서 Fetch API를 사용하여 보낸 샘플 요청을 보여줍니다:
+`8080` 포트에서 수신 대기 중인 서버가 있고, `/customer` [라우트](server-routing.md)가 [JSON](server-serialization.md#send_data) 데이터로 응답한다고 가정해 보겠습니다. 아래 코드 스니펫은 이 요청을 교차 출처로 만들기 위해 다른 포트에서 실행 중인 클라이언트에서 Fetch API를 사용해 보낸 샘플 요청을 보여줍니다:
 
 ```javascript
 function saveCustomer() {
@@ -132,7 +134,7 @@ install(CORS) {
 
 ### 호스트 {id="hosts"}
 
-교차 출처 요청을 보낼 수 있는 허용 호스트를 지정하려면 `allowHost` 함수를 사용합니다. 호스트 이름 외에도 포트 번호, 서브도메인 목록 또는 지원되는 HTTP 스키마를 지정할 수 있습니다.
+교차 출처 요청을 보낼 수 있는 허용된 호스트를 지정하려면 `allowHost` 함수를 사용합니다. 호스트 이름 외에도 포트 번호, 서브도메인 목록 또는 지원되는 HTTP 스킴을 지정할 수 있습니다.
 
 ```kotlin
 install(CORS) {
@@ -164,9 +166,9 @@ install(CORS) {
 }
 ```
 
-### 허용 헤더 {id="headers"}
+### 헤더 허용 {id="headers"}
 
-기본적으로 `%plugin_name%` 플러그인은 `Access-Control-Allow-Headers`로 관리되는 다음 클라이언트 헤더를 허용합니다:
+기본적으로 `%plugin_name%` 플러그인은 `Access-Control-Allow-Headers`에 의해 관리되는 다음과 같은 클라이언트 헤더를 허용합니다:
 
 * `Accept`
 * `Accept-Language`
@@ -181,7 +183,7 @@ install(CORS) {
 }
 ```
 
-커스텀 헤더를 허용하려면 `allowHeaders` 또는 `allowHeadersPrefixed` 함수를 사용합니다. 예를 들어 아래의 코드 스니펫은 `custom-`으로 시작하는 헤더를 허용하는 방법을 보여줍니다.
+사용자 정의 헤더를 허용하려면 `allowHeaders` 또는 `allowHeadersPrefixed` 함수를 사용합니다. 예를 들어, 아래 코드 스니펫은 `custom-` 접두사가 붙은 헤더를 허용하는 방법을 보여줍니다.
 
 ```kotlin
 install(CORS) {
@@ -189,13 +191,11 @@ install(CORS) {
 }
 ```
 
-> 단순하지 않은 콘텐츠 유형(non-simple content types)의 경우 `allowHeaders` 또는 `allowHeadersPrefixed`를 사용할 때
-[allowNonSimpleContentTypes](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors/-c-o-r-s-config/allow-non-simple-content-types.html)
-속성을 `true`로 설정해야 합니다.
+> 단순하지 않은 콘텐츠 유형(non-simple content types)의 경우 `allowHeaders` 또는 `allowHeadersPrefixed`를 사용할 때 [allowNonSimpleContentTypes](https://api.ktor.io/ktor-server-cors/io.ktor.server.plugins.cors/-c-o-r-s-config/allow-non-simple-content-types.html) 속성을 `true`로 설정해야 합니다.
 
-### 노출 헤더 {id="expose-headers"}
+### 헤더 노출 {id="expose-headers"}
 
-`Access-Control-Expose-Headers` 헤더는 브라우저의 JavaScript가 접근할 수 있도록 지정된 헤더를 허용 목록(allowlist)에 추가합니다.
+`Access-Control-Expose-Headers` 헤더는 브라우저의 JavaScript가 접근할 수 있는 허용 목록(allowlist)에 지정된 헤더를 추가합니다.
 이러한 헤더를 구성하려면 `exposeHeader` 함수를 사용합니다.
 
 ```kotlin
@@ -208,7 +208,7 @@ install(CORS) {
 
 ### 자격 증명 {id="credentials"}
 
-기본적으로 브라우저는 교차 출처 요청 시 자격 증명 정보(쿠키 또는 인증 정보 등)를 전송하지 않습니다. 이러한 정보 전달을 허용하려면 `allowCredentials` 속성을 사용하여 `Access-Control-Allow-Credentials` 응답 헤더를 `true`로 설정합니다.
+기본적으로 브라우저는 교차 출처 요청 시 자격 증명 정보(예: 쿠키 또는 인증 정보)를 전송하지 않습니다. 이 정보 전달을 허용하려면 `allowCredentials` 속성을 사용하여 `Access-Control-Allow-Credentials` 응답 헤더를 `true`로 설정합니다.
 
 ```kotlin
 install(CORS) {
@@ -218,7 +218,7 @@ install(CORS) {
 
 ### 기타 설정 {id="misc"}
 
-`%plugin_name%` 플러그인을 사용하면 기타 CORS 관련 설정도 지정할 수 있습니다. 예를 들어 `maxAgeInSeconds`를 사용하여 추가 프리플라이트 요청을 전송하지 않고 프리플라이트 요청에 대한 응답을 캐시할 수 있는 기간을 지정할 수 있습니다.
+`%plugin_name%` 플러그인을 사용하면 기타 CORS 관련 설정도 지정할 수 있습니다. 예를 들어, `maxAgeInSeconds`를 사용하여 다른 프리플라이트 요청을 보내지 않고 프리플라이트 요청에 대한 응답을 캐시할 수 있는 기간을 지정할 수 있습니다.
 
 ```kotlin
 install(CORS) {

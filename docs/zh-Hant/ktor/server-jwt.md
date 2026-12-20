@@ -1,4 +1,4 @@
-[//]: # (title: JSON Web Token)
+[//]: # (title: JSON Web Tokens)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="server-plugin"/>
@@ -7,36 +7,38 @@
 
 <tldr>
 <p>
-<b>必要相依性</b>：<code>io.ktor:ktor-server-auth</code>、<code>io.ktor:ktor-server-auth-jwt</code>
+<b>必要相依項</b>：<code>io.ktor:ktor-server-auth</code>, <code>io.ktor:ktor-server-auth-jwt</code>
 </p>
 <p>
 <b>程式碼範例</b>： 
-<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256">auth-jwt-hs256</a>、 
+<a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256">auth-jwt-hs256</a>, 
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-rs256">auth-jwt-rs256</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許你在沒有額外執行階段或虛擬機的情況下執行伺服器。">Native 伺服器</Links>支援</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，可讓你在無需額外執行階段或虛擬機器的情況下執行伺服器。">原生伺服器</Links> 支援</b>：✖️
 </p>
+
 </tldr>
 
 <link-summary>
-%plugin_name% 外掛程式允許你使用 JSON Web Token 驗證用戶端。
+%plugin_name% 外掛程式允許你使用 JSON Web Token 來驗證用戶端。
 </link-summary>
 
-[JSON Web Token (JWT)](https://jwt.io/) 是一項開放標準，定義了一種以 JSON 物件在雙方之間安全傳輸資訊的方法。由於此資訊是使用共用密鑰（透過 `HS256` 演算法）或公開/私有金鑰組（例如 `RS256`）進行簽署的，因此可以被驗證與信任。
+[JSON Web Token (JWT)](https://jwt.io/) 是一項開放標準，定義了一種以 JSON 物件在各方之間安全傳輸資訊的方式。此資訊可被驗證與信任，因為它是使用共享密鑰（透過 `HS256` 演算法）或公鑰/私鑰對（例如 `RS256`）進行數位簽署的。
 
-Ktor 處理在 `Authorization` 標頭中使用 `Bearer` 配置傳遞的 JWT，並允許你：
-* 驗證 JSON web token 的簽章；
-* 對 JWT 負載（payload）執行額外的驗證。
+Ktor 處理在 `Authorization` 標頭中以 `Bearer` 結構傳遞的 JWT，並允許你：
+* 驗證 JSON Web Token 的簽章；
+* 對 JWT 承載資料（payload）執行額外驗證。
 
-> 你可以在 [Ktor Server 中的驗證與授權](server-auth.md) 章節中取得關於 Ktor 驗證與授權的一般資訊。
+> 你可以在 [Ktor Server 中的驗證與授權](server-auth.md) 章節取得有關 Ktor 中驗證與授權的一般資訊。
 
-> 如果權杖來自 OpenID Connect 提供者，`Oidc` 外掛程式會從發行者 URL 解析 JWKS 端點，並在金鑰輪換時重新整理它，因此你不需要手動設定 `JwkProvider`。它還會拒絕作為存取權杖提供的 ID 權杖。請參閱 [OpenID Connect 資源伺服器](server-oidc-resource-server.md)。
+> 如果權杖來自 OpenID Connect 提供者，`Oidc` 外掛程式會從發行者（issuer）URL 解析 JWKS 端點，並在金鑰輪替時自動重新整理，因此你無需手動設定 `JwkProvider`。它還會拒絕作為存取權杖提供的 ID 權杖。請參閱 [OpenID Connect 資源伺服器](server-oidc-resource-server.md)。
 >
 {style="tip"}
 
 ## 新增相依性 {id="add_dependencies"}
-若要啟用 `JWT` 驗證，你需要在建置指令碼中包含 `ktor-server-auth` 與 `ktor-server-auth-jwt` 構件：
+若要啟用 `JWT` 驗證，你需要在組建指令碼中加入 `ktor-server-auth` 和 `ktor-server-auth-jwt` 產物：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -51,8 +53,8 @@ Ktor 處理在 `Authorization` 標頭中使用 `Bearer` 配置傳遞的 JWT，�
 </Tabs>
 
 ## JWT 授權流程 {id="flow"}
-Ktor 中的 JWT 授權流程可能如下所示：
-1. 用戶端向伺服器應用程式中特定的驗證[路由](server-routing.md)發出帶有憑據的 `POST` 請求。下方的範例顯示了使用 JSON 傳遞憑據的 [HTTP 用戶端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) `POST` 請求：
+Ktor 中的 JWT 授權流程如下所示：
+1. 用戶端向伺服器應用程式中的特定驗證[路由](server-routing.md)發送帶有憑據的 `POST` 請求。下例展示了以 JSON 傳遞憑據的 [HTTP 用戶端](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html) `POST` 請求：
    ```HTTP
    POST http://localhost:8080/login
    Content-Type: application/json
@@ -62,17 +64,17 @@ Ktor 中的 JWT 授權流程可能如下所示：
      "password": "foobar"
    }
    ```
-2. 如果憑據有效，伺服器會產生 JSON web token 並使用指定的演算法對其進行簽署。例如，這可以是使用特定共用密鑰的 `HS256`，或是使用公開/私有金鑰組的 `RS256`。
+2. 如果憑據有效，伺服器會產生一個 JSON Web Token 並使用指定的演算法對其進行簽署。例如，這可能是帶有指定共享密鑰的 `HS256`，或是帶有公鑰/私鑰對的 `RS256`。
 3. 伺服器將產生的 JWT 發送給用戶端。
-4. 用戶端現在可以向受保護的資源發出請求，並在 `Authorization` 標頭中使用 `Bearer` 配置傳遞 JSON web token。
+4. 用戶端現在可以向受保護的資源發送請求，並在 `Authorization` 標頭中使用 `Bearer` 結構傳遞 JSON Web Token。
    ```HTTP
    GET http://localhost:8080/hello
    Authorization: Bearer {{auth_token}}
    ```
 5. 伺服器接收請求並執行以下驗證：
    * 驗證權杖的簽章。請注意，[驗證方式](#configure-verifier)取決於用於簽署權杖的演算法。
-   * 對 JWT 負載執行[額外驗證](#validate-payload)。
-6. 驗證完成後，伺服器會回應受保護資源的內容。
+   * 對 JWT 承載資料（payload）執行[額外驗證](#validate-payload)。
+6. 驗證通過後，伺服器回應受保護資源的內容。
 
 ## 安裝 JWT {id="install"}
 若要安裝 `jwt` 驗證提供者，請在 `install` 區塊內呼叫 [jwt](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/jwt.html) 函式：
@@ -84,22 +86,22 @@ import io.ktor.server.auth.jwt.*
 //...
 install(Authentication) {
     jwt {
-        // Configure jwt authentication
+        // 設定 jwt 驗證
     }
 }
 ```
-你可以選擇性指定一個[提供者名稱](server-auth.md#provider-name)，可用於[驗證指定的路由](#authenticate-route)。
+你可以選擇指定一個[提供者名稱](server-auth.md#provider-name)，用於[驗證指定的路由](#authenticate-route)。
 
 ## 設定 JWT {id="configure-jwt"}
-在本節中，我們將探討如何在伺服器端 Ktor 應用程式中使用 JSON web token。我們將示範兩種簽署權杖的方法，因為它們驗證權杖的方式略有不同：
-* 使用帶有指定共用密鑰的 `HS256`。 
-* 使用帶有公開/私有金鑰組的 `RS256`。
+在本節中，我們將介紹如何在 Ktor 伺服器應用程式中使用 JSON Web Token。我們將示範兩種簽署權杖的方法，因為它們在驗證權杖時需要略微不同的方式：
+* 使用帶有指定共享密鑰的 `HS256`。 
+* 使用帶有公鑰/私鑰對的 `RS256`。
 
 你可以在此處找到完整的專案：[auth-jwt-hs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-hs256)、[auth-jwt-rs256](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-jwt-rs256)。
 
-### 步驟 1：配置 JWT 設定 {id="jwt-settings"}
+### 步驟 1：設定 JWT 設定項 {id="jwt-settings"}
 
-若要配置與 JWT 相關的設定，你可以在[設定檔](server-configuration-file.topic)中建立自訂的 `jwt` 群組。例如，`application.conf` 檔案可能如下所示：
+若要設定 JWT 相關設定，你可以在[設定檔](server-configuration-file.topic)中建立一個自訂的 `jwt` 群組。例如，`application.conf` 檔案可能如下所示：
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -164,7 +166,7 @@ val myRealm = jwtConfig.property("jwt.realm").getString()
 
 ### 步驟 2：產生權杖 {id="generate"}
 
-若要產生 JSON web token，可以使用 [JWTCreator.Builder](https://javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTCreator.Builder.html)。下方的程式碼片段展示了如何針對 `HS256` 與 `RS256` 演算法進行此操作：
+若要產生 JSON Web Token，你可以使用 [JWTCreator.Builder](https://javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTCreator.Builder.html)。下方的程式碼片段展示了如何針對 `HS256` 和 `RS256` 演算法執行此操作：
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -172,7 +174,7 @@ val myRealm = jwtConfig.property("jwt.realm").getString()
 ```kotlin
 post("/login") {
     val user = call.receive<User>()
-    // Check username and password
+    // 檢查使用者名稱與密碼
     // ...
     val expiresAt = System.currentTimeMillis() + 60000
     val token = JWT.create()
@@ -191,7 +193,7 @@ post("/login") {
 ```kotlin
 post("/login") {
     val user = call.receive<User>()
-    // Check username and password
+    // 檢查使用者名稱與密碼
     // ...
     val keyId = "6f8856ed-9189-488f-9011-0ff4b6c08edc"
     val publicKey = jwkProvider.get(keyId).publicKey
@@ -218,15 +220,15 @@ post("/login") {
 </TabItem>
 </Tabs>
 
-1. `post("/login")` 定義了用於接收 `POST` 請求的驗證[路由](server-routing.md)。
-2. `call.receive<User>()` [接收](server-serialization.md#receive_data)以 JSON 物件發送的使用者憑據，並將其轉換為 `User` 類別物件。
-3. `JWT.create()` 使用指定的 JWT 設定產生權杖，新增帶有接收到的使用者名稱的自訂宣告（claim），並使用指定的演算法對權杖進行簽署：
-   * 對於 `HS256`，使用共用密鑰簽署權杖。
-   * 對於 `RS256`，使用公開/私有金鑰組。
-4. `call.respond` 將權杖以 JSON 物件形式[發送](server-serialization.md#send_data)給用戶端。
+1. `post("/login")` 定義了一個用於接收 `POST` 請求的驗證[路由](server-routing.md)。
+2. `call.receive<User>()` [接收](server-serialization.md#receive_data)以 JSON 物件形式發送的使用者憑據，並將其轉換為 `User` 類別物件。
+3. `JWT.create()` 根據指定的 JWT 設定產生權杖，新增包含所接收使用者名稱的自訂聲明（claim），並使用指定的演算法對權杖進行簽署：
+   * 對於 `HS256`，使用共享密鑰對權杖進行簽署。
+   * 對於 `RS256`，使用公鑰/私鑰對。
+4. `call.respond` 將權杖以 JSON 物件的形式[發送](server-serialization.md#send_data)給用戶端。
 
 ### 步驟 3：設定 realm {id="realm"}
-`realm` 屬性允許你設定在存取[受保護路由](#authenticate-route)時，於 `WWW-Authenticate` 標頭中傳遞的 realm。
+`realm` 屬性允許你設定在存取[受保護路由](#authenticate-route)時於 `WWW-Authenticate` 標頭中傳遞的領域（realm）。
 
 ```kotlin
 val myRealm = jwtConfig.property("jwt.realm").getString()
@@ -240,8 +242,8 @@ install(Authentication) {
 ### 步驟 4：設定權杖驗證器 {id="configure-verifier"}
 
 `verifier` 函式允許你驗證權杖格式及其簽章：
-* 對於 `HS256`，你需要傳遞 [JWTVerifier](https://www.javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTVerifier.html) 執行個體以驗證權杖。
-* 對於 `RS256`，你需要傳遞 [JwkProvider](https://www.javadoc.io/doc/com.auth0/jwks-rsa/latest/com/auth0/jwk/JwkProvider.html)，它指定了用於存取驗證權杖所需公鑰的 JWKS 端點。在我們的例子中，發行者是 `http://0.0.0.0:8080`，因此 JWKS 端點位址將是 `http://0.0.0.0:8080/.well-known/jwks.json`。
+* 對於 `HS256`，你需要傳遞一個 [JWTVerifier](https://www.javadoc.io/doc/com.auth0/java-jwt/latest/com/auth0/jwt/JWTVerifier.html) 執行個體來驗證權杖。
+* 對於 `RS256`，你需要傳遞 [JwkProvider](https://www.javadoc.io/doc/com.auth0/jwks-rsa/latest/com/auth0/jwk/JwkProvider.html)，它指定了用於存取驗證權杖所需公鑰的 JWKS 端點。在我們的案例中，簽發者為 `http://0.0.0.0:8080`，因此 JWKS 端點位址為 `http://0.0.0.0:8080/.well-known/jwks.json`。
 
 <Tabs group="sign-alg">
 <TabItem title="HS256" group-key="hs256">
@@ -290,12 +292,12 @@ install(Authentication) {
 </TabItem>
 </Tabs>
 
-### 步驟 5：驗證 JWT 負載 {id="validate-payload"}
+### 步驟 5：驗證 JWT 承載資料 {id="validate-payload"}
 
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
 
-1. `validate` 函式允許你對 JWT 負載執行驗證。此函式是必要的：如果未進行設定，提供者初始化時將擲出 `IllegalArgumentException`。請檢查 `credential` 參數，它代表一個 [JWTCredential](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-credential/index.html) 物件並包含 JWT 負載。在下方的範例中，檢查了自訂 `username` 宣告的值。
+1. `validate` 函式允許你對 JWT 承載資料（payload）執行驗證。此函式是必填的：如果未進行設定，提供者初始化時將擲出 `IllegalArgumentException`。請檢查 `credential` 參數，它代表一個 [JWTCredential](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-credential/index.html) 物件並包含 JWT 承載資料。在下例中，會檢查自訂 `username` 聲明的值。
    ```kotlin
    install(Authentication) {
        jwt("auth-jwt") {
@@ -312,7 +314,7 @@ install(Authentication) {
    }
    ```
    
-   驗證成功時，傳回 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html)。 
+   在驗證成功的情況下，請傳回 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html)。 
 2. `challenge` 函式允許你設定在驗證失敗時要發送的回應。
    ```kotlin
    install(Authentication) {
@@ -331,14 +333,14 @@ install(Authentication) {
 
 <note>
     <p>
-        型別安全驗證方案 API 仍處於實驗階段，可能隨時被移除或變更。需要明確選擇啟用（Opt-in）。如需更多詳細資訊，請參閱
-        <a href="server-typed-auth.md#prerequisites">型別安全驗證說明文件</a>。
+        型別安全驗證結構 API 目前為實驗功能。它可能隨時被移除或變更。需要明確選擇加入（Opt-in）。如需更多詳細資訊，請參閱
+        <a href="server-typed-auth.md#prerequisites">型別安全驗證文件</a>。
     </p>
 </note>
 
-`jwt()` 函式會為你選擇的 principal 型別建立方案。這裡沒有 `install(Authentication)` 步驟：該方案是一個值，你可以將其傳遞給需要的路由。
+`jwt()` 函式為你所選的主體型別（principal type）建立結構。這裡沒有 `install(Authentication)` 步驟：該結構是一個直接傳遞給需要它的路由的值。
 
-在 `validate` 內讀取你需要的宣告，並傳回自訂型別。接著路由處理常式便可使用該型別，而不是 `JWTPrincipal`：
+在 `validate` 內部讀取所需的聲明並傳回你自己的型別。隨後路由處理常式將直接使用該型別，而不是 `JWTPrincipal`：
 
 ```kotlin
 data class User(val username: String, val expiresAt: Long?)
@@ -367,7 +369,7 @@ val jwtAuth = jwt<User>("auth-jwt") {
 }
 ```
 
-失敗處理常式是 `onUnauthorized` 而不是 `challenge`。如需完整的 API，請參閱[型別安全驗證](server-typed-auth.md)。
+失敗處理常式為 `onUnauthorized` 而不是 `challenge`。如需完整 API，請參閱[型別安全驗證](server-typed-auth.md)。
 
 </TabItem>
 </Tabs>
@@ -377,7 +379,7 @@ val jwtAuth = jwt<User>("auth-jwt") {
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
 
-設定 `jwt` 提供者後，你可以使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護應用程式中的特定資源。在驗證成功的情況下，你可以在路由處理常式內使用 `call.principal` 函式擷取已驗證的 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html) 並取得 JWT 負載。在下方的範例中，擷取了自訂 `username` 宣告的值以及權杖到期時間。
+設定好 `jwt` 提供者後，你可以在應用程式中使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護特定資源。在驗證成功的情況下，你可以在路由處理常式內使用 `call.principal` 函式擷取已通過驗證的 [JWTPrincipal](https://api.ktor.io/ktor-server-auth-jwt/io.ktor.server.auth.jwt/-j-w-t-principal/index.html) 並取得 JWT 承載資料。在下例中，會擷取自訂 `username` 聲明的值以及權杖的到期時間。
 
 ```kotlin
 routing {
@@ -402,7 +404,7 @@ routing {
 </TabItem>
 <TabItem title="Type-safe" group-key="typed">
 
-將方案傳遞給 `authenticateWith()`。宣告已在 `validate` 中讀取，因此處理常式會使用自訂型別，且不需要 null 檢查：
+將結構傳遞給 `authenticateWith()`。聲明已經在 `validate` 中讀取，因此處理常式可以直接操作你自己的型別，且無需進行 null 檢查：
 
 ```kotlin
 routing {

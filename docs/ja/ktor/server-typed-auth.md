@@ -16,9 +16,9 @@
 型安全な認証スキームAPIはプリンシパル型をルートにバインドするため、キャストやnullチェックを行わずに非nullのプリンシパルを読み取ることができます。
 </link-summary>
 
-Ktorは、認証スキームをプリンシパル型にバインドする型安全な認証スキームAPIを提供します。スキームを一度作成してルートに渡せば、キャストやnullチェックなしでプリンシパルを読み取ることができます。
+Ktorは、認証スキームをプリンシパル型にバインドする型安全な認証スキームAPIを提供します。スキームを一度作成し、それをルートに渡すことで、キャストやnullチェックを行わずにプリンシパルを読み取ることができます。
 
-> このAPIは、[`install(Authentication)`](server-auth.md) アプローチの代替となるものです。両方のAPIを同じアプリケーション内で使用でき、一方のAPIを使用するルートをもう一方のAPIを使用するルートの内側にネストすることも可能です。
+> このAPIは、[`install(Authentication)`](server-auth.md)アプローチの代替手段です。両方のAPIを同じアプリケーション内で使用でき、一方のAPIを使用するルートをもう一方のAPIを使用するルートの内側にネストすることも可能です。
 > 
 {style="tip"}
 
@@ -30,13 +30,15 @@ Ktorは、認証スキームをプリンシパル型にバインドする型安�
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -48,17 +50,20 @@ Ktorは、認証スキームをプリンシパル型にバインドする型安�
 
 <var name="artifact_name" value="ktor-server-auth-jwt"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.server.auth.jwt"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -70,17 +75,20 @@ Ktorは、認証スキームをプリンシパル型にバインドする型安�
 
 <var name="artifact_name" value="ktor-server-auth-api-key"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.server.auth.apiKey"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -90,7 +98,7 @@ Ktorは、認証スキームをプリンシパル型にバインドする型安�
 
 ## APIの有効化 {id="prerequisites"}
 
-このAPIには `@ExperimentalKtorApi` がマークされているため、オプトインする必要があります。
+このAPIには `@ExperimentalKtorApi` のマークが付いているため、オプトインする必要があります。
 
 ```kotlin
 @OptIn(ExperimentalKtorApi::class)
@@ -99,7 +107,7 @@ fun Application.module() {
 }
 ```
 
-ルートビルダーはKotlinの[コンテキストパラメータ（context parameters）](https://kotlinlang.org/docs/context-parameters.html)を使用します。Kotlin 2.4.0ではコンテキストパラメータがデフォルトで有効になっています。Kotlin 2.2.xまたは2.3.xを使用している場合は、ビルドスクリプトでこれらを有効にしてください。
+ルートビルダーはKotlinの[コンテキストパラメータ（context parameters）](https://kotlinlang.org/docs/context-parameters.html)を使用します。Kotlin 2.4.0ではコンテキストパラメータがデフォルトで有効になっています。Kotlin 2.2.xまたは2.3.xを使用している場合は、ビルドスクリプトで有効にしてください。
 
 ```kotlin
 kotlin {
@@ -111,7 +119,7 @@ kotlin {
 
 ## プリンシパルの定義 {id="principal"}
 
-プリンシパルは、認証された呼び出し元に関連付ける識別情報やその他の情報を表します。プリンシパル型は非nullでなければなりません。
+プリンシパル（Principal）は、アプリケーションが認証された呼び出し元に関連付けるIDやその他の情報を表します。プリンシパル型は非nullである必要があります。
 
 ```kotlin
 data class User(
@@ -122,7 +130,7 @@ data class User(
 
 ## スキームの作成 {id="create-scheme"}
 
-各認証方式は、プリンシパル型、名前、および設定ブロックを受け取るファクトリ関数を提供します。`validate {}` ブロックはプリンシパル型を返すか、クレデンシャルが拒否された場合は `null` を返します。
+各認証メソッドは、プリンシパル型、名前、および設定ブロックを受け取るファクトリ関数を提供します。`validate {}` ブロックはプリンシパル型を返し、クレデンシャルが拒絶された場合は `null` を返します。
 
 ```kotlin
 val jwtAuth = jwt<User>("my-jwt") {
@@ -142,16 +150,16 @@ val jwtAuth = jwt<User>("my-jwt") {
 
 | ファクトリ | アーティファクト | 備考 |
 |-------------------------------------|----------------------------|-----------------------------------------|
-| `basic<P>()`                        | `ktor-server-auth`         | [Ktor ServerでのBasic認証](server-basic-auth.md)を参照 |
-| `digest<P>()`                       | `ktor-server-auth`         | JVMのみ。[Ktor ServerでのDigest認証](server-digest-auth.md)を参照 |
-| `bearer<P>()`                       | `ktor-server-auth`         | [Ktor ServerでのBearer認証](server-bearer-auth.md)を参照 |
-| `form<P>()`                         | `ktor-server-auth`         | [Ktor Serverでのフォームベース認証](server-form-based-auth.md)を参照 |
-| `session<S, P>()`                   | `ktor-server-auth`         | [型安全なセッション認証](server-typed-session-auth.md)を参照 |
-| `apiKey<P>()`                       | `ktor-server-auth-api-key` | [APIキー認証](server-api-key-auth.md)を参照 |
-| `jwt<P>()`                          | `ktor-server-auth-jwt`     | JVMのみ。[JSON Web Tokens](server-jwt.md)を参照 |
-| `oauth2()`, `oauth2Session<P, S>()` | `ktor-server-auth`         | [OAuth 2.0フロー](server-oauth2-flows.md)を参照 |
+| `basic<P>()` | `ktor-server-auth` | [Ktor ServerでのBasic認証](server-basic-auth.md)を参照 |
+| `digest<P>()` | `ktor-server-auth` | JVM専用。[Ktor ServerでのDigest認証](server-digest-auth.md)を参照 |
+| `bearer<P>()` | `ktor-server-auth` | [Ktor ServerでのBearer認証](server-bearer-auth.md)を参照 |
+| `form<P>()` | `ktor-server-auth` | [Ktor Serverでのフォーム認証](server-form-based-auth.md)を参照 |
+| `session<S, P>()` | `ktor-server-auth` | [型安全なセッション認証](server-typed-session-auth.md)を参照 |
+| `apiKey<P>()` | `ktor-server-auth-api-key` | [APIキー認証](server-api-key-auth.md)を参照 |
+| `jwt<P>()` | `ktor-server-auth-jwt` | JVM専用。[JSON Web Tokens](server-jwt.md)を参照 |
+| `oauth2()`, `oauth2Session<P, S>()` | `ktor-server-auth` | [OAuth 2.0フロー](server-oauth2-flows.md)を参照 |
 
-スキーム名は一意である必要があります。同じ名前で2つの異なるスキームを作成すると、ルートがそれを使用しようとした際に2つ目のスキームが失敗します。
+スキーム名は一意である必要があります。同じ名前で2つの異なるスキームを作成した場合、ルートがそれを使用しようとしたときに2つ目のスキームが失敗します。
 
 ## ルートの保護 {id="protect-routes"}
 
@@ -168,9 +176,9 @@ routing {
 }
 ```
 
-## 認証をオプションにする {id="optional"}
+## 認証のオプション化 {id="optional"}
 
-ルートでサインイン済みの呼び出し元と匿名の呼び出し元の両方を処理する場合は、`authenticateWithOptional()` 関数を使用します。ブロック内では、`call.principalOrNull` を使用してプリンシパルにアクセスします。
+ルートがサインインしている呼び出し元と匿名の呼び出し元の両方を処理する必要がある場合は、`authenticateWithOptional()` 関数を使用します。ブロック内では、プリンシパルにアクセスするために `call.principalOrNull` を使用します。
 
 ```kotlin
 routing {
@@ -183,13 +191,13 @@ routing {
 }
 ```
 
-クレデンシャルを持たないリクエストは成功し、`call.principalOrNull` は `null` になります。無効なクレデンシャルを持つリクエストは引き続き失敗します。
+クレデンシャルのないリクエストは成功し、`call.principalOrNull` は `null` のままになります。無効なクレデンシャルを持つリクエストは引き続き失敗します。
 
 ## 複数のスキームを受け入れる {id="any-of"}
 
-同じルートで複数のスキームを受け入れるには、`authenticateWithAnyOf()` 関数を使用します。Ktorはリストされた順序でスキームを試行し、最初に成功したスキームがプリンシパルを提供します。
+同じルートで複数のスキームを受け入れるには、`authenticateWithAnyOf()` 関数を使用します。Ktorは指定された順序でスキームを試行し、最初に成功したスキームがプリンシパルを提供します。
 
-すべてのスキームは、共通の型に適合するプリンシパルを生成する必要があり、その型を呼び出し時に宣言します。
+すべてのスキームは、呼び出し側で宣言する共通の型に適合するプリンシパルを生成する必要があります。
 
 ```kotlin
 interface AppUser {
@@ -216,15 +224,15 @@ routing {
 }
 ```
 
-> `authenticateWithAnyOf()` の内部では、`call.principal` のみが利用可能です。[セッションスキーム](server-typed-session-auth.md)の `call.session` のように、単一のスキームに属する追加機能は利用できません。
+> `authenticateWithAnyOf()` の内部では、`call.principal` のみが利用可能です。[セッションスキーム](server-typed-session-auth.md)の `call.session` のように、単一のスキームに属する拡張機能は利用できません。
 >
 {style="note"}
 
-## 匿名の呼び出し元を許可する {id="anonymous"}
+## 匿名呼び出し元の許可 {id="anonymous"}
 
-クレデンシャルを持たない呼び出し元を処理するスキームを構築するには、`orAnonymous()` 関数を使用します。クレデンシャルのないリクエストは、ブロックが返したプリンシパルを取得します。無効なクレデンシャルを持つリクエストは引き続き失敗します。
+クレデンシャルのない呼び出し元を処理するスキームを構築するには、`orAnonymous()` 関数を使用します。クレデンシャルのないリクエストには、ブロックが返すプリンシパルが設定されます。無効なクレデンシャルを持つリクエストは引き続き失敗します。
 
-結果として、2つの共通のスーパータイプをプリンシパル型とするスキームが得られます。
+その結果、プリンシパル型が2つの共通のスーパータイプであるスキームが生成されます。
 
 ```kotlin
 interface Identity
@@ -255,7 +263,7 @@ routing {
 
 ## プリンシパルの変換 {id="map-principal"}
 
-データベースからユーザーレコードを読み込むなどしてプリンシパルを別の型に変換するには、`mapPrincipal()` 関数を使用します。
+データベースからユーザーレコードをロードするなどしてプリンシパルを別の型に変換するには、`mapPrincipal()` 関数を使用します。
 
 ```kotlin
 data class AppUser(val id: String, val email: String)
@@ -267,11 +275,11 @@ val appAuth = jwtAuth.mapPrincipal { jwtUser ->
 }
 ```
 
-変換は、スキームがプリンシパルを生成した後にのみ実行されます。変換が `null` を返した場合、リクエストは `401 Unauthorized` で拒否されます。
+この変換は、スキームがプリンシパルを生成した後にのみ実行されます。変換が `null` を返した場合、リクエストは `401 Unauthorized` で拒絶されます。
 
-## ロールの確認 {id="roles"}
+## ロールチェック {id="roles"}
 
-ロールチェックはオプトインです。`AuthenticationRole` を実装するロール型を定義し、`withRoles()` を使用してロール対応スキームを構築します。
+ロールチェックはオプトインです。`AuthenticationRole` を実装するロール型を定義し、`withRoles()` を使用してロールを認識するスキームを構築します。
 
 ```kotlin
 enum class Role : AuthenticationRole {
@@ -283,7 +291,7 @@ val roleAuth = jwtAuth.withRoles { user ->
 }
 ```
 
-`withRoles {}` ブロックは、認証が成功した後に各リクエストで実行されます。データベース、キャッシュ、またはプリンシパル自体からロールをロードするために使用します。
+`withRoles {}` ブロックは、認証が成功した後にリクエストごとに実行されます。これを使用して、データベース、キャッシュ、またはプリンシパル自体からロールをロードします。
 
 ルートが必要とするロールを `roles` パラメータで宣言します。
 
@@ -298,9 +306,9 @@ routing {
 }
 ```
 
-認証されたものの必要なロールを持たない呼び出し元は、`403 Forbidden` を受け取ります。呼び出し元は、いずれか1つだけでなく、セットに含まれるすべてのロールを持っている必要があります。
+認証されていても必要なロールを持たない呼び出し元は `403 Forbidden` を受け取ります。呼び出し元は、そのセット内の1つだけでなく、すべてのロールを持っている必要があります。
 
-ロールを要求せずに解決したい場合は、`roles = null` を渡します。これはハンドラ自体で判断を行いたい場合に役立ちます。
+ロールを要求せずに解決するには、`roles = null` を渡します。これは、ハンドラー自体が判断を下す場合に便利です。
 
 ```kotlin
 authenticateWith(roleAuth, roles = null) {
@@ -314,16 +322,16 @@ authenticateWith(roleAuth, roles = null) {
 }
 ```
 
-`roles` プロパティは、ロール対応ルートの内部にのみ存在します。通常のスキームで保護されたルート上ではコンパイルされません。
+`roles` プロパティは、ロールを認識するルートの内部でのみ存在します。通常のスキームで保護されたルート上ではコンパイルされません。
 
 ## 失敗の処理 {id="failures"}
 
 エラーが発生するケースは2つあり、それぞれ個別に処理されます。
 
 * `onUnauthorized` は認証が失敗したときに実行されます。デフォルトのレスポンスは `401 Unauthorized` です。
-* `onForbidden` は認証には成功したものの、呼び出し元に必要なロールがない場合に実行されます。デフォルトのレスポンスは `403 Forbidden` です。
+* `onForbidden` は認証が成功したものの、呼び出し元に必要なロールがない場合に実行されます。デフォルトのレスポンスは `403 Forbidden` です。
 
-そのスキームを使用するすべてのルートに適用するには、スキーム側でハンドラを設定します。
+それを使用するすべてのルートに対応するために、スキーム上にハンドラーを設定します。
 
 ```kotlin
 val jwtAuth = jwt<User>("my-jwt") {
@@ -345,7 +353,7 @@ val roleAuth = jwtAuth.withRoles(
 }
 ```
 
-あるいは、個別のルートにハンドラを設定して、スキームレベルのハンドラを上書きすることもできます。
+または、単一のルートにハンドラーを設定して、スキームレベルのハンドラーをオーバーライドすることもできます。
 
 ```kotlin
 authenticateWith(
@@ -363,15 +371,15 @@ authenticateWith(
 }
 ```
 
-Ktorは次の順序で未認証ハンドラを検索します。
+Ktorは以下の順序で未認証（unauthorized）ハンドラーを探します。
 
-1. `authenticateWith()` に渡されたハンドラ。
-2. スキームに設定された `onUnauthorized` ハンドラ。
+1. `authenticateWith()` に渡されたハンドラー。
+2. スキームで設定された `onUnauthorized` ハンドラー。
 3. プロバイダーのデフォルトのチャレンジ。
 
 いずれも応答しない場合、リクエストは `401 Unauthorized` で失敗します。
 
-`authenticateWithAnyOf()` の場合、ハンドラはスキーム名と失敗原因のマッピングを受け取るため、それぞれが失敗した理由を報告できます。
+`authenticateWithAnyOf()` の場合、ハンドラーはスキーム名と失敗理由のマップを受け取るため、それぞれが失敗した理由を報告できます。
 
 ```kotlin
 authenticateWithAnyOf<AppUser>(
@@ -386,9 +394,9 @@ authenticateWithAnyOf<AppUser>(
 }
 ```
 
-## 従来のAPIとの組み合わせ {id="mixing"}
+## クラシックAPIとの組み合わせ {id="mixing"}
 
-両方の認証APIを同じアプリケーション内で使用できます。名前付きプロバイダーAPIによって保護されたルートの内側に型安全なルートをネストしたり、型安全なルートの内側にプロバイダーベースのルートをネストしたりできます。
+同じアプリケーション内で両方の認証APIを使用できます。名前付きプロバイダーAPIによって保護されたルートの内側に型安全なルートをネストしたり、型安全なルートの内側にプロバイダーベースのルートをネストしたりできます。
 
 ```kotlin
 routing {
@@ -416,11 +424,11 @@ routing {
 }
 ```
 
-ネストされた認証レイヤーは順番に適用されます。
+ネストされた認証レイヤーは順に適用されます。
 
 ## 制限事項 {id="limitations"}
 
 * このAPIは実験的（experimental）です。マイナーリリースで変更される可能性があります。
 * このAPIはKotlinのコンテキストパラメータを使用しており、Kotlin 2.4.0または `-Xcontext-parameters` コンパイラオプションが必要です。
-* `authenticateWithAnyOf()` 関数は `call.principal` のみを提供します。その内部では `call.session` などのスキーム固有のプロパティは利用できません。
-* LDAPプロバイダーに相当する型安全な実装はありません。代わりに、型付きの `validate {}` ブロック内で [`ldapAuthenticate()`](server-ldap.md) を呼び出してください。
+* `authenticateWithAnyOf()` 関数は `call.principal` のみを提供します。その内部では、`call.session` などのスキーム固有のプロパティは利用できません。
+* LDAPプロバイダーの型安全な同等機能はありません。代わりに、型付きの `validate {}` ブロック内で [`ldapAuthenticate()`](server-ldap.md) を呼び出してください。

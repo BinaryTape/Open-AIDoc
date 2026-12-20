@@ -1,4 +1,4 @@
-[//]: # (title: HttpsRedirect)
+[//]: # (title: HTTPSリダイレクト)
 
 <primary-label ref="server-plugin"/>
 
@@ -12,37 +12,41 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="ssl-engine-main-redirect"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">ネイティブサーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">ネイティブサーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-http-redirect/io.ktor.server.plugins.httpsredirect/-https-redirect.html) プラグインは、呼び出しを処理する前にすべてのHTTPリクエストを[対応するHTTPS](server-ssl.md)へリダイレクトします。デフォルトでは、リソースは `301 Moved Permanently` を返しますが、`302 Found` に設定することも可能です。
+[%plugin_name%](https://api.ktor.io/ktor-server-http-redirect/io.ktor.server.plugins.httpsredirect/-https-redirect.html) プラグインは、呼び出しを処理する前に、すべてのHTTPリクエストを[対応するHTTPS](server-ssl.md)へリダイレクトします。デフォルトでは、リソースは `301 Moved Permanently` を返しますが、`302 Found` に設定することも可能です。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a> を使用しています。
+            Ktorバージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a> を使用しています。
+            Ktorバージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -53,15 +57,15 @@
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した <Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links> 内で <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> のインストール方法を示しています。
 </p>
 <list>
     <li>
         <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
+        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -75,13 +79,13 @@
 
 上記のコードは、デフォルト設定で `%plugin_name%` プラグインをインストールします。
 
->リバースプロキシの背後にある場合は、HTTPSリクエストを適切に検出するために `ForwardedHeader` または `XForwardedHeader` プラグインをインストールする必要があります。これらのプラグインのいずれかをインストールした後に無限リダイレクトが発生する場合は、詳細について[こちらのFAQ項目](FAQ.topic#infinite-redirect)を確認してください。
+>リバースプロキシの配下にある場合、HTTPSリクエストを適切に検出するために `ForwardedHeader` または `XForwardedHeader` プラグインをインストールする必要があります。これらのプラグインのいずれかをインストールした後に無限リダイレクトが発生する場合は、詳細について[こちらのFAQ項目](FAQ.topic#infinite-redirect)を確認してください。
 >
 {type="note"}
 
 ## %plugin_name% の設定 {id="configure"}
 
-以下のコードスニペットは、目的のHTTPSポートを設定し、リクエストされたリソースに対して `301 Moved Permanently` を返すように設定する方法を示しています:
+以下のコードスニペットは、目的のHTTPSポートを設定し、リクエストされたリソースに対して `301 Moved Permanently` を返す方法を示しています。
 
 ```kotlin
 install(HttpsRedirect) {
@@ -90,4 +94,4 @@ install(HttpsRedirect) {
 }
 ```
 
-完全なサンプルはこちらで確認できます: [ssl-engine-main-redirect](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/ssl-engine-main-redirect)。
+完全なサンプルはこちらにあります: [ssl-engine-main-redirect](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/ssl-engine-main-redirect)。

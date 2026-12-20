@@ -4,23 +4,25 @@
 
 <tldr>
 <var name="example_name" value="client-caching"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
 HttpCache 플러그인을 사용하면 이전에 가져온 리소스를 인메모리 또는 영구 캐시에 저장할 수 있습니다.
 </link-summary>
 
-Ktor 클라이언트는 이전에 가져온 리소스를 메모리나 영구 스토리지에 캐싱하기 위한 [`HttpCache`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache/-http-cache/index.html) 플러그인을 제공합니다.
+Ktor 클라이언트는 이전에 가져온 리소스를 메모리 또는 영구 스토리지에 캐싱할 수 있도록 [`HttpCache`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache/-http-cache/index.html) 플러그인을 제공합니다.
 
 ## 의존성 추가 {id="add_dependencies"}
 
-`HttpCache` 플러그인은 [`ktor-client-core`](client-dependencies.md) 아티팩트에 포함되어 있으며 추가적인 의존성이 필요하지 않습니다.
+`HttpCache` 플러그인은 [`ktor-client-core`](client-dependencies.md) 아티팩트에 포함되어 있으며 추가 의존성이 필요하지 않습니다.
 
 ## 인메모리 캐시 {id="memory_cache"}
 
@@ -37,7 +39,7 @@ val client = HttpClient(CIO) {
 
 기본적으로 `HttpCache` 플러그인은 캐시된 응답을 메모리에 저장합니다.
 
-예를 들어 `Cache-Control` 헤더가 설정된 리소스에 두 번 연속으로 [요청](client-requests.md)을 보내는 경우, 클라이언트는 리소스를 다시 요청하는 대신 캐시에서 두 번째 응답을 제공할 수 있습니다.
+예를 들어 `Cache-Control` 헤더가 구성된 리소스에 두 번 연속으로 [요청](client-requests.md)을 보내는 경우, 클라이언트는 리소스를 다시 요청하는 대신 캐시에서 두 번째 응답을 제공할 수 있습니다.
 
 ## 영구 캐시 {id="persistent_cache"}
 
@@ -56,7 +58,7 @@ val client = HttpClient(CIO) {
 ```
 
 * 공유 캐시에 저장할 수 있는 응답에는 [`publicStorage()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache/-http-cache/-config/public-storage.html) 함수를 사용합니다.
-* 프라이빗 캐시를 대상으로 하는 응답에는 [`privateStorage()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache/-http-cache/-config/private-storage.html) 함수를 사용합니다.
+* 프라이빗 캐시(개인 캐시)에 저장할 응답에는 [`privateStorage()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache/-http-cache/-config/private-storage.html) 함수를 사용합니다.
 
 > 전체 예제는 [client-caching](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-caching)을 참조하세요.
 >

@@ -1,14 +1,14 @@
 # ToolDescriptorSchemer
 
-`ToolDescriptorSchemer` 是一個擴充點，負責將 `ToolDescriptor` 轉換為與特定 LLM 提供者相容的 JSON Schema 物件。它可以用 Kotlin 和 Java 實作。
+`ToolDescriptorSchemer` 是一個擴充點，可將 `ToolDescriptor` 轉換為與特定 LLM 提供者相容的 JSON Schema 物件。它可以透過 Kotlin 與 Java 實作。
 
-關鍵點：
+重點：
 
 - 位置：`ai.koog.agents.core.tools.serialization.ToolDescriptorSchemer`
-- 規範：單個函式 `scheme(toolDescriptor: ToolDescriptor): JsonObject` 或 `generate(ToolDescriptor toolDescriptor): JsonObject` (Java)
+- 協定：單一函式 `scheme(toolDescriptor: ToolDescriptor): JsonObject` 或 `generate(ToolDescriptor toolDescriptor): JsonObject` (Java)
 - 提供的實作：
-  - `OpenAICompatibleToolDescriptorSchemer` — 產生與 OpenAI 風格的函式/工具定義相容的架構 (schema)。
-  - `OllamaToolDescriptorSchemer` — 產生與 Ollama 工具 JSON 相容的架構 (schema)。
+  - `OpenAICompatibleToolDescriptorSchemer` — 產生與 OpenAI 風格函式／工具定義相容的 Schema。
+  - `OllamaToolDescriptorSchemer` — 產生與 Ollama 工具 JSON 相容的 Schema。
 
 <!--- INCLUDE
 import ai.koog.agents.core.tools.ToolDescriptor
@@ -24,13 +24,13 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
 ```
 <!--- KNIT example-tool-descriptor-schemer-01.kt -->
 
-## 為什麼要使用它 {id="why-use-it"}
+## 為何使用 {id="why-use-it"}
 
-如果您想為 Kotlin 或 Java 中現有或新的 LLM 提供者提供自訂架構 (scheme)，請實作此介面以將 Koog 的 `ToolDescriptor` 轉換為預期的 JSON Schema 格式。
+如果你想在 Kotlin 或 Java 中為現有或新的 LLM 提供者提供自訂架構 (scheme)，可實作此介面以將 Koog 的 `ToolDescriptor` 轉換為預期的 JSON Schema 格式。
 
 ## 實作範例 {id="implementation-example"}
 
-以下是一個 Kotlin 和 Java 的極簡自訂實作，僅呈現參數型別的子集，用以說明如何接入 SPI。實際實作應涵蓋所有 `ToolParameterType`（String、Integer、Float、Boolean、Null、Enum、List、Object、AnyOf）。
+以下是 Kotlin 與 Java 的最小自訂實作，僅呈現參數型別的子集以示範如何插入 SPI。實際實作應涵蓋所有 `ToolParameterType`（String、Integer、Float、Boolean、Null、Enum、List、Object、AnyOf）。
 
 === "Kotlin"
 
@@ -62,7 +62,7 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
                                 put("type", "string")
                                 putJsonArray("enum") { t.entries.forEach { add(JsonPrimitive(it)) } }
                             }
-                            else -> put("type", "string") // 為了簡潔起見的備援方案
+                            else -> put("type", "string") // 為求簡潔的備援處理
                         }
                     })
                 }
@@ -88,7 +88,7 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
             Map<String, JsonElement> root = new LinkedHashMap<>();
             root.put("type", JsonPrimitive("object"));
 
-            // 屬性
+            // properties
             Map<String, JsonElement> props = new LinkedHashMap<>();
             for (ToolParameterDescriptor p : concat(toolDescriptor.getRequiredParameters(), toolDescriptor.getOptionalParameters())) {
                 Map<String, JsonElement> prop = new LinkedHashMap<>();
@@ -106,14 +106,14 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
                     for (String e : entries) enumVals.add(JsonPrimitive(e));
                     prop.put("enum", new JsonArray(enumVals));
                 } else {
-                    prop.put("type", JsonPrimitive("string")); // 為了簡潔起見的備援方案
+                    prop.put("type", JsonPrimitive("string")); // 為求簡潔的備援處理
                 }
 
-                props.put(p.getName(), new JsonObject(props));
+                props.put(p.getName(), new JsonObject(prop));
             }
             root.put("properties", new JsonObject(props));
 
-            // 必要陣列
+            // required 陣列
             List<JsonElement> required = new ArrayList<>();
             for (ToolParameterDescriptor p : toolDescriptor.getRequiredParameters()) {
                 required.add(JsonPrimitive(p.getName()));
@@ -133,11 +133,11 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
     ```
     <!--- KNIT example-tool-descriptor-schemer-java-01.java -->
 
-## 搭配用戶端的使用範例 {id="using-with-a-client"}
+## 與用戶端搭配使用 {id="using-with-a-client"}
 
-通常您不需要直接呼叫 schemer。Koog 用戶端接受 `ToolDescriptor` 物件清單，並在為提供者序列化請求時，於內部套用正確的 schemer。
+通常情況下，你不需要直接呼叫 schemer。Koog 用戶端接受 `ToolDescriptor` 物件清單，並在序列化提供者的請求時於內部套用正確的 schemer。
 
-下面的範例定義了一個簡單的工具，並將其傳遞給 OpenAI 用戶端。用戶端將在底層使用 `OpenAICompatibleToolDescriptorSchemer` 來建置 JSON 架構。
+下方範例定義了一個簡單的工具並將其傳遞給 OpenAI 用戶端。該用戶端將在底層使用 `OpenAICompatibleToolDescriptorSchemer` 來建構 JSON Schema。
 
 === "Kotlin"
 
@@ -170,7 +170,7 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
                                 put("type", "string")
                                 putJsonArray("enum") { t.entries.forEach { add(JsonPrimitive(it)) } }
                             }
-                            else -> put("type", "string") // 為了簡潔起見的備援方案
+                            else -> put("type", "string") // 為求簡潔的備援處理
                         }
                     })
                 }
@@ -214,7 +214,7 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
     **/
     -->
     ```java
-    // 擴充 OpenAI 相容 schemer 的自訂 schemer 在文件中僅提供 Kotlin 版本；Java 範例中我們重複使用上方的 MinimalSchemer。
+    // 在文件中，繼承 OpenAI 相容類別的自訂 schemer 僅提供 Kotlin 範例；此處 Java 範例重複使用上方的 MinimalSchemer。
     OpenAILLMClient client = openAIClient(System.getenv("OPENAI_API_KEY"), new OpenAIClientSettings(), null, null, new OpenAICompatibleToolDescriptorSchemaGenerator());
     
     ToolDescriptor getUserTool = new ToolDescriptor(
@@ -236,7 +236,7 @@ fun generate(toolDescriptor: ToolDescriptor): JsonObject
     ```
     <!--- KNIT example-tool-descriptor-schemer-java-02.java -->
 
-如果您需要直接存取產生的架構（用於偵錯或自訂傳輸），您可以具現化特定提供者的 schemer 並自行序列化 JSON：
+如果你需要直接存取產生的 Schema（用於偵錯或自訂傳輸），你可以具現化特定提供者的 schemer 並自行序列化 JSON：
 
 === "Kotlin"
 

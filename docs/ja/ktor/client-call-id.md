@@ -1,4 +1,4 @@
-[//]: # (title: Ktor Client におけるリクエストのトレース)
+[//]: # (title: Ktor Client でのリクエストの追跡)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="client-plugin"/>
@@ -13,42 +13,47 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="client-call-id"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-%plugin_name% クライアントプラグインを使用すると、一意のコール ID を使用してクライアントリクエストをトレースできます。
+%plugin_name% クライアントプラグインを使用すると、一意のコール ID を使ってクライアントリクエストを追跡できます。
 </link-summary>
 
-%plugin_name% プラグインを使用すると、一意のコール ID を使ってクライアントリクエストをエンドツーエンドでトレースできます。リクエストがいくつのサービスを経由するかに関係なく呼び出しを追跡できるため、マイクロサービスアーキテクチャで特に役立ちます。
+%plugin_name% プラグインを使用すると、一意のコール ID を使ってクライアントリクエストをエンドツーエンドで追跡できます。これは、リクエストがいくつのサービスを経由するかに関係なく呼び出しを追跡できるため、マイクロサービスアーキテクチャで特に役立ちます。
 
-呼び出し元のスコープには、すでにコルーチンコンテキスト内にコール ID が存在している場合があります。デフォルトでは、プラグインは現在のコンテキストを使用してコール ID を取得し、`HttpHeaders.XRequestId` ヘッダーを使用して特定の呼び出しのコンテキストに追加します。
+呼び出しスコープのコルーチンコンテキストには、すでにコール ID が含まれている場合があります。デフォルトでは、プラグインは現在のコンテキストを使用してコール ID を取得し、`HttpHeaders.XRequestId` ヘッダーを使用して特定の呼び出しのコンテキストに追加します。
 
-さらに、スコープにコール ID がない場合でも、[プラグインを設定](#configure)して新しいコール ID を生成および適用できます。
+さらに、スコープにコール ID がない場合でも、プラグインを[設定](#configure)して新しいコール ID を生成および適用できます。
 
-> サーバー側では、Ktor はクライアントリクエストをトレースするための [CallId](server-call-id.md) プラグインを提供しています。
+> サーバー側では、Ktor はクライアントリクエストを追跡するための [CallId](server-call-id.md) プラグインを提供しています。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記コードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記コードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -59,12 +64,12 @@
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した <Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
+    <code>%plugin_name%</code> をインストールする方法の例を以下に示します:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数呼び出し内。
+        <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
         <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
@@ -85,9 +90,9 @@
 
 ### コール ID の生成 {id="generate-a-call-id"}
 
-特定のリクエストに対して、次のいずれかの方法でコール ID を生成します。
+次のいずれかの方法で、特定のリクエストに対するコール ID を生成します:
 
-* デフォルトで有効になっている `useCoroutineContext` プロパティは、現在の `CoroutineContext` を使用してコール ID を取得するジェネレーターを追加します。この機能を無効にするには、`useCoroutineContext` を `false` に設定します。
+* デフォルトで有効になっている `useCoroutineContext` プロパティは、現在の `CoroutineContext` を使用してコール ID を取得するジェネレーターを追加します。この機能を無効にするには、`useCoroutineContext` を `false` に設定します:
 
  ```kotlin
  install(CallId) {
@@ -95,9 +100,9 @@
  }
  ```
 
-> Ktor サーバーでは、[CallId プラグイン](server-call-id.md)を使用して `CoroutineContext` にコール ID を追加します。
+> Ktor サーバーでは、[CallId プラグイン](server-call-id.md)を使用してコール ID を `CoroutineContext` に追加します。
 
-* `generate()` 関数を使用すると、送信リクエスト用のコール ID を生成できます。コール ID の生成に失敗した場合は、`null` を返します。
+* `generate()` 関数を使用すると、送信リクエストのコール ID を生成できます。コール ID の生成に失敗した場合、`null` を返します。
 
  ```kotlin
  install(CallId) {
@@ -105,11 +110,11 @@
  }
  ```
 
-コール ID を生成するために複数のメソッドを使用できます。この場合、最初の null 以外の値が適用されます。
+コール ID を生成するために複数の方法を使用できます。この場合、最初の null 以外の値が適用されます。
 
 ### コール ID の追加 {id="add-a-call-id"}
 
-コール ID を取得した後、リクエストに追加するための次のオプションが利用可能です。
+コール ID を取得した後、リクエストに追加するための次のオプションが利用可能です:
 
 * `intercept()` 関数を使用すると、`CallIdInterceptor` を使用してリクエストにコール ID を追加できます。
 
@@ -121,7 +126,7 @@
  }
  ```
 
-* `addToHeader()` 関数は、指定されたヘッダーにコール ID を追加します。ヘッダーをパラメータとして受け取り、デフォルトは `HttpHeaders.XRequestId` です。
+* `addToHeader()` 関数は、指定されたヘッダーにコール ID を追加します。パラメーターとしてヘッダーを受け取り、デフォルトは `HttpHeaders.XRequestId` です。
 
  ```kotlin
  install(CallId) {
@@ -131,7 +136,7 @@
 
 ## 例 {id="example"}
 
-以下の例では、Ktor クライアント用の `%plugin_name%` プラグインを設定して、新しいコール ID を生成し、それをヘッダーに追加します。
+以下の例では、Ktor クライアント用の `%plugin_name%` プラグインが、新しいコール ID を生成してヘッダーに追加するように設定されています:
 
  ```kotlin
  val client = HttpClient(CIO) {
@@ -142,9 +147,9 @@
  }
  ```
 
-このプラグインは、コルーチンコンテキストを使用してコール ID を取得し、`generate()` 関数を利用して新しいコール ID を生成します。その後、最初の null 以外のコール ID が `addToHeader()` 関数を使用してリクエストヘッダーに適用されます。
+プラグインはコルーチンコンテキストを使用してコール ID を取得し、`generate()` 関数を利用して新しいコール ID を生成します。その後、`addToHeader()` 関数を使用して、最初の null 以外のコール ID がリクエストヘッダーに適用されます。
 
-Ktor サーバー側では、[サーバー用 CallId プラグイン](server-call-id.md)の [retrieve](server-call-id.md#retrieve) 関数を使用して、ヘッダーからコール ID を取得できます。
+Ktor サーバーでは、[サーバー用 CallId プラグイン](server-call-id.md)の [retrieve](server-call-id.md#retrieve) 関数を使用して、ヘッダーからコール ID を取得できます。
 
  ```kotlin
  install(CallId) {
@@ -152,6 +157,6 @@ Ktor サーバー側では、[サーバー用 CallId プラグイン](server-cal
  }
  ```
 
-このようにして、Ktor サーバーはリクエストの指定されたヘッダーから ID を取得し、それを呼び出しの `callId` プロパティに適用します。
+このようにして、Ktor サーバーはリクエストの指定されたヘッダーの ID を取得し、呼び出しの `callId` プロパティに適用します。
 
 完全な例については、[client-call-id](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-call-id) を参照してください。

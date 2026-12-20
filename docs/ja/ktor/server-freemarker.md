@@ -15,35 +15,41 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="freemarker"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✖️
+    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-Ktorでは、[FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.server.freemarker/-free-marker)プラグインをインストールすることで、アプリケーション内のビューとして[FreeMarkerテンプレート](https://freemarker.apache.org/)を使用できます。
+Ktor では、[FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.server.freemarker/-free-marker) プラグインをインストールすることで、アプリケーション内で [FreeMarker テンプレート](https://freemarker.apache.org/) をビューとして使用できます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>を使用するには、ビルドスクリプトに<code>%artifact_name%</code>アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -51,18 +57,19 @@ Ktorでは、[FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.ser
     </TabItem>
 </Tabs>
 
-## FreeMarkerのインストール {id="install_plugin"}
+## FreeMarker のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに<code>%plugin_name%</code>プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の<code>install</code>関数に渡します。
-    以下の例は、<code>%plugin_name%</code>をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、
+    指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code>関数の呼び出し内。
+        <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
-        <code>Application</code>クラスで明示的に定義された<code>module()</code>拡張関数内。
+        <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -74,11 +81,11 @@ Ktorでは、[FreeMarker](https://api.ktor.io/ktor-server-freemarker/io.ktor.ser
     </TabItem>
 </Tabs>
 
-`install`ブロック内では、FreeMarkerテンプレートを読み込むための目的の[TemplateLoader][freemarker_template_loading]を[設定](#configure)できます。
+`install` ブロック内では、FreeMarker テンプレートを読み込むための適切な [TemplateLoader][freemarker_template_loading] を[設定](#configure)できます。
 
-## FreeMarkerの設定 {id="configure"}
+## FreeMarker の設定 {id="configure"}
 ### テンプレート読み込みの設定 {id="template_loading"}
-テンプレートを読み込むには、`templateLoader`プロパティに必要な[TemplateLoader][freemarker_template_loading]型を割り当てる必要があります。例えば、以下のコードスニペットにより、Ktorは現在のクラスパスを基準として`templates`パッケージ内のテンプレートを検索できるようになります。
+テンプレートを読み込むには、`templateLoader` プロパティに必要な [TemplateLoader][freemarker_template_loading] のタイプを代入する必要があります。例えば、以下のコードスニペットにより、Ktor は現在のクラスパスを基準とした `templates` パッケージ内からテンプレートを検索できるようになります:
 ```kotlin
 import freemarker.cache.*
 import io.ktor.server.application.*
@@ -92,7 +99,7 @@ fun Application.module() {
 ```
 
 ### レスポンスとしてテンプレートを送信する {id="use_template"}
-`resources/templates`に`index.ftl`テンプレートがあると仮定します。
+`resources/templates` に `index.ftl` テンプレートがあるとします:
 ```html
 <html>
     <body>
@@ -101,12 +108,12 @@ fun Application.module() {
 </html>
 ```
 
-ユーザーのデータモデルは以下のようになります。
+ユーザーのデータモデルは以下のようになります:
 ```kotlin
 data class User(val id: Int, val name: String)
 ```
 
-指定した[ルート](server-routing.md)でこのテンプレートを使用するには、次のように`call.respond`メソッドに`FreeMarkerContent`を渡します。
+指定された[ルート](server-routing.md)でテンプレートを使用するには、次のように `call.respond` メソッドに `FreeMarkerContent` を渡します:
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")

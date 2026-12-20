@@ -7,15 +7,17 @@
 <b>必要な依存関係</b>: <code>io.ktor:ktor-client-auth</code>
 </p>
 <var name="example_name" value="client-auth-oauth-google"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-Bearer 認証では、_Bearer トークン_（bearer tokens）と呼ばれるセキュリティトークンを使用します。これらのトークンは、Google、Facebook、X などの外部プロバイダーを通じてユーザーを認可するための OAuth 2.0 フローで一般的に使用されます。
+Bearer 認証では、_bearer token_（ベアラートークン）と呼ばれるセキュリティトークンを使用します。これらのトークンは、Google、Facebook、X などの外部プロバイダーを通じてユーザーを認可するための OAuth 2.0 フローで一般的に使用されます。
 
 OAuth プロセスの詳細については、[Ktor サーバーのドキュメントの OAuth 認可フローセクション](server-oauth.md#flow)を参照してください。
 
@@ -27,30 +29,34 @@ OAuth プロセスの詳細については、[Ktor サーバーのドキュメ�
 
 <var name="artifact_name" value="ktor-client-auth"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.auth"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
         <code-block lang="XML" code="            &lt;dependency&gt;&#10;                &lt;groupId&gt;io.ktor&lt;/groupId&gt;&#10;                &lt;artifactId&gt;%artifact_name%-jvm&lt;/artifactId&gt;&#10;                &lt;version&gt;${ktor_version}&lt;/version&gt;&#10;            &lt;/dependency&gt;"/>
     </TabItem>
 </Tabs>
+
 <tip>
-    Ktor クライアントに必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="既存のプロジェクトにクライアントの依存関係を追加する方法を学びます。">クライアントの依存関係の追加</Links> を参照してください。
+    Ktor クライアントに必要なアーティファクトの詳細については、<Links href="client-dependencies.md" summary="Learn how to add client dependencies to an existing project.">クライアント依存関係の追加</Links> を参照してください。
 </tip>
 
 ## Bearer 認証の設定 {id="configure"}
 
-Ktor クライアントでは、`Bearer` スキームを使用して `Authorization` ヘッダーでトークンを送信できます。また、トークンの有効期限が切れたときにトークンをリフレッシュするロジックを定義することもできます。
+Ktor クライアントを使用すると、`Bearer` スキームを使用して `Authorization` ヘッダーでトークンを送信できます。また、トークンの有効期限が切れたときにトークンをリフレッシュするロジックを定義することもできます。
 
 Bearer 認証を設定するには、`Auth` プラグインをインストールし、`bearer` プロバイダーを設定します。
 
@@ -70,7 +76,7 @@ val client = HttpClient(CIO) {
 
 ### トークンの読み込み {id="load-tokens"}
 
-初回アクセストークンおよびリフレッシュトークンを提供するには、`loadTokens {}` コールバックを使用します。通常、このコールバックはローカルストレージからキャッシュされたトークンを読み込み、それらを `BearerTokens` インスタンスとして返します。
+`loadTokens {}` コールバックを使用して、初期のアクセストークンおよびリフレッシュトークンを提供します。通常、このコールバックはローカルストレージからキャッシュされたトークンを読み込み、それらを `BearerTokens` インスタンスとして返します。
 
 ```kotlin
 install(Auth) {
@@ -92,7 +98,7 @@ Authorization: Bearer abc123
 
 ### トークンのリフレッシュ {id="refresh-tokens"}
 
-現在のアクセストークンが無効になったときにクライアントが新しいトークンを取得する方法を定義するには、`refreshTokens {}` コールバックを使用します。
+`refreshTokens {}` コールバックを使用して、現在のアクセストークンが無効になったときにクライアントが新しいトークンを取得する方法を定義します。
 
 ```kotlin
 install(Auth) {
@@ -110,23 +116,23 @@ install(Auth) {
    
 1. クライアントが無効なアクセストークンを使用して保護されたリソースにリクエストを送信します。
 2. リソースサーバーが `401 Unauthorized` レスポンスを返します。
-3. クライアントは自動的に `refreshTokens {}` コールバックを呼び出して新しいトークンを取得します。
-4. クライアントは新しいトークンを使用して、保護されたリソースへのリクエストを再試行します。
+3. クライアントが自動的に `refreshTokens {}` コールバックを呼び出し、新しいトークンを取得します。
+4. クライアントが新しいトークンを使用して保護されたリソースへのリクエストを再試行します。
 
-複数のリクエストが同時に `401 Unauthorized` で失敗した場合でも、クライアントはトークンのリフレッシュを一度だけ実行します。`401` レスポンスを最初に受信したリクエストが `refreshTokens {}` コールバックをトリガーします。他のリクエストはリフレッシュ操作が完了するのを待機し、その後新しいトークンで再試行されます。
+複数のリクエストが同時に `401 Unauthorized` で失敗した場合、クライアントはトークンのリフレッシュを一度だけ実行します。`401` レスポンスを受信した最初のリクエストが `refreshTokens {}` コールバックをトリガーします。他のリクエストはリフレッシュ操作が完了するのを待機し、その後新しいトークンで再試行されます。
 
-> [複数のプロバイダー](client-auth.md#realm)がインストールされている場合、レスポンスには `WWW-Authenticate` ヘッダーが含まれている必要があります。
-> クライアントに認証プロバイダーが1つだけインストールされている場合、Ktor は `WWW-Authenticate` ヘッダーが見つからない場合や別のスキームが指定されている場合でも、`401 Unauthorized` レスポンスに対してそのプロバイダーを試行します。
+> [複数のプロバイダー](client-auth.md#realm)がインストールされている場合、レスポンスに `WWW-Authenticate` ヘッダーが含まれている必要があります。
+> クライアントに認証プロバイダーが1つだけインストールされている場合、Ktor は `WWW-Authenticate` ヘッダーが見つからない場合や異なるスキームを指定している場合でも、`401 Unauthorized` レスポンスに対してそのプロバイダーを試行します。
 >
 {style="tip"}
 
-### 401 を待たずに認証情報を送信する {id="send-credentials-without-waiting-for-401"}
+### 401 を待たずに認証情報を送信 {id="send-credentials-without-waiting-for-401"}
 
 デフォルトでは、クライアントは `401 Unauthorized` レスポンスを受信した後にのみ認証情報を送信します。
 
 `sendWithoutRequest {}` コールバック関数を使用すると、この動作をオーバーライドできます。このコールバックは、クライアントがリクエストを送信する前に認証情報を付加すべきかどうかを決定します。
 
-例えば、次の設定では、Google API へのアクセス時に常にトークンを送信します。
+例えば、以下の設定では、Google API にアクセスする際に常にトークンを送信します。
 
 ```kotlin
 install(Auth) {
@@ -141,9 +147,9 @@ install(Auth) {
 
 ### トークンのキャッシュ {id="cache-tokens"}
 
-リクエスト間で Bearer トークンをキャッシュするかどうかを制御するには、`cacheTokens` プロパティを使用します。
+`cacheTokens` プロパティを使用して、リクエスト間で Bearer トークンをキャッシュするかどうかを制御します。
 
-キャッシングが無効になっている場合、クライアントはリクエストごとに `loadTokens {}` 関数を呼び出します。
+キャッシュが無効になっている場合、クライアントはリクエストごとに `loadTokens {}` 関数を呼び出します。
    
 ```kotlin
 install(Auth) {
@@ -156,17 +162,17 @@ install(Auth) {
 }
 ```
 
-キャッシングの無効化は、トークンが頻繁に変更される場合に役立ちます。
+キャッシュを無効にすることは、トークンが頻繁に変更される場合に役立ちます。
    
-> キャッシュされた認証情報をプログラムでクリアする詳細については、一般的な [トークンのキャッシュとキャッシュ制御](client-auth.md#token-caching) のドキュメントを参照してください。
+> プログラムによってキャッシュされた認証情報をクリアする詳細については、一般的な[トークンのキャッシュとキャッシュ制御](client-auth.md#token-caching)のドキュメントを参照してください。
 > 
 {style="tip"}
 
-## 例: Google API へのアクセスに Bearer 認証を使用する {id="example-oauth-google"}
+## 例: Bearer 認証を使用した Google API へのアクセス {id="example-oauth-google"}
 
-この例では、認証と認可に [OAuth 2.0 プロトコル](https://developers.google.com/identity/protocols/oauth2) を使用する Google API で Bearer 認証を使用する方法を示します。
+この例では、認証と認可に [OAuth 2.0 プロトコル](https://developers.google.com/identity/protocols/oauth2)を使用する Google API で Bearer 認証を使用する方法を説明します。
 
-サンプルアプリケーション [client-auth-oauth-google](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-auth-oauth-google) は、ユーザーの Google プロフィール情報を取得します。
+サンプルアプリケーションの [client-auth-oauth-google](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-auth-oauth-google) は、ユーザーの Google プロファイル情報を取得します。
 
 ### クライアント認証情報の取得 {id="google-client-credentials"}
 
@@ -178,7 +184,7 @@ Google API にアクセスするには、まず OAuth クライアント認証�
 
 ### OAuth 認可フロー {id="oauth-flow"}
 
-OAuth 認可フローは、次の手順で構成されます。
+OAuth 認可フローは以下のステップで構成されます。
 
 1. クライアントがリソースオーナーに[認可リクエスト](#step1)を送信します。
 2. リソースオーナーが[認可コードを返します](#step2)。
@@ -186,18 +192,18 @@ OAuth 認可フローは、次の手順で構成されます。
 4. 認可サーバーが[アクセストークンとリフレッシュトークンを返します](#step4)。
 5. クライアントが[アクセストークンを使用してリソースサーバーにリクエストを送信します](#step5)。
 6. リソースサーバーが[保護されたリソースを返します](#step6)。
-7. アクセストークンの有効期限が切れた後、クライアントは[期限切れのトークンでリクエストを送信します](#step7)。
+7. アクセストークンの有効期限が切れた後、クライアントが[期限切れのトークンでリクエストを送信します](#step7)。
 8. リソースサーバーが [401 Unauthorized で応答します](#step8)。
 9. クライアントが認可サーバーに[リフレッシュトークンを送信します](#step9)。
 10. 認可サーバーが[新しいアクセストークンとリフレッシュトークンを返します](#step10)。
 11. クライアントが[新しいアクセストークンを使用してリソースサーバーに新しいリクエストを送信します](#step11)。
 12. リソースサーバーが[保護されたリソースを返します](#step12)。
 
-以下のセクションでは、Ktor クライアントが各ステップをどのように実装するかを説明します。
+以降のセクションでは、Ktor クライアントが各ステップをどのように実装するかを説明します。
 
 #### 認可リクエスト {id="step1"}
 
-まず、必要な権限を要求するために使用する認可 URL を構築します。これは、必要なクエリパラメータを追加することで行います。
+まず、必要な権限を要求するために使用される認可 URL を構築します。これは、必要なクエリパラメータを追加することで行います。
 
 ```kotlin
 val authorizationUrlQuery = parameters {
@@ -212,22 +218,22 @@ println("Open a link above, get the authorization code, insert it below, and pre
 ```
 
 - `client_id`: Google API へのアクセスに使用される [OAuth クライアント ID](#google-client-credentials)。
-- `scope`: アプリケーションから要求される権限。この場合は、ユーザーのプロフィールに関する情報です。
+- `scope`: アプリケーションによって要求される権限。この場合は、ユーザーのプロファイルに関する情報です。
 - `response_type`: アクセストークンを取得するために使用されるグラントタイプ。認可コードを取得するために `"code"` に設定します。
-- `redirect_uri`: `http://127.0.0.1:8080` の値は、認可コードを取得するために _ループバック IP アドレス_ フローが使用されることを示します。
+- `redirect_uri`: `http://127.0.0.1:8080` という値は、認可コードを取得するために _Loopback IP address_（ループバック IP アドレス）フローが使用されることを示します。
    > この URL を使用して認可コードを受信するには、アプリケーションがローカル Web サーバーでリッスンしている必要があります。
-   > 例えば、[Ktor サーバー](server-create-and-configure.topic)を使用してクエリパラメータとして認可コードを取得できます。
+   > たとえば、[Ktor サーバー](server-create-and-configure.topic)を使用してクエリパラメータとして認可コードを取得できます。
 - `access_type`: ユーザーがブラウザにいない場合でもアプリケーションがアクセストークンをリフレッシュできるように、`offline` に設定します。
 
-#### 認可グラント (認可コード) {id="step2"}
+#### 認可グラント（コード） {id="step2"}
 
-アクセスを許可すると、ブラウザは認可コードを返します。そのコードをコピーして変数に保存します。
+アクセスを許可した後、ブラウザは認可コードを返します。そのコードをコピーして変数に保存します。
 
 ```kotlin
 val authorizationCode = readln()
 ```
 
-#### 認可コードをトークンと交換する {id="step3"}
+#### 認可コードとトークンの交換 {id="step3"}
 
 次に、認可コードをトークンと交換します。これを行うには、クライアントを作成し、JSON シリアライザーを指定して [`ContentNegotiation`](client-serialization.md) プラグインをインストールします。
 
@@ -241,7 +247,7 @@ val client = HttpClient(CIO) {
 
 このシリアライザーは、Google OAuth トークンエンドポイントから受信したトークンをデシリアライズするために必要です。
 
-作成したクライアントを使用して、認可コードとその他の必要なオプションを[フォームパラメータ](client-requests.md#form_parameters)としてトークンエンドポイントに渡します。
+作成したクライアントを使用して、認可コードおよびその他の必要なオプションを[フォームパラメータ](client-requests.md#form_parameters)としてトークンエンドポイントに渡します。
 
 ```kotlin
 val tokenInfo: TokenInfo = client.submitForm(
@@ -256,7 +262,7 @@ val tokenInfo: TokenInfo = client.submitForm(
 ).body()
 ```
 
-トークンエンドポイントは JSON レスポンスを返し、クライアントはそれを `TokenInfo` インスタンスにデシリアライズします。`TokenInfo` クラスは次のようになります。
+トークンエンドポイントは、クライアントが `TokenInfo` インスタンスにデシリアライズする JSON レスポンスを返します。`TokenInfo` クラスは次のようになります。
 
 ```kotlin
 import kotlinx.serialization.*
@@ -274,7 +280,7 @@ data class TokenInfo(
 
 #### トークンの保存 {id="step4"}
 
-トークンを受信したら、`loadTokens {}` および `refreshTokens {}` コールバックに渡せるように保存します。この例では、ストレージは `BearerTokens` のミュータブルリストです。
+トークンを受信したら、`loadTokens {}` および `refreshTokens {}` コールバックに提供できるように保存します。この例では、ストレージは `BearerTokens` の可変リスト（mutable list）です。
 
 ```kotlin
         val bearerTokenStorage = mutableListOf<BearerTokens>()
@@ -282,13 +288,13 @@ data class TokenInfo(
         bearerTokenStorage.add(BearerTokens(tokenInfo.accessToken, tokenInfo.refreshToken!!))
 ```
 
-> トークンストレージはクライアント設定内で使用されるため、[クライアントを初期化する](#step3)前に作成してください。
+> トークンストレージはクライアントの設定内で使用されるため、[クライアントの初期化](#step3)の前に作成してください。
 >
 {style="note"}
 
-#### 有効なトークンでリクエストを送信する {id="step5"}
+#### 有効なトークンを使用したリクエストの送信 {id="step5"}
 
-有効なトークンが利用可能になったため、クライアントは保護された Google API にリクエストを送信してユーザー情報を取得できます。
+有効なトークンが利用可能になったので、クライアントは保護された Google API にリクエストを送信してユーザー情報を取得できます。
 
 その前に、Bearer 認証を使用するようにクライアントを設定します。
 
@@ -311,12 +317,12 @@ data class TokenInfo(
         }
 ```
 
-次の設定が指定されています。
+以下の設定が指定されています。
 
 * `loadTokens` コールバックは、[ストレージ](#step4)からトークンを取得します。
-* `sendWithoutRequest {}` コールバックは、Google API を呼び出す際に `401 Unauthorized` レスポンスを待たずにアクセストークンを送信します。
+* `sendWithoutRequest {}` コールバックは、Google API の呼び出し時に `401 Unauthorized` レスポンスを待たずにアクセストークンを送信します。
 
-このクライアントを使用して、保護されたリソースにリクエストを送信できるようになりました。
+このクライアントを使用して、保護されたリソースにリクエストを行えるようになります。
 
 ```kotlin
 while (true) {
@@ -339,7 +345,7 @@ while (true) {
 
 #### 保護されたリソースへのアクセス {id="step6"}
 
-リソースサーバーはユーザーに関する情報を JSON 形式で返します。レスポンスを `UserInfo` クラスのインスタンスにデシリアライズして、個人向けの挨拶を表示できます。
+リソースサーバーは、ユーザーに関する情報を JSON 形式で返します。レスポンスを `UserInfo` クラスインスタンスにデシリアライズし、個別の挨拶を表示できます。
 
 ```kotlin
 val userInfo: UserInfo = response.body()
@@ -364,13 +370,13 @@ data class UserInfo(
 
 #### 期限切れトークンでのリクエスト {id="step7"}
 
-ある時点で、クライアントは [ステップ 5](#step5) のリクエストを繰り返しますが、期限切れのアクセストークンを使用します。
+ある時点で、クライアントは[ステップ 5](#step5)からのリクエストを繰り返しますが、アクセストークンの有効期限が切れています。
 
 #### 401 Unauthorized レスポンス {id="step8"}
 
-トークンが無効になると、リソースサーバーは `401 Unauthorized` レスポンスを返します。その後、クライアントは新しいトークンを取得する責任を持つ `refreshTokens {}` コールバックを呼び出します。
+トークンが無効になると、リソースサーバーは `401 Unauthorized` レスポンスを返します。その後、クライアントは新しいトークンの取得を担当する `refreshTokens {}` コールバックを呼び出します。
 
-> `401 Unauthorized` レスポンスは、エラーの詳細を含む JSON データを返します。これは[レスポンスを受信した際に処理する](#step12)必要があります。
+> `401 Unauthorized` レスポンスは、エラーの詳細を含む JSON データを返します。これは[レスポンスの受信時に処理](#step12)する必要があります。
 >
 {style="tip"}
 
@@ -395,13 +401,13 @@ install(Auth) {
 }
 ```
 
-`refreshTokens {}` コールバックはレシーバーとして `RefreshTokensParams` を使用し、次の設定にアクセスできるようにします。
+`refreshTokens {}` コールバックはレシーバーとして `RefreshTokensParams` を使用し、以下の設定にアクセスできます。
 
-* `client` インスタンス: フォームパラメータを送信するために使用できます。
-* `oldTokens` プロパティ: リフレッシュトークンにアクセスし、それをトークンエンドポイントに送信するために使用されます。
-* `HttpRequestBuilder.markAsRefreshTokenRequest()` 関数: リクエストをトークンリフレッシュリクエストとしてマークします。このようにマークされたリクエストは、認証の再試行メカニズムから除外されます。これにより、リフレッシュリクエスト自体が `401 Unauthorized` で失敗した場合にクライアントがトークンのリフレッシュを再試行するのを防ぎ、無限リフレッシュループを回避します。
+* フォームパラメータの送信に使用できる `client` インスタンス。
+* `oldTokens` プロパティは、リフレッシュトークンにアクセスしてトークンエンドポイントに送信するために使用されます。
+* `HttpRequestBuilder.markAsRefreshTokenRequest()` 関数は、リクエストをトークンリフレッシュリクエストとしてマークします。このようにマークされたリクエストは、認証の再試行メカニズムから除外されます。これにより、リフレッシュリクエスト自体が `401 Unauthorized` で失敗した場合にクライアントがトークンのリフレッシュを再度試行することを防ぎ、無限リフレッシュループを回避します。
 
-#### 更新されたトークンの保存 {id="step10"}
+#### リフレッシュされたトークンの保存 {id="step10"}
 
 新しいトークンを受信したら、それらを[トークンストレージ](#step4)に保存します。これにより、`refreshTokens {}` コールバックは次のようになります。
 
@@ -422,14 +428,14 @@ refreshTokens {
 
 #### 新しいトークンでのリクエスト {id="step11"}
 
-リフレッシュされたアクセストークンが保存されたため、保護されたリソースへの次のリクエストは成功するはずです。
+リフレッシュされたアクセストークンが保存されたことで、保護されたリソースへの次のリクエストは成功するはずです。
 ```kotlin
 val response: HttpResponse = client.get("https://www.googleapis.com/oauth2/v2/userinfo")
 ```
 
 #### API エラーの処理 {id="step12"}
 
-[`401 Unauthorized` レスポンス](#step8)がエラーの詳細を含む JSON データを返すことを考慮し、エラーレスポンスを `ErrorInfo` オブジェクトとして読み取るようにサンプルを更新します。
+[`401 Unauthorized` レスポンス](#step8)はエラー詳細を含む JSON データを返すため、エラーレスポンスを `ErrorInfo` オブジェクトとして読み取るようにサンプルを更新します。
 
 ```kotlin
 val response: HttpResponse = client.get("https://www.googleapis.com/oauth2/v2/userinfo")

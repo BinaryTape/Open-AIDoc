@@ -1,127 +1,155 @@
 [//]: # (title: Compose UI 預覽)
 
-您可以建立 _預覽 (preview)_ 可組合項，以便在 IDE（IntelliJ IDEA 和 Android Studio）中查看轉譯後的 UI，而無需執行模擬器。
-此 [Jetpack Compose 核心功能](https://developer.android.com/develop/ui/compose/tooling/previews) 可讓您在各種配置中透過測試資料輕鬆呈現個別元件的可視化效果。
-此外，您可以使用 [Compose Hot Reload](compose-hot-reload.md) 立即在執行於桌面 JVM 目標的即時應用程式中查看程式碼變更。
+你可以使用 `@Preview` 註解可組合函式 (composables)，無需執行模擬器即可在 IDE（IntelliJ IDEA 與 Android Studio）中檢視渲染後的 UI：
 
-> 若要在 Kotlin Multiplatform 專案的共用程式碼中啟用 Compose 預覽，您需要一個 Android 目標，因為預覽相依於 Android 程式庫。
+![在 IDE 中預覽可組合函式](compose-preview-split.png){width=700 style="block"}
+
+[Jetpack Compose 核心 `@Preview` 註解](https://developer.android.com/develop/ui/compose/tooling/previews)可讓你在各種組態下使用測試資料視覺化呈現個別組件。
+此外，你也可以使用 [Compose Hot Reload](compose-hot-reload.md)，即時在執行於桌面 JVM 目標的應用程式中查看程式碼變更。
+
+> 若要在 Kotlin Multiplatform 專案的通用程式碼中啟用 Compose 預覽，
+> 你需要一個 Android 目標，因為預覽功能依賴於 Android 程式庫。
 > 
 {style="note"}
 
-Compose Multiplatform 最初將有限的 `@Preview` 註解實作為自訂程式庫，但從 1.10.0 版本開始，此實作已被棄用，因為原始的 AndroidX 註解現在已完全支援多平台。
+從 Compose Multiplatform 1.10.0 開始，原本的 AndroidX `@Preview` 註解已支援多平台。
+它取代了早期版本中[功能有限的實作](#deprecated-annotation)。
 
-在此頁面中，您可以找到：
+在此頁面中，你可以找到：
 
-* [如何在不同專案配置的共用程式碼中啟用預覽](#preview-setup)，
-* [如何使用和自訂預覽](#use-previews) 以及其他參數，
-* [支援的 Compose Multiplatform、AGP 和註解組合概覽](#supported-configurations)。
+* [如何在不同專案組態下於通用程式碼中啟用預覽](#preview-setup)，
+* [如何使用其他參數來自訂與使用預覽](#use-previews)，
+* Compose Multiplatform、AGP 與註解的[支援組合總覽](#alternative-configurations)。
 
 ## 預覽設定 {id="preview-setup"}
 
-如果您是從頭開始，可以使用 IDE 精靈建立 **新專案**，該專案已預先配置完成。
+### 新專案 {id="new-project"}
 
-若要開始使用，只需安裝 [Kotlin Multiplatform IDE 外掛程式](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)，該外掛程式適用於 IntelliJ IDEA 和 Android Studio。
-新專案將包含一個標註有 `@Preview` 的即用型 `App` 函式：
+如果你是從頭開始，可以使用已預先配置好預覽支援的 IDE 精靈建立新專案：
 
-![IDE 中的預覽可組合項](compose-preview-split.png){width=700 style="block"}
+1. 安裝適用於 IntelliJ IDEA 與 Android Studio 的 [Kotlin Multiplatform IDE 外掛程式](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)。
+2. 依照 Kotlin Multiplatform 快速入門指南中的[建立專案章節](quickstart.md#create-a-project)進行操作。
 
-若要在 **現有專案** 中啟用預覽支援，請將必要的相依性新增至 KMP 模組的 `build.gradle.kts` 檔案：
+使用精靈建立的新專案會包含一個標有 `@Preview` 註解的 `App()` 函式：
 
-1. `commonMain` 原始碼集的註解相依性：根據 Compose Multiplatform 版本，選擇舊的或新的註解。
-2. classpath 上的工具相依性，其宣告取決於 Android 配置。
+![在 IDE 中預覽可組合函式](compose-preview-split-wizard.png){width=700 style="block"}
 
-註解相依性應指向其中一個 `@Preview` 實作，例如：
+### 現有專案 {id="existing-project"}
+
+若要在現有專案中啟用預覽支援：
+
+> 此設定假設你的專案已配置：
+> * Compose Multiplatform 1.10 或更新版本。
+> * Android 配置為 AGP 9.0 或更新版本。
+> 
+> 其他替代配置請參閱[專門章節](#alternative-configurations)。
+>
+{style="quote"}
+
+1. 將必要的相依性新增至包含共用 UI 的 KMP 模組之 `build.gradle.kts` 檔案中：
+   * `commonMain` 原始碼集的註解相依性：
+
+     ```kotlin
+     kotlin {
+         sourceSets {
+             commonMain.dependencies {
+                 implementation("org.jetbrains.compose.ui:ui-tooling-preview:%org.jetbrains.compose%")
+             }
+         }
+     }
+     ```
+
+   * Android 執行時 Classpath 上的工具相依性。在最外層的 `dependencies {}` 區塊中宣告該相依性：
+
+     ```kotlin
+     dependencies {
+         androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:%org.jetbrains.compose%")
+     }
+     ```
+
+2. 為可組合函式加上 `@Preview` 註解：
+
+   ```kotlin
+   import androidx.compose.foundation.layout.Box
+   import androidx.compose.material3.Text
+   import androidx.compose.runtime.Composable
+   import androidx.compose.ui.tooling.preview.Preview
+   
+   @Preview(widthDp = 50, heightDp = 50)
+   @Composable
+   fun SquareComposablePreview() {
+       Box {
+           Text("Hello World")
+       }
+   }
+   ```
+
+若要檢視預覽，請將編輯器切換至 **Split** 或 **Design** 模式：
+
+![在 IDE 中預覽可組合函式](compose-preview-split-existing-project.png){width=700 style="block"}
+
+如果預覽為空白，請建置專案或將其與 Gradle 檔案同步。
+
+## 使用預覽 {id="use-previews"}
+
+Compose Multiplatform 支援 Android 工具提供的完整預覽功能。
+你可以讓預覽具備互動性、將預覽複製為圖片，或以不同參數顯示同一個 `@Preview` 可組合函式的多個版本。
+
+若要進一步了解可用功能，請參閱 [Android 預覽指南](https://developer.android.com/develop/ui/compose/tooling/previews)。
+
+<video src="compose_preview_interactive_mode.mp4" alt="Interactive mode" width="350" preview-src="compose_preview_interactive_mode.png"/>
+
+透過配置其他參數，你可以控制 `@Composable` 函式在設計階段預覽中的渲染方式。
+`androidx.compose.ui.tooling.preview.Preview` 註解在通用程式碼中支援與 Android 相同的參數，例如：
+
+* `name`：預覽的顯示名稱。
+* `group`：預覽的群組名稱，可用於對相關預覽進行邏輯組織與選擇性顯示。
+* `widthDp`：最大寬度，單位為 [dp](https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp)。
+* `heightDp`：最大高度，單位為 dp。
+* `locale`：應用程式目前的語言代碼 (locale)。
+* `fontScale`：字型縮放比例，相對於基準密度縮放。
+* `showBackground`：決定是否在預覽中套用預設背景顏色的旗標。
+
+> 完整可用參數清單請參閱 [Android 官方文件](https://developer.android.com/develop/ui/compose/tooling/previews#preview-parameters)。
+> 
+{style="tip"}
+
+`androidx.compose.ui.tooling.preview` 套件也在通用程式碼中提供了其他預覽工具：
+* Multipreview 註解：`@PreviewLightDark`、`@PreviewScreenSizes`、`@PreviewFontScale`。
+* 搭配 `PreviewParameterProvider` 向預覽傳遞範例資料的 `@PreviewParameter` 註解。
+
+## 其他替代配置 {id="alternative-configurations"}
+
+在舊版本的 Compose Multiplatform 與 Android Gradle Plugin 中也可以啟用預覽：
+
+* Compose Multiplatform 1.10 或更新版本，搭配[已棄用的 `@Preview` 註解](#deprecated-annotation)，且 Android 配置為 AGP 9.0 或更新版本。
+* Compose Multiplatform 1.10 或更新版本，搭配新的或[已棄用的 `@Preview` 註解](#deprecated-annotation)，且 Android 配置為 AGP 8.x。
+* Compose Multiplatform 1.9，搭配[已棄用的 `@Preview` 註解](#deprecated-annotation)，且 Android 配置為 AGP 8.x。
+
+如果你使用的是 AGP 8.x，請使用 `debugImplementation` 代替 `androidRuntimeClasspath` 來[宣告工具相依性](#existing-project)。
+
+### 已棄用的註解（適用於 1.10.0 之前的 Compose Multiplatform 版本）{id="deprecated-annotation"}
+
+`org.jetbrains.compose.ui.tooling.preview.Preview` 是 `@Preview` 註解的第一個多平台實作，模擬了僅限 Android 的使用體驗。
+它支援的參數數量有限，但提供了基本的預覽功能。
+若要在你的共用程式碼中使用它，請[將執行時相依性新增至你的 `commonMain` 原始碼集](#existing-project)：
 
 ```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 新的註解，可在 CMP 1.10.0 及更高版本中使用
-            implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.10.0")
-            // 若要匯入新註解：
-            // import androidx.compose.ui.tooling.preview.Preview
-
-            // 舊的註解，在 CMP 1.10.0 中已棄用
-            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:1.10.0")
-            // 若要匯入舊註解：
-            // import org.jetbrains.compose.ui.tooling.preview.Preview
+            implementation("org.jetbrains.compose.components:components-ui-tooling-preview:<your-CMP-version>")
         }
     }
 }
 ```
 
-工具相依性應宣告在共用程式碼模組 `build.gradle.kts` 檔案的根 `dependencies {}` 區塊中，有兩種方式，具體取決於您的 [Android 目標配置](#android-target-configurations)：
+自 Compose Multiplatform 1.10 起已棄用此註解。編譯器會在每次使用時回報警告。
 
-* 如果您使用 `com.android.application` 或 `com.android.library` 外掛程式：
+## 接續閱讀 {id="what-s-next"}
 
-    ```kotlin
-    dependencies {
-        debugImplementation("org.jetbrains.compose.ui:ui-tooling:1.10.0")
-    }
-    ```
-* 如果您使用 `com.android.kotlin.multiplatform.library` 外掛程式：
-
-    ```kotlin
-    dependencies {
-        androidRuntimeClasspath("org.jetbrains.compose.ui:ui-tooling:1.10.0")
-    }
-    ```
-
-## 使用預覽 {id="use-previews"}
-
-Compose Multiplatform 允許使用 Android 工具提供的完整預覽功能。
-您可以讓預覽具有互動性、將預覽複製為圖片，或以不同參數顯示相同 `@Preview` 可組合項的多個版本。
-如需可用功能的詳細資訊，請參閱 [Android 預覽指南](https://developer.android.com/develop/ui/compose/tooling/previews)。
-
-<video src="compose_preview_interactive_mode.mp4" alt="Interactive mode" width="350" preview-src="compose_preview_interactive_mode.png"/>
-
-透過配置其他參數，您可以控制 `@Composable` 函式在設計時預覽中的呈現方式。
-Compose Multiplatform 支援 `@Preview` 註解的以下參數：
-
-* `name`：預覽的顯示名稱。
-* `group`：預覽的群組名稱，可實現邏輯組織並選擇性顯示相關預覽。
-* `widthDp`：最大寬度，單位為 [dp](https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp)。
-* `heightDp`：最大高度，單位為 dp。
-* `locale`：應用程式的目前語系。
-* `showBackground`：決定是否對預覽套用預設背景顏色的旗標。
-* `backgroundColor`：定義預覽背景顏色的 32 位元 ARGB 顏色整數。
-
-## 支援的配置 {id="supported-configurations"}
-
-根據您的相依性版本和專案的配置樣式，有幾種支援的組合可用於啟用 Compose 預覽：
-
-* Compose Multiplatform 1.9，使用舊的 `@Preview` 註解，且 Android 使用 `androidTarget {}` 配置。
-* Compose Multiplatform 1.10，使用舊的 `@Preview` 註解，且 Android 使用 `androidTarget {}` 配置。
-* Compose Multiplatform 1.10，使用新的 `@Preview` 註解，且 Android 使用 `androidTarget {}` 配置。
-* Compose Multiplatform 1.10，使用新的 `@Preview` 註解，且 Android 配合 AGP 9.0 使用 `androidLibrary {}` 配置。有關升級 KMP 應用程式的詳細資訊，請參閱我們的 [AGP 9.0 遷移指南](multiplatform-project-agp-9-migration.md)。
-
-> IntelliJ IDEA 即將支援 AGP 9.0，預計將於 2026 年第 1 季推出。
->
-{style="note"}
-
-### 可用的註解 {id="available-annotations"}
-
-Compose Multiplatform 中有兩種 `@Preview` 註解可用：
-
-* `androidx.compose.ui.tooling.preview.Preview`
-  * 這是原始的 Android Jetpack 註解，自 Compose Multiplatform 1.10 起支援多平台。它支援共用程式碼中 Android 宣告的所有參數。
-  * 必要的執行時相依性為 `org.jetbrains.compose.ui:ui-tooling-preview`。
-  * 這是未來建議使用的註解。 
-* `org.jetbrains.compose.ui.tooling.preview.Preview`
-  * 這是該註解的第一個多平台實作，模擬了僅限 Android 的體驗。它支援有限數量的參數，但提供基本的預覽功能。
-  * 必要的執行時相依性為 `org.jetbrains.compose.components:components-ui-tooling-preview`。
-  * 此註解在 Compose Multiplatform 1.10 中已棄用。
-
-若要在您的共用程式碼中使用其中一個註解，請為您的 `commonMain` 原始碼集新增適當的執行時相依性，[如上所示](#preview-setup)。
-
-### Android 目標配置 {id="android-target-configurations"}
-
-如果您的專案使用 Android Gradle 外掛程式 8.x，則專案的 Kotlin Multiplatform 部分應使用 Android 應用程式 (`com.android.application`) 或 Android 程式庫 (`com.android.library`) 外掛程式，且 Android 配置包含在 `build.gradle.kts` 檔案的 `androidTarget {}` 區塊中。
-
-對於 Android Gradle 外掛程式 9.0，有一個新的 [KMP Android 程式庫外掛程式](https://developer.android.com/kotlin/multiplatform/plugin) (`com.android.kotlin.multiplatform.library`)，它引入了用於 Android 配置的 `androidLibrary {}` 區塊。雖然也可以在 AGP 8.x 中使用此外掛程式，但該組合存在已知問題，不建議使用。 
-
-> 最新穩定版的 Android Studio 已支援 AGP 9.0，但 IntelliJ IDEA 尚未支援，預計將於 2026 年第 1 季推出。
->
-{style="note"}
-
-有關升級到 AGP 9.0 的詳細資訊，請參閱 [我們的遷移頁面](multiplatform-project-agp-9-migration.md)。
+* 透過 [Compose Hot Reload](compose-hot-reload.md) 在執行中的桌面應用程式中查看程式碼變更。
+* 了解如何[測試 Compose Multiplatform UI](compose-test.md)。
+* 了解 [Compose Multiplatform 與 Jetpack Compose 的關係](compose-multiplatform-and-jetpack-compose.md)。
+* 了解如何[將專案遷移至 AGP 9.0](multiplatform-project-agp-9-migration.md)。
+* 瀏覽 [Android 預覽指南](https://developer.android.com/develop/ui/compose/tooling/previews)。

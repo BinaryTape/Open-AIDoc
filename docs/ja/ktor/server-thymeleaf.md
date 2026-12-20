@@ -13,15 +13,18 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="thymeleaf"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native server</Links> のサポート</b>: ✖️
 </p>
+
 </tldr>
 
 Ktor では、[Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf) プラグインをインストールすることで、アプリケーション内で [Thymeleaf テンプレート](https://www.thymeleaf.org/) をビューとして使用できます。
@@ -31,6 +34,7 @@ Ktor では、[Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 <p>
     <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -54,12 +58,12 @@ Ktor では、[Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 ## Thymeleaf のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
+    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
     以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数呼び出し内。
+        <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
         <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
@@ -76,7 +80,7 @@ Ktor では、[Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 
 ## Thymeleaf の設定 {id="configure"}
 ### テンプレート読み込みの設定 {id="template_loading"}
-`install` ブロック内で、`ClassLoaderTemplateResolver` を設定できます。例えば、以下のコードスニペットは、Ktor が現在のクラスパスを基準として `templates` パッケージ内の `*.html` テンプレートを検索できるようにします:
+`install` ブロック内で、`ClassLoaderTemplateResolver` を設定できます。例えば、以下のコードスニペットは、Ktor が現在のクラスパスを基準にした `templates` パッケージ内の `*.html` テンプレートを検索できるようにします:
 ```kotlin
 import io.ktor.server.application.*
 import io.ktor.server.thymeleaf.*
@@ -93,7 +97,7 @@ fun Application.module() {
 }
 ```
 
-### レスポンスとしてテンプレートを送信する {id="use_template"}
+### レスポンスでテンプレートを送信する {id="use_template"}
 `resources/templates` に `index.html` テンプレートがあるとします:
 ```html
 <html xmlns:th="http://www.thymeleaf.org">
@@ -103,12 +107,12 @@ fun Application.module() {
 </html>
 ```
 
-ユーザーのデータモデルは以下のようになります:
+ユーザーのデータモデルは次のようになります:
 ```kotlin
 data class User(val id: Int, val name: String)
 ```
 
-指定された[ルート](server-routing.md)でテンプレートを使用するには、次のように [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html) を `call.respond` メソッドに渡します:
+指定した[ルート](server-routing.md)でテンプレートを使用するには、以下のように [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html) を `call.respond` メソッドに渡します:
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")
@@ -118,7 +122,7 @@ get("/index") {
 
 ## 例: Thymeleaf テンプレートの自動リロード {id="auto-reload"}
 
-以下の例は、[開発モード](server-development-mode.topic)が使用されているときに Thymeleaf テンプレートを自動的にリロードする方法を示しています。
+以下の例は、[開発モード](server-development-mode.topic)を使用しているときに Thymeleaf テンプレートを自動的にリロードする方法を示しています。
 
 ```kotlin
 package com.example
@@ -159,4 +163,4 @@ data class User(val id: Int, val name: String)
 
 ```
 
-完全な例はこちらで確認できます: [thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload)。
+完全なコード例はこちらで確認できます: [thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload)。

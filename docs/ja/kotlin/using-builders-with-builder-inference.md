@@ -1,8 +1,8 @@
-[//]: # (title: ビルダー型推論を使用したビルダーの使用)
+[//]: # (title: ビルダー型推論を使用したビルダーの利用)
 
-Kotlinは「ビルダー型推論（builder type inference）」、または「ビルダー推論」をサポートしています。これはジェネリックなビルダーを使用する際に非常に役立ちます。ビルダー推論を使用すると、コンパイラはビルダーのラムダ引数内にある他の呼び出しの型情報に基づいて、ビルダー呼び出しの型引数を推論できるようになります。
+Kotlinは*ビルダー型推論*（またはビルダー推論、builder inference）をサポートしており、ジェネリックなビルダーを扱う際に役立ちます。これは、ラムダ引数の内部にある他の呼び出しの型情報に基づいて、コンパイラがビルダー呼び出しの型引数を推論するのに役立ちます。
 
-[`buildMap()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-map.html) を使用した以下の例を考えてみましょう。
+[`buildMap()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-map.html) の使用例を見てみましょう：
 
 ```kotlin
 fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, Int>?) {
@@ -15,29 +15,29 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
 }
 ```
 
-ここでは、通常のやり方で型引数を推論するには型情報が不足していますが、ビルダー推論はラムダ引数内の呼び出しを分析できます。`putAll()` および `put()` 呼び出しの型情報に基づき、コンパイラは `buildMap()` 呼び出しの型引数が `String` と `Number` であると自動的に推論できます。ビルダー推論により、ジェネリックなビルダーを使用する際に型引数を省略できるようになります。
+ここには通常のやり方で型引数を推論するための十分な型情報がありませんが、ビルダー推論はラムダ引数内の呼び出しを解析できます。`putAll()` および `put()` の呼び出しに関する型情報に基づいて、コンパイラは `buildMap()` 呼び出しの型引数を `String` と `Number` に自動的に推論できます。ビルダー推論により、ジェネリックなビルダーを使用する際に型引数を省略できるようになります。
 
 ## 独自のビルダーを作成する {id="writing-your-own-builders"}
 
 ### ビルダー推論を有効にするための要件 {id="requirements-for-enabling-builder-inference"}
 
-> Kotlin 1.7.0より前は、ビルダー関数でビルダー推論を有効にするには、`-Xenable-builder-inference` コンパイラオプションが必要でした。1.7.0からは、このオプションはデフォルトで有効になっています。
+> Kotlin 1.7.0 より前では、ビルダー関数に対してビルダー推論を有効にするには `-Xenable-builder-inference` コンパイラオプションが必要でした。
+> 1.7.0 では、このオプションはデフォルトで有効になっています。
 >
 {style="note"}
 
-独自のビルダーでビルダー推論を機能させるには、その宣言に「レシーバー付き関数型」のビルダーラムダパラメータが含まれていることを確認してください。また、レシーバー型には2つの要件があります。
+独自のビルダーでビルダー推論を機能させるには、その宣言にレシーバー付き関数型のビルダーラムダパラメーターがあることを確認してください。また、レシーバー型には次の2つの要件があります：
 
-1. ビルダー推論が推論すべき型引数を使用していること。例：
+1. ビルダー推論が推論することになっている型引数を使用していること。例えば：
    ```kotlin
    fun <V> buildList(builder: MutableList<V>.() -> Unit) { ... }
    ```
    
-   > `fun <T> myBuilder(builder: T.() -> Unit)` のように、型パラメータの型を直接渡すことはまだサポートされていないことに注意してください。
+   > `fun <T> myBuilder(builder: T.() -> Unit)` のように型パラメーターの型を直接渡すことは、まだサポートされていない点に注意してください。
    > 
    {style="note"}
 
-2. シグネチャに対応する型パラメータを含む、公開された（public）メンバーまたは拡張機能を提供していること。
-   例：
+2. シグネチャに対応する型パラメーターを含むパブリックなメンバーまたは拡張関数を提供していること。例えば：
    ```kotlin
    class ItemHolder<T> {
        private val items = mutableListOf<T>()
@@ -45,7 +45,7 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
        fun addItem(x: T) {
            items.add(x)
        }
-
+ 
        fun getLastItem(): T? = items.lastOrNull()
    }
    
@@ -72,12 +72,12 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
 
 ### サポートされている機能 {id="supported-features"}
 
-ビルダー推論は以下の機能をサポートしています： 
+ビルダー推論は以下をサポートしています：
 * 複数の型引数の推論
   ```kotlin
   fun <K, V> myBuilder(builder: MutableMap<K, V>.() -> Unit): Map<K, V> { ... }
   ```
-* 1つの呼び出し内にある複数のビルダーラムダ（相互に依存するものを含む）の型引数の推論
+* 相互依存するものを含む、1つの呼び出し内にある複数のビルダーラムダの型引数の推論
   ```kotlin
   fun <K, V> myBuilder(
       listBuilder: MutableList<V>.() -> Unit,
@@ -93,7 +93,7 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
       // result は Pair<List<Int>, Map<String, Int>> 型になります
   }
   ```
-* 型パラメータがラムダのパラメータ型または戻り値の型である型引数の推論
+* ラムダのパラメーター型または戻り値の型となっている型パラメーターの型引数の推論
   ```kotlin
   fun <K, V> myBuilder1(
       mapBuilder: MutableMap<K, V>.() -> K
@@ -111,7 +111,7 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
       }
       val result2 = myBuilder2 {
           put(1, "value 1")
-          // `it` を「遅延型変数」の型として使用できます
+          // `it` を「保留された型変数」の型として使用できます
           // 詳細は以下のセクションを参照してください
           put(it, "value 2")
       }
@@ -120,9 +120,9 @@ fun addEntryToMap(baseMap: Map<String, Number>, additionalEntry: Pair<String, In
 
 ## ビルダー推論の仕組み {id="how-builder-inference-works"}
 
-### 遅延型変数（Postponed type variables） {id="postponed-type-variables"}
+### 保留された型変数（Postponed type variables） {id="postponed-type-variables"}
 
-ビルダー推論は、ビルダー推論の分析中にビルダーラムダ内に現れる「遅延型変数（postponed type variables）」に基づいて動作します。遅延型変数とは、推論の過程にある型引数の型のことです。コンパイラはこれを使用して、型引数に関する型情報を収集します。
+ビルダー推論は、ビルダー推論解析中にビルダーラムダ内に出現する*保留された型変数（postponed type variables）*の観点から動作します。保留された型変数とは、推論の途中段階にある型引数の型のことです。コンパイラはこれを使用して、その型引数に関する型情報を収集します。
 
 [`buildList()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/build-list.html) を使用した例を考えてみましょう：
 
@@ -132,9 +132,9 @@ val result = buildList {
 }
 ```
 
-ここで `x` は遅延型変数の型を持っています。`get()` 呼び出しは `E` 型の値を返しますが、`E` 自体はまだ確定（fixed）していません。現時点では、`E` の具体的な型は不明です。
+ここで `x` は保留された型変数の型を持ちます。`get()` の呼び出しは型 `E` の値を返しますが、`E` 自体はまだ確定していません。この時点では、`E` の具体的な型は不明です。
 
-遅延型変数の値が具体的な型に関連付けられると、ビルダー推論はこの情報を収集し、ビルダー推論分析の最後に、対応する型引数の最終的な型を推論します。例えば：
+保留された型変数の値が具体的な型に関連付けられると、ビルダー推論はこの情報を収集し、ビルダー推論解析の終了時に対応する型引数の結果の型を推論します。例えば：
 
 ```kotlin
 val result = buildList {
@@ -143,26 +143,26 @@ val result = buildList {
 } // result は List<String> 型と推論されます
 ```
 
-遅延型変数が `String` 型の変数に代入された後、ビルダー推論は `x` が `String` のサブタイプであるという情報を得ます。この代入がビルダーラムダ内の最後のステートメントであるため、ビルダー推論分析は型引数 `E` を `String` に推論して終了します。
+保留された型変数が `String` 型の変数に代入された後、ビルダー推論は `x` が `String` のサブタイプであるという情報を取得します。この代入文はビルダーラムダ内の最後の文であるため、ビルダー推論解析は型引数 `E` を `String` に推論して終了します。
 
-遅延型変数をレシーバーとして、常に `equals()`、`hashCode()`、および `toString()` 関数を呼び出すことができる点に注意してください。
+保留された型変数をレシーバーとして、いつでも `equals()`、`hashCode()`、および `toString()` 関数を呼び出せる点に注意してください。
 
-### ビルダー推論の結果への寄与 {id="contributing-to-builder-inference-results"}
+### ビルダー推論結果への寄与 {id="contributing-to-builder-inference-results"}
 
-ビルダー推論は、分析結果に寄与するさまざまな種類の型情報を収集できます。以下を考慮します：
-* ラムダのレシーバーに対して、型パラメータ의型を使用するメソッドを呼び出す
+ビルダー推論は、解析結果に寄与するさまざまな種類の型情報を収集できます。以下の要素が考慮されます：
+* 型パラメーターの型を使用する、ラムダのレシーバー上のメソッドの呼び出し
   ```kotlin
   val result = buildList {
-      // 渡された "value" 引数に基づいて、型引数は String と推論される
+      // 渡された "value" 引数に基づいて、型引数が String に推論されます
       add("value")
-  } // result は List<String> 型と推論される
+  } // result は List<String> 型と推論されます
   ```
-* 型パラメータの型を返す呼び出しに対して、期待される型を指定する
+* 型パラメーターの型を返す呼び出しに対する期待される型の指定
   ```kotlin
   val result = buildList {
-      // 期待される型に基づいて、型引数は Float と推論される
+      // 期待される型に基づいて、型引数が Float に推論されます
       val x: Float = get(0)
-  } // result は List<Float> 型になる
+  } // result は List<Float> 型になります
   ```
   ```kotlin
   class Foo<T> {
@@ -175,10 +175,10 @@ val result = buildList {
       val result = myBuilder {
           val x: List<CharSequence> = items
           // ...
-      } // result は Foo<CharSequence> 型になる
+      } // result は Foo<CharSequence> 型になります
   }
   ```
-* 具体的な型を期待するメソッドに、遅延型変数の型を渡す
+* 具体的な型を期待するメソッドへの保留された型変数の型の受け渡し
   ```kotlin
   fun takeMyLong(x: Long) { ... }
 
@@ -190,25 +190,25 @@ val result = buildList {
       val result1 = buildList {
           val x = get(0)
           takeMyLong(x)
-      } // result1 は List<Long> 型になる
+      } // result1 は List<Long> 型になります
 
       val result2 = buildList {
           val x = get(0)
           val isLong = x.isMoreThan3()
       // ...
-      } // result2 は List<String> 型になる
+      } // result2 は List<String> 型になります
   
       val result3 = buildList {
           takeListOfStrings(this)
-      } // result3 は List<String> 型になる
+      } // result3 は List<String> 型になります
   }
   ```
-* ラムダレシーバーのメンバーへの呼び出し可能参照（callable reference）を取得する
+* ラムダレシーバーのメンバーに対する呼び出し可能参照の取得
   ```kotlin
   fun main() {
       val result = buildList {
           val x: KFunction1<Int, Float> = ::get
-      } // result は List<Float> 型になる
+      } // result は List<Float> 型になります
   }
   ```
   ```kotlin
@@ -217,25 +217,25 @@ val result = buildList {
   fun main() {
       val result = buildList {
           takeFunction(::get)
-      } // result は List<Float> 型になる
+      } // result は List<Float> 型になります
   }
   ```
 
-分析の最後に、ビルダー推論は収集されたすべての型情報を考慮し、それらを最終的な型にマージしようとします。以下の例を参照してください。
+解析の最後に、ビルダー推論は収集されたすべての型情報を考慮し、それらを結果の型へと統合しようとします。例をご覧ください。
 
 ```kotlin
-val result = buildList { // 遅延型変数 E を推論
-    // E が Number または Number のサブタイプであると考慮
+val result = buildList { // 保留された型変数 E を推論
+    // E を Number または Number のサブタイプとみなす
     val n: Number? = getOrNull(0)
-    // E が Int または Int のスーパータイプであると考慮
+    // E を Int または Int のスーパータイプとみなす
     add(1)
-    // E は Int と推論される
-} // result は List<Int> 型になる
+    // E が Int に推論される
+} // result は List<Int> 型になります
 ```
 
-最終的な型は、分析中に収集された型情報に対応する、最も具体的な型（most specific type）になります。提供された型情報が矛盾しておりマージできない場合、コンパイラはエラーを報告します。
+結果の型は、解析中に収集された型情報に対応する最も具体的な型（most specific type）になります。提供された型情報が矛盾しており統合できない場合、コンパイラはエラーを報告します。
 
-Kotlinコンパイラは、通常の型推論で型引数を推論できない場合にのみビルダー推論を使用することに注意してください。つまり、ビルダーラムダの外側で型情報を提供すれば、ビルダー推論による分析は必要ありません。以下の例を考えてみましょう。
+Kotlinコンパイラは、通常の型推論で型引数を推論できない場合にのみビルダー推論を使用することに注意してください。つまり、ビルダーラムダの外部から型情報を提供でき、その場合はビルダー推論解析は不要になります。例を考えてみましょう：
 
 ```kotlin
 fun someMap() = mutableMapOf<CharSequence, String>()
@@ -245,9 +245,9 @@ fun <E> MutableMap<E, String>.f(x: MutableMap<E, String>) { ... }
 fun main() {
     val x: Map<in String, String> = buildMap {
         put("", "")
-        f(someMap()) // 型の不一致（String が必要だが CharSequence が見つかった）
+        f(someMap()) // 型の不一致 (要求: String, 実際: CharSequence)
     }
 }
 ```
 
-ここでは、マップの期待される型がビルダーラムダの外側で指定されているため、型の不一致が発生します。コンパイラは、レシーバー型を `Map<in String, String>` に固定して、内部のすべてのステートメントを分析します。
+ここでは、マップの期待される型がビルダーラムダの外側で指定されているため、型の不一致（Type mismatch）が発生します。コンパイラは、確定されたレシーバー型 `Map<in String, String>` を使用して内部のすべての文を解析します。

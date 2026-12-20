@@ -1,10 +1,18 @@
 [//]: # (title: 컨텍스트 메뉴)
 
-데스크톱용 Compose Multiplatform은 텍스트 컨텍스트 메뉴(Context menus)에 대해 즉시 사용 가능한(out-of-the-box) 지원을 제공하며, 항목을 추가하거나 테마를 설정하고 텍스트를 커스터마이징하여 모든 컨텍스트 메뉴를 편리하게 조정할 수 있도록 합니다.
+데스크톱용 Compose Multiplatform은 텍스트 컨텍스트 메뉴(Context menu)에 대한 기본 지원을 즉시 제공하며, 항목을 추가하거나 테마를 설정하고 텍스트를 커스터마이징하여 모든 컨텍스트 메뉴를 편리하게 맞춤 설정할 수 있도록 지원합니다.
+
+> 이 가이드의 예제는 바로 실행할 수 있는 데스크톱 앱입니다. 직접 실행해 보려면 다음을 따르세요:
+> 1. [Kotlin Multiplatform IDE 플러그인](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)
+> 또는 [온라인 마법사](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)를 사용하여 Compose Multiplatform 프로젝트를 생성합니다.
+> 2. 데스크톱 진입점 파일을 엽니다. 예를 들어 `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt` 파일입니다.
+> 3. 해당 파일의 내용을 제공된 예제 코드로 바꿉니다.
+>
+{style="note" id="desktop-snippets-intro"}
 
 ## 커스텀 영역의 컨텍스트 메뉴 {id="context-menu-in-a-custom-area"}
 
-애플리케이션의 임의의 영역에 대한 컨텍스트 메뉴를 생성할 수 있습니다. `ContextMenuArea`를 사용하여 마우스 오른쪽 버튼 클릭 시 컨텍스트 메뉴가 나타날 컨테이너를 정의하세요.
+애플리케이션의 임의의 영역에 대한 컨텍스트 메뉴를 생성할 수 있습니다. 마우스 우클릭 시 컨텍스트 메뉴가 표시되도록 트리거하는 컨테이너를 정의하려면 `ContextMenuArea`를 사용합니다:
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuArea
@@ -22,10 +30,10 @@ fun main() = singleWindowApplication(title = "Context menu") {
     ContextMenuArea(items = {
         listOf(
             ContextMenuItem("User-defined action") {
-                // 커스텀 동작
+                // Custom action
             },
             ContextMenuItem("Another user-defined action") {
-                // 또 다른 커스텀 동작
+                // Another custom action
             }
         )
     }) {
@@ -40,8 +48,8 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 ## 테마 설정 {id="set-up-theming"}
 
-시스템 설정과 일치하는 반응형 UI를 생성하고 애플리케이션 간 전환 시 급격한 대비 변화를 피하기 위해 컨텍스트 메뉴 색상을 커스터마이징할 수 있습니다. 기본 라이트(light) 및 다크(dark) 테마를 위해 `LightDefaultContextMenuRepresentation` 및 `DarkDefaultContextMenuRepresentation`이라는 두 가지 내장 구현이 제공됩니다.
-이러한 구현은 컨텍스트 메뉴 색상에 자동으로 적용되지 않으므로, `LocalContextMenuRepresentation`을 통해 적절한 테마를 설정해야 합니다.
+시스템 설정과 일치하는 반응형 UI를 구성하고 애플리케이션 간 전환 시 급격한 대비 변화를 방지하기 위해 컨텍스트 메뉴 색상을 맞춤 설정할 수 있습니다. 기본 라이트 및 다크 테마를 위해 두 가지 내장 구현인 `LightDefaultContextMenuRepresentation`과 `DarkDefaultContextMenuRepresentation`이 제공됩니다.
+이들은 컨텍스트 메뉴 색상에 자동으로 적용되지 않으므로, `LocalContextMenuRepresentation`을 통해 적절한 테마를 설정해야 합니다:
 
 ```kotlin
 import androidx.compose.foundation.DarkDefaultContextMenuRepresentation
@@ -87,13 +95,13 @@ fun main() = singleWindowApplication(title = "Dark theme") {
 
 <img src="compose-desktop-context-menu-dark-mode.png" alt="Context menu: Dark theme" width="500"/>
 
-## 메뉴 항목 로컬라이즈 {id="localize-menu-items"}
+## 메뉴 항목 현지화 {id="localize-menu-items"}
 
-기본적으로 컨텍스트 메뉴는 시스템 설정에서 선호하는 언어로 나타납니다.
+기본적으로 컨텍스트 메뉴는 시스템 설정에서 선호하는 언어로 표시됩니다:
 
 <img src="compose-desktop-context-menu-localization.png" alt="Context menu: Localization" width="500"/>
 
-특정 언어를 사용하려면 애플리케이션을 실행하기 전에 기본 언어를 명시적으로 지정하세요.
+특정 언어를 사용하려는 경우, 애플리케이션을 실행하기 전에 기본 언어로 명시적으로 지정하세요:
 
 ```Console
 java.util.Locale.setDefault(java.util.Locale("en"))
@@ -103,10 +111,10 @@ java.util.Locale.setDefault(java.util.Locale("en"))
 
 ### 기본 텍스트 컨텍스트 메뉴 {id="default-text-context-menu"}
 
-데스크톱용 Compose Multiplatform은 `TextField` 및 선택 가능한 `Text`에 대한 내장 컨텍스트 메뉴를 제공합니다.
+데스크톱용 Compose Multiplatform은 `TextField` 및 선택 가능한 `Text`에 대해 내장 컨텍스트 메뉴를 제공합니다.
 
-텍스트 필드의 기본 컨텍스트 메뉴에는 커서의 위치와 선택 범위에 따라 복사(copy), 잘라내기(cut), 붙여넣기(paste), 모두 선택(select all) 동작이 포함됩니다.
-이 표준 컨텍스트 메뉴는 Material `TextField` (`androidx.compose.material.TextField` 또는 `androidx.compose.material3.TextField`) 및 Foundation `BasicTextField` (`androidx.compose.foundation.text.BasicTextField`)에서 기본적으로 사용할 수 있습니다.
+텍스트 필드의 기본 컨텍스트 메뉴에는 커서 위치 및 선택 범위에 따라 복사, 잘라내기, 붙여넣기, 전체 선택 등의 작업이 포함됩니다.
+이 표준 컨텍스트 메뉴는 머티리얼 `TextField`(`androidx.compose.material.TextField` 또는 `androidx.compose.material3.TextField`) 및 파운데이션 `BasicTextField`(`androidx.compose.foundation.text.BasicTextField`)에서 기본적으로 사용할 수 있습니다.
 
 ```kotlin
 import androidx.compose.material.Text
@@ -130,8 +138,8 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 자세한 내용은 [API 레퍼런스](https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-text-field.html)를 참조하세요.
 
-단순 텍스트 요소의 기본 컨텍스트 메뉴에는 복사 동작만 포함됩니다.
-`Text` 컴포넌트에서 컨텍스트 메뉴를 활성화하려면 텍스트를 `SelectionContainer`로 감싸서 선택 가능하게 만드세요.
+단순 텍스트 요소의 기본 컨텍스트 메뉴에는 복사 작업만 포함됩니다.
+`Text` 컴포넌트에서 컨텍스트 메뉴를 활성화하려면, 해당 텍스트를 `SelectionContainer`로 감싸 선택 가능하도록 만들어야 합니다:
 
 ```kotlin
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -150,7 +158,7 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 ### 커스텀 항목 추가 {id="add-custom-items"}
 
-`TextField` 및 `Text` 컴포넌트에 커스텀 컨텍스트 메뉴 동작을 추가하려면, `ContextMenuItem`을 통해 새 항목을 지정하고 `ContextMenuDataProvider`를 통해 컨텍스트 메뉴 항목 계층 구조에 추가하세요. 예를 들어, 다음 코드 샘플은 텍스트 필드와 단순 선택 가능 텍스트 요소의 기본 컨텍스트 메뉴에 두 개의 새로운 커스텀 동작을 추가하는 방법을 보여줍니다.
+`TextField` 및 `Text` 컴포넌트에 커스텀 컨텍스트 메뉴 동작을 추가하려면 `ContextMenuItem`을 통해 새 항목을 지정하고 `ContextMenuDataProvider`를 통해 컨텍스트 메뉴 항목 계층 구조에 추가합니다. 예를 들어 다음 코드 샘플은 텍스트 필드와 단순 선택 가능 텍스트 요소의 기본 컨텍스트 메뉴에 두 개의 새로운 커스텀 동작을 추가하는 방법을 보여줍니다:
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuDataProvider
@@ -174,10 +182,10 @@ fun main() = singleWindowApplication(title = "Context menu") {
             items = {
                 listOf(
                     ContextMenuItem("User-defined action") {
-                        // 커스텀 동작
+                        // Custom action
                     },
                     ContextMenuItem("Another user-defined action") {
-                        // 또 다른 커스텀 동작
+                        // Another custom action
                     }
                 )
             }
@@ -201,11 +209,11 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 <img src="compose-desktop-context-menu-custom-actions.png" alt="Context menu with custom actions" width="500"/>
 
-### 기본 텍스트 컨텍스트 메뉴 오버라이드 {id="override-default-text-context-menu"}
+### 기본 텍스트 컨텍스트 메뉴 재정의 {id="override-default-text-context-menu"}
 
-텍스트 필드 및 선택 가능한 텍스트 요소의 기본 컨텍스트 메뉴를 오버라이드하려면 `TextContextMenu` 인터페이스를 오버라이드하세요.
-다음 코드 샘플에서는 원래의 `TextContextMenu`를 재사용하면서 목록의 맨 아래에 항목 하나를 추가합니다.
-새 항목은 텍스트 선택 영역에 따라 조정됩니다.
+텍스트 필드 및 선택 가능 텍스트 요소의 기본 컨텍스트 메뉴를 재정의하려면 `TextContextMenu` 인터페이스를 오버라이드합니다.
+다음 코드 샘플에서는 기존의 `TextContextMenu`를 재사용하면서 목록 하단에 항목 하나를 추가합니다.
+이 새로운 항목은 텍스트 선택 상태에 맞춰 조정됩니다:
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuDataProvider
@@ -255,7 +263,7 @@ fun CustomTextMenuProvider(content: @Composable () -> Unit) {
                 state: ContextMenuState,
                 content: @Composable () -> Unit
             ) {
-                // 원래의 TextContextMenu를 재사용하고 새 항목을 추가함
+                // 기존 TextContextMenu를 재사용하고 새 항목을 추가합니다
                 ContextMenuDataProvider({
                     val shortText = textManager.selectedText.crop()
                     if (shortText.isNotEmpty()) {
@@ -283,7 +291,7 @@ private fun AnnotatedString.crop() = if (length <= 5) toString() else "${take(5)
 
 ### Swing 상호 운용성 {id="swing-interoperability"}
 
-기존 Swing 애플리케이션에 Compose 코드를 임베딩하고 컨텍스트 메뉴가 애플리케이션의 다른 부분의 외관 및 동작과 일치해야 하는 경우, `JPopupTextMenu` 클래스를 사용할 수 있습니다. 이 클래스에서 `LocalTextContextMenu`는 Compose 컴포넌트의 컨텍스트 메뉴로 Swing의 `JPopupMenu`를 사용합니다.
+기존 Swing 애플리케이션에 Compose 코드를 임베딩하고 애플리케이션의 다른 부분과 컨텍스트 메뉴의 모양 및 동작을 일치시켜야 하는 경우, `JPopupTextMenu` 클래스를 사용할 수 있습니다. 이 클래스에서 `LocalTextContextMenu`는 Compose 컴포넌트의 컨텍스트 메뉴로 Swing의 `JPopupMenu`를 사용합니다.
 
 ```kotlin
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -368,7 +376,7 @@ fun JPopupTextMenuProvider(owner: Component, content: @Composable () -> Unit) {
                     )
                 }
 
-                // 애플리케이션의 다른 부분에서 ContextMenuDataProvider를 통해 정의될 수 있는 항목 추가 
+                // 애플리케이션의 다른 부분에서 ContextMenuDataProvider를 통해 정의할 수 있는 항목들을 추가합니다
                 for (item in items) {
                     add(
                         JMenuItem(item.label).apply {
@@ -413,4 +421,4 @@ private fun circleIcon(color: Color) = object : Icon {
 
 ## 다음 단계 {id="what-s-next"}
 
-[기타 데스크톱 컴포넌트](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)에 관한 튜토리얼을 살펴보세요.
+[기타 데스크톱 컴포넌트](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)에 대한 튜토리얼을 살펴보세요.

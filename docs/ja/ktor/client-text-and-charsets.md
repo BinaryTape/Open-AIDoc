@@ -1,29 +1,30 @@
-[//]: # (title: テキストと文字セット)
+[//]: # (title: テキストと文字セット（Charsets）)
 
 <tip>
     このヘルプトピックは開発中であり、将来更新される予定です。
 </tip>
+
 <primary-label ref="client-plugin"/>
 
-このプラグインを使用すると、リクエストおよびレスポンス内のプレーンテキストコンテンツを処理できます。登録された文字セットで `Accept` ヘッダーを設定し、`ContentType` の文字セットに従ってリクエストボディをエンコードし、レスポンスボディをデコードします。
+このプラグインを使用すると、リクエストおよびレスポンス内のプレーンテキストコンテンツを処理できます。登録された文字セット（charsets）を `Accept` ヘッダーに入力し、`ContentType` の文字セットに従ってリクエストボディをエンコードし、レスポンスボディをデコードします。
 
 ## 設定 {id="configuration"}
 
-設定または HTTP 呼び出しプロパティで何も指定されていない場合は、デフォルトで `Charsets.UTF_8` が使用されます。
+設定（Configuration）または HTTP 呼び出しのプロパティで何も設定されていない場合は、デフォルトで `Charsets.UTF_8` が使用されます。
 
 ```kotlin
 val client = HttpClient(HttpClientEngine) {
     Charsets {
-        // `UTF_8` の使用を許可
+        // `UTF_8` の使用を許可します。
         register(Charsets.UTF_8)
 
-        // 品質値 0.1 で `ISO_8859_1` の使用を許可
+        // 品質係数（quality）0.1 で `ISO_8859_1` の使用を許可します。
         register(Charsets.ISO_8859_1, quality=0.1f)
         
-        // リクエスト送信用の文字セットを指定（リクエストヘッダーに文字セットがない場合）
+        // リクエストの送信に使用する Charset を指定します（リクエストヘッダーに charset がない場合）。
         sendCharset = ...
 
-        // レスポンス受信用のフォールバック文字セットを指定（レスポンスヘッダーに文字セットがない場合）
+        // レスポンスの受信に使用する Charset を指定します（レスポンスヘッダーに charset がない場合）。
         responseCharsetFallback = ...
     }
 }

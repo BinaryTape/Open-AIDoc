@@ -15,35 +15,41 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="mustache"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
     <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">ネイティブサーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-Ktor では、[Mustache](https://api.ktor.io/ktor-server-mustache/io.ktor.server.mustache/-mustache) プラグインをインストールすることで、アプリケーション内で [Mustache テンプレート](https://github.com/spullara/mustache.java) をビューとして使用できます。
+Ktorでは、[Mustache](https://api.ktor.io/ktor-server-mustache/io.ktor.server.mustache/-mustache) プラグインをインストールすることで、アプリケーション内で [Mustache テンプレート](https://github.com/spullara/mustache.java) をビューとして使用できます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
     <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -54,8 +60,8 @@ Ktor では、[Mustache](https://api.ktor.io/ktor-server-mustache/io.ktor.server
 ## Mustache のインストール {id="install_plugin"}
 
 <p>
-    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
-    次の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
 </p>
 <list>
     <li>
@@ -78,7 +84,7 @@ Ktor では、[Mustache](https://api.ktor.io/ktor-server-mustache/io.ktor.server
 
 ## Mustache の設定 {id="configure"}
 ### テンプレート読み込みの設定 {id="template_loading"}
-テンプレートを読み込むには、[MustacheFactory][mustache_factory] を `mustacheFactory` プロパティに割り当てる必要があります。たとえば、以下のコードスニペットにより、Ktor は現在のクラスパスを基準として `templates` パッケージ内のテンプレートを検索できるようになります。
+テンプレートを読み込むには、`mustacheFactory` プロパティに [MustacheFactory][mustache_factory] を割り当てる必要があります。たとえば、以下のコードスニペットを使用すると、Ktor は現在のクラスパスを基準とした `templates` パッケージ内のテンプレートを検索できるようになります。
 ```kotlin
 import com.github.mustachejava.DefaultMustacheFactory
 import io.ktor.server.application.*
@@ -93,7 +99,7 @@ fun Application.module() {
 ```
 
 ### レスポンスでテンプレートを送信する {id="use_template"}
-`resources/templates` に `index.hbs` テンプレートがある場合を想定します。
+`resources/templates` に `index.hbs` テンプレートがあるとします。
 ```html
 <html>
     <body>
@@ -102,12 +108,12 @@ fun Application.module() {
 </html>
 ```
 
-ユーザーのデータモデルは次のようになります。
+ユーザーのデータモデルは以下のようになります。
 ```kotlin
 data class User(val id: Int, val name: String)
 ```
 
-指定した[ルート](server-routing.md)でテンプレートを使用するには、次のように `MustacheContent` を `call.respond` メソッドに渡します。
+指定した[ルート](server-routing.md)でテンプレートを使用するには、次のように `call.respond` メソッドに `MustacheContent` を渡します。
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")

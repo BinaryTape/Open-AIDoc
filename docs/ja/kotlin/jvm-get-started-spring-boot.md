@@ -1,27 +1,26 @@
-[//]: # (title: Spring BootとKotlinを始める)
+[//]: # (title: Spring Boot と Kotlin の入門)
 
-<web-summary>Spring BootとKotlinを始めましょう。Kotlinを使用してSpring Bootアプリケーションを作成します。</web-summary>
+<web-summary>Spring Boot と Kotlin を始めましょう。Kotlin で Spring Boot アプリケーションを作成します。</web-summary>
 
-このチュートリアルを通じて、Spring BootとKotlinを始めましょう。Spring Bootでシンプルなアプリケーションを作成し、情報を保存するためのデータベースを追加するプロセスを順を追って説明します。
+このチュートリアルを進めて、Spring Boot と Kotlin を始めましょう。Spring Boot を使用したシンプルなアプリケーションの作成と、情報を保存するためのデータベースの追加手順を順を追って説明します。  
 
-これら4つのステップを通じて、Kotlin言語の多くの重要な機能を学ぶことができます：
+チュートリアルの各ステップを進めることで、Kotlin 言語の重要な機能を数多く学ぶことができます。
 
-<p><img src="icon-1.svg" width="20" alt="ステップ1"/> <a href="jvm-create-project-with-spring-boot.md">Spring Bootプロジェクトの作成</a><br/>
-   <img src="icon-2.svg" width="20" alt="ステップ2"/> <a href="jvm-spring-boot-add-data-class.md">Spring Bootプロジェクトへのデータクラスの追加</a><br/>
-   <img src="icon-3.svg" width="20" alt="ステップ3"/> <a href="jvm-spring-boot-add-db-support.md">Spring Bootプロジェクトへのデータベースサポートの追加</a><br/>
-   <img src="icon-4.svg" width="20" alt="ステップ4"/> <a href="jvm-spring-boot-using-crudrepository.md">データベースアクセスのためのSpring Data CrudRepositoryの使用</a><br/>
-</p>
-
-## 次のステップ {id="next-step"}
-
-<a href="jvm-create-project-with-spring-boot.md" as="button" mode="classic" icon="arrow-right" icon-position="right">開始</a>
+<p></p> <!-- workaround for MRK057: Paragraph can only contain inline elements -->
+<panels columns="1">
+    <panel>
+        <title>Spring Boot プロジェクトの作成</title>
+        <p>IntelliJ IDEA のプロジェクトウィザードを使用して、Gradle を用いた Spring Boot プロジェクトを作成します。</p>
+        <a href="jvm-create-project-with-spring-boot.md" as="button" icon="arrow-right" icon-position="right" progress-aware="true" id="get-started-spring-boot-start">開始</a>
+    </panel>
+</panels>
 
 ### 関連項目 {id="see-also"}
 
-AIエージェントを活用したい場合は、[Spring BootとClaudeでタスク管理アプリケーションを作成する](spring-boot-claude.md)チュートリアルを試してみてください。
+AI エージェントを活用したい場合は、[Spring Boot と Claude を使用したタスクマネージャーアプリケーションの作成](spring-boot-claude.md) チュートリアルをお試しください。
 
-JavaからKotlinへの相互運用（J2K）および移行ガイドもご覧ください：
+Java から Kotlin への相互運用性（interop）および移行ガイドもご覧ください。
 
-* [KotlinからJavaを呼び出す](java-interop.md) および [JavaからKotlinを呼び出す](java-to-kotlin-interop.md)
-* [JavaとKotlinのコレクション](java-to-kotlin-collections-guide.md)
-* [JavaとKotlinの文字列](java-to-kotlin-idioms-strings.md)
+* [Kotlin からの Java の呼び出し](java-interop.md) および [Java からの Kotlin の呼び出し](java-to-kotlin-interop.md)
+* [Java と Kotlin のコレクション](java-to-kotlin-collections-guide.md)
+* [Java と Kotlin の文字列](java-to-kotlin-idioms-strings.md)

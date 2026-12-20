@@ -1,4 +1,4 @@
-[//]: # (title: DoubleReceive)
+[//]: # (title: 二重受信)
 
 <primary-label ref="server-plugin"/>
 
@@ -12,37 +12,43 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="double-receive"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">ネイティブサーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-double-receive/io.ktor.server.plugins.doublereceive/-double-receive.html) プラグインは、`RequestAlreadyConsumedException` 例外を発生させることなく、[リクエスト本文を複数回受信する](server-requests.md#body_contents) 機能を提供します。
-これは、[プラグイン](server-plugins.md) がすでにリクエスト本文を消費してしまったために、ルートハンドラー内でリクエスト本文を受信できなくなった場合に便利です。
-例えば、`%plugin_name%` を使用すると、[CallLogging](server-call-logging.md) プラグインを使用してリクエスト本文をログに記録し、その後 `post` [ルートハンドラー](server-routing.md#define_route) 内でもう一度本文を受信することができます。
+[%plugin_name%](https://api.ktor.io/ktor-server-double-receive/io.ktor.server.plugins.doublereceive/-double-receive.html) プラグインは、`RequestAlreadyConsumedException` 例外を発生させることなく、[リクエストボディを複数回受信する](server-requests.md#body_contents)機能を提供します。
+これは、[プラグイン](server-plugins.md)によってリクエストボディがすでに消費されており、ルートハンドラー内で受信できない場合に役立ちます。
+例えば、`%plugin_name%` を使用して [CallLogging](server-call-logging.md) プラグインでリクエストボディをログに記録し、その後 `post` [ルートハンドラー](server-routing.md#define_route)内でもう一度ボディを受信することができます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -53,16 +59,15 @@
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、
-    指定した<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した <Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
         <code>embeddedServer()</code> 関数の呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
+        <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -73,13 +78,14 @@
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
     <code>%plugin_name%</code> プラグインは、<a href="server-plugins.md#install-route">特定のルートにインストール</a>することもできます。
-    これは、アプリケーションのリソースごとに異なる <code>%plugin_name%</code> 設定が必要な場合に便利です。
+    これは、アプリケーションのリソースごとに異なる <code>%plugin_name%</code> 設定が必要な場合に役立ちます。
 </p>
 
-`%plugin_name%` をインストールした後は、[リクエスト本文を複数回受信](server-requests.md#body_contents) することができ、呼び出しごとに同じインスタンスが返されます。
-例えば、[CallLogging](server-call-logging.md) プラグインを使用してリクエスト本文のロギングを有効にし...
+`%plugin_name%` をインストールした後は、[リクエストボディを複数回受信](server-requests.md#body_contents)できるようになり、呼び出しのたびに同じインスタンスが返されます。
+例えば、[CallLogging](server-call-logging.md) プラグインを使用してリクエストボディのログ記録を有効にし...
 
 ```kotlin
 install(CallLogging) {
@@ -92,7 +98,7 @@ install(CallLogging) {
 }
 ```
 
-...その後、ルートハンドラー内でもう一度リクエスト本文を取得することができます。
+...その後、ルートハンドラー内でもう一度リクエストボディを取得できます。
 
 ```kotlin
 post("/") {
@@ -101,10 +107,10 @@ post("/") {
 }
 ```
 
-完全なコード例はこちらで確認できます: [double-receive](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/double-receive)
+完全な例はこちらにあります: [double-receive](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/double-receive)。
 
 ## %plugin_name% の設定 {id="configure"}
-デフォルト設定では、`%plugin_name%` は以下の型として[リクエスト本文を受信する](server-requests.md#body_contents) 機能を提供します。
+デフォルト設定では、`%plugin_name%` は[リクエストボディの受信](server-requests.md#body_contents)において以下の型をサポートしています:
 
 - `ByteArray` 
 - `String`
@@ -113,10 +119,10 @@ post("/") {
 
 デフォルトでは、`%plugin_name%` は以下をサポートしていません:
 
-- 同じリクエストから異なる型を受信すること
-- [ストリームまたはチャネル](server-requests.md#raw) を受信すること
+- 同一のリクエストから異なる型を受信すること
+- [ストリームまたはチャネル](server-requests.md#raw)の受信
 
-同じリクエストから異なる型を受信したり、ストリームやチャネルを受信したりする必要がない場合は、`cacheRawRequest` プロパティを `false` に設定します:
+同一のリクエストから異なる型を受信したり、ストリームやチャネルを受信したりする必要がない場合は、`cacheRawRequest` プロパティを `false` に設定します:
 
 ```kotlin
 install(DoubleReceive) {

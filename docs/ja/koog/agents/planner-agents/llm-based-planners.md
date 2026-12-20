@@ -6,10 +6,10 @@ status: beta
 
 --8<-- "versioning-snippets.md:beta"
 
-LLMベースのプランナーは、LLMを使用してプランの生成と評価を行います。
-これらは文字列ベースの状態（string-based state）に基づいて動作し、LLMリクエストを通じて各ステップを実行します。
+LLMベースのプランナーは、LLMを使用して計画を生成および評価します。
+これらは文字列ベースの状態（string-based state）を操作し、LLMへのリクエストを通じてステップを実行します。
 文字列ベースの状態とは、エージェントの状態が単一の文字列であることを意味します。
-各ステップにおいて、エージェントは初期状態の文字列を受け取り、結果として最終状態の文字列を返します。
+各ステップにおいて、エージェントは初期状態の文字列を受け取り、最終状態の文字列を結果として返します。
 
 ??? note "前提条件"
 
@@ -19,17 +19,17 @@ LLMベースのプランナーは、LLMを使用してプランの生成と評�
 
     --8<-- "quickstart-snippets.md:api-key"
 
-    このページの例では、環境変数 `OPENAI_API_KEY` が設定されていることを前提としています。
+    このページに記載されている例では、環境変数 `OPENAI_API_KEY` が設定されていることを前提としています。
 
-Koogは2つのシンプルなプランナーを提供しています：
+Koogは2つのシンプルなプランナーを提供しています。
 
 - [SimpleLLMPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-m-planner/index.html)
-  は、最初に一度だけプランを生成し、完了するまでそのプランに従います。
-  再プランニング（replanning）を含めるには、`SimpleLLMPlanner` を拡張して `assessPlan` メソッドをオーバーライドし、エージェントがいつ再プランニングすべきかを指定します。
-- [SimpleLLMWithCriticPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-with-critic-planner/index.html)
-  は、LLMリクエストを介してプランの妥当性を確認し、エージェントが再プランニングすべきかどうかを評価するためにLLMを使用する `assessPlan` メソッドを実装しています。
+  は、最初に一度だけ計画を生成し、それが完了するまでその計画に従います。
+  再計画（リプランニング）を含めるには、`SimpleLLMPlanner` を継承して `assessPlan` メソッドをオーバーライドし、エージェントがいつ再計画を行うべきかを指定します。
+- [SimpleLLMWithCriticPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-m-with-critic-planner/index.html)
+  は、LLMリクエストを介してLLMを使用し計画の妥当性をチェックし、エージェントが再計画すべきかどうかを評価する `assessPlan` メソッドを実装しています。
 
-以下の例は、`SimpleLLMPlanner` を使用してシンプルなプランナーエージェントを作成する方法を示しています：
+以下の例では、`SimpleLLMPlanner` を使用してシンプルなプランナーエージェントを作成する方法を示します。
 
 === "Kotlin"
 
@@ -44,16 +44,16 @@ Koogは2つのシンプルなプランナーを提供しています：
     import kotlinx.coroutines.runBlocking
     -->
     ```kotlin
-    // プランナーの作成
+    // プランナーを作成
     val planner = SimpleLLMPlanner()
 
-    // プランナーストラテジーでラップする
+    // プランナーストラテジーでラップ
     val strategy = AIAgentPlannerStrategy(
         name = "simple-planner",
         planner = planner
     )
 
-    // エージェントの設定
+    // エージェントを設定
     val agentConfig = AIAgentConfig(
         prompt = prompt("planner") {
             system("You are a helpful planning assistant.")
@@ -62,7 +62,7 @@ Koogは2つのシンプルなプランナーを提供しています：
         maxAgentIterations = 50
     )
 
-    // プランナーエージェントの作成
+    // プランナーエージェントを作成
     val agent = PlannerAIAgent(
         promptExecutor = simpleOpenAIExecutor(System.getenv("OPENAI_API_KEY")),
         strategy = strategy,
@@ -93,17 +93,17 @@ Koogは2つのシンプルなプランナーを提供しています：
     }
     -->
     ```java
-    // LLMベースのプランナーを使用してプランナーストラテジーを作成する
+    // LLMベースのプランナーを使用してプランナーストラテジーを作成
     AIAgentPlannerStrategy<String, String> strategy =
         Planners.llmBased("simple-planner")
             .build();
 
-    // OpenAIエグゼキューターの作成
+    // OpenAIエグゼキューターを作成
     var promptExecutor = PromptExecutor.builder()
         .openAI("OPENAI_API_KEY")
         .build();
 
-    // AIAgentビルダーを使用してプランナーエージェントを作成する
+    // AIAgentビルダーを使用してプランナーエージェントを作成
     AIAgent<String, String> agent = AIAgent.builder()
         .plannerStrategy(strategy)
         .promptExecutor(promptExecutor)

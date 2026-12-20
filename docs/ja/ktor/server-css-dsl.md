@@ -5,20 +5,22 @@
 <b>必要な依存関係</b>: <code>io.ktor:ktor-server-html-builder</code>, <code>org.jetbrains.kotlin-wrappers:kotlin-css</code>
 </p>
 <var name="example_name" value="css-dsl"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-CSS DSL は [HTML DSL](server-html-dsl.md) を拡張し、[kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) ラッパーを使用して Kotlin でスタイルシートを作成できるようにします。
+CSS DSL は [HTML DSL](server-html-dsl.md) を拡張したもので、[kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) ラッパーを使用して Kotlin でスタイルシートを記述できるようにします。
 
-> 静的コンテンツとしてスタイルシートを配信する方法については、[静的コンテンツの配信](server-static-content.md) を参照してください。
+> スタイルシートを静的コンテンツとして提供する方法については、[静的コンテンツの提供](server-static-content.md)を参照してください。
 
 ## 依存関係の追加 {id="add_dependencies"}
-CSS DSL は [インストール](server-plugins.md#install) の必要はありませんが、ビルドスクリプトに以下のアーティファクトを含める必要があります:
+CSS DSL は[インストール](server-plugins.md#install)の必要はありませんが、ビルドスクリプトに以下のアーティファクトを含める必要があります:
 
 1. HTML DSL 用の `ktor-server-html-builder` アーティファクト:
 
@@ -28,14 +30,14 @@ CSS DSL は [インストール](server-plugins.md#install) の必要はあり�
        <TabItem title="Gradle (Kotlin)" group-key="kotlin">
            <code-block lang="Kotlin" code="               implementation(%ktor_version_catalog_name%)"/>
            <note>
-               上記のスニペットは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+               上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
                Ktor バージョンカタログ</a> を使用しています。
            </note>
        </TabItem>
        <TabItem title="Gradle (Groovy)" group-key="groovy">
            <code-block lang="Groovy" code="               implementation %ktor_version_catalog_name%"/>
            <note>
-               上記のスニペットは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+               上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
                Ktor バージョンカタログ</a> を使用しています。
            </note>
        </TabItem>
@@ -44,7 +46,7 @@ CSS DSL は [インストール](server-plugins.md#install) の必要はあり�
        </TabItem>
    </Tabs>
    
-2. CSS を構築するための `kotlin-css-jvm` アーティファクト:
+2. CSS をビルドするための `kotlin-css-jvm` アーティファクト:
 
    <var name="group_id" value="org.jetbrains.kotlin-wrappers"/>
    <var name="artifact_name" value="kotlin-css"/>
@@ -63,7 +65,7 @@ CSS DSL は [インストール](server-plugins.md#install) の必要はあり�
    
    `$kotlin_css_version` は、必要な `kotlin-css` アーティファクトのバージョン（例: `%kotlin_css_version%`）に置き換えることができます。
 
-## CSS の配信 {id="serve_css"}
+## CSS の提供 {id="serve_css"}
 
 CSS レスポンスを送信するには、`ApplicationCall` を拡張して `respondCss` メソッドを追加し、スタイルシートを文字列にシリアライズして `CSS` コンテンツタイプでクライアントに送信できるようにします:
 
@@ -73,7 +75,7 @@ suspend inline fun ApplicationCall.respondCss(builder: CssBuilder.() -> Unit) {
 }
 ```
 
-その後、必要な[ルート (route)](server-routing.md) 内で CSS を提供できます:
+その後、必要な[ルート](server-routing.md)内で CSS を提供できます:
 
 ```kotlin
 get("/styles.css") {
@@ -106,4 +108,4 @@ get("/html-dsl") {
 }
 ```
 
-完全なサンプルはこちらで確認できます: [css-dsl](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/css-dsl)。
+完全なコード例はこちらで確認できます: [css-dsl](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/css-dsl)。

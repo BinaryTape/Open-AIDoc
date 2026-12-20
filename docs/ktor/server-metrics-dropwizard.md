@@ -10,23 +10,26 @@
 
 <tldr>
 <p>
-<b>必需依赖项</b>：<code>io.ktor:%artifact_name%</code>
+<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="dropwizard-metrics"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在没有额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links> 支持</b>：✖️
 </p>
+
 </tldr>
 
-<link-summary>%plugin_name% 插件允许您配置 Metrics 库，以获取有关服务器和传入请求的有用信息。</link-summary>
+<link-summary>%plugin_name% 插件允许您配置 Metrics 库，以获取有关服务器和传入请求的实用信息。</link-summary>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-metrics/io.ktor.server.metrics.dropwizard/-dropwizard-metrics.html) 插件允许您配置 [Metrics](http://metrics.dropwizard.io/) 库，以获取有关服务器和传入请求的有用信息。
+[%plugin_name%](https://api.ktor.io/ktor-server-metrics/io.ktor.server.metrics.dropwizard/-dropwizard-metrics.html) 插件允许您配置 [Metrics](http://metrics.dropwizard.io/) 库，以获取有关服务器和传入请求的实用信息。
 
 ## 添加依赖项 {id="add_dependencies"}
 要启用 `%plugin_name%`，您需要在构建脚本中包含以下构件：
@@ -37,14 +40,14 @@
           <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
           <note>
               上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 版本目录</a>来指定 Ktor 依赖项。
+              Ktor 版本目录</a> 来指定 Ktor 依赖项。
           </note>
       </TabItem>
       <TabItem title="Gradle (Groovy)" group-key="groovy">
           <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
           <note>
               上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 版本目录</a>来指定 Ktor 依赖项。
+              Ktor 版本目录</a> 来指定 Ktor 依赖项。
           </note>
       </TabItem>
       <TabItem title="Maven" group-key="maven">
@@ -52,7 +55,7 @@
       </TabItem>
   </Tabs>
 
-* （可选）添加特定报告程序所需的依赖项。以下示例展示了如何添加通过 JMX 报告指标所需的构件：
+* （可选）添加特定报告器所需的依赖项。以下示例展示了如何添加通过 JMX 报告指标所需的构件：
 
   <var name="group_id" value="io.dropwizard.metrics"/>
   <var name="artifact_name" value="metrics-jmx"/>
@@ -69,12 +72,12 @@
       </TabItem>
   </Tabs>
   
-  您可以将 `$dropwizard_version` 替换为所需版本的 `metrics-jmx` 构件，例如 `%dropwizard_version%`。
+  您可以将 `$dropwizard_version` 替换为 `metrics-jmx` 构件所需的版本，例如 `%dropwizard_version%`。
 
 ## 安装 %plugin_name% {id="install_plugin"}
 
 <p>
-    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到您的应用程序中，请将其传递给指定<Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序结构。">模块</Links>中的 <code>install</code> 函数。
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到您的应用程序中，请在指定的 <Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序。">模块</Links> 中将其传递给 <code>install</code> 函数。
     以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
@@ -96,11 +99,11 @@
 
 ## 配置 %plugin_name% {id="configure_plugin"}
 
-`%plugin_name%` 允许您通过 `registry` 属性使用任何受支持的 [Metric 报告程序](http://metrics.dropwizard.io/)。让我们来看看如何配置 SLF4J 和 JMX 报告程序。
+`%plugin_name%` 允许您使用 `registry` 属性来使用任何受支持的 [Metric 报告器](http://metrics.dropwizard.io/)。让我们来看看如何配置 SLF4J 和 JMX 报告器。
 
-### SLF4J 报告程序 {id="slf4j"}
+### SLF4J 报告器 {id="slf4j"}
 
-SLF4J 报告程序允许您定期向 SLF4J 支持的任何输出发送报告。
+SLF4J 报告器允许您定期向 SLF4J 支持的任何输出发送报告。
 例如，要每 10 秒输出一次指标，您可以执行以下操作：
 
 ```kotlin
@@ -129,9 +132,9 @@ install(DropwizardMetrics) {
 ... type=TIMER, name=ktor.calls.duration, count=6, min=0.732149, max=33.735719, mean=6.238046092985701, stddev=12.169258340009847, p50=0.778864, p75=1.050454, p95=33.735719, p98=33.735719, p99=33.735719, p999=33.735719, m1_rate=0.2, m5_rate=0.2, m15_rate=0.2, mean_rate=0.6040311229887146, rate_unit=events/second, duration_unit=milliseconds
 ```
 
-### JMX 报告程序 {id="jmx"}
+### JMX 报告器 {id="jmx"}
 
-JMX 报告程序允许您将所有指标公开给 JMX，从而让您可以使用 `jconsole` 查看这些指标。
+JMX 报告器允许您将所有指标公开给 JMX，从而让您可以使用 `jconsole` 查看这些指标。
 
 ```kotlin
 install(DropwizardMetrics) {
@@ -145,25 +148,25 @@ install(DropwizardMetrics) {
 
 您可以在此处找到完整示例：[dropwizard-metrics](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/dropwizard-metrics)。
 
-如果您运行该应用程序并使用 [JConsole](https://docs.oracle.com/en/java/javase/17/management/using-jconsole.html) 连接到其进程，指标将如下所示：
+如果您运行应用程序并使用 [JConsole](https://docs.oracle.com/en/java/javase/17/management/using-jconsole.html) 连接到其进程，指标将如下所示：
 
-![Ktor Metrics: JMX](jmx.png){width="758"}
+![Ktor 指标：JMX](jmx.png){width="758"}
 
 ## 公开的指标 {id="exposed-metrics"}
 
-`%plugin_name%` 公开了以下指标：
+`%plugin_name%` 公开以下指标：
 
-- 包含 Ktor 专属指标和 [JVM 指标](#jvm-metrics)的[全局指标](#global-metrics)。
+- [全局指标](#global-metrics)，包括 Ktor 特定的指标和 [JVM 指标](#jvm-metrics)。
 - [端点指标](#endpoint-metrics)。
 
 ### 全局指标 {id="global-metrics"}
 
-全局指标包含以下 Ktor 专属指标：
+全局指标包含以下 Ktor 特定的指标：
 
-* `ktor.calls.active`:`Count` - 未完成的活跃请求数。
-* `ktor.calls.duration` - 有关调用耗时的信息。
+* `ktor.calls.active`:`Count` - 未完成的活跃请求数量。
+* `ktor.calls.duration` - 有关调用持续时间的信息。
 * `ktor.calls.exceptions` - 有关异常数量的信息。
-* `ktor.calls.status.NNN` - 发生特定 HTTP 状态码 `NNN` 的次数信息。
+* `ktor.calls.status.NNN` - 有关特定 HTTP 状态代码 `NNN` 发生次数的信息。
 
 请注意，指标名称以 `ktor.calls` 前缀开头。您可以使用 `baseName` 属性对其进行自定义：
 
@@ -175,13 +178,13 @@ install(DropwizardMetrics) {
 
 ### 每个端点的指标 {id="endpoint-metrics"}
 
-* `"/uri(method:VERB).NNN"` - 针对此路径和谓词发生特定 HTTP 状态码 `NNN` 的次数信息。
-* `"/uri(method:VERB).meter"` - 针对此路径和谓词的调用次数信息。
-* `"/uri(method:VERB).timer"` - 针对此端点的耗时信息。
+* `"/uri(method:VERB).NNN"` - 有关该路径和谓词对应的特定 HTTP 状态代码 `NNN` 发生次数的信息。
+* `"/uri(method:VERB).meter"` - 有关该路径和谓词的调用次数信息。
+* `"/uri(method:VERB).timer"` - 有关该端点持续时间的信息。
 
 ### JVM 指标 {id="jvm-metrics"}
 
-除了 HTTP 指标之外，Ktor 还公开了一组用于监控 JVM 的指标。您可以使用 `registerJvmMetricSets` 属性禁用这些指标：
+除 HTTP 指标外，Ktor 还公开了一组用于监视 JVM 的指标。您可以使用 `registerJvmMetricSets` 属性禁用这些指标：
 
 ```kotlin
 install(DropwizardMetrics) {

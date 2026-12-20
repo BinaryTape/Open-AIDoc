@@ -4,6 +4,10 @@
     "to": "kmp/kotlin-toolchain.md"
   },
   {
+    "from": "kmp/compose-compiler.md",
+    "to": "kmp/compose-multiplatform.md"
+  },
+  {
     "from": "kmp/compose-multiplatform-create-first-app.md",
     "to": "kmp/compose-multiplatform-new-project.md"
   },
@@ -42,6 +46,10 @@
   {
     "from": "kmp/multiplatform-wrap-up.md",
     "to": "kmp/multiplatform-upgrade-app.md"
+  },
+  {
+    "from": "kmp/shipathon-starter-guide.md",
+    "to": "kmp/quickstart.md"
   },
   {
     "from": "kmp/whats-new-compose-eap.md",
