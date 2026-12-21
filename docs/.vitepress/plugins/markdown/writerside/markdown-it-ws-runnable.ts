@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { codeBlockAttrs } from '../../../utils/code-block-attrs'
 import { encodeSampleRanges } from '../../../utils/runnable-code'
 import { isWritersideDoc } from '../../../utils/doctype-utils'
@@ -24,7 +26,28 @@ import { sampleRanges } from './markdown-it-ws-code-clean'
  *
  * `data-sample` is where the sample markers were (see utils/runnable-code.ts).
  * `validate` and `kotlin-time-deadline` are for Writerside's build; ignored.
+ *
+ * The Kotlin tour's exercises (P1-13) run as JUnit tests, with test files
+ * the reader does not see:
+ *
+ *   {kotlin-runnable="true" kotlin-target-platform="exercise"
+ *    kotlin-hidden-files="ExerciseUtils.kt,tour/basics/HelloWorldTest.kt"}
+ *
+ * become `data-target-platform="junit"` and one hidden <textarea> per file,
+ * read from the copies the sync pipeline keeps (tools/pipeline/utils/
+ * hidden-files.mjs). A file missing there fails the build: the exercise
+ * would otherwise run as a plain program and check nothing.
  */
+const HIDDEN_FILES_DIR = path.resolve('docs/.vitepress/kotlin-snippets')
+
+const hiddenFile = (file: string, page: string) => {
+  const from = path.join(HIDDEN_FILES_DIR, file)
+  if (!fs.existsSync(from)) {
+    throw new Error(`${page}: the exercise's hidden file ${file} is not in ${HIDDEN_FILES_DIR} (synced by the docs pipeline)`)
+  }
+  return fs.readFileSync(from, 'utf8').replace(/\r\n/g, '\n')
+}
+
 export default function markdownItWsRunnable(md) {
   const renderFence = md.renderer.rules.fence
 
@@ -35,12 +58,18 @@ export default function markdownItWsRunnable(md) {
     if (attrs['kotlin-runnable'] !== 'true' || !isWritersideDoc(env)) return html
 
     const escape = md.utils.escapeHtml
+    const exercise = attrs['kotlin-target-platform'] === 'exercise'
+    const hidden = (attrs['kotlin-hidden-files'] ?? '').split(',').map((file) => file.trim()).filter(Boolean)
     const data = [
       ['data-sample', encodeSampleRanges(sampleRanges(token))],
       ['data-min-compiler-version', attrs['kotlin-min-compiler-version']],
+      ['data-target-platform', exercise ? 'junit' : undefined],
       // A collapsible block's <details> carries the id.
       ['id', attrs.collapsible === 'true' ? undefined : attrs.id],
     ].filter(([, value]) => value).map(([name, value]) => ` ${name}="${escape(value)}"`).join('')
-    return `<div class="ws-runnable"${data}>${html}</div>\n`
+    // v-pre: Kotlin's ${…} and {{ must reach the page as written
+    const files = hidden.map((file) =>
+      `<textarea class="ws-runnable__hidden-file" data-file="${escape(file)}" hidden v-pre>${escape(hiddenFile(file, env.relativePath ?? 'a page'))}</textarea>`).join('')
+    return `<div class="ws-runnable"${data}>${html}${files}</div>\n`
   }
 }

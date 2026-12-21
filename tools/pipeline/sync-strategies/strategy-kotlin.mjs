@@ -9,6 +9,7 @@ import {movedPagesFromTree, pagesOfTree} from "../utils/moved-pages.mjs";
 import {syncLabels} from "../utils/writerside-labels.mjs";
 import {expandCodeSnippetsInDir, snippetsDirOf} from "../processors/MarkdownProcessor.mjs";
 import {copyVersionFile as copyVariables} from "../utils/version-file.mjs";
+import {copyHiddenFiles, HIDDEN_FILES_DIR} from "../utils/hidden-files.mjs";
 
 // Upstream pages the site leaves out
 const REDUNDANT_FILES = ["kotlin-mascot.md", "debugging.md"];
@@ -164,6 +165,15 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
          */
         postTranslate: async (context, repoConfig) => {
             await copyVersionFile(context, repoConfig);
+
+            // The test files the Kotlin tour's exercises run with (P1-13)
+            const snippetsPath = snippetsDirOf(path.join(repoConfig.cloneDir, root));
+            if (snippetsPath) {
+                const {copied, missing} = await copyHiddenFiles(path.join(repoConfig.cloneDir, root), snippetsPath);
+                if (copied.length) context.gitAddPaths.add(HIDDEN_FILES_DIR);
+                for (const file of missing) console.error(`  ❌ Hidden file not found: ${file} (in ${snippetsPath})`);
+                console.log(`  Copied ${copied.length} hidden file(s) to ${HIDDEN_FILES_DIR}`);
+            }
 
             console.log(`  Handling Kotlin assets: Copying images - ${repoConfig.cloneDir}... `);
             const {src, dest} = repoConfig.assets;
