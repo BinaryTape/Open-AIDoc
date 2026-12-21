@@ -51,6 +51,7 @@ import Warning from '../component/Warning.vue'
 import YouTubeVideo from '../component/YouTubeVideo.vue'
 import GifPlayer from '../component/GifPlayer.vue'
 import PageEditInfo from '../component/PageEditInfo.vue'
+import MermaidDiagram from '../component/MermaidDiagram.vue'
 
 // The start page section tags share TopicCardSection, told which tag they are.
 const cardSection = (kind: string) => defineComponent({
@@ -65,6 +66,7 @@ export function registerDocsComponents(app: App) {
   app.component('deflist', Deflist)
   app.component('def', Def)
   app.component('list', List)
+  app.component('MermaidDiagram', MermaidDiagram)
 
   app.component('tldr', TLDR)
   app.component('tabs', Tabs)
