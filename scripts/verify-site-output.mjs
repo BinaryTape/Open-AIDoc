@@ -48,6 +48,14 @@ for (const file of htmlFiles) {
     errors.push(`${relativeFile}: ${mermaidSources} Mermaid code blocks but ${mermaidDiagrams} diagrams`)
   }
 
+  // Every Kotlin tour exercise runs as JUnit tests and carries the test files
+  // it runs with (P1-13); one without them would check nothing
+  for (const [, inner] of bodyHtml.matchAll(/<div class="ws-runnable"[^>]*data-target-platform="junit"[^>]*>([\s\S]*?)<\/div>\n/g)) {
+    if (!inner.includes('class="ws-runnable__hidden-file"')) {
+      errors.push(`${relativeFile}: a JUnit exercise without hidden files`)
+    }
+  }
+
   if (relativeFile !== '404.html') {
     // VitePress leaves the search box out of every page unless the top-level
     // themeConfig sets `search` (P2-102); the 404 page has no nav bar
