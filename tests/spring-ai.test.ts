@@ -153,3 +153,33 @@ describe('Spring AI: the page title', () => {
     expect(convert('= Defining Tools\n\n== Overview\n')).toMatch(/^# Defining Tools\n/)
   })
 })
+
+describe('Spring AI: block ids (P3-65)', () => {
+  // Links point at any block by its id; Antora gives the block that id, so the
+  // Markdown must carry it whatever the block is.
+  it.each([
+    ['an admonition block', '[[warn-id]]\n[WARNING]\n====\nDo not.\n====\n'],
+    ['an admonition paragraph', '[[note-id]]\nNOTE: Mind it.\n'],
+    ['a sidebar', '[[side-id]]\n****\nAside.\n****\n'],
+    ['an example', '[#example-id]\n====\nExample.\n====\n'],
+    ['a quote', '[[quote-id]]\n____\nQuoted.\n____\n'],
+    ['a list', '[[list-id]]\n* one\n* two\n'],
+    ['an open block', '[[open-id]]\n--\nOpen.\n--\n'],
+  ])('keeps the id of %s', (_, block) => {
+    const id = /\[\[([^\]]+)\]\]|\[#([^\]]+)\]/.exec(block)!.slice(1).find(Boolean)!
+    const md = convert(`= Page\n\nBefore.\n\n${block}\nAfter.\n`)
+    expect(md.match(new RegExp(`<a id="${id}"></a>`, 'g'))).toHaveLength(1)
+  })
+
+  it('keeps the ids it already wrote once', () => {
+    const md = convert('= Page\n\n[[code-id]]\n[source,java]\n----\nint x;\n----\n\n== Section\n\n[[para-id]]\nText.\n')
+    expect(md.match(/<a id="code-id"><\/a>/g)).toHaveLength(1)
+    expect(md.match(/<a id="para-id"><\/a>/g)).toHaveLength(1)
+    expect(md).toContain('## Section {#_section}\n')
+    expect(md).not.toContain('<a id="_section">')
+  })
+
+  it('keeps list items in their list', () => {
+    expect(convert('= Page\n\n* [[item-id]]one\n* two\n')).toContain('- <a id="item-id"></a>one\n- two')
+  })
+})
