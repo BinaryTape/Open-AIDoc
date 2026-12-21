@@ -7,45 +7,49 @@
 
 <tldr>
 <p>
-<b>필수 종속성</b>: <code>io.ktor:ktor-network</code>, <code>io.ktor:ktor-network-tls</code>
+<b>필수 의존성</b>: <code>io.ktor:ktor-network</code>, <code>io.ktor:ktor-network-tls</code>
 </p>
 <p><b>코드 예제</b>:
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-server">sockets-server</a>,
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client">sockets-client</a>,
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client-tls">sockets-client-tls</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">네이티브 서버</Links> 지원</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 합니다.">네이티브 서버</Links> 지원</b>: ✅
 </p>
+
 </tldr>
 
-서버 및 클라이언트를 위한 HTTP/WebSocket 처리 외에도 Ktor는 TCP 및 UDP 원시 소켓(raw socket)을 지원합니다.
+Ktor는 서버와 클라이언트를 위한 HTTP/WebSocket 처리 외에도 TCP 및 UDP 원시 소켓(raw socket)을 지원합니다.
 내부적으로 [java.nio](https://docs.oracle.com/javase/8/docs/api/java/nio/package-summary.html)를 사용하는 중단(suspending) API를 제공합니다.
 
-> 소켓은 향후 업데이트에서 호환성을 깨뜨리는 변경(breaking changes)과 함께 발전할 수 있는 실험적 API를 사용합니다.
+> 소켓은 향후 업데이트에서 호환성을 깨뜨리는 변경(breaking changes)과 함께 발전할 수 있는 실험적(experimental) API를 사용합니다.
 >
 {type="note"}
 
-## 종속성 추가 {id="add_dependencies"}
+## 의존성 추가 {id="add_dependencies"}
 
 <var name="artifact_name" value="ktor-network"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.network"/>
+
 <p>
-    <code>%plugin_name%</code>을 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가하세요:
+    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가하세요:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            위 코드 스니펫은 Ktor 종속성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용합니다.
+            위 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            위 코드 스니펫은 Ktor 종속성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용합니다.
+            위 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -59,25 +63,27 @@
 
 ### 서버 소켓 생성 {id="server_create_socket"}
 
-서버 소켓을 빌드하려면 `SelectorManager` 인스턴스를 생성하고, 이에 대해 `SocketBuilder.tcp()` 함수를 호출한 다음, `bind`를 사용하여 특정 포트에 서버 소켓을 바인딩합니다:
+서버 소켓을 빌드하려면 `SelectorManager` 인스턴스를 생성하고, 이에 대해 `SocketBuilder.tcp()` 함수를 호출한 다음,
+`bind`를 사용하여 특정 포트에 서버 소켓을 바인딩합니다:
 
 ```kotlin
 val selectorManager = SelectorManager(Dispatchers.IO)
 val serverSocket = aSocket(selectorManager).tcp().bind("127.0.0.1", 9002)
 ```
 
-위의 스니펫은 [ServerSocket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-server-socket/index.html) 인스턴스인 TCP 소켓을 생성합니다.
+위의 스니펫은 TCP 소켓인 [ServerSocket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-server-socket/index.html) 인스턴스를 생성합니다.
 UDP 소켓을 생성하려면 `SocketBuilder.udp()`를 사용하세요.
 
-### 들어오는 연결 수락 {id="accepts_connection"}
+### 수신 연결 수락 {id="accepts_connection"}
 
-서버 소켓을 생성한 후에는 소켓 연결을 수락하고 연결된 소켓([Socket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-socket/index.html) 인스턴스)을 반환하는 `ServerSocket.accept` 함수를 호출해야 합니다:
+서버 소켓을 생성한 후에는 소켓 연결을 수락하고 
+연결된 소켓([Socket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-socket/index.html) 인스턴스)을 반환하는 `ServerSocket.accept` 함수를 호출해야 합니다:
 
 ```kotlin
 val socket = serverSocket.accept()
 ```
 
-소켓이 연결되면 소켓에 읽거나 쓰는 방식으로 데이터를 주고받을 수 있습니다.
+연결된 소켓을 얻은 후에는 소켓에서 읽거나 소켓에 쓰는 방식으로 데이터를 송수신할 수 있습니다.
 
 ### 데이터 수신 {id="server_receive"}
 
@@ -87,8 +93,8 @@ val socket = serverSocket.accept()
 val receiveChannel = socket.openReadChannel()
 ```
 
-`ByteReadChannel`은 비동기 데이터 읽기를 위한 API를 제공합니다.
-예를 들어, `ByteReadChannel.readUTF8Line`을 사용하여 UTF-8 문자 한 줄을 읽을 수 있습니다:
+`ByteReadChannel`은 데이터의 비동기 읽기를 위한 API를 제공합니다.
+예를 들어 `ByteReadChannel.readUTF8Line`을 사용하여 UTF-8 문자 한 줄을 읽을 수 있습니다:
 
 ```kotlin
 val name = receiveChannel.readLine()
@@ -103,7 +109,7 @@ val sendChannel = socket.openWriteChannel(autoFlush = true)
 ```
 
 `ByteWriteChannel`은 바이트 시퀀스의 비동기 쓰기를 위한 API를 제공합니다.
-예를 들어, `ByteWriteChannel.writeStringUtf8`을 사용하여 UTF-8 문자 한 줄을 쓸 수 있습니다:
+예를 들어 `ByteWriteChannel.writeStringUtf8`을 사용하여 UTF-8 문자 한 줄을 쓸 수 있습니다:
 
 ```kotlin
 val name = receiveChannel.readLine()
@@ -157,25 +163,26 @@ fun main(args: Array<String>) {
 
 ```
 
-전체 예제는 여기에서 확인할 수 있습니다: [sockets-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-server).
+전체 예제는 [sockets-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-server)에서 확인할 수 있습니다.
 
 ## 클라이언트 {id="client"}
 
 ### 소켓 생성 {id="client_create_socket"}
 
-클라이언트 소켓을 빌드하려면 `SelectorManager` 인스턴스를 생성하고, 이에 대해 `SocketBuilder.tcp()` 함수를 호출한 다음, `connect`를 사용하여 연결을 설정하고 연결된 소켓([Socket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-socket/index.html) 인스턴스)을 가져옵니다:
+클라이언트 소켓을 빌드하려면 `SelectorManager` 인스턴스를 생성하고, 이에 대해 `SocketBuilder.tcp()` 함수를 호출한 다음,
+`connect`를 사용하여 연결을 설정하고 연결된 소켓([Socket](https://api.ktor.io/ktor-network/io.ktor.network.sockets/-socket/index.html) 인스턴스)을 가져옵니다:
 
 ```kotlin
 val selectorManager = SelectorManager(Dispatchers.IO)
 val socket = aSocket(selectorManager).tcp().connect("127.0.0.1", 9002)
 ```
 
-소켓이 연결되면 소켓에 읽거나 쓰는 방식으로 데이터를 주고받을 수 있습니다.
+연결된 소켓을 얻은 후에는 소켓에서 읽거나 소켓에 쓰는 방식으로 데이터를 송수신할 수 있습니다.
 
 ### 보안 소켓 생성 (SSL/TLS) {id="secure"}
 
-보안 소켓을 사용하면 TLS 연결을 설정할 수 있습니다.
-보안 소켓을 사용하려면 [ktor-network-tls](#add_dependencies) 종속성을 추가해야 합니다.
+보안 소켓을 사용하면 TLS 연결을 설정할 수 있습니다. 
+보안 소켓을 사용하려면 [ktor-network-tls](#add_dependencies) 의존성을 추가해야 합니다.
 그런 다음 연결된 소켓에서 `Socket.tls` 함수를 호출합니다:
 
 ```kotlin
@@ -196,7 +203,7 @@ val socket = aSocket(selectorManager).tcp().connect("youtrack.jetbrains.com", po
 }
 ```
 
-전체 예제는 여기에서 확인할 수 있습니다: [sockets-client-tls](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client-tls).
+전체 예제는 [sockets-client-tls](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client-tls)에서 확인할 수 있습니다.
 
 ### 데이터 수신 {id="client_receive"}
 
@@ -206,8 +213,8 @@ val socket = aSocket(selectorManager).tcp().connect("youtrack.jetbrains.com", po
 val receiveChannel = socket.openReadChannel()
 ```
 
-`ByteReadChannel`은 비동기 데이터 읽기를 위한 API를 제공합니다.
-예를 들어, `ByteReadChannel.readUTF8Line`을 사용하여 UTF-8 문자 한 줄을 읽을 수 있습니다:
+`ByteReadChannel`은 데이터의 비동기 읽기를 위한 API를 제공합니다.
+예를 들어 `ByteReadChannel.readUTF8Line`을 사용하여 UTF-8 문자 한 줄을 읽을 수 있습니다:
 
 ```kotlin
 val greeting = receiveChannel.readLine()
@@ -222,7 +229,7 @@ val sendChannel = socket.openWriteChannel(autoFlush = true)
 ```
 
 `ByteWriteChannel`은 바이트 시퀀스의 비동기 쓰기를 위한 API를 제공합니다.
-예를 들어, `ByteWriteChannel.writeStringUtf8`을 사용하여 UTF-8 문자 한 줄을 쓸 수 있습니다:
+예를 들어 `ByteWriteChannel.writeStringUtf8`을 사용하여 UTF-8 문자 한 줄을 쓸 수 있습니다:
 
 ```kotlin
 val myMessage = readln()
@@ -231,7 +238,7 @@ sendChannel.writeStringUtf8("$myMessage\n")
 
 ### 연결 닫기 {id="client_close"}
 
-[연결된 소켓](#client_create_socket)과 관련된 리소스를 해제하려면 `Socket.close` 및 `SelectorManager.close`를 호출합니다:
+[연결된 소켓](#client_create_socket)과 연결된 리소스를 해제하려면 `Socket.close` 및 `SelectorManager.close`를 호출합니다:
 
 ```kotlin
 socket.close()
@@ -282,4 +289,4 @@ fun main(args: Array<String>) {
 
 ```
 
-전체 예제는 여기에서 확인할 수 있습니다: [sockets-client](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client).
+전체 예제는 [sockets-client](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client)에서 확인할 수 있습니다.

@@ -13,37 +13,41 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="logging"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✖️
+    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-Ktor は [SLF4J](http://www.slf4j.org/) ライブラリを使用してアプリケーションイベントをログに記録する機能を提供します。一般的なロギング構成については、[Ktor Server でのロギング](server-logging.md)のトピックを参照してください。
+Ktorは[SLF4J](http://www.slf4j.org/)ライブラリを使用してアプリケーションイベントをログに記録する機能を提供します。一般的なロギング設定については、[Ktor Serverでのロギング](server-logging.md)のトピックを参照してください。
 
-`%plugin_name%` プラグインを使用すると、受信したクライアントリクエストをログに記録できます。
+`%plugin_name%`プラグインを使用すると、クライアントからの受信リクエストをログに記録できます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code>を使用するには、ビルドスクリプトに<code>%artifact_name%</code>アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -51,18 +55,18 @@ Ktor は [SLF4J](http://www.slf4j.org/) ライブラリを使用してアプリ�
     </TabItem>
 </Tabs>
 
-## %plugin_name% のインストール {id="install_plugin"}
+## %plugin_name%のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに<code>%plugin_name%</code>プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の<code>install</code>関数に渡します。
+    以下の例は、<code>%plugin_name%</code>をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数の呼び出し内。
+        <code>embeddedServer()</code>関数呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
+        <code>Application</code>クラスで明示的に定義された<code>module()</code>拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -76,11 +80,11 @@ Ktor は [SLF4J](http://www.slf4j.org/) ライブラリを使用してアプリ�
 
 ## ロギング設定の構成 {id="configure"}
 
-`%plugin_name%` はさまざまな方法で構成できます。ログレベルの指定、指定した条件に基づくリクエストのフィルタリング、ログメッセージのカスタマイズなどがあります。利用可能な構成設定は [CallLoggingConfig](https://api.ktor.io/ktor-server-call-logging/io.ktor.server.plugins.calllogging/-call-logging-config/index.html) で確認できます。
+`%plugin_name%`はさまざまな方法で構成できます。ログレベルの指定、指定された条件に基づくリクエストのフィルタリング、ログメッセージのカスタマイズなどがあります。利用可能な設定項目は[CallLoggingConfig](https://api.ktor.io/ktor-server-call-logging/io.ktor.server.plugins.calllogging/-call-logging-config/index.html)で確認できます。
 
 ### ログレベルの設定 {id="logging_level"}
 
-デフォルトでは、Ktor は `Level.INFO` ログレベルを使用します。これを変更するには、`level` プロパティを使用します。
+デフォルトでは、Ktorは`Level.INFO`ログレベルを使用します。変更するには、`level`プロパティを使用します:
 
 ```kotlin
 install(CallLogging) {
@@ -90,7 +94,7 @@ install(CallLogging) {
 
 ### ログリクエストのフィルタリング {id="filter"}
 
-`filter` プロパティを使用すると、リクエストをフィルタリングするための条件を追加できます。以下の例では、`/api/v1` に対して行われたリクエストのみがログに記録されます。
+`filter`プロパティを使用すると、リクエストをフィルタリングするための条件を追加できます。以下の例では、`/api/v1`に対するリクエストのみがログに記録されます:
 
 ```kotlin
 install(CallLogging) {
@@ -102,7 +106,7 @@ install(CallLogging) {
 
 ### ログメッセージ形式のカスタマイズ {id="format"}
 
-`format` 関数を使用すると、リクエスト/レスポンスに関連する任意のデータをログに含めることができます。以下の例では、各リクエストのレスポンスステータス、リクエストの HTTP メソッド、および `User-Agent` ヘッダー値をログに記録する方法を示しています。
+`format`関数を使用すると、リクエスト/レスポンスに関連する任意のデータをログに含めることができます。以下の例では、各リクエストについて、レスポンスステータス、リクエストのHTTPメソッド、および`User-Agent`ヘッダーの値をログに記録する方法を示しています。
 
 ```kotlin
 install(CallLogging) {
@@ -115,11 +119,11 @@ install(CallLogging) {
 }
 ```
 
-完全な例はここで確認できます: [logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/logging)
+完全な例は[logging](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/logging)で確認できます。
 
-### コールパラメータを MDC に配置する {id="mdc"}
+### コールパラメータをMDCに設定する {id="mdc"}
 
-`%plugin_name%` プラグインは MDC (Mapped Diagnostic Context) をサポートしています。`mdc` 関数を使用することで、指定した名前で任意のコンテキスト値を MDC に配置できます。たとえば、以下のコードスニペットでは、`name` クエリパラメータが MDC に追加されます。
+`%plugin_name%`プラグインはMDC（Mapped Diagnostic Context）をサポートしています。`mdc`関数を使用して、指定した名前で任意のコンテキスト値をMDCに設定できます。例えば、以下のコードスニペットでは、`name`クエリパラメータがMDCに追加されます:
 
 ```kotlin
 install(CallLogging) {
@@ -129,7 +133,7 @@ install(CallLogging) {
 }
 ```
 
-追加された値には、`ApplicationCall` のライフタイム中にアクセスできます。
+`ApplicationCall`のライフタイム中は、追加された値にアクセスできます:
 
 ```kotlin
 import org.slf4j.MDC

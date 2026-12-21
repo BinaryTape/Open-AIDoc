@@ -1,4 +1,4 @@
-[//]: # (title: Webjars)
+[//]: # (title: 使用 WebJars 提供 Web 资源)
 
 <primary-label ref="server-plugin"/>
 
@@ -12,15 +12,18 @@
 <b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="webjars"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许你在无需额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>：✖️
 </p>
+
 </tldr>
 
 <link-summary>
@@ -37,15 +40,15 @@
       <TabItem title="Gradle (Kotlin)" group-key="kotlin">
           <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
           <note>
-              上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 版本型录</a> 来指定 Ktor 依赖项。
+              上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+              Ktor version catalog</a> 来指定 Ktor 依赖项。
           </note>
       </TabItem>
       <TabItem title="Gradle (Groovy)" group-key="groovy">
           <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
           <note>
-              上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 版本型录</a> 来指定 Ktor 依赖项。
+              上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+              Ktor version catalog</a> 来指定 Ktor 依赖项。
           </note>
       </TabItem>
       <TabItem title="Maven" group-key="maven">
@@ -75,7 +78,7 @@
 ## 安装 %plugin_name% {id="install_plugin"}
 
 <p>
-    要在你的应用程序中<a href="server-plugins.md#install">安装</a> <code>%plugin_name%</code> 插件，请将其传递给指定<Links href="server-modules.md" summary="模块允许你通过对路由进行分组来构建应用程序结构。">模块</Links>中的 <code>install</code> 函数。以下示例展示了如何安装 <code>%plugin_name%</code>：
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，请将其传递给指定<Links href="server-modules.md" summary="模块允许你通过对路由进行分组来组织应用程序结构。">模块</Links>中的 <code>install</code> 函数。以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -96,7 +99,7 @@
 
 ## 配置 %plugin_name% {id="configure"}
 
-默认情况下，`%plugin_name%` 会在 `/webjars` 路径上提供 WebJars 资源。以下示例展示了如何更改此设置并在 `/assets` 路径上提供任意 WebJars 资源：
+默认情况下，`%plugin_name%` 会在 `/webjars` 路径上提供 WebJars 资源。以下示例展示了如何更改此设置，并在 `/assets` 路径上提供任何 WebJars 资源：
 
 ```kotlin
 import io.ktor.server.application.*
@@ -109,7 +112,7 @@ fun Application.module() {
 }
 ```
 
-例如，如果你已安装 `org.webjars:bootstrap` 依赖项，可以按如下方式添加 `bootstrap.css`：
+例如，如果你已安装了 `org.webjars:bootstrap` 依赖项，则可以按如下方式添加 `bootstrap.css`：
 
 ```html
 <head>
@@ -117,6 +120,6 @@ fun Application.module() {
 </head>
 ```
 
-请注意，`%plugin_name%` 允许你在不更改用于加载它们的路径的情况下更改依赖项的版本。
+请注意，`%plugin_name%` 允许你在不更改加载路径的情况下更改依赖项的版本。
 
 > 你可以在此处找到完整示例：[webjars](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/webjars)。

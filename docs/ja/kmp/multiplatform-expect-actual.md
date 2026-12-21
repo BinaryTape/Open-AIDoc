@@ -1,52 +1,54 @@
-[//]: # (title: 期待宣言と実体宣言)
+[//]: # (title: expect宣言とactual宣言)
 
-期待宣言 (Expected declarations) と実体宣言 (Actual declarations) を使用すると、Kotlin マルチプラットフォームモジュールからプラットフォーム固有の API にアクセスできるようになります。
-共通コード (common code) では、プラットフォームに依存しない API を提供できます。
+expect宣言とactual宣言を使用すると、Kotlin Multiplatformモジュールからプラットフォーム固有のAPIにアクセスできます。
+共通コード内では、プラットフォームに依存しないAPIを提供できます。
 
-> この記事では、期待宣言と実体宣言の言語メカニズムについて説明します。プラットフォーム固有の API を使用するためのさまざまな方法に関する一般的な推奨事項については、[プラットフォーム固有の API の使用](multiplatform-connect-to-apis.md)を参照してください。
+> この記事では、expect宣言とactual宣言の言語メカニズムについて説明します。プラットフォーム固有のAPIを使用するさまざまな方法に関する一般的な推奨事項については、[プラットフォーム固有のAPIを使用する](multiplatform-connect-to-apis.md)を参照してください。
 >
 {style="tip"}
 
-## 期待宣言と実体宣言のルール {id="rules-for-expected-and-actual-declarations"}
+## expect宣言とactual宣言のルール {id="rules-for-expected-and-actual-declarations"}
 
-期待宣言と実体宣言を定義するには、以下のルールに従います。
+expect宣言とactual宣言を定義するには、次のルールに従います。
 
-1. 共通 (common) ソースセットで、標準的な Kotlin の構成要素を宣言します。これは関数、プロパティ、クラス、インターフェース、列挙型 (enumeration)、またはアノテーションのいずれかです。
-2. この構成要素に `expect` キーワードを付けます。これが *期待宣言 (expected declaration)* です。これらの宣言は共通コードで使用できますが、実装を含めてはいけません。代わりに、プラットフォーム固有のコードがこの実装を提供します。
-3. 各プラットフォーム固有のソースセットで、同じパッケージ内に同じ構成要素を宣言し、`actual` キーワードを付けます。これが *実体宣言 (actual declaration)* であり、通常はプラットフォーム固有のライブラリを使用した実装が含まれます。
+1. 共通ソースセット（common source set）で、標準的なKotlinの構成要素を宣言します。これには、関数、プロパティ、クラス、インターフェース、列挙型（enum）、またはアノテーションを指定できます。
+2. この構成要素に `expect` キーワードを付けます。これが *expect宣言（expected declaration）* です。これらの宣言は共通コード内で使用できますが、実装を含めることはできません。代わりに、プラットフォーム固有のコードがその実装を提供します。
+3. 各プラットフォーム固有のソースセットで、同じパッケージ内に同じ構成要素を宣言し、`actual` キーワードを付けます。これが *actual宣言（actual declaration）* であり、通常はプラットフォーム固有のライブラリを使用した実装が含まれます。
 
-特定のターゲット向けにコンパイルする際、コンパイラは見つかった各 *実体 (actual)* 宣言を、共通コード内の対応する *期待 (expected)* 宣言と一致させようとします。コンパイラは以下の点を確認します。
+特定のターゲット向けのコンパイル中に、コンパイラは検出した各 *actual* 宣言を、共通コード内の対応する *expect* 宣言と照合しようとします。コンパイラは以下を保証します。
 
-* 共通ソースセット内のすべての期待宣言に対して、すべてのプラットフォーム固有ソースセットに対応する実体宣言が存在すること。
-* 期待宣言に実装が含まれていないこと。
-* すべての実体宣言が、対応する期待宣言と同じパッケージ（例：`org.mygroup.myapp.MyType`）を共有していること。
+* 共通ソースセット内のすべてのexpect宣言に対して、すべてのプラットフォーム固有ソースセットに対応するactual宣言が存在すること。
+* expect宣言に実装が含まれていないこと。
+* すべてのactual宣言が、対応するexpect宣言と同じパッケージ（例: `org.mygroup.myapp.MyType`）を共有していること。
 
-異なるプラットフォーム向けの最終的なコードを生成する際、Kotlin コンパイラは互いに対応する期待宣言と実体宣言をマージします。各プラットフォームに対して、実際の詳細な実装を持つ 1 つの宣言を生成します。共通コードで期待宣言を使用するたびに、生成されたプラットフォームコード内の正しい実体宣言が呼び出されます。
+異なるプラットフォーム向けの結果コードを生成する際、Kotlinコンパイラは互いに対応するexpect宣言とactual宣言をマージします。プラットフォームごとに、実際の実装を持つ1つの宣言を生成します。
+共通コード内でexpect宣言を使用しているすべての箇所は、生成されたプラットフォームコード内で正しいactual宣言を呼び出します。
 
-異なるターゲットプラットフォーム間で共有される中間ソースセットを使用する場合でも、実体宣言を宣言できます。例えば、`iosArm64Main` と `iosSimulatorArm64Main` の各プラットフォームソースセット間で共有される中間ソースセットとしての `iosMain` を考えてみましょう。通常、プラットフォームソースセットではなく、`iosMain` のみに実体宣言を含めます。Kotlin コンパイラは、これらの実体宣言を使用して、対応するプラットフォーム向けの最終的なコードを生成します。
+異なるターゲットプラットフォーム間で共有される中間ソースセット（intermediate source set）を使用する場合にも、actual宣言を宣言できます。
+例えば、`iosArm64Main` と `iosSimulatorArm64Main` のプラットフォームソースセット間で共有される中間ソースセットとしての `iosMain` を考えてみましょう。通常、プラットフォームソースセットではなく `iosMain` のみがactual宣言を含みます。Kotlinコンパイラは、これらのactual宣言を使用して、対応するプラットフォーム向けの結果コードを生成します。
 
-IDE は、以下のような一般的な問題の解決を支援します。
+IDEは、以下のような一般的な問題の解決を支援します。
 
 * 宣言の不足
-* 実装を含んでしまっている期待宣言
-* 宣言シグネチャの不一致
+* 実装が含まれているexpect宣言
+* 宣言のシグネチャの不一致
 * 異なるパッケージにある宣言
 
-IDE を使用して、期待宣言から実体宣言へ移動することもできます。ガターアイコンを選択して実体宣言を表示するか、[ショートカット](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html#go_to_implementation)を使用してください。
+また、IDEを使用してexpect宣言からactual宣言へナビゲートすることもできます。ガターアイコンを選択してactual宣言を表示するか、[ショートカット](https://www.jetbrains.com/help/idea/navigating-through-the-source-code.html#go_to_implementation)を使用します。
 
-![期待宣言から実体宣言への IDE ナビゲーション](expect-actual-gutter.png){width=500}
+![IDE navigation from expected to actual declarations](expect-actual-gutter.png){width=500}
 
-## 期待宣言と実体宣言を使用するさまざまなアプローチ {id="different-approaches-for-using-expected-and-actual-declarations"}
+## expect宣言とactual宣言を使用するさまざまなアプローチ {id="different-approaches-for-using-expected-and-actual-declarations"}
 
-共通コードでプラットフォーム API を操作する方法を提供しつつ、それらにアクセスするという問題を解決するために、expect/actual メカニズムを使用するさまざまなオプションを見ていきましょう。
+共通コード内でプラットフォームAPIを操作する方法を提供しながら、プラットフォームAPIへアクセスするという課題を解決するために、expect/actualメカニズムを使用するさまざまな選択肢を見ていきましょう。
 
-ユーザーのログイン名と現在のプロセス ID を保持する `Identity` 型を実装する必要がある Kotlin マルチプラットフォームプロジェクトを想定します。このプロジェクトには、アプリケーションを JVM と iOS などのネイティブ環境で動作させるために、`commonMain`、`jvmMain`、および `nativeMain` ソースセットがあります。
+ユーザーのログイン名と現在のプロセスIDを保持する `Identity` 型を実装する必要があるKotlin Multiplatformプロジェクトを考えてみます。このプロジェクトには、JVMおよびiOSなどのネイティブ環境でアプリケーションを動作させるための `commonMain`、`jvmMain`、`nativeMain` ソースセットがあります。
 
-### 期待関数と実体関数 {id="expected-and-actual-functions"}
+### expect関数とactual関数 {id="expected-and-actual-functions"}
 
-`Identity` 型とファクトリ関数 `buildIdentity()` を定義できます。これは共通ソースセットで宣言され、プラットフォームソースセットごとに異なる方法で実装されます。
+共通ソースセットで宣言され、プラットフォームソースセットで異なる実装がなされる `Identity` 型とファクトリ関数 `buildIdentity()` を定義できます。
 
-1. `commonMain` で、単純な型を宣言し、ファクトリ関数を expect 宣言します。
+1. `commonMain` でシンプルな型を宣言し、ファクトリ関数をexpect宣言します。
 
    ```kotlin
    package identity
@@ -56,7 +58,7 @@ IDE を使用して、期待宣言から実体宣言へ移動することもで�
    expect fun buildIdentity(): Identity
    ```
 
-2. `jvmMain` ソースセットで、標準の Java ライブラリを使用してソリューションを実装します。
+2. `jvmMain` ソースセットで、標準のJavaライブラリを使用したソリューションを実装します。
 
    ```kotlin
    package identity
@@ -85,22 +87,22 @@ IDE を使用して、期待宣言から実体宣言へ移動することもで�
    )
    ```
 
-   ここで、プラットフォーム関数はプラットフォーム固有の `Identity` インスタンスを返します。
+  ここで、プラットフォーム関数はプラットフォーム固有の `Identity` インスタンスを返します。
 
-> Kotlin 1.9.0 以降、`getlogin()` および `getpid()` 関数を使用するには `@OptIn` アノテーションが必要です。
+> Kotlin 1.9.0以降、`getlogin()` および `getpid()` 関数の使用には `@OptIn` アノテーションが必要です。
 >
 {style="note"}
 
-### インターフェースと期待/実体関数 {id="interfaces-with-expected-and-actual-functions"}
+### インターフェースとexpect/actual関数 {id="interfaces-with-expected-and-actual-functions"}
 
-ファクトリ関数が大きくなりすぎる場合は、共通の `Identity` インターフェースを使用し、プラットフォームごとに異なる実装を行うことを検討してください。
+ファクトリ関数が大きくなりすぎる場合は、共通の `Identity` インターフェースを使用し、異なるプラットフォームで異なる実装を行うことを検討してください。
 
-`buildIdentity()` ファクトリ関数は `Identity` を返す必要がありますが、今回は共通インターフェースを実装したオブジェクトを返します。
+`buildIdentity()` ファクトリ関数は `Identity` を返すべきですが、今回は共通インターフェースを実装したオブジェクトを返します。
 
 1. `commonMain` で、`Identity` インターフェースと `buildIdentity()` ファクトリ関数を定義します。
 
    ```kotlin
-   // commonMain ソースセット内:
+   // commonMainソースセット内:
    expect fun buildIdentity(): Identity
    
    interface Identity {
@@ -109,10 +111,10 @@ IDE を使用して、期待宣言から実体宣言へ移動することもで�
    }
    ```
 
-2. 期待宣言や実体宣言をこれ以上使用せずに、インターフェースのプラットフォーム固有の実装を作成します。
+2. expect宣言とactual宣言を追加で使用することなく、インターフェースのプラットフォーム固有の実装を作成します。
 
    ```kotlin
-   // jvmMain ソースセット内:
+   // jvmMainソースセット内:
    actual fun buildIdentity(): Identity = JVMIdentity()
 
    class JVMIdentity(
@@ -122,7 +124,7 @@ IDE を使用して、期待宣言から実体宣言へ移動することもで�
    ```
 
    ```kotlin
-   // nativeMain ソースセット内:
+   // nativeMainソースセット内:
    actual fun buildIdentity(): Identity = NativeIdentity()
   
    class NativeIdentity(
@@ -131,16 +133,16 @@ IDE を使用して、期待宣言から実体宣言へ移動することもで�
    ) : Identity
    ```
 
-これらのプラットフォーム関数は、プラットフォーム型である `JVMIdentity` および `NativeIdentity` として実装された、プラットフォーム固有の `Identity` インスタンスを返します。
+これらのプラットフォーム関数は、プラットフォーム固有の `Identity` インスタンスを返し、これらは `JVMIdentity` および `NativeIdentity` プラットフォーム型として実装されています。
 
-#### 期待プロパティと実体プロパティ {id="expected-and-actual-properties"}
+#### expectプロパティとactualプロパティ {id="expected-and-actual-properties"}
 
-前の例を変更して、`Identity` を保持する `val` プロパティを期待宣言することもできます。
+前の例を変更して、`Identity` を保持する `val` プロパティをexpect宣言することもできます。
 
-このプロパティを `expect val` としてマークし、プラットフォームソースセットで実体化します。
+このプロパティを `expect val` としてマークし、プラットフォームソースセットでactual化します。
 
 ```kotlin
-// commonMain ソースセット内:
+// commonMainソースセット内:
 expect val identity: Identity
 
 interface Identity {
@@ -150,7 +152,7 @@ interface Identity {
 ```
 
 ```kotlin
-// jvmMain ソースセット内:
+// jvmMainソースセット内:
 actual val identity: Identity = JVMIdentity()
 
 class JVMIdentity(
@@ -160,7 +162,7 @@ class JVMIdentity(
 ```
 
 ```kotlin
-// nativeMain ソースセット内:
+// nativeMainソースセット内:
 actual val identity: Identity = NativeIdentity()
 
 class NativeIdentity(
@@ -169,12 +171,12 @@ class NativeIdentity(
 ) : Identity
 ```
 
-#### 期待オブジェクトと実体オブジェクト {id="expected-and-actual-objects"}
+#### expectオブジェクトとactualオブジェクト {id="expected-and-actual-objects"}
 
-`IdentityBuilder` が各プラットフォームでシングルトンであることが期待される場合、それを期待オブジェクトとして定義し、各プラットフォームで実体化させることができます。
+各プラットフォームで `IdentityBuilder` がシングルトンであることが想定される場合、expectオブジェクトとして定義し、各プラットフォームでactual化できます。
 
 ```kotlin
-// commonMain ソースセット内:
+// commonMainソースセット内:
 expect object IdentityBuilder {
     fun build(): Identity
 }
@@ -186,7 +188,7 @@ class Identity(
 ```
 
 ```kotlin
-// jvmMain ソースセット内:
+// jvmMainソースセット内:
 actual object IdentityBuilder {
     actual fun build() = Identity(
         System.getProperty("user.name") ?: "none",
@@ -196,7 +198,7 @@ actual object IdentityBuilder {
 ```
 
 ```kotlin
-// nativeMain ソースセット内:
+// nativeMainソースセット内:
 actual object IdentityBuilder {
     actual fun build() = Identity(
         getlogin()?.toKString() ?: "None",
@@ -205,38 +207,38 @@ actual object IdentityBuilder {
 }
 ```
 
-#### 依存性の注入 (DI) に関する推奨事項 {id="recommendations-on-dependency-injection"}
+#### 依存性の注入（DI）に関する推奨事項 {id="recommendations-on-dependency-injection"}
 
-疎結合なアーキテクチャを作成するために、多くの Kotlin プロジェクトでは依存性の注入 (DI) フレームワークを採用しています。DI フレームワークを使用すると、現在の環境に基づいてコンポーネントに依存関係を注入できます。
+疎結合なアーキテクチャを作成するために、多くのKotlinプロジェクトでは依存性の注入（DI: Dependency Injection）フレームワークを採用しています。DIフレームワークを使用すると、現在の環境に基づいてコンポーネントに依存関係を注入できます。
 
-例えば、テスト環境と本番環境、あるいはクラウドへのデプロイ時とローカルでのホスティング時で、異なる依存関係を注入することがあります。依存関係がインターフェースを通じて表現されている限り、コンパイル時または実行時のいずれかで、任意の数の異なる実装を注入できます。
+例えば、テスト環境と本番環境、あるいはローカルでホストする場合とクラウドにデプロイする場合とで、異なる依存関係を注入できます。依存関係がインターフェースを介して表現されている限り、コンパイル時または実行時に任意の数の異なる実装を注入できます。
 
-依存関係がプラットフォーム固有である場合も、同じ原理が当てはまります。共通コードでは、コンポーネントは通常の [Kotlin インターフェース](https://kotlinlang.org/docs/interfaces.html)を使用して依存関係を表現できます。その後、DI フレームワークを設定して、例えば JVM や iOS モジュールから、プラットフォーム固有の実装を注入するようにできます。
+同じ原則が、依存関係がプラットフォーム固有である場合にも当てはまります。共通コードでは、コンポーネントは通常の [Kotlinインターフェース](https://kotlinlang.org/docs/interfaces.html) を使用してその依存関係を表現できます。その後、DIフレームワークを設定して、例えばJVMやiOSモジュールからプラットフォーム固有の実装を注入できます。
 
-これは、期待宣言と実体宣言が DI フレームワークの設定でのみ必要になることを意味します。例については、[プラットフォーム固有の API の使用](multiplatform-connect-to-apis.md#dependency-injection-framework)を参照してください。
+これは、DIフレームワークの設定内でのみexpect宣言とactual宣言が必要になることを意味します。例については、[プラットフォーム固有のAPIを使用する](multiplatform-connect-to-apis.md#dependency-injection-framework)を参照してください。
 
-このアプローチをとれば、インターフェースとファクトリ関数を使用するだけで Kotlin マルチプラットフォームを採用できます。プロジェクトの依存関係を管理するためにすでに DI フレームワークを使用している場合は、プラットフォームの依存関係を管理するためにも同じアプローチを使用することをお勧めします。
+このアプローチにより、インターフェースとファクトリ関数を使用するだけでKotlin Multiplatformを導入できます。プロジェクト内の依存関係を管理するためにすでにDIフレームワークを使用している場合は、プラットフォームの依存関係を管理する際にも同じアプローチを使用することをお勧めします。
 
-### 期待クラスと実体クラス {id="expected-and-actual-classes"}
+### expectクラスとactualクラス {id="expected-and-actual-classes"}
 
-> 期待クラスと実体クラスは [Beta](supported-platforms.md#general-kotlin-stability-levels) です。
+> expectクラスとactualクラスは[ベータ版（Beta）](supported-platforms.md#general-kotlin-stability-levels)です。
 > ほぼ安定していますが、将来的に移行手順が必要になる可能性があります。
-> 今後の変更を最小限に抑えるよう最善を尽くします。
+> 今後発生する変更が最小限に抑えられるよう最善を尽くします。
 >
 {style="warning"}
 
-期待クラスと実体クラスを使用して同じソリューションを実装できます。
+expectクラスとactualクラスを使用して同じソリューションを実装することもできます。
 
 ```kotlin
-// commonMain ソースセット内:
+// commonMainソースセット内:
 expect class Identity() {
     val userName: String
-    val processID: Long
+    val processID: Int
 }
 ```
 
 ```kotlin
-// jvmMain ソースセット内:
+// jvmMainソースセット内:
 actual class Identity {
     actual val userName: String = System.getProperty("user.name") ?: "None"
     actual val processID: Long = ProcessHandle.current().pid()
@@ -244,25 +246,25 @@ actual class Identity {
 ```
 
 ```kotlin
-// nativeMain ソースセット内:
+// nativeMainソースセット内:
 actual class Identity {
     actual val userName: String = getlogin()?.toKString() ?: "None"
     actual val processID: Long = getpid().toLong()
 }
 ```
 
-デモ資料などでこのアプローチを見たことがあるかもしれません。しかし、インターフェースで十分な単純なケースでクラスを使用することは *推奨されません*。
+このアプローチはデモ資料などで見たことがあるかもしれません。しかし、インターフェースで十分な単純なケースでクラスを使用することは*推奨されません*。
 
-インターフェースを使用すれば、設計をターゲットプラットフォームごとに 1 つの実装に限定することはありません。また、テストで偽の実装に置き換えたり、単一のプラットフォームで複数の実装を提供したりすることもはるかに容易になります。
+インターフェースを使用すれば、ターゲットプラットフォームごとに実装を1つだけに制限する必要がなくなります。また、テストでモック/フェイク実装に置き換えたり、単一のプラットフォーム上で複数の実装を提供したりすることがはるかに容易になります。
 
-一般的なルールとして、期待宣言や実体宣言を使用する代わりに、可能な限り標準的な言語構成要素に頼るようにしてください。
+一般的なルールとして、expect宣言やactual宣言を使用する代わりに、可能な限り標準的な言語構成要素に依存するようにしてください。
 
-期待クラスと実体クラスを使用することにした場合、Kotlin コンパイラはこの機能が Beta ステータスであることについて警告を出します。この警告を抑制するには、Gradle ビルドファイルに以下のコンパイラオプションを追加してください。
+expectクラスとactualクラスを使用することを選択した場合、Kotlinコンパイラはこの機能がベータ版であることについての警告を出力します。この警告を抑制するには、Gradleビルドファイルに次のコンパイラオプションを追加します。
 
 ```kotlin
 kotlin {
     compilerOptions {
-        // すべての Kotlin ソースセットに適用される共通のコンパイラオプション
+        // すべてのKotlinソースセットに適用される共通コンパイラオプション
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
 }
@@ -270,7 +272,7 @@ kotlin {
 
 #### プラットフォームクラスからの継承 {id="inheritance-from-platform-classes"}
 
-クラスに対して `expect` キーワードを使用することが最善のアプローチとなる特殊なケースがあります。例えば、JVM 上にすでに `Identity` 型が存在するとします。
+クラスに `expect` キーワードを使用することが最善のアプローチとなる特別なケースもあります。例えば、JVM上にすでに `Identity` 型が存在しているとします。
 
 ```kotlin
 open class Identity {
@@ -279,9 +281,9 @@ open class Identity {
 }
 ```
 
-既存のコードベースやフレームワークに適合させるために、`Identity` 型の実装をこの型から継承させ、その機能を再利用したい場合があります。
+既存のコードベースやフレームワークに適合させるために、`Identity` 型の実装はこの型を継承してその機能を再利用できます。
 
-1. この問題を解決するには、`expect` キーワードを使用して `commonMain` でクラスを宣言します。
+1. この問題を解決するために、`expect` キーワードを使用して `commonMain` でクラスを宣言します。
 
    ```kotlin
    expect class CommonIdentity() {
@@ -290,7 +292,7 @@ open class Identity {
    }
    ```
 
-2. `nativeMain` で、機能を実装する実体宣言を提供します。
+2. `nativeMain` で、機能を実装するactual宣言を提供します。
 
    ```kotlin
    actual class CommonIdentity {
@@ -299,7 +301,7 @@ open class Identity {
    }
    ```
 
-3. `jvmMain` で、プラットフォーム固有の基本クラスから継承する実体宣言を提供します。
+3. `jvmMain` で、プラットフォーム固有の基底クラスを継承するactual宣言を提供します。
 
    ```kotlin
    actual class CommonIdentity : Identity() {
@@ -308,18 +310,18 @@ open class Identity {
    }
    ```
 
-ここで、`CommonIdentity` 型は、JVM 上の既存の型を活用しつつ、独自の設計とも互換性があります。
+ここで、`CommonIdentity` 型は自身の設計との互換性を保ちながら、JVM上の既存の型を活用しています。
 
-#### フレームワークでの応用 {id="application-in-frameworks"}
+#### フレームワークでの適用 {id="application-in-frameworks"}
 
-フレームワークの開発者にとっても、期待宣言と実体宣言が役立つことがあります。
+フレームワークの作者にとっても、expect宣言とactual宣言は有用です。
 
-上記の例がフレームワークの一部である場合、ユーザーは表示名を提供するために `CommonIdentity` から型を派生させる必要があります。
+上記の例がフレームワークの一部である場合、ユーザーは表示名を提供するために `CommonIdentity` から派生した型を作成する必要があります。
 
-この場合、期待宣言は抽象クラス (abstract class) になり、抽象メソッドを宣言します。
+この場合、expect宣言は抽象クラスであり、抽象メソッドを宣言します。
 
 ```kotlin
-// フレームワークのコードベースの commonMain 内:
+// フレームワークのコードベースのcommonMain内:
 expect abstract class CommonIdentity() {
     val userName: String
     val processID: Long
@@ -327,10 +329,10 @@ expect abstract class CommonIdentity() {
 }
 ```
 
-同様に、実体実装も抽象クラスとなり、`displayName` メソッドを宣言します。
+同様に、actual実装も抽象クラスであり、`displayName` メソッドを宣言します。
 
 ```kotlin
-// フレームワークのコードベースの nativeMain 内:
+// フレームワークのコードベースのnativeMain内:
 actual abstract class CommonIdentity {
     actual val userName = getlogin()?.toKString() ?: "None"
     actual val processID = getpid().toLong()
@@ -339,7 +341,7 @@ actual abstract class CommonIdentity {
 ```
 
 ```kotlin
-// フレームワークのコードベース의 jvmMain 内:
+// フレームワークのコードベースのjvmMain内:
 actual abstract class CommonIdentity : Identity() {
     actual val userName = login
     actual val processID = pid
@@ -347,26 +349,29 @@ actual abstract class CommonIdentity : Identity() {
 }
 ```
 
-フレームワークのユーザーは、期待宣言から継承する共通コードを記述し、不足しているメソッドを自分で実装する必要があります。
+フレームワークのユーザーは、expect宣言を継承する共通コードを記述し、不足しているメソッドを自身で実装する必要があります。
 
 ```kotlin
-// ユーザーのコードベースの commonMain 内:
+// ユーザーのコードベースのcommonMain内:
 class MyCommonIdentity : CommonIdentity() {
     override val displayName = "Admin"
 }
 ```
 
-<!-- 同様のスキームは、Android または iOS 開発用の共通 `ViewModel` を提供するライブラリでも機能します。そのようなライブラリは通常、期待される `CommonViewModel` クラスを提供し、その実際的な Android 側の対応物は Android フレームワークの `ViewModel` クラスを拡張します。この例の詳細については、[プラットフォーム固有の API の使用](multiplatform-connect-to-apis.md#adapting-to-an-existing-hierarchy-using-expected-actual-classes)を参照してください。 -->
+<!-- A similar scheme works in any library that provides a common `ViewModel` for Android or iOS development. Such a library
+typically provides an expected `CommonViewModel` class whose actual Android counterpart extends the `ViewModel` class
+from the Android framework. See [Use platform-specific APIs](multiplatform-connect-to-apis.md#adapting-to-an-existing-hierarchy-using-expected-actual-classes)
+for a detailed description of this example. -->
 
 ## 高度なユースケース {id="advanced-use-cases"}
 
-期待宣言と実体宣言に関しては、いくつかの特殊なケースがあります。
+expect宣言とactual宣言に関しては、いくつかの特殊なケースがあります。
 
-### 型エイリアスを使用した実体宣言の充足 {id="using-type-aliases-to-satisfy-actual-declarations"}
+### 型エイリアスを使用したactual宣言の充足 {id="using-type-aliases-to-satisfy-actual-declarations"}
 
-実体宣言の実装をゼロから書く必要はありません。サードパーティライブラリによって提供されるクラスなどの既存の型を使用できます。
+actual宣言の実装をゼロから記述する必要はありません。サードパーティライブラリによって提供されるクラスなど、既存の型を使用できます。
 
-期待宣言に関連するすべての要件を満たしている限り、その型を使用できます。例えば、次の 2 つの期待宣言を考えてみましょう。
+その型がexpect宣言に関連付けられたすべての要件を満たしている限り、使用可能です。例えば、次の2つのexpect宣言を考えてみましょう。
 
 ```kotlin
 expect enum class Month {
@@ -381,30 +386,31 @@ expect class MyDate {
 }
 ```
 
-JVM モジュール内では、最初の期待宣言の実装に `java.time.Month` 列挙型を使用し、2 番目の実装に `java.time.LocalDate` クラスを使用できます。ただし、これらの型に直接 `actual` キーワードを追加する方法はありません。
+JVMモジュール内では、1つ目のexpect宣言を実装するために `java.time.Month` 列挙型を、2つ目を実装するために `java.time.LocalDate` クラスを使用できます。しかし、これらの型に直接 `actual` キーワードを追加する方法はありません。
 
-代わりに、[型エイリアス (type aliases)](https://kotlinlang.org/docs/type-aliases.html) を使用して、期待宣言とプラットフォーム固有の型を接続できます。
+代わりに、[型エイリアス（typealias）](https://kotlinlang.org/docs/type-aliases.html) を使用してexpect宣言とプラットフォーム固有の型を接続できます。
 
 ```kotlin
 actual typealias Month = java.time.Month
 actual typealias MyDate = java.time.LocalDate
 ```
 
-この場合、期待宣言と同じパッケージ内に `typealias` 宣言を定義し、参照されるクラスは別の場所で作成します。
+この場合、expect宣言と同じパッケージ内で `typealias` 宣言を定義し、参照されるクラスは別の場所で作成します。
 
-> `LocalDate` 型は `Month` 列挙型を使用するため、共通コードで両方を期待クラスとして宣言する必要があります。
+> `LocalDate` 型は `Month` 列挙型を使用するため、共通コード内で両方をexpectクラスとして宣言する必要があります。
 >
 {style="note"}
 
-<!-- このパターンの Android 固有の例については、[プラットフォーム固有の API の使用](multiplatform-connect-to-apis.md#actualizing-an-interface-or-a-class-with-an-existing-platform-class-using-typealiases)を参照してください。 -->
+<!-- See [Using platform-specific APIs](multiplatform-connect-to-apis.md#actualizing-an-interface-or-a-class-with-an-existing-platform-class-using-typealiases)
+for an Android-specific example of this pattern. -->
 
-### 実体宣言での可視性の拡大 {id="expanded-visibility-in-actual-declarations"}
+### actual宣言における可視性の拡張 {id="expanded-visibility-in-actual-declarations"}
 
-対応する期待宣言よりも実体実装の可視性（アクセス修飾子）を高くすることができます。これは、共通のクライアントに対して API を公開したくない場合に便利です。
+対応するexpect宣言よりも、actual実装の可視性（アクセス修飾子）を広げることができます。これは、APIを共通クライアントに対してパブリックとして公開したくない場合に便利です。
 
-現在、Kotlin コンパイラは可視性が変更された場合にエラーを出します。実体の型エイリアス宣言に `@Suppress("ACTUAL_WITHOUT_EXPECT")` を適用することで、このエラーを抑制できます。Kotlin 2.0 以降、この制限は適用されなくなります。
+現在、Kotlinコンパイラは可視性の変更に対してエラーを出力します。actual型エイリアス宣言に `@Suppress("ACTUAL_WITHOUT_EXPECT")` を適用することで、このエラーを抑制できます。Kotlin 2.0以降、この制限は適用されなくなります。
 
-例えば、共通ソースセットで次のような期待宣言を宣言したとします。
+例えば、共通ソースセットで次のexpect宣言を宣言した場合:
 
 ```kotlin
 internal expect class Messenger {
@@ -412,44 +418,44 @@ internal expect class Messenger {
 }
 ```
 
-プラットフォーム固有のソースセットで、次のような実体実装を使用することもできます。
+プラットフォーム固有のソースセットで次のactual実装を使用することもできます。
 
 ```kotlin
 @Suppress("ACTUAL_WITHOUT_EXPECT")
 public actual typealias Messenger = MyMessenger
 ```
 
-ここでは、internal な期待クラスが、型エイリアスを使用して既存の public な `MyMessenger` を実体実装として持っています。
+ここでは、internalなexpectクラスが、型エイリアスを使用して既存のpublicな `MyMessenger` によるactual実装を持っています。
 
-### 実体化時の列挙型エントリの追加 {id="additional-enumeration-entries-on-actualization"}
+### actual化における列挙型エントリの追加 {id="additional-enumeration-entries-on-actualization"}
 
-共通ソースセットで列挙型 (enum) が `expect` で宣言されている場合、各プラットフォームモジュールには対応する `actual` 宣言が必要です。これらの宣言には同じ enum 定数が含まれている必要がありますが、追加の定数を含めることもできます。
+共通ソースセットで列挙型が `expect` で宣言されている場合、各プラットフォームモジュールに対応する `actual` 宣言が必要です。これらの宣言には同じ列挙型定数が含まれている必要がありますが、追加の定数を含めることもできます。
 
-これは、期待される enum を既存のプラットフォームの enum で実体化する場合に便利です。例えば、共通ソースセットに次の列挙型があるとします。
+これは、expect列挙型を既存のプラットフォーム列挙型でactual化する場合に便利です。例えば、共通ソースセット内の次の列挙型を考えてみましょう。
 
 ```kotlin
-// commonMain ソースセット内:
+// commonMainソースセット内:
 expect enum class Department { IT, HR, Sales }
 ```
 
-プラットフォームソースセットで `Department` の実体宣言を提供する際に、追加の定数を追加できます。
+プラットフォームソースセットで `Department` のactual宣言を提供する際、追加の定数を加えることができます。
 
 ```kotlin
-// jvmMain ソースセット内:
+// jvmMainソースセット内:
 actual enum class Department { IT, HR, Sales, Legal }
 ```
 
 ```kotlin
-// nativeMain ソースセット内:
+// nativeMainソースセット内:
 actual enum class Department { IT, HR, Sales, Marketing }
 ```
 
-ただし、この場合、プラットフォームソースセット内のこれらの追加定数は、共通コード内の定数とは一致しません。したがって、コンパイラはすべての追加ケースを処理することを要求します。
+ただしこの場合、プラットフォームソースセット内のこれらの追加定数は、共通コード内の定数とは一致しません。そのため、コンパイラはすべての追加ケースを処理することを要求します。
 
-`Department` に対して `when` 構文を実装する関数には、`else` 句が必要になります。
+`Department` に対する `when` 構文を実装する関数には、`else` 節が必要です。
 
 ```kotlin
-// else 句が必要です:
+// else 節が必要です:
 fun matchOnDepartment(dept: Department) {
     when (dept) {
         Department.IT -> println("The IT Department")
@@ -460,11 +466,11 @@ fun matchOnDepartment(dept: Department) {
 }
 ```
 
-<!-- 実体の enum で新しい定数を追加することを禁止したい場合は、この issue [TODO] に投票してください。 -->
+<!-- If you'd like to forbid adding new constants in the actual enum, please vote for this issue [TODO]. -->
 
-### 期待アノテーションクラス {id="expected-annotation-classes"}
+### expectアノテーションクラス {id="expected-annotation-classes"}
 
-期待宣言と実体宣言はアノテーションでも使用できます。例えば、`@XmlSerializable` アノテーションを宣言し、各プラットフォームソースセットに対応する実体宣言を持たせることができます。
+expect宣言とactual宣言はアノテーションにも使用できます。例えば、各プラットフォームソースセットに対応するactual宣言が必要な `@XmlSerializable` アノテーションを宣言できます。
 
 ```kotlin
 @Target(AnnotationTarget.CLASS)
@@ -475,7 +481,7 @@ expect annotation class XmlSerializable()
 class Person(val name: String, val age: Int)
 ```
 
-特定のプラットフォームで既存の型を再利用すると役立つ場合があります。例えば JVM では、[JAXB 仕様](https://javaee.github.io/jaxb-v2/)の既存の型を使用してアノテーションを定義できます。
+特定のプラットフォーム上の既存の型を再利用すると役立つ場合があります。例えばJVMでは、[JAXB仕様](https://javaee.github.io/jaxb-v2/) の既存の型を使用してアノテーションを定義できます。
 
 ```kotlin
 import javax.xml.bind.annotation.XmlRootElement
@@ -483,9 +489,9 @@ import javax.xml.bind.annotation.XmlRootElement
 actual typealias XmlSerializable = XmlRootElement
 ```
 
-アノテーションクラスに `expect` を使用する際には、追加の考慮事項があります。アノテーションはコードにメタデータを付加するために使用され、シグネチャには型として現れません。期待されるアノテーションが、それを必要としないプラットフォーム上で実体クラスを持つことは必須ではありません。
+アノテーションクラスで `expect` を使用する場合、追加の考慮事項があります。アノテーションはコードにメタデータを付加するために使用され、シグネチャの型としては現れません。アノテーションがまったく必要とされないプラットフォームでは、expectアノテーションに対応するactualクラスが存在することは必須ではありません。
 
-アノテーションが使用されるプラットフォーム上でのみ `actual` 宣言を提供すれば済みます。この動作はデフォルトでは有効になっておらず、型に [`OptionalExpectation`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-optional-expectation/) をマークする必要があります。
+アノテーションが使用されるプラットフォームでのみ `actual` 宣言を提供すれば十分です。この動作はデフォルトでは有効になっておらず、型に [`OptionalExpectation`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-optional-expectation/) をマークする必要があります。
 
 上記で宣言した `@XmlSerializable` アノテーションに `OptionalExpectation` を追加します。
 
@@ -497,8 +503,8 @@ actual typealias XmlSerializable = XmlRootElement
 expect annotation class XmlSerializable()
 ```
 
-実体宣言が必要ないプラットフォームで欠落していても、コンパイラはエラーを生成しません。
+不要なプラットフォームでactual宣言が欠落していても、コンパイラはエラーを生成しません。
 
 ## 次のステップ {id="what-s-next"}
 
-プラットフォーム固有の API を使用するためのさまざまな方法に関する一般的な推奨事項については、[プラットフォーム固有の API の使用](multiplatform-connect-to-apis.md)を参照してください。
+プラットフォーム固有のAPIを使用するさまざまなアプローチに関する一般的な推奨事項については、[プラットフォーム固有のAPIを使用する](multiplatform-connect-to-apis.md)を参照してください。

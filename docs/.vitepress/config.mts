@@ -13,6 +13,7 @@ import {
 import { applySeoMetadata } from './config/seo.config'
 import { writeRedirectsFile } from './config/redirects.config'
 import { vueCompilerOptions } from './config/vue-template.config'
+import { generateSearchTheme } from './config/search.config'
 import { NOSCRIPT_AOS } from './config/noscript.config'
 import { WS_INLINE_TAGS } from './config/inline-tags.config'
 import { docFrameworkClass } from './doc-frameworks'
@@ -108,6 +109,8 @@ export default defineConfig({
   // Global theme configuration
   themeConfig: {
     outline: [2, 3],
+    // VitePress builds the search box in only if this is set here (P2-102)
+    search: generateSearchTheme('zh-Hans'),
     logo: '/img/logo.png',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/BinaryTape/Open-AIDoc' }

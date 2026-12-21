@@ -1,9 +1,9 @@
-[//]: # (title: サポートされているプラットフォーム)
+[//]: # (title: サポート対象プラットフォーム)
 
 Ktor サーバーは、Kotlin でサポートされている以下のプラットフォームで使用できます。
 - JVM
 - [Native](server-native.md)
-   > Kotlin/Native プロジェクトで Ktor を使用するには、[新しいメモリマネージャー](https://kotlinlang.org/docs/native-memory-manager.html)が必要です。これは Kotlin 1.7.20 以降でデフォルトで有効になっています。
+   > Kotlin/Native プロジェクトで Ktor を使用するには、[新しいメモリマネージャー](https://kotlinlang.org/docs/native-memory-manager.html)が必要です。これは Kotlin 1.7.20 以降、デフォルトで有効になっています。
    >
    {id="newmm-note" style="note"}
 - [JavaScript](https://kotlinlang.org/docs/js-overview.html)

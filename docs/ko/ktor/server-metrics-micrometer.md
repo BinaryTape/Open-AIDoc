@@ -21,14 +21,14 @@
 </p>
 
 <p>
-    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 합니다.">네이티브 서버</Links> 지원</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native 서버</Links> 지원</b>: ✖️
 </p>
 
 </tldr>
 
-<link-summary>MicrometerMetrics 플러그인은 Ktor 서버 애플리케이션에서 Micrometer 메트릭을 활성화하고 Prometheus, JMX, Elastic 등 필요한 모니터링 시스템을 선택할 수 있도록 지원합니다.</link-summary>
+<link-summary>MicrometerMetrics 플러그인은 Ktor 서버 애플리케이션에서 Micrometer 메트릭을 활성화하고 Prometheus, JMX, Elastic 등 필요한 모니터링 시스템을 선택할 수 있도록 해줍니다.</link-summary>
 
-[MicrometerMetrics](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics) 플러그인은 Ktor 서버 애플리케이션에서 [Micrometer](https://micrometer.io/docs) 메트릭을 활성화하고 Prometheus, JMX, Elastic 등 필요한 모니터링 시스템을 선택할 수 있도록 지원합니다. 기본적으로 Ktor는 HTTP 요청 모니터링을 위한 메트릭과 [JVM 모니터링][micrometer_jvm_metrics]을 위한 일련의 로우레벨(low-level) 메트릭을 노출합니다. 이러한 메트릭을 커스터마이즈하거나 새로운 메트릭을 생성할 수 있습니다.
+[MicrometerMetrics](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics) 플러그인은 Ktor 서버 애플리케이션에서 [Micrometer](https://micrometer.io/docs) 메트릭을 활성화하고 Prometheus, JMX, Elastic 등 필요한 모니터링 시스템을 선택할 수 있도록 지원합니다. 기본적으로 Ktor는 HTTP 요청 모니터링을 위한 메트릭과 [JVM 모니터링][micrometer_jvm_metrics]을 위한 일련의 로우레벨 메트릭을 노출합니다. 이러한 메트릭을 커스텀하거나 새로운 메트릭을 생성할 수 있습니다.
 
 ## 의존성 추가 {id="add_dependencies"}
 `MicrometerMetrics`를 활성화하려면 빌드 스크립트에 다음 아티팩트를 포함해야 합니다:
@@ -40,15 +40,13 @@
       <TabItem title="Gradle (Kotlin)" group-key="kotlin">
           <code-block lang="Kotlin" code="              implementation(%ktor_version_catalog_name%)"/>
           <note>
-              위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 버전 카탈로그</a>를 사용합니다.
+              위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">Ktor 버전 카탈로그</a>를 사용합니다.
           </note>
       </TabItem>
       <TabItem title="Gradle (Groovy)" group-key="groovy">
           <code-block lang="Groovy" code="              implementation %ktor_version_catalog_name%"/>
           <note>
-              위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-              Ktor 버전 카탈로그</a>를 사용합니다.
+              위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">Ktor 버전 카탈로그</a>를 사용합니다.
           </note>
       </TabItem>
       <TabItem title="Maven" group-key="maven">
@@ -80,8 +78,7 @@
 <var name="plugin_name" value="MicrometerMetrics"/>
 
 <p>
-    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면,
-    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 플러그인을 전달합니다.
+    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면 지정된 <Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
     다음 예제는 <code>%plugin_name%</code>을 설치하는 방법을 보여줍니다:
 </p>
 <list>
@@ -103,10 +100,10 @@
 
 ### 노출되는 메트릭 {id="ktor_metrics"}
 Ktor는 HTTP 요청 모니터링을 위해 다음 메트릭을 노출합니다:
-* `ktor.http.server.requests.active`: 동시 HTTP 요청 수를 세는 [게이지(gauge)](https://docs.micrometer.io/micrometer/reference/concepts/gauges.html)입니다. 이 메트릭은 태그를 제공하지 않습니다.
-* `ktor.http.server.requests`: 각 요청의 소요 시간을 측정하기 위한 [타이머(timer)](https://docs.micrometer.io/micrometer/reference/concepts/timers.html)입니다. 이 메트릭은 요청 데이터를 모니터링하기 위한 일련의 태그를 제공하며, 여기에는 요청된 URL을 위한 `address`, HTTP 메서드를 위한 `method`, 요청을 처리하는 Ktor 라우트를 위한 `route` 등이 포함됩니다.
+* `ktor.http.server.requests.active`: 동시 HTTP 요청 수를 측정하는 [게이지(gauge)](https://docs.micrometer.io/micrometer/reference/concepts/gauges.html)입니다. 이 메트릭은 태그를 제공하지 않습니다.
+* `ktor.http.server.requests`: 각 요청의 소요 시간을 측정하기 위한 [타이머(timer)](https://docs.micrometer.io/micrometer/reference/concepts/timers.html)입니다. 이 메트릭은 요청된 URL에 대한 `address`, HTTP 메서드에 대한 `method`, 요청을 처리하는 Ktor 라우트에 대한 `route` 등 요청 데이터를 모니터링하기 위한 일련의 태그를 제공합니다.
 
-`metricName` [구성](#configure_metrics) 프로퍼티를 사용하여 기본 `ktor.http.server.requests` 접두사를 커스터마이즈할 수 있습니다.
+`metricName` [구성](#configure_metrics) 속성을 사용하여 기본 `ktor.http.server.requests` 접두사를 사용자 정의할 수 있습니다.
 
 > 메트릭 이름은 구성된 모니터링 시스템에 따라 [다를 수 있습니다](https://docs.micrometer.io/micrometer/reference/concepts/naming.html).
 
@@ -114,7 +111,7 @@ HTTP 메트릭 외에도 Ktor는 [JVM 모니터링](#jvm_metrics)을 위한 일�
 
 ## 레지스트리 생성 {id="create_registry"}
 
-`MicrometerMetrics`를 설치한 후에는 [모니터링 시스템을 위한 레지스트리](https://docs.micrometer.io/micrometer/reference/concepts/registry.html)를 생성하고 이를 `registry` 프로퍼티에 할당해야 합니다. 아래 예제에서는 서로 다른 [라우트 핸들러](server-routing.md)에서 이 레지스트리를 재사용할 수 있도록 `install` 블록 외부에서 `PrometheusMeterRegistry`를 생성합니다:
+`MicrometerMetrics`를 설치한 후에는 [모니터링 시스템용 레지스트리](https://docs.micrometer.io/micrometer/reference/concepts/registry.html)를 생성하고 이를 `registry` 속성에 할당해야 합니다. 아래 예제에서는 여러 [라우트 핸들러](server-routing.md)에서 이 레지스트리를 재사용할 수 있도록 `install` 블록 외부에서 `PrometheusMeterRegistry`를 생성합니다:
 
 ```kotlin
 fun Application.module() {
@@ -127,10 +124,10 @@ fun Application.module() {
 
 ## 메트릭 구성 {id="configure_metrics"}
 
-`MicrometerMetrics` 플러그인은 [MicrometerMetricsConfig](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics-config/index.html)를 사용하여 접근할 수 있는 다양한 구성 옵션을 제공합니다.
+`MicrometerMetrics` 플러그인은 [MicrometerMetricsConfig](https://api.ktor.io/ktor-server-metrics-micrometer/io.ktor.server.metrics.micrometer/-micrometer-metrics-config/index.html)를 통해 접근할 수 있는 다양한 구성 옵션을 제공합니다.
 
 ### 타이머 {id="timers"}
-각 타이머의 태그를 커스터마이즈하려면 각 요청마다 호출되는 `timers` 함수를 사용할 수 있습니다:
+각 타이머의 태그를 사용자 정의하려면 각 요청마다 호출되는 `timers` 함수를 사용할 수 있습니다:
 ```kotlin
 install(MicrometerMetrics) {
     // ...
@@ -141,7 +138,7 @@ install(MicrometerMetrics) {
 ```
 
 ### 분포 통계 {id="distribution_statistics"}
-`distributionStatisticConfig` 프로퍼티를 사용하여 [분포 통계(distribution statistics)](https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html)를 구성할 수 있습니다. 예:
+`distributionStatisticConfig` 속성을 사용하여 [분포 통계(distribution statistics)](https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html)를 구성할 수 있습니다. 예를 들면 다음과 같습니다:
 
 ```kotlin
 install(MicrometerMetrics) {
@@ -157,7 +154,7 @@ install(MicrometerMetrics) {
 ```
 
 ### JVM 및 시스템 메트릭 {id="jvm_metrics"}
-[HTTP 메트릭](#ktor_metrics) 외에도 Ktor는 [JVM 모니터링][micrometer_jvm_metrics]을 위한 일련의 메트릭을 노출합니다. `meterBinders` 프로퍼티를 사용하여 이러한 메트릭 목록을 커스터마이즈할 수 있습니다. 예:
+[HTTP 메트릭](#ktor_metrics) 외에도 Ktor는 [JVM 모니터링][micrometer_jvm_metrics]을 위한 일련의 메트릭을 노출합니다. `meterBinders` 속성을 사용하여 이러한 메트릭 목록을 사용자 정의할 수 있습니다. 예를 들면 다음과 같습니다:
 
 ```kotlin
 install(MicrometerMetrics) {
@@ -169,11 +166,11 @@ install(MicrometerMetrics) {
 }
 ```
 
-빈 리스트를 할당하여 이러한 메트릭을 완전히 비활성화할 수도 있습니다.
+빈 목록을 할당하여 이러한 메트릭을 완전히 비활성화할 수도 있습니다.
 
 ## Prometheus: 스크랩 엔드포인트 노출 {id="prometheus_endpoint"}
-Prometheus를 모니터링 시스템으로 사용하는 경우 Prometheus 스크래퍼(scraper)에 HTTP 엔드포인트를 노출해야 합니다. Ktor에서는 다음과 같은 방법으로 이를 수행할 수 있습니다:
-1. 필요한 주소(아래 예제에서는 `/metrics`)로 GET 요청을 수락하는 전용 [라우트](server-routing.md)를 생성합니다.
+Prometheus를 모니터링 시스템으로 사용하는 경우, Prometheus 스크레이퍼(scraper)에 HTTP 엔드포인트를 노출해야 합니다. Ktor에서는 다음과 같은 방법으로 이를 수행할 수 있습니다:
+1. 필요한 주소(아래 예제의 경우 `/metrics`)로 GET 요청을 수락하는 전용 [라우트](server-routing.md)를 생성합니다.
 2. `call.respond`를 사용하여 스크랩 데이터를 Prometheus로 전송합니다.
 
    ```kotlin

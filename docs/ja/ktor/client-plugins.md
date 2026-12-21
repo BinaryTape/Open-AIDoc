@@ -1,28 +1,31 @@
 [//]: # (title: クライアントプラグイン)
 
 <link-summary>
-クライアントプラグインを使用して、ロギング、シリアライズ、認可などの共通機能を追加する方法を学びます。
+ロギング、シリアライゼーション、認可などの一般的な機能を追加するためのクライアントプラグインの使用方法を学びます。
 </link-summary>
 
-多くのアプリケーションでは、[ロギング](client-logging.md)、[シリアライズ](client-serialization.md)、[認可](client-auth.md)など、アプリケーションのコアロジックには含まれない共通機能が必要になります。Ktorでは、このような機能はクライアント*プラグイン*によって提供されます。
+多くのアプリケーションでは、[ロギング](client-logging.md)、[シリアライゼーション](client-serialization.md)、[認可](client-auth.md)など、コアアプリケーションロジックに含まれない共通機能が必要になります。Ktorでは、これらの機能はクライアント_プラグイン_によって提供されます。
 
-## プラグインの依存関係を追加する {id="plugin-dependency"}
+## プラグインの依存関係の追加 {id="plugin-dependency"}
 
-一部のプラグインには追加の[依存関係](client-dependencies.md)が必要です。たとえば、[Logging](client-logging.md) プラグインを使用するには、ビルドスクリプトに `ktor-client-logging` アーティファクトを追加する必要があります。
+一部のプラグインには追加の[依存関係](client-dependencies.md)が必要です。例えば、[Logging](client-logging.md)プラグインを使用するには、ビルドスクリプトに `ktor-client-logging` アーティファクトを追加する必要があります。
 
 <var name="artifact_name" value="ktor-client-logging"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.logging"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -32,11 +35,11 @@
 
 各プラグインのドキュメントには、必要な依存関係が記載されています。
 
-## プラグインをインストールする {id="install"}
+## プラグインのインストール {id="install"}
 
-プラグインをインストールするには、[クライアント設定ブロック](client-create-and-configure.md#configure-client)内でそれを `install()` 関数に渡します。
+プラグインをインストールするには、[クライアント構成ブロック](client-create-and-configure.md#configure-client)内の `install()` 関数に渡します。
 
-たとえば、`Logging` プラグインのインストールは次のようになります。
+例えば、`Logging` プラグインのインストールは次のようになります。
 
 ```kotlin
 import io.ktor.client.*
@@ -48,14 +51,11 @@ val client = HttpClient(CIO) {
 }
 ```
 
-### プラグインをインストールまたは置換する {id="install_or_replace"}
+### プラグインのインストールまたは置換 {id="install_or_replace"}
 
-共有クライアント設定コードなどによって、プラグインがすでにインストールされている場合があります。そのような場合、`installOrReplace()` 関数を使用してその設定を置き換えることができます。
+共有クライアント構成コードなどによって、プラグインが既にインストールされている場合があります。そのような場合、`installOrReplace()` 関数を使用してその構成を置き換えることができます。
 
 ```kotlin
-import io.ktor.client.*
-import io.ktor.client.engine.cio.*
-
 val client = HttpClient(CIO) {
     installOrReplace(ContentNegotiation) {
         // ...
@@ -63,46 +63,29 @@ val client = HttpClient(CIO) {
 }
 ```
 
-この関数は、プラグインが存在しない場合はインストールし、すでにインストールされている場合は既存の設定を置き換えます。
+この関数は、プラグインが存在しない場合はインストールし、既にインストールされている場合はその既存の構成を置き換えます。
 
-## プラグインを設定する {id="configure_plugin"}
+## プラグインの設定 {id="configure_plugin"}
 
-ほとんどのプラグインには、`install` ブロック内で設定できるオプションが用意されています。
+ほとんどのプラグインは、`install` ブロック内で設定できる構成オプションを公開しています。
 
-たとえば、[`Logging`](client-logging.md) プラグインでは、ロガー、ログレベル、およびログメッセージをフィルタリングする条件を指定できます。
+例えば、[`Logging`](client-logging.md) プラグインでは、ロガー、ログレベル、ログメッセージをフィルタリングする条件を指定できます。
 
 ```kotlin
-package com.example
-
-import io.ktor.client.*
-import io.ktor.client.engine.cio.*
-import io.ktor.client.plugins.logging.*
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import kotlinx.coroutines.runBlocking
-
-fun main() {
-    runBlocking {
-        val client = HttpClient(CIO) {
-            install(Logging) {
-                logger = Logger.DEFAULT
-                level = LogLevel.HEADERS
-                filter { request ->
-                    request.url.host.contains("ktor.io")
-                }
-                sanitizeHeader { header -> header == HttpHeaders.Authorization }
-            }
+val client = HttpClient(CIO) {
+    install(Logging) {
+        logger = Logger.DEFAULT
+        level = LogLevel.HEADERS
+        filter { request ->
+            request.url.host.contains("ktor.io")
         }
-
-        val response1: HttpResponse = client.get("https://ktor.io/")
-        val response2: HttpResponse = client.get("https://jetbrains.com/")
+        sanitizeHeader { header -> header == HttpHeaders.Authorization }
     }
 }
 ```
 
-## カスタムプラグインを作成する {id="custom"}
+## カスタムプラグインの作成 {id="custom"}
 
-既存のプラグインでニーズを満たせない場合は、独自のカスタムクライアントプラグインを作成できます。カスタムプラグインを使用すると、リクエストやレスポンスをインターセプトし、再利用可能な動作を実装できます。
+既存のプラグインが要件を満たさない場合は、独自のカスタムクライアントプラグインを作成できます。カスタムプラグインを使用すると、リクエストやレスポンスをインターセプトし、再利用可能な動作を実装できます。
 
 詳細については、[カスタムクライアントプラグイン](client-custom-plugins.md)を参照してください。

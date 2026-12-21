@@ -5,22 +5,24 @@
 <b>必要相依性</b>：<code>io.ktor:ktor-server-html-builder</code>、<code>org.jetbrains.kotlin-wrappers:kotlin-css</code>
 </p>
 <var name="example_name" value="css-dsl"/>
+
 <p>
     <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-CSS DSL 擴充了 [HTML DSL](server-html-dsl.md)，並允許你透過使用 [kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) 包裝函式在 Kotlin 中編寫樣式表。
+CSS DSL 擴充了 [HTML DSL](server-html-dsl.md)，並允許你使用 [kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) 包裝函式在 Kotlin 中編寫樣式表。
 
-> 請參閱[提供靜態內容](server-static-content.md)，了解如何將樣式表作為靜態內容提供。
+> 若要了解如何將樣式表作為靜態內容提供，請參閱[提供靜態內容](server-static-content.md)。
 
 ## 新增相依性 {id="add_dependencies"}
-CSS DSL 不需要[安裝](server-plugins.md#install)，但需要在組建指令碼中包含以下構件：
+CSS DSL 不需要[安裝](server-plugins.md#install)，但需要在建置指令碼中包含以下產物：
 
-1. 用於 HTML DSL 的 `ktor-server-html-builder` 構件：
+1. 用於 HTML DSL 的 `ktor-server-html-builder` 產物：
 
    <var name="artifact_name" value="ktor-server-html-builder"/>
    <var name="ktor_version_catalog_name" value="ktorLibs.server.htmlBuilder"/>
@@ -29,14 +31,14 @@ CSS DSL 不需要[安裝](server-plugins.md#install)，但需要在組建指令�
            <code-block lang="Kotlin" code="               implementation(%ktor_version_catalog_name%)"/>
            <note>
                上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-               Ktor 版本目錄 (version catalog)</a> 來指定 Ktor 相依性。
+               Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
            </note>
        </TabItem>
        <TabItem title="Gradle (Groovy)" group-key="groovy">
            <code-block lang="Groovy" code="               implementation %ktor_version_catalog_name%"/>
            <note>
                上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-               Ktor 版本目錄 (version catalog)</a> 來指定 Ktor 相依性。
+               Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
            </note>
        </TabItem>
        <TabItem title="Maven" group-key="maven">
@@ -44,7 +46,7 @@ CSS DSL 不需要[安裝](server-plugins.md#install)，但需要在組建指令�
        </TabItem>
    </Tabs>
    
-2. 用於建置 CSS 的 `kotlin-css-jvm` 構件：
+2. 用於建構 CSS 的 `kotlin-css-jvm` 產物：
 
    <var name="group_id" value="org.jetbrains.kotlin-wrappers"/>
    <var name="artifact_name" value="kotlin-css"/>
@@ -61,11 +63,11 @@ CSS DSL 不需要[安裝](server-plugins.md#install)，但需要在組建指令�
        </TabItem>
    </Tabs>
    
-   你可以將 `$kotlin_css_version` 替換為所需的 `kotlin-css` 構件版本，例如 `%kotlin_css_version%`。
+   你可以將 `$kotlin_css_version` 替換為所需的 `kotlin-css` 產物版本，例如 `%kotlin_css_version%`。
 
 ## 提供 CSS {id="serve_css"}
 
-若要傳送 CSS 回應，你需要擴充 `ApplicationCall`，新增 `respondCss` 方法以將樣式表序列化為字串，並使用 `CSS` 內容類型傳送給用戶端：
+若要發送 CSS 回應，你需要透過新增 `respondCss` 方法來擴充 `ApplicationCall`，以將樣式表序列化為字串，並以 `CSS` 內容類型發送給用戶端：
 
 ```kotlin
 suspend inline fun ApplicationCall.respondCss(builder: CssBuilder.() -> Unit) {
@@ -106,4 +108,4 @@ get("/html-dsl") {
 }
 ```
 
-你可以在這裡找到完整的範例：[css-dsl](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/css-dsl)。
+你可以在此處找到完整的範例：[css-dsl](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/css-dsl)。

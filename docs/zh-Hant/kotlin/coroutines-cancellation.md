@@ -2,35 +2,35 @@
 
 [//]: # (title: 取消與逾時)
 
-取消（Cancellation）讓您可以在協同程式完成之前請求停止它。
-它會停止不再需要的任務，例如當協同程式仍在執行時，使用者關閉了視窗或在使用者介面中切換了頁面。
+取消操作可讓你在協同程式完成之前請求停止它。
+它可以停止不再需要的工作，例如當協同程式仍在執行時，使用者關閉了視窗或在使用者介面中導覽至其他頁面。
 
-您可以使用取消來提早釋放資源，並防止協同程式在物件被處置（disposal）後繼續存取它們。
-您也可以使用它來停止執行重複性工作的長時間執行協同程式，例如：
+你可以使用取消來提早釋放資源，並防止協同程式存取已處置的物件。
+你也可以用它來停止執行重複工作的長時間執行協同程式，例如：
 
-* 發送心跳訊號（heartbeats）。
+* 傳送活動訊號（Heartbeats）。
 * 執行排程任務。
-* 更新狀態以反映最新讀取值，例如在時鐘 UI 中。
+* 更新狀態以反映最新讀數，例如在時鐘 UI 中。
 
-取消是透過 [`Job`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/) handle 運作的，它代表了協同程式的生命週期及其父子關係。
-`Job` 允許您檢查協同程式是否處於啟動狀態，並允許您按照 [結構化並行](coroutines-basics.md#coroutine-scope-and-structured-concurrency) 的定義，將其及其子協同程式一併取消。
+取消是透過 [`Job`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/) 控制代碼運作的，它代表協同程式的生命週期及其父子關係。
+`Job` 允許你檢查協同程式是否處於作用中狀態，並允許你依照[結構化並行](coroutines-basics.md#coroutine-scope-and-structured-concurrency)的定義，將其連同其子協同程式一起取消。
 
 ## 取消協同程式 {id="cancel-coroutines"}
 
-當對協同程式的 `Job` handle 呼叫 [`cancel()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/cancel.html) 函式時，該協同程式就會被取消。
-[協同程式建置器函式](coroutines-basics.md#coroutine-builder-functions)（如
-[`.launch()`](coroutines-basics.md#coroutinescope-launch)）會傳回 `Job`。而 [`.async()`](coroutines-basics.md#coroutinescope-async)
-函式則會傳回 [`Deferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/)，它實作了 `Job` 並支援相同的取消行為。
+當協同程式的 `Job` 控制代碼上呼叫了 [`cancel()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/cancel.html) 函式時，該協同程式就會被取消。
+諸如 [`.launch()`](coroutines-basics.md#coroutinescope-launch) 等[協同程式建構器函式](coroutines-basics.md#coroutine-builder-functions)會傳回一個 `Job`。[`.async()`](coroutines-basics.md#coroutinescope-async)
+函式則會傳回一個 [`Deferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/)，它
+實作了 `Job` 並支援相同的取消行為。
 
-您可以手動呼叫 `cancel()` 函式，也可以在父協同程式被取消時，透過取消傳遞（cancellation propagation）自動觸發。
+你可以手動呼叫 `cancel()` 函式，或者在父協同程式被取消時透過取消傳播自動呼叫。
 
 當協同程式被取消時，它會在下一次檢查取消狀態時拋出 [`CancellationException`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/)。
-`kotlinx.coroutines` 程式庫中的掛起函式（例如 `delay()` 函式）在掛起時都會檢查取消狀態。
+`kotlinx.coroutines` 程式庫中的暫停函式（例如 `delay()` 函式）在暫停時都會檢查取消狀態。
 
-您可以使用 [`awaitCancellation()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await-cancellation.html) 函式來掛起協同程式，直到它被取消。
-這相當於呼叫 `delay(Duration.INFINITE)`。
+你可以使用 [`awaitCancellation()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await-cancellation.html) 函式來暫停協同程式，直到它被取消為止。
+這等同於呼叫 `delay(Duration.INFINITE)`。
 
-> 如需了解協同程式如何以及何時檢查取消的詳細資訊，請參閱 [掛起點與取消](#suspension-points-and-cancellation)。
+> 有關協同程式如何以及何時檢查取消狀態的詳細資訊，請參閱[暫停點與取消](#suspension-points-and-cancellation)。
 >
 {style="tip"}
 
@@ -52,13 +52,13 @@ withContext(Dispatchers.Default) {
         // 發出協同程式已開始執行的訊號
         childStarted.complete(Unit)
         try {
-            // 無限期掛起
-            // 除非協同程式被取消，否則此呼叫永遠不會傳回
+            // 無限期暫停
+            // 除非協同程式被取消，否則此呼叫永遠不會返回
             awaitCancellation()
         } catch (e: CancellationException) {
             println("The coroutine was canceled: $e")
           
-            // 務必重新拋出取消例外！
+            // 請務必重新拋出取消例外！
             throw e
         }
         println("This line will never be executed")
@@ -71,7 +71,7 @@ withContext(Dispatchers.Default) {
     // 因此 awaitCancellation() 會拋出 CancellationException
     childJob.cancel()
 }
-// 協同程式建置器（如 withContext() 或 coroutineScope()）
+// 協同程式建構器（例如 withContext() 或 coroutineScope()）
 // 會等待所有子協同程式完成，
 // 即使子協同程式已被取消
 println("All coroutines have completed")
@@ -81,29 +81,30 @@ println("All coroutines have completed")
 {kotlin-runnable="true" id="manual-cancellation-example"}
 
 在此範例中，[`CompletableDeferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-completable-deferred/) 被用作協同程式已開始執行的訊號。
-當協同程式開始執行時會呼叫 `complete()`，而 `await()` 僅在該 `CompletableDeferred` 完成後才會傳回。
-取消協同程式並不一定需要此檢查，這裡包含它是為了確保協同程式在被取消之前已經啟動並印出訊息，從而使範例具備 [可重現的] 特性。
+協同程式在開始執行時呼叫 `complete()`，而 `await()` 僅在該 `CompletableDeferred` 完成後才會返回。
+要取消協同程式，你其實不需要此檢查。
+這裡包含它是為了確保協同程式在被取消之前已經啟動並印出其訊息，使範例具備可重現性。
 
-由於 `Deferred` 實作了 `Job`，因此對於透過 `async()` 協同程式建置器函式建立的協同程式，取消方式也是相同的：
+因為 `Deferred` 實作了 `Job`，所以取消由 `async()` 協同程式建構器函式建立的協同程式也是以相同方式運作：
 
 ```kotlin
 val deferred = async { /* ... */ }
 deferred.cancel()
 ```
 
-> 擷取 `CancellationException` 可能會中斷取消傳遞。
-> 如果您必須擷取它，請將其重新拋出，以便讓取消能正確地在協同程式階層中傳遞。
+> 捕捉 `CancellationException` 可能會中斷取消傳播。
+> 如果你必須捕捉它，請重新拋出它，以使取消操作能夠正確地在協同程式階層結構中傳播。
 >
-> 如需更多資訊，請參閱 [協同程式例外處理](exception-handling.md#cancellation-and-exceptions)。
+> 如需詳細資訊，請參閱[協同程式例外處理](exception-handling.md#cancellation-and-exceptions)。
 >
 {style="warning"}
 
-### 取消傳遞 {id="cancellation-propagation"}
+### 取消傳播 {id="cancellation-propagation"}
 
-[結構化並行](coroutines-basics.md#coroutine-scope-and-structured-concurrency) 確保取消一個協同程式同時也會取消其所有子協同程式。
-這可以防止子協同程式在父協同程式被取消後繼續執行任務。
+[結構化並行](coroutines-basics.md#coroutine-scope-and-structured-concurrency)確保取消某個協同程式也會取消其所有子協同程式。
+這可以防止子協同程式在其父協同程式被取消後繼續執行工作。
 
-範例如下：
+這是一個範例：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -136,11 +137,10 @@ val parentJob = launch {
     // 發出子協同程式已啟動的訊號
     childrenLaunched.complete(Unit)
 }
-// 等待父協同程式發出已啟動
-// 所有子協同程式的訊號
+// 等待父協同程式發出已啟動所有子協同程式的訊號
 childrenLaunched.await()
 
-// 取消父協同程式，這會取消其所有子協同程式
+// 取消父協同程式，這將取消其所有子協同程式
 parentJob.cancel()
 //sampleEnd
     }
@@ -148,27 +148,27 @@ parentJob.cancel()
 ```
 {kotlin-runnable="true" id="cancellation-propagation-example"}
 
-在此範例中，每個子協同程式都使用了 [`finally` 區塊](exceptions.md#the-finally-block)，因此當協同程式被取消時，其中的程式碼會執行。
-在這裡，`CompletableDeferred` 發出子協同程式在被取消前已啟動的訊號，但不保證它們已經開始執行。
+在此範例中，每個子協同程式都使用一個 [`finally` 區塊](exceptions.md#the-finally-block)，因此其中的程式碼會在協同程式被取消時執行。
+在此處，`CompletableDeferred` 用來示意子協同程式在被取消前已經啟動，但這並不保證它們已開始執行。
 如果它們先被取消，則不會印出任何內容。
 
-## 讓協同程式對取消做出反應 {id="cancellation-is-cooperative"}
+## 讓協同程式對取消作出回應 {id="cancellation-is-cooperative"}
 
-在 Kotlin 中，協同程式的取消是 *協作式（cooperative）* 的。
-協同程式只有在透過 [掛起](#suspension-points-and-cancellation) 或 [明確檢查取消狀態](#check-for-cancellation-explicitly) 進行協作時，才會對取消做出反應。
+在 Kotlin 中，協同程式的取消是*協作式的*（cooperative）。
+協同程式只有在透過[暫停](#suspension-points-and-cancellation)或[明確檢查取消狀態](#check-for-cancellation-explicitly)進行協作時，才會對取消作出回應。
 
-在本節中，您可以了解如何加入 [掛起點](#suspension-points-and-cancellation)（例如呼叫 [yield()](#the-yield-suspending-function) 函式），讓協同程式能對取消做出反應。
+在本節中，你將學習如何藉由新增[暫停點](#suspension-points-and-cancellation)（例如呼叫 [yield()](#the-yield-suspending-function) 函式），使協同程式能夠對取消作出回應。
 
-### 掛起點與取消 {id="suspension-points-and-cancellation"}
+### 暫停點與取消 {id="suspension-points-and-cancellation"}
 
-當協同程式被取消時，它會繼續執行，直到到達程式碼中可能掛起的位置，也稱為 *掛起點（suspension point）*。
-如果協同程式在該處掛起，掛起函式會檢查它是否已被取消。
-如果是，協同程式將停止並拋出 `CancellationException`。
+當協同程式被取消時，它會繼續執行，直到達到程式碼中可能會暫停的位置，這也稱為*暫停點*（suspension point）。
+如果協同程式在該處暫停，暫停函式將會檢查它是否已被取消。
+如果已被取消，該協同程式就會停止並拋出 `CancellationException`。
 
-呼叫 `suspend` 函式即為一個掛起點，但它並不總是會掛起。
-例如，當等待 `Deferred` 結果時，只有在該 `Deferred` 尚未完成時，協同程式才會掛起。
+對 `suspend` 函式的呼叫就是一個暫停點，但它並不一定總是會暫停。
+例如，在等待 `Deferred` 的結果時，協同程式僅在該 `Deferred` 尚未完成時才會暫停。
 
-以下是使用常見掛起函式的範例，這些函式會進行掛起，使協同程式能在被取消時進行檢查並停止：
+以下是使用常見暫停函式進行暫停的範例，使協同程式能夠在被取消時進行檢查並停止：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -182,31 +182,31 @@ suspend fun main() {
 withContext(Dispatchers.Default) {
     val childJobs = listOf(
         launch {
-            // 掛起直到被取消
+            // 暫停直到被取消
             awaitCancellation()
         },
         launch {
-            // 掛起直到被取消
+            // 暫停直到被取消
             delay(Duration.INFINITE)
         },
         launch {
             val channel = Channel<Int>()
-            // 掛起以等待一個永遠不會發送的值
+            // 在等待從未傳送的值時暫停
             channel.receive()
         },
         launch {
             val deferred = CompletableDeferred<Int>()
-            // 掛起以等待一個永遠不會完成的值
+            // 在等待從未完成的值時暫停
             deferred.await()
         },
         launch {
             val mutex = Mutex(locked = true)
-            // 掛起以等待一個無限期保持鎖定狀態的 mutex
+            // 在等待無限期保持鎖定狀態的互斥鎖時暫停
             mutex.lock()
         }
     )
     
-    // 給予子協同程式啟動與掛起的時間
+    // 給予子協同程式啟動和暫停的時間
     delay(100.milliseconds)
     
     // 取消所有子協同程式
@@ -218,31 +218,31 @@ println("All child jobs completed!")
 ```
 {kotlin-runnable="true" id="suspension-points-example"}
 
-> `kotlinx.coroutines` 程式庫中的所有掛起函式都配合取消機制，因為它們內部使用了 [`suspendCancellableCoroutine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html)，該函式會在協同程式掛起時檢查取消狀態。
-> 相較之下，使用 [`suspendCoroutine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html) 的自訂掛起函式則不會對取消做出反應。
+> `kotlinx.coroutines` 程式庫中的所有暫停函式都能與取消協作，因為它們在內部使用了 [`suspendCancellableCoroutine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html)，它會在協同程式暫停時檢查取消狀態。
+> 相較之下，使用 [`suspendCoroutine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html) 的自訂暫停函式則不會對取消作出回應。
 >
 {style="tip"}
 
-### `yield()` 掛起函式 {id="the-yield-suspending-function"}
+### `yield()` 暫停函式 {id="the-yield-suspending-function"}
 
-如果協同程式不掛起，則在它完成之前，其他協同程式無法在同一個執行緒上執行。
-因此，不掛起的協同程式會在該執行緒上循序執行。
-如果協同程式長時間不掛起，它在被取消時也不會停止。
+如果協同程式沒有暫停，其他協同程式就無法在同一個執行緒上執行，直到該協同程式完成為止。
+因此，不暫停的協同程式將在該執行緒上循序執行。
+如果協同程式長時間不暫停，那麼當它被取消時也不會停止。
 
-在 CPU 密集型計算或其他長時間執行且不掛起的程式碼中，請定期呼叫 [`yield()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/yield.html) 函式。
-此函式會釋放目前執行緒，並讓其他協同程式有機會在上面執行。
-它還能確保協同程式定期檢查取消狀態。如果協同程式被取消，`yield()` 函式會拋出 `CancellationException`。
+在 CPU 密集型運算以及其他長時間執行而不暫停的程式碼中，請定期呼叫 [`yield()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/yield.html) 函式。
+此函式會釋放當前執行緒，讓其他協同程式有機會在其上執行。
+它還能確保協同程式定期檢查取消狀態。如果協同程式已被取消，`yield()` 函式將會拋出 `CancellationException`。
 
-![不含檢查、包含 `ensureActive()` 或 `isActive` 以及包含 `yield()` 的協同程式取消處理比較](yield-and-cancellation.svg)
+![未檢查、使用 ensureActive() 或 isActive 以及使用 yield() 的協同程式取消處理比較](yield-and-cancellation.svg)
 
-範例如下：
+這是一個範例：
 
 ```kotlin
 import kotlinx.coroutines.*
 
 fun main() {
 //sampleStart
-// runBlocking 使用目前執行緒來執行所有協同程式
+// runBlocking 使用當前執行緒來執行所有協同程式
 runBlocking {
     val coroutineCount = 5
     repeat(coroutineCount) { coroutineIndex ->
@@ -250,10 +250,10 @@ runBlocking {
             val id = coroutineIndex + 1
             repeat(5) { iterationIndex ->
                 val iteration = iterationIndex + 1
-                // 暫時掛起以讓其他協同程式有機會執行
-                // 若沒有這行，協同程式將循序執行
+                // 暫時暫停以讓其他協同程式有機會執行
+                // 沒有這個呼叫，協同程式將會循序執行
                 yield()
-                // 印出協同程式索引與疊代次數
+                // 印出協同程式索引與反覆運算索引
                 println("$id * $iteration = ${id * iteration}")
             }
         }
@@ -264,26 +264,26 @@ runBlocking {
 ```
 {kotlin-runnable="true" id="yield-example"}
 
-在此範例中，每個協同程式都使用 `yield()` 讓其他協同程式在疊代之間執行。
+在此範例中，每個協同程式都使用 `yield()`，以允許其他協同程式在各次反覆運算之間執行。
 
 ### 明確檢查取消狀態 {id="check-for-cancellation-explicitly"}
 
-您可以明確地檢查取消狀態，這讓長時間執行的程式碼能在不掛起的情況下對取消做出反應。
-長時間執行且不掛起的協同程式可能會阻止同執行緒上的其他協同程式執行，直到它完成。
-除非這種行為是您使用案例中有意為之，否則請改用 [`yield()`](#the-yield-suspending-function) 函式。
+你可以明確檢查取消狀態，這使長時間執行的程式碼無需暫停即可對取消作出回應。
+不暫停的長時間執行協同程式可能會阻止同一執行緒上的其他協同程式執行，直到它完成。
+除非這種行為對於你的使用案例是有意為之的，否則請改用 [`yield()`](#the-yield-suspending-function) 函式。
 
-根據使用的 API，檢查會回傳布林值或拋出例外：
+根據所使用的 API，此檢查會傳回布林值或拋出例外：
 
 * 當協同程式被取消時，[`isActive`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/is-active.html) 屬性會傳回 `false`。
 * 當協同程式被取消時，[`ensureActive()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html) 函式會拋出 `CancellationException`。
 
-### 當協同程式取消時中斷阻塞程式碼 {id="interrupt-blocking-code-when-coroutines-are-canceled"}
+### 當協同程式被取消時中斷阻塞程式碼 {id="interrupt-blocking-code-when-coroutines-are-canceled"}
 
-在 JVM 上，某些阻塞函式（例如 `Thread.sleep()` 或 `BlockingQueue.take()`）會阻塞目前執行緒。
-這些阻塞函式是可以被中斷的，這會使它們提早停止。
-然而，當您從協同程式呼叫它們時，取消並不會中斷執行緒。
+在 JVM 上，某些阻塞函式（例如 `Thread.sleep()` 或 `BlockingQueue.take()`）可能會阻塞當前執行緒。
+這些阻塞函式可以被插斷（interrupt），從而提早停止它們。
+但是，當你從協同程式中呼叫它們時，取消操作並不會插斷該執行緒。
 
-若要在取消協同程式時中斷執行緒，請將阻塞程式碼包裝在 [`runInterruptible()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-interruptible.html) 函式中：
+若要在取消協同程式時插斷執行緒，請將阻塞程式碼包裝在 [`runInterruptible()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-interruptible.html) 函式中：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -294,11 +294,11 @@ withContext(Dispatchers.Default) {
     val childStarted = CompletableDeferred<Unit>()
     val childJob = launch {
         try {
-            // 取消會觸發執行緒中斷
+            // 取消操作會觸發執行緒插斷
             runInterruptible {
                 childStarted.complete(Unit)
                 try {
-                    // 阻塞目前執行緒很長一段時間
+                    // 阻塞當前執行緒非常長的時間
                     Thread.sleep(Long.MAX_VALUE)
                 } catch (e: InterruptedException) {
                     println("Thread interrupted (Java): $e")
@@ -312,7 +312,7 @@ withContext(Dispatchers.Default) {
     }
     childStarted.await()
 
-    // 取消協同程式並中斷執行 Thread.sleep() 的執行緒
+    // 取消協同程式並插斷執行 Thread.sleep() 的執行緒
     childJob.cancel()
 }
 //sampleEnd
@@ -320,28 +320,29 @@ withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true" id="interrupt-cancellation-example"}
 
-## 在取消協同程式時安全地處理數值 {id="handle-values-safely-when-canceling-coroutines"}
+## 在取消協同程式時安全處理數值 {id="handle-values-safely-when-canceling-coroutines"}
 
-當掛起的協同程式被取消時，它會以 `CancellationException` 恢復執行，而不是傳回任何值，即使這些值已經可用。
-這種行為稱為 *立即取消（prompt cancellation）*。
-它能防止您的程式碼在已取消的協同程式作用域中繼續執行，例如更新一個已經關閉的畫面。
+當暫停的協同程式被取消時，它會以 `CancellationException` 恢復執行，而不是傳回任何數值，即使這些數值已經可用也是如此。
+這種行為稱為*即時取消*（prompt cancellation）。
+它可以防止你的程式碼在已取消的協同程式作用域中繼續執行，例如更新已經關閉的畫面。
 
-範例如下：
+這是一個範例：
 
 ```kotlin
-// 定義一個使用 UI 執行緒的協同程式作用域
+// 定義使用 UI 執行緒的協同程式作用域
 class ScreenWithButtons(private val scope: CoroutineScope) {
     fun loadAndUpdateButtons(filename: String) {
         scope.launch {
-            // withContext() 在進入區塊前和區塊傳回後都會檢查取消狀態
+            // withContext() 會在進入區塊之前
+            // 以及區塊返回之後檢查取消狀態
             val buttonNames = withContext(Dispatchers.IO) {
-                // 這是一個不會對取消做出反應的阻塞呼叫
+                // 這是一個不對取消作出回應的阻塞呼叫
                 readLines(filename)
             }
             
             // 呼叫 updateUi() 是安全的
-            // 因為如果協同程式被取消，withContext() 就不會傳回，
-            // 且在此呼叫之前，UI 執行緒上執行的程式碼都無法處置按鈕
+            // 因為如果協同程式被取消，withContext() 就不會返回，
+            // 並且在 UI 執行緒上執行的任何程式碼都不會在此呼叫之前處置按鈕
             updateUi(buttonNames)
         }
     }
@@ -349,13 +350,13 @@ class ScreenWithButtons(private val scope: CoroutineScope) {
     // 僅從 UI 執行緒呼叫此函式，因為它會存取按鈕
     // 如果在按鈕處置後呼叫，則會拋出例外
     private fun updateUi(buttonNames: List<String>) {
-        // 更新指定名稱按鈕的占位程式碼
+        // 用指定名稱更新按鈕的占位程式碼
     }
 
     // 僅從 UI 執行緒呼叫此函式
     fun leaveScreen() {
         // 離開畫面時取消作用域
-        // 您將無法再更新 UI
+        // 你將無法再更新 UI
         scope.cancel()
     }
 }
@@ -368,13 +369,13 @@ setHandler(Event.ScreenClosed) {
 }
 ```
 
-在此範例中，`withContext(Dispatchers.IO)` 配合取消機制，如果 `leaveScreen()` 函式在 `withContext(Dispatchers.IO)` 傳回按鈕名稱之前取消了協同程式，則可防止 `updateUi()` 執行。
+在此範例中，`withContext(Dispatchers.IO)` 與取消協作，並在 `leaveScreen()` 函式於 `withContext(Dispatchers.IO)` 傳回按鈕名稱之前取消協同程式時，防止 `updateUi()` 執行。
 
-雖然立即取消可以防止在數值失效後使用它們，但它也可能在重要數值仍在使用時停止您的程式碼，這可能會導致該數值丟失。
-當協同程式接收到一個值（例如 `AutoCloseable` 資源），但在到達關閉該資源的程式碼部分之前就被取消時，就會發生這種情況。
-為了防止這種情況，請將清理邏輯保留在保證即使接收數值的協同程式被取消也能執行的位置。
+雖然即時取消可防止使用不再有效的值，但它也可能會在某個重要數值仍在使用時停止程式碼執行，從而可能導致遺失該數值。
+當協同程式接收到一個值（例如 `AutoCloseable` 資源），但在到達關閉它的程式碼部分之前被取消時，就可能發生這種情況。
+為了防止這種情況發生，請將清理邏輯保留在即使接收該值的協同程式被取消也能保證執行的位置。
 
-範例如下：
+這是一個範例：
 
 ```kotlin
 import java.nio.file.*
@@ -382,7 +383,7 @@ import java.nio.charset.*
 import kotlinx.coroutines.*
 import java.io.*
 
-// 使用在 UI 執行緒上執行協同程式的作用域
+// 使用在 UI 執行緒上執行其協同程式的作用域
 class ScreenWithFileContents(private val scope: CoroutineScope) {
     fun displayFile(path: Path) {
         scope.launch {
@@ -398,7 +399,7 @@ class ScreenWithFileContents(private val scope: CoroutineScope) {
                 // 在 withContext() 完成後使用儲存的 reader
                 updateUi(reader!!)
             } finally {
-                // 確保即使協同程式被取消，reader 也會被關閉
+                // 即使協同程式被取消，也確保 reader 被關閉
                 reader?.close()
             }
         }
@@ -420,7 +421,7 @@ class ScreenWithFileContents(private val scope: CoroutineScope) {
         // 向 UI 新增一行的占位程式碼
     }
 
-    // 僅能從 UI 執行緒呼叫
+    // 僅可從 UI 執行緒呼叫
     fun leaveScreen() {
         // 取消作用域並防止其協同程式更新 UI
         scope.cancel()
@@ -428,20 +429,15 @@ class ScreenWithFileContents(private val scope: CoroutineScope) {
 }
 ```
 
-在此範例中，將 `BufferedReader` 儲存在變數中並在 `finally` 區塊中關閉，可確保即使協同程式被取消也能釋放資源。
+在此範例中，將 `BufferedReader` 儲存在變數中並在 `finally` 區塊中關閉它，可確保即使協同程式被取消也能釋放該資源。
 
 ### 執行不可取消的區塊 {id="run-non-cancelable-blocks"}
 
-您可以防止取消影響協同程式的某些部分。
-為此，請將 [`NonCancellable`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-non-cancellable/) 作為引數傳遞給 `withContext()` 協同程式建置器函式。
+你可以使用 [`nonCancellable`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/non-cancellable.html) 函式來防止取消操作影響協同程式的某些部分。
 
-> 避免將 `NonCancellable` 與 `.launch()` 或 `.async()` 等其他協同程式建置器搭配使用。這樣做會破壞父子關係，進而干擾結構化並行。
->
-{style="warning"}
+當你需要確保某些操作（例如使用暫停的 `close()` 函式關閉資源）即使在完成前協同程式被取消也能順利完成時，`nonCancellable` 非常有用。
 
-當您需要確保某些操作（例如使用掛起式 `close()` 函式關閉資源）即使在協同程式完成前被取消也能完成時，`NonCancellable` 非常有用。
-
-範例如下：
+這是一個範例：
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -468,9 +464,9 @@ suspend fun main() {
             try {
                 awaitCancellation()
             } finally {
-                withContext(NonCancellable) {
-                    // 若不使用 withContext(NonCancellable)，
-                    // 由於協同程式已取消，此函式將無法完成
+                nonCancellable {
+                    // 如果沒有 nonCancellable，
+                    // 由於協同程式已被取消，此函式將無法完成
                     shutdownServiceAndWait()
                 }
             }
@@ -486,10 +482,10 @@ suspend fun main() {
 
 ## 逾時 {id="timeout"}
 
-逾時（Timeout）允許您在指定的時間長度後自動取消協同程式。
-您可以用它來停止執行時間過長的操作。
+逾時機制可讓你在指定時間過後自動取消協同程式。
+你可以用它來停止耗時過長的操作。
 
-例如，如果從伺服器下載圖片的請求逾時，您可以重試或改用本機快取。
+例如，如果從伺服器下載圖片的請求逾時，你可以重試或備援至本機快取。
 
 若要指定逾時，請使用帶有 `Duration` 的 [`withTimeoutOrNull()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout-or-null.html) 函式：
 
@@ -534,4 +530,4 @@ suspend fun main() {
 ```
 {kotlin-runnable="true" id="timeout-example"}
 
-如果超過了指定的 `Duration`，`withTimeoutOrNull()` 會傳回 `null`。
+如果逾時超過指定的 `Duration`，`withTimeoutOrNull()` 將傳回 `null`。

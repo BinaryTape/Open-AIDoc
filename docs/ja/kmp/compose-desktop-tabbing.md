@@ -1,16 +1,23 @@
 [//]: # (title: タブナビゲーションとキーボードフォーカス)
-<web-summary>Compose Multiplatform for desktopにおいて、Tabキーを使用してコンポーネント間を移動する方法を学びます。</web-summary>
+<web-summary>デスクトップ向けCompose Multiplatformで、Tabキーを使用してコンポーネント間をナビゲートする方法について説明します。</web-summary>
 
-Compose Multiplatform for desktopでは、次のコンポーネントへ移動するための <shortcut>Tab</shortcut> キーボードショートカットと、前のコンポーネントへ戻るための <shortcut>Shift+Tab</shortcut> を使用して、コンポーネント間のナビゲーションを設定できます。
+デスクトップ向けCompose Multiplatformでは、次のコンポーネントへは <shortcut>Tab</shortcut>、前のコンポーネントへは <shortcut>Shift+Tab</shortcut> のキーボードショートカットを使用して、コンポーネント間のナビゲーションを設定できます。
+
+> このガイドのサンプルは、実行可能なデスクトップアプリです。試すには以下を行います。
+> 1. [Kotlin Multiplatform IDEプラグイン](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)または[オンラインウィザード](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)を使用して、Compose Multiplatformプロジェクトを作成します。
+> 2. デスクトップのエントリーポイントファイル（例: `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`）を開きます。
+> 3. その内容を提供されているサンプルコードに置き換えます。
+>
+{style="note" id="desktop-snippets-intro"}
 
 ## デフォルトのタブナビゲーション {id="default-tab-navigation"}
 
-デフォルトでは、タブナビゲーションにより、ユーザーはフォーカス可能なコンポーネント間をそれらが表示される順序で移動できます。
+デフォルトでは、タブナビゲーションを使用すると、ユーザーはフォーカス可能なコンポーネント間を表示順に移動できます。
 この機能はデフォルトで有効になっており、追加のコードは必要ありません。
 
-フォーカス可能なコンポーネントには、その実装において `clickable()`、`selectable()`、`toggleable()`、または `focusable()` モディファイアを使用しているものがすべて含まれます。例えば、テキストフィールド、ボタン、スライダー、ナビゲーションアイテム、非nullのコールバックを持つ選択コントロール、`Card()`、`Surface()`、`ListItem()` の `onClick` オーバーロードなどがあります。
+フォーカス可能なコンポーネントには、その実装で `clickable()`、`selectable()`、`toggleable()`、または `focusable()` 修飾子を使用しているすべてのものが含まれます。たとえば、テキストフィールド、ボタン、スライダー、ナビゲーションアイテム、非nullコールバックを持つ選択コントロール、`Card()`、`Surface()`、`ListItem()` の `onClick` オーバーロードなどです。
 
-以下は、ユーザーが標準のショートカットを使用して5つのテキストフィールド間を移動できるウィンドウの例です。
+以下は、標準のショートカットを使用して5つのテキストフィールド間をナビゲートできるウィンドウの例です。
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -55,15 +62,15 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="Column() { repeat(5) { TextField(state = rememberTextFieldState()"}
 
-<img src="compose-desktop-tab-navigation-default.animated.gif" alt="Default tab order" width="450" preview-src="compose-desktop-tab-navigation-default.png"/>
+<img src="compose-desktop-tab-navigation-default.animated.gif" alt="デフォルトのタブ順序" width="450" preview-src="compose-desktop-tab-navigation-default.png"/>
 
 ## カスタムのフォーカス可能コンポーネント {id="custom-focusable-components"}
 
-デフォルトでフォーカス可能ではないコンポーネントをタブ順序に含めるには、`focusable()` モディファイアを適用します。
+デフォルトではフォーカス可能でないコンポーネントをタブ順序に含めるには、`focusable()` 修飾子を適用します。
 
-フォーカスを受け取ったときにコンポーネントの外観を変更するには、`MutableInteractionSource` を `focusable()` モディファイアに渡し、`collectIsFocusedAsState()` でフォーカス状態を読み取り、その状態を使用してコンポーネントのスタイル（異なる背景、境界線、またはその他のハイライト）を変更します。コンポーネントをキーボードの押下に対応させるには、`onKeyEvent()` モディファイアでキーイベントを処理します。
+コンポーネントがフォーカスを受け取ったときの外観を変更するには、`MutableInteractionSource` を `focusable()` 修飾子に渡し、`collectIsFocusedAsState()` でそこからフォーカス状態を読み取ります。そして、その状態を使用してコンポーネントのスタイル（別の背景色、境界線、その他のハイライトなど）を変更します。コンポーネントをキーボードの押下に応答させるには、`onKeyEvent()` 修飾子でキーイベントを処理します。
 
-次の例では、`Box()` コンポーザブルをボタンのようなコンポーネントに変換しています。ボックスはフォーカスされるとハイライトされ、<shortcut>Enter</shortcut> または <shortcut>Space</shortcut> を押すと関連するアクションがトリガーされます。
+次の例では、`Box()` コンポーザブルをボタンのようなコンポーネントに変換しています。ボックスはフォーカス時にハイライトされ、<shortcut>Enter</shortcut> または <shortcut>Space</shortcut> を押すと関連するアクションがトリガーされます。
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -175,16 +182,16 @@ fun FocusableBox(
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="Box(modifier = Modifier.focusable(interactionSource = interactionSource)"}
 
-<img src="compose-desktop-tab-navigation-custom-focusable.animated.gif" alt="A custom focusable component" width="450" preview-src="compose-desktop-tab-navigation-custom-focusable.png"/>
+<img src="compose-desktop-tab-navigation-custom-focusable.animated.gif" alt="カスタムのフォーカス可能コンポーネント" width="450" preview-src="compose-desktop-tab-navigation-custom-focusable.png"/>
 
 ## カスタムのタブ順序 {id="custom-tab-order"}
 
-表示順序以外の順序でフォーカスを移動させるには、2つのモディファイアを組み合わせます。
+表示順とは異なる順序でフォーカスを移動するには、2つの修飾子を組み合わせます。
 
-* `focusRequester()` は、フォーカス可能なコンポーネントに `FocusRequester` ハンドルをアタッチします。コンポーネントが[デフォルトでフォーカス可能でない](#custom-focusable-components)場合は、`focusRequester()` の *後* に `focusable()` モディファイアを適用します。
-* `focusProperties()` は、タブ順序における `next`（次）と `previous`（前）の要素を設定します。これらは <shortcut>Tab</shortcut> または <shortcut>Shift+Tab</shortcut> を押すことでフォーカスされる `FocusRequester` ハンドルを持つコンポーネントです。
+* `focusRequester()` は、フォーカス可能なコンポーネントに `FocusRequester` ハンドルをアタッチします。コンポーネントが[デフォルトでフォーカス可能でない](#custom-focusable-components)場合は、`focusRequester()` の*後*に `focusable()` 修飾子を適用します。
+* `focusProperties()` は、タブ順序における `next` および `previous` の要素を設定します。これは、<shortcut>Tab</shortcut> または <shortcut>Shift+Tab</shortcut> を押したときにフォーカスされる、`FocusRequester` ハンドルを持つコンポーネントです。
 
-次の例では、5つのテキストフィールドのそれぞれに `FocusRequester` を作成し、デフォルトのタブ順序を逆にしています。
+次の例では、5つのテキストフィールドそれぞれに対して `FocusRequester` を作成し、デフォルトのタブ順序を逆にしています。
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -228,7 +235,7 @@ fun main() = application {
                         modifier = Modifier
                             .focusRequester(focusRequester)
                             .focusProperties {
-                                // デフォルトの順序を逆にします:
+                                // デフォルトの順序を反転:
                                 next = focusRequesters[(index - 1 + focusRequesters.size) % focusRequesters.size]
                                 previous = focusRequesters[(index + 1) % focusRequesters.size]
                             }
@@ -241,13 +248,13 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="Modifier.focusRequester(focusRequester).focusProperties { next ="}
 
-<img src="compose-desktop-tab-navigation-custom-order.animated.gif" alt="Custom tab order" width="450" preview-src="compose-desktop-tab-navigation-custom-order.png"/>
+<img src="compose-desktop-tab-navigation-custom-order.animated.gif" alt="カスタムのタブ順序" width="450" preview-src="compose-desktop-tab-navigation-custom-order.png"/>
 
-## コードからのフォーカス移動 {id="moving-focus-from-code"}
+## コードからフォーカスを移動する {id="moving-focus-from-code"}
 
-ユーザーの操作なしにコンポーネントをフォーカスさせるには、`focusRequester()` モディファイアを使用してフォーカス可能なコンポーネントに `FocusRequester` をアタッチし、`FocusRequester.requestFocus()` を呼び出します。コンポーネントが[デフォルトでフォーカス可能でない](#custom-focusable-components)場合は、`focusRequester()` の *後* に `focusable()` モディファイアを適用する必要があります。
+ユーザーの操作なしにコンポーネントにフォーカスを当てるには、`focusRequester()` 修飾子を使用してフォーカス可能なコンポーネントに `FocusRequester` をアタッチし、`FocusRequester.requestFocus()` を呼び出します。コンポーネントが[デフォルトでフォーカス可能でない](#custom-focusable-components)場合、`focusable()` 修飾子は `focusRequester()` の*後*に適用する必要があります。
 
-次の例では、ボタンがフォーカスをテキストフィールドに移動させ、また自身に戻します。
+次の例では、ボタンによってテキストフィールドへフォーカスを移動し、またボタン自身へフォーカスを戻します。
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -318,13 +325,13 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="Button(onClick = { textFieldFocusRequester.requestFocus()"}
 
-<img src="compose-desktop-tab-navigation-move-focus-from-code.animated.gif" alt="Moving focus from code" width="450" preview-src="compose-desktop-tab-navigation-move-focus-from-code.png"/>
+<img src="compose-desktop-tab-navigation-move-focus-from-code.animated.gif" alt="コードからフォーカスを移動" width="450" preview-src="compose-desktop-tab-navigation-move-focus-from-code.png"/>
 
-### 表示時のコンポーネントへのフォーカス {id="focusing-a-component-when-it-appears"}
+### コンポーネントの表示時にフォーカスする {id="focusing-a-component-when-it-appears"}
 
-フォームやダイアログでは、ユーザーがマウスに手を伸ばさずにタイピングを開始できるように、最初の入力項目にすぐフォーカスを合わせるのが一般的です。このユースケースでは、コンポーネントがコンポジションに入った後に一度だけ実行される `LaunchedEffect(Unit)` ブロックからフォーカスを要求します。
+フォームやダイアログでは通常、ユーザーがマウスに手を伸ばさずにすぐに入力を開始できるように、最初の入力欄にすぐにフォーカスを当てます。このユースケースでは、コンポーネントがコンポジションに入った後に1度だけ実行される `LaunchedEffect(Unit)` ブロックからフォーカスをリクエストします。
 
-次の例では、ウィンドウが開くとすぐに最初のテキストフィールドにフォーカスが合わされます。
+次の例では、ウィンドウが開くとすぐに最初のテキストフィールドにフォーカスが当たります。
 
 ```kotlin
 import androidx.compose.foundation.layout.Arrangement
@@ -380,11 +387,11 @@ fun main() = application {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="LaunchedEffect(Unit) { focusRequester.requestFocus()"}
 
-<img src="compose-desktop-tab-navigation-focus-on-appearance.animated.gif" alt="Focus text field on appearance" width="450" preview-src="compose-desktop-tab-navigation-focus-on-appearance.png"/>
+<img src="compose-desktop-tab-navigation-focus-on-appearance.animated.gif" alt="表示時にテキストフィールドへフォーカス" width="450" preview-src="compose-desktop-tab-navigation-focus-on-appearance.png"/>
 
-## マルチラインテキストフィールドからのフォーカス移動 {id="moving-focus-from-multiline-text-fields"}
+## 複数行テキストフィールドからのフォーカス移動 {id="moving-focus-from-multiline-text-fields"}
 
-マルチラインテキストフィールドでは、<shortcut>Tab</shortcut> を押すと次のコンポーネントにフォーカスを移動する代わりに、タブ文字が挿入されます。
+複数行のテキストフィールドでは、<shortcut>Tab</shortcut> を押すと次のコンポーネントにフォーカスを移動する代わりに、タブ文字が挿入されます。
 
 ```kotlin
 Column {
@@ -399,7 +406,7 @@ Column {
 }
 ```
 
-これは既知の問題 [CMP-5822](https://youtrack.jetbrains.com/issue/CMP-5822) です。デフォルトの挙動である複数行を受け入れるすべてのテキストフィールドに影響します。回避策として、`onPreviewKeyEvent` モディファイアで <shortcut>Tab</shortcut> キーをインターセプトし、`LocalFocusManager` から `FocusManager` を使用してフォーカスを移動させます。
+これは既知の問題 [CMP-5822](https://youtrack.jetbrains.com/issue/CMP-5822) です。デフォルトの動作である、複数行を受け付けるすべてのテキストフィールドに影響します。回避策として、`onPreviewKeyEvent` 修飾子で <shortcut>Tab</shortcut> キーをインターセプトし、`LocalFocusManager` の `FocusManager` を使用してフォーカスを移動します。
 
 ```kotlin
 import androidx.compose.foundation.layout.Column
@@ -452,5 +459,5 @@ fun Modifier.moveFocusOnTab(): Modifier {
 ## 次のステップ {id="what-s-next"}
 
 * [キーボードイベント](compose-desktop-keyboard.md)の処理について詳しく学ぶ。
-* [異なるプラットフォームにおけるアクセシビリティサポート](compose-desktop-accessibility.md)について学ぶ。
-* [その他のデスクトップコンポーネント](compose-desktop-components.md)に関するチュートリアルを調べる。
+* [さまざまなプラットフォームにおけるアクセシビリティサポート](compose-desktop-accessibility.md)について学ぶ。
+* [その他のデスクトップコンポーネント](compose-desktop-components.md)に関するチュートリアルを確認する。

@@ -15,37 +15,41 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="pebble"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
     <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">ネイティブサーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-Ktorでは、[Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble)プラグインをインストールすることで、アプリケーション内のビューとして[Pebbleテンプレート](https://pebbletemplates.io/)を使用できます。
+Ktor では、[Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) プラグインをインストールすることで、アプリケーション内のビューとして [Pebble テンプレート](https://pebbletemplates.io/) を使用できます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>を使用するには、ビルドスクリプトに<code>%artifact_name%</code>アーティファクトを追加します:
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
-            Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
-            Ktorバージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -53,19 +57,18 @@ Ktorでは、[Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebb
     </TabItem>
 </Tabs>
 
-## Pebbleのインストール {id="install_plugin"}
+## Pebble のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに<code>%plugin_name%</code>プラグインを<a href="server-plugins.md#install">インストール</a>するには、
-    指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の<code>install</code>関数に渡します。
-    以下の例は、<code>%plugin_name%</code>をインストールする方法を示しています:
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内で <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code>関数呼び出し内。
+        <code>embeddedServer()</code> 関数呼び出し内。
     </li>
     <li>
-        <code>Application</code>クラスに明示的に定義された<code>module()</code>拡張関数内。
+        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -77,11 +80,11 @@ Ktorでは、[Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebb
     </TabItem>
 </Tabs>
 
-`install`ブロック内では、Pebbleテンプレートを読み込むための[PebbleEngine.Builder][pebble_engine_builder]を[設定](#configure)できます。
+`install` ブロック内では、Pebble テンプレートを読み込むための [PebbleEngine.Builder][pebble_engine_builder] を[設定](#configure)できます。
 
-## Pebbleの設定 {id="configure"}
-### テンプレートの読み込み設定 {id="template_loading"}
-テンプレートを読み込むには、[PebbleEngine.Builder][pebble_engine_builder]を使用してテンプレートの読み込み方法を設定する必要があります。例えば、以下のコードスニペットは、Ktorが現在のクラスパスに対する相対パスである`templates`パッケージからテンプレートを検索できるようにします:
+## Pebble の設定 {id="configure"}
+### テンプレート読み込みの設定 {id="template_loading"}
+テンプレートを読み込むには、[PebbleEngine.Builder][pebble_engine_builder] を使用してテンプレートの読み込み方法を設定する必要があります。例えば、以下のコードスニペットは、現在のクラスパスを基準とした `templates` パッケージ内のテンプレートを Ktor が検索できるように設定します:
 
 ```kotlin
 import io.ktor.server.application.*
@@ -97,8 +100,8 @@ fun Application.module() {
 }
 ```
 
-### レスポンスでテンプレートを送信する {id="use_template"}
-`resources/templates`に`index.html`テンプレートがあると仮定します:
+### レスポンスとしてテンプレートを送信する {id="use_template"}
+`resources/templates` に `index.html` テンプレートがあるとします:
 
 ```html
 <html>
@@ -108,13 +111,13 @@ fun Application.module() {
 </html>
 ```
 
-ユーザーのデータモデルは以下のようになります:
+ユーザー用のデータモデルは次のようになります:
 
 ```kotlin
 data class User(val id: Int, val name: String)
 ```
 
-指定された[ルート](server-routing.md)でこのテンプレートを使用するには、次のように`PebbleContent`を`call.respond`メソッドに渡します:
+指定した[ルート](server-routing.md)でこのテンプレートを使用するには、次のように `call.respond` メソッドに `PebbleContent` を渡します:
 
 ```kotlin
 get("/index") {

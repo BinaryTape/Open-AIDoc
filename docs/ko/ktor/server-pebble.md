@@ -15,15 +15,18 @@
 <b>필수 의존성</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="pebble"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하여 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 합니다.">네이티브 서버</Links> 지원</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하여 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있도록 합니다.">네이티브 서버(Native server)</Links> 지원</b>: ✖️
 </p>
+
 </tldr>
 
 Ktor에서는 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) 플러그인을 설치하여 애플리케이션 내에서 [Pebble 템플릿](https://pebbletemplates.io/)을 뷰로 사용할 수 있습니다.
@@ -31,19 +34,22 @@ Ktor에서는 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.peb
 ## 의존성 추가 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가하세요:
+    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가합니다:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">Ktor 버전 카탈로그</a>를 사용합니다.
+            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용합니다.
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">Ktor 버전 카탈로그</a>를 사용합니다.
+            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용합니다.
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -54,15 +60,16 @@ Ktor에서는 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.peb
 ## Pebble 설치 {id="install_plugin"}
 
 <p>
-    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면 지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
+    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면,
+    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 플러그인을 전달합니다.
     다음 예제는 <code>%plugin_name%</code>을(를) 설치하는 방법을 보여줍니다:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 함수 호출 내에서
+        <code>embeddedServer()</code> 함수 호출 내에서 설치.
     </li>
     <li>
-        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내에서
+        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내에서 설치.
     </li>
 </list>
 <Tabs>
@@ -74,11 +81,11 @@ Ktor에서는 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.peb
     </TabItem>
 </Tabs>
 
-`install` 블록 내에서 Pebble 템플릿을 로드하기 위한 [PebbleEngine.Builder][pebble_engine_builder]를 [구성](#configure)할 수 있습니다.
+`install` 블록 내부에서 Pebble 템플릿 로드를 위한 [PebbleEngine.Builder][pebble_engine_builder]를 [구성](#configure)할 수 있습니다.
 
 ## Pebble 구성 {id="configure"}
 ### 템플릿 로딩 구성 {id="template_loading"}
-템플릿을 로드하려면 [PebbleEngine.Builder][pebble_engine_builder]를 사용하여 템플릿 로드 방식을 구성해야 합니다. 예를 들어, 아래 코드 스니펫은 Ktor가 현재 클래스패스를 기준으로 `templates` 패키지에서 템플릿을 찾을 수 있도록 설정합니다:
+템플릿을 로드하려면 [PebbleEngine.Builder][pebble_engine_builder]를 사용하여 템플릿 로드 방식을 구성해야 합니다. 예를 들어, 아래 코드 스니펫은 Ktor가 현재 클래스패스(classpath) 기준 `templates` 패키지에서 템플릿을 찾을 수 있도록 설정합니다:
 
 ```kotlin
 import io.ktor.server.application.*
@@ -105,7 +112,7 @@ fun Application.module() {
 </html>
 ```
 
-사용자 데이터 모델은 다음과 같습니다:
+사용자를 위한 데이터 모델은 다음과 같습니다:
 
 ```kotlin
 data class User(val id: Int, val name: String)

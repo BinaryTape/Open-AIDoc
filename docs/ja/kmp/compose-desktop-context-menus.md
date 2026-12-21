@@ -1,10 +1,17 @@
 [//]: # (title: コンテキストメニュー)
 
-デスクトップ用 Compose Multiplatform は、テキストコンテキストメニューを標準でサポートしており、項目の追加、テーマの設定、テキストのカスタマイズによって、あらゆるコンテキストメニューを便利に調整できます。
+デスクトップ向け Compose Multiplatform は、テキストコンテキストメニューをすぐに使える機能として提供しており、項目の追加、テーマの設定、テキストのカスタマイズを行うことで、あらゆるコンテキストメニューを便利に調整できます。
 
-## カスタム領域のコンテキストメニュー {id="context-menu-in-a-custom-area"}
+> このガイドのサンプルは実行可能なデスクトップアプリです。試すには:
+> 1. [Kotlin Multiplatform IDE プラグイン](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)または[オンラインウィザード](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)を使用して、Compose Multiplatform プロジェクトを作成します。
+> 2. デスクトップのエントリーポイントファイル（例: `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`）を開きます。
+> 3. その内容を提供されたサンプルに置き換えます。
+>
+{style="note" id="desktop-snippets-intro"}
 
-アプリケーションの任意の領域に対してコンテキストメニューを作成できます。`ContextMenuArea` を使用して、マウスの右クリックによってコンテキストメニューが表示されるコンテナを定義します。
+## カスタム領域でのコンテキストメニュー {id="context-menu-in-a-custom-area"}
+
+アプリケーションの任意の領域に対してコンテキストメニューを作成できます。マウスの右クリックでコンテキストメニューが表示されるコンテナを定義するには、`ContextMenuArea` を使用します。
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuArea
@@ -21,15 +28,15 @@ import androidx.compose.ui.window.singleWindowApplication
 fun main() = singleWindowApplication(title = "Context menu") {
     ContextMenuArea(items = {
         listOf(
-            ContextMenuItem("ユーザー定義のアクション") {
+            ContextMenuItem("User-defined action") {
                 // カスタムアクション
             },
-            ContextMenuItem("別のユーザー定義のアクション") {
-                // 別のカスタムアクション
+            ContextMenuItem("Another user-defined action") {
+                // もう一つのカスタムアクション
             }
         )
     }) {
-        // コンテキストメニューが利用可能な青いボックス
+        // コンテキストメニューが利用可能になる青いボックス
         Box(modifier = Modifier.background(Color.Blue).height(100.dp).width(100.dp))
     }
 }
@@ -40,7 +47,8 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 ## テーマの設定 {id="set-up-theming"}
 
-システム設定に合わせたレスポンシブな UI を作成し、アプリケーション間の切り替え時に激しいコントラストの変化を避けるために、コンテキストメニューの色をカスタマイズできます。デフォルトのライトテーマとダークテーマ向けに、`LightDefaultContextMenuRepresentation` と `DarkDefaultContextMenuRepresentation` という 2 つの組み込み実装が用意されています。これらはコンテキストメニューの色に自動的には適用されないため、`LocalContextMenuRepresentation` を介して適切なテーマを設定する必要があります。
+コンテキストメニューの色をカスタマイズして、システム設定に合わせたレスポンシブな UI を作成し、アプリケーション間の切り替え時に極端なコントラストの変化が起きないようにすることができます。デフォルトのライトテーマとダークテーマ用に、組み込みの実装として `LightDefaultContextMenuRepresentation` と `DarkDefaultContextMenuRepresentation` の2つが用意されています。
+これらはコンテキストメニューの色に自動的には適用されないため、`LocalContextMenuRepresentation` を介して適切なテーマを設定する必要があります。
 
 ```kotlin
 import androidx.compose.foundation.DarkDefaultContextMenuRepresentation
@@ -88,23 +96,24 @@ fun main() = singleWindowApplication(title = "Dark theme") {
 
 ## メニュー項目のローカライズ {id="localize-menu-items"}
 
-デフォルトでは、コンテキストメニューはシステム設定で優先されている言語で表示されます。
+デフォルトでは、コンテキストメニューはシステム設定で優先される言語で表示されます。
 
 <img src="compose-desktop-context-menu-localization.png" alt="Context menu: Localization" width="500"/>
 
-特定の言語を使用したい場合は、アプリケーションを実行する前にデフォルト言語として明示的に指定してください。
+特定の言語を使用したい場合は、アプリケーションを実行する前にデフォルト言語として明示的に指定します。
 
 ```Console
 java.util.Locale.setDefault(java.util.Locale("en"))
 ```
 
-## テキストコンテキストメニュー {id="text-context-menu"}
+## テキストのコンテキストメニュー {id="text-context-menu"}
 
 ### デフォルトのテキストコンテキストメニュー {id="default-text-context-menu"}
 
-デスクトップ用 Compose Multiplatform は、`TextField` および選択可能な `Text` 用の組み込みコンテキストメニューを提供します。
+デスクトップ向け Compose Multiplatform は、`TextField` および選択可能な `Text` 向けの組み込みコンテキストメニューを提供しています。
 
-テキストフィールドのデフォルトのコンテキストメニューには、カーソルの位置や選択範囲に応じて、コピー、切り取り、貼り付け、すべて選択の各アクションが含まれます。この標準的なコンテキストメニューは、Material の `TextField`（`androidx.compose.material.TextField` または `androidx.compose.material3.TextField`）および Foundation の `BasicTextField`（`androidx.compose.foundation.text.BasicTextField`）でデフォルトで利用可能です。
+テキストフィールドのデフォルトのコンテキストメニューには、カーソルの位置や選択範囲に応じて、コピー、切り取り、貼り付け、すべて選択などのアクションが含まれます。
+この標準コンテキストメニューは、マテリアルの `TextField`（`androidx.compose.material.TextField` または `androidx.compose.material3.TextField`）およびファウンデーションの `BasicTextField`（`androidx.compose.foundation.text.BasicTextField`）でデフォルトで使用可能です。
 
 ```kotlin
 import androidx.compose.material.Text
@@ -126,9 +135,10 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 <img src="compose-desktop-context-menu-textfield.png" alt="Default context menu for TextField" width="500"/>
 
-詳細は [API リファレンス](https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-text-field.html) を参照してください。
+詳細については、[API リファレンス](https://kotlinlang.org/api/compose-multiplatform/material3/androidx.compose.material3/-text-field.html)を参照してください。
 
-単純なテキスト要素のデフォルトのコンテキストメニューには、コピーアクションのみが含まれます。`Text` コンポーネントでコンテキストメニューを有効にするには、テキストを `SelectionContainer` で囲んで選択可能にします。
+単純なテキスト要素のデフォルトのコンテキストメニューには、コピーアクションのみが含まれます。
+`Text` コンポーネントでコンテキストメニューを有効にするには、`SelectionContainer` でラップしてテキストを選択可能にします。
 
 ```kotlin
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -147,7 +157,7 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 ### カスタム項目の追加 {id="add-custom-items"}
 
-`TextField` および `Text` コンポーネントにカスタムのコンテキストメニューアクションを追加するには、`ContextMenuItem` を介して新しい項目を指定し、`ContextMenuDataProvider` を介してそれらをコンテキストメニュー項目の階層に追加します。たとえば、以下のコードサンプルは、テキストフィールドと単純な選択可能テキスト要素のデフォルトコンテキストメニューに、2 つの新しいカスタムアクションを追加する方法を示しています。
+`TextField` や `Text` コンポーネントにカスタムのコンテキストメニューアクションを追加するには、`ContextMenuItem` を使用して新しい項目を指定し、`ContextMenuDataProvider` を介してコンテキストメニュー項目の階層に追加します。たとえば、次のコードサンプルは、テキストフィールドと単純な選択可能テキスト要素のデフォルトコンテキストメニューに、2つの新しいカスタムアクションを追加する方法を示しています。
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuDataProvider
@@ -170,11 +180,11 @@ fun main() = singleWindowApplication(title = "Context menu") {
         ContextMenuDataProvider(
             items = {
                 listOf(
-                    ContextMenuItem("ユーザー定義のアクション") {
+                    ContextMenuItem("User-defined action") {
                         // カスタムアクション
                     },
-                    ContextMenuItem("別のユーザー定義のアクション") {
-                        // 別のカスタムアクション
+                    ContextMenuItem("Another user-defined action") {
+                        // もう一つのカスタムアクション
                     }
                 )
             }
@@ -200,7 +210,9 @@ fun main() = singleWindowApplication(title = "Context menu") {
 
 ### デフォルトのテキストコンテキストメニューのオーバーライド {id="override-default-text-context-menu"}
 
-テキストフィールドおよび選択可能テキスト要素のデフォルトコンテキストメニューをオーバーライドするには、`TextContextMenu` インターフェースをオーバーライドします。以下のコードサンプルでは、元の `TextContextMenu` を再利用しつつ、リストの最後に 1 つの項目を追加しています。この新しい項目は、テキストの選択状態に応じて調整されます。
+テキストフィールドや選択可能テキスト要素のデフォルトのコンテキストメニューをオーバーライドするには、`TextContextMenu` インターフェースをオーバーライドします。
+次のコードサンプルでは、元の `TextContextMenu` を再利用しつつ、リストの末尾に追加の項目を1つ加えています。
+この新しい項目は、選択されたテキストに応じて変化します。
 
 ```kotlin
 import androidx.compose.foundation.ContextMenuDataProvider
@@ -250,12 +262,12 @@ fun CustomTextMenuProvider(content: @Composable () -> Unit) {
                 state: ContextMenuState,
                 content: @Composable () -> Unit
             ) {
-                // 元の TextContextMenu を再利用し、新しい項目を追加する
+                // 元の TextContextMenu を再利用し、新しい項目を追加
                 ContextMenuDataProvider({
                     val shortText = textManager.selectedText.crop()
                     if (shortText.isNotEmpty()) {
                         val encoded = URLEncoder.encode(shortText, Charset.defaultCharset())
-                        listOf(ContextMenuItem("$shortText を検索") {
+                        listOf(ContextMenuItem("Search $shortText") {
                             uriHandler.openUri("https://google.com/search?q=$encoded")
                         })
                     } else {
@@ -278,7 +290,7 @@ private fun AnnotatedString.crop() = if (length <= 5) toString() else "${take(5)
 
 ### Swing との相互運用性 {id="swing-interoperability"}
 
-Compose のコードを既存の Swing アプリケーションに埋め込んでおり、コンテキストメニューをアプリケーションの他の部分の外観や動作に合わせる必要がある場合は、`JPopupTextMenu` クラスを使用できます。このクラスでは、`LocalTextContextMenu` は Compose コンポーネント内のコンテキストメニューに Swing の `JPopupMenu` を使用します。
+既存の Swing アプリケーションに Compose コードを組み込んでおり、コンテキストメニューの見た目と動作をアプリケーションの他の部分と一致させる必要がある場合は、`JPopupTextMenu` クラスを使用できます。このクラスでは、`LocalTextContextMenu` が Compose コンポーネント内のコンテキストメニューに Swing の `JPopupMenu` を使用します。
 
 ```kotlin
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -363,7 +375,7 @@ fun JPopupTextMenuProvider(owner: Component, content: @Composable () -> Unit) {
                     )
                 }
 
-                // アプリケーションの他の部分で ContextMenuDataProvider を介して定義できる項目を追加する
+                // アプリケーションの他の部分で ContextMenuDataProvider を介して定義可能な項目を追加
                 for (item in items) {
                     add(
                         JMenuItem(item.label).apply {
@@ -408,4 +420,4 @@ private fun circleIcon(color: Color) = object : Icon {
 
 ## 次のステップ {id="what-s-next"}
 
-[他のデスクトップコンポーネント](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)に関するチュートリアルをご覧ください。
+[その他のデスクトップコンポーネント](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)に関するチュートリアルを確認してください。

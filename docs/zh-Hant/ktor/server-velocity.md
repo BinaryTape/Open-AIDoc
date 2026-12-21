@@ -12,27 +12,31 @@
 
 <tldr>
 <p>
-<b>必要相依性</b>: <code>io.ktor:%artifact_name%</code>
+<b>必要相依性</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="velocity"/>
+
 <p>
-    <b>程式碼範例</b>:
+    <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">原生伺服器</Links> 支援</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，可讓您在無需額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>：✖️
 </p>
+
 </tldr>
 
-透過安裝 [Velocity](https://api.ktor.io/ktor-server-velocity/io.ktor.server.velocity/-velocity) 外掛程式，Ktor 允許你在應用程式中使用 [Velocity 範本](https://velocity.apache.org/engine/) 作為檢視。
+Ktor 允許您透過安裝 [Velocity](https://api.ktor.io/ktor-server-velocity/io.ktor.server.velocity/-velocity) 外掛程式，在應用程式中使用 [Velocity 範本](https://velocity.apache.org/engine/)作為檢視。
 
 ## 新增相依性 {id="add_dependencies"}
 
 <p>
-    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至你的組建指令碼中：
+    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的組建指令碼中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -56,9 +60,9 @@
 ## 安裝 Velocity {id="install_plugin"}
 
 <p>
-    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至你的應用程式中，
-    請將其傳遞給指定 <Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">模組</Links> 中的 <code>install</code> 函式。
-    以下範例展示如何安裝 <code>%plugin_name%</code>：
+    若要在應用程式中<a href="server-plugins.md#install">安裝</a> <code>%plugin_name%</code> 外掛程式，
+    請將其傳遞給指定<Links href="server-modules.md" summary="模組允許您透過分組路由來建構應用程式。">模組</Links>中的 <code>install</code> 函式。
+    以下範例示範如何安裝 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -77,11 +81,11 @@
     </TabItem>
 </Tabs>
 
-此外，你也可以安裝 `VelocityTools` 外掛程式，以獲得新增標準與自訂 [Velocity 工具](#velocity_tools) 的能力。
+或者，您也可以安裝 `VelocityTools` 外掛程式，以獲得新增標準與自訂 [Velocity 工具](#velocity_tools)的功能。
 
-## 配置 Velocity {id="configure"}
-### 配置範本載入 {id="template_loading"}
-在 `install` 區塊內，你可以配置 [VelocityEngine][velocity_engine]。例如，如果你想從 classpath 使用範本，可以使用 `classpath` 的資源載入器：
+## 設定 Velocity {id="configure"}
+### 設定範本載入 {id="template_loading"}
+在 `install` 區塊內，您可以設定 [VelocityEngine][velocity_engine]。例如，如果您想從 classpath 使用範本，可以使用 `classpath` 的資源載入器：
 ```kotlin
 import io.ktor.server.application.*
 import io.ktor.server.velocity.*
@@ -97,7 +101,7 @@ fun Application.module() {
 ```
 
 ### 在回應中傳送範本 {id="use_template"}
-假設你在 `resources/templates` 中有一個 `index.vl` 範本：
+假設您在 `resources/templates` 中有名為 `index.vl` 的範本：
 ```html
 <html>
     <body>
@@ -111,7 +115,7 @@ fun Application.module() {
 data class User(val id: Int, val name: String)
 ```
 
-若要將該範本用於指定的 [路由](server-routing.md)，請依以下方式將 `VelocityContent` 傳遞給 `call.respond` 方法：
+若要在指定的[路由](server-routing.md)中使用該範本，請依以下方式將 `VelocityContent` 傳遞給 `call.respond` 方法：
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")
@@ -121,12 +125,12 @@ get("/index") {
 
 ### 新增 Velocity 工具 {id="velocity_tools"}
 
-如果你已[安裝](#install_plugin)了 `VelocityTools` 外掛程式，可以在 `install` 區塊內存取 `EasyFactoryConfiguration` 執行個體以新增標準及自訂的 Velocity 工具，例如：
+如果您已[安裝](#install_plugin) `VelocityTools` 外掛程式，可以在 `install` 區塊內存取 `EasyFactoryConfiguration` 執行個體來新增標準與自訂的 Velocity 工具，例如：
 
 ```kotlin
 install(VelocityTools) {
     engine {
-        // 引擎配置
+        // 引擎設定
         setProperty("resource.loader", "string")
         addProperty("resource.loader.string.name", "myRepo")
         addProperty("resource.loader.string.class", StringResourceLoader::class.java.name)

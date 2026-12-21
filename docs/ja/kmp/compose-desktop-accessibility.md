@@ -1,17 +1,17 @@
-[//]: # (title: デスクトップのアクセシビリティ機能のサポート)
+[//]: # (title: デスクトップアクセシビリティ機能のサポート)
 
-Compose Multiplatformは[Jetpack Compose](https://developer.android.com/jackpack/compose)をベースに構築されており、ほとんどのアクセシビリティ機能をすべてのプラットフォームの共通コードで利用できるようになっています。デスクトップにおけるアクセシビリティサポートの現在の状況は以下の通りです。
+Compose Multiplatform は [Jetpack Compose](https://developer.android.com/jetpack/compose) をベースに構築されており、ほとんどのアクセシビリティ機能をすべてのプラットフォーム共通のコードで利用できます。デスクトップにおけるアクセシビリティサポートの現状は以下の通りです：
 
-| プラットフォーム | アクセシビリティのステータス             |
-|----------|----------------------------------|
-| MacOS    | 完全対応                  |
-| Windows  | Java Access Bridge経由で対応 |
-| Linux    | 未対応                    | 
+| プラットフォーム | アクセシビリティのステータス     |
+|------------------|----------------------------------|
+| macOS            | 完全サポート                     |
+| Windows          | Java Access Bridge 経由でサポート |
+| Linux            | 未サポート                       | 
 
-## Windowsでのアクセシビリティの有効化 {id="enabling-accessibility-on-windows"}
+## Windows でのアクセシビリティの有効化 {id="enabling-accessibility-on-windows"}
 
-Windows上のアクセシビリティはJava Access Bridgeを介して提供されますが、これはデフォルトで無効になっています。
-Windowsでアクセシビリティ機能を開発するには、次のコマンドを使用してJava Access Bridgeを有効にします。
+Windows でのアクセシビリティは Java Access Bridge を介して提供されますが、デフォルトでは無効になっています。
+Windows でアクセシビリティ機能を開発するには、次のコマンドを実行して Java Access Bridge を有効にします：
 
 ```Console
 %\JAVA_HOME%\bin\jabswitch.exe /enable
@@ -19,7 +19,7 @@ Windowsでアクセシビリティ機能を開発するには、次のコマン�
 
 [//]: # (TODO remove this workaround when CMP-373 is fixed)
 
-アクセシビリティ機能を含むネイティブディストリビューションを作成するには、`modules` DSLメソッドを使用して `jdk.accessibility` モジュールを追加します。
+アクセシビリティ機能を含むネイティブディストリビューションを作成するには、`modules` DSL メソッドを使用して `jdk.accessibility` モジュールを追加します：
 
 ```kotlin
 compose.desktop {
@@ -31,10 +31,10 @@ compose.desktop {
 }
 ```
 
-## 例：セマンティックルールを使用したカスタムボタン {id="example-custom-button-with-semantic-rules"}
+## 例：セマンティクスルールを設定したカスタムボタン {id="example-custom-button-with-semantic-rules"}
 
-カスタムボタンを持つシンプルなアプリを作成し、スクリーンリーダーツール向けの説明テキストを指定してみましょう。
-スクリーンリーダーを有効にすると、ボタンの説明から「Click to increment value」というテキストが読み上げられます。
+カスタムボタンを備え、スクリーンリーダーツール向けの説明テキストを指定したシンプルなアプリを作成してみましょう。
+スクリーンリーダーを有効にすると、ボタンの説明から「Click to increment value」というテキストが読み上げられます：
 
 ```kotlin
 import androidx.compose.foundation.*
@@ -59,9 +59,9 @@ fun main() = singleWindowApplication(
             .clickable { count += 1 }
             // コンテンツからのテキストを使用
             .semantics(mergeDescendants = true) {
-                // UI要素のタイプを割り当てる
+                // UI 要素のタイプを割り当て
                 role = Role.Button
-                // ボタンにヘルプテキストを追加する
+                // ボタンにヘルプテキストを追加
                 contentDescription = "Click to increment value"
             }
         ) {
@@ -77,16 +77,16 @@ fun main() = singleWindowApplication(
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title=".clickable { count += 1 } .semantics(mergeDescendants = true)"}
 
-macOSでアプリケーション内の要素のアクセシビリティ情報をテストするには、[Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector)（**Xcode** | **Open Developer Tool** | **Accessibility Inspector**）を使用できます。
+macOS でアプリケーション内の要素のアクセシビリティ情報をテストするには、[Accessibility Inspector](https://developer.apple.com/documentation/accessibility/accessibility-inspector)（**Xcode** | **Open Developer Tool** | **Accessibility Inspector**）を使用できます：
 
 <img src="compose-desktop-accessibility-macos.png" alt="Accessibility inspector on mcOS" width="700"/>
 
-Windowsでは、[JAWS](https://www.freedomscientific.com/Products/Blindness/JAWS)の **Show Speech History** 機能、または [NVDA](https://www.nvaccess.org/) の **Speech Viewer** を使用できます。
+Windows では、[JAWS](https://www.freedomscientific.com/Products/Blindness/JAWS) の **Show Speech History** 機能や、[NVDA](https://www.nvaccess.org/) の **スピーチビューアー (Speech Viewer)** を使用できます：
 
 <img src="compose-desktop-accessibility.png" alt="Accessibility on Windows" width="600"/>
 
-その他の例については、[Accessibility in Jetpack Compose](https://developer.android.com/develop/ui/compose/accessibility) ガイドを参照してください。
+詳細な例については、[Jetpack Compose のアクセシビリティ](https://developer.android.com/develop/ui/compose/accessibility) ガイドを参照してください。
 
 ## 次のステップ {id="what-s-next"}
 
-[その他のデスクトップコンポーネント](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)に関するチュートリアルを確認してください。
+[その他のデスクトップコンポーネント](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop) に関するチュートリアルをご覧ください。

@@ -4,23 +4,25 @@
 
 <tldr>
 <var name="example_name" value="client-cookies"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-HttpCookies プラグインは Cookie を自動的に処理し、ストレージ内に呼び出し間で保持します。
+HttpCookies プラグインは Cookie を自動的に処理し、呼び出し間でストレージに保持します。
 </link-summary>
 
-Ktor クライアントでは、以下の方法で Cookie を手動で処理できます。
+Ktor クライアントを使用すると、以下の方法で手動で Cookie を処理できます。
 * `cookie` 関数を使用すると、[特定のリクエスト](client-requests.md#cookies)に Cookie を追加できます。
 * `setCookie` 関数を使用すると、[レスポンス](client-responses.md#headers)で受信した `Set-Cookie` ヘッダーの値をパースできます。
 
-[HttpCookies](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cookies/-http-cookies/index.html) プラグインは Cookie を自動的に処理し、ストレージ内で呼び出し間にわたって保持します。
+[HttpCookies](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cookies/-http-cookies/index.html) プラグインは Cookie を自動的に処理し、呼び出し間でストレージに保持します。
 デフォルトではインメモリストレージを使用しますが、[CookiesStorage](#custom_storage) を使用して永続ストレージを実装することもできます。
 
 ## 依存関係の追加 {id="add_dependencies"}
@@ -35,9 +37,9 @@ val client = HttpClient(CIO) {
 }
 ```
 
-これだけで、Ktor クライアントがリクエスト間で Cookie を保持できるようになります。完全なサンプルはこちらで確認できます: [client-cookies](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-cookies)。
+これだけで、Ktor クライアントがリクエスト間で Cookie を保持できるようになります。完全なサンプルはここから確認できます: [client-cookies](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-cookies)。
 
-また、`HttpCookies` プラグインでは、`ConstantCookiesStorage` を使用して各リクエストに特定の Cookie セットを追加することもできます。これは、サーバーのレスポンスを検証するテストケースなどで役立ちます。以下の例は、特定のドメインに対するすべてのリクエストに指定した Cookie を追加する方法を示しています。
+また、`HttpCookies` プラグインでは `ConstantCookiesStorage` を使用して、各リクエストに特定の Cookie のセットを追加することもできます。これは、サーバーのレスポンスを検証するテストケースなどで役立ちます。以下の例は、特定のドメインに対するすべてのリクエストに指定した Cookie を追加する方法を示しています。
 
 ```kotlin
 val client = HttpClient(CIO) {
@@ -57,7 +59,7 @@ client.cookies("http://0.0.0.0:8080/")
 
 ## カスタム Cookie ストレージ {id="custom_storage"}
 
-必要に応じて、[CookiesStorage](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cookies/-cookies-storage/index.html) インターフェースを実装することでカスタムの Cookie ストレージを作成できます。
+必要に応じて、[CookiesStorage](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cookies/-cookies-storage/index.html) インターフェースを実装することでカスタム Cookie ストレージを作成できます。
 
 ```kotlin
 val client = HttpClient(CIO) {
@@ -71,4 +73,4 @@ public class CustomCookiesStorage : CookiesStorage {
 }
 ```
 
-実装の参考として [AcceptAllCookiesStorage](https://github.com/ktorio/ktor/blob/main/ktor-client/ktor-client-core/common/src/io/ktor/client/plugins/cookies/AcceptAllCookiesStorage.kt) を参照してください。
+実装の参考として [AcceptAllCookiesStorage](https://github.com/ktorio/ktor/blob/main/ktor-client/ktor-client-core/common/src/io/ktor/client/plugins/cookies/AcceptAllCookiesStorage.kt) を参照できます。

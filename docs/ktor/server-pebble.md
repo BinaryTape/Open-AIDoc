@@ -15,24 +15,28 @@
 <b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="pebble"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在没有额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native 服务器</Links>支持</b>：✖️
 </p>
+
 </tldr>
 
-通过安装 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) 插件，Ktor 允许您在应用程序中将 [Pebble 模板](https://pebbletemplates.io/)用作视图。
+通过安装 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) 插件，Ktor 允许你在应用程序中将 [Pebble 模板](https://pebbletemplates.io/)用作视图。
 
 ## 添加依赖项 {id="add_dependencies"}
 
 <p>
-    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 工件添加到您的构建脚本中：
+    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 工件添加到你的构建脚本中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -56,14 +60,16 @@
 ## 安装 Pebble {id="install_plugin"}
 
 <p>
-    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到您的应用程序中，请将其传递给指定<Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序结构。">模块</Links>中的 <code>install</code> 函数。以下示例演示了如何安装 <code>%plugin_name%</code>：
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，
+    请将其传递给指定<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">模块</Links>中的 <code>install</code> 函数。
+    以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
         在 <code>embeddedServer()</code> 函数调用中。
     </li>
     <li>
-        在 <code>Application</code> 类上显式定义的 <code>module()</code> 扩展函数中。
+        在 <code>Application</code> 类显式定义的 <code>module()</code> 扩展函数中。
     </li>
 </list>
 <Tabs>
@@ -75,11 +81,11 @@
     </TabItem>
 </Tabs>
 
-在 `install` 块内，您可以[配置](#configure)用于加载 Pebble 模板的 [PebbleEngine.Builder][pebble_engine_builder]。
+在 `install` 块内，你可以[配置](#configure)用于加载 Pebble 模板的 [PebbleEngine.Builder][pebble_engine_builder]。
 
 ## 配置 Pebble {id="configure"}
 ### 配置模板加载 {id="template_loading"}
-要加载模板，您需要使用 [PebbleEngine.Builder][pebble_engine_builder] 配置模板的加载方式。例如，以下代码段使 Ktor 能够在相对于当前类路径的 `templates` 包中查找模板：
+要加载模板，你需要使用 [PebbleEngine.Builder][pebble_engine_builder] 配置加载模板的方式。例如，以下代码段允许 Ktor 在相对于当前类路径的 `templates` 包中查找模板：
 
 ```kotlin
 import io.ktor.server.application.*
@@ -96,7 +102,7 @@ fun Application.module() {
 ```
 
 ### 在响应中发送模板 {id="use_template"}
-假设您在 `resources/templates` 中有名为 `index.html` 的模板：
+假设你在 `resources/templates` 中有 `index.html` 模板：
 
 ```html
 <html>
@@ -112,7 +118,7 @@ fun Application.module() {
 data class User(val id: Int, val name: String)
 ```
 
-要在指定的[路由](server-routing.md)中使用该模板，请按以下方式将 `PebbleContent` 传递给 `call.respond` 方法：
+要将模板用于指定的[路由](server-routing.md)，请按以下方式将 `PebbleContent` 传递给 `call.respond` 方法：
 
 ```kotlin
 get("/index") {

@@ -15,24 +15,28 @@
 <b>必要相依性</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="pebble"/>
+
 <p>
     <b>程式碼範例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許您在無需額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links> 支援</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，允許您在無需額外執行階段或虛擬機的情況下執行伺服器。">Native 伺服器</Links>支援</b>: ✖️
 </p>
+
 </tldr>
 
-Ktor 允許您透過安裝 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) 外掛程式，在應用程式中使用 [Pebble 範本](https://pebbletemplates.io/) 作為檢視 (views)。
+Ktor 允許你透過安裝 [Pebble](https://api.ktor.io/ktor-server-pebble/io.ktor.server.pebble/-pebble) 外掛程式，在應用程式中使用 [Pebble 範本](https://pebbletemplates.io/) 作為檢視。
 
 ## 新增相依性 {id="add_dependencies"}
 
 <p>
-    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的建置指令碼中：
+    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的組建指令碼：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -56,8 +60,9 @@ Ktor 允許您透過安裝 [Pebble](https://api.ktor.io/ktor-server-pebble/io.kt
 ## 安裝 Pebble {id="install_plugin"}
 
 <p>
-    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至您的應用程式，請將其傳遞給指定<Links href="server-modules.md" summary="模組允許您透過組合路由來建構應用程式。">模組</Links>中的 <code>install</code> 函式。
-    以下範例展示如何安裝 <code>%plugin_name%</code>：
+    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至應用程式，
+    請將其傳遞給指定<Links href="server-modules.md" summary="模組允許您透過分組路由來組織應用程式結構。">模組</Links>中的 <code>install</code> 函式。
+    以下範例示範如何安裝 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -80,7 +85,7 @@ Ktor 允許您透過安裝 [Pebble](https://api.ktor.io/ktor-server-pebble/io.kt
 
 ## 設定 Pebble {id="configure"}
 ### 設定範本載入 {id="template_loading"}
-若要載入範本，您需要使用 [PebbleEngine.Builder][pebble_engine_builder] 設定載入範本的方式。例如，以下程式碼片段讓 Ktor 能夠相對於目前的類別路徑 (classpath)，在 `templates` 套件中查詢範本：
+若要載入範本，您需要使用 [PebbleEngine.Builder][pebble_engine_builder] 設定載入範本的方式。例如，以下程式碼片段讓 Ktor 能夠在相對於目前 classpath 的 `templates` 套件中查詢範本：
 
 ```kotlin
 import io.ktor.server.application.*
@@ -97,7 +102,7 @@ fun Application.module() {
 ```
 
 ### 在回應中傳送範本 {id="use_template"}
-假設您在 `resources/templates` 中有名為 `index.html` 的範本：
+假設您在 `resources/templates` 中有一個 `index.html` 範本：
 
 ```html
 <html>
@@ -113,7 +118,7 @@ fun Application.module() {
 data class User(val id: Int, val name: String)
 ```
 
-若要將範本用於指定的[路由](server-routing.md)，請依照以下方式將 `PebbleContent` 傳遞給 `call.respond` 方法：
+若要對指定的[路由](server-routing.md)使用該範本，請依以下方式將 `PebbleContent` 傳遞給 `call.respond` 方法：
 
 ```kotlin
 get("/index") {

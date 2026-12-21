@@ -4,7 +4,7 @@
   "kotlin/coroutine-context-and-dispatchers.md": "2026-11-17",
   "kotlin/coroutines-and-flows-tutorial.md": "2026-12-01",
   "kotlin/coroutines-basics.md": "2026-09-07",
-  "kotlin/coroutines-cancellation.md": "2026-07-27",
+  "kotlin/coroutines-cancellation.md": "2026-10-26",
   "kotlin/coroutines-debugging.md": "2026-09-07",
   "kotlin/coroutines-flow-operators.md": "2026-07-28",
   "kotlin/coroutines-flow.md": "2026-07-13",
@@ -17,7 +17,7 @@
   "kotlin/coroutines-tutorial-loading-progress-with-flow.md": "2026-12-01",
   "kotlin/debug-coroutines-with-idea.md": "2025-03-10",
   "kotlin/debug-flow-with-idea.md": "2026-06-16",
-  "kotlin/exception-handling.md": "2026-07-20",
+  "kotlin/exception-handling.md": "2026-12-18",
   "kotlin/select-expression.md": "2024-09-27",
   "kotlin/shared-mutable-state-and-concurrency.md": "2024-09-27"
 }

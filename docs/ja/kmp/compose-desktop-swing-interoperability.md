@@ -1,50 +1,61 @@
 [//]: # (title: Swingとの相互運用性)
 
-ここでは、Compose Multiplatform アプリケーションでの Swing コンポーネントの使用方法、およびその逆（Swing での Compose コンポーネントの使用）について学びます。また、この相互運用性の制限と利点、そしてこのアプローチを採用すべき場合と避けるべき場合についても説明します。
+ここでは、Compose Multiplatformアプリケーション内でのSwingコンポーネントの使用およびその逆、この相互運用性の制限と利点、そしてこのアプローチを使用すべきケースと避けるべきケースについて学びます。
 
-Compose Multiplatform と Swing の相互運用性は、以下の目的を支援するために提供されています。
+Compose MultiplatformとSwingの相互運用性は、以下を目的としています：
+* SwingアプリケーションからCompose Multiplatformへの移行プロセスをシンプルかつスムーズにする。
+* Composeの同等機能が利用できない場合に、Swingコンポーネントを使用してCompose Multiplatformアプリケーションを強化する。
 
-* Swing アプリケーションから Compose Multiplatform への移行プロセスを簡素化し、スムーズにする。
-* Compose に同等のコンポーネントが存在しない場合に、Swing コンポーネントを使用して Compose Multiplatform アプリケーションを強化する。
+多くの場合、Compose Multiplatformアプリケーション内でSwingコンポーネントを使用するよりも、不足しているコンポーネントを直接Compose Multiplatformで実装（し、コミュニティに貢献）する方が効果的です。
 
-多くの場合、Compose Multiplatform アプリケーション内で Swing コンポーネントを使用するよりも、不足しているコンポーネントを Compose Multiplatform で直接実装（し、コミュニティに貢献）する方が効果的です。
+> このガイドの例は実行可能なデスクトップアプリです。試すには：
+> 1. [Kotlin Multiplatform IDEプラグイン](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)または[オンラインウィザード](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)を使用して、Compose Multiplatformプロジェクトを作成します。
+> 2. デスクトップのエントリポイントファイルを開きます。例：`desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`。
+> 3. その内容を提供されたサンプルで置き換えます。
+>
+{style="note" id="desktop-snippets-intro"}
 
-## Swing 相互運用のユースケースと制限事項 {id="swing-interop-use-cases-and-limitations"}
+## Swing相互運用のユースケースと制限事項 {id="swing-interop-use-cases-and-limitations"}
 
-### Swing アプリ内での Compose Multiplatform コンポーネント {id="compose-multiplatform-component-in-a-swing-app"}
+### Swingアプリ内のCompose Multiplatformコンポーネント {id="compose-multiplatform-component-in-a-swing-app"}
 
-最初のユースケースは、Swing アプリケーションに Compose Multiplatform コンポーネントを追加する場合です。これは、アプリケーションの Compose Multiplatform 部分をレンダリングするための Swing コンポーネントである `ComposePanel` を使用して実現できます。Swing の観点からは、`ComposePanel` は単なる一つの Swing コンポーネントとして扱われます。
+最初のユースケースは、SwingアプリケーションにCompose Multiplatformコンポーネントを追加することです。
+アプリケーションのCompose Multiplatform部分を描画するには、`ComposePanel` Swingコンポーネントを使用して実現できます。
+Swingの観点からは、`ComposePanel`は単にもう一つのSwingコンポーネントであり、それに応じて処理されます。
 
-ポップアップ、ツールチップ、コンテキストメニューを含むすべての Compose Multiplatform コンポーネントは、Swing の `ComposePanel` 内でレンダリングされ、その内部で配置とサイズ変更が行われることに注意してください。そのため、これらのコンポーネントを Swing ベースの実装に置き換えるか、以下の 2 つの新しい実験的な機能を試すことを検討してください。
+ポップアップ、ツールチップ、コンテキストメニューを含むすべてのCompose Multiplatformコンポーネントは、Swingの`ComposePanel`内に描画され、その内部で配置およびサイズ調整されることに注意してください。
+そのため、これらのコンポーネントをSwingベースの実装に置き換えるか、以下の2つの新しい実験的機能を試すことを検討してください：
 
-[オフスクリーンレンダリング](#experimental-off-screen-rendering)
-: Compose パネルを Swing コンポーネント上に直接レンダリングできるようにします。
+[オフスクリーンレンダリング](#experimental-off-screen-rendering) 
+: ComposeパネルをSwingコンポーネント上に直接描画できるようにします。
 
-[ポップアップ、ダイアログ、ドロップダウン用の個別のプラットフォームビュー](#experimental-separate-views-for-popups)
-: ポップアップが、最初のコンポーザブルキャンバスやアプリウィンドウによって制限されなくなります。
+[ポップアップ、ダイアログ、ドロップダウン用の個別プラットフォームビュー](#experimental-separate-views-for-popups)
+: ポップアップが、初期のcomposableキャンバスやアプリウィンドウによって制限されなくなります。
 
-`ComposePanel` を使用するいくつかのシナリオを以下に示します。
-* アニメーション化されたオブジェクトや、アニメーションオブジェクトのパネル全体をアプリケーションに埋め込む（例：絵文字の選択や、イベントに対するアニメーション反応を伴うツールバー）。
-* グラフィックスやインフォグラフィックスなど、Compose Multiplatform を使用する方が簡単で便利なインタラクティブなレンダリング領域をアプリケーションに実装する。
-* 複雑なレンダリング領域（アニメーションを含む可能性がある）をアプリケーションに統合する。これは Compose Multiplatform の方がシンプルです。
-* Swing ベースのアプリケーションの複雑な UI 部分を置き換える。Compose Multiplatform は便利なコンポーネントレイアウトシステムと、幅広い組み込みコンポーネント、カスタムコンポーネントを迅速に作成するためのオプションを提供します。
+以下は、`ComposePanel`を使用するいくつかのシナリオです：
+* アニメーションオブジェクトまたはアニメーションオブジェクトのパネル全体をアプリケーションに埋め込む（例：絵文字の選択画面や、イベントに対するアニメーションリアクション付きのツールバー）。
+* Compose Multiplatformを使用することで、より簡単かつ便利に実現できるグラフィックスやインフォグラフィックスなどのインタラクティブな描画領域をアプリケーションに実装する。
+* Compose Multiplatformを使用することで簡素化できる、複雑な描画領域（アニメーションを含む可能性のある領域）をアプリケーションに統合する。
+* Swingベースのアプリケーションでユーザーインターフェースの複雑な部分を置き換える。Compose Multiplatformは便利なコンポーネントレイアウトシステムと、豊富な組み込みコンポーネントおよびカスタムコンポーネントを素早く作成するためのオプションを提供します。
 
-### Compose Multiplatform アプリ内での Swing コンポーネント {id="swing-component-in-a-compose-multiplatform-app"}
+### Compose Multiplatformアプリ内のSwingコンポーネント {id="swing-component-in-a-compose-multiplatform-app"}
 
-もう一つのユースケースは、Swing には存在するが Compose Multiplatform には同等のものがないコンポーネントを使用する必要がある場合です。新しい実装をゼロから作成するのに時間がかかりすぎる場合は、`SwingPanel` を試してください。`SwingPanel` 関数は、Compose Multiplatform コンポーネントの上に配置された Swing コンポーネントのサイズ、位置、レンダリングを管理するラッパーとして機能します。
+もう一つのユースケースは、Swingには存在するもののCompose Multiplatformに対応するものがないコンポーネントを使用する必要がある場合です。
+ゼロから新しい実装を作成するのに時間がかかりすぎる場合は、`SwingPanel`を試してみてください。`SwingPanel`関数は、Compose Multiplatformコンポーネントの上に配置されたSwingコンポーネントのサイズ、位置、および描画を管理するラッパーとして機能します。
 
-`SwingPanel` 内の Swing コンポーネントは、常に Compose Multiplatform コンポーネントの上にレイヤー化されるため、`SwingPanel` の下に配置されたものは Swing コンポーネントによってクリップ（切り抜き）されることに注意してください。クリッピングやオーバーラップの問題を回避するには、[実験的なインターオペラビリティ・ブレンディング（interop blending）](#experimental-interop-blending)を試してください。それでも誤ったレンダリングのリスクがある場合は、UI を適宜再設計するか、`SwingPanel` の使用を避けて不足しているコンポーネントを実装し、技術開発に貢献することを検討してください。
+`SwingPanel`内のSwingコンポーネントは常にCompose Multiplatformコンポーネントの上に重ねて配置されるため、`SwingPanel`の下に配置されたものはすべてSwingコンポーネントによってクリップ（切り取り）されることに注意してください。クリッピングや重なりの問題を回避するには、[実験的な相互運用ブレンディング](#experimental-interop-blending)を試してください。それでも正常に描画されないリスクがある場合は、それに応じてUIを再設計するか、`SwingPanel`の使用を避けて不足しているコンポーネントの実装を試み、技術の発展に貢献することができます。
 
-`SwingPanel` を使用するシナリオを以下に示します。
-* アプリケーションがポップアップ、ツールチップ、コンテキストメニューを必要としないか、少なくともそれらが `SwingPanel` の内部にない場合。
-* `SwingPanel` が固定位置に留まる場合。この場合、Swing コンポーネントの位置が変更されたときに発生するグリッチやアーティファクトのリスクを軽減できます。ただし、この条件は必須ではなく、特定のケースごとにテストする必要があります。
+以下は、`SwingPanel`を使用するシナリオです：
+* アプリケーションがポップアップ、ツールチップ、またはコンテキストメニューを必要としない、あるいは少なくともそれらが`SwingPanel`の内部にない場合。
+* `SwingPanel`が固定位置に留まる場合。この場合、Swingコンポーネントの位置が変わったときのグリッチやアーティファクトのリスクを低減できます。ただし、この条件は必須ではなく、個々のケースごとにテストする必要があります。
   
-Compose Multiplatform と Swing は双方向に組み合わせることができ、柔軟な UI 設計が可能です。`ComposePanel` の中に `SwingPanel` を配置し、さらにそれを別の `SwingPanel` の中に配置することもできます。ただし、このようなネストされた組み合わせを使用する前に、潜在的なレンダリングの不具合を考慮してください。コードサンプルについては、[ネストされた `SwingPanel` と `ComposePanel` によるレイアウト](#layout-with-nested-swing-and-compose-multiplatform-components)を参照してください。
+Compose MultiplatformとSwingは双方向に組み合わせることができ、柔軟なUI設計が可能です。`ComposePanel`内に`SwingPanel`を配置し、それをさらに別の`SwingPanel`の内部に配置することもできます。
+ただし、このような入れ子の組み合わせを使用する前に、描画グリッチが発生する可能性を考慮してください。コードサンプルについては、[ネストされたSwingとCompose Multiplatformコンポーネントによるレイアウト](#layout-with-nested-swing-and-compose-multiplatform-components)を参照してください。
 
-## Swing アプリケーションで Compose Multiplatform を使用する {id="use-compose-multiplatform-in-a-swing-application"}
+## SwingアプリケーションでCompose Multiplatformを使用する {id="use-compose-multiplatform-in-a-swing-application"}
 
-`ComposePanel` を使用すると、Swing ベースのアプリケーション内で Compose Multiplatform を使用した UI を作成できます。
-Swing のレイアウトに `ComposePanel` のインスタンスを追加し、`setContent` 内で Composition を定義します。
+`ComposePanel`を使用すると、Swingベースのアプリケーション内でCompose Multiplatformを使用したUIを作成できます。
+Swingのレイアウトに`ComposePanel`のインスタンスを追加し、`setContent`内でコンポジションを定義します：
 
 ```kotlin
 import androidx.compose.foundation.layout.Box
@@ -82,7 +93,7 @@ val eastClicks = mutableStateOf(0)
 fun main() = SwingUtilities.invokeLater {
     val window = JFrame()
 
-    // ComposePanel を作成
+    // ComposePanelを作成
     val composePanel = ComposePanel()
     window.defaultCloseOperation = WindowConstants.EXIT_ON_CLOSE
     window.title = "SwingComposeWindow"
@@ -100,7 +111,7 @@ fun main() = SwingUtilities.invokeLater {
         BorderLayout.SOUTH
     )
 
-    // JFrame に ComposePanel を追加
+    // JFrameにComposePanelを追加
     window.contentPane.add(composePanel, BorderLayout.CENTER)
 
     // コンテンツを設定
@@ -114,7 +125,7 @@ fun main() = SwingUtilities.invokeLater {
 
 fun actionButton(text: String, action: () -> Unit): JButton {
     val button = JButton(text)
-    button.toolTipText = "$text ボタンのツールチップ"
+    button.toolTipText = "Tooltip for $text button."
     button.preferredSize = Dimension(100, 100)
     button.addActionListener { action() }
     return button
@@ -165,36 +176,36 @@ fun Counter(text: String, counter: MutableState<Int>) {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="composePanel.setContent { ComposeContent() }"}
 
-<img src="compose-desktop-swing-composepanel.animated.gif" alt="Swingとの統合" preview-src="compose-desktop-swing-composepanel.png" width="799"/>
+<img src="compose-desktop-swing-composepanel.animated.gif" alt="IntegrationWithSwing" preview-src="compose-desktop-swing-composepanel.png" width="799"/>
 
 ### 実験的なオフスクリーンレンダリング {id="experimental-off-screen-rendering"}
 
-実験的なモードでは、`ComposePanel` を Swing コンポーネント上に直接レンダリングできます。
-これにより、`ComposePanel` が表示、非表示、またはサイズ変更されたときの遷移レンダリングの問題が防止されます。
-また、Swing コンポーネントと Compose パネルを組み合わせる際に、適切なレイヤー化が可能になります。つまり、Swing コンポーネントを `ComposePanel` の上または下に表示できます。
-ただし、デフォルトの Skia レンダリングと比較すると、パネルのサイズに応じてパフォーマンスの低下が生じる可能性があります。
+実験的なモードにより、`ComposePanel`をSwingコンポーネント上に直接描画することが可能になります。
+これにより、`ComposePanel`が表示、非表示、またはサイズ変更される際の一時的な描画問題を防ぐことができます。
+また、SwingコンポーネントとComposeパネルを組み合わせる際に適切なレイヤリングが可能になり、Swingコンポーネントを`ComposePanel`の上または下に表示できるようになります。
+ただし、デフォルトのSkiaレンダリングと比較して、パネルのサイズが大きくなるにつれてパフォーマンスの低下が生じる可能性があります。
 
-このモードは `ComposePanel` コンポーネントにのみ影響します。
-現時点では、`ComposeWindow` や `ComposeDialog` に対応する設定はありません。
+このモードは`ComposePanel`コンポーネントにのみ影響します。
+現時点では、`ComposeWindow`や`ComposeDialog`に対応する設定はありません。
 
 > オフスクリーンレンダリングは[実験的](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)な機能であり、評価目的でのみ使用してください。
 >
 {style="warning"}
 
-特定の `ComposePanel` に対してオフスクリーンレンダリングを有効にするには、作成時に `RenderSettings.SwingGraphics` 値を渡します。
+特定の`ComposePanel`でオフスクリーンレンダリングを有効にするには、作成時に`RenderSettings.SwingGraphics`の値を渡します：
 
 ```kotlin
 val composePanel = ComposePanel(renderSettings = RenderSettings.SwingGraphics)
 ```
 
-プロジェクト内のすべての `ComposePanel` に対してデフォルトでオフスクリーンレンダリングを有効にするには、`compose.swing.render.on.graphics` 機能フラグを使用します。
+プロジェクト内のすべての`ComposePanel`でオフスクリーンレンダリングをデフォルトで有効にするには、`compose.swing.render.on.graphics`機能フラグを使用します：
 
-* 起動時にコマンドライン JVM 引数としてフラグを指定する：
+* 起動時にコマンドラインのJVM引数としてフラグを指定する：
 
     ```shell
     -Dcompose.swing.render.on.graphics=true
     ```
-* または、エントリポイントで `System.setProperty()` 関数に引数としてフラグを渡す：
+* または、エントリポイントで`System.setProperty()`関数の引数としてフラグを渡す：
 
     ```kotlin
     fun main() {
@@ -203,21 +214,21 @@ val composePanel = ComposePanel(renderSettings = RenderSettings.SwingGraphics)
     }
     ```
 
-### 実験的なポップアップ用の個別ビュー {id="experimental-separate-views-for-popups"}
+### ポップアップ用の実験的な個別ビュー {id="experimental-separate-views-for-popups"}
 
-ツールチップやドロップダウンメニューなどのポップアップ要素が、最初のコンポーザブルキャンバスやアプリウィンドウに制限されないことが重要な場合があります。例えば、コンポーザブルビューが全画面を占有していないが、アラートダイアログを表示する必要がある場合などです。
+ツールチップやドロップダウンメニューなどのポップアップ要素が、初期のcomposableキャンバスやアプリウィンドウによって制限されないことが重要になる場合があります。例えば、composableビューが画面全体を占有していないにもかかわらず、アラートダイアログを表示する必要がある場合などです。
 
-> ポップアップ用の個別のビューまたはウィンドウの作成は[実験的](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)な機能です。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。
+> ポップアップ用の個別ビューやウィンドウの作成は[実験的](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)な機能です。オプトインが必要です（詳細は以下を参照）。評価目的でのみ使用してください。
 >
 {style="warning"}
 
-デスクトップでポップアップ用の個別のビューまたはウィンドウを作成するには、`compose.layers.type` システムプロパティを設定します。サポートされている値は以下の通りです。
-* `WINDOW`: `Popup` および `Dialog` コンポーネントを個別の装飾なしウィンドウ（undecorated windows）として作成します。
-* `COMPONENT`: `Popup` または `Dialog` を同じウィンドウ内の個別の Swing コンポーネントとして作成します。この設定には、オフスクリーンレンダリングが有効である必要があります（[実験的なオフスクリーンレンダリング](#experimental-off-screen-rendering)セクションを参照）。オフスクリーンレンダリングは `ComposePanel` コンポーネントでのみ機能し、フルウィンドウアプリケーションでは機能しません。
+デスクトップでポップアップ用の個別ビューまたはウィンドウを作成するには、`compose.layers.type`システムプロパティを設定します。サポートされている値：
+* `WINDOW`：`Popup`および`Dialog`コンポーネントを個別の装飾なし（undecorated）ウィンドウとして作成します。
+* `COMPONENT`：同じウィンドウ内に`Popup`または`Dialog`を個別のSwingコンポーネントとして作成します。この設定にはオフスクリーンレンダリングが有効になっている必要があります（[実験的なオフスクリーンレンダリング](#experimental-off-screen-rendering)セクションを参照）。また、オフスクリーンレンダリングは`ComposePanel`コンポーネントでのみ機能し、フルウィンドウアプリケーションでは機能しないことに注意してください。
 
-ポップアップやダイアログは、自身の境界の外側（例えば、最上位コンテナの影など）には何も描画できないことに注意してください。
+ポップアップやダイアログは、自身の境界の外側には何も描画できない（例えば、最上位コンテナの影など）ことに注意してください。
 
-以下は、`COMPONENT` プロパティを使用したコードの例です。
+以下は、`COMPONENT`プロパティを使用するコードの例です：
 
 ```kotlin
 import androidx.compose.foundation.background
@@ -253,7 +264,7 @@ fun main() = SwingUtilities.invokeLater {
         ComposeContent()
     }
     
-    // ダイアログにウィンドウ全体を使用
+    // ダイアログ用にウィンドウ全体を使用
     composePanel.windowContainer = contentPane
     contentPane.add(composePanel)
 
@@ -273,10 +284,10 @@ fun ComposeContent() {
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="@OptIn(ExperimentalComposeUiApi::class) fun main()"}
 
-## Compose Multiplatform アプリケーションで Swing を使用する {id="use-swing-in-a-compose-multiplatform-application"}
+## Compose MultiplatformアプリケーションでSwingを使用する {id="use-swing-in-a-compose-multiplatform-application"}
 
-`SwingPanel` を使用すると、Compose Multiplatform アプリケーション内で Swing を使用した UI を作成できます。
-`SwingPanel` の `factory` パラメータを使用して、Swing の `JPanel` を作成します。
+`SwingPanel`を使用すると、Compose Multiplatformアプリケーション内でSwingを使用したUIを作成できます。
+Swingの`JPanel`を作成するには、`SwingPanel`の`factory`パラメータを使用します：
 
 ```kotlin
 import androidx.compose.foundation.layout.Box
@@ -370,10 +381,10 @@ fun actionButton(
 
 <img src="compose-desktop-swingpanel.animated.gif" alt="SwingPanel" preview-src="compose-desktop-swingpanel.png" width="600"/>
 
-### Compose の状態変化に合わせて Swing コンポーネントを更新する {id="update-swing-components-when-compose-state-changes"}
+### Composeの状態が変更されたときにSwingコンポーネントを更新する {id="update-swing-components-when-compose-state-changes"}
 
-Swing コンポーネントを最新の状態に保つには、`update: (T) -> Unit` コールバックを提供します。これは、コンポーザブルの状態が変化したり、レイアウトがインフレートされたりするたびに呼び出されます。
-次のコードサンプルは、コンポーザブルの状態が変化するたびに `SwingPanel` 内の Swing コンポーネントを更新する方法を示しています。
+Swingコンポーネントを最新の状態に保つには、composableの状態が変更されたとき、またはレイアウトがインフレートされたときに呼び出される`update: (T) -> Unit`コールバックを提供します。
+次のコードサンプルは、composableの状態が変化したときに`SwingPanel`内のSwingコンポーネントを更新する方法を示しています：
 
 ```kotlin
 import androidx.compose.foundation.layout.Column
@@ -444,16 +455,16 @@ fun main() = application {
 
 <img src="compose-desktop-swinglabel.animated.gif" alt="SwingLabel" preview-src="compose-desktop-swinglabel.png" width="600"/>
 
-### 実験的なインターオペラビリティ・ブレンディング {id="experimental-interop-blending"}
+### 実験的な相互運用ブレンディング {id="experimental-interop-blending"}
 
-デフォルトでは、`SwingPanel` ラッパーを使用して実装された相互運用ビューは矩形であり、常に最前面（Compose Multiplatform コンポーネントの上）に表示されます。ポップアップ要素を使いやすくするために、実験的なインターオペラビリティ・ブレンディング（interop blending）のサポートを導入しました。
+デフォルトでは、`SwingPanel`ラッパーを使用して実装された相互運用ビューは長方形であり、Compose Multiplatformコンポーネントの最前面に重なって表示されます。ポップアップ要素を使いやすくするために、実験的な相互運用ブレンディングのサポートを導入しました。
 
-> インターオペラビリティ・ブレンディングは[実験的](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)な機能であり、評価目的でのみ使用してください。
+> 相互運用ブレンディングは[実験的](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)な機能であり、評価目的でのみ使用してください。
 >
 {style="warning"}
 
-この実験的機能を有効にするには、システムプロパティ `compose.interop.blending` を `true` に設定します。
-このプロパティは、アプリケーションで Compose コードを実行する前に有効にする必要があるため、コマンドライン JVM 引数 `-Dcompose.interop.blending=true` を介して設定するか、エントリポイントで `System.setProperty()` を使用します。
+この実験的機能を有効にするには、`compose.interop.blending`システムプロパティを`true`に設定します。
+このプロパティは、アプリケーションでComposeコードが実行される前に有効にする必要があるため、`-Dcompose.interop.blending=true`コマンドラインJVM引数で設定するか、エントリポイントで`System.setProperty()`を使用してください：
 
 ```kotlin
 fun main() {
@@ -462,18 +473,18 @@ fun main() {
 }
 ```
 
-インターオペラビリティ・ブレンディングを有効にすると、次のユースケースで Swing を活用できます。
+相互運用ブレンディングを有効にすると、以下のユースケースでSwingを活用できます：
 
-* **クリッピング（Clipping）**: 矩形に制限されなくなります。`clip` や `shadow` モディファイアが `SwingPanel` と正しく連動します。
-* **オーバーラップ（Overlapping）**: `SwingPanel` の上に Compose Multiplatform のコンテンツを描画し、通常通りに操作することが可能になります。
+* **クリッピング（Clipping）**：長方形の形状に制限されなくなります。`clip`および`shadow`修飾子が`SwingPanel`で正常に機能します。
+* **オーバーラッピング（Overlapping）**：`SwingPanel`の上に任意のCompose Multiplatformコンテンツを描画し、通常どおり操作することが可能です。
 
-詳細および既知の制限事項については、[GitHub の説明](https://github.com/JetBrains/compose-multiplatform-core/pull/915)を参照してください。
+詳細と既知の制限事項については、[GitHub上の説明](https://github.com/JetBrains/compose-multiplatform-core/pull/915)を参照してください。
 
-## ネストされた Swing と Compose Multiplatform コンポーネントによるレイアウト {id="layout-with-nested-swing-and-compose-multiplatform-components"}
+## ネストされたSwingとCompose Multiplatformコンポーネントによるレイアウト {id="layout-with-nested-swing-and-compose-multiplatform-components"}
 
-相互運用性により、Swing コンポーネントを Compose Multiplatform アプリケーションに追加すること、および Compose Multiplatform コンポーネントを Swing アプリケーションに追加することの両方を組み合わせることができます。複数のコンポーネントをネストし、これらのアプローチを自由に組み合わせたい場合も、このシナリオはサポートされています。
+相互運用性により、SwingとCompose Multiplatformを双方向に組み合わせることができます（Compose MultiplatformアプリケーションへのSwingコンポーネントの追加、およびSwingアプリケーションへのCompose Multiplatformコンポーネントの追加）。複数のコンポーネントをネストしてアプローチを自由に組み合わせたい場合も、このシナリオはサポートされています。
 
-次のコードサンプルは、すでに別の `SwingPanel` の中にある `ComposePanel` に `SwingPanel` を追加し、Swing-Compose Multiplatform-Swing という構造を作成する方法を示しています。
+次のコードサンプルは、すでに別の`SwingPanel`の内部にある`ComposePanel`に`SwingPanel`を追加し、Swing - Compose Multiplatform - Swing という構造を作成する方法を示しています：
 
 ```kotlin
 import androidx.compose.foundation.*
@@ -647,7 +658,7 @@ fun SelectableItem(
 ```
 {initial-collapse-state="collapsed" collapsible="true" collapsed-title="fun SwingComponent() : JPanel { return JPanel().apply {"}
 
-<img src="compose-desktop-swing-layout.animated.gif" alt="Swing レイアウト" preview-src="compose-desktop-swing-layout.png" width="600"/>
+<img src="compose-desktop-swing-layout.animated.gif" alt="Swing layout" preview-src="compose-desktop-swing-layout.png" width="600"/>
 
 ## 次のステップ {id="what-s-next"}
 

@@ -13,37 +13,41 @@
 <b>必要的相依性</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="thymeleaf"/>
+
 <p>
     <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許你在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links> 支援</b>：✖️
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許您在無需額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>：✖️
 </p>
+
 </tldr>
 
-Ktor 允許你透過安裝 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf) 外掛程式，在應用程式中將 [Thymeleaf 範本](https://www.thymeleaf.org/) 作為檢視使用。
+Ktor 允許你透過安裝 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf) 外掛程式，在應用程式中使用 [Thymeleaf 範本](https://www.thymeleaf.org/) 作為檢視。
 
 ## 新增相依性 {id="add_dependencies"}
 
 <p>
-    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至你的建置指令碼中：
+    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 產物新增至您的建置指令碼中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a> 來指定 Ktor 相依性。
+            Ktor version catalog</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a> 來指定 Ktor 相依性。
+            Ktor version catalog</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -54,16 +58,14 @@ Ktor 允許你透過安裝 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf
 ## 安裝 Thymeleaf {id="install_plugin"}
 
 <p>
-    若要在應用程式中<a href="server-plugins.md#install">安裝</a> <code>%plugin_name%</code> 外掛程式，
-    請將其傳遞給指定<Links href="server-modules.md" summary="模組允許你透過分組路由來組織應用程式架構。">模組</Links>中的 <code>install</code> 函式。
-    以下範例示範如何安裝 <code>%plugin_name%</code>：
+    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至應用程式中，請將其傳遞給指定<Links href="server-modules.md" summary="模組允許您透過將路由分組來組織應用程式架構。">模組</Links>中的 <code>install</code> 函式。以下範例展示了如何安裝 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
         在 <code>embeddedServer()</code> 函式呼叫中。
     </li>
     <li>
-        在 <code>Application</code> 類別上明確定義的 <code>module()</code> 擴充方法中。
+        在 <code>Application</code> 類別上明確定義的 <code>module()</code> 擴充函式中。
     </li>
 </list>
 <Tabs>
@@ -77,7 +79,7 @@ Ktor 允許你透過安裝 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf
 
 ## 設定 Thymeleaf {id="configure"}
 ### 設定範本載入 {id="template_loading"}
-在 `install` 區塊內，你可以設定 `ClassLoaderTemplateResolver`。例如，以下程式碼片段讓 Ktor 能夠相對於目前的 classpath，在 `templates` 套件中查詢 `*.html` 範本：
+在 `install` 區塊內，您可以設定 `ClassLoaderTemplateResolver`。例如，下方的程式碼片段讓 Ktor 能夠相對於目前的 classpath，在 `templates` 套件中查詢 `*.html` 範本：
 ```kotlin
 import io.ktor.server.application.*
 import io.ktor.server.thymeleaf.*
@@ -95,7 +97,7 @@ fun Application.module() {
 ```
 
 ### 在回應中傳送範本 {id="use_template"}
-假設你在 `resources/templates` 中有一個 `index.html` 範本：
+假設在 `resources/templates` 中有一個 `index.html` 範本：
 ```html
 <html xmlns:th="http://www.thymeleaf.org">
     <body>
@@ -109,7 +111,7 @@ fun Application.module() {
 data class User(val id: Int, val name: String)
 ```
 
-若要將範本用於指定的[路由](server-routing.md)，請透過以下方式將 [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html) 傳遞給 `call.respond` 方法：
+若要在指定的[路由](server-routing.md)中使用此範本，請依照以下方式將 [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html) 傳遞給 `call.respond` 方法：
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")
@@ -119,7 +121,7 @@ get("/index") {
 
 ## 範例：自動重新載入 Thymeleaf 範本 {id="auto-reload"}
 
-以下範例示範在使用[開發模式](server-development-mode.topic)時如何自動重新載入 Thymeleaf 範本。
+下方範例展示了在使用[開發模式](server-development-mode.topic)時，如何自動重新載入 Thymeleaf 範本。
 
 ```kotlin
 package com.example
@@ -160,4 +162,4 @@ data class User(val id: Int, val name: String)
 
 ```
 
-你可以在此處找到完整的範例：[thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload)。
+您可以在此處找到完整的範例：[thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload)。

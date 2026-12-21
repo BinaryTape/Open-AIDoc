@@ -1,4 +1,4 @@
-[//]: # (title: XHttpMethodOverride)
+[//]: # (title: HTTPメソッドのオーバーライド)
 
 <primary-label ref="server-plugin"/>
 
@@ -12,15 +12,18 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="json-kotlinx-method-override"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">ネイティブサーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
 <link-summary>
@@ -28,27 +31,28 @@
 </link-summary>
 
 [%plugin_name%](https://api.ktor.io/ktor-server-method-override/io.ktor.server.plugins.methodoverride/-x-http-method-override.html) プラグインは、`X-HTTP-Method-Override` ヘッダー内で HTTP 動詞をトンネリングする機能を有効にします。
-これは、サーバー API が複数の HTTP 動詞（`GET`、`PUT`、`POST`、`DELETE` など）を処理するものの、クライアント側の特定の制限により使用できる動詞が限られている場合（たとえば `GET` と `POST` のみ）に役立ちます。
-たとえば、クライアントが `X-Http-Method-Override` ヘッダーを `DELETE` に設定してリクエストを送信した場合、Ktor は `delete` [ルートハンドラー](server-routing.md#define_route)を使用してこのリクエストを処理します。
+これは、サーバー API が複数の HTTP 動詞（`GET`、`PUT`、`POST`、`DELETE` など）を処理するものの、特定の制限によりクライアントが限られた動詞のセット（例えば `GET` と `POST`）しか使用できない場合に役立ちます。
+例えば、クライアントが `X-Http-Method-Override` ヘッダーを `DELETE` に設定してリクエストを送信した場合、Ktor はこのリクエストを `delete` [ルートハンドラー](server-routing.md#define_route) を使用して処理します。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
-            Ktor バージョンカタログ</a>を使用しています。
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -59,16 +63,16 @@
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、
     指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
-    次の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
         <code>embeddedServer()</code> 関数呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
+        <code>Application</code> クラス上で明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -87,7 +91,7 @@
 
 ## 例 {id="example"}
 
-以下の HTTP リクエストは、`X-Http-Method-Override` ヘッダーを `DELETE` に設定した `POST` 動詞を使用しています。
+以下の HTTP リクエストは、`X-Http-Method-Override` ヘッダーを `DELETE` に設定して `POST` 動詞を使用しています:
 
 ```http request
 POST http://0.0.0.0:8080/customer/3
@@ -95,7 +99,7 @@ X-Http-Method-Override: DELETE
 
 ```
 
-このようなリクエストを `delete` [ルートハンドラー](server-routing.md#define_route)を使用して処理するには、`%plugin_name%` をインストールする必要があります。
+このようなリクエストを `delete` [ルートハンドラー](server-routing.md#define_route) を使用して処理するには、`%plugin_name%` をインストールする必要があります:
 
 ```kotlin
 package com.example
@@ -145,4 +149,4 @@ fun Application.main() {
 
 ```
 
-完全なサンプルは、こちらにあります: [json-kotlinx-method-override](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx-method-override)。
+完全な例はここから確認できます: [json-kotlinx-method-override](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx-method-override)。

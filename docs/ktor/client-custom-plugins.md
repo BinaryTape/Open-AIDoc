@@ -4,39 +4,41 @@
 
 <tldr>
 <var name="example_name" value="client-custom-plugin"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-了解如何创建自定义客户端插件。
+了解如何创建自己的自定义客户端插件。
 </link-summary>
 
-从 v2.2.0 开始，Ktor 提供了一套用于创建自定义客户端[插件](client-plugins.md)的新 API。通常，该 API 不需要了解流水线（pipeline）、阶段（phase）等 Ktor 内部概念。
-相反，你可以使用一组处理程序（例如 `onRequest`、`onResponse` 等）来访问[处理请求和响应](#call-handling)的不同阶段。
+从 v2.2.0 开始，Ktor 提供了一个用于创建自定义客户端[插件](client-plugins.md)的新 API。通常，该 API 不需要理解 Ktor 内部概念（例如流水线、阶段等）。
+相反，你可以通过一组处理程序（例如 `onRequest`、`onResponse` 等）访问[处理请求和响应](#call-handling)的不同阶段。
 
-## 创建并安装你的第一个插件 {id="first-plugin"}
+## 创建并安装你的首个插件 {id="first-plugin"}
 
-在本节中，我们将演示如何创建并安装你的第一个插件，该插件会向每个[请求](client-requests.md)添加自定义标头：
+在本节中，我们将演示如何创建并安装首个为每个[请求](client-requests.md)添加自定义标头的插件：
 
-1. 要创建插件，请调用 [createClientPlugin](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.api/create-client-plugin.html) 函数并将插件名称作为实参传递：
+1. 要创建插件，请调用 [createClientPlugin](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.api/create-client-plugin.html) 函数并将插件名称作为实参传入：
    ```kotlin
    package com.example.plugins
    
    import io.ktor.client.plugins.api.*
    
    val CustomHeaderPlugin = createClientPlugin("CustomHeaderPlugin") {
-       // 配置插件...
+       // 配置插件 ...
    }
    ```
    
    该函数返回将用于安装插件的 `ClientPlugin` 实例。
 
-2. 要向每个请求追加自定义标头，可以使用 `onRequest` 处理程序，它提供了对请求参数的访问：
+2. 要向每个请求追加自定义标头，可以使用 `onRequest` 处理程序，它提供了对请求形参的访问：
    ```kotlin
    package com.example.plugins
    
@@ -60,12 +62,12 @@
    ```
    
    
-你可以在此处找到完整示例：[CustomHeader.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/CustomHeader.kt)。
-在接下来的几节中，我们将介绍如何提供插件配置以及处理请求和响应。
+可以在此处找到完整示例：[CustomHeader.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/CustomHeader.kt)。
+在接下来的部分中，我们将了解如何提供插件配置以及处理请求和响应。
 
 ## 提供插件配置 {id="plugin-configuration"}
 
-[上一节](#first-plugin)演示了如何创建一个向每个响应追加预定义自定义标头的插件。让我们让这个插件更加实用，并提供用于传递任意自定义标头名称和值的配置：
+[上一节](#first-plugin)演示了如何创建一个将预定义的自定义标头追加到每个响应的插件。让我们让这个插件更实用，提供一个配置来传递任意自定义标头名称和值：
 
 1. 首先，你需要定义一个配置类：
 
@@ -91,7 +93,7 @@
    }
    ```
 
-   鉴于插件配置字段是可变的，建议将其保存在局部变量中。
+   鉴于插件配置字段是可变的，建议将它们保存在局部变量中。
 
 3. 最后，你可以按如下方式安装并配置插件：
 
@@ -104,19 +106,19 @@
    }
    ```
 
-> 你可以在此处找到完整示例：[CustomHeaderConfigurable.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/CustomHeaderConfigurable.kt)。
+> 可以在此处找到完整示例：[CustomHeaderConfigurable.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/CustomHeaderConfigurable.kt)。
 
 ## 处理请求和响应 {id="call-handling"}
 
-自定义插件通过一组专用处理程序提供对处理请求和响应的不同阶段的访问，例如：
+自定义插件通过一组专用处理程序提供对处理请求和响应不同阶段的访问，例如：
 - `onRequest` 和 `onResponse` 分别允许你处理请求和响应。
 - `transformRequestBody` 和 `transformResponseBody` 可用于对请求体和响应体应用必要的转换。
 
-还有一个 `on(...)` 处理程序，允许你调用可能对处理调用的其他阶段有用的特定钩子。
+还有一个 `on(...)` 处理程序，允许你调用特定钩子，这对于处理调用的其他阶段非常有用。
 下表按执行顺序列出了所有处理程序：
 
 <Tabs>
-<TabItem title="基本钩子">
+<TabItem title="Basic hooks">
 
 <table>
 
@@ -125,7 +127,7 @@
 处理程序
 </td>
 <td>
-说明
+描述
 </td>
 </tr>
 
@@ -135,7 +137,7 @@
 </td>
 <td>
 <p>
-针对每个 HTTP <Links href="client-requests.md" summary="了解如何发起请求并指定各种请求参数：请求 URL、HTTP 方法、标头和请求体。">请求</Links>执行此处理程序，并允许对其进行修改。
+此处理程序针对每个 HTTP <Links href="client-requests.md" summary="了解如何发出请求并指定各种请求参数：请求 URL、HTTP 方法、标头以及请求体。">请求</Links>执行，并允许你对其进行修改。
 </p>
 <p>
 <emphasis>
@@ -152,10 +154,9 @@
 <td>
 <p>
 允许你转换<a href="client-requests.md#body">请求体</a>。
-在此处理程序中，你需要将请求体序列化为 
+在此处理程序中，你需要将正文序列化为 
 <a href="https://api.ktor.io/ktor-http/io.ktor.http.content/-outgoing-content/index.html">OutgoingContent</a> 
-（例如 <code>TextContent</code>、<code>ByteArrayContent</code> 或 <code>FormDataContent</code>），
-如果不适用你的转换则返回 <code>null</code>。
+（例如 <code>TextContent</code>、<code>ByteArrayContent</code> 或 <code>FormDataContent</code>），如果不适用转换则返回 <code>null</code>。
 </p>
 <p>
 <emphasis>
@@ -171,7 +172,7 @@
 </td>
 <td>
 <p>
-针对每个传入的 HTTP <Links href="client-requests.md" summary="了解如何发起请求并指定各种请求参数：请求 URL、HTTP 方法、标头和请求体。">响应</Links>执行此处理程序，并允许你以各种方式对其进行检查：记录响应日志、保存 Cookie 等。
+此处理程序针对每个传入的 HTTP <Links href="client-requests.md" summary="了解如何发出请求并指定各种请求参数：请求 URL、HTTP 方法、标头以及请求体。">响应</Links>执行，并允许你以各种方式对其进行检查：记录响应日志、保存 Cookie 等。
 </p>
 <p>
 <emphasis>
@@ -188,8 +189,8 @@
 <td>
 <p>
 允许你转换<a href="client-responses.md#body">响应体</a>。
-每次调用 <code>HttpResponse.body</code> 时都会调用此处理程序。
-你需要将响应体反序列化为 <code>requestedType</code> 的实例，如果不适用你的转换则返回 <code>null</code>。
+每次调用 <code>HttpResponse.body</code> 时都会调用该处理程序。
+你需要将正文反序列化为 <code>requestedType</code> 的实例，如果不适用转换则返回 <code>null</code>。
 </p>
 <p>
 <emphasis>
@@ -205,14 +206,14 @@
 </td>
 <td>
 允许你清理此插件分配的资源。
-当客户端被<a href="client-create-and-configure.md#close-client">关闭</a>时调用此处理程序。
+当客户端被<a href="client-create-and-configure.md#close-client">关闭</a>时，将调用此处理程序。
 </td>
 </tr>
 
 </table>
 
 </TabItem>
-<TabItem title="所有钩子">
+<TabItem title="All hooks">
 
 <table>
 
@@ -221,7 +222,7 @@
 处理程序
 </td>
 <td>
-说明
+描述
 </td>
 </tr>
 
@@ -230,7 +231,7 @@
 <code>on(SetupRequest)</code>
 </td>
 <td>
-<code>SetupRequest</code> 钩子在请求处理中最先执行。
+<code>SetupRequest</code> 钩子在请求处理中首先执行。
 </td>
 </tr>
 
@@ -242,7 +243,7 @@
 </td>
 <td>
 <p>
-针对每个 HTTP <Links href="client-requests.md" summary="了解如何发起请求并指定各种请求参数：请求 URL、HTTP 方法、标头和请求体。">请求</Links>执行此处理程序，并允许对其进行修改。
+此处理程序针对每个 HTTP <Links href="client-requests.md" summary="了解如何发出请求并指定各种请求参数：请求 URL、HTTP 方法、标头以及请求体。">请求</Links>执行，并允许你对其进行修改。
 </p>
 <p>
 <emphasis>
@@ -263,10 +264,9 @@
 <td>
 <p>
 允许你转换<a href="client-requests.md#body">请求体</a>。
-在此处理程序中，你需要将请求体序列化为 
+在此处理程序中，你需要将正文序列化为 
 <a href="https://api.ktor.io/ktor-http/io.ktor.http.content/-outgoing-content/index.html">OutgoingContent</a> 
-（例如 <code>TextContent</code>、<code>ByteArrayContent</code> 或 <code>FormDataContent</code>），
-如果不适用你的转换则返回 <code>null</code>。
+（例如 <code>TextContent</code>、<code>ByteArrayContent</code> 或 <code>FormDataContent</code>），如果不适用转换则返回 <code>null</code>。
 </p>
 <p>
 <emphasis>
@@ -284,7 +284,7 @@
 </td>
 <td>
 <p>
-<code>Send</code> 钩子提供了检查响应并在需要时发起额外请求的能力。
+<code>Send</code> 钩子提供了检查响应并在需要时发起附加请求的能力。
 这对于处理重定向、重试请求、身份验证等非常有用。
 </p>
 <p>
@@ -301,9 +301,12 @@
 </td>
 <td>
 <p>
-<code>SendingRequest</code> 钩子针对每个请求都会执行，即使该请求不是由用户发起的。
-例如，如果一个请求导致重定向，则仅针对原始请求执行 <code>onRequest</code> 处理程序，而 <code>on(SendingRequest)</code> 将针对原始请求和重定向请求均执行。
-类似地，如果你使用 <code>on(Send)</code> 发起额外的请求，处理程序将按如下顺序执行：
+<code>SendingRequest</code> 钩子会对每个请求执行，
+即使该请求不是由用户发起的。
+例如，如果请求导致重定向，则 <code>onRequest</code> 处理程序仅针对原始请求执行，
+而 <code>on(SendingRequest)</code> 将针对原始请求和重定向请求均执行。
+同样，如果你使用 <code>on(Send)</code> 发起附加请求，
+处理程序的顺序将如下所示：
 </p>
 <code-block lang="Console" code="--&gt; onRequest&#10;--&gt; on(Send)&#10;--&gt; on(SendingRequest)&#10;&lt;-- onResponse&#10;--&gt; on(SendingRequest)&#10;&lt;-- onResponse"/>
 <p>
@@ -322,7 +325,7 @@
 </td>
 <td>
 <p>
-针对每个传入的 HTTP <Links href="client-requests.md" summary="了解如何发起请求并指定各种请求参数：请求 URL、HTTP 方法、标头和请求体。">响应</Links>执行此处理程序，并允许你以各种方式对其进行检查：记录响应日志、保存 Cookie 等。
+此处理程序针对每个传入的 HTTP <Links href="client-requests.md" summary="了解如何发出请求并指定各种请求参数：请求 URL、HTTP 方法、标头以及请求体。">响应</Links>执行，并允许你以各种方式对其进行检查：记录响应日志、保存 Cookie 等。
 </p>
 <p>
 <emphasis>
@@ -343,8 +346,8 @@
 <td>
 <p>
 允许你转换<a href="client-responses.md#body">响应体</a>。
-每次调用 <code>HttpResponse.body</code> 时都会调用此处理程序。
-你需要将响应体反序列化为 <code>requestedType</code> 的实例，如果不适用你的转换则返回 <code>null</code>。
+每次调用 <code>HttpResponse.body</code> 时都会调用该处理程序。
+你需要将正文反序列化为 <code>requestedType</code> 的实例，如果不适用转换则返回 <code>null</code>。
 </p>
 <p>
 <emphasis>
@@ -364,7 +367,7 @@
 </td>
 <td>
 允许你清理此插件分配的资源。
-当客户端被<a href="client-create-and-configure.md#close-client">关闭</a>时调用此处理程序。
+当客户端被<a href="client-create-and-configure.md#close-client">关闭</a>时，将调用此处理程序。
 </td>
 </tr>
 
@@ -377,9 +380,10 @@
 
 ### 共享调用状态 {id="call-state"}
 
-自定义插件允许你共享与调用相关的任何值，以便你可以在处理该调用的任何处理程序内部访问此值。
+自定义插件允许你共享与调用相关的任何值，
+以便你可以在处理此调用的任何处理程序内访问该值。
 该值作为具有唯一键的特性存储在 `call.attributes` 集合中。
-以下示例演示了如何使用特性来计算发送请求与接收响应之间的时间：
+下面的示例演示了如何使用特性来计算发送请求与接收响应之间的时间：
 
 ```kotlin
 import io.ktor.client.plugins.api.*
@@ -400,12 +404,12 @@ val ResponseTimePlugin = createClientPlugin("ResponseTimePlugin") {
 }
 ```
 
-你可以在此处找到完整示例：[ResponseTime.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/ResponseTime.kt)。
+可以在此处找到完整示例：[ResponseTime.kt](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/src/main/kotlin/com/example/plugins/ResponseTime.kt)。
 
 ## 访问客户端配置 {id="client-config"}
 
 你可以使用 `client` 属性访问客户端配置，该属性返回 [HttpClient](https://api.ktor.io/ktor-client-core/io.ktor.client/-http-client/index.html) 实例。
-以下示例演示了如何获取客户端使用的[代理地址](client-proxy.md)：
+下面的示例展示了如何获取客户端使用的[代理地址](client-proxy.md)：
 
 ```kotlin
 import io.ktor.client.plugins.api.*
@@ -418,12 +422,12 @@ val SimplePlugin = createClientPlugin("SimplePlugin") {
 
 ## 示例 {id="examples"}
 
-以下代码示例演示了自定义插件的几个范例。
-你可以在此处找到生成的完整项目：[client-custom-plugin](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/)。
+下面的代码示例演示了自定义插件的若干示例。
+你可以在此处找到最终项目：[client-custom-plugin](https://github.com/ktorio/ktor-documentation/blob/%ktor_version%/codeSnippets/snippets/client-custom-plugin/)。
 
 ### 自定义标头 {id="example-custom-header"}
 
-演示如何创建一个向每个请求添加自定义标头的插件：
+展示如何创建一个为每个请求添加自定义标头的插件：
 
 ```kotlin
 package com.example.plugins
@@ -447,7 +451,7 @@ class CustomHeaderPluginConfig {
 
 ### 记录标头 {id="example-log-headers"}
 
-演示如何创建一个记录请求和响应标头的插件：
+演示如何创建一个记录请求标头和响应标头的插件：
 
 ```kotlin
 package com.example.plugins
@@ -482,7 +486,7 @@ private fun printHeader(entry: Map.Entry<String, List<String>>) {
 
 ### 响应时间 {id="example-response-time"}
 
-演示如何创建一个测量发送请求与接收响应之间时间的插件：
+展示如何创建一个测量发送请求与接收响应之间时间的插件：
 
 ```kotlin
 package com.example.plugins
@@ -508,7 +512,7 @@ val ResponseTimePlugin = createClientPlugin("ResponseTimePlugin") {
 
 ### 数据转换 {id="data-transformation"}
 
-演示如何使用 `transformRequestBody` 和 `transformResponseBody` 钩子转换请求体和响应体：
+展示如何使用 `transformRequestBody` 和 `transformResponseBody` 钩子转换请求体和响应体：
 
 <Tabs>
 <TabItem title="DataTransformation.kt">
@@ -589,11 +593,11 @@ data class User(val name: String, val age: Int)
 </TabItem>
 </Tabs>
 
-你可以在此处找到完整示例：[client-custom-plugin-data-transformation](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-custom-plugin-data-transformation)。
+可以在此处找到完整示例：[client-custom-plugin-data-transformation](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-custom-plugin-data-transformation)。
 
 ### 身份验证 {id="authentication"}
 
-一个 Ktor 示例项目，演示了如果从服务器收到未授权响应，如何使用 `on(Send)` 钩子向 `Authorization` 标头添加 Bearer 令牌：
+一个 Ktor 示例项目，展示如何使用 `on(Send)` 钩子在收到来自服务器的未授权响应时向 `Authorization` 标头添加 Bearer 令牌：
 
 <Tabs>
 <TabItem title="Auth.kt">
@@ -658,4 +662,4 @@ fun main() {
 </TabItem>
 </Tabs>
 
-你可以在此处找到完整示例：[client-custom-plugin-auth](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-custom-plugin-auth)。
+可以在此处找到完整示例：[client-custom-plugin-auth](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-custom-plugin-auth)。

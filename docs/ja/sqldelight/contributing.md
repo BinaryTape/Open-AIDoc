@@ -1,46 +1,46 @@
-# コントリビュート
+# コントリビューション
 
-このプロジェクトにおける私たちの目標は、信頼に足る、シンプルで高速、かつ安全なコンポーネントを構築することです。一般的なユースケースに簡単に対応できるよう、意図的にプロジェクトの範囲（スコープ）を限定していますが、特殊なユースケースにも対応できるよう拡張性も持たせています。
+このプロジェクトにおける私たちの目標は、信頼できる、シンプルで高速、かつ安全なコンポーネントを構築することです。一般的なユースケースに容易に対応できるよう意図的にプロジェクトのスコープを定め、さらに特殊なユースケースにも対応できるよう拡張性を持たせています。
 
-## 生成ツールの禁止 {id="no-generative-tools"}
+## 生成ツールの不使用 {id="no-generative-tools"}
 
-当プロジェクトでは、ソースコードやドキュメントにおいてLLM（大規模言語モデル）や生成ツールを使用しません。コミット、Issue、プルリクエストにおける人間同士のコミュニケーションにおいても同様です。私たちは「書くことは考えること」であると信じており、自分たちの仕事が思慮深いものであることを望んでいます。
+私たちはソースコードやドキュメントにおいてLLMや生成ツールを使用しません。コミット、Issue、プルリクエストにおける人間同士のコミュニケーションでもそれらを使用しません。私たちは「書くことは考えること（writing is thinking）」であると信じており、自分たちの成果物が思慮深いものであってほしいと願っています。
 
-すべてのコントリビューターにも同様の対応を求めます。全員が努力を払っているとき、ものづくりはより楽しくなるものです。
+すべてのコントリビューターにも同様にすることを求めます。全員が努力しているときのほうが、ものづくりはずっと楽しいものです。
 
-プロジェクトの文化を守るため、LLMによって生成された貢献（コントリビューション）は直ちに却下します。繰り返しの違反者は出入りを禁止します。
+プロジェクトの文化を守るため、LLMによって生成されたコントリビューションは直ちにリジェクトします。違反を繰り返すユーザーはアクセス禁止（BAN）とします。
 
-このポリシーに関するいくつかの限定的な例外：
+このポリシーに対するわずかな例外：
 
-* 非英語話者が、その旨を明示した上で機械翻訳ツールを使用すること。
-* ローカルのオートコンプリート。（トークン単位で課金されるツールの使用は避けてください。）
+* 英語を母国語としない方は、その旨を開示する場合に限り機械翻訳ツールを使用できます。
+* ローカルのオートコンプリート。（トークン単位で課金・測定されるツールは避けてください。）
 
 コーディングは楽しいものです。
 
-## コードの貢献 {id="code-contributions"}
+## コードのコントリビューション {id="code-contributions"}
 
-このプロジェクトにコードを貢献したい場合は、GitHubを通じてリポジトリをフォークし、プルリクエストを送信することで行うことができます。
+本プロジェクトにコードで貢献したい場合は、GitHub上でリポジトリをフォークし、プルリクエストを送信することで行うことができます。
 
-コードを提出する際は、コードの可読性をできる限り維持するため、既存の規約やスタイルに従うよう最善を尽くしてください。
+コードを提出する際は、可能な限りコードの可読性を維持するため、既存の規約やスタイルに従うよう最大限努めてください。
 
 ## SQLDelight {id="sqldelight"}
 
-コントリビュートを始めたい場合は、SQLDelightのどの部分に貢献したいかに応じて、以下の特定のガイドを参照してください。もし不明な点があれば、取り組んでいるIssueにどこで詰まっているかをコメントしてください。私たちがそこで回答します。あるいは、やりたいことのためのIssueを作成して議論を始めてください。
+コントリビューションを始めたい場合は、SQLDelightのどの部分に貢献したいかに応じて以下のガイドを参照してください。まだよくわからない場合は、調査しているIssueに行き詰まっている点をコメントしていただければそこで回答します。あるいは、行いたいことについてのIssueを作成してディスカッションを開始してください。
 
 ### IDEプラグイン {id="ide-plugin"}
 
-バグを修正したりIDEを拡張したりしたい場合、コードの変更はおそらく `sqldelight-idea-plugin` モジュールで行うことになります。
-`./gradlew runIde` タスクを使用して変更をテストでき、`./gradlew runIde --debug-jvm` を使用してライブデバッグが可能です。
+バグを修正したりIDEを拡張したい場合、通常は `sqldelight-idea-plugin` モジュールでコードを変更します。
+変更内容は `./gradlew runIde` タスクを使用してテストでき、`./gradlew runIde --debug-jvm` を使用してライブデバッグを行うことができます。
 
-IDEでバグが発生しているが、サンプルプロジェクトで再現できない場合は、IDEをライブデバッグできます。これを行うには、IntelliJの2つ目のインストールが必要です。[Toolbox](https://www.jetbrains.com/toolbox-app/) を使用して、IDEリストの一番下までスクロールし、異なるバージョンのIntelliJを選択することでこれを行うことができます。
+IDEでバグが発生しているもののサンプルプロジェクトで再現できない場合は、IDE自体をライブデバッグできます。これを行うには、2つ目のIntelliJをインストールする必要があります。[Toolbox](https://www.jetbrains.com/toolbox-app/) を使用し、IDEリストの下部までスクロールして別のバージョンのIntelliJを選択することで準備できます。
 
-デバッガを使用したいIDEで、SQLDelightのリポジトリをチェックアウトし、新しい `Remote` 実行構成（Run Configuration）を作成します。すると、「Command line arguments for remote JVM」に `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005` のような値が自動的に入力されます。その値をコピーし、デバッグしたい方のIDEを開きます。`Help -> Edit Custom VM Options` を選択し、開いたファイルの末尾にコピーした行を貼り付けます。デバッグしたいIDEを再起動し、起動したら、構成を作成した方のIDEを開き、作成したリモート構成を使用してデバッガをアタッチします。
+デバッガを使用したい側のIDEでSQLDelightリポジトリをチェックアウトし、新しい `Remote` の実行構成（Run Configuration）を作成します。「Command line arguments for remote JVM」に、`-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005` のような値があらかじめ入力されます。その値をコピーし、デバッグ対象のIDEを開きます。`Help -> Edit Custom VM Options` を選択し、開いたファイルの末尾にコピーした行を貼り付けます。デバッグ対象のIDEを再起動し、起動したら実行構成を作成した側のIDEを開いて、作成したリモート構成を使用してデバッガをアタッチします。
 
-IDEプラグインの構築や機能の詳細については、[JetBrainsの公式ドキュメント](https://jetbrains.org/intellij/sdk/docs/reference_guide/custom_language_support.html) を参照するか、[Jetbrains Platform Slack](https://blog.jetbrains.com/platform/2019/10/introducing-jetbrains-platform-slack-for-plugin-developers/) に参加してください。
+IDEプラグインのビルドや機能開発に関する詳細は、[Official Jetbrains Documentation](https://jetbrains.org/intellij/sdk/docs/reference_guide/custom_language_support.html) を参照するか、[Jetbrains Platform Slack](https://blog.jetbrains.com/platform/2019/10/introducing-jetbrains-platform-slack-for-plugin-developers/) にご参加ください。
 
 ### ドライバー {id="drivers"}
 
-独自のドライバーを作成することに興味がある場合は、`runtime` アーティファクトを使用してSQLDelightのリポジトリ外で行うことができます。ドライバーをテストするには、`driver-test` に依存し、`DriverTest` と `TransactionTest` を拡張して、SQLDelightが期待する通りに動作することを確認できます。
+独自のドライバーを作成したい場合は、`runtime` アーティファクトを使用してSQLDelightリポジトリの外部で作成できます。ドライバーをテストするには、`driver-test` に依存関係を追加し、`DriverTest` と `TransactionTest` を継承してSQLDelightが期待するとおりに動作することを確認できます。
 
 #### 非同期ドライバー {id="asynchronous-drivers"}
 
@@ -48,25 +48,24 @@ IDEプラグインの構築や機能の詳細については、[JetBrainsの公�
 
 ### Gradle {id="gradle"}
 
-Gradleの問題に遭遇した場合は、まず `sqldelight-gradle-plugin/src/test` に、他のフォルダと同様の、問題を再現するテストフィクスチャ（test fixture）を作成することから始めてください。修正方法がわからない場合は、この失敗するテストを含めたPRを自由にオープンしてください！テストケースは非常に感謝されます。
-インテグレーションテストは、SQLite/MySQL/PostgreSQLなどを実行し、それぞれのランタイム環境とSQLDelightを使用してSQLクエリを実行するGradleプロジェクト全体のセットアップ方法を示しています。SQLDelightのランタイムの問題に遭遇した場合は、これらの既存のインテグレーションテストにテストを追加することを検討してください。
+Gradleに関する問題が発生した場合は、まず `sqldelight-gradle-plugin/src/test` 配下の他のフォルダと同様に、問題を再現するテストフィクスチャ（test fixture）を作成してください。修正方法がわからない場合は、この失敗するテストを含むPRを開くだけでも問題ありません！テストケースの提供には非常に感謝しています。
+統合テストでは、SQLite/MySQL/PostgreSQLなどを実行し、それぞれのランタイム環境とSQLDelightを使用してSQLクエリを実行するGradleプロジェクト全体をセットアップする方法が示されています。SQLDelightでランタイムの問題が発生している場合は、これらの既存の統合テストにテストを追加することを検討してください。
 
 ### コンパイラ {id="compiler"}
 
-SQLDelightのコンパイラには多くのレイヤーがあります。SQLのパースではなく、純粋にコード生成（codegen）に興味がある場合は、`sqldelight-compiler` モジュールで貢献を行うことになります。パーサーに興味がある場合は、[sql-psi](https://github.com/alecstrong/sql-psi) に貢献する必要があります。SQLDelightはKotlinコードの生成に [kotlinpoet](https://github.com/square/kotlinpoet) を使用しています。インポートが正しく機能するように、Kotlin型を参照する際はそのAPIを使用するようにしてください。コード生成を何らかの形で変更した場合は、プルリクエストを送信する前に `./gradlew build` を実行してください。これにより `sqldelight-compiler:integration-tests` のインテグレーションテストが更新されます。インテグレーションテスト（ランタイム環境でSQLクエリを実行することを意味します）を書きたい場合は、`sqldelight-compiler:integration-tests` にテストを追加してください。
+SQLDelightのコンパイラには多くのレイヤーがあります。（SQLの構文解析ではなく）コード生成（codegen）のみに関心がある場合は、`sqldelight-compiler` モジュールにコントリビューションを行うことになります。パーサーに関心がある場合は、[sql-psi](https://github.com/alecstrong/sql-psi) に貢献する必要があります。SQLDelightはKotlinコードの生成に [kotlinpoet](https://github.com/square/kotlinpoet) を使用しています。インポートが正しく機能するように、Kotlinの型を参照する際は必ずそのAPIを使用してください。コード生成を何らかの形で変更した場合は、プルリクエストを開く前に `./gradlew build` を実行してください。これにより `sqldelight-compiler:integration-tests` の統合テストが更新されます。統合テスト（ランタイム環境でSQLクエリを実行すること）を作成したい場合は、`sqldelight-compiler:integration-tests` にテストを追加してください。
 
 ---
 
 ## SQL PSI {id="sql-psi"}
 
-次のセクションでは、パーサーおよびPSIレイヤーへの貢献方法について説明しますが、その前に、[sql-psi](https://github.com/AlecStrong/sql-psi) における様々な可動パーツを理解するために、[複数のダイアレクト（multiple dialects）](https://www.alecstrong.com/posts/multiple-dialects/) に関するブログ記事を読んでおく必要があります。SQLDelightと同様に、問題に遭遇したが修正方法がわからない場合や支援が必要な場合は、GitHubのIssueにコメントするか、新しいIssueを作成して議論を始めてください。
+次のセクションでは、パーサーおよびPSIレイヤーへのコントリビューション方法について説明しますが、その前に [multiple dialects](https://www.alecstrong.com/posts/multiple-dialects/) のブログ記事を読んで、[sql-psi](https://github.com/AlecStrong/sql-psi) のさまざまな構成要素を理解しておく必要があります。SQLDelightと同様に、問題に直面しているものの修正方法がわからない場合やサポートが必要な場合は、GitHubのIssueにコメントするか、新しいIssueを作成してディスカッションを開始してください。
 
-SQL-PSIにおける変更については、対応する `core/src/test/fixtures_*` フォルダにテストフィクスチャを追加することになります。`fixtures` フォルダ（サフィックスなし）は、すべてのダイアレクトに対して実行されます。変更がsql-psiにマージされた後、SQLDelight側でも変更が必要な場合は、SQLDelightの `sql-psi-dev` ブランチをチェックアウトし、そこをターゲットにPRを作成してください。このブランチはsql-psiのスナップショットリリースを使用しているため、sql-psiの変更がマージされてから約10分後にはSQLDelightの変更をビルドできるようになります。
+SQL-PSIの変更については、対応する `core/src/test/fixtures_*` フォルダにテストフィクスチャを追加する必要があります。接尾辞のない `fixtures` フォルダは、すべてのダイアレクト（方言）を対象に実行されます。変更がsql-psiにマージされた後、SQLDelight側でも変更が必要な場合は、SQLDelightの `sql-psi-dev` ブランチをチェックアウトし、そのブランチをPRのターゲットに指定してください。このブランチはsql-psiのスナップショットリリースを使用しているため、sql-psiの変更がマージされてから約10分後にSQLDelightの変更をビルドできます。
 
-### 文法 (Grammar) {id="grammar"}
+### 文法（Grammar） {id="grammar"}
 
-文法を追加する場合、まずそれが既存の文法に追加する新しいルールなのか、あるいは ANSI SQL（[sql.bnf](https://github.com/AlecStrong/sql-psi/blob/master/core/src/main/kotlin/com/alecstrong/sql/psi/core/sql.bnf) にあります）のルールをオーバーライドしたいルールなのかを決定してください。
-どちらの場合も、新しい文法でそのルールを定義することになりますが、ANSI SQLのルールをオーバーライドする場合は、それをオーバーライドリストに追加し、ルールにオーバーライドアトリビュートを設定してください：
+文法に追加を行う場合は、まずそれが既存の文法に追加する新しいルールなのか、それともANSI SQL（[sql.bnf](https://github.com/AlecStrong/sql-psi/blob/master/core/src/main/kotlin/com/alecstrong/sql/psi/core/sql.bnf) にあります）からオーバーライドしたいルールなのかを判断してください。どちらの場合も新しい文法でそのルールを定義する必要がありますが、ANSI SQLのルールをオーバーライドする場合は、overridesリストに追加し、ルールにoverride属性を設定してください：
 
 ```bnf
 overrides ::= my_rule
@@ -76,7 +75,7 @@ my_rule ::= SOME_TOKEN {
 }
 ```
 
-ルールの定義は、ANSI-SQLからのルールの正確なコピー＆ペーストから始める必要があります。ANSI-SQLのルールを参照するには、それを `{}` で囲む必要があるため、オーバーライドルール内のすべての外部ルールを `{}` で囲んでください：
+ルールの定義は、ANSI-SQLのルールをそのままコピー＆ペーストすることから始めてください。ANSI-SQLのルールを参照するには `{}` で囲む必要があります。そのため、オーバーライドルール内のすべての外部ルールは `{}` で囲む必要があります：
 
 ```bnf
 my_rule ::= internal_rule {external_rule} {
@@ -85,9 +84,9 @@ my_rule ::= internal_rule {external_rule} {
 internal_rule ::= SOME_TOKEN
 ```
 
-注意点として、ANSI-SQLの `expr` ルールを参照する場合は、特殊でオーバーライドできないため、`<<expr '-1'>>` のように記述する必要があります。
+注意点として、ANSI-SQLの `expr` ルールを参照する場合は、特殊でありオーバーライドできないため、`<<expr '-1'>>` のように記述する必要があります。
 
-ANSI SQLから使用したいトークンも、手動でインポートする必要があります：
+ANSI SQLから使用したいトークンも手動でインポートする必要があります：
 
 ```bnf
 {
@@ -103,13 +102,13 @@ delete ::= DELETE FROM {table_name} {
 }
 ```
 
-ダイアレクトが独自のトークンを追加することはできませんが、テキストを `""` で囲むことで正確なテキストを要求することは可能です：
+ダイアレクト独自でトークンを追加することはできませんが、`""` で囲むことで完全一致するテキストを要求できます：
 
 ```bnf
 my_rule ::= "SOME_TOKEN"
 ```
 
-オーバーライドルールは、元のルールの型に準拠したコードを生成し続ける必要があるため、元のルールの既存의 型を必ず `implement` および `extend` してください：
+オーバーライドルールであっても、元のルールの型に準拠したコードを生成する必要があるため、元のルール用の既存の型を必ず `implement` および `extend` してください：
 
 ```bnf
 my_rule ::= internal_rule {external_rule} {
@@ -119,11 +118,11 @@ my_rule ::= internal_rule {external_rule} {
 }
 ```
 
-文法におけるルールのオーバーライドの例については、PostgreSQLに `RETURNING` 構文を追加した [このPR](https://github.com/AlecStrong/sql-psi/pull/163/files) を確認してください。
+文法におけるルールのオーバーライドの例については、PostgreSQLに `RETURNING` 構文を追加した [this pr](https://github.com/AlecStrong/sql-psi/pull/163/files) を参照してください。
 
-### ルールの振る舞い (Rule Behavior) {id="rule-behavior"}
+### ルールの挙動（Rule Behavior） {id="rule-behavior"}
 
-PSIレイヤーの振る舞いを変更したい場合（例えば、コンパイルを失敗させたい状況でエラーをスローするなど）がよくあります。これを行うには、ルールで `extends` の代わりに `mixin` を使用します。これは、新しいロジックを含む自作のクラスです：
+多くの場合、PSIレイヤーの挙動を変更したいことがあります（例えば、コンパイルを失敗させたい状況でエラーをスローするなど）。これを行うには、ルールの `extends` の代わりに、新しいロジックを含む自作のクラスを指定する `mixin` を使用します：
 
 ```bnf
 my_rule ::= interal_rule {external_rule} {
@@ -133,7 +132,7 @@ my_rule ::= interal_rule {external_rule} {
 }
 ```
 
-そして、そのクラスが元のANSI SQLの型とSQL-PSIのベースクラスである `SqlCompositeElementImpl` を実装していることを確認してください：
+そしてそのクラスで、元のANSI SQLの型とSQL-PSIの基底クラスである `SqlCompositeElementImpl` を確実に実装・継承してください：
 
 ```
 class MyRule(
@@ -148,8 +147,8 @@ class MyRule(
 }
 ```
 
-例えば、[DropIndexMixin](https://github.com/AlecStrong/sql-psi/blob/f1137ff82dd0aa77f741a09d88855fbf9b751c00/core/src/main/kotlin/com/alecstrong/sql/psi/core/psi/mixins/DropIndexMixin.kt) は、削除しようとしているインデックスがスキーマ内に存在するかどうかを検証します。
+例えば、[DropIndexMixin](https://github.com/AlecStrong/sql-psi/blob/f1137ff82dd0aa77f741a09d88855fbf9b751c00/core/src/main/kotlin/com/alecstrong/sql/psi/core/psi/mixins/DropIndexMixin.kt) は、ドロップされるインデックスがスキーマ内に存在することを検証します。
 
 ---
 
-このドキュメントでカバーされていないコントリビュートに関する質問がある場合は、SqlDelightでIssueをオープンするか、ドキュメント改善のためのPRを自由にオープンしてください！
+このドキュメントで説明されていないコントリビューションに関する質問がある場合は、気軽にSQLDelightにIssueを起票するか、改善のためのPRを作成してください！

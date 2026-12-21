@@ -1,41 +1,41 @@
-[//]: # (title: KotlinプロジェクトをCocoaPodsの依存関係として使用する)
+[//]: # (title: Kotlin プロジェクトを CocoaPods の依存関係として使用する)
 
 <tldr>
 
-* Podの依存関係を追加する前に、[初期設定を完了してください](multiplatform-cocoapods-overview.md#set-up-an-environment-to-work-with-cocoapods)。
-* サンプルプロジェクトは [GitHubリポジトリ](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample) で確認できます。
+* Pod の依存関係を追加する前に、[初期設定を完了](multiplatform-cocoapods-overview.md#set-up-an-environment-to-work-with-cocoapods)してください。
+* サンプルプロジェクトは [GitHub リポジトリ](https://github.com/Kotlin/kmp-with-cocoapods-multitarget-xcode-sample)にあります。
 
 </tldr>
 
-Kotlinプロジェクト全体をPodの依存関係として使用できます。そのためには、プロジェクトのPodfileにその依存関係を含め、生成されたPodspecを含むプロジェクトディレクトリへの名前とパスを指定する必要があります。
+Kotlin プロジェクト全体を Pod の依存関係として使用できます。これを行うには、プロジェクトの Podfile にそのような依存関係を含め、名前と生成された Podspec があるプロジェクトディレクトリへのパスを指定する必要があります。
 
-> CocoaPodsの統合アプローチは、[直接統合](multiplatform-direct-integration.md)で使用される `embedAndSignAppleFrameworkForXcode` メカニズムと併用することはできません。
+> CocoaPods 連携アプローチは、[直接連携](multiplatform-direct-integration.md)で使用される `embedAndSignAppleFrameworkForXcode` メカニズムと併用することはできません。
 >
 {style="warning"}
 
-この依存関係は、プロジェクトと共に自動的にビルド（および再ビルド）されます。このアプローチにより、対応するGradleタスクやXcodeのビルドステップを手動で記述する必要がなくなり、Xcodeへのインポートが簡素化されます。
+この依存関係は、このプロジェクトと共に自動的にビルド（および再ビルド）されます。このようなアプローチにより、対応する Gradle タスクや Xcode のビルドステップを手動で記述する必要がなくなり、Xcode へのインポートがシンプルになります。
 
-1つまたは複数のターゲットを持つXcodeプロジェクトとKotlinプロジェクトの間に依存関係を追加できます。また、Kotlinプロジェクトと複数のXcodeプロジェクトの間に依存関係を追加することも可能です。ただし、その場合はXcodeプロジェクトごとに手動で `pod install` を呼び出す必要があります。単一のXcodeプロジェクトの場合は、自動的に行われます。
+1つまたは複数のターゲットを持つ Xcode プロジェクトと Kotlin プロジェクトの間で依存関係を追加できます。また、Kotlin プロジェクトと複数の Xcode プロジェクトの間で依存関係を追加することも可能です。ただしこの場合、Xcode プロジェクトごとに手動で `pod install` を呼び出す必要があります。単一の Xcode プロジェクトの場合は、自動的に実行されます。
 
-> * Kotlin/Nativeモジュールに依存関係を正しくインポートするには、Podfileに [`use_modular_headers!`](https://guides.cocoapods.org/syntax/podfile.html#use_modular_headers_bang) または [`use_frameworks!`](https://guides.cocoapods.org/syntax/podfile.html#use_frameworks_bang) ディレクティブが含まれている必要があります。
-> * 最小デプロイターゲット（minimum deployment target）のバージョンを指定せず、依存するPodがより高いデプロイターゲットを必要とする場合、エラーが発生します。
+> * 依存関係を Kotlin/Native モジュールに正しくインポートするには、Podfile に [`use_modular_headers!`](https://guides.cocoapods.org/syntax/podfile.html#use_modular_headers_bang) または [`use_frameworks!`](https://guides.cocoapods.org/syntax/podfile.html#use_frameworks_bang) ディレクティブのいずれかが含まれている必要があります。
+> * 最小デプロイターゲットバージョンを指定せず、依存する Pod がより高いデプロイターゲットを要求している場合、エラーが発生します。
 >
 {style="note"}
 
-## 1つのターゲットを持つXcodeプロジェクト {id="xcode-project-with-one-target"}
+## 1つのターゲットを持つ Xcode プロジェクト {id="xcode-project-with-one-target"}
 
-1つのターゲットを持つXcodeプロジェクトで、KotlinプロジェクトをPodの依存関係として使用するには：
+1つのターゲットを持つ Xcode プロジェクトで Kotlin プロジェクトを Pod の依存関係として使用するには：
 
-1. Xcodeプロジェクトがない場合は作成します。
-2. Xcodeで、アプリケーションターゲットの **Build Options** にある **User Script Sandboxing** を無効にしてください。
+1. Xcode プロジェクトがない場合は作成します。
+2. Xcode で、アプリケーションターゲットの **Build Options** にある **User Script Sandboxing** を無効にしてください。
 
-   ![CocoaPodsのサンドボックス化を無効にする](disable-sandboxing-cocoapods.png)
+   ![Disable sandboxing CocoaPods](disable-sandboxing-cocoapods.png)
 
-3. KotlinプロジェクトのiOS部分にPodfileを作成します。
-4. 共有モジュール（shared module）の `build.gradle(.kts)` ファイルで、`podfile = project.file()` を使用してPodfileへのパスを追加します。
+3. Kotlin プロジェクトの iOS 部分に Podfile を作成します。
+4. 共有モジュールの `build.gradle(.kts)` ファイルで、`podfile = project.file()` を使用して Podfile へのパスを追加します。
 
-   このステップにより、Podfileに対して `pod install` を呼び出すことで、XcodeプロジェクトをKotlinプロジェクトの依存関係と同期させることができます。
-5. Podライブラリの最小デプロイターゲットのバージョンを指定します。
+   このステップにより、Podfile に対して `pod install` を呼び出すことで、Xcode プロジェクトを Kotlin プロジェクトの依存関係と同期させることができます。
+5. Pod ライブラリの最小デプロイターゲットバージョンを指定します。
 
     ```kotlin
     kotlin {
@@ -55,7 +55,7 @@ Kotlinプロジェクト全体をPodの依存関係として使用できます�
     }
     ```
 
-6. Podfileに、Xcodeプロジェクトに含めたいKotlinプロジェクトの名前とパスを追加します。
+6. Podfile に、Xcode プロジェクトに含めたい Kotlin プロジェクトの名前とパスを追加します。
 
     ```ruby
     target 'ios-app' do
@@ -69,21 +69,21 @@ Kotlinプロジェクト全体をPodの依存関係として使用できます�
 
 7. プロジェクトディレクトリで `pod install` を実行します。
 
-   初めて `pod install` を実行すると、`.xcworkspace` ファイルが作成されます。このファイルには、元の `.xcodeproj` とCocoaPodsプロジェクトが含まれています。
+   初めて `pod install` を実行すると、`.xcworkspace` ファイルが作成されます。このファイルには、元の `.xcodeproj` と CocoaPods プロジェクトが含まれます。
 8. `.xcodeproj` を閉じ、代わりに新しい `.xcworkspace` ファイルを開きます。これにより、プロジェクトの依存関係に関する問題を回避できます。
-9. IntelliJ IDEAで **Build** | **Reload All Gradle Projects** を実行します（Android Studioの場合は **File** | **Sync Project with Gradle Files**）。これにより、プロジェクトが再インポートされます。
+9. IntelliJ IDEA で **Build** | **Reload All Gradle Projects**（Android Studio では **File** | **Sync Project with Gradle Files**）を実行して、プロジェクトを再インポートします。
 
-## 複数のターゲットを持つXcodeプロジェクト {id="xcode-project-with-several-targets"}
+## 複数のターゲットを持つ Xcode プロジェクト {id="xcode-project-with-several-targets"}
 
-複数のターゲットを持つXcodeプロジェクトで、KotlinプロジェクトをPodの依存関係として使用するには：
+複数のターゲットを持つ Xcode プロジェクトで Kotlin プロジェクトを Pod の依存関係として使用するには：
 
-1. Xcodeプロジェクトがない場合は作成します。
-2. KotlinプロジェクトのiOS部分にPodfileを作成します。
-3. 共有モジュール（shared module）の `build.gradle(.kts)` ファイルで、`podfile = project.file()` を使用してプロジェクトのPodfileへのパスを追加します。
+1. Xcode プロジェクトがない場合は作成します。
+2. Kotlin プロジェクトの iOS 部分に Podfile を作成します。
+3. 共有モジュールの `build.gradle(.kts)` ファイルで、`podfile = project.file()` を使用してプロジェクトの Podfile へのパスを追加します。
 
-   このステップにより、Podfileに対して `pod install` を呼び出すことで、XcodeプロジェクトをKotlinプロジェクトの依存関係と同期させることができます。
-4. `pod()` を使用して、プロジェクトで使用したいPodライブラリへの依存関係を追加します。
-5. 各ターゲットに対して、Podライブラリ의 最小デプロイターゲットのバージョンを指定します。
+   このステップにより、Podfile に対して `pod install` を呼び出すことで、Xcode プロジェクトを Kotlin プロジェクトの依存関係と同期させることができます。
+4. プロジェクトで使用したい Pod ライブラリへの依存関係を `pod()` で追加します。
+5. ターゲットごとに、Pod ライブラリの最小デプロイターゲットバージョンを指定します。
 
     ```kotlin
     kotlin {
@@ -100,13 +100,13 @@ Kotlinプロジェクト全体をPodの依存関係として使用できます�
             pod("SDWebImage") {
                 version = "5.20.0"
             }
-            // Podfileへのパスを指定
+            // Podfile へのパスを指定
             podfile = project.file("../severalTargetsXcodeProject/Podfile")
         }
     }
     ```
 
-6. Podfileに、Xcodeプロジェクトに含めたいKotlinプロジェクトの名前とパスを追加します。
+6. Podfile に、Xcode プロジェクトに含めたい Kotlin プロジェクトの名前とパスを追加します。
 
     ```ruby
     target 'iosApp' do
@@ -128,12 +128,12 @@ Kotlinプロジェクト全体をPodの依存関係として使用できます�
 
 7. プロジェクトディレクトリで `pod install` を実行します。
 
-   初めて `pod install` を実行すると、`.xcworkspace` ファイルが作成されます。このファイルには、元の `.xcodeproj` とCocoaPodsプロジェクトが含まれています。
+   初めて `pod install` を実行すると、`.xcworkspace` ファイルが作成されます。このファイルには、元の `.xcodeproj` と CocoaPods プロジェクトが含まれます。
 8. `.xcodeproj` を閉じ、代わりに新しい `.xcworkspace` ファイルを開きます。これにより、プロジェクトの依存関係に関する問題を回避できます。
-9. IntelliJ IDEAで **Build** | **Reload All Gradle Projects** を実行します（Android Studioの場合は **File** | **Sync Project with Gradle Files**）。これにより、プロジェクトが再インポートされます。
+9. IntelliJ IDEA で **Build** | **Reload All Gradle Projects**（Android Studio では **File** | **Sync Project with Gradle Files**）を実行して、プロジェクトを再インポートします。
 
 ## 次のステップ {id="what-s-next"}
 
-* [KotlinプロジェクトにPodライブラリの依存関係を追加する](multiplatform-cocoapods-libraries.md)
-* [iOSプロジェクトにフレームワークを接続する方法を確認する](multiplatform-direct-integration.md)
-* [CocoaPods GradleプラグインのDSLリファレンス全文を確認する](multiplatform-cocoapods-dsl-reference.md)
+* [Kotlin プロジェクトに Pod ライブラリへの依存関係を追加する](multiplatform-cocoapods-libraries.md)
+* [フレームワークを iOS プロジェクトに接続する方法を確認する](multiplatform-direct-integration.md)
+* [CocoaPods Gradle プラグインの完全な DSL リファレンスを参照する](multiplatform-cocoapods-dsl-reference.md)

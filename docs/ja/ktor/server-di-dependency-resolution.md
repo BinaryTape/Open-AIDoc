@@ -7,21 +7,23 @@
 <b>必要な依存関係</b>: <code>io.ktor:ktor-server-di</code>
 </p>
 <var name="example_name" value="server-di"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-[依存関係を登録](server-di-dependency-registration.md)した後、DI（依存性注入）コンテナからそれらを解決し、アプリケーションコードに注入できます。
+[依存関係を登録](server-di-dependency-registration.md)した後、それらをDI（依存関係注入）コンテナから解決し、アプリケーションコードに注入できます。
 
-DIコンテナからの明示的な依存関係の解決には、[プロパティ委譲](#property-delegation)または[直接解決](#direct-resolution)のいずれかを使用できます。
+[プロパティ委譲](#property-delegation)または[直接解決](#direct-resolution)のいずれかを使用して、DIコンテナから依存関係を明示的に解決できます。
 
 ### プロパティ委譲の使用 {id="property-delegation"}
 
-プロパティ委譲を使用すると、依存関係は起動時の検証フェーズ中にのみ解決されます。
+プロパティ委譲を使用する場合、依存関係は起動時の検証フェーズでのみ解決されます。
 
 ```kotlin
 val service: GreetingService by dependencies
@@ -29,46 +31,39 @@ val service: GreetingService by dependencies
 
 ### 直接解決の使用 {id="direct-resolution"}
 
-直接解決は、依存関係を即座に返すか、利用可能になるまでサスペンド（中断）します。
+直接解決は、依存関係を即座に返すか、利用可能になるまでサスペンド（一時停止）します。
 
 ```kotlin
 val service = dependencies.resolve<GreetingService>()
 ```
 
-### パラメータの解決 {id="parameter-resolution"}
+### パラメーターの解決 {id="parameter-resolution"}
 
-コンストラクタや関数を解決する際、KtorはDIコンテナを使用してパラメータを解決します。デフォルトでは、パラメータは型によって解決されます。
+コンストラクタや関数を解決する際、KtorはDIコンテナを使用してパラメーターを解決します。パラメーターはデフォルトで型によって解決されます。
 
-型ベースの解決では不十分な場合、アノテーションを使用してパラメータを明示的にバインドできます。
+型ベースの解決では不十分な場合、アノテーションを使用してパラメーターを明示的にバインドできます。
 
 #### 名前付き依存関係の使用 {id="resolve-named"}
 
-[指定された名前で登録された](server-di-dependency-registration.md#named-registration)依存関係を解決するには、`@Named` アノテーションを使用します。
+[特定の名前で登録された](server-di-dependency-registration.md#named-registration)依存関係を解決するには、`@Named`アノテーションを使用します。
 
 ```kotlin
 fun Application.userRepository(@Named("mongo") database: Database) {
-    // "mongo" という名前の依存関係を使用
+    // "mongo"という名前の依存関係を使用
 }
 ```
 
 #### 設定プロパティの使用 {id="use-configuration-properties"}
 
-アプリケーション設定から値を注入するには、`@Property` アノテーションを使用します。
+アプリケーション設定から値を注入するには、`@Property`アノテーションを使用します。
 
 ```kotlin
-package com.example
-
-import io.ktor.server.plugins.di.annotations.Property
-
 fun provideDatabase(
     @Property("database.connectionUrl") connectionUrl: String
 ): Database = PostgresDatabase(connectionUrl)
-
-open class UserRepository(val db: Database)
-
 ```
 
-上記の例では、`database.connectionUrl` プロパティがアプリケーション設定から解決されます。
+上記の例では、`database.connectionUrl`プロパティがアプリケーション設定から解決されます。
 
 <Tabs>
 <TabItem title="application.yaml">
@@ -81,7 +76,7 @@ database:
 </TabItem>
 </Tabs>
 
-### 非同期の依存関係の解決 {id="async-dependency-resolution"}
+### 非同期の依存関係解決 {id="async-dependency-resolution"}
 
 非同期読み込みをサポートするために、suspend関数を使用できます。
 
@@ -101,13 +96,13 @@ suspend fun Application.loadEventsConnection() {
 }
 ```
 
-DIプラグインは、すべての依存関係の準備が整うまで、`resolve()` の呼び出しを自動的にサスペンドします。
+DIプラグインは、すべての依存関係の準備が整うまで、`resolve()`の呼び出しを自動的にサスペンドします。
 
 ### アプリケーションモジュールへの依存関係の注入 {id="inject-into-modules"}
 
-モジュール関数にパラメータを指定することで、アプリケーションモジュールに直接依存関係を注入できます。Ktorは型の一致に基づいて、DIコンテナからこれらの依存関係を解決します。
+モジュール関数でパラメーターを指定することにより、アプリケーションモジュールに依存関係を直接注入できます。Ktorは型の一致に基づいてDIコンテナからこれらの依存関係を解決します。
 
-まず、設定ファイルの `ktor.application.dependencies` グループに依存関係プロバイダーを登録します。
+まず、設定ファイルの`ktor.application.dependencies`グループに依存関係プロバイダーを登録します。
 
 <Tabs>
 <TabItem title="application.yaml">
@@ -124,7 +119,7 @@ ktor:
 </TabItem>
 </Tabs>
 
-注入したい依存関係のパラメータを持つ依存関係プロバイダーとモジュール関数を定義します。これにより、注入された依存関係をモジュール関数内で直接使用できます。
+依存関係プロバイダー、および注入したい依存関係をパラメーターに持つモジュール関数を定義します。これにより、モジュール関数内で注入された依存関係を直接使用できるようになります。
 
 <Tabs>
 <TabItem title="PrintStreamProvider.kt">
@@ -168,9 +163,9 @@ fun Application.logging(printStreamProvider: () -> PrintStream) {
 
 ## 高度な依存関係の解決 {id="advanced-dependency-resolution"}
 
-### オプションおよびnull許容の依存関係 {id="optional-dependencies"}
+### オプショナルおよびNull許容の依存関係 {id="optional-dependencies"}
 
-オプション（任意）の依存関係を適切に処理するには、null許容型（nullable types）を使用します。
+オプショナルな依存関係を適切に処理するには、Null許容型を使用します。
 
 ```kotlin
 // プロパティ委譲を使用
@@ -182,16 +177,16 @@ val config = dependencies.resolve<Config?>()
 
 ### 共変ジェネリクス {id="covariant-generics"}
 
-KtorのDIシステムは型の共変性（covariance）をサポートしており、型パラメータが共変である場合、値をそのスーパータイプの1つとして注入できます。これは、コレクションやサブタイプを扱うインターフェースで特に便利です。
+KtorのDIシステムは型の共変性（covariance）をサポートしており、型パラメーターが共変である場合、値をそのスーパータイプの1つとして注入できます。これはコレクションやサブタイプを扱うインターフェースで特に便利です。
 
 ```kotlin
 dependencies {
   provide<List<String>> { listOf("one", "two") }
 }
 
-// 型パラメータの共変性サポートにより機能する
+// 型パラメーターの共変性サポートにより、これは動作します
 val stringList: List<CharSequence> by dependencies
-// これも機能する
+// これも動作します
 val stringCollection: Collection<CharSequence> by dependencies
 ```
 
@@ -202,7 +197,7 @@ dependencies {
     provide<BufferedOutputStream> { BufferedOutputStream(System.out) }
 }
 
-// BufferedOutputStreamはOutputStreamのサブタイプであるため機能する
+// BufferedOutputStreamはOutputStreamのサブタイプであるため、これは動作します
 val outputStream: OutputStream by dependencies
 ```
 
@@ -217,6 +212,6 @@ dependencies {
     provide<Sink<CharSequence>> { CsqSink() }
 }
 
-// 解決されない
+// 解決されません
 val charSequenceSink: Sink<String> by dependencies
 ```

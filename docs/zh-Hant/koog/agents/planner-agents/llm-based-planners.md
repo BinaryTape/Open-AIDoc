@@ -2,14 +2,14 @@
 status: beta
 ---
 
-# 以 LLM 為基礎的規劃器
+# 基於 LLM 的規劃器
 
 --8<-- "versioning-snippets.md:beta"
 
-以 LLM 為基礎的規劃器使用 LLM 來產生與評估計畫。
-它們在字串型狀態下運作，並透過 LLM 請求執行步驟。
-字串型狀態意味著代理狀態是一個單一字串。
-在每個步驟中，代理會接受一個初始狀態字串，並傳回最終狀態字串作為結果。
+基於 LLM 的規劃器使用 LLM 來產生與評估計畫。
+它們運作於基於字串的狀態，並透過 LLM 請求來執行步驟。
+基於字串的狀態意味著代理狀態為單一字串。
+在每個步驟中，代理接受一個初始狀態字串，並傳回最終狀態字串作為結果。
 
 ??? note "先決條件"
 
@@ -19,19 +19,19 @@ status: beta
 
     --8<-- "quickstart-snippets.md:api-key"
 
-    此頁面上的範例假設您已設定 `OPENAI_API_KEY` 環境變數。
+    本頁中的範例均假設您已設定 `OPENAI_API_KEY` 環境變數。
 
-Koog 提供兩種簡單的規劃器：
+Koog 提供了兩種簡易的規劃器：
 
 - [SimpleLLMPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-m-planner/index.html)
-  僅在最開始時產生一次計畫，然後遵循該計畫直到完成。
-  若要包含重新規劃，請擴充 `SimpleLLMPlanner` 並覆寫 `assessPlan` 方法，
-  指出代理何時應重新規劃。
-- [SimpleLLMWithCriticPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-with-critic-planner/index.html)
-  實作了 `assessPlan` 方法，該方法使用 LLM 透過 LLM 請求檢查計畫的有效性，
-  並評估代理是否應重新規劃。
+  僅在最一開始產生一次計畫，接著遵循該計畫直至完成。
+  若要納入重新規劃功能，請繼承 `SimpleLLMPlanner` 並覆寫 `assessPlan` 方法，
+  指出代理何時應該重新規劃。
+- [SimpleLLMWithCriticPlanner](https://api.koog.ai/agents/agents-planner/ai.koog.agents.planner.llm/-simple-l-l-m-with-critic-planner/index.html)
+  實作了 `assessPlan` 方法，該方法會透過 LLM 請求使用 LLM 來檢查計畫的有效性，
+  並評估代理是否應該重新規劃。
 
-以下範例顯示如何使用 `SimpleLLMPlanner` 建立一個簡單的規劃器代理：
+下列範例示範如何使用 `SimpleLLMPlanner` 建立簡易的規劃器代理：
 
 === "Kotlin"
 
@@ -49,7 +49,7 @@ Koog 提供兩種簡單的規劃器：
     // 建立規劃器
     val planner = SimpleLLMPlanner()
 
-    // 將其包裝在規劃策略中
+    // 將其包裝在規劃器策略中
     val strategy = AIAgentPlannerStrategy(
         name = "simple-planner",
         planner = planner
@@ -95,7 +95,7 @@ Koog 提供兩種簡單的規劃器：
     }
     -->
     ```java
-    // 使用以 LLM 為基礎的規劃器建立規劃策略
+    // 使用基於 LLM 的規劃器建立規劃器策略
     AIAgentPlannerStrategy<String, String> strategy =
         Planners.llmBased("simple-planner")
             .build();
@@ -105,7 +105,7 @@ Koog 提供兩種簡單的規劃器：
         .openAI("OPENAI_API_KEY")
         .build();
 
-    // 使用 AIAgent 產生器建立規劃器代理
+    // 使用 AIAgent builder 建立規劃器代理
     AIAgent<String, String> agent = AIAgent.builder()
         .plannerStrategy(strategy)
         .promptExecutor(promptExecutor)
@@ -120,6 +120,6 @@ Koog 提供兩種簡單的規劃器：
     ```
      <!--- KNIT exampleLLMBasedPlannerJava01.java -->
 
-## 下一步 {id="next-steps"}
+## 後續步驟 {id="next-steps"}
 
-- 了解 [GOAP 代理](goap-agents.md)
+- 深入了解 [GOAP 代理](goap-agents.md)

@@ -10,21 +10,24 @@
 
 <tldr>
 <p>
-<b>所需依赖项</b>: <code>io.ktor:%artifact_name%</code>
+<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="compression"/>
+
 <p>
-    <b>代码示例</b>:
+    <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在没有额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>：✖️
 </p>
+
 </tldr>
 
-Ktor 提供了使用 [`Compression`](https://api.ktor.io/ktor-server-compression/io.ktor.server.plugins.compression/-compression.html) 插件压缩响应体和解压缩请求体的功能。
+Ktor 提供了通过使用 [`Compression`](https://api.ktor.io/ktor-server-compression/io.ktor.server.plugins.compression/-compression.html) 插件来压缩响应体和解压缩请求体的功能。
 
 使用 `Compression` 插件，您可以：
 - 使用不同的压缩算法，包括 `gzip`、`zstd` 和 `deflate`。
@@ -40,21 +43,22 @@ Ktor 提供了使用 [`Compression`](https://api.ktor.io/ktor-server-compression
 ## 添加依赖项 {id="add_dependencies"}
 
 <p>
-    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 工件添加到构建脚本中：
+    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 构件添加到您的构建脚本中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a>指定 Ktor 依赖项。
+            上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a>指定 Ktor 依赖项。
+            上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 版本目录</a>来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -70,15 +74,15 @@ Ktor 提供了使用 [`Compression`](https://api.ktor.io/ktor-server-compression
        <TabItem title="Gradle (Kotlin)" group-key="kotlin">
            <code-block lang="Kotlin" code="               implementation(%ktor_version_catalog_name%)"/>
            <note>
-               上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-               Ktor 版本目录</a>指定 Ktor 依赖项。
+               上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
+               Ktor 版本目录</a>来指定 Ktor 依赖项。
            </note>
        </TabItem>
        <TabItem title="Gradle (Groovy)" group-key="groovy">
            <code-block lang="Groovy" code="               implementation %ktor_version_catalog_name%"/>
            <note>
-               上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
-               Ktor 版本目录</a>指定 Ktor 依赖项。
+               上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
+               Ktor 版本目录</a>来指定 Ktor 依赖项。
            </note>
        </TabItem>
        <TabItem title="Maven" group-key="maven">
@@ -89,16 +93,14 @@ Ktor 提供了使用 [`Compression`](https://api.ktor.io/ktor-server-compression
 ## 安装 %plugin_name% {id="install_plugin"}
 
 <p>
-    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到应用程序中，
-    请将其传递给指定<Links href="server-modules.md" summary="模块允许您通过对路由分组来构建应用程序结构。">模块</Links>中的 <code>install</code> 函数。
-    以下示例展示了如何安装 <code>%plugin_name%</code>：
+    要将 <code>%plugin_name%</code> 插件<a href="server-plugins.md#install">安装</a>到您的应用程序中，请在指定的 <Links href="server-modules.md" summary="模块允许您通过对路由进行分组来构建应用程序结构。">模块</Links>中将其传递给 <code>install</code> 函数。以下示例展示了如何安装 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
         在 <code>embeddedServer()</code> 函数调用中。
     </li>
     <li>
-        在 <code>Application</code> 类显式定义的 <code>module()</code> 扩展函数中。
+        在 <code>Application</code> 类上显式定义的 <code>module()</code> 扩展函数中。
     </li>
 </list>
 <Tabs>
@@ -110,11 +112,11 @@ Ktor 提供了使用 [`Compression`](https://api.ktor.io/ktor-server-compression
     </TabItem>
 </Tabs>
 
-这将在服务器上启用 `gzip`、`deflate` 和 `identity` 编码器。
+这会在服务器上启用 `gzip`、`deflate` 和 `identity` 编码器。
 
 ## 配置压缩设置 {id="configure"}
 
-你可以通过多种方式配置压缩：仅启用特定的编码器、指定其优先级、仅压缩特定的内容类型等等。
+您可以通过多种方式配置压缩：仅启用特定编码器、指定其优先级、仅压缩特定内容类型等。
 
 ### 添加特定编码器 {id="add_specific_encoders"}
 
@@ -128,7 +130,7 @@ install(Compression) {
 }
 ```
 
-你可以通过设置 `priority` 属性来为每个压缩算法指定优先级：
+您可以通过设置 `priority` 属性来为每个压缩算法指定优先级：
 
 ```kotlin
 install(Compression) {
@@ -144,11 +146,11 @@ install(Compression) {
 }
 ```
 
-在上述示例中，`deflate` 具有更高的优先级值，并且优先于 `gzip` 和 `zstd`。请注意，服务器首先会查看 [Accept-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Encoding) 请求头中的[品质 (quality)](https://developer.mozilla.org/en-US/docs/Glossary/Quality_Values) 值，然后再考虑指定的优先级。
+在上面的示例中，`deflate` 具有更高的优先级值，并且优先于 `gzip` 和 `zstd`。请注意，服务器首先会查看 [Accept-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Encoding) 请求头中的[品质 (quality)](https://developer.mozilla.org/en-US/docs/Glossary/Quality_Values) 值，然后再考虑指定的优先级。
 
 ### 配置内容类型 {id="configure_content_type"}
 
-默认情况下，Ktor 不会压缩特定的内容类型，例如 `audio`、`video`、`image` 以及 `text/event-stream`。你可以通过调用 `matchContentType` 来选择要压缩的内容类型，或者使用 `excludeContentType` 从压缩中排除所需的媒体类型。以下代码段展示了如何使用 `gzip` 压缩 JavaScript 代码，并使用 `deflate` 压缩所有文本子类型：
+默认情况下，Ktor 不会压缩特定的内容类型，例如 `audio`、`video`、`image` 和 `text/event-stream`。您可以通过调用 `matchContentType` 来选择要压缩的内容类型，或者通过使用 `excludeContentType` 从压缩中排除所需的媒体类型。以下代码片段展示了如何使用 `gzip` 压缩 JavaScript 代码，以及使用 `deflate` 压缩所有文本子类型：
 
 ```kotlin
 install(Compression) {
@@ -165,11 +167,11 @@ install(Compression) {
 }
 ```
 
-你可以在此处找到完整示例：[compression](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/compression)。
+您可以在此处找到完整示例：[compression](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/compression)。
 
 ### 配置响应大小 {id="configure_response_size"}
 
-`%plugin_name%` 插件允许你对大小未超过指定值的响应禁用压缩。为此，请将所需的值（以字节为单位）传递给 `minimumSize` 函数：
+`%plugin_name%` 插件允许您针对大小不超过指定值的响应禁用压缩。为此，请将所需的值（以字节为单位）传递给 `minimumSize` 函数：
 
 ```kotlin
     install(Compression) {
@@ -182,7 +184,7 @@ install(Compression) {
 
 ### 指定自定义条件 {id="specify_custom_conditions"}
 
-如有必要，你可以使用 `condition` 函数提供自定义条件，并根据特定的请求参数压缩数据。以下代码段展示了如何针对指定的 URI 压缩请求：
+如有必要，您可以使用 `condition` 函数提供自定义条件，并根据特定的请求参数压缩数据。以下代码片段展示了如何压缩针对指定 URI 的请求：
 
 ```kotlin
 install(Compression) {
@@ -196,7 +198,7 @@ install(Compression) {
 
 ## HTTPS 安全性 {id="security"}
 
-启用了压缩的 HTTPS 容易受到 [BREACH](https://en.wikipedia.org/wiki/BREACH) 攻击。你可以使用多种方法来缓解此类攻击。例如，当 referrer 请求头指示为跨站请求时，可以禁用压缩。在 Ktor 中，可以通过检查 referrer 请求头的值来实现此操作：
+启用了压缩的 HTTPS 容易受到 [BREACH](https://en.wikipedia.org/wiki/BREACH) 攻击。您可以使用多种方法来缓解此攻击。例如，只要 Referrer 请求头指示了跨站请求，就可以禁用压缩。在 Ktor 中，这可以通过检查 Referrer 请求头的值来实现：
 
 ```kotlin
 install(Compression) {
@@ -210,7 +212,7 @@ install(Compression) {
 
 ## Zstandard 压缩级别 {id="compression_level"}
 
-你可以使用 `level` 参数配置 `zstd` 的压缩级别。默认压缩级别为 `3`，但你可以根据需要进行调整。
+您可以使用 `level` 形参来配置 `zstd` 的压缩级别。默认压缩级别为 `3`，但您可以根据需要进行调整。
 
 ```kotlin
 install(Compression) {
@@ -221,7 +223,7 @@ install(Compression) {
 
 ## 解压缩 {id="decompression"}
 
-默认情况下，`Compression` 插件压缩服务器响应。要启用请求解压缩，请将 `mode` 属性设置为 `CompressionConfig.Mode.DecompressRequest`：
+默认情况下，`Compression` 插件会压缩服务器响应。要启用请求解压缩，请将 `mode` 属性设置为 `CompressionConfig.Mode.DecompressRequest`：
 
 ```kotlin
 install(Compression) { 
@@ -230,9 +232,8 @@ install(Compression) {
 }
 ```
 
-启用请求解压缩后，插件会在请求体被其他接收转换（例如反序列化和 multipart 处理）处理之前，使用配置的解码器解压缩请求体。
+启用请求解压缩后，插件会在请求体被反序列化和分块/多部分 (multipart) 处理等其他接收转换处理之前，使用已配置的解码器对其进行解压缩。
 
 ## 实现自定义编码器 {id="custom_encoder"}
 
-如有必要，你可以通过实现 [ContentEncoder](https://api.ktor.io/ktor-utils/io.ktor.util/-content-encoder/index.html) 接口来提供自己的编码器。
-有关实现的示例，请参阅 [GzipEncoder](https://github.com/ktorio/ktor/blob/b5b59ca3ae61601e6175f334e6a1252609638e61/ktor-server/ktor-server-plugins/ktor-server-compression/jvm/src/io/ktor/server/plugins/compression/Encoders.kt#L41)。
+如有必要，您可以通过实现 [ContentEncoder](https://api.ktor.io/ktor-utils/io.ktor.util/-content-encoder/index.html) 接口来提供自己的编码器。有关实现示例，请参阅 [GzipEncoder](https://github.com/ktorio/ktor/blob/b5b59ca3ae61601e6175f334e6a1252609638e61/ktor-server/ktor-server-plugins/ktor-server-compression/jvm/src/io/ktor/server/plugins/compression/Encoders.kt#L41)。

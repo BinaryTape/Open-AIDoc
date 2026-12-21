@@ -1,8 +1,0 @@
-{
-  "docs/api-guidelines-consistency.md": {
-    "langs": [
-      "zh-Hans"
-    ],
-    "reason": "manual: a link dropped or pointed somewhere else (P3-60)"
-  }
-}

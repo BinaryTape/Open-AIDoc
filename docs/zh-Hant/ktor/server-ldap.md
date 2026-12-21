@@ -4,26 +4,29 @@
 
 <tldr>
 <p>
-<b>必要相依性</b>: <code>io.ktor:ktor-server-auth</code>, <code>io.ktor:ktor-server-auth-ldap</code>
+<b>必要的相依性</b>: <code>io.ktor:ktor-server-auth</code>, <code>io.ktor:ktor-server-auth-ldap</code>
 </p>
 <var name="example_name" value="auth-ldap"/>
+
 <p>
     <b>程式碼範例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
     <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許你在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>: ✖️
 </p>
+
 </tldr>
 
-LDAP 是一種用於處理各種可儲存使用者資訊之目錄服務的協定。Ktor 允許你使用 [basic](server-basic-auth.md)、[digest](server-digest-auth.md) 或 [form-based](server-form-based-auth.md) 認證配置來驗證 LDAP 使用者。
+LDAP 是一種用於與可儲存使用者資訊的各種目錄服務協同運作的通訊協定。Ktor 允許你使用 [basic](server-basic-auth.md)、[digest](server-digest-auth.md) 或 [form-based](server-form-based-auth.md) 身分驗證配置來驗證 LDAP 使用者。
 
-> 你可以在 [Ktor Server 中的認證與授權](server-auth.md) 章節中獲取有關 Ktor 認證與授權的通用資訊。
+> 你可以在 [Ktor Server 中的身分驗證與授權](server-auth.md) 章節中取得關於 Ktor 身分驗證與授權的一般資訊。
 
 ## 新增相依性 {id="add_dependencies"}
-若要啟用 `LDAP` 認證，你需要在組建指令碼中包含 `ktor-server-auth` 和 `ktor-server-auth-ldap` 產物：
+若要啟用 `LDAP` 身分驗證，你需要在建置指令碼中加入 `ktor-server-auth` 與 `ktor-server-auth-ldap` 產物：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -39,9 +42,9 @@ LDAP 是一種用於處理各種可儲存使用者資訊之目錄服務的協定
 
 ## 設定 LDAP {id="configure"}
 
-### 步驟 1：選擇認證提供者 {id="choose-auth"}
+### 步驟 1：選擇身分驗證提供者 {id="choose-auth"}
 
-若要驗證 LDAP 使用者，你首先需要選擇一個用於使用者名稱和密碼驗證的認證提供者。在 Ktor 中，可以使用 [basic](server-basic-auth.md)、[digest](server-digest-auth.md) 或 [form-based](server-form-based-auth.md) 提供者來完成此操作。例如，若要使用 `basic` 認證提供者，請在 `install` 區塊內呼叫 [basic](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/basic.html) 函式。
+若要驗證 LDAP 使用者，你首先需要選擇一個身分驗證提供者以進行使用者名稱與密碼的驗證。在 Ktor 中，可為此使用 [basic](server-basic-auth.md)、[digest](server-digest-auth.md) 或 [form-based](server-form-based-auth.md) 提供者。例如，若要使用 `basic` 身分驗證提供者，請在 `install` 區塊內呼叫 [basic](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/basic.html) 函式。
 
 ```kotlin
 import io.ktor.server.application.*
@@ -62,7 +65,7 @@ install(Authentication) {
 
 ### 步驟 2：驗證 LDAP 使用者 {id="authenticate"}
 
-若要驗證 LDAP 使用者，你需要呼叫 [ldapAuthenticate](https://api.ktor.io/ktor-server-auth-ldap/io.ktor.server.auth.ldap/ldap-authenticate.html) 函式。此函式接受 [UserPasswordCredential](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-password-credential/index.html) 並針對指定的 LDAP 伺服器進行驗證。
+若要驗證 LDAP 使用者，你需要呼叫 [ldapAuthenticate](https://api.ktor.io/ktor-server-auth-ldap/io.ktor.server.auth.ldap/ldap-authenticate.html) 函式。此函式接受 [UserPasswordCredential](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-password-credential/index.html)，並向指定的 LDAP 伺服器驗證該憑據。
 
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
@@ -79,9 +82,9 @@ install(Authentication) {
 }
 ```
 
-`validate` 函式在認證成功時傳回 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，若認證失敗則傳回 `null`。
+若身分驗證成功，`validate` 函式會回傳 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，若身分驗證失敗則回傳 `null`。
 
-（可選）你可以為已認證的使用者新增額外的驗證。
+你也可以選擇為已驗證的使用者新增額外驗證。
 
 ```kotlin
 install(Authentication) {
@@ -106,14 +109,14 @@ install(Authentication) {
 
 <note>
     <p>
-        型別安全認證機制 API 為實驗功能。它隨時可能被移除或變更。需要明確選擇加入（Opt-in）。更多詳細資訊，請參閱
-        <a href="server-typed-auth.md#prerequisites">型別安全認證文件</a>。
+        型別安全身分驗證配置 API 目前為實驗功能。它可能隨時被移除或變更，需要選擇加入 (Opt-in)。若要了解更多詳細資訊，請參閱
+        <a href="server-typed-auth.md#prerequisites">型別安全身分驗證文件</a>。
     </p>
 </note>
 
-目前沒有專門針對 LDAP 的型別安全認證機制。請在型別安全的 [`basic`](server-basic-auth.md)、[`digest`](server-digest-auth.md) 或 [`form`](server-form-based-auth.md) 機制的 `validate` 區塊內呼叫 `ldapAuthenticate`。
+目前沒有專為 LDAP 設計的型別安全身分驗證配置。請在型別安全的 [`basic`](server-basic-auth.md)、[`digest`](server-digest-auth.md) 或 [`form`](server-form-based-auth.md) 配置的 `validate` 區塊內呼叫 `ldapAuthenticate`。
 
-將區塊傳遞給 `ldapAuthenticate` 以傳回你自訂的 principal 型別：
+傳遞一個區塊給 `ldapAuthenticate` 以回傳你自訂的 principal 型別：
 
 ```kotlin
 data class User(val name: String)
@@ -129,7 +132,7 @@ val ldapAuth = basic<User>("auth-ldap") {
 }
 ```
 
-該區塊還允許你為已認證的使用者新增驗證：
+該區塊也允許你為已驗證的使用者新增驗證：
 
 ```kotlin
 val ldapAuth = basic<User>("auth-ldap") {
@@ -147,7 +150,7 @@ val ldapAuth = basic<User>("auth-ldap") {
 }
 ```
 
-有關完整 API，請參閱 [型別安全認證](server-typed-auth.md)。
+如需完整的 API，請參閱[型別安全身分驗證](server-typed-auth.md)。
 
 </TabItem>
 </Tabs>
@@ -157,7 +160,7 @@ val ldapAuth = basic<User>("auth-ldap") {
 <Tabs group="auth-dsl">
 <TabItem title="Classic" group-key="classic">
 
-設定 LDAP 後，你可以使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護應用程式中的特定資源。在認證成功的情況下，你可以在路由處理常式內部使用 `call.principal` 函式擷取已認證的 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，並取得已認證使用者的名稱。
+設定 LDAP 後，你可以使用 **[authenticate](server-auth.md#authenticate-route)** 函式來保護應用程式中的特定資源。在身分驗證成功的情況下，你可以在路由處理常式內使用 `call.principal` 函式擷取已通過驗證的 [UserIdPrincipal](https://api.ktor.io/ktor-server-auth/io.ktor.server.auth/-user-id-principal/index.html)，並取得已驗證使用者的名稱。
 
 ```kotlin
 routing {
@@ -173,7 +176,7 @@ routing {
 </TabItem>
 <TabItem title="Type-safe" group-key="typed">
 
-將機制傳遞給 `authenticateWith()`。在區塊內部，`call.principal` 即為你的 principal 型別且絕不會為 `null`，因此無需進行轉換或 null 檢查：
+將配置傳遞給 `authenticateWith()`。在區塊內，`call.principal` 即為你的 principal 型別且絕不會為 `null`，因此不需要進行轉換或 null 檢查：
 
 ```kotlin
 routing {
@@ -190,4 +193,4 @@ routing {
 
 你可以在此處找到完整的可執行範例：[auth-ldap](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-ldap)。
 
-> 請記住，目前的 LDAP 實作是同步的。
+> 請注意，目前的 LDAP 實作是同步的。

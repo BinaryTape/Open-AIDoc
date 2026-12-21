@@ -1,21 +1,23 @@
-[//]: # (title: Ktor Client における SSL)
+[//]: # (title: Ktor クライアントにおける SSL)
 
 <show-structure for="chapter" depth="3"/>
 <primary-label ref="client-plugin"/>
 
 <tldr>
 <var name="example_name" value="client-ssl-config"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 Ktor クライアントで SSL を設定するには、クライアントで使用される[エンジンの設定](client-engines.md#configure)をカスタマイズする必要があります。
 
-このトピックでは、[JVM](client-engines.md#jvm) および [Android](client-engines.md#jvm-android) をターゲットとするエンジンに対して SSL 証明書を追加する方法について説明します。
+このトピックでは、[JVM](client-engines.md#jvm) および [Android](client-engines.md#jvm-android) をターゲットとするエンジンに SSL 証明書を追加する方法について説明します。
 
 > Ktor で自己署名証明書を生成する方法については、[自己署名証明書の生成](server-ssl.md#self-signed)を参照してください。
 > 
@@ -25,11 +27,11 @@ Ktor クライアントで SSL を設定するには、クライアントで使�
 
 このトピックでは、Ktor クライアントはサーバー用に生成された既存の KeyStore ファイル（`keystore.jks`）から読み込まれた証明書を使用します。
 
-エンジンごとに SSL を設定するために異なる [JSSE API](https://docs.oracle.com/en/java/javase/17/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-B7AB25FA-7F0C-4EFA-A827-813B2CE7FBDC) を使用しているため（例えば、Apache の場合は [`SSLContext`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/SSLContext.html)、Jetty の場合は [`TrustManager`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/TrustManager.html) など）、対応する SSL 設定を取得できる手段を用意する必要があります。
+エンジンごとに SSL の設定に使用する [JSSE API](https://docs.oracle.com/en/java/javase/17/security/java-secure-socket-extension-jsse-reference-guide.html#GUID-B7AB25FA-7F0C-4EFA-A827-813B2CE7FBDC) が異なるため（例えば、Apache の場合は [`SSLContext`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/SSLContext.html)、Jetty の場合は [`TrustManager`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/TrustManager.html) など）、対応する SSL 設定を取得できる必要があります。
 
-以下のコードスニペットでは、既存の KeyStore ファイル（`keystore.jks`）から証明書を読み込み、SSL 設定を取得するための関数を提供する `SslSettings` オブジェクトを作成します。
+以下のコードスニペットは、既存の KeyStore ファイル（`keystore.jks`）から証明書を読み込み、SSL 設定を取得するための関数を提供する `SslSettings` オブジェクトを作成します。
 
-同じ KeyStore が、サーバー証明書を信頼するため、また、トラストストアが設定されたサーバーで必要とされるクライアント証明書を [`KeyManagerFactory`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/KeyManagerFactory.html) 経由で提示するために使用されます。
+同じ KeyStore がサーバー証明書を信頼するために使用され、さらにトラストストア（trust store）が設定されたサーバーで必要となるクライアント証明書を [`KeyManagerFactory`](https://docs.oracle.com/javase/8/docs/api/javax/net/ssl/KeyManagerFactory.html) を介して提示するためにも使用されます。
 
 ```kotlin
 object SslSettings {
@@ -67,7 +69,7 @@ object SslSettings {
 
 ## Ktor での SSL の設定 {id="configure-ssl"}
 
-SSL の設定はエンジンによって異なります。以下のセクションでは、各エンジンで SSL を設定する方法について説明します。
+SSL の設定方法はエンジンによって異なります。以下のセクションでは、各エンジンで SSL を設定する方法を説明します。
 
 ### JVM {id="jvm"}
 
@@ -85,7 +87,7 @@ val apacheClient = HttpClient(Apache5) {
 
 #### Java {id="java"}
 
-Java クライアントの場合、`config {}` ブロック内の `sslContext()` 関数を使用して `SSLContext` を設定します。
+Java クライアントの場合は、`config {}` ブロック内の `sslContext()` 関数を使用して `SSLContext` を設定します。
 
 ```kotlin
 val javaClient = HttpClient(Java) {
@@ -99,7 +101,7 @@ val javaClient = HttpClient(Java) {
 
 #### Jetty {id="jetty"}
 
-Jetty クライアントの場合、[`sslContextFactory`](https://api.ktor.io/ktor-client-jetty-jakarta/io.ktor.client.engine.jetty.jakarta/-jetty-engine-config/ssl-context-factory.html) パラメーターを使用して `SslContextFactory` のインスタンスを作成し、`SSLContext` を渡します。
+Jetty クライアントの場合は、[`sslContextFactory`](https://api.ktor.io/ktor-client-jetty-jakarta/io.ktor.client.engine.jetty.jakarta/-jetty-engine-config/ssl-context-factory.html) パラメーターを使用して `SslContextFactory` のインスタンスを作成し、`SSLContext` を渡します。
 
 ```kotlin
 val jettyClient = HttpClient(Jetty) {
@@ -119,10 +121,9 @@ val jettyClient = HttpClient(Jetty) {
 
 #### CIO {id="cio"}
 
-CIO エンジンでは、`https {}` ブロック内で HTTPS の設定を行うことができます。
-このブロック内では、[`TLSConfigBuilder`](https://api.ktor.io/ktor-network-tls/io.ktor.network.tls/-t-l-s-config-builder/index.html) によって提供される TLS パラメーターにアクセスできます。
+CIO エンジンでは、`https {}` ブロック内で HTTPS 設定を構成できます。このブロック内では、[`TLSConfigBuilder`](https://api.ktor.io/ktor-network-tls/io.ktor.network.tls/-t-l-s-config-builder/index.html) によって提供される TLS パラメーターにアクセスできます。
 
-以下の例では、サーバー証明書を信頼するために `TrustManager` インスタンスが使用され、[`addKeyStore()`](https://api.ktor.io/ktor-network-tls/io.ktor.network.tls/add-key-store.html) 関数によってクライアント証明書が追加されます。
+次の例では、`TrustManager` インスタンスを使用してサーバー証明書を信頼し、[`addKeyStore()`](https://api.ktor.io/ktor-network-tls/io.ktor.network.tls/add-key-store.html) 関数でクライアント証明書を追加しています。
 
 ```kotlin
 val cioClient = HttpClient(CIO) {
@@ -136,14 +137,14 @@ val cioClient = HttpClient(CIO) {
 ```
 
 > [sockets-client-tls](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/sockets-client-tls) の例では、すべての証明書を信頼する方法を示しています。
-> このアプローチは開発目的でのみ使用してください。
+> この方法は開発目的でのみ使用してください。
 >
 {style="tip"}
 
 #### Android {id="android"}
 
-Android エンジンは、SSL 設定を行うために [`sslManager`](https://api.ktor.io/ktor-client-android/io.ktor.client.engine.android/-android-engine-config/ssl-manager.html) プロパティを使用します。 
-このプロパティはパラメーターとして `HttpsURLConnection` を受け取り、`SSLSocketFactory` を渡すことができます。
+Android エンジンは、SSL 設定の構成に [`sslManager`](https://api.ktor.io/ktor-client-android/io.ktor.client.engine.android/-android-engine-config/ssl-manager.html) プロパティを使用します。
+このプロパティは、`SSLSocketFactory` を渡すことができるように `HttpsURLConnection` をパラメーターとして受け取ります。
 
 ```kotlin
 val androidClient = HttpClient(Android) {

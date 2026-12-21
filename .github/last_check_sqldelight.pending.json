@@ -1,9 +1,0 @@
-{
-  "docs/contributing.md": {
-    "langs": [
-      "ja",
-      "zh-Hans"
-    ],
-    "reason": "manual: the Korean particle 의 in place of の (P3-63); a code span written as bold (P3-60)"
-  }
-}

@@ -1,20 +1,8 @@
 {
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/deepseek-chat.md": {
-    "langs": [
-      "zh-Hant"
-    ],
-    "reason": "manual: a link dropped (P3-61)"
-  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat/openai-chat.md": {
     "langs": [
       "zh-Hans"
     ],
-    "reason": "manual: a code line missing from an old translation (P3-61)"
-  },
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.md": {
-    "langs": [
-      "zh-Hant"
-    ],
-    "reason": "manual: simplified Chinese characters, partly from the zh-TW glossary (P3-63)"
+    "reason": "incomplete translation (part 1/2): code block 17 (java) changed"
   }
 }

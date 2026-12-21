@@ -1,19 +1,19 @@
 # Gradle
 
-为了实现更高的自定义程度，您可以使用 Gradle DSL 显式声明数据库。
+要进行更多自定义，可以使用 Gradle DSL 显式声明数据库。
 
 ## SQLDelight 配置 {id="sqldelight-configuration"}
 
 ### `databases` {id="databases"}
 
-数据库容器。配置 SQLDelight 以使用指定名称创建每个数据库。
+数据库的容器。配置 SQLDelight 使用给定的名称创建每个数据库。
 
 === "Kotlin"
     ```kotlin
     sqldelight {
       databases {
         create("MyDatabase") {
-          // 在此处配置数据库。
+          // Database configuration here.
         }
       }
     }
@@ -23,7 +23,7 @@
     sqldelight {
       databases {
         MyDatabase {
-          // 在此处配置数据库。
+          // Database configuration here.
         }
       }
     }
@@ -35,15 +35,15 @@
 
 类型：`Property<Boolean>`
 
-用于原生目标。是否应自动链接 sqlite。
-当项目编译为动态框架（这是最近 KMP 版本中的默认设置）时，这会添加用于链接 sqlite 的必要元数据。
+适用于原生目标。是否应自动链接 sqlite。
+这会在项目编译为动态 framework（在 KMP 的最新版本中为默认设置）时添加链接 sqlite 所需的元数据。
 
-请注意，对于静态框架，此标志无效。
+请注意，对于静态 framework，该标志不起作用。
 导入该项目的 XCode 构建应将 `-lsqlite3` 添加到链接器标志中。
-或者通过 cocoapods 插件[添加项目依赖项](https://kotlinlang.org/docs/native-cocoapods-libraries.html)到 [sqlite3](https://cocoapods.org/pods/sqlite3) pod。
-另一个可能奏效的选择是将 `sqlite3` 添加到 cocoapods [`spec.libraries` 设置](https://guides.cocoapods.org/syntax/podspec.html#libraries)中，例如在 Gradle Kotlin DSL 中：`extraSpecAttributes["libraries"] = "'c++', 'sqlite3'"`。
+或者，通过 cocoapods 插件[添加对 sqlite3 pod 的项目依赖项](https://kotlinlang.org/docs/native-cocoapods-libraries.html)（针对 [sqlite3](https://cocoapods.org/pods/sqlite3)）。
+另一个可能有效的方法是将 `sqlite3` 添加到 cocoapods 的 [`spec.libraries` 设置](https://guides.cocoapods.org/syntax/podspec.html#libraries)中，例如在 Gradle Kotlin DSL 中：`extraSpecAttributes["libraries"] = "'c++', 'sqlite3'"`。
 
-默认为 `true`。
+默认值为 `true`。
 
 === "Kotlin"
     ```kotlin
@@ -79,7 +79,7 @@
 
 插件将在其中查找 `.sq` 和 `.sqm` 文件的文件夹集合。
 
-默认为 `src/[prefix]main/sqldelight`，其中前缀取决于所应用的 Kotlin 插件，例如多平台对应的 `common`。
+默认值为 `src/[prefix]main/sqldelight`，其中前缀取决于所应用的 Kotlin 插件，例如多平台为 `common`。
 
 === "Kotlin"
     ```kotlin
@@ -109,10 +109,10 @@
 
 类型：`DirectoryProperty`
 
-存储 `.db` 架构文件的目录，相对于项目根目录。
-这些文件用于验证迁移生成的数据库是否具有最新的架构。
+存放 `.db` 架构文件的目录，相对于项目根目录。
+这些文件用于验证迁移是否能生成包含最新架构的数据库。
 
-默认为 `null`。
+默认值为 `null`。
 如果为 `null`，则不会创建迁移验证任务。
 
 === "Kotlin"
@@ -130,7 +130,7 @@
 
 类型：`Project`
 
-（可选）指定对其他 Gradle 项目的架构依赖项[（见下文）](#schema-dependencies)。
+可选地指定对其他 gradle 项目的架构依赖项[（见下文）](#schema-dependencies)。
 
 === "Kotlin"
     ```kotlin
@@ -147,12 +147,12 @@
 
 类型：`String` 或 `Provider<MinimalExternalModuleDependency>`
 
-您想要针对的 SQL 方言。方言通过 Gradle 依赖项进行选择。
+要作为目标的 SQL 方言。方言通过 gradle 依赖项进行选择。
 这些依赖项可以指定为 `app.cash.sqldelight:{dialect module}:{{ versions.sqldelight }}`。
-有关可用方言，请参见下文。
+有关可用的方言，请参阅下文。
 
-对于 Android 项目，SQLite 版本会根据您的 `minSdk` 自动选择。
-否则默认为 SQLite 3.18。
+对于 Android 项目，SQLite 版本会根据你的 `minSdk` 自动选择。
+否则默认使用 SQLite 3.18。
 
 可用方言：
 
@@ -169,6 +169,7 @@
 * SQLite 3.38: `sqlite-3-38-dialect`
 * SQLite 3.39: `sqlite-3-39-dialect`
 * SQLite 3.44: `sqlite-3-44-dialect`
+* SQLite 3.45: `sqlite-3-45-dialect`
 
 === "Kotlin"
     ```kotlin
@@ -185,9 +186,9 @@
 
 类型：`Property<Boolean>`
 
-如果设置为 true，在构建过程中如果迁移文件中存在任何错误，构建将失败。
+如果设置为 true，迁移文件中如果存在任何错误，在构建过程中将会失败。
 
-默认为 `false`。
+默认值为 `false`。
 
 === "Kotlin"
     ```kotlin
@@ -204,9 +205,9 @@
 
 类型：`Property<Boolean>`
 
-如果设置为 true，在使用 `IS` 时，SQLDelight 不会替换为可为 null 类型值的相等性比较。
+如果设置为 true，当使用 `IS` 时，SQLDelight 将不会把可空类型值的相等比较进行替换。
 
-默认为 `false`。
+默认值为 `false`。
 
 === "Kotlin"
     ```kotlin
@@ -223,9 +224,9 @@
 
 类型：`Property<Boolean>`
 
-如果设置为 true，SQLDelight 将生成挂起查询方法，以便与异步驱动程序一起使用。
+如果设置为 true，SQLDelight 将生成挂起查询方法（suspending query methods），以供异步驱动程序使用。
 
-默认为 `false`。
+默认值为 `false`。
 
 === "Kotlin"
     ```kotlin
@@ -242,10 +243,10 @@
 
 类型：`Property<Boolean>`
 
-如果设置为 true，数据库的架构将从您的 `.sqm` 文件派生，就像已应用了每次迁移一样。
-如果为 false，您的架构将在 `.sq` 文件中定义。
+如果设置为 true，数据库的架构将从 `.sqm` 文件推导出来，如同已应用了每次迁移一样。
+如果为 false，则架构在 `.sq` 文件中定义。
 
-默认为 `false`。
+默认值为 `false`。
 
 === "Kotlin"
     ```kotlin
@@ -262,9 +263,9 @@
 
 类型：`Property<Boolean>`
 
-如果设置为 true，SQLDelight 将重写 `SELECT *` 语句以显式引用每个实际的结果列。
+如果设置为 true，SQLDelight 将重写 `SELECT *` 语句以显式引用实际返回的每个列。
 
-例如，下方的 `getAll` 查询
+例如，下面的 `getAll` 查询
 ```sql
 CREATE TABLE hockey_player (
   id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
@@ -277,7 +278,7 @@ SELECT * FROM hockey_player;
 ```
 将被重写为 `SELECT hockey_player.id, hockey_player.name, hockey_player.number FROM hockey_player;`。
 
-默认为 `true`。
+默认值为 `true`。
 
 === "Kotlin"
     ```kotlin
@@ -294,17 +295,17 @@ SELECT * FROM hockey_player;
 
 类型：`SetProperty<String>`
 
-一组 `table.column` 值，用于从生成的模型和扩展的 `SELECT *` 投影中省略这些列。
-表名和列名必须使用与 SQLDelight 架构源相同的大小写。
-这仅影响代码生成；不会更改 SQL 架构或生成的迁移输出。
+在生成的模型和展开的 `SELECT *` 投影中忽略的 `table.column` 值的集合。
+表名和列名必须与 SQLDelight 架构源中的大小写保持一致。
+这仅影响代码生成；它不会更改 SQL 架构或生成的迁移输出。
 
-这可用于在后续架构迁移删除列之前更新生成的 Kotlin API。
-如果配置的表或列不存在，或者模型绑定的 insert、`SELECT` 结果列或 `RETURNING` 子句显式列出了排除在代码生成之外的列，SQLDelight 将编译失败。
-由于这仅限代码生成，应用程序负责确保在删除任何仍然存在的排除列之前，可以从写入操作中省略这些列，例如通过使用可为 null 的列或默认值。
+这可用于在后续的架构迁移删除该列之前更新生成的 Kotlin API。
+如果配置的表或列不存在，或者与模型绑定的插入、`SELECT` 结果列或 `RETURNING` 子句显式列出了排除在代码生成之外的列，SQLDelight 将编译失败。
+由于这仅影响代码生成，因此应用程序需要负责确保任何仍然存在的被排除列在被删除之前可以从写入操作中忽略，例如通过使用可空列或默认值。
 
-如果您的 `.sq` 文件包含 `CREATE TABLE` 架构定义，请在物理架构迁移删除该列之前，将排除的列保留在架构定义中。移除对该列的显式查询引用，但保留反映当前数据库形态的架构源。
+如果你的 `.sq` 文件包含 `CREATE TABLE` 架构定义，请在物理架构迁移删除该列之前，将该排除的列保留在架构定义中。移除对该列的显式查询引用，但保留架构源以反映当前数据库的结构形态。
 
-默认为空。
+默认值为空。
 
 === "Kotlin"
     ```kotlin

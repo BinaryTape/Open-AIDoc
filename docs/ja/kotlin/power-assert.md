@@ -2,7 +2,7 @@
 <primary-label ref="experimental-opt-in"/>
 
 Kotlin Power-assertコンパイラプラグインは、コンテキスト情報を含む詳細な失敗メッセージを提供することで、デバッグ体験を向上させます。
-このプラグインは、失敗メッセージ内の中間値を自動的に生成することで、テストを記述するプロセスを簡素化します。
+失敗メッセージ内の中間値を自動的に生成することにより、テストの記述プロセスを簡略化します。
 複雑なアサーションライブラリを必要とせずに、テストが失敗した理由を理解するのに役立ちます。
 
 以下は、このプラグインによって提供されるメッセージの例です：
@@ -18,16 +18,16 @@ assert(hello.length == world.substring(1, 4).length) { "Incorrect length" }
 
 Power-assertプラグインの主な機能：
 
-* **強化されたエラーメッセージ**: アサーション内の変数や部分式の値をキャプチャして表示し、失敗の原因を明確に特定します。
-* **ランタイムライブラリ**: このライブラリは `@PowerAssert` アノテーションと `CallExplanation` クラスを提供します。これらにより、Power-assert 対応の関数をより見つけやすくし、コンパイラプラグインの変換と直接統合することで設定を容易にします。
-* **簡素化されたテスト**: 有益な失敗メッセージを自動的に生成するため、複雑なアサーションライブラリの必要性が減ります。
-* **複数の関数のサポート**: デフォルトでは `assert()` 関数の呼び出しを変換しますが、`require()`、`check()`、`assertTrue()` などの他の関数も変換できます。
+* **強化されたエラーメッセージ**: プラグインはアサーション内の変数や部分式の値をキャプチャして表示し、失敗の原因を明確に特定します。
+* **ランタイムライブラリ**: このライブラリは、`@PowerAssert`アノテーションと`CallExplanation`クラスを提供します。これらをコンパイラプラグインの変換と直接統合することで、Power-assertに対応した関数を見つけやすくし、設定を容易にします。
+* **テストの簡素化**: 有益な失敗メッセージを自動生成するため、複雑なアサーションライブラリの必要性が減ります。
+* **複数の関数のサポート**: デフォルトでは`assert()`関数の呼び出しを変換しますが、`require()`、`check()`、`assertTrue()`などの他の関数も変換できます。
 
 ## プラグインの適用 {id="apply-the-plugin"}
 
 ### Gradle {id="gradle"}
 
-Power-assertプラグインを有効にするには、`build.gradle(.kts)` ファイルを次のように設定します：
+Power-assertプラグインを有効にするには、`build.gradle(.kts)`ファイルを次のように設定します：
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -54,12 +54,18 @@ plugins {
 </tab>
 </tabs>
 
-Power-assertプラグインには、その動作をカスタマイズするためのいくつかのオプションがあります：
+Power-assertプラグインには、その動作をカスタマイズするためのいくつかのオプションが用意されています：
 
-* **`functions`**: 完全修飾された関数パスのリスト。Power-assertプラグインは、これらの関数への呼び出しを変換します。指定しない場合、デフォルトで `kotlin.assert()` の呼び出しのみが変換されます。
-* **`includedSourceSets`**: Power-assertプラグインが変換を行うGradleソースセットのリスト。指定しない場合、デフォルトですべての *テストソースセット (test source sets)* が変換されます。
+* **`functions`**: Power-assertプラグインが呼び出し時に変換する関数の完全修飾パスを一覧で指定します。指定しない場合、プラグインは`kotlin.assert()`の呼び出しのみを変換します。
+* **`compilationFilter`**: Power-assertプラグインをどのKotlinコンパイルに適用するかを制御します。独自のカスタムフィルターを作成することも、事前定義されたオプションを使用することもできます：
+  * `PowerAssertCompilationFilter.TESTS`: すべてのテストソースセットに適用されます（デフォルト）。
+  * `PowerAssertCompilationFilter.ALL`: すべてのソースセットに適用されます。
 
-動作をカスタマイズするには、ビルドスクリプトファイルに `powerAssert {}` ブロックを追加します：
+  > `compilationFilter`オプションは、Power-assertプラグインが変換するGradleソースセットを指定していた非推奨の`includedSourceSets`を置き換えたものです。これら2つのオプションは排他的であり、`includedSourceSets`が指定されている場合、`compilationFilter`は無視されます。
+  >
+  {style="note"}
+
+動作をカスタマイズするには、ビルドスクリプトファイルに`powerAssert {}`ブロックを追加します：
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -68,7 +74,9 @@ Power-assertプラグインには、その動作をカスタマイズするた�
 // build.gradle.kts
 powerAssert {
     functions = listOf("kotlin.assert", "kotlin.test.assertTrue", "kotlin.test.assertEquals", "kotlin.test.assertNull")
-    includedSourceSets = listOf("commonMain", "jvmMain", "jsMain", "nativeMain")
+    compilationFilter = PowerAssertCompilationFilter {
+        it.name in setOf("commonMain", "jvmMain", "jsMain", "nativeMain")
+    }
 }
 ```
 
@@ -79,15 +87,17 @@ powerAssert {
 // build.gradle
 powerAssert {
     functions = ["kotlin.assert", "kotlin.test.assertTrue", "kotlin.test.assertEquals", "kotlin.test.assertNull"]
-    includedSourceSets = ["commonMain", "jvmMain", "jsMain", "nativeMain"]
+    compilationFilter = PowerAssertCompilationFilter {
+        it.name in ["commonMain", "jvmMain", "jsMain", "nativeMain"]
+    }
 }
 ```
 
 </tab>
 </tabs>
 
-このプラグインは[試験的（Experimental）](components-stability.md#stability-levels-explained)であるため、アプリをビルドするたびに警告が表示されます。
-これらの警告を除外するには、`powerAssert {}` ブロックを宣言する前に `@OptIn` アノテーションを追加してください。
+このプラグインは[実験的（Experimental）](components-stability.md#stability-levels-explained)であるため、アプリをビルドするたびに警告が表示されます。
+これらの警告を抑止するには、`powerAssert {}`ブロックを宣言する前にこの`@OptIn`アノテーションを追加します：
 
 ```kotlin
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
@@ -100,7 +110,7 @@ powerAssert {
 
 ### Maven {id="maven"}
 
-MavenプロジェクトでPower-assertコンパイラプラグインを有効にするには、`pom.xml` ファイルの `kotlin-maven-plugin` の `<plugin>` セクションを更新します：
+MavenプロジェクトでPower-assertコンパイラプラグインを有効にするには、`pom.xml`ファイルの`kotlin-maven-plugin`の`<plugin>`セクションを更新します：
 
 ```xml
 <build>
@@ -146,11 +156,11 @@ MavenプロジェクトでPower-assertコンパイラプラグインを有効に
 </build>
 ```
 
-`function` オプションを使用して、Power-assertプラグインがどの関数を変換するかをカスタマイズできます。
-例えば、`kotlin.test.assertTrue()` や `kotlin.test.assertEquals()` などを含めることができます。
-指定しない場合、デフォルトで `kotlin.assert()` の呼び出しのみが変換されます。
+`function`オプションを使用して、Power-assertプラグインが変換する関数をカスタマイズできます。
+例えば、`kotlin.test.assertTrue()`や`kotlin.test.assertEquals()`などを含めることができます。
+指定しない場合、デフォルトでは`kotlin.assert()`の呼び出しのみが変換されます。
 
-このオプションを `kotlin-maven-plugin` の `<configuration>` セクションで指定します：
+このオプションは`kotlin-maven-plugin`の`<configuration>`セクションで指定します：
 
 ```xml
 <configuration>
@@ -167,7 +177,7 @@ MavenプロジェクトでPower-assertコンパイラプラグインを有効に
 
 このセクションでは、Power-assertコンパイラプラグインの使用例を紹介します。
 
-以下のすべての例について、ビルドスクリプトファイル `build.gradle.kts` または `pom.xml` の完全なコードを確認してください：
+これらすべての例に対応するビルドスクリプトファイル（`build.gradle.kts`または`pom.xml`）の完全なコードを参照してください：
 
 <tabs group="build-script">
 <tab title="Gradle (Kotlin)" group-key="kotlin">
@@ -364,13 +374,14 @@ powerAssert {
 </tab>
 </tabs>
 
-### `@PowerAssert` アノテーションが付加された関数 {id="powerassert-annotated-functions"}
+### `@PowerAssert`でアノテーションされた関数 {id="powerassert-annotated-functions"}
 
-関数に `@PowerAssert` アノテーションが付加されている場合、Power-assert プラグインはその関数への呼び出しを自動的に変換します。ビルド設定で関数を登録する必要はありません。
+関数に`@PowerAssert`がアノテーションされている場合、Power-assertプラグインはその呼び出しを自動的に変換します。
+ビルド設定で関数を登録する必要はありません。
 
-自身でアサーション関数を宣言する際に `@PowerAssert` アノテーションを追加することも、[Power-assert をサポートしているライブラリ](#add-support-for-power-assert-to-your-library)を使用してアノテーション付きの関数を利用することもできます。
+アサーション関数を独自に宣言するときに`@PowerAssert`アノテーションを追加することも、[Power-assertをサポートするライブラリ](#add-support-for-power-assert-to-your-library)を使用してアノテーション付きの関数を利用することもできます。
 
-詳細な失敗メッセージを取得するには、プロジェクトで Power-assert プラグインを有効にした状態で関数を呼び出します：
+詳細な失敗メッセージを取得するには、プロジェクトでPower-assertプラグインを有効にした状態で関数を呼び出します：
 
 ```kotlin
 import kotlin.test.Test
@@ -382,7 +393,7 @@ class SampleTest {
     @Test
     fun testAnnotatedFunction() {
         val subject: Any? = Mascot(name = "Unknown")
-        // ライブラリ内で assertThat() に @PowerAssert が付加されている場合、
+        // ライブラリ内で assertThat() に @PowerAssert が付与されている場合、
         // プラグインはこの呼び出しを自動的に変換します
         assertThat(subject) {
             require(subject is Mascot)
@@ -392,7 +403,7 @@ class SampleTest {
 }
 ```
 
-プラグインは、中間式の値を含む詳細な失敗メッセージを提供します：
+プラグインは、中間の式の値を含む詳細な失敗メッセージを提供します：
 
 ```text
 check(subject.name == "Kodee")
@@ -402,9 +413,9 @@ check(subject.name == "Kodee")
       Mascot(name=Unknown)
 ```
 
-### assert 関数 {id="assert-function"}
+### assert関数 {id="assert-function"}
 
-`assert()` 関数を使用した以下のテストを考えてみましょう：
+`assert()`関数を使用した次のテストを考えてみましょう：
 
 ```kotlin
 import kotlin.test.Test
@@ -420,7 +431,7 @@ class SampleTest {
 }
 ```
 
-Power-assert プラグインを有効にして `testFunction()` テストを実行すると、明示的な失敗メッセージが表示されます：
+Power-assertプラグインを有効にして`testFunction()`テストを実行すると、次のようなわかりやすい失敗メッセージが表示されます：
 
 ```text
 Incorrect length
@@ -431,8 +442,8 @@ assert(hello.length == world.substring(1, 4).length) { "Incorrect length" }
                     false
 ```
 
-より完全なエラーメッセージを取得するには、変数をテスト関数のパラメータに常にインライン化してください。
-以下のテスト関数を考えてみましょう：
+より完全なエラーメッセージを取得するには、変数をテスト関数のパラメータ内に常にインライン展開してください。
+次のテスト関数を考えてみましょう：
 
 ```kotlin
 class ComplexExampleTest {
@@ -449,7 +460,7 @@ class ComplexExampleTest {
 }
 ```
 
-実行されたコードの出力では、問題の原因を特定するのに十分な情報が得られません：
+実行されたコードの出力には、問題の原因を見つけるのに十分な情報が含まれていません：
 
 ```text
 assert(isValidName && isValidAge)
@@ -457,7 +468,7 @@ assert(isValidName && isValidAge)
        true           false
 ```
 
-変数を `assert()` 関数内にインライン化します：
+変数を`assert()`関数内にインライン化します：
 
 ```kotlin
 class ComplexExampleTest {
@@ -472,7 +483,7 @@ class ComplexExampleTest {
 }
 ```
 
-実行後、何が間違っていたのかについて、より詳細な情報を得ることができます：
+実行後、何が問題だったのかについてより明確な情報が得られます：
 
 ```text
 assert(person.name.startsWith("A") && person.name.length > 3 && person.age > 20 && person.age < 29)
@@ -482,13 +493,13 @@ assert(person.name.startsWith("A") && person.name.length > 3 && person.age > 20 
        Person(name=Alice, age=10)     Person(name=Alice, age=10)
 ```
 
-### assert 関数以外のサポート {id="beyond-assert-function"}
+### assert関数以外のサポート {id="beyond-assert-function"}
 
-Power-assert プラグインは、デフォルトで変換される `assert` 以外にも、さまざまな関数を変換できます。
-`require()`、`check()`、`assertTrue()`、`assertEqual()` などの関数も、最後のパラメータとして `String` または `() -> String` の値を受け取ることができる形式であれば、変換可能です。
+Power-assertプラグインは、デフォルトで変換される`assert`だけでなく、様々な関数を変換できます。
+最後のパラメータとして`String`または`() -> String`の値を受け取ることができるシグネチャを持っていれば、`require()`、`check()`、`assertTrue()`、`assertEqual()`などの関数も変換できます。
 
-テストで新しい関数を使用する前に、ビルドファイルにその関数を追加してください。
-例えば、`require()` 関数の場合：
+テストで新しい関数を使用する前に、ビルドファイルに関数を追加してください。
+例えば、`require()`関数の場合は次のようになります：
 
 <tabs group="build-script">
 <tab title="Gradle (Kotlin)" group-key="kotlin">
@@ -530,7 +541,7 @@ powerAssert {
 </tab>
 </tabs>
 
-関数を追加すると、テストで使用できるようになります：
+関数を追加した後は、テストで使用できます：
 
 ```kotlin
 class RequireExampleTest {
@@ -543,7 +554,7 @@ class RequireExampleTest {
 }
 ```
 
-この例の出力では、Power-assert プラグインを使用して、失敗したテストに関する詳細な情報が表示されます：
+この例の出力では、Power-assertプラグインを使用して、失敗したテストに関する詳細情報が提供されます：
 
 ```text
 Value should not be empty
@@ -552,12 +563,12 @@ require(value.isNotEmpty()) { "Value should not be empty" }
         ""    false
 ```
 
-メッセージには失敗に至った中間値が表示され、デバッグが容易になります。
+メッセージには失敗につながった中間値が表示され、デバッグが容易になります。
 
-<!-- ### 関数呼び出しのトレース
+<!-- ### Function call tracing
 
-このプラグインは、Rustの `dbg!` マクロに似た関数呼び出しのトレースをサポートしています。
-関数呼び出しとその結果をトレースして出力するために使用します：
+The plugin supports function call tracing, which is similar to Rust's `dbg!` macro.
+Use it to trace and print function calls and their results:
 
 ```kotlin
 class FunctionTrailingExampleTest {
@@ -573,7 +584,7 @@ class FunctionTrailingExampleTest {
 }
 ```
 
-出力には関数呼び出しの中間結果が表示されます：
+The output shows the intermediate results of functions calls:
 
 ```text
 assert(exampleFunction(2, 3) + exampleFunction(1, 2) == 9)
@@ -582,10 +593,10 @@ assert(exampleFunction(2, 3) + exampleFunction(1, 2) == 9)
 ```
 -->
 
-### ソフトアサーション {id="soft-assertions"}
+### ソフトアサーション（Soft assertions） {id="soft-assertions"}
 
-Power-assert プラグインはソフトアサーション（Soft assertions）をサポートしています。これは、テストを即座に失敗させるのではなく、アサーションの失敗を収集し、テスト実行の最後にそれらを報告するものです。
-これは、最初の失敗で止まることなく、1回の実行ですべてのアサーションの失敗を確認したい場合に便利です。
+Power-assertプラグインは、テストを即座に失敗させるのではなく、アサーションの失敗を収集してテスト実行の最後にまとめて報告する「ソフトアサーション」をサポートしています。
+これは、最初のエラーで停止することなく、1回の実行ですべてのアサーションの失敗を確認したい場合に便利です。
 
 ソフトアサーションを有効にするには、エラーメッセージを収集する方法を実装します：
 
@@ -613,7 +624,7 @@ class AssertScopeImpl : AssertScope {
 }
 ```
 
-Power-assert プラグインでこれらの関数を利用できるように、ビルドファイルに追加します：
+これらの関数をビルドファイルに追加して、Power-assertプラグインで使用できるようにします：
 
 <tabs group="build-script">
 <tab title="Gradle (Kotlin)" group-key="kotlin">
@@ -657,11 +668,11 @@ powerAssert {
 </tab>
 </tabs>
 
-> `AssertScope.assert()` 関数を宣言したパッケージのフルネームを指定する必要があります。
+> `AssertScope.assert()`関数を宣言したパッケージの完全修飾名を指定する必要があります。
 >
 {style="tip"}
 
-その後、テストコードで使用できます：
+その後、テストコード内でこれを使用できます：
 
 ```kotlin
 // assertSoftly() 関数をインポート
@@ -690,7 +701,7 @@ class SoftAssertExampleTest1 {
 }
 ```
 
-出力では、すべての `assert()` 関数のエラーメッセージが次々と表示されます：
+出力では、すべての`assert()`関数のエラーメッセージが順次出力されます：
 
 ```text
 Charlie has an invalid salary: 40000
@@ -706,18 +717,18 @@ assert(employee.age < 100) { "${employee.name} has an invalid age: ${employee.ag
        Employee(name=Dave, age=150, salary=70000)
 ```
 
-## ライブラリに Power-assert のサポートを追加する {id="add-support-for-power-assert-to-your-library"}
+## ライブラリにPower-assertのサポートを追加する {id="add-support-for-power-assert-to-your-library"}
 
-ライブラリの作者であれば、Power-assert ランタイムライブラリの `@PowerAssert` アノテーションと `CallExplanation` クラスを使用して、自身のライブラリに Power-assert のサポートをそのまま（out-of-the-box）追加できます。
+ライブラリの作者であれば、Power-assertランタイムライブラリの`@PowerAssert`アノテーションと`CallExplanation`クラスを使用して、自身のライブラリにそのまま使える（out-of-the-box）Power-assertサポートを追加できます。
 
-### `@PowerAssert` アノテーション {id="the-powerassert-annotation"}
+### `@PowerAssert`アノテーション {id="the-powerassert-annotation"}
 
-[`@PowerAssert` アノテーション](https://github.com/JetBrains/kotlin/blob/master/plugins/power-assert/power-assert-runtime/src/commonMain/kotlin/kotlin/powerassert/PowerAssert.kt)は、関数を Power-assert 対応としてマークします。ライブラリのユーザーがプロジェクトで Power-assert コンパイラプラグインを使用しており、アノテーションが付加された関数を呼び出すと、追加のビルド設定なしで呼び出しが自動的に変換されます。
+[`@PowerAssert`アノテーション](https://github.com/JetBrains/kotlin/blob/master/plugins/power-assert/power-assert-runtime/src/commonMain/kotlin/kotlin/powerassert/PowerAssert.kt)は、関数がPower-assertに対応していることを示します。ライブラリのユーザーのプロジェクトにPower-assertコンパイラプラグインが導入されていれば、アノテーションが付与された関数を呼び出す際に、追加のビルド設定なしで呼び出しが自動的に変換されます。
 
-ライブラリに Power-assert のサポートを追加するには：
+ライブラリにPower-assertのサポートを追加するには：
 
-1. ビルドファイルで [Power-assert プラグインを適用します](#apply-the-plugin)。
-2. Maven の場合は、Power-assert ランタイムライブラリを依存関係として追加します：
+1. ビルドファイルで[Power-assertプラグインを適用します](#apply-the-plugin)。
+2. Mavenの場合は、Power-assertランタイムライブラリを依存関係として追加します：
 
    ```xml
    <!-- pom.xml -->
@@ -730,9 +741,9 @@ assert(employee.age < 100) { "${employee.name} has an invalid age: ${employee.ag
    </dependencies>
    ```
 
-   Gradle の場合、この依存関係は Power-assert コンパイラプラグインと共に自動的に追加されます。
+   Gradleの場合、この依存関係はPower-assertコンパイラプラグインによって自動的に追加されます。
 
-3. アサーション関数に `@PowerAssert` を付加します：
+3. アサーション関数に`@PowerAssert`を付与します：
 
    ```kotlin
    import kotlin.powerassert.PowerAssert
@@ -766,27 +777,28 @@ assert(employee.age < 100) { "${employee.name} has an invalid age: ${employee.ag
    }
    ```
 
-    * `PowerAssert.explanation` プロパティは、呼び出し箇所の情報を含む `CallExplanation` オブジェクトへのアクセスを提供します。
-    * `toDefaultMessage()` 関数は、標準的な Power-assert 失敗メッセージをレンダリングします。
-    * `message` パラメータに付加された `@PowerAssert.Ignore` アノテーションは、それを失敗メッセージから除外します。
+    * `PowerAssert.explanation`プロパティを使用すると、呼び出し元（コールサイト）の情報を含む`CallExplanation`オブジェクトにアクセスできます。
+    * `toDefaultMessage()`関数は、標準的なPower-assertの失敗メッセージをレンダリングします。
+    * `message`パラメータに付与された`@PowerAssert.Ignore`アノテーションは、そのパラメータを失敗メッセージから除外します。
 
-コンパイラプラグインは `@PowerAssert` アノテーションを検出し、コンパイル時に関数への呼び出しを変換します。
+コンパイラプラグインは`@PowerAssert`アノテーションを検出し、コンパイル時に関数の呼び出しを変換します。
 
-> 完全な例については、[`kotlin-test-power-assert`](https://github.com/bnorm/power-assert-examples/tree/main/kotlin-test-power-assert) プロジェクトを確認してください。
+> 完全な例については、[`kotlin-test-power-assert`](https://github.com/bnorm/power-assert-examples/tree/main/kotlin-test-power-assert)プロジェクトを参照してください。
 >
 {style="tip"}
 
-### `CallExplanation` クラス {id="the-callexplanation-class"}
+### `CallExplanation`クラス {id="the-callexplanation-class"}
 
-[`CallExplanation`](https://github.com/JetBrains/kotlin/blob/master/plugins/power-assert/power-assert-runtime/src/commonMain/kotlin/kotlin/powerassert/CallExplanation.kt) クラスは、中間式の値を含む、呼び出し箇所に関する詳細な情報を提供します。これにより、アサーション失敗時の動的なメッセージレンダリングや、外部ツールとのより良い統合が可能になります。
+[`CallExplanation`](https://github.com/JetBrains/kotlin/blob/master/plugins/power-assert/power-assert-runtime/src/commonMain/kotlin/kotlin/powerassert/CallExplanation.kt)クラスは、中間式の値を含む呼び出し元（コールサイト）の詳細情報を提供します。
+これにより、アサーション失敗時の動的なメッセージレンダリングや、外部ツールとのより優れた統合が可能になります。
 
-ライブラリ内の関数に `@PowerAssert` が付加され、コンパイラプラグインが適用されている場合、各呼び出し箇所で変換が自動的に実行されます。`PowerAssert.explanation` プロパティは、関数本体の内部で `CallExplanation` オブジェクトへのアクセスを提供します。
+ライブラリ内の関数に`@PowerAssert`が付与され、コンパイラプラグインが適用されている場合、変換は各呼び出し元で自動的に実行されます。`PowerAssert.explanation`プロパティにより、関数本体の内部から`CallExplanation`オブジェクトへのアクセスが可能になります。
 
-> `PowerAssert.explanation` プロパティは、アノテーション付きの関数が Java から呼び出された場合、Power-assert プラグインが適用されていないプロジェクトから呼び出された場合、または[リフレクション](reflection.md)経由で呼び出された場合に `null` を返すことがあります。
+> アノテーションが付与された関数がJavaから呼び出された場合、Power-assertプラグインが適用されていないプロジェクトから呼び出された場合、または[リフレクション](reflection.md)経由で呼び出された場合、`PowerAssert.explanation`プロパティは`null`を返すことがあります。
 >
 {style="note"}
 
-以下は、`@PowerAssert` アノテーションが付加された関数内で `CallExplanation` を使用してソースコード情報を抽出し、カスタム失敗メッセージを作成する例です：
+以下は、`@PowerAssert`アノテーション付き関数内で`CallExplanation`を使用してソースコード情報を抽出し、カスタムの失敗メッセージを構築する方法の例です：
 
 ```kotlin
 package kotlinx.test.fluent
@@ -824,16 +836,16 @@ fun AssertScope<*>.require(condition: Boolean) {
 }
 ```
 
-この例では、`check()` 関数は後で報告するために失敗を収集し、`require()` 関数は即座に失敗します。どちらの関数も `CallExplanation` を使用して失敗した条件のソースコードを抽出し、それを失敗メッセージに含めています。
+この例では、`check()`関数は後で報告するために失敗を収集し、`require()`関数は即座に失敗させます。どちらの関数も`CallExplanation`を使用して失敗した条件のソースコードを抽出し、失敗メッセージに含めています。
 
-> 完全な例については、[`fluent-assert`](https://github.com/bnorm/power-assert-examples/tree/main/fluent-assert) プロジェクトを確認してください。
+> 完全な例については、[`fluent-assert`](https://github.com/bnorm/power-assert-examples/tree/main/fluent-assert)プロジェクトを参照してください。
 >
 {style="tip"}
 
 ## 次のステップ {id="what-s-next"}
 
-サンプルプロジェクトを確認してください：
+サンプルプロジェクトをご覧ください：
 
-* [プラグインが有効なシンプルなプロジェクト](https://github.com/JetBrains/kotlin/tree/master/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/powerAssertSourceSets)
-* [より複雑なマルチソースセットのプロジェクト](https://github.com/JetBrains/kotlin/tree/master/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/powerAssertSimple)
-* [ランタイムライブラリの機能を試すための例のコレクション](https://github.com/bnorm/power-assert-examples#power-assert-examples)
+* [プラグインが有効化されたシンプルなプロジェクト](https://github.com/JetBrains/kotlin/tree/master/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/powerAssertSourceSets)
+* [複数のソースセットを持つより複雑なプロジェクト](https://github.com/JetBrains/kotlin/tree/master/libraries/tools/kotlin-gradle-plugin-integration-tests/src/test/resources/testProject/powerAssertSimple)
+* [ランタイムライブラリの機能を試すためのサンプルコレクション](https://github.com/bnorm/power-assert-examples#power-assert-examples)

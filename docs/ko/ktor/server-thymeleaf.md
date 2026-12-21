@@ -10,18 +10,21 @@
 
 <tldr>
 <p>
-<b>필요한 의존성</b>: <code>io.ktor:%artifact_name%</code>
+<b>필수 의존성</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="thymeleaf"/>
+
 <p>
     <b>코드 예제</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">네이티브 서버</Links> 지원</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있습니다.">네이티브 서버</Links> 지원</b>: ✖️
 </p>
+
 </tldr>
 
 Ktor에서는 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf) 플러그인을 설치하여 애플리케이션 내에서 [Thymeleaf 템플릿](https://www.thymeleaf.org/)을 뷰로 사용할 수 있습니다.
@@ -29,21 +32,22 @@ Ktor에서는 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 ## 의존성 추가 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가합니다:
+    <code>%plugin_name%</code>을(를) 사용하려면 <code>%artifact_name%</code> 아티팩트를 빌드 스크립트에 추가합니다:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용합니다.
+            위의 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            위 코드 스니펫은 Ktor 의존성을 지정하기 위해 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 버전 카탈로그</a>를 사용합니다.
+            위의 코드 스니펫은 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor 버전 카탈로그</a>를 사용하여 Ktor 의존성을 지정합니다.
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -55,15 +59,15 @@ Ktor에서는 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 
 <p>
     애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면,
-    지정된 <Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
-    다음 예제는 <code>%plugin_name%</code>을 설치하는 방법을 보여줍니다:
+    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
+    다음 예제는 <code>%plugin_name%</code>을(를) 설치하는 방법을 보여줍니다:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 함수 호출 내부에서 설치.
+        <code>embeddedServer()</code> 함수 호출 내에서 설치.
     </li>
     <li>
-        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내부에서 설치.
+        <code>Application</code> 클래스에 명시적으로 정의된 <code>module()</code> 확장 함수 내에서 설치.
     </li>
 </list>
 <Tabs>
@@ -77,7 +81,7 @@ Ktor에서는 [Thymeleaf](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.serv
 
 ## Thymeleaf 구성 {id="configure"}
 ### 템플릿 로딩 구성 {id="template_loading"}
-`install` 블록 내에서 `ClassLoaderTemplateResolver`를 구성할 수 있습니다. 예를 들어, 아래 코드 스니펫은 Ktor가 현재 클래스패스를 기준으로 `templates` 패키지에서 `*.html` 템플릿을 찾을 수 있도록 설정합니다:
+`install` 블록 내에서 `ClassLoaderTemplateResolver`를 구성할 수 있습니다. 예를 들어 아래의 코드 스니펫을 사용하면 Ktor가 현재 클래스패스를 기준으로 `templates` 패키지에서 `*.html` 템플릿을 찾을 수 있습니다:
 ```kotlin
 import io.ktor.server.application.*
 import io.ktor.server.thymeleaf.*
@@ -109,7 +113,7 @@ fun Application.module() {
 data class User(val id: Int, val name: String)
 ```
 
-지정된 [라우트](server-routing.md)에 템플릿을 사용하려면 다음과 같이 `call.respond` 메서드에 [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html)를 전달하세요:
+지정된 [라우트](server-routing.md)에 템플릿을 사용하려면 다음과 같이 [ThymeleafContent](https://api.ktor.io/ktor-server-thymeleaf/io.ktor.server.thymeleaf/-thymeleaf-content/index.html)를 `call.respond` 메서드에 전달합니다:
 ```kotlin
 get("/index") {
     val sampleUser = User(1, "John")
@@ -160,4 +164,4 @@ data class User(val id: Int, val name: String)
 
 ```
 
-전체 예제는 여기에서 확인할 수 있습니다: [thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload).
+전체 예제는 다음 링크에서 확인할 수 있습니다: [thymeleaf-auto-reload](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/thymeleaf-auto-reload).

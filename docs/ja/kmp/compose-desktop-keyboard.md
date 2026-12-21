@@ -1,18 +1,26 @@
 [//]: # (title: キーボードイベント)
 
-Compose Multiplatform for desktop では、以下の 2 つの異なるスコープでイベントハンドラーを設定することで、キーボードイベントを管理できます。
+デスクトップ向けの Compose Multiplatform では、2 つの異なるスコープでイベントハンドラーを設定することにより、キーボードイベントを管理できます。
 
-* フォーカスされている要素に基づいたイベントハンドラー。
-* ウィンドウスコープのイベントハンドラー。
+* フォーカスされている要素に基づくイベントハンドラー。
+* ウィンドウスコープ内のイベントハンドラー。
 
-## フォーカスされたコンポーネントにおけるイベント {id="events-in-a-focused-component"}
+> このガイドのサンプルは実行可能なデスクトップアプリです。試すには次の手順に従います。
+> 1. [Kotlin Multiplatform IDE プラグイン](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)
+> または[オンラインウィザード](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)を使用して、Compose Multiplatform プロジェクトを作成します。
+> 2. デスクトップのエントリーポイントファイル（例: `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`）を開きます。
+> 3. その内容を提供されたサンプルで置き換えます。
+>
+{style="note" id="desktop-snippets-intro"}
+
+## フォーカスされたコンポーネント内のイベント {id="events-in-a-focused-component"}
 
 このアプローチでは、キーボードのキーを押すと、現在フォーカスされているコンポーネントのイベントハンドラーがトリガーされます。
 
-一般的なシナリオは、`TextField` のようなアクティブなコントロールに対してキーボードハンドラーを定義することです。キーイベントがデフォルトのアクションをトリガーする前にインターセプトするには、`onKeyEvent` と `onPreviewKeyEvent` の両方のモディファイアを使用できます。
-`onKeyEvent` モディファイアでは個々のキーストロークを処理でき、`onPreviewKeyEvent` はショートカットの定義に適しています。
+典型的なシナリオは、`TextField` などのアクティブなコントロールに対してキーボードハンドラーを定義することです。キーイベントがデフォルトのアクションをトリガーする前にインターセプトするには、`onKeyEvent` と `onPreviewKeyEvent` の両方の修飾子を使用できます。
+`onKeyEvent` 修飾子を使用すると個々のキーストロークを処理でき、ショートカットを定義する場合は `onPreviewKeyEvent` が適しています。
 
-次の例は、<shortcut>Ctrl</shortcut> を押しながら押されたキーに応じて、異なるアクションを実行する `TextField` のインタラクションを示しています。
+以下のサンプルは、<shortcut>Ctrl</shortcut> を押しながら押下されたキーに応じて異なるアクションを実行する `TextField` のインタラクションを示しています。
 このコードを `sharedUI/src/jvmMain/kotlin` の `main.kt` ファイルに追加してください。
 
 ```kotlin
@@ -69,12 +77,12 @@ fun main() = singleWindowApplication (title = "Key events") {
 
 <img src="compose-desktop-key-focus.animated.gif" alt="Keyboard events in a focused component" width="600" preview-src="compose-desktop-key-focus.png"/>
 
-## ウィンドウスコープにおけるイベント {id="events-in-a-window-scope"}
+## ウィンドウスコープ内のイベント {id="events-in-a-window-scope"}
 
-現在のウィンドウ内で常にアクティブなキーボードイベントハンドラーを定義するには、`Window`、`singleWindowApplication`、および `Dialog` 関数で使用可能な `onPreviewKeyEvent` および `onKeyEvent` パラメーターを使用します。
-これらは、イベントが消費されなかった場合のディスパッチ方法が異なります。`onPreviewKeyEvent` はイベントを最初の子要素にディスパッチし、`onKeyEvent` はコンポーザブルの親にディスパッチします。通常、画面全体のキーボードショートカットも実装できるため、イベントをインターセプトするには `onPreviewKeyEvent` が好まれます。
+現在のウィンドウ内で常にアクティブなキーボードイベントハンドラーを定義するには、`Window`、`singleWindowApplication`、および `Dialog` 関数で利用可能な `onPreviewKeyEvent` パラメーターと `onKeyEvent` パラメーターを使用します。
+これらは、イベントが消費（処理）されなかった場合のディスパッチ方法が異なります。`onPreviewKeyEvent` はイベントを最初の子にディスパッチし、`onKeyEvent` はコンポーザブルの親にディスパッチします。通常、イベントをインターセプトするには `onPreviewKeyEvent` が好まれます。画面全体のキーボードショートカットの実装も可能になるためです。
 
-次のサンプルは、`Escape` を押してポップアップダイアログを閉じる操作や、<shortcut>Ctrl+Shift+C</shortcut> ショートカットを押してウィンドウの内容を変更するなどのウィンドウインタラクションを示しています。
+以下のサンプルは、`Escape` を押してポップアップダイアログを閉じる操作や、<shortcut>Ctrl+Shift+C</shortcut> ショートカットを押してウィンドウのコンテンツを変更する操作など、ウィンドウのインタラクションを示しています。
 このコードを `sharedUI/src/jvmMain/kotlin` の `main.kt` ファイルに追加してください。
 
 ```kotlin
@@ -163,5 +171,5 @@ fun App() {
 
 ## 次のステップ {id="what-s-next"}
 
-* 詳細は [API リファレンス](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/key/package-summary#keyinputfilter)を参照してください。
+* 詳細については、[API リファレンス](https://developer.android.com/reference/kotlin/androidx/compose/ui/input/key/package-summary#keyinputfilter)を参照してください。
 * [その他のデスクトップコンポーネント](https://github.com/JetBrains/compose-multiplatform/tree/master/tutorials#desktop)に関するチュートリアルを確認してください。

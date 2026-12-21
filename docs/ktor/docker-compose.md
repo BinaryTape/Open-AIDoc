@@ -14,18 +14,17 @@
                 href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/tutorial-server-docker-compose">tutorial-server-docker-compose</a>
         </p>
     </tldr>
-    <p>在本主题中，我们将向你展示如何在
-        <a href="https://docs.docker.com/compose/">Docker Compose</a> 下运行服务端 Ktor 应用程序。我们将使用在
-        <Links href="server-integrate-database.md" summary="了解如何使用 Exposed SQL 库将 Ktor 服务连接到数据库仓库。">集成数据库</Links> 教程中创建的项目，该项目使用
+    <p>在本篇中，我们将向您展示如何在
+        <a href="https://docs.docker.com/compose/">Docker Compose</a> 下运行服务器端 Ktor 应用程序。我们将使用在
+        <Links href="server-integrate-database.md" summary="了解使用 Exposed SQL 库将 Ktor 服务连接到数据库仓库的过程。">集成数据库</Links>教程中创建的项目，该教程使用
         <a href="https://github.com/JetBrains/Exposed">Exposed</a> 连接到
         <a href="https://www.postgresql.org/docs/">PostgreSQL</a> 数据库，其中数据库和 Web 应用程序分别独立运行。</p>
     <chapter title="准备应用程序" id="prepare-app">
         <chapter title="提取数据库设置" id="extract-db-settings">
             <p>
-                在 <a href="server-integrate-database.md#config-db-connection">集成数据库</a> 教程中创建的项目使用硬编码的属性来建立数据库连接。</p>
+                在<a href="server-integrate-database.md#config-db-connection">集成数据库</a>教程中创建的项目使用硬编码的特性来建立数据库连接。</p>
             <p>
-                让我们将 PostgreSQL 数据库的连接设置提取到一个
-                <Links href="server-configuration-file.topic" summary="了解如何在配置文件中配置各种服务器参数。">自定义配置组</Links> 中。
+                让我们将 PostgreSQL 数据库的连接设置提取到<Links href="server-configuration-file.topic" summary="了解如何在配置文件中配置各种服务器参数。">自定义配置组</Links>中。
             </p>
             <procedure>
                 <step>
@@ -67,10 +66,9 @@
             </procedure>
         </chapter>
         <chapter title="配置 Ktor 插件" id="configure-ktor-plugin">
-            <p>为了在 Docker 上运行，应用程序需要将所有必需的文件部署到容器中。根据你使用的构建系统，
-                可以使用不同的插件来实现此目的：</p>
+            <p>为了在 Docker 上运行，应用程序需要将所有必需的文件部署到容器中。根据所使用的构建系统，可以通过不同的插件来完成此操作：</p>
             <list>
-                <li><Links href="server-fatjar.md" summary="了解如何使用 Ktor Gradle 插件创建和运行可执行的 fat JAR。">使用 Ktor Gradle 插件创建 fat JAR</Links></li>
+                <li><Links href="server-fatjar.md" summary="了解如何使用 Ktor Gradle 插件创建和运行可执行 fat JAR。">使用 Ktor Gradle 插件创建 fat JAR</Links></li>
                 <li><Links href="maven-assembly-plugin.md" summary="示例项目：tutorial-server-get-started-maven">使用 Maven Assembly 插件创建 fat JAR</Links></li>
             </list>
             <p>在我们的示例中，Ktor 插件已在
@@ -83,9 +81,9 @@
     <chapter title="配置 Docker" id="configure-docker">
         <chapter title="准备 Docker 镜像" id="prepare-docker-image">
             <p>
-                要将应用程序容器化，请在项目的根目录下创建一个新的
+                要将应用程序 Docker 化，请在项目的根目录下创建一个新的
                 <Path>Dockerfile</Path>
-                并插入以下内容：
+                并添加以下内容：
             </p>
             <code-block lang="Docker" code="# Stage 1: Cache Gradle dependencies&#10;FROM gradle:latest AS cache&#10;RUN mkdir -p /home/gradle/cache_home&#10;ENV GRADLE_USER_HOME=/home/gradle/cache_home&#10;COPY build.gradle.* gradle.properties /home/gradle/app/&#10;COPY gradle /home/gradle/app/gradle&#10;WORKDIR /home/gradle/app&#10;RUN gradle dependencies --no-daemon&#10;&#10;# Stage 2: Build Application&#10;FROM gradle:latest AS build&#10;COPY --from=cache /home/gradle/cache_home /home/gradle/.gradle&#10;COPY --chown=gradle:gradle . /home/gradle/src&#10;WORKDIR /home/gradle/src&#10;# Build the fat JAR, Gradle also supports shadow&#10;# and boot JAR by default.&#10;RUN gradle buildFatJar --no-daemon&#10;&#10;# Stage 3: Create the Runtime Image&#10;FROM amazoncorretto:22 AS runtime&#10;EXPOSE 8080&#10;RUN mkdir /app&#10;COPY --from=build /home/gradle/src/build/libs/*.jar /app/ktor-docker-sample.jar&#10;ENTRYPOINT [&quot;java&quot;,&quot;-jar&quot;,&quot;/app/ktor-docker-sample.jar&quot;]"/>
             <tip>
@@ -93,7 +91,7 @@
             </tip>
             <tip id="jdk_image_replacement_tip">
               <p>
-               本示例使用的是 Amazon Corretto Docker 镜像，但你也可以将其替换为任何其他合适的替代方案，例如：
+               本示例使用 Amazon Corretto Docker 镜像，但您可以将其替换为任何其他合适的备选项，例如：
               </p>
               <list>
                 <li><a href="https://hub.docker.com/_/eclipse-temurin">Eclipse Temurin</a></li>
@@ -104,15 +102,15 @@
             </tip>
         </chapter>
         <chapter title="配置 Docker Compose" id="configure-docker-compose">
-            <p>在项目的根目录下，创建一个新的
+            <p>在项目的根目录中，创建一个新的
                 <Path>compose.yml</Path>
                 文件并添加以下内容：
             </p>
             <code-block lang="yaml" code="services:&#10;  web:&#10;    build: .&#10;    ports:&#10;      - &quot;8080:8080&quot;&#10;    depends_on:&#10;      db:&#10;        condition: service_healthy&#10;  db:&#10;    image: postgres&#10;    volumes:&#10;      - ./tmp/db:/var/lib/postgresql/data&#10;    environment:&#10;      POSTGRES_DB: ktor_tutorial_db&#10;      POSTGRES_HOST_AUTH_METHOD: trust&#10;    ports:&#10;      - &quot;5432:5432&quot;&#10;    healthcheck:&#10;      test: [ &quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot; ]&#10;      interval: 1s"/>
             <list>
-                <li><code>web</code> 服务用于运行打包在<a href="#prepare-docker-image">镜像</a>内的 Ktor 应用程序。
+                <li><code>web</code> 服务用于运行打包在<a href="#prepare-docker-image">镜像</a>中的 Ktor 应用程序。
                 </li>
-                <li><code>db</code> 服务使用 <code>postgres</code> 镜像来创建用于存储任务的
+                <li><code>db</code> 服务使用 <code>postgres</code> 镜像创建用于存储任务的
                     <code>ktor_tutorial_db</code> 数据库。
                 </li>
             </list>
@@ -122,7 +120,7 @@
         <procedure>
             <step>
                 <p>
-                    运行以下命令以创建包含你的 Ktor 应用程序的 <a href="#configure-ktor-plugin">fat JAR</a>：
+                    运行以下命令以创建包含 Ktor 应用程序的 <a href="#configure-ktor-plugin">fat JAR</a>：
                 </p>
                 <code-block lang="Bash" code="                    ./gradlew :tutorial-server-docker-compose:buildFatJar"/>
             </step>
@@ -137,11 +135,11 @@
             </step>
             <step>
                 <p>
-                    导航至 <a href="http://localhost:8080/static/index.html">http://localhost:8080/static/index.html</a>
-                    以打开 Web 应用程序。你应该会看到任务管理器客户端页面，其中显示用于筛选和添加新任务的三个表单，以及一个任务表格。
+                    访问 <a href="http://localhost:8080/static/index.html">http://localhost:8080/static/index.html</a>
+                    以打开 Web 应用程序。您应该会看到 Task Manager Client 页面，其中显示用于筛选和添加新任务的三个表单，以及一个任务表格。
                 </p>
                 <img src="tutorial_server_db_integration_manual_test.gif"
-                     alt="显示任务管理器客户端的浏览器窗口"
+                     alt="显示 Task Manager Client 的浏览器窗口"
                      border-effect="rounded"
                      width="706"/>
             </step>

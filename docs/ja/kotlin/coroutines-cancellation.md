@@ -2,37 +2,37 @@
 
 [//]: # (title: キャンセルとタイムアウト)
 
-キャンセル（Cancellation）を使用すると、コルーチンが完了する前に停止をリクエストできます。
-これは、ユーザーがウィンドウを閉じたり、ユーザーインターフェースで別の画面に移動したりした際に、コルーチンがまだ実行中である場合など、不要になった作業を停止します。
+キャンセルを使用すると、コルーチンが完了する前に停止をリクエストできます。
+コルーチンがまだ実行中であるにもかかわらずユーザーがウィンドウを閉じるかUIから別の画面に遷移した場合など、不要になった処理を停止できます。
 
-キャンセルを使用することで、リソースを早期に解放したり、破棄された後のオブジェクトにコルーチンがアクセスするのを防いだりできます。
-また、以下のような、繰り返しの作業を行う長時間実行のコルーチンを停止するためにも使用できます。
+キャンセルを使用することで、リソースを早期に解放したり、コルーチンが破棄済みのオブジェクトにアクセスするのを防ぐことができます。
+また、次のような繰り返し処理を行う長時間実行コルーチンを停止するためにも使用できます。
 
 * ハートビートの送信。
 * スケジュールされたタスクの実行。
-* 時計のUIなど、最新の読み取り値を反映するための状態更新。
+* 時計のUIなどで、最新の測定値を反映するための状態の更新。
 
-キャンセルは、コルーチンのライフサイクルと親子関係を表す [`Job`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/) ハンドルを介して機能します。
-`Job` を使用すると、[構造化された並行性（structured concurrency）](coroutines-basics.md#coroutine-scope-and-structured-concurrency)で定義されているように、コルーチンがアクティブかどうかを確認したり、コルーチンとその子をキャンセルしたりできます。
+キャンセルは、コルーチンのライフサイクルと親子関係を表す [`Job`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/) ハンドルを介して動作します。
+`Job` を使用すると、コルーチンがアクティブかどうかを確認でき、[構造化並行性（structured concurrency）](coroutines-basics.md#coroutine-scope-and-structured-concurrency)で定義されているとおり、そのコルーチンを子コルーチンとともにキャンセルできます。
 
 ## コルーチンのキャンセル {id="cancel-coroutines"}
 
-コルーチンは、その `Job` ハンドルに対して [`cancel()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/cancel.html) 関数が呼び出されるとキャンセルされます。
-[`.launch()`](coroutines-basics.md#coroutinescope-launch) などの [コルーチン・ビルダー関数](coroutines-basics.md#coroutine-builder-functions) は `Job` を返します。[`.async()`](coroutines-basics.md#coroutinescope-async) 関数は [`Deferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/) を返します。これは `Job` を実装しており、同じキャンセル動作をサポートします。
+コルーチンは、その `Job` ハンドルで [`cancel()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/cancel.html) 関数が呼び出されるとキャンセルされます。
+[`.launch()`](coroutines-basics.md#coroutinescope-launch) などの[コルーチンビルダー関数](coroutines-basics.md#coroutine-builder-functions)は `Job` を返します。[`.async()`](coroutines-basics.md#coroutinescope-async) 関数は [`Deferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/) を返しますが、これは `Job` を実装しており、同じキャンセル動作をサポートしています。
 
-`cancel()` 関数は手動で呼び出すこともできますが、親コルーチンがキャンセルされたときにキャンセルの伝搬（propagation）を通じて自動的に呼び出されることもあります。
+`cancel()` 関数は手動で呼び出すこともできますし、親コルーチンがキャンセルされたときにキャンセルの伝播を通じて自動的に呼び出されることもあります。
 
-コルーチンがキャンセルされると、次にキャンセルを確認したときに [`CancellationException`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/) をスローします。
-`delay()` 関数など、`kotlinx.coroutines` ライブラリ内の中断関数（suspending functions）は、中断時にキャンセルを確認します。
+コルーチンがキャンセルされると、次にキャンセルをチェックしたタイミングで [`CancellationException`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/) をスローします。
+`delay()` 関数など、`kotlinx.coroutines` ライブラリ内の中断関数（suspending functions）は、中断時にキャンセルをチェックします。
 
-[`awaitCancellation()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await-cancellation.html) 関数を使用すると、キャンセルされるまでコルーチンを中断できます。
+コルーチンがキャンセルされるまで中断させるには、[`awaitCancellation()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await-cancellation.html) 関数を使用できます。
 これは `delay(Duration.INFINITE)` を呼び出すのと同等です。
 
-> コルーチンがいつ、どのようにキャンセルを確認するかについての詳細は、[中断ポイントとキャンセル](#suspension-points-and-cancellation)を参照してください。
+> コルーチンがキャンセルをチェックする方法とタイミングの詳細については、[中断ポイントとキャンセル](#suspension-points-and-cancellation)を参照してください。
 >
 {style="tip"}
 
-以下は、コルーチンを手動でキャンセルする例です。
+コルーチンを手動でキャンセルする例を以下に示します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -40,68 +40,69 @@ import kotlinx.coroutines.*
 suspend fun main() {
 //sampleStart
 withContext(Dispatchers.Default) {
-    // コルーチンが実行を開始した合図として使用されます
+    // コルーチンが実行を開始した合図として使用
     val childStarted = CompletableDeferred<Unit>()
     
     val childJob: Job = launch {
         println("The coroutine has started")
 
         // CompletableDeferred を完了させ、
-        // コルーチンが実行を開始したことを知らせます
+        // コルーチンが実行を開始したことを通知
         childStarted.complete(Unit)
         try {
-            // 無期限に中断します
-            // この呼び出しは、コルーチンがキャンセルされない限り戻りません
+            // 無期限に中断
+            // コルーチンがキャンセルされない限り、この呼び出しから戻ることはない
             awaitCancellation()
         } catch (e: CancellationException) {
             println("The coroutine was canceled: $e")
           
-            // キャンセル例外は常に再スローしてください！
+            // キャンセル例外は必ず再スローしてください！
             throw e
         }
         println("This line will never be executed")
     }
   
-    // キャンセルする前にコルーチンの開始を待ちます
+    // コルーチンが開始するのを待ってからキャンセルする
     childStarted.await()
 
-    // コルーチンをキャンセルします。
-    // これにより awaitCancellation() は CancellationException をスローします
+    // コルーチンをキャンセル。
+    // これにより awaitCancellation() が CancellationException をスローする
     childJob.cancel()
 }
-// withContext() や coroutineScope() などのコルーチン・ビルダーは、
-// 子がキャンセルされた場合でも、すべての子コルーチンが完了するのを待ちます
+// withContext() や coroutineScope() などのコルーチンビルダーは、
+// 子コルーチンがキャンセルされた場合でも、
+// すべての子コルーチンが完了するのを待機する
 println("All coroutines have completed")
 //sampleEnd
 }
 ```
 {kotlin-runnable="true" id="manual-cancellation-example"}
 
-この例では、[`CompletableDeferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-completable-deferred/) がコルーチンの実行開始の合図として使われています。
-コルーチンは実行を開始すると `complete()` を呼び出し、`await()` はその `CompletableDeferred` が完了したときのみ戻ります。
-コルーチンをキャンセルするためにこのチェックが必須なわけではありません。
-ここでは、コルーチンが確実に開始され、キャンセルされる前にメッセージを出力することを保証し、例を再現可能にするために含まれています。
+この例では、コルーチンが実行を開始した合図として [`CompletableDeferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-completable-deferred/) が使用されています。
+コルーチンは実行を開始すると `complete()` を呼び出し、`await()` はその `CompletableDeferred` が完了したときに初めて戻ります。
+コルーチンをキャンセルするためにこのチェックが必須というわけではありません。
+ここでは、コルーチンがキャンセルされる前に確実に起動してメッセージを出力させ、サンプルを再現可能にするために含まれています。
 
-`Deferred` は `Job` を実装しているため、`async()` コルーチン・ビルダー関数で作成されたコルーチンでもキャンセルは同様に機能します。
+`Deferred` は `Job` を実装しているため、`async()` コルーチンビルダー関数によって作成されたコルーチンでもキャンセルは同様に機能します。
 
 ```kotlin
 val deferred = async { /* ... */ }
 deferred.cancel()
 ```
 
-> `CancellationException` をキャッチすると、キャンセルの伝搬が途切れる可能性があります。
-> キャッチする必要がある場合は、キャンセルの伝搬がコルーチンの階層構造を通じて正しく行われるよう、再スローしてください。
+> `CancellationException` をキャッチすると、キャンセルの伝播が中断される可能性があります。
+> キャッチせざるを得ない場合は、コルーチンの階層構造を通じてキャンセルが正しく伝播するように再スローしてください。
 >
-> 詳細は、[コルーチンの例外処理](exception-handling.md#cancellation-and-exceptions)を参照してください。
+> 詳細については、[コルーチンの例外処理](exception-handling.md#cancellation-and-exceptions)を参照してください。
 >
 {style="warning"}
 
-### キャンセルの伝搬 {id="cancellation-propagation"}
+### キャンセルの伝播 {id="cancellation-propagation"}
 
-[構造化された並行性](coroutines-basics.md#coroutine-scope-and-structured-concurrency)により、コルーチンをキャンセルするとそのすべての子もキャンセルされることが保証されます。
-これにより、親コルーチンがキャンセルされた後に子コルーチンが作業を継続することを防ぎます。
+[構造化並行性](coroutines-basics.md#coroutine-scope-and-structured-concurrency)により、コルーチンをキャンセルするとそのすべての子コルーチンも確実にキャンセルされます。
+これにより、親コルーチンがキャンセルされた後に子コルーチンが処理を継続してしまうのを防ぎます。
 
-以下に例を示します。
+以下はその例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -109,10 +110,10 @@ import kotlinx.coroutines.*
 suspend fun main() {
     withContext(Dispatchers.Default) {
 //sampleStart
-// 子コルーチンが起動された合図として使用されます
+// 子コルーチンが起動された合図として使用
 val childrenLaunched = CompletableDeferred<Unit>()
 
-// 2つの子コルーチンを起動します
+// 2つの子コルーチンを起動
 val parentJob = launch {
     launch {
         println("Child coroutine 1 has started running")
@@ -131,14 +132,14 @@ val parentJob = launch {
         }
     }
     // CompletableDeferred を完了させ、
-    // 子コルーチンが起動されたことを知らせます
+    // 子コルーチンが起動されたことを通知
     childrenLaunched.complete(Unit)
 }
-// 親コルーチンがすべての子を起動したという
-// 合図を送るのを待ちます
+// 親コルーチンがすべての子コルーチンを起動したという
+// 通知を待機
 childrenLaunched.await()
 
-// 親コルーチンをキャンセルします。これによりすべての子もキャンセルされます
+// 親コルーチンをキャンセルすると、そのすべての子コルーチンもキャンセルされる
 parentJob.cancel()
 //sampleEnd
     }
@@ -146,27 +147,27 @@ parentJob.cancel()
 ```
 {kotlin-runnable="true" id="cancellation-propagation-example"}
 
-この例では、各子コルーチンが [`finally` ブロック](exceptions.md#the-finally-block) を使用しているため、コルーチンがキャンセルされたときにその中のコードが実行されます。
-ここでは `CompletableDeferred` が、子コルーチンがキャンセルされる前に起動されたことを知らせていますが、実行が開始されたことまでは保証しません。
-実行される前にキャンセルされた場合、何も出力されません。
+この例では、各子コルーチンが [`finally` ブロック](exceptions.md#the-finally-block)を使用しているため、コルーチンがキャンセルされたときにその中のコードが実行されます。
+ここでの `CompletableDeferred` は、子コルーチンがキャンセルされる前に「起動（launch）」されたことを通知しますが、実際に「実行を開始（start running）」したことまでは保証しません。
+子コルーチンが実行を開始する前にキャンセルされた場合、何も出力されません。
 
-## キャンセルに反応するコルーチンを作成する {id="cancellation-is-cooperative"}
+## コルーチンをキャンセルに協調させる {id="cancellation-is-cooperative"}
 
-Kotlin では、コルーチンのキャンセルは *協調的（cooperative）* です。
-コルーチンがキャンセルに反応するのは、[中断](#suspension-points-and-cancellation)したり[明示的にキャンセルを確認](#check-for-cancellation-explicitly)したりして協力した場合のみです。
+Kotlinにおけるコルーチンのキャンセルは _協調的（cooperative）_ です。
+コルーチンは、[中断する](#suspension-points-and-cancellation)か、[明示的にキャンセルをチェックする](#check-for-cancellation-explicitly)ことによって協調した場合にのみ、キャンセルに反応します。
 
-このセクションでは、[yield()](#the-yield-suspending-function) 関数の呼び出しなど、中断ポイントを追加することでコルーチンをキャンセルに反応させる方法について学びます。
+このセクションでは、[yield()](#the-yield-suspending-function) 関数の呼び出しなど、[中断ポイント](#suspension-points-and-cancellation)を追加することでコルーチンをキャンセルに反応させる方法を学びます。
 
 ### 中断ポイントとキャンセル {id="suspension-points-and-cancellation"}
 
-コルーチンがキャンセルされた場合、コード内の中断可能な箇所、つまり *中断ポイント（suspension point）* に到達するまで実行を継続します。
-そこでコルーチンが中断する場合、その中断関数は自身がキャンセルされたかどうかを確認します。
+コルーチンがキャンセルされると、中断する可能性のあるコード内のポイント（_中断ポイント（suspension point）_ とも呼ばれます）に到達するまで実行を継続します。
+コルーチンがそこで中断する場合、中断関数はキャンセルされているかどうかをチェックします。
 キャンセルされていた場合、コルーチンは停止し、`CancellationException` をスローします。
 
 `suspend` 関数の呼び出しは中断ポイントですが、常に中断するとは限りません。
-例えば、`Deferred` の結果を待機する場合、その `Deferred` がまだ完了していない場合にのみコルーチンは中断します。
+例えば、`Deferred` の結果を待機（await）する場合、その `Deferred` がまだ完了していない場合にのみコルーチンは中断します。
 
-以下は、一般的な中断関数を使用した例です。これらの中断関数は実際に中断を行うため、コルーチンがキャンセルされた際の中断および停止を可能にします。
+以下は、一般的な中断関数を使用してコルーチンを中断させ、キャンセルされたときにチェックして停止できるようにする例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -189,22 +190,22 @@ withContext(Dispatchers.Default) {
         },
         launch {
             val channel = Channel<Int>()
-            // 送信されない値を待っている間中断
+            // 送信されない値を待ち受けて中断
             channel.receive()
         },
         launch {
             val deferred = CompletableDeferred<Int>()
-            // 完了しない値を待っている間中断
+            // 完了しない値を待ち受けて中断
             deferred.await()
         },
         launch {
             val mutex = Mutex(locked = true)
-            // 無期限にロックされたままのミューテックスを待っている間中断
+            // 無期限にロックされたままの Mutex を待機して中断
             mutex.lock()
         }
     )
     
-    // 子コルーチンが開始して中断するための時間を与えます
+    // 子コルーチンが起動して中断するまでの時間を与える
     delay(100.milliseconds)
     
     // すべての子コルーチンをキャンセル
@@ -216,31 +217,31 @@ println("All child jobs completed!")
 ```
 {kotlin-runnable="true" id="suspension-points-example"}
 
-> `kotlinx.coroutines` ライブラリ内にあるすべての中断関数は、内部で [`suspendCancellableCoroutine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html) を使用しており、コルーチンの中断時にキャンセルを確認するため、キャンセルと協調します。
+> `kotlinx.coroutines` ライブラリのすべての中断関数は、内部で [`suspendCancellableCoroutine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html) を使用しているため、キャンセルと協調します。これはコルーチンが中断したときにキャンセルをチェックします。
 > 対照的に、[`suspendCoroutine()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html) を使用するカスタム中断関数はキャンセルに反応しません。
 >
 {style="tip"}
 
 ### `yield()` 中断関数 {id="the-yield-suspending-function"}
 
-コルーチンが中断しない場合、そのコルーチンが完了するまで、同じスレッドで他のコルーチンを実行することはできません。
-その結果、中断しないコルーチンはそのスレッド上で順次実行されることになります。
-また、長時間中断しないコルーチンは、キャンセルされても停止しません。
+コルーチンが中断しない場合、そのコルーチンが完了するまで同じスレッド上で他のコルーチンを実行することはできません。
+その結果、中断しないコルーチンはそのスレッド上で順次実行されます。
+コルーチンが長時間中断しない場合、キャンセルされても停止しません。
 
 CPU負荷の高い計算や、中断せずに長時間実行されるその他のコードでは、定期的に [`yield()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/yield.html) 関数を呼び出してください。
-この関数は現在のスレッドを解放し、他のコルーチンがそのスレッドで実行される機会を与えます。
-また、コルーチンが定期的にキャンセルを確認することも保証します。コルーチンがキャンセルされている場合、`yield()` 関数は `CancellationException` をスローします。
+この関数は現在のスレッドを解放し、他のコルーチンにそのスレッドで実行される機会を与えます。
+また、コルーチンが定期的にキャンセルをチェックすることも保証します。コルーチンがキャンセルされている場合、`yield()` 関数は `CancellationException` をスローします。
 
-![チェックなし、ensureActive() または isActive を使用、yield() を使用した場合のコルーチンキャンセル処理の比較](yield-and-cancellation.svg)
+![チェックなし、`ensureActive()` または `isActive` あり、および `yield()` ありでのコルーチンキャンセル処理の比較](yield-and-cancellation.svg)
 
-以下に例を示します。
+以下はその例です。
 
 ```kotlin
 import kotlinx.coroutines.*
 
 fun main() {
 //sampleStart
-// runBlocking は現在のスレッドを使用してすべてのコルーチンを実行します
+// runBlocking は現在のスレッドを使用してすべてのコルーチンを実行する
 runBlocking {
     val coroutineCount = 5
     repeat(coroutineCount) { coroutineIndex ->
@@ -248,10 +249,10 @@ runBlocking {
             val id = coroutineIndex + 1
             repeat(5) { iterationIndex ->
                 val iteration = iterationIndex + 1
-                // 一時的に中断して他のコルーチンに実行の機会を与える
-                // これがないと、コルーチンは順次実行されます
+                // 他のコルーチンに実行の機会を与えるために一時的に中断
+                // これがないと、コルーチンは順次実行されてしまう
                 yield()
-                // コルーチン番号と反復回数を出力
+                // コルーチンインデックスとイテレーションインデックスを出力
                 println("$id * $iteration = ${id * iteration}")
             }
         }
@@ -262,26 +263,26 @@ runBlocking {
 ```
 {kotlin-runnable="true" id="yield-example"}
 
-この例では、各コルーチンが `yield()` を使用して、各反復の間に他のコルーチンが実行されるようにしています。
+この例では、各コルーチンが `yield()` を使用して、イテレーションの合間に他のコルーチンが実行できるようにしています。
 
-### 明示的にキャンセルを確認する {id="check-for-cancellation-explicitly"}
+### 明示的なキャンセルのチェック {id="check-for-cancellation-explicitly"}
 
-キャンセルを明示的に確認することができ、これにより長時間実行されるコードが中断することなくキャンセルに反応できるようになります。
-中断しない長時間実行のコルーチンは、完了するまで同じスレッド上の他のコルーチンの実行を妨げる可能性があります。
-その動作がユースケースにおいて意図的なものでない限り、代わりに [`yield()`](#the-yield-suspending-function) 関数を使用してください。
+明示的にキャンセルをチェックすることもできます。これにより、中断することなく長時間実行されるコードをキャンセルに反応させることができます。
+中断しない長時間実行コルーチンは、完了するまで同じスレッド上の他のコルーチンの実行を妨げる可能性があります。
+この動作がユースケースにとって意図的なものでない限り、代わりに [`yield()`](#the-yield-suspending-function) 関数を使用してください。
 
-API によっては、確認結果として Boolean 値を返すか、例外をスローします。
+APIに応じて、チェックはBoolean値を返すか、例外をスローします。
 
 * [`isActive`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/is-active.html) プロパティは、コルーチンがキャンセルされると `false` を返します。
 * [`ensureActive()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html) 関数は、コルーチンがキャンセルされると `CancellationException` をスローします。
 
-### コルーチンがキャンセルされたときにブロックするコードを中断（interrupt）する {id="interrupt-blocking-code-when-coroutines-are-canceled"}
+### コルーチンがキャンセルされたときのブロッキングコードの割り込み {id="interrupt-blocking-code-when-coroutines-are-canceled"}
 
-JVM では、`Thread.sleep()` や `BlockingQueue.take()` などの一部のブロック関数が現在のスレッドをブロックすることがあります。
-これらのブロック関数は中断（interrupt）することができ、それにより途中で停止させることができます。
-しかし、コルーチンからこれらを呼び出した場合、キャンセルによってスレッドが中断されることはありません。
+JVM上では、`Thread.sleep()` や `BlockingQueue.take()` などの一部のブロッキング関数が現在のスレッドをブロックすることがあります。
+これらのブロッキング関数は割り込み（interrupt）が可能であり、途中で停止させることができます。
+しかし、コルーチンからこれらを呼び出しても、キャンセルによってスレッドに割り込みが発生することはありません。
 
-コルーチンをキャンセルするときにスレッドを中断するには、ブロックするコードを [`runInterruptible()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-interruptible.html) 関数でラップします。
+コルーチンをキャンセルするときにスレッドに割り込みを行うには、ブロッキングコードを [`runInterruptible()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-interruptible.html) 関数でラップします。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -292,11 +293,11 @@ withContext(Dispatchers.Default) {
     val childStarted = CompletableDeferred<Unit>()
     val childJob = launch {
         try {
-            // キャンセルによりスレッドの中断がトリガーされます
+            // キャンセルによりスレッドの割り込みがトリガーされる
             runInterruptible {
                 childStarted.complete(Unit)
                 try {
-                    // 現在のスレッドを非常に長い時間ブロックします
+                    // 現在のスレッドを非常に長い時間ブロックする
                     Thread.sleep(Long.MAX_VALUE)
                 } catch (e: InterruptedException) {
                     println("Thread interrupted (Java): $e")
@@ -310,7 +311,7 @@ withContext(Dispatchers.Default) {
     }
     childStarted.await()
 
-    // コルーチンをキャンセルし、Thread.sleep() を実行しているスレッドを中断します
+    // コルーチンをキャンセルし、Thread.sleep() を実行しているスレッドに割り込む
     childJob.cancel()
 }
 //sampleEnd
@@ -318,63 +319,62 @@ withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true" id="interrupt-cancellation-example"}
 
-## コルーチンキャンセル時の値を安全に処理する {id="handle-values-safely-when-canceling-coroutines"}
+## コルーチンのキャンセル時に値を安全に処理する {id="handle-values-safely-when-canceling-coroutines"}
 
-中断されたコルーチンがキャンセルされると、値がすでに利用可能であっても、値を返さずに `CancellationException` で再開されます。
-この動作は *即時キャンセル（prompt cancellation）* と呼ばれます。
-これにより、すでに閉じられた画面を更新するなど、キャンセルされたコルーチンのスコープ内でコードが継続されるのを防ぎます。
+中断されたコルーチンがキャンセルされると、値がすでに利用可能であっても、値を返す代わりに `CancellationException` で再開（resume）します。
+この動作は _即時キャンセル（prompt cancellation）_ と呼ばれます。
+これにより、すでに閉じられた画面を更新してしまうなど、キャンセルされたコルーチンのスコープでコードが処理を継続するのを防ぎます。
 
-以下に例を示します。
+以下はその例です。
 
 ```kotlin
 // UIスレッドを使用するコルーチンスコープを定義
 class ScreenWithButtons(private val scope: CoroutineScope) {
     fun loadAndUpdateButtons(filename: String) {
         scope.launch {
-            // withContext() はブロックに入る前と
-            // ブロックから戻った後にキャンセルを確認します
+            // withContext() はブロックに入る前と、
+            // ブロックから戻った後の両方でキャンセルをチェックする
             val buttonNames = withContext(Dispatchers.IO) {
-                // これはキャンセルに反応しないブロックする呼び出しです
+                // これはキャンセルに反応しないブロッキング呼び出し
                 readLines(filename)
             }
             
-            // updateUi() を呼び出すのは安全です。
-            // なぜなら、コルーチンがキャンセルされている場合 withContext() は値を返さず、
-            // また、UIスレッドで実行されているコードはこの呼び出しの前に
-            // ボタンを破棄（dispose）できないためです
+            // コルーチンがキャンセルされた場合は withContext() が値を返さないため、
+            // updateUi() の呼び出しは安全であり、
+            // この呼び出しより前にUIスレッド上で実行されているコードがボタンを破棄することはない
             updateUi(buttonNames)
         }
     }
 
-    // ボタンにアクセスするため、UIスレッドからのみこの関数を呼び出してください
-    // ボタンが破棄された後に呼び出されると例外をスローします
+    // ボタンにアクセスするため、UIスレッドからのみこの関数を呼び出す
+    // ボタンが破棄された後に呼び出されると例外をスローする
     private fun updateUi(buttonNames: List<String>) {
         // 指定された名前でボタンを更新するプレースホルダーコード
     }
 
-    // UIスレッドからのみこの関数を呼び出してください
+    // UIスレッドからのみ呼び出すこと
     fun leaveScreen() {
-        // 画面を離れる際にスコープをキャンセルします
-        // これ以上UIを更新することはできなくなります
+        // 画面を離れる際にスコープをキャンセル
+        // これ以降はUIを更新できなくなる
         scope.cancel()
     }
 }
 
 // UIコントローラーのコード
 setHandler(Event.ScreenClosed) {
-    // UIスレッドで実行されます
+    // UIスレッドで実行
     screenWithButtons.leaveScreen()
     buttons.dispose()
 }
 ```
 
-この例では、`withContext(Dispatchers.IO)` はキャンセルと協調し、`withContext(Dispatchers.IO)` がボタン名を返す前に `leaveScreen()` 関数がコルーチンをキャンセルした場合、`updateUi()` が実行されるのを防ぎます。
+この例では、`withContext(Dispatchers.IO)` がボタン名を返す前に `leaveScreen()` 関数がコルーチンをキャンセルした場合、`withContext(Dispatchers.IO)` はキャンセルと協調して `updateUi()` の実行を防ぎます。
 
-即時キャンセルは、値が無効になった後にそれを使用することを防ぎますが、重要な値がまだ使用中であるときにコードを停止させ、その結果として値が失われる原因にもなり得ます。
-これは、コルーチンが `AutoCloseable` リソースなどの値を受け取ったものの、それを閉じるコード部分に到達する前にキャンセルされた場合に発生する可能性があります。
-これを防ぐには、値を処理するコルーチンがキャンセルされた場合でも確実に実行される場所にクリーンアップ・ロジックを記述してください。
+即時キャンセルは有効でなくなった値の使用を防ぐ一方で、重要な値がまだ使用中である間にコードを停止させてしまい、その値が失われる原因になることもあります。
+これは、コルーチンが `AutoCloseable` リソースなどの値を受け取ったものの、それをクローズするコード部分に到達する前にキャンセルされた場合に発生する可能性があります。
+これを防ぐには、値を受け取るコルーチンがキャンセルされた場合でも確実に実行される場所にクリーンアップロジックを配置してください。
 
-以下に例を示します。
+以下はその例です。
 
 ```kotlin
 import java.nio.file.*
@@ -386,7 +386,7 @@ import java.io.*
 class ScreenWithFileContents(private val scope: CoroutineScope) {
     fun displayFile(path: Path) {
         scope.launch {
-            // finally ブロックで閉じることができるよう、readerを変数に保存
+            // finally ブロックでクローズできるように、reader を変数に保持する
             var reader: BufferedReader? = null
             
             try {
@@ -395,10 +395,10 @@ class ScreenWithFileContents(private val scope: CoroutineScope) {
                         path, Charset.forName("US-ASCII")
                     )
                 }
-                // withContext() 完了後に保存された reader を使用
+                // withContext() の完了後に保持された reader を使用
                 updateUi(reader!!)
             } finally {
-                // コルーチンがキャンセルされた場合でも reader が閉じられるようにします
+                // コルーチンがキャンセルされた場合でも確実に reader をクローズする
                 reader?.close()
             }
         }
@@ -422,26 +422,21 @@ class ScreenWithFileContents(private val scope: CoroutineScope) {
 
     // UIスレッドからのみ呼び出し可能
     fun leaveScreen() {
-        // スコープをキャンセルし、そのコルーチンがUIを更新するのを防ぎます
+        // スコープをキャンセルし、そのコルーチンによるUI更新を防止
         scope.cancel()
     }
 }
 ```
 
-この例では、`BufferedReader` を変数に保存し、`finally` ブロックで閉じることで、コルーチンがキャンセルされた場合でもリソースが解放されることを保証しています。
+この例では、`BufferedReader` を変数に保持して `finally` ブロックでクローズすることにより、コルーチンがキャンセルされた場合でもリソースが確実に解放されます。
 
-### キャンセル不可なブロックを実行する {id="run-non-cancelable-blocks"}
+### キャンセル不可なブロックの実行 {id="run-non-cancelable-blocks"}
 
-コルーチンの特定の箇所にキャンセルが影響しないようにすることができます。
-それには、`withContext()` コルーチン・ビルダー関数の引数として [`NonCancellable`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-non-cancellable/) を渡します。
+[`nonCancellable`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/non-cancellable.html) 関数を使用すると、コルーチンの特定の部分がキャンセルによる影響を受けないようにすることができます。
 
-> `.launch()` や `.async()` などの他のコルーチン・ビルダーで `NonCancellable` を使用することは避けてください。親子関係を断ち切ることになり、構造化された並行性が乱れます。
->
-{style="warning"}
+`nonCancellable` は、中断を伴う `close()` 関数によるリソースの解放など、完了する前にコルーチンがキャンセルされた場合でも特定の操作を確実に完了させたい場合に役立ちます。
 
-`NonCancellable` は、中断を伴う `close()` 関数でリソースを閉じる場合など、コルーチンが終了前にキャンセルされたとしても特定の操作を確実に完了させる必要がある場合に便利です。
-
-以下に例を示します。
+以下はその例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -468,9 +463,9 @@ suspend fun main() {
             try {
                 awaitCancellation()
             } finally {
-                withContext(NonCancellable) {
-                    // withContext(NonCancellable) がない場合、
-                    // コルーチンがキャンセルされているため、この関数は完了しません
+                nonCancellable {
+                    // nonCancellable がない場合、
+                    // コルーチンがキャンセルされているためこの関数は完了しない
                     shutdownServiceAndWait()
                 }
             }
@@ -487,11 +482,11 @@ suspend fun main() {
 ## タイムアウト {id="timeout"}
 
 タイムアウトを使用すると、指定した時間の経過後にコルーチンを自動的にキャンセルできます。
-時間がかかりすぎる操作を停止するために使用できます。
+これを使用すると、時間がかかりすぎている操作を停止できます。
 
-例えば、サーバーから画像をダウンロードするリクエストがタイムアウトした場合、再試行したりローカルキャッシュにフォールバックしたりできます。
+例えば、サーバーから画像をダウンロードするリクエストがタイムアウトした場合、再試行するかローカルキャッシュへフォールバックすることができます。
 
-タイムアウトを指定するには、[`withTimeoutOrNull()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout-or-null.html) 関数に `Duration` を指定して使用します。
+タイムアウトを指定するには、`Duration` とともに [`withTimeoutOrNull()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout-or-null.html) 関数を使用します。
 
 ```kotlin
 import kotlinx.coroutines.*

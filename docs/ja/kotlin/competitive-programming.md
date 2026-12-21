@@ -1,24 +1,26 @@
-[//]: # (title: 競技プログラミングのための Kotlin)
+[//]: # (title: 競技プログラミングのためのKotlin)
 
-このチュートリアルは、Kotlin を使用したことがない競技プログラマーと、競技プログラミングのイベントに参加したことがない Kotlin 開発者の両方を対象としています。
-プログラミングに関する相応のスキルがあることを前提としています。
+このチュートリアルは、これまでKotlinを使ったことがない競技プログラマーと、これまで競技プログラミングのイベントに参加したことがないKotlin開発者の双方を対象として設計されています。
+前提として、相応のプログラミングスキルを持っていることを想定しています。
 
-[競技プログラミング (Competitive programming)](https://en.wikipedia.org/wiki/Competitive_programming) は、厳格な制約の下で、正確に指定されたアルゴリズムの問題を解くプログラムを作成するマインドスポーツです。問題は、ソフトウェア開発者であれば誰でも解け、正解を得るために必要なコードが少なくて済む単純なものから、特別なアルゴリズムやデータ構造の知識、そして多くの練習を必要とする複雑なものまで多岐にわたります。Kotlin は競技プログラミング専用に設計されたわけではありませんが、副次的にこの領域に適しています。プログラマーがコードを書いたり読んだりする際に必要な一般的なボイラープレートの量を、動的型付けスクリプト言語に近いレベルまで削減しつつ、静的型付け言語のツールとパフォーマンスを兼ね備えています。
+[競技プログラミング](https://en.wikipedia.org/wiki/Competitive_programming)（Competitive programming）は、厳密な制約の下で正確に定義されたアルゴリズムの課題を解くプログラムを作成する頭脳スポーツです。問題の難易度は、一般的なソフトウェア開発者なら誰でも解くことができ、わずかなコードで正解が得られる単純なものから、特別なアルゴリズムやデータ構造の知識、そして多くの練習を必要とする複雑なものまで多岐にわたります。Kotlinは競技プログラミング向けに特別に設計された言語ではありませんが、結果としてこの分野に非常によく適合しています。静的型付け言語のツールやパフォーマンスを備えつつ、コードの記述や読解に必要な典型的なボイラープレート（定型文）の量を、動的型付けスクリプト言語と同等のレベルまで削減できます。
 
-IntelliJ IDEA で Kotlin プロジェクトを作成する方法の詳細については、[コンソールアプリの作成](jvm-get-started.md) チュートリアルを参照してください。競技プログラミングでは、通常 1 つのプロジェクトを作成し、各問題の解答を 1 つのソースファイルに記述します。
+IntelliJ IDEAでKotlinプロジェクトを作成する方法の詳細については、[コンソールアプリケーションの作成](jvm-get-started.md)チュートリアルを参照してください。競技プログラミングでは通常、1つのプロジェクトを作成し、各問題の解答を単一のソースファイルに記述します。
 
-## シンプルな例: Reachable Numbers 問題 {id="simple-example-reachable-numbers-problem"}
+## 単純な例: Reachable Numbers問題 {id="simple-example-reachable-numbers-problem"}
 
 具体的な例を見てみましょう。
 
-[Codeforces](https://codeforces.com/) Round 555 は、4月26日に第3部門（Division 3）向けに開催されました。これは、開発者が誰でも挑戦できるような問題が出題されたことを意味します。 [このリンク](https://codeforces.com/contest/1157) から問題を読むことができます。このセットの中で最も単純な問題は [問題 A: Reachable Numbers](https://codeforces.com/contest/1157/problem/A) です。これは、問題文に記載された素直なアルゴリズムを実装することを求めています。
+[Codeforces](https://codeforces.com/) Round 555は4月26日にDivision 3向けに開催されました。これは、開発者なら誰でも挑戦できるレベルの問題が出題されたことを意味します。[こちらのリンク](https://codeforces.com/contest/1157)から問題を確認できます。
+このセットの中で最も単純な問題は、[Problem A: Reachable Numbers](https://codeforces.com/contest/1157/problem/A)です。
+これは、問題文に記述されている単純なアルゴリズムを実装することを求めています。
 
-まずは、適当な名前の Kotlin ソースファイルを作成して解き始めましょう。`A.kt` で良いでしょう。
-まず、問題文で次のように指定されている関数を実装する必要があります：
+まずは任意の名前でKotlinのソースファイルを作成して解答を始めましょう。`A.kt`などで十分です。
+最初に、問題文で次のように規定されている関数を実装する必要があります。
 
-関数 f(x) を次のように定義します：x に 1 を加え、その結果の数値の末尾に 0 が 1 つ以上ある間、その 0 を削除します。
+関数 f(x) を次のように定義します。x に 1 を加え、その後、結果として得られた数値の末尾に 0 が 1 つ以上ある限り、その 0 を取り除きます。
 
-Kotlin は実用的で柔軟な言語であり、開発者にどちらかのスタイルを強いることなく、命令型と関数型の両方のプログラミングスタイルをサポートしています。関数 `f` は、[末尾再帰 (tail recursion)](functions.md#tail-recursive-functions) などの Kotlin の機能を使用して、関数型スタイルで実装できます。
+Kotlinは実用的で柔軟な（unopinionated）言語であり、開発者にどちらかのスタイルを強制することなく、命令型プログラミングスタイルと関数型プログラミングスタイルの両方をサポートしています。[末尾再帰](functions.md#tail-recursive-functions)（tail recursion）などのKotlinの機能を使用して、関数型スタイルで関数 `f` を実装できます。
 
 ```kotlin
 tailrec fun removeZeroes(x: Int): Int =
@@ -27,7 +29,7 @@ tailrec fun removeZeroes(x: Int): Int =
 fun f(x: Int) = removeZeroes(x + 1)
 ```
 
-あるいは、伝統的な [while ループ](control-flow.md) と、Kotlin で [var](basic-syntax.md#variables) と表記される可変変数を使用して、命令型の実装を書くこともできます。
+あるいは、伝統的な[whileループ](control-flow.md)と、Kotlinで[var](basic-syntax.md#variables)と表記されるミュータブル（可変）な変数を使用して、関数 `f` の命令型の実装を作成することもできます。
 
 ```kotlin
 fun f(x: Int): Int {
@@ -37,53 +39,56 @@ fun f(x: Int): Int {
 }
 ```
 
-Kotlin では、型推論が広範囲で使用されるため、多くの場所で型を省略できますが、すべての宣言はコンパイル時に既知である明確に定義された静的な型を持っています。
+Kotlinでは型推論が広く使われているため、多くの場所で型を省略できますが、すべての宣言にはコンパイル時に認識される明確な静的型が依然として存在します。
 
-あとは、入力を読み込み、問題文が求めている残りのアルゴリズムを実装する main 関数を書くだけです。標準入力で与えられる初期値 `n` に対して関数 `f` を繰り返し適用したときに生成される、異なる整数の個数を計算します。
+あとは、入力を読み取り、問題文で求められているアルゴリズムの残りの部分（標準入力で与えられる初期値 `n` に対し、関数 `f` を繰り返し適用することで生成される異なる整数の個数を計算する処理）を実装するmain関数を作成するだけです。
 
-デフォルトでは、Kotlin は JVM 上で動作し、動的サイズの配列 (`ArrayList`)、ハッシュベースのマップとセット (`HashMap`/`HashSet`)、ツリーベースのソート済みマップとセット (`TreeMap`/`TreeSet`) など、汎用的なコレクションやデータ構造を備えた豊富で効率的なコレクションライブラリに直接アクセスできます。整数のハッシュセットを使用して、関数 `f` を適用する際にすでに到達した値を追跡することで、この問題に対する素直な命令型バージョンの解答は次のように書けます。
+デフォルトでは、KotlinはJVM上で動作し、サイズが動的な配列（`ArrayList`）、ハッシュベースのマップやセット（`HashMap`/`HashSet`）、ツリーベースの順序付きマップやセット（`TreeMap`/`TreeSet`）といった汎用コレクションやデータ構造を含む、豊富で効率的なコレクションライブラリへの直接アクセスを提供します。
+整数のハッシュセット（hash-set）を使用して関数 `f` の適用中にすでに到達した値を追跡することで、この問題の解答の単純な命令型バージョンを以下のように記述できます。
 
 <tabs group="kotlin-versions">
-<tab title="Kotlin 1.6.0 以降" group-key="kotlin-1-6">
+<tab title="Kotlin 1.6.0以降" group-key="kotlin-1-6">
 
 ```kotlin
 fun main() {
-    var n = readln().toInt() // 入力から整数を読み込む
-    val reached = HashSet<Int>() // 可変ハッシュセット 
-    while (reached.add(n)) n = f(n) // 関数 f を繰り返す
-    println(reached.size) // 答えを出力する
+    var n = readln().toInt() // 入力から整数を読み取る
+    val reached = HashSet<Int>() // ミュータブルなハッシュセット
+    while (reached.add(n)) n = f(n) // 関数 f を反復適用
+    println(reached.size) // 答えを出力
 }
 ```
 
-競技プログラミングでは、入力形式が正しくない場合を処理する必要はありません。入力形式は常に厳密に指定されており、実際の入力が問題文の入力指定から外れることはありません。そのため、Kotlin の [`readln()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/readln.html) 関数を使用できます。この関数は入力文字列が存在することを前提とし、存在しない場合は例外をスローします。同様に、[`String.toInt()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int.html) 関数は入力文字列が整数でない場合に例外をスローします。
+競技プログラミングでは、入力の形式が不正な場合を処理する必要はありません。競技プログラミングの入力形式は常に厳密に規定されており、実際の入力が問題文の入力仕様から逸脱することはありません。そのため、Kotlinの[`readln()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/readln.html)関数を使用できます。この関数は入力文字列が存在することをアサートし、存在しない場合は例外をスローします。同様に、[`String.toInt()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int.html)関数も入力文字列が整数でない場合は例外をスローします。
 
 </tab>
 <tab title="以前のバージョン" group-key="kotlin-1-5">
 
 ```kotlin
 fun main() {
-    var n = readLine()!!.toInt() // 入力から整数を読み込む
-    val reached = HashSet<Int>() // 可変ハッシュセット 
-    while (reached.add(n)) n = f(n) // 関数 f を繰り返す
-    println(reached.size) // 答えを出力する
+    var n = readLine()!!.toInt() // 入力から整数を読み取る
+    val reached = HashSet<Int>() // ミュータブルなハッシュセット
+    while (reached.add(n)) n = f(n) // 関数 f を反復適用
+    println(reached.size) // 答えを出力
 }
 ```
 
-[`readLine()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/read-line.html) 関数呼び出しの後に Kotlin の [非 null 表明演算子 (null-assertion operator)](null-safety.md#not-null-assertion-operator) `!!` を使用していることに注意してください。Kotlin の `readLine()` 関数は、[null 許容型 (nullable type)](null-safety.md#nullable-types-and-non-nullable-types) `String?` を返すように定義されており、入力の終わりに `null` を返します。これにより、開発者は入力がない場合を明示的に処理することを強制されます。
+[readLine()](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/read-line.html)関数呼び出しの後にKotlinの[Nullアサーション演算子](null-safety.md#not-null-assertion-operator)（null-assertion operator）`!!` が使用されていることに注意してください。
+Kotlinの `readLine()` 関数は[null許容型](null-safety.md#nullable-types-and-non-nullable-types)である `String?` を返すように定義されており、入力の終端では `null` を返すため、開発者に入力がない場合の明示的な処理を強制します。
 
-競技プログラミングでは、入力形式が正しくない場合を処理する必要はありません。競技プログラミングにおいて、入力形式は常に厳密に指定されており、実際の入力が問題文の入力指定から外れることはありません。非 null 表明演算子 `!!` が本質的に行っているのは、入力文字列が存在することをアサートし、存在しない場合は例外をスローすることです。同様に、[String.toInt()](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int.html) も同様の動作をします。
+競技プログラミングでは、入力の形式が不正な場合を処理する必要はありません。
+競技プログラミングの入力形式は常に厳密に規定されており、実際の入力が問題文の入力仕様から逸脱することはありません。Nullアサーション演算子 `!!` が本質的に行うのはこれであり、入力文字列が存在することをアサートし、存在しない場合は例外をスローします。[String.toInt()](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/to-int.html)も同様です。
 
 </tab>
 </tabs>
 
-すべてのオンライン競技プログラミングイベントでは、事前に作成したコードの使用が許可されているため、競技プログラミング向けのユーティリティ関数のライブラリを独自に定義して、実際の解答コードを読み書きしやすくすることができます。その後、このコードを解答のテンプレートとして使用します。たとえば、競技プログラミングで入力を読み込むための次のようなヘルパー関数を定義できます。
+すべてのオンライン競技プログラミングイベントでは事前作成されたコードの使用が許可されているため、競技プログラミング向けのユーティリティ関数のライブラリを独自に定義して、実際の解答コードの読み書きをある程度容易にすることができます。その後、このコードを解答のテンプレートとして使用します。例えば、競技プログラミングでの入力読み取り用に、以下のようなヘルパー関数を定義できます。
 
 <tabs group="kotlin-versions">
-<tab title="Kotlin 1.6.0 以降" group-key="kotlin-1-6">
+<tab title="Kotlin 1.6.0以降" group-key="kotlin-1-6">
 
 ```kotlin
-private fun readStr() = readln() // 文字列の 1 行
-private fun readInt() = readStr().toInt() // 単一の Int
+private fun readStr() = readln() // 文字列（1行）
+private fun readInt() = readStr().toInt() // 単一のInt
 // 解答で使用する他の型についても同様
 ```
 
@@ -91,37 +96,38 @@ private fun readInt() = readStr().toInt() // 単一の Int
 <tab title="以前のバージョン" group-key="kotlin-1-5">
 
 ```kotlin
-private fun readStr() = readLine()!! // 文字列の 1 行
-private fun readInt() = readStr().toInt() // 単一の Int
+private fun readStr() = readLine()!! // 文字列（1行）
+private fun readInt() = readStr().toInt() // 単一のInt
 // 解答で使用する他の型についても同様
 ```
 
 </tab>
 </tabs>
 
-ここで `private` [可視性修飾子 (visibility modifier)](visibility-modifiers.md) を使用していることに注意してください。可視性修飾子の概念自体は競技プログラミングでは重要ではありませんが、同じパッケージ内で公開宣言が衝突してエラーになることなく、同じテンプレートに基づいた複数の解答ファイルを配置できるようになります。
+ここで `private` [可視性修飾子](visibility-modifiers.md)が使用されていることに注目してください。
+競技プログラミングにおいて可視性修飾子の概念自体はまったく関係ありませんが、これを使用することで、同じパッケージ内でpublic宣言が重複してエラーになることなく、同一のテンプレートに基づく複数の解答ファイルを配置できるようになります。
 
-## 関数型演算子の例: Long Number 問題 {id="functional-operators-example-long-number-problem"}
+## 関数型演算子の例: Long Number問題 {id="functional-operators-example-long-number-problem"}
 
-より複雑な問題では、コレクションに対する Kotlin の豊富な関数型操作のライブラリが、ボイラープレートを最小限に抑え、コードを上から下へ、左から右へ流れるようなデータ変換パイプラインにするのに役立ちます。たとえば、[問題 B: Long Number](https://codeforces.com/contest/1157/problem/B) は、単純な貪欲法（greedy algorithm）で実装できる問題であり、可変変数を 1 つも使わずにこのスタイルで記述できます。
+より複雑な問題では、コレクションに対するKotlinの豊富な関数型操作のライブラリが、ボイラープレートを最小限に抑え、上から下へ、左から右へと流れるような直線的なデータ変換パイプラインへとコードを整えるのに役立ちます。例えば、[Problem B: Long Number](https://codeforces.com/contest/1157/problem/B)問題は単純な貪欲法（greedy algorithm）を実装する問題であり、このスタイルを使用すれば、ミュータブルな変数を1つも使わずに記述できます。
 
 <tabs group="kotlin-versions">
-<tab title="Kotlin 1.6.0 以降" group-key="kotlin-1-6">
+<tab title="Kotlin 1.6.0以降" group-key="kotlin-1-6">
 
 ```kotlin
 fun main() {
-    // 入力を読み込む
+    // 入力を読み取る
     val n = readln().toInt()
     val s = readln()
     val fl = readln().split(" ").map { it.toInt() }
     // ローカル関数 f を定義
     fun f(c: Char) = '0' + fl[c - '1']
-    // 最初と最後のインデックスを貪欲に探す
+    // 貪欲法で最初と最後のインデックスを検索
     val i = s.indexOfFirst { c -> f(c) > c }
         .takeIf { it >= 0 } ?: s.length
     val j = s.withIndex().indexOfFirst { (j, c) -> j > i && f(c) < c }
         .takeIf { it >= 0 } ?: s.length
-    // 回答を組み立てて出力
+    // 答えを組み立てて出力
     val ans =
         s.substring(0, i) +
         s.substring(i, j).map { c -> f(c) }.joinToString("") +
@@ -135,18 +141,18 @@ fun main() {
 
 ```kotlin
 fun main() {
-    // 入力を読み込む
+    // 入力を読み取る
     val n = readLine()!!.toInt()
     val s = readLine()!!
     val fl = readLine()!!.split(" ").map { it.toInt() }
     // ローカル関数 f を定義
     fun f(c: Char) = '0' + fl[c - '1']
-    // 最初と最後のインデックスを貪欲に探す
+    // 貪欲法で最初と最後のインデックスを検索
     val i = s.indexOfFirst { c -> f(c) > c }
         .takeIf { it >= 0 } ?: s.length
     val j = s.withIndex().indexOfFirst { (j, c) -> j > i && f(c) < c }
         .takeIf { it >= 0 } ?: s.length
-    // 回答を組み立てて出力
+    // 答えを組み立てて出力
     val ans =
         s.substring(0, i) +
         s.substring(i, j).map { c -> f(c) }.joinToString("") + 
@@ -158,68 +164,71 @@ fun main() {
 </tab>
 </tabs>
 
-この凝縮されたコードでは、コレクションの変換に加えて、ローカル関数や [エルビス演算子 (elvis operator)](null-safety.md#elvis-operator) `?:` といった便利な Kotlin の機能を確認できます。これらにより、「値が正であればその値を取り、そうでなければ length を使う」といった [イディオム (idioms)](idioms.md) を、`.takeIf { it >= 0 } ?: s.length` のように簡潔で読みやすい式で表現できます。もちろん、追加の可変変数を作成し、命令型スタイルで同じコードを記述しても、Kotlin では全く問題ありません。
+この凝縮されたコードでは、コレクションの変換に加えて、ローカル関数や[Elvis演算子](null-safety.md#elvis-operator)（elvis operator）`?:` といったKotlinの便利な機能を見ることができます。これらによって、「正の値であればその値を採用し、そうでなければlengthを使用する」といった[イディオム](idioms.md)を、`.takeIf { it >= 0 } ?: s.length` のような簡潔で読みやすい式で表現できます。もちろん、Kotlinではミュータブルな変数を追加して作成し、同じコードを命令型スタイルで表現してもまったく問題ありません。
 
-このような競技プログラミングのタスクで入力を読み込むのをより簡潔にするために、次のような入力読み込み用のヘルパー関数のリストを用意しておくとよいでしょう。
+このような競技プログラミングの課題で入力の読み取りをより簡潔にするために、以下のような入力読み取りヘルパー関数のリストを用意しておくことができます。
 
 <tabs group="kotlin-versions">
-<tab title="Kotlin 1.6.0 以降" group-key="kotlin-1-6">
+<tab title="Kotlin 1.6.0以降" group-key="kotlin-1-6">
 
 ```kotlin
-private fun readStr() = readln() // 文字列の 1 行
-private fun readInt() = readStr().toInt() // 単一の Int
+private fun readStr() = readln() // 文字列（1行）
+private fun readInt() = readStr().toInt() // 単一のInt
 private fun readStrings() = readStr().split(" ") // 文字列のリスト
-private fun readInts() = readStrings().map { it.toInt() } // Int のリスト
+private fun readInts() = readStrings().map { it.toInt() } // Intのリスト
 ```
 
 </tab>
 <tab title="以前のバージョン" group-key="kotlin-1-5">
 
 ```kotlin
-private fun readStr() = readLine()!! // 文字列の 1 行
-private fun readInt() = readStr().toInt() // 単一の Int
-private fun readStrings() = readLine()!!.split(" ") // 文字列のリスト
-private fun readInts() = readStrings().map { it.toInt() } // Int のリスト
+private fun readStr() = readLine()!! // 文字列（1行）
+private fun readInt() = readStr().toInt() // 単一のInt
+private fun readStrings() = readStr().split(" ") // 文字列のリスト
+private fun readInts() = readStrings().map { it.toInt() } // Intのリスト
 ```
 
 </tab>
 </tabs>
 
-これらのヘルパーを使用すると、入力を読み込むコード部分はよりシンプルになり、問題文の入力指定に 1 行ずつ密接に従うことができます。
+これらのヘルパーを使用することで、問題文の入力仕様を1行ずつ忠実にたどるような、よりシンプルな入力読み取りコードになります。
 
 ```kotlin
-// 入力を読み込む
+// 入力を読み取る
 val n = readInt()
 val s = readStr()
 val fl = readInts()
 ```
 
-競技プログラミングでは、コードは一度だけ書かれ、その後メンテナンスされることはないため、産業用のプログラミングの実践よりも変数名を短くするのが一般的です。しかし、これらの名前は通常、覚えやすいもの（mnemonic）になっています。配列には `a`、インデックスには `i`, `j` など、テーブルの行番号と列番号には `r` と `c`、座標には `x` と `y` などです。問題文で与えられているのと同じ名前を入力データに使用するのが簡単です。ただし、より複雑な問題ではより多くのコードが必要になるため、より長い自己説明的な変数名や関数名を使用することにつながります。
+なお、競技プログラミングでは一度書いたコードをその後メンテナンスすることはないため、一般的な業務プログラミングの慣習よりも短い変数名をつけるのが通例です。ただし、これらの名前も通常は記憶しやすい（mnemonicな）名前が使われます。例えば、配列には `a`、インデックスには `i` や `j` など、テーブルの行番号と列番号には `r` と `c`、座標には `x` と `y` などです。入力データについては、問題文で与えられているのと同じ名前を維持するほうが容易です。しかし、より複雑な問題ではコード量が多くなるため、説明的で長めの変数名や関数名を使用することになります。
 
 ## その他のヒントとコツ {id="more-tips-and-tricks"}
 
-競技プログラミングの問題では、しばしば次のような入力があります：
+競技プログラミングの問題では、しばしば次のような入力があります。
 
-入力の最初の行には、2 つの整数 `n` と `k` が含まれています。
+入力の最初の行には、2つの整数 `n` と `k` が含まれる
 
-Kotlin では、整数リストからの [分解宣言 (destructuring declaration)](destructuring-declarations.md) を使用して、この行を簡潔に解析できます。
+Kotlinでは、整数のリストからの[分割宣言](destructuring-declarations.md)（destructuring declaration）を使用して、この行を次のような文で簡潔にパースできます。
 
 ```kotlin
 val (n, k) = readInts()
 ```
 
-構造化されていない入力形式を解析するために JVM の `java.util.Scanner` クラスを使いたくなるかもしれません。Kotlin は JVM ライブラリとうまく相互運用できるように設計されているため、それらを Kotlin で非常に自然に使用できます。ただし、`java.util.Scanner` は非常に遅いことに注意してください。実際、非常に遅いため、10<sup>5</sup> 個以上の整数を解析すると、通常の 2 秒という制限時間に収まらない可能性がありますが、Kotlin の単純な `split(" ").map { it.toInt() }` であれば対処できます。
+構造化の度合いが低い入力形式をパースするために、JVMの `java.util.Scanner` クラスを使いたくなるかもしれません。KotlinはJVMライブラリとうまく相互運用できるように設計されているため、Kotlin内でもそれらを非常に自然に使用できます。しかし、`java.util.Scanner` は非常に低速である点に注意してください。実際、非常に遅いため、10<sup>5</sup>個以上の整数をパースしようとすると、Kotlinの単純な `split(" ").map { it.toInt() }` であれば問題なく処理できるような一般的な2秒の時間制限に間に合わない可能性があります。
 
-Kotlin での出力の記述は、通常 [println(...)](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/println.html) の呼び出しと Kotlin の [文字列テンプレート (string templates)](strings.md#string-templates) を使用することで簡単に行えます。ただし、出力が 10<sup>5</sup> 行以上に及ぶ場合は注意が必要です。Kotlin での出力は各行の後に自動的にフラッシュされるため、これほど多くの `println` を呼び出すのは非常に低速です。配列やリストから多くの行を書き出すより速い方法は、`"\n"` をセパレーターとして [joinToString()](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/join-to-string.html) 関数を使用することです。
+Kotlinでの出力の記述は、通常、[println(...)](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.io/println.html) の呼び出しやKotlinの[文字列テンプレート](strings.md#string-templates)を使用して簡単に行うことができます。ただし、出力が10<sup>5</sup>行程度以上になる場合は注意が必要です。Kotlinの出力は各行の後に自動的にフラッシュされるため、これほど多くの `println` を呼び出すと処理が遅くなりすぎます。
+配列やリストから多数の行を出力するより高速な方法は、次のように区切り文字に `"\n"` を指定して[joinToString()](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/join-to-string.html)関数を使用することです。
 
 ```kotlin
-println(a.joinToString("\n")) // 配列/リストの各要素を個別の行に出力
+println(a.joinToString("\n")) // 配列/リストの各要素を改行区切りで出力
 ```
 
-## Kotlin を学ぶ {id="learning-kotlin"}
+## Kotlinを学ぶ {id="learning-kotlin"}
 
-Kotlin は、特に Java をすでに知っている人にとっては学習が容易です。ソフトウェア開発者向けの Kotlin の基本構文に関する短い紹介は、ウェブサイトのリファレンスセクションの [基本構文](basic-syntax.md) から始まるページで見つけることができます。
+Kotlinは、特にすでにJavaを知っている人にとっては習得しやすい言語です。
+ソフトウェア開発者向けのKotlinの基本構文に関する簡単な導入は、本サイトの[基本構文](basic-syntax.md)をはじめとするリファレンスセクションで直接確認できます。
 
-IDEA には [Java から Kotlin への変換ツール](https://www.jetbrains.com/help/idea/converting-a-java-file-to-kotlin-file.html) が組み込まれています。Java に慣れている人が対応する Kotlin の構文構造を学ぶのに使用できますが、完璧ではないため、やはり Kotlin に慣れ親しみ、 [Kotlin のイディオム](idioms.md) を学ぶ価値はあります。
+IDEAには[JavaからKotlinへのコンバーター](https://www.jetbrains.com/help/idea/converting-a-java-file-to-kotlin-file.html)が組み込まれています。
+Javaに慣れ親しんでいる人は、対応するKotlinの構文構造を学ぶためにこれを利用できますが、完璧ではないため、やはりKotlin自体に親しみ、[Kotlinイディオム](idioms.md)を学ぶ価値があります。
 
-Kotlin の構文と Kotlin 標準ライブラリの API を学習するための優れたリソースは [Kotlin Koans](koans.md) です。
+Kotlinの構文とKotlin標準ライブラリのAPIを学ぶための素晴らしいリソースとして、[Kotlin Koans](koans.md)があります。

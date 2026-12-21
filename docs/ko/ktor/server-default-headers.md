@@ -11,11 +11,13 @@
 
 <tldr>
 <p>
-<b>필요한 의존성</b>: <code>io.ktor:%artifact_name%</code>
+<b>필수 의존성</b>: <code>io.ktor:%artifact_name%</code>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있습니다.">네이티브 서버</Links> 지원</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor는 Kotlin/Native를 지원하며 추가 런타임이나 가상 머신 없이 서버를 실행할 수 있습니다.">Native 서버</Links> 지원</b>: ✅
 </p>
+
 </tldr>
 
 [%plugin_name%](%plugin_api_link%) 플러그인은 각 응답에 표준 `Server` 및 `Date` 헤더를 추가합니다. 또한 추가적인 기본 헤더를 제공하고 `Server` 헤더를 재정의할 수 있습니다.
@@ -23,8 +25,9 @@
 ## 의존성 추가 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가합니다:
+    <code>%plugin_name%</code>을(를) 사용하려면 빌드 스크립트에 <code>%artifact_name%</code> 아티팩트를 추가하세요:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -48,7 +51,8 @@
 ## %plugin_name% 설치 {id="install_plugin"}
 
 <p>
-    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면 지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
+    애플리케이션에 <code>%plugin_name%</code> 플러그인을 <a href="server-plugins.md#install">설치</a>하려면,
+    지정된 <Links href="server-modules.md" summary="모듈을 사용하면 라우트를 그룹화하여 애플리케이션을 구조화할 수 있습니다.">모듈</Links>의 <code>install</code> 함수에 전달하세요.
     다음 예제는 <code>%plugin_name%</code>을(를) 설치하는 방법을 보여줍니다:
 </p>
 <list>
@@ -67,6 +71,7 @@
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
     <code>%plugin_name%</code> 플러그인은 <a href="server-plugins.md#install-route">특정 라우트에 설치</a>할 수도 있습니다.
     애플리케이션의 서로 다른 리소스에 대해 각기 다른 <code>%plugin_name%</code> 설정이 필요한 경우에 유용합니다.
@@ -74,13 +79,13 @@
 
 ## %plugin_name% 구성 {id="configure"}
 ### 추가 헤더 추가 {id="add"}
-기본 헤더 목록을 커스터마이징하려면 `header(name, value)` 함수를 사용하여 원하는 헤더를 `install` 블록에 전달합니다. `name` 매개변수는 `HttpHeaders` 값을 받습니다. 예를 들면 다음과 같습니다:
+기본 헤더 목록을 사용자 정의하려면 `header(name, value)` 함수를 사용하여 원하는 헤더를 `install`에 전달하세요. `name` 매개변수는 `HttpHeaders` 값을 지원합니다. 예를 들면 다음과 같습니다:
 ```kotlin
     install(DefaultHeaders) {
         header(HttpHeaders.ETag, "7c876b7e")
     }
 ```
-커스텀 헤더를 추가하려면 헤더 이름을 문자열 값으로 전달합니다:
+커스텀 헤더를 추가하려면 헤더 이름을 문자열 값으로 전달하세요:
 ```kotlin
     install(DefaultHeaders) {
         header("Custom-Header", "Some value")
@@ -88,10 +93,10 @@
 ```
 
 ### 헤더 재정의 {id="override"}
-`Server` 헤더를 재정의하려면 해당하는 `HttpHeaders` 값을 사용합니다:
+`Server` 헤더를 재정의하려면 해당하는 `HttpHeaders` 값을 사용하세요:
 ```kotlin
     install(DefaultHeaders) {
         header(HttpHeaders.Server, "Custom")
     }
 ```
-`Date` 헤더는 성능상의 이유로 캐시되므로 `%plugin_name%`을(를) 사용하여 재정의할 수 없습니다.
+성능상의 이유로 `Date` 헤더는 캐시되므로 `%plugin_name%`을(를) 사용하여 재정의할 수 없습니다.

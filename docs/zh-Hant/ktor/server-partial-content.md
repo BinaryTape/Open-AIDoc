@@ -9,7 +9,7 @@
 
 <tldr>
 <p>
-<b>必要相依性</b>：<code>io.ktor:%artifact_name%</code>
+<b>必要的相依性</b>：<code>io.ktor:%artifact_name%</code>
 </p>
 <p>
 <b>伺服器範例</b>：
@@ -17,36 +17,39 @@
 <b>用戶端範例</b>：
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-download-file-range">client-download-file-range</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，可讓你在無需額外執行階段或虛擬機的情況下執行伺服器。">Native 伺服器</Links>支援</b>：✅
+    <b><Links href="server-native.md" summary="Ktor 支援 Kotlin/Native，並允許您在沒有額外執行階段或虛擬機的情況下執行伺服器。">原生伺服器</Links>支援</b>：✅
 </p>
+
 </tldr>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-partial-content/io.ktor.server.plugins.partialcontent/-partial-content.html) 外掛程式新增了處理 [HTTP 範圍請求 (HTTP range requests)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests) 的支援，該請求用於僅將 HTTP 訊息的一部分傳回給用戶端。此外掛程式適用於串流內容或續傳部分下載。
+[%plugin_name%](https://api.ktor.io/ktor-server-partial-content/io.ktor.server.plugins.partialcontent/-partial-content.html) 外掛程式新增了對處理 [HTTP 範圍請求 (range requests)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests) 的支援，該請求用於僅將 HTTP 訊息的一部分傳回給用戶端。此外掛程式對於串流內容或續傳部分下載非常有用。
 
 `%plugin_name%` 具有以下限制：
-- 僅適用於 `HEAD` 與 `GET` 請求；若用戶端嘗試在其他方法中使用 `Range` 標頭，則會傳回 `405 Method Not Allowed`。
-- 僅適用於定義了 `Content-Length` 標頭的回應。
-- 在處理範圍請求時會停用[壓縮 (Compression)](server-compression.md)。
+- 僅適用於 `HEAD` 和 `GET` 請求；如果用戶端嘗試在其他方法中使用 `Range` 標頭，則會傳回 `405 Method Not Allowed`。
+- 僅適用於已定義 `Content-Length` 標頭的回應。
+- 提供範圍服務時會停用[壓縮 (Compression)](server-compression.md)。
 
 ## 新增相依性 {id="add_dependencies"}
 
 <p>
-    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的建置指令碼中：
+    若要使用 <code>%plugin_name%</code>，請將 <code>%artifact_name%</code> 構件新增至您的組建指令碼中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄 (version catalog)</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄 (version catalog)</a> 來指定 Ktor 相依性。
+            Ktor 版本目錄</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -57,9 +60,9 @@
 ## 安裝 %plugin_name% {id="install_plugin"}
 
 <p>
-    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至應用程式中，
-    請將其傳遞給指定<Links href="server-modules.md" summary="模組允許您透過將路由分組來組織應用程式結構。">模組</Links>中的 <code>install</code> 函式。
-    以下範例示範如何安裝 <code>%plugin_name%</code>：
+    若要將 <code>%plugin_name%</code> 外掛程式<a href="server-plugins.md#install">安裝</a>至您的應用程式，
+    請在指定的 <Links href="server-modules.md" summary="模組允許您透過分組路由來結構化您的應用程式。">模組</Links>中將其傳遞給 <code>install</code> 函式。
+    以下範例展示如何安裝 <code>%plugin_name%</code>：
 </p>
 <list>
     <li>
@@ -77,9 +80,10 @@
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
-    <code>%plugin_name%</code> 外掛程式也可以<a href="server-plugins.md#install-route">安裝到特定路由</a>。
-    如果您需要針對不同的應用程式資源使用不同的 <code>%plugin_name%</code> 設定，這將會非常實用。
+    <code>%plugin_name%</code> 外掛程式也可以<a href="server-plugins.md#install-route">安裝至特定路由</a>。
+    如果您需要針對不同的應用程式資源使用不同的 <code>%plugin_name%</code> 設定，這將非常實用。
 </p>
 
-若要了解如何使用 `%plugin_name%` 透過 HTTP 範圍請求提供檔案，請參閱 [File](server-responses.md#file) 節。
+若要了解如何使用 `%plugin_name%` 透過 HTTP 範圍請求提供檔案服務，請參閱 [File](server-responses.md#file) 區段。

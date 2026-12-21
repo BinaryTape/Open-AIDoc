@@ -9,12 +9,14 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="client-testing-mock"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <web-summary>
@@ -22,10 +24,10 @@ Ktor は、エンドポイントに接続することなく HTTP 呼び出しを
 </web-summary>
 
 <link-summary>
-MockEngine を使用して HTTP 呼び出しをシミュレートし、クライアントをテストする方法を学びます。
+HTTP 呼び出しをシミュレートして MockEngine でクライアントをテストする方法を学びます。
 </link-summary>
 
-Ktor は、エンドポイントに実際に接続することなく HTTP 呼び出しをシミュレートする [MockEngine](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/index.html) を提供します。
+Ktor は、エンドポイントに接続することなく HTTP 呼び出しをシミュレートする [MockEngine](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/index.html) を提供します。
 
 ## 依存関係の追加 {id="add_dependencies"}
 `MockEngine` を使用する前に、ビルドスクリプトに `%artifact_name%` アーティファクトを含める必要があります。
@@ -46,11 +48,11 @@ Ktor は、エンドポイントに実際に接続することなく HTTP 呼び
 
 ### クライアント設定の共有 {id="share-config"}
 
-`MockEngine` を使用してクライアントをテストする方法を見てみましょう。クライアントに以下の設定があるとします。
-* リクエストの実行に `CIO` [エンジン](client-engines.md) を使用する。
-* 受信する JSON データをデシリアライズするために [Json](client-serialization.md) プラグインがインストールされている。
+`MockEngine` を使用してクライアントをテストする方法を見てみましょう。クライアントに次の設定があるとします:
+* リクエストを行うために `CIO` [エンジン](client-engines.md) が使用されている。
+* 受信した JSON データをデシリアライズするために [Json](client-serialization.md) プラグインがインストールされている。
 
-このクライアントをテストするには、その設定を `MockEngine` を使用するテスト用クライアントと共有する必要があります。設定を共有するには、コンストラクタパラメータとしてエンジンを受け取り、クライアント設定を含むラッパークラスを作成します。
+このクライアントをテストするには、その設定を `MockEngine` を使用するテストクライアントと共有する必要があります。設定を共有するために、エンジンをコンストラクタパラメータとして受け取り、クライアント設定を含むクライアントラッパークラスを作成できます。
 
 ```kotlin
 @Serializable
@@ -70,7 +72,7 @@ class ApiClient(engine: HttpClientEngine) {
 }
 ```
 
-その後、`CIO` エンジンを備えた HTTP クライアントを作成してリクエストを実行するために、`ApiClient` を次のように使用できます。
+その後、次のように `ApiClient` を使用して `CIO` エンジンを備えた HTTP クライアントを作成し、リクエストを行うことができます。
 
 ```kotlin
 fun main() {
@@ -83,7 +85,7 @@ fun main() {
 
 ### クライアントのテスト {id="test-client"}
 
-クライアントをテストするには、リクエストパラメータをチェックし、必要なコンテンツ（今回の例では JSON オブジェクト）で応答できるハンドラーを持つ `MockEngine` インスタンスを作成する必要があります。
+クライアントをテストするには、リクエストパラメータを確認し、必要なコンテンツ（今回の例では JSON オブジェクト）で応答できるハンドラーを持つ `MockEngine` インスタンスを作成する必要があります。
 
 ```kotlin
 val mockEngine = MockEngine { request ->
@@ -95,7 +97,7 @@ val mockEngine = MockEngine { request ->
 }
 ```
 
-その後、作成した `MockEngine` を渡して `ApiClient` を初期化し、必要なアサーションを実行できます。
+次に、作成した `MockEngine` を渡して `ApiClient` を初期化し、必要なアサーションを行うことができます。
 
 ```kotlin
 class ApiClientTest {
@@ -118,7 +120,7 @@ class ApiClientTest {
 
 ### 複数のエンドポイントのモック {id="multiple-endpoints"}
 
-クライアントが複数の URL を呼び出す場合は、単一の再利用可能なハンドラーを使用し、リクエストに応じて分岐します（例: `request.url.encodedPath` やホスト名による分岐）。これにより、モックを呼び出し順序に依存しない状態に保つことができます。
+クライアントが複数の URL を呼び出す場合は、単一の再利用可能なハンドラーを使用し、リクエスト（例えば `request.url.encodedPath` やホスト）に基づいて分岐させます。これにより、モックを呼び出し順序から独立させることができます:
 
 ```kotlin
 val mockEngine = MockEngine { request ->
@@ -130,11 +132,11 @@ val mockEngine = MockEngine { request ->
 }
 ```
 
-`else` ブランチでは、想定外の URL に対して失敗するようにして、モックの不足をテストが見過ごさないようにします。また、異なるホストで同じパスが使用されている場合は、`request.url.host` でマッチングすることもできます。
+`else` 分岐では、テストが意図せず欠落したモックを受け入れてしまわないように、予期しない URL で失敗させます。また、異なるホストで同じパスが使用されている場合は、`request.url.host` で照合することもできます。
 
 ### 呼び出しチェーンのモック {id="call-chain"}
 
-固定された順序での連続した呼び出しに対して異なるレスポンスを返すには、[`addHandler()`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine-config/add-handler.html) 関数を使用して複数のハンドラーを登録し、`reuseHandlers` プロパティを `false` に設定して各ハンドラーが一度だけ使用されるようにします。
+固定された順序で連続する呼び出しに対して異なるレスポンスを返すには、[`addHandler()`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine-config/add-handler.html) 関数を使用して複数のハンドラーを登録し、`reuseHandlers` プロパティを `false` に設定して各ハンドラーを一度だけ使用するようにします:
 
 ```kotlin
 val mockEngine = MockEngine.config {
@@ -146,9 +148,9 @@ val mockEngine = MockEngine.config {
 
 デフォルトでは、`reuseHandlers` プロパティは `true` に設定されており、ハンドラーは循環して再利用されます。
 
-`reuseHandlers` プロパティを `false` に設定すると、ハンドラーは一度だけ使用されます。すべてのハンドラーが使用された場合、次のリクエストはエラーをスローして拒否されます。
+`reuseHandlers` プロパティが `false` に設定されている場合、ハンドラーは一度しか使用されません。すべてのハンドラーが使用された場合、次のリクエストはエラーをスローして拒否されます。
 
-クライアントを先に構築し、後からレスポンスをキューに追加するテストの場合は、[`MockEngine.Queue`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/-queue/index.html) を使用します。
+クライアントを先に構築し、後からレスポンスをエンキューするテストには、[`MockEngine.Queue`](https://api.ktor.io/ktor-client-mock/io.ktor.client.engine.mock/-mock-engine/-queue/index.html) を使用します:
 
 ```kotlin
             val engine = MockEngine.Queue()
@@ -158,4 +160,4 @@ val mockEngine = MockEngine.config {
             engine += { respondOk("second") }
 ```
 
-完全なコード例はこちらで確認できます: [client-testing-mock](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-testing-mock)
+完全な例はこちらにあります: [client-testing-mock](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-testing-mock)。

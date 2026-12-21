@@ -4,15 +4,17 @@
 
 <tldr>
 <var name="example_name" value="shutdown-url"/>
+
 <p>
-    <b>程式碼範例</b>:
+    <b>程式碼範例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-[ShutDownUrl](https://api.ktor.io/ktor-server-core/io.ktor.server.engine/-shut-down-url/index.html) 外掛程式可讓你設定用於關閉伺服器的 URL。
+[ShutDownUrl](https://api.ktor.io/ktor-server-core/io.ktor.server.engine/-shut-down-url/index.html) 外掛程式可讓您設定用於關閉伺服器的 URL。
 啟用此外掛程式有兩種方式：
 
 - 在[設定檔](#config-file)中設定。
@@ -20,7 +22,7 @@
 
 ## 在設定檔中設定關閉 URL {id="config-file"}
 
-你可以在[設定檔](server-configuration-file.topic)中使用 [ktor.deployment.shutdown.url](server-configuration-file.topic#predefined-properties) 屬性來設定關閉 URL。
+您可以在[設定檔](server-configuration-file.topic)中使用 [ktor.deployment.shutdown.url](server-configuration-file.topic#predefined-properties) 屬性來設定關閉伺服器的 URL。
 
 <Tabs group="config">
 <TabItem title="application.conf" group-key="hocon">

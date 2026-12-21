@@ -1,53 +1,53 @@
-[//]: # (title: Ktor と SQLDelight を使用してマルチプラットフォームアプリを作成する)
+[//]: # (title: Ktor と SQLDelight を使用したマルチプラットフォームアプリの作成)
 
 <secondary-label ref="IntelliJ IDEA"/>
 <secondary-label ref="Android Studio"/>
 
 <tldr>
-<p>このチュートリアルでは IntelliJ IDEA を使用しますが、Android Studio でも同様に進めることができます。両方の IDE は同じコア機能と Kotlin Multiplatform サポートを共有しています。</p>
+<p>このチュートリアルでは IntelliJ IDEA を使用しますが、Android Studio でも同様に進めることができます。どちらの IDE も同じコア機能と Kotlin Multiplatform サポートを備えています。</p>
 </tldr>
 
-このチュートリアルでは、IntelliJ IDEA を使用して Kotlin Multiplatform による高度な iOS および Android 向けモバイルアプリケーションを作成する方法を説明します。
-このアプリケーションは次の処理を行います。
+このチュートリアルでは、IntelliJ IDEA を使用して Kotlin Multiplatform による iOS および Android 向けの高度なモバイルアプリケーションを作成する方法を説明します。
+このアプリケーションでは以下のことを行います:
 
 * [Ktor](https://ktor.io/docs/create-client.html) と [`kotlinx.serialization`](https://kotlinlang.org/docs/serialization.html) を使用して、公開されている [Launch Library](https://lldev.thespacedevs.com/docs) からインターネット経由でデータを取得する。
 * [SQLDelight](https://github.com/cashapp/sqldelight) を使用してローカルデータベースにデータを保存する。
-* 宇宙ロケットの打ち上げリストを、打ち上げ日、結果、および打ち上げの詳細な説明とともに表示する。
+* 宇宙ロケットの打ち上げリストを、打ち上げ日、結果、打ち上げの詳細な説明とともに表示する。
 * [Koin](https://insert-koin.io/) を使用してプラットフォーム固有のデータベースドライバーを提供する。
 
-このアプリケーションには、iOS と Android の両方のプラットフォーム用の共有コードを持つモジュールが含まれます。ビジネスロジックとデータアクセス層は共有モジュール内で一度だけ実装され、両方のアプリケーションの UI はネイティブになります。
+アプリケーションには、iOS と Android の両方のプラットフォームで共有されるコードを含むモジュールが含まれます。ビジネスロジックとデータアクセス層は共有モジュールに一度だけ実装され、両アプリケーションの UI はネイティブになります。
 
-![Emulator and Simulator](android-and-ios.png){width=600}
+![エミュレーターとシミュレーター](android-and-ios.png){width=600}
 
-> [テンプレートプロジェクト](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage)および[完成版アプリケーション](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage/tree/final)のソースコードは、GitHub リポジトリで確認できます。
+> [テンプレートプロジェクト](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage) および[最終アプリケーションのソースコード](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage/tree/final)は、GitHub リポジトリで確認できます。
 >
 {style="note"}
 
-## プロジェクトを作成する {id="create-a-project"}
+## プロジェクトの作成 {id="create-a-project"}
 
-1. [クイックスタート](quickstart.md)にある手順に従い、[Kotlin Multiplatform 開発用の環境をセットアップ](quickstart.md#set-up-the-environment)してください。
+1. [クイックスタート](quickstart.md) で、[Kotlin Multiplatform 開発用の環境設定](quickstart.md#set-up-the-environment) の手順を完了します。
 2. IntelliJ IDEA で、**File** | **New** | **Project** を選択します。
-3. 左側のパネルで **Kotlin Multiplatform** を選択します（Android Studio の場合、このテンプレートは **New Project** ウィザードの **Generic** タブにあります）。
-4. **New Project** ウィンドウで以下のフィールドを指定します。
+3. 左側のパネルで、**Kotlin Multiplatform** を選択します（Android Studio では、**New Project** ウィザードの **Generic** タブにテンプレートがあります）。
+4. **New Project** ウィンドウで以下のフィールドを指定します:
 
    * **Name**: SpaceTutorial
    * **Project ID**: com.jetbrains.spacetutorial
 
-5. **Android** および **iOS** ターゲットを選択します。
-6. iOS については、**Do not share UI** オプションを選択します。両プラットフォームでネイティブ UI を実装します。
+5. **Android** と **iOS** のターゲットを選択します。
+6. iOS の場合は、**Do not share UI** オプションを選択します。両プラットフォームに対してネイティブ UI を実装します。
 7. すべてのフィールドとターゲットを指定したら、**Create** をクリックします。
 
-   ![Create Ktor and SQLDelight Multiplatform project](create-ktor-sqldelight-multiplatform-project.png){width=800}
+   ![Ktor と SQLDelight のマルチプラットフォームプロジェクトを作成](create-ktor-sqldelight-multiplatform-project.png){width=800}
 
-## Gradle の依存関係を追加する {id="add-gradle-dependencies"}
+## Gradle 依存関係の追加 {id="add-gradle-dependencies"}
 
 共有モジュールにマルチプラットフォームライブラリを追加するには、モジュールの `build.gradle.kts` ファイル内の関連するソースセットの `dependencies {}` ブロックに依存関係の指示（`implementation`）を追加します。
 
 `kotlinx.serialization` および SQLDelight ライブラリには、追加の設定も必要です。
 
-必要なすべての依存関係を反映するために、`gradle/libs.versions.toml` ファイルのバージョンカタログ内の行を変更または追加します。
+`gradle/libs.versions.toml` ファイルのバージョンカタログ内の行を変更または追加して、必要なすべての依存関係を反映させます:
 
-1. `[versions]` ブロックで、AGP のバージョンを確認し、残りを追加します。
+1. `[versions]` ブロックで、AGP のバージョンを確認し、残りを追加します:
 
    ```toml
    [versions]
@@ -62,7 +62,7 @@
    ```
    {initial-collapse-state="collapsed" collapsible="true" collapsed-title="[versions]"}
 
-2. `[libraries]` ブロックに、次のライブラリ参照を追加します。
+2. `[libraries]` ブロックで、以下のライブラリ参照を追加します:
 
    ```
    [libraries]
@@ -82,7 +82,7 @@
    ```
    {initial-collapse-state="collapsed" collapsible="true" collapsed-title="[libraries]"}
 
-3. `[plugins]` ブロックで、必要な Gradle プラグインを指定します。
+3. `[plugins]` ブロックで、必要な Gradle プラグインを指定します:
 
    ```toml
    [plugins]
@@ -91,10 +91,10 @@
    sqldelight = { id = "app.cash.sqldelight", version.ref = "sqlDelight" }
    ```
 
-4. バージョンカタログを更新すると、プロジェクトの再同期を促すメッセージが表示されます。
-   **Sync Gradle Changes** ボタンをクリックして Gradle ファイルを同期します: ![Synchronize Gradle files](gradle-sync.png){width=50}
+4. バージョンカタログを更新すると、プロジェクトの再同期を促すプロンプトが表示されます。
+   **Sync Gradle Changes** ボタンをクリックして Gradle ファイルを同期します: ![Gradle ファイルを同期](gradle-sync.png){width=50}
 
-5. `sharedLogic/build.gradle.kts` ファイルの先頭にある `plugins {}` ブロックに、次の行を追加します。
+5. `sharedLogic/build.gradle.kts` ファイルの先頭にある `plugins {}` ブロックに次の行を追加します:
 
    ```kotlin
    plugins {
@@ -104,10 +104,10 @@
    }
    ```
 
-6. common ソースセットには各ライブラリのコアアーティファクトと、`kotlinx.serialization` を使用するための Ktor [シリアライゼーション機能](https://ktor.io/docs/serialization-client.html)が必要です。
-    iOS および Android ソースセットには、SQLDelight と Ktor のプラットフォームドライバーも必要です。
+6. 共通ソースセットには各ライブラリのコア成果物と、`kotlinx.serialization` を使用するための Ktor の[シリアライゼーション機能](https://ktor.io/docs/serialization-client.html)が必要です。
+    iOS および Android のソースセットには、SQLDelight と Ktor のプラットフォームドライバーも必要です。
 
-    同じ `sharedLogic/build.gradle.kts` ファイルで、必要なすべての依存関係を追加します。
+    同じ `sharedLogic/build.gradle.kts` ファイルで、必要なすべての依存関係を追加します:
 
     ```kotlin
     kotlin {
@@ -135,51 +135,97 @@
     }
     ```
 
-7. 依存関係を指定したら、もう一度 **Sync Gradle Changes** ボタンをクリックして Gradle ファイルを更新します。
+7. 依存関係を指定したら、**Sync Gradle Changes** ボタンをクリックして再度 Gradle ファイルを更新します。
 
-Gradle の同期が完了すると、プロジェクトの設定は完了し、コードの記述を開始できます。
+Gradle の同期が完了したら、プロジェクトの設定は完了となり、コードの記述を開始できます。
 
-> マルチプラットフォームの依存関係に関する詳細なガイドについては、[Kotlin Multiplatform ライブラリへの依存関係](multiplatform-add-dependencies.md)を参照してください。
+> マルチプラットフォームの依存関係に関する詳細なガイドについては、[Kotlin Multiplatform ライブラリへの依存関係](multiplatform-add-dependencies.md) を参照してください。
 >
 {style="tip"}
 
-## アプリケーションのデータモデルを作成する {id="create-an-application-data-model"}
+## アプリケーションのデータモデルの作成 {id="create-an-application-data-model"}
 
-このチュートリアルのアプリには、ネットワークおよびキャッシュサービスに対するファサードとしてパブリックな `SpaceSDK` クラスが含まれます。
-アプリケーションのデータモデルには、以下を持つ3つのエンティティクラスが含まれます。
+チュートリアルのアプリには、ネットワーキングサービスとキャッシュサービスのファサードとしてパブリックな `SpaceSDK` クラスが含まれます。
+アプリケーションのデータモデルには、以下を含む3つのエンティティクラスがあります:
 
-* 打ち上げに関する一般的な情報
-* ミッションパッチ（記章）の画像へのリンク
+* 打ち上げに関する一般情報
+* ミッションパッチ画像へのリンク
 * 打ち上げに関連する記事の URL
 
-> このチュートリアルの終わりまでに、これらすべてのデータが UI に表示されるわけではありません。
-> データモデルはシリアライゼーションの実演のために使用しています。
-> リンクやパッチを使って自由に拡張し、より情報豊富なアプリに仕上げてみてください！
+> このチュートリアルの最後までには、このデータの一部しか UI に表示されません。
+> ここではシリアライゼーションを紹介するためにデータモデルを使用しています。
+> ただし、リンクやパッチを使って例を拡張し、より情報量の多いものに自由にカスタマイズできます！
 >
 {style="note"}
 
-必要なデータクラスを作成します。
+必要なデータクラスを作成します:
 
-1. `sharedLogic/src/commonMain/kotlin/com/jetbrains/spacetutorial` ディレクトリに `entity` パッケージを作成し、そのパッケージ内に `Entity.kt` ファイルを作成します。
-2. 基本的なエンティティのすべてのデータクラスを宣言します。
+1. `sharedLogic/src/commonMain/kotlin/com/jetbrains/spacetutorial` ディレクトリに `entity` パッケージを作成し、そのパッケージ内に `Entity.kt` ファイルを作成します。 
+2. 基本エンティティ用のすべてのデータクラスを宣言します:
 
    ```kotlin
+   import kotlinx.datetime.TimeZone
+   import kotlinx.datetime.toInstant
+   import kotlinx.datetime.toLocalDateTime
+   import kotlinx.serialization.SerialName
+   import kotlinx.serialization.Serializable
+   import kotlin.time.Instant
    
+   @Serializable
+   data class LaunchStatus(
+       @SerialName("id")
+       val id: Int,
+       @SerialName("name")
+       val name: String,
+       @SerialName(value = "description")
+       val description: String
+   )
+   
+   @Serializable
+   data class LaunchListResponse(
+       @SerialName("results")
+       val results: List<RocketLaunch>,
+   )
+   
+   @Serializable
+   data class RocketLaunch(
+       @SerialName("id")
+       val id: String,
+       @SerialName("name")
+       val missionName: String,
+       @SerialName("net")
+       val launchDateUTC: String,
+       @SerialName(value = "image")
+       val image: Image,
+       @SerialName(value = "status")
+       val status: LaunchStatus,
+   ) {
+       var launchYear = Instant.parse(launchDateUTC).toLocalDateTime(TimeZone.UTC).year
+   }
+   
+   @Serializable
+   data class Image(
+       @SerialName("thumbnail_url")
+       val small: String,
+       @SerialName("image_url")
+       val large: String,
+   )
    ```
+   {initial-collapse-state="collapsed" collapsible="true" collapsed-title="data class RocketLaunch"}
 
-シリアライズ可能な各クラスには `@Serializable` アノテーションを付ける必要があります。アノテーション引数でシリアライザーへのリンクを明示的に渡さない限り、`kotlinx.serialization` プラグインは `@Serializable` クラスのデフォルトシリアライザーを自動的に生成します。
+シリアライズ可能な各クラスには、`@Serializable` アノテーションを付ける必要があります。`kotlinx.serialization` プラグインは、アノテーション引数でシリアライザーへのリンクを明示的に渡さない限り、`@Serializable` クラスに対してデフォルトのシリアライザーを自動的に生成します。
 
-`@SerialName` アノテーションを使用するとフィールド名を再定義でき、より読みやすい識別子を使用してデータクラスのプロパティにアクセスするのに役立ちます。
+`@SerialName` アノテーションを使用するとフィールド名を再定義できるため、より読みやすい識別子を使用してデータクラスのプロパティにアクセスするのに役立ちます。
 
 ## SQLDelight の設定とキャッシュロジックの実装 {id="configure-sqldelight-and-implement-cache-logic"}
 
-SQLDelight ライブラリを使用すると、SQL クエリから型安全な Kotlin データベース API を生成できます。コンパイル中にジェネレーターが SQL クエリを検証し、共有モジュールで使用できる Kotlin コードに変換します。
+SQLDelight ライブラリを使用すると、SQL クエリからタイプセーフな Kotlin データベース API を生成できます。コンパイル時、ジェネレーターは SQL クエリを検証し、共有モジュールで使用できる Kotlin コードに変換します。
 
-### SQLDelight を設定する {id="configure-sqldelight"}
+### SQLDelight の設定 {id="configure-sqldelight"}
 
 SQLDelight の依存関係はすでにプロジェクトに含まれています。
 ライブラリを設定するには、`sharedLogic/build.gradle.kts` ファイルを開き、末尾に `sqldelight {}` ブロックを追加します。
-このブロックには、データベースとそのパラメーターのリストが含まれます。
+このブロックには、データベースとそのパラメータのリストが含まれます:
 
 ```kotlin
 sqldelight {
@@ -191,24 +237,24 @@ sqldelight {
 }
 ```
 
-`packageName` パラメーターは、生成される Kotlin ソースのパッケージ名を保持します。
+`packageName` パラメータは、生成される Kotlin ソースのパッケージ名を保持します。
 
-プロンプトが表示されたら Gradle プロジェクトファイルを同期するか、<shortcut>Shift</shortcut> を2回押して **Sync All Gradle, Swift Package Manager projects** アクションを検索して実行します。
+プロンプトが表示されたら Gradle プロジェクトファイルを同期するか、<shortcut>Shift</shortcut> を2回押して **Sync All Gradle, Swift Package Manager projects** アクションを検索します。
 
-> `.sq` ファイルを扱うために、公式の [SQLDelight プラグイン](https://plugins.jetbrains.com/plugin/8191-sqldelight)のインストールを検討してください。
+> `.sq` ファイルを操作するには、公式の [SQLDelight プラグイン](https://plugins.jetbrains.com/plugin/8191-sqldelight) をインストールすることを検討してください。
 >
 {style="tip"}
 
-### データベース API を生成する {id="generate-the-database-api"}
+### データベース API の生成 {id="generate-the-database-api"}
 
-まず、必要なすべての SQL クエリを含む `.sq` ファイルを作成します。デフォルトでは、SQLDelight プラグインはソースセットの `sqldelight` フォルダー内にある `.sq` ファイルを探します。
+まず、必要なすべての SQL クエリを含む `.sq` ファイルを作成します。デフォルトでは、SQLDelight プラグインはソースセットの `sqldelight` フォルダにある `.sq` ファイルを検索します:
 
 1. `sharedLogic/src/commonMain` ディレクトリに、新しい `sqldelight` ディレクトリを作成します。
-2. `sqldelight` ディレクトリ内に、パッケージ用のネストされたディレクトリとして `com/jetbrains/spacetutorial/cache` という名前の新しいディレクトリを作成します。
-3. `cache` ディレクトリ内に、`AppDatabase.sq` ファイルを作成します（`build.gradle.kts` ファイルで指定したデータベースと同じ名前にします）。
+2. `sqldelight` ディレクトリ内に、パッケージのネストされたディレクトリを作成するために `com/jetbrains/spacetutorial/cache` という名前で新しいディレクトリを作成します。
+3. `cache` ディレクトリ内に、（`build.gradle.kts` ファイルで指定したデータベースと同じ名前の）`AppDatabase.sq` ファイルを作成します。
    アプリケーションのすべての SQL クエリはこのファイルに保存されます。
 4. データベースには、打ち上げに関するデータを含むテーブルが含まれます。
-   `AppDatabase.sq` ファイルに次のコードを追加してテーブルを作成し、後で使用するいくつかの関数を定義します。
+   `AppDatabase.sq` ファイルに次のコードを追加してテーブルを作成し、後で使用するいくつかの関数を定義します:
 
    ```sql
    import kotlin.Boolean;
@@ -237,7 +283,7 @@ sqldelight {
    ```
 
 5. 対応する `AppDatabase` インターフェース（後でデータベースドライバーで初期化します）を生成します。
-   そのためには、プロジェクトのルートにあるターミナルで次のコマンドを実行します。
+   これを行うには、プロジェクトのルートにあるターミナルで次のコマンドを実行します:
 
    ```shell
    ./gradlew generateCommonMainAppDatabaseInterface
@@ -245,15 +291,16 @@ sqldelight {
 
    生成された Kotlin コードは `sharedLogic/build/generated/sqldelight` ディレクトリに保存されます。
 
-### プラットフォーム固有のデータベースドライバーファクトリを作成する {id="create-factories-for-platform-specific-database-drivers"}
+### プラットフォーム固有のデータベースドライバー用ファクトリの作成 {id="create-factories-for-platform-specific-database-drivers"}
 
-`AppDatabase` インターフェースを初期化するには、それに `SqlDriver` インスタンスを渡します。
-SQLDelight は SQLite ドライバーの複数のプラットフォーム固有の実装を提供しているため、各プラットフォームごとにこれらのインスタンスを個別に作成する必要があります。
+`AppDatabase` インターフェースを初期化するには、それに `SqlDriver` インスタンスを渡す必要があります。
+SQLDelight は SQLite ドライバーの複数のプラットフォーム固有の実装を提供しているため、各プラットフォームごとに個別にこれらのインスタンスを作成する必要があります。
 
-これは [expect/actual インターフェース](multiplatform-expect-actual.md)でも実現できますが、このプロジェクトでは Kotlin Multiplatform での依存関係注入を試すために [Koin](https://insert-koin.io/) を使用します。
+これは [expect/actual インターフェース](multiplatform-expect-actual.md) で実現することもできますが、
+このプロジェクトでは [Koin](https://insert-koin.io/) を使用して Kotlin Multiplatform での依存性注入を試してみます。
 
 1. データベースドライバー用のインターフェースを作成します。これを行うには、`sharedLogic/src/commonMain/kotlin/com/jetbrains/spacetutorial/` ディレクトリに `cache` パッケージを作成します。
-2. `cache` パッケージ内に `DatabaseDriverFactory` インターフェースを作成します。
+2. `cache` パッケージ内に `DatabaseDriverFactory` インターフェースを作成します:
 
    ```kotlin
    package com.jetbrains.spacetutorial.cache
@@ -265,8 +312,8 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
    }
    ```
 
-3. Android 用にこのインターフェースを実装するクラスを作成します。`sharedLogic/src/androidMain/kotlin` ディレクトリに `com.jetbrains.spacetutorial.cache` パッケージを作成し、その中に `AndroidDatabaseDriverFactory.kt` ファイルを作成します。
-4. Android では、SQLite ドライバーは `AndroidSqliteDriver` クラスによって実装されます。`DatabaseDriverFactory.kt` ファイルで、データベース情報とコンテキストリンクを `AndroidSqliteDriver` クラスのコンストラクタに渡します。
+3. Android 用にこのインターフェースを実装するクラスを作成します: `sharedLogic/src/androidMain/kotlin` ディレクトリに `com.jetbrains.spacetutorial.cache` パッケージを作成し、その中に `AndroidDatabaseDriverFactory.kt` ファイルを作成します。
+4. Android では、SQLite ドライバーは `AndroidSqliteDriver` クラスによって実装されます。`DatabaseDriverFactory.kt` ファイルで、データベース情報とコンテキストの参照を `AndroidSqliteDriver` クラスのコンストラクタに渡します:
 
    ```kotlin
    package com.jetbrains.spacetutorial.cache
@@ -282,8 +329,8 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
    }
    ```
 
-5. iOS の場合は、`shared/src/iosMain/kotlin/com/jetbrains/spacetutorial/` ディレクトリに `cache` パッケージを作成します。
-6. `cache` パッケージ内に `DatabaseDriverFactory.kt` ファイルを作成し、次のコードを追加します。
+5. iOS の場合、`shared/src/iosMain/kotlin/com/jetbrains/spacetutorial/` ディレクトリに `cache` パッケージを作成します。
+6. `cache` パッケージ内に `DatabaseDriverFactory.kt` ファイルを作成し、次のコードを追加します:
 
    ```kotlin
    package com.jetbrains.spacetutorial.cache
@@ -300,14 +347,14 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
 
 これらのファクトリは、後でプロジェクトのプラットフォーム固有の部分で使用します。
 
-### キャッシュを実装する {id="implement-cache"}
+### キャッシュの実装 {id="implement-cache"}
 
-ここまでの手順で、プラットフォームのデータベースドライバー用のファクトリと、データベース操作を実行するための `AppDatabase` インターフェースを追加しました。
-次に、`AppDatabase` インターフェースをラップし、キャッシュロジックを含む `Database` クラスを作成します。
+ここまでで、プラットフォームデータベースドライバー用のファクトリと、データベース操作を実行するための `AppDatabase` インターフェースを追加しました。
+次に、`AppDatabase` インターフェースをラップし、キャッシングロジックを含む `Database` クラスを作成します。
 
-1. common ソースセット `sharedLogic/src/commonMain/kotlin` 内の `com.jetbrains.spacetutorial.cache` パッケージに、新しい `Database` クラスを作成します。これには両方のプラットフォームに共通のロジックが含まれます。
+1. 共通ソースセット `sharedLogic/src/commonMain/kotlin` で、`com.jetbrains.spacetutorial.cache` パッケージ内に新しい `Database` クラスを作成します。これには両プラットフォーム共通のロジックが含まれます。
 
-2. `AppDatabase` にドライバーを提供するために、抽象 `DatabaseDriverFactory` インスタンスを `Database` クラスのコンストラクタに渡します。
+2. `AppDatabase` にドライバーを提供するには、抽象化された `DatabaseDriverFactory` インスタンスを `Database` クラスのコンストラクタに渡します:
 
    ```kotlin
    package com.jetbrains.spacetutorial.cache
@@ -318,11 +365,11 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
    }
    ```
 
-   このクラスの[可視性](https://kotlinlang.org/docs/visibility-modifiers.html#class-members)は internal に設定されており、マルチプラットフォームモジュール内からのみアクセス可能であることを意味します。
+   このクラスの [可視性](https://kotlinlang.org/docs/visibility-modifiers.html#class-members) は internal に設定されており、マルチプラットフォームモジュール内からのみアクセス可能です。
 
-3. `Database` クラス内に、いくつかのデータ処理操作を実装します。
+3. `Database` クラス内で、いくつかのデータ処理操作を実装します。
    まず、すべてのロケット打ち上げのリストを返す `getAllLaunches()` 関数を作成します。
-   `mapLaunchSelecting()` 関数は、データベースクエリの結果を `RocketLaunch` オブジェクトにマッピングするために使用されます。
+   `mapLaunchSelecting()` 関数は、データベースクエリの結果を `RocketLaunch` オブジェクトにマッピングするために使用されます:
 
     ```kotlin
     import com.jetbrains.spacetutorial.entity.Image
@@ -366,7 +413,7 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
     ```
     {initial-collapse-state="collapsed" collapsible="true" collapsed-title="internal fun getAllLaunches()"}
 
-4. データベースをクリアして新しいデータを挿入するための `clearAndCreateLaunches()` 関数を追加します。
+4. データベースをクリアして新しいデータを挿入する `clearAndCreateLaunches()` 関数を追加します:
 
     ```kotlin
     internal class Database(databaseDriverFactory: DatabaseDriverFactory) {
@@ -392,14 +439,14 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
     }
     ```
 
-## API サービスを実装する {id="implement-the-api-service"}
+## API サービスの実装 {id="implement-the-api-service"}
 
-インターネット経由でデータを取得するには、[Launch Library のパブリック API](https://lldev.thespacedevs.com/docs) と、`/2.3.0/launches` エンドポイントからすべての打ち上げリストを取得する単一のメソッドを使用します。
+インターネット経由でデータを取得するには、[Launch Library のパブリック API](https://lldev.thespacedevs.com/docs) と、`/2.3.0/launches` エンドポイントからすべての打ち上げのリストを取得する単一のメソッドを使用します。
 
-アプリケーションを API に接続するクラスを作成します。
+アプリケーションを API に接続するクラスを作成します:
 
 1. `sharedLogic/src/commonMain/kotlin/com/jetbrains/spacetutorial/` ディレクトリに `network` パッケージを作成します。
-2. `network` ディレクトリ内に `SpaceApi` クラスを作成します。
+2. `network` ディレクトリ内に `SpaceApi` クラスを作成します:
 
     ```kotlin
     package com.jetbrains.spacetutorial.network
@@ -422,11 +469,11 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
     ```
 
     このクラスはネットワークリクエストを実行し、JSON レスポンスを `com.jetbrains.spacetutorial.entity` パッケージのエンティティにデシリアライズします。
-    Ktor の `HttpClient` インスタンスは `httpClient` プロパティを初期化して保持します。
+    Ktor の `HttpClient` インスタンスが初期化され、`httpClient` プロパティに格納されます。
 
-    このコードでは、`GET` リクエストの結果をデシリアライズするために [`ContentNegotiation`](https://ktor.io/docs/serialization-client.html) Ktor プラグインを使用しています。このプラグインはリクエストとレスポンスのペイロードを JSON として処理し、必要に応じてシリアライズおよびデシリアライズします。
+    このコードでは、`GET` リクエストの結果をデシリアライズするために [`ContentNegotiation`](https://ktor.io/docs/serialization-client.html) Ktor プラグインを使用しています。このプラグインは、リクエストとレスポンスのペイロードを JSON として処理し、必要に応じてシリアライズおよびデシリアライズします。
 
-3. ロケット打ち上げのリストを返すデータ取得関数を宣言します。
+3. ロケット打ち上げのリストを返すデータ取得関数を宣言します:
 
     ```kotlin
     import com.jetbrains.spacetutorial.entity.RocketLaunch
@@ -446,16 +493,16 @@ SQLDelight は SQLite ドライバーの複数のプラットフォーム固有�
 `getAllLaunches` 関数には、suspend 関数である `HttpClient.get()` の呼び出しが含まれているため、`suspend` 修飾子が付いています。
 `HttpClient.get()` 関数にはインターネット経由でデータを取得する非同期操作が含まれており、コルーチンまたは別の suspend 関数からのみ呼び出すことができます。ネットワークリクエストは HTTP クライアントのスレッドプールで実行されます。
 
-GET リクエストを送信するための URL は、引数として `get()` 関数に渡されます。
+GET リクエストを送信するための URL は、`get()` 関数の引数として渡されます。
 
-## SDK を構築する {id="build-an-sdk"}
+## SDK の構築 {id="build-an-sdk"}
 
-iOS および Android アプリケーションは、パブリッククラス `SpaceSDK` を提供する共有モジュールを介して Space API と通信します。
+iOS および Android アプリケーションは、パブリッククラス `SpaceSDK` を提供する共有モジュールを通じて宇宙 API と通信します。
 
-1. common ソースセット `sharedLogic/src/commonMain/kotlin` の `com.jetbrains.spacetutorial` パッケージに、`SpaceSDK` クラスを作成します。
-   このクラスは、`Database` および `SpaceApi` クラスのファサードになります。
+1. 共通ソースセット `sharedLogic/src/commonMain/kotlin` の `com.jetbrains.spacetutorial` パッケージ内に `SpaceSDK` クラスを作成します。
+   このクラスは、`Database` クラスと `SpaceApi` クラスのファサードになります。
 
-   `Database` クラスのインスタンスを作成するには、`DatabaseDriverFactory` インスタンスを提供します。
+   `Database` クラスのインスタンスを作成するには、`DatabaseDriverFactory` インスタンスを提供します:
 
    ```kotlin
    package com.jetbrains.spacetutorial
@@ -469,9 +516,9 @@ iOS および Android アプリケーションは、パブリッククラス `Sp
    }
    ```
 
-   適切なデータベースドライバーは、`SpaceSDK` クラスのコンストラクタを介してプラットフォーム固有のコードから注入されます。
+   プラットフォーム固有のコードで、`SpaceSDK` クラスのコンストラクタを介して適切なデータベースドライバーを注入します。
 
-2. 作成したデータベースと API を使用して打ち上げリストを要求および保存する `getLaunches` 関数を追加します。
+2. 作成したデータベースと API を使用して打ち上げリストをリクエストおよび保存する `getLaunches` 関数を追加します:
 
     ```kotlin
     import com.jetbrains.spacetutorial.entity.RocketLaunch
@@ -493,22 +540,22 @@ iOS および Android アプリケーションは、パブリッククラス `Sp
     }
     ```
 
-このクラスには、すべての打ち上げ情報を取得するための関数が1つ含まれています。`forceReload` の値に応じて、キャッシュされた値を返すか、インターネットからデータを読み込んでその結果でキャッシュを更新します。キャッシュされたデータがない場合は、`forceReload` フラグの値に関係なくインターネットからデータを読み込みます。
+このクラスには、すべての打ち上げ情報を取得するための関数が1つ含まれています。`forceReload` の値に応じて、キャッシュされた値を返すか、インターネットからデータを読み込んで結果でキャッシュを更新します。キャッシュされたデータがない場合は、`forceReload` フラグの値に関係なくインターネットからデータを読み込みます。
 
-SDK のクライアントは、`forceReload` フラグを使用して打ち上げに関する最新情報を読み込み、ユーザー向けにスワイプして更新（pull-to-refresh）ジェスチャーを有効にできます。
+SDK のクライアントは `forceReload` フラグを使用して打ち上げに関する最新情報を読み込み、ユーザー向けに pull-to-refresh ジェスチャーを有効にすることができます。
 
-すべての Kotlin 例外は非チェック（unchecked）ですが、Swift にはチェックされるエラー（checked error）しかありません（詳細については [Swift/Objective-C との相互運用性](https://kotlinlang.org/docs/native-objc-interop.html#errors-and-exceptions)を参照してください）。したがって、Swift コードに想定される例外を認識させるには、Swift から呼び出される Kotlin 関数に、発生する可能性のある例外クラスのリストを指定した `@Throws` アノテーションを付ける必要があります。
+Kotlin の例外はすべて非チェック例外ですが、Swift にはチェックエラーしかありません（詳細は [Swift/Objective-C との相互運用性](https://kotlinlang.org/docs/native-objc-interop.html#errors-and-exceptions) を参照してください）。そのため、Swift コードに想定される例外を認識させるには、Swift から呼び出される Kotlin 関数に、潜在的な例外クラスのリストを指定する `@Throws` アノテーションを付与する必要があります。
 
-## Android アプリケーションを作成する {id="create-the-android-application"}
+## Android アプリケーションの作成 {id="create-the-android-application"}
 
-IntelliJ IDEA が初期の Gradle 設定を処理するため、`sharedUI` および `sharedLogic` モジュールはすでに Android アプリケーション（`androidApp`）に接続されています。
+IntelliJ IDEA は初期の Gradle 設定を処理してくれるため、`sharedUI` モジュールと `sharedLogic` モジュールはすでに Android アプリケーション（`androidApp`）に接続されています。
 
-プロンプトが表示されたら Gradle プロジェクトファイルを同期するか、<shortcut>Shift</shortcut> を2回押して **Sync All Gradle, Swift Package Manager projects** を検索して実行します。
+プロンプトが表示されたら Gradle プロジェクトファイルを同期するか、<shortcut>Shift</shortcut> を2回押して **Sync All Gradle, Swift Package Manager projects** を検索します。
 
-### `androidApp` にインターネットアクセスのパーミッションを追加する {id="add-internet-access-permission-for-androidapp"}
+### `androidApp` へのインターネットアクセス権限の追加 {id="add-internet-access-permission-for-androidapp"}
 
-インターネットにアクセスするには、Android アプリケーションに適切な権限（パーミッション）が必要です。
-`androidApp/src/main/AndroidManifest.xml` ファイルに `<uses-permission>` タグを追加します。
+インターネットにアクセスするには、Android アプリケーションに適切なパーミッションが必要です。
+`androidApp/src/main/AndroidManifest.xml` ファイルに、`<uses-permission>` タグを追加します:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -518,15 +565,15 @@ IntelliJ IDEA が初期の Gradle 設定を処理するため、`sharedUI` お�
 </manifest>
 ```
 
-### 依存関係注入コードを追加する {id="add-dependency-injection-code"}
+### 依存性注入コードの追加 {id="add-dependency-injection-code"}
 
-Koin の依存関係注入を使用すると、さまざまなコンテキストで使用できるモジュール（コンポーネントのセット）を宣言できます。
-このプロジェクトでは、Android アプリケーション用と iOS アプリ用という2つのモジュールを作成します。
-その後、対応するモジュールを使用して各ネイティブ UI で Koin を起動します。
+Koin の依存性注入を使用すると、さまざまなコンテキストで使用できるモジュール（コンポーネントのセット）を宣言できます。
+このプロジェクトでは、Android アプリ用と iOS アプリ用の2つのモジュールを作成します。
+その後、対応するモジュールを使用して各ネイティブ UI 用に Koin を起動します。
 
-Android アプリ用のコンポーネントを含む Koin モジュールを宣言します。
+Android アプリ用のコンポーネントを含む Koin モジュールを宣言します:
 
-1. `sharedUI/build.gradle.kts` ファイルに、`androidMain` ソースセット用の Koin Android 依存関係を追加します。
+1. `sharedUI/build.gradle.kts` ファイルの `androidMain` ソースセットに Koin Android 依存関係を追加します:
 
    ```kotlin
    kotlin {
@@ -541,11 +588,11 @@ Android アプリ用のコンポーネントを含む Koin モジュールを宣
    ```
 
 2. Android 固有の UI コード用に `sharedUI/src/androidMain/kotlin` ディレクトリを作成します。
-3. `sharedUI/src/androidMain/kotlin` ディレクトリに `com.jetbrains.spacetutorial` パッケージを作成します。
+3. `sharedUI/src/androidMain/kotlin` ディレクトリに、`com.jetbrains.spacetutorial` パッケージを作成します。
 4. Android UI は共有されないため、`sharedUI` モジュールから `commonMain` および `commonTest` ソースセットを削除します。
-5. `sharedUI/src/androidMain/kotlin/com.jetbrains.spacetutorial` パッケージに `AppModule.kt` ファイルを作成します。
+5. `sharedUI/src/androidMain/kotlin/com.jetbrains.spacetutorial` パッケージに、`AppModule.kt` ファイルを作成します。
 
-   そのファイル内で、`SpaceApi` クラス用と `SpaceSDK` クラス用の2つの[シングルトン](https://insert-koin.io/docs/reference/koin-core/definitions#defining-a-singleton)として Koin モジュールを宣言します。
+   そのファイル内で、Koin モジュールを `SpaceApi` クラス用と `SpaceSDK` クラス用の2つの[シングルトン](https://insert-koin.io/docs/reference/koin-core/definitions#defining-a-singleton)として宣言します:
 
     ```kotlin
     import com.jetbrains.spacetutorial.cache.AndroidDatabaseDriverFactory
@@ -565,9 +612,9 @@ Android アプリ用のコンポーネントを含む Koin モジュールを宣
     ```
 
    `SpaceSDK` クラスのコンストラクタには、プラットフォーム固有の `AndroidDatabaseDriverFactory` クラスが注入されます。
-   `get()` 関数はモジュール内の依存関係を解決します。`SpaceSDK()` の `api` パラメーターの位置には、Koin が先ほど宣言された `SpaceApi` シングルトンを渡します。
+   `get()` 関数はモジュール内の依存関係を解決します。`SpaceSDK()` の `api` パラメータの位置には、Koin が先ほど宣言した `SpaceApi` シングルトンを渡します。
 
-6. `androidApp/build.gradle.kts` ファイルで、`androidApp` モジュール用の Koin Android 依存関係を追加します。
+6. `androidApp/build.gradle.kts` ファイルで、`androidApp` モジュール用の Koin Android 依存関係を追加します: 
 
    ```kotlin
    kotlin {
@@ -579,9 +626,9 @@ Android アプリ用のコンポーネントを含む Koin モジュールを宣
    }
    ```
 
-7. `androidApp` モジュールの `src/main/kotlin/com/jetbrains/spacetutorial` ディレクトリに、Koin モジュールを起動する `MainApplication` クラスを作成します。
+7. `androidApp` モジュールの `src/main/kotlin/com/jetbrains/spacetutorial` ディレクトリに、Koin モジュールを開始する `MainApplication` クラスを作成します。
 
-   `AppModule.kt` ファイルで宣言したモジュールを `modules()` 関数に渡します。
+   `AppModule.kt` ファイルで宣言したモジュールを `modules()` 関数に渡します:
 
    ```kotlin
    package com.jetbrains.spacetutorial
@@ -602,7 +649,7 @@ Android アプリ用のコンポーネントを含む Koin モジュールを宣
    }
    ```
 
-8. 作成した `MainApplication` クラスを `AndroidManifest.xml` ファイルの `<application>` タグで指定します。
+8. 作成した `MainApplication` クラスを `AndroidManifest.xml` ファイルの `<application>` タグで指定します:
 
     ```xml
     <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -615,13 +662,13 @@ Android アプリ用のコンポーネントを含む Koin モジュールを宣
     </manifest>
     ```
 
-これで、プラットフォーム固有のデータベースドライバーから提供される情報を使用する UI を実装する準備が整いました。
+これで、プラットフォーム固有のデータベースドライバーによって提供される情報を使用する UI を実装する準備が整いました。
 
-### 打ち上げリストを含むビューモデルを準備する {id="prepare-the-view-model-with-the-list-of-launches"}
+### 打ち上げリストを表示する ViewModel の準備 {id="prepare-the-view-model-with-the-list-of-launches"}
 
-Jetpack Compose と Material 3 を使用して Android UI を実装します。まず、SDK を使用して打ち上げリストを取得するビューモデルを作成します。次に Material テーマを設定し、最後にすべてを統合するコンポーザブル関数を記述します。
+Jetpack Compose と Material 3 を使用して Android UI を実装します。まず、SDK を使用して打ち上げリストを取得する ViewModel を作成します。次に、Material テーマを設定し、最後にそれらすべてをまとめる Composable 関数を記述します。
 
-1. `sharedUI/src/androidMain/kotlin` ディレクトリの `com.jetbrains.spacetutorial` パッケージに `RocketLaunchViewModel.kt` ファイルを作成します。
+1. `sharedUI/src/androidMain/kotlin` ディレクトリの `com.jetbrains.spacetutorial` パッケージ内に `RocketLaunchViewModel.kt` ファイルを作成します:
 
    ```kotlin
    package com.jetbrains.spacetutorial
@@ -645,7 +692,7 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
 
    `RocketLaunchScreenState` インスタンスは、SDK から受信したデータとリクエストの現在の状態を保持します。
 
-2. `RocketLaunchViewModel` クラスに `loadLaunches` 関数を追加します。これは、このビューモデルのコルーチンスコープ内で SDK の `getLaunches` 関数を呼び出します。
+2. `RocketLaunchViewModel` クラスに `loadLaunches` 関数を追加します。この関数は、この ViewModel のコルーチンスコープ内で SDK の `getLaunches` 関数を呼び出します:
 
    ```kotlin
    import androidx.lifecycle.viewModelScope
@@ -668,7 +715,7 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
    }
    ```
 
-3. `RocketLaunchViewModel` クラス内に `loadLaunches()` の呼び出しを含む `init {}` ブロックを追加し、`RocketLaunchViewModel` オブジェクトが作成されるとすぐに API にデータを要求するようにします。
+3. `RocketLaunchViewModel` クラス内に `loadLaunches()` を呼び出す `init {}` ブロックを追加し、`RocketLaunchViewModel` オブジェクトが作成された直後に API からデータをリクエストするようにします:
 
     ```kotlin
     class RocketLaunchViewModel(private val sdk: SpaceSDK) : ViewModel() {
@@ -680,7 +727,7 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
     }
     ```
 
-4. 次に、`AppModule.kt` ファイルで、Koin モジュールにビューモデルを指定します。
+4. 次に、`AppModule.kt` ファイルで、Koin モジュール内に ViewModel を指定します:
 
     ```kotlin
     import org.koin.core.module.dsl.viewModel
@@ -691,36 +738,35 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
     }
     ```
 
-### Material Theme を構築する {id="build-the-material-theme"}
+### Material Theme の構築 {id="build-the-material-theme"}
 
-メインの `App()` コンポーザブルは、Material Theme によって提供される `AppTheme` 関数を中心に構築します。
+Material Theme によって提供される `AppTheme` 関数を中心に、メインの `App()` Composable を構築します:
 
-1. [Material Theme Builder](https://m3.material.io/theme-builder#/custom) を使用して、Compose アプリ用のテーマを生成できます。
-   色やフォントを選択し、右下の **Export theme** をクリックします。
-2. エクスポート画面で **Export** ドロップダウンをクリックし、**Jetpack Compose (Theme.kt)** オプションを選択します。
-3. アーカイブを解凍し、`theme` フォルダーを `sharedUI/src/androidMain/kotlin/com/jetbrains/spacetutorial` ディレクトリにコピーします。
+1. [Material Theme Builder](https://m3.material.io/theme-builder#/custom) を使用して、Compose アプリ用のテーマを生成できます。色やフォントを選択し、右下隅の **Export theme** をクリックします。
+2. エクスポート画面で、**Export** ドロップダウンをクリックし、**Jetpack Compose (Theme.kt)** オプションを選択します。
+3. アーカイブを展開し、`theme` フォルダを `sharedUI/src/androidMain/kotlin/com/jetbrains/spacetutorial` ディレクトリにコピーします:
 
-   ![theme directory location](theme-directory.png){width=299}
+   ![theme ディレクトリの場所](theme-directory.png){width=299}
 
-4. `theme` パッケージ内の各ファイルで、`package` 行を作成したパッケージを参照するように変更します。
+4. `theme` パッケージ内の各ファイルで、`package` 行を作成したパッケージを参照するように変更します:
 
     ```kotlin
     package com.jetbrains.spacetutorial.theme
     ```
 
-5. `Color.kt` ファイルに、成功した打ち上げと失敗した打ち上げに使用する色の変数を2つ追加します。
+5. `Color.kt` ファイルに、成功した打ち上げと失敗した打ち上げに使用する色を表す2つの変数を追加します:
 
     ```kotlin
     val app_theme_successful = Color(0xff4BB543)
     val app_theme_unsuccessful = Color(0xffFC100D)
     ```
 
-### プレゼンテーションロジックを実装する {id="implement-the-presentation-logic"}
+### プレゼンテーションロジックの実装 {id="implement-the-presentation-logic"}
 
-アプリケーション用のメインの `App()` コンポーザブルを作成し、`ComponentActivity` クラスから呼び出します。
+アプリケーション用のメインの `App()` Composable を作成し、`ComponentActivity` クラスから呼び出します:
 
 1. `sharedUI/src/androidApp/kotlin/com/jetbrains/spacetutorial` ディレクトリに `App.kt` ファイルを作成します。
-2. `App.kt` ファイルを開き、次のコードを挿入します。
+2. `App.kt` ファイルを開き、次のコードを挿入します:
 
     ```kotlin
     package com.jetbrains.spacetutorial
@@ -750,9 +796,9 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
     }
     ```
 
-   ここでは、[Koin ViewModel API](https://insert-koin.io/docs/reference/koin-compose/compose-viewmodel) を使用して、Android Koin モジュールで宣言した `viewModel` を参照しています。
+   ここでは、Android の Koin モジュールで宣言した `viewModel` を参照するために [Koin ViewModel API](https://insert-koin.io/docs/reference/koin-compose/compose-viewmodel) を使用しています。
 
-3. 次に、ローディング画面、打ち上げ結果のカラム、スワイプして更新（pull-to-refresh）アクションを実装する UI コードを追加します。
+3. 次に、読み込み画面、打ち上げ結果のカラム、pull-to-refresh アクションを実装する UI コードを追加します:
 
     ```kotlin
     import androidx.compose.foundation.layout.Arrangement
@@ -856,7 +902,7 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
     ```
     {initial-collapse-state="collapsed" collapsible="true" collapsed-title="import com.jetbrains.spacetutorial.theme.AppTheme"}
 
-4. 最後に、`androidApp/src/main/AndroidManifest.xml` 内で、`<activity>` タグに `MainActivity` クラスを指定します。
+4. 最後に、`androidApp/src/main/AndroidManifest.xml` で、`<activity>` タグに `MainActivity` クラスを指定します:
 
     ```xml
     <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -872,40 +918,40 @@ Jetpack Compose と Material 3 を使用して Android UI を実装します。�
     </manifest>
     ```
 
-5. Android アプリを実行します。実行構成メニューから **androidApp** を選択し、エミュレーターを選択して、実行ボタンをクリックします。
-   アプリは自動的に API リクエストを実行し、打ち上げのリストを表示します（背景色は生成した Material Theme によって異なります）。
+5. Android アプリを実行します: 実行構成メニューから **androidApp** を選択し、エミュレーターを選択して実行ボタンをクリックします。
+   アプリは自動的に API リクエストを実行し、打ち上げのリストを表示します（背景色は生成した Material Theme によって異なります）:
 
-   ![Android application](android-application.png){width=350}
+   ![Android アプリケーション](android-application.png){width=350}
 
-これで、ビジネスロジックが Kotlin Multiplatform モジュールに実装され、UI がネイティブの Jetpack Compose 上で動作する Android アプリケーションが作成できました。
+これで、ビジネスロジックが Kotlin Multiplatform モジュールに実装され、UI がネイティブの Jetpack Compose で動作する Android アプリケーションが作成できました。
 
-## iOS アプリケーションを作成する {id="create-the-ios-application"}
+## iOS アプリケーションの作成 {id="create-the-ios-application"}
 
-プロジェクトの iOS 部分では、[SwiftUI](https://developer.apple.com/xcode/swiftui/) を利用してユーザーインターフェースを構築し、[Model View View-Model](https://en.wikipedia.org/wiki/Model–view–viewmodel)（MVVM）パターンを採用します。
+プロジェクトの iOS 部分では、ユーザーインターフェースの構築に [SwiftUI](https://developer.apple.com/xcode/swiftui/) を、アーキテクチャパターンに [Model-View-ViewModel](https://en.wikipedia.org/wiki/Model–view–viewmodel) を使用します。
 
-IntelliJ IDEA は、共有モジュールにすでに接続されている iOS プロジェクトを生成します。Kotlin モジュールは、`sharedLogic/build.gradle.kts` ファイルで指定された名前（`baseName = "SharedLogic"`）でエクスポートされ、通常の `import` ステートメント（`import SharedLogic`）を使用してインポートされます。
+IntelliJ IDEA は、すでに共有モジュールに接続された iOS プロジェクトを生成します。Kotlin モジュールは、`sharedLogic/build.gradle.kts` ファイルで指定された名前（`baseName = "SharedLogic"`）でエクスポートされ、通常の `import` ステートメント（`import SharedLogic`）を使用してインポートされます。
 
-### SQLDelight 用の動的リンクフラグを追加する {id="add-the-dynamic-linking-flag-for-sqldelight"}
+### SQLDelight 用の動的リンクフラグの追加 {id="add-the-dynamic-linking-flag-for-sqldelight"}
 
 デフォルトでは、IntelliJ IDEA は iOS フレームワークの静的リンク用に設定されたプロジェクトを生成します。
 
-iOS でネイティブ SQLDelight ドライバーを使用するには、Xcode ツールがシステム提供の SQLite バイナリを見つけられるようにする動的リンカーフラグを追加します。
+iOS でネイティブ SQLDelight ドライバーを使用するには、Xcode ツールがシステム提供の SQLite バイナリを見つけられるようにする動的リンカーフラグを追加します:
 
-1. IntelliJ IDEA で、**File** | **Open Project in Xcode** オプションを選択して、Xcode でプロジェクトを開きます。
-2. Xcode でプロジェクト名をクリックして、その設定を開きます。
+1. IntelliJ IDEA で、**File** | **Open Project in Xcode** オプションを選択してプロジェクトを Xcode で開きます。
+2. Xcode で、プロジェクト名をクリックしてその設定を開きます。
 3. **Build Settings** タブに切り替え、**All** リストに切り替えて、**Other Linker Flags** フィールドを検索します。
-4. フィールドを展開し、**Debug** フィールドの横にあるプラス記号を押して、**Any Architecture | Any SDK** に `-lsqlite3` という文字列を貼り付けます。
-5. **Other Linker Flags** | **Release** フィールドに対しても同じ手順を繰り返します。
+4. フィールドを展開し、**Debug** フィールドの横にあるプラス記号を押して、**Any Architecture | Any SDK** に `-lsqlite3` 文字列を貼り付けます。
+5. **Other Linker Flags** | **Release** フィールドについても同様の手順を繰り返します。
 
-   ![The result of correctly adding the linker flag to the Xcode project](xcode-other-linker-flags.png){width="434"}
+   ![Xcode プロジェクトにリンカーフラグを正しく追加した結果](xcode-other-linker-flags.png){width="434"}
 6. IntelliJ IDEA に戻ります。
 
-### iOS の依存関係注入用に Koin クラスを準備する {id="prepare-a-koin-class-for-ios-dependency-injection"}
+### iOS 依存性注入用の Koin クラスの準備 {id="prepare-a-koin-class-for-ios-dependency-injection"}
 
-Swift コードで Koin のクラスや関数を使用するために、特別な `KoinComponent` クラスを作成し、iOS 用の Koin モジュールを宣言します。
+Swift コードで Koin のクラスや関数を使用するには、特別な `KoinComponent` クラスを作成し、iOS 用の Koin モジュールを宣言します。
 
-1. `sharedLogic/src/iosMain/kotlin/com/jetbrains/spacetutorial` ディレクトリに `KoinHelper.kt` ファイルを作成します。
-2. 遅延 Koin インジェクションで `SpaceSDK` クラスをラップする `KoinHelper` クラスを追加します。
+1. `sharedLogic/src/iosMain/kotlin/com/jetbrains/spacetutorial` ディレクトリに、`KoinHelper.kt` ファイルを作成します。
+2. 遅延 Koin インジェクションで `SpaceSDK` クラスをラップする `KoinHelper` クラスを追加します:
 
     ```kotlin
     package com.jetbrains.spacetutorial
@@ -923,7 +969,7 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-3. `KoinHelper` クラスの下に、iOS Koin モジュールを初期化して起動するために Swift で使用する `initKoin()` 関数を追加します。
+3. `KoinHelper` クラスの下に、iOS の Koin モジュールを初期化して開始するために Swift で使用する `initKoin()` 関数を追加します:
 
     ```kotlin
     import com.jetbrains.spacetutorial.cache.IOSDatabaseDriverFactory
@@ -945,15 +991,15 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-これで、iOS アプリで Koin モジュールを起動して、共通の `SpaceSDK` クラスでネイティブデータベースドライバーを使用できるようになります。
+これで、iOS アプリで Koin モジュールを開始し、共通の `SpaceSDK` クラスでネイティブデータベースドライバーを使用できるようになります。
 
-### UI を実装する {id="implement-the-ui"}
+### UI の実装 {id="implement-the-ui"}
 
-まず、リストの項目を表示するための `RocketLaunchRow` SwiftUI ビューを作成します。これは `HStack` と `VStack` ビューに基づきます。データを表示するための便利なヘルパーを備えた `RocketLaunchRow` 構造体の拡張機能も作成します。
+まず、リスト内の項目を表示するための `RocketLaunchRow` SwiftUI ビューを作成します。これは `HStack` および `VStack` ビューに基づきます。また、データを表示するための便利なヘルパーを備えた `RocketLaunchRow` 構造体の拡張（extension）も作成します。
 
-1. IntelliJ IDEA で、**Project** ビューになっていることを確認します。
-2. `iosApp/iosApp` フォルダー内の `ContentView.swift` の隣に新しい Swift ファイルを作成し、`RocketLaunchRow` と名前を付けます。
-3. `RocketLaunchRow.swift` ファイルを次のコードで更新します。
+1. IntelliJ IDEA で、**Project** ビューが表示されていることを確認します。
+2. `iosApp/iosApp` フォルダ内の `ContentView.swift` の隣に新しい Swift ファイルを作成し、名前を `RocketLaunchRow` にします。
+3. `RocketLaunchRow.swift` ファイルを次のコードで更新します:
 
     ```Swift
     import SwiftUI
@@ -991,9 +1037,9 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-   打ち上げのリストは、プロジェクトにすでに含まれている `ContentView` ビューに表示されます。
+   打ち上げのリストは、すでにプロジェクトに含まれている `ContentView` ビューに表示されます。
 
-4. `ContentView.swift` ファイルで、データを準備および管理する `ViewModel` クラスを持つ `ContentView` クラスの拡張機能を追加します。
+4. `ContentView.swift` ファイルで、データを準備および管理する `ViewModel` クラスを持つ `ContentView` クラスの拡張を追加します:
 
     ```Swift
     extension ContentView {
@@ -1010,16 +1056,16 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-    ビューモデル（`ContentView.ViewModel`）は、[Combine フレームワーク](https://developer.apple.com/documentation/combine)を介してビュー（`ContentView`）と接続します。
-    * `ContentView.ViewModel` クラスは `ObservableObject` として宣言されます。
-    * `launches` プロパティには `@Published` 属性が使用されているため、ビューモデルはこのプロパティが変更されるたびにシグナルを発行します。
+    ViewModel（`ContentView.ViewModel`）は、[Combine フレームワーク](https://developer.apple.com/documentation/combine) を介してビュー（`ContentView`）と接続します:
+    * `ContentView.ViewModel` クラスは `ObservableObject` として宣言されています。
+    * `launches` プロパティには `@Published` 属性が使用されているため、このプロパティが変更されるたびに ViewModel はシグナルを発行します。
 
-5. `ContentView_Previews` 構造体を削除します。今回はビューモデルと互換性のあるプレビューは実装しません。
+5. `ContentView_Previews` 構造体を削除します: ViewModel と互換性のあるプレビューはここでは実装しません。
 
-6. 打ち上げのリストを表示し、再読み込み機能を追加するために `ContentView` クラスの body を更新します。
+6. 打ち上げのリストを表示し、再読み込み機能を追加するために、`ContentView` クラスの body を更新します。
 
-   * これは UI の基礎作業です。`loadLaunches` 関数はチュートリアルの次のフェーズで実装します。
-   * `viewModel` プロパティには、ビューモデルを購読するために `@ObservedObject` 属性が付与されています。
+   * これは UI の土台です: `loadLaunches` 関数はチュートリアルの次のフェーズで実装します。
+   * ViewModel を購読するために、`viewModel` プロパティには `@ObservedObject` 属性が付与されています。
 
    ```swift
    struct ContentView: View {
@@ -1051,19 +1097,19 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
    }
    ```
 
-7. `RocketLaunch` クラスは `List` ビューを初期化するためのパラメーターとして使用されるため、[`Identifiable` プロトコルに準拠](https://developer.apple.com/documentation/swift/identifiable)している必要があります。
-   このクラスにはすでに `id` という名前のプロパティがあるため、`ContentView.swift` の末尾に拡張機能を追加するだけで完了します。
+7. `RocketLaunch` クラスは `List` ビューを初期化するためのパラメータとして使用されるため、[`Identifiable` プロトコルに準拠](https://developer.apple.com/documentation/swift/identifiable) する必要があります。
+   このクラスにはすでに `id` という名前のプロパティがあるため、`ContentView.swift` の末尾に拡張を追加するだけで完了します:
 
     ```Swift
     extension RocketLaunch: Identifiable { }
     ```
 
-### データを読み込む {id="load-the-data"}
+### データの読み込み {id="load-the-data"}
 
-ビューモデルでロケット打ち上げに関するデータを取得するには、Multiplatform ライブラリの `KoinHelper` クラスのインスタンスが必要です。
-これにより、適切なデータベースドライバーを使用して SDK 関数を呼び出すことができます。
+ViewModel でロケットの打ち上げに関するデータを取得するには、Multiplatform ライブラリの `KoinHelper` クラスのインスタンスが必要になります。
+これにより、適切なデータベースドライバーを使用して SDK の関数を呼び出すことができます。
 
-1. `ContentView.swift` ファイルで、`KoinHelper` オブジェクトと `loadLaunches` 関数を含めるように `ViewModel` クラスを拡張します。
+1. `ContentView.swift` ファイルで、`ViewModel` クラスを拡張して `KoinHelper` オブジェクトと `loadLaunches` 関数を含めます:
 
    ```Swift
    extension ContentView {
@@ -1083,7 +1129,7 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
    }
    ```
 
-2. `loadLaunches()` 関数内で、`KoinHelper.getLaunches()` 関数（`SpaceSDK` クラスへの呼び出しをプロキシします）を呼び出し、その結果を `launches` プロパティに保存します。
+2. `loadLaunches()` 関数内で、`KoinHelper.getLaunches()` 関数（呼び出しを `SpaceSDK` クラスにプロキシします）を呼び出し、その結果を `launches` プロパティに保存します:
 
     ```Swift
     func loadLaunches(forceReload: Bool) {
@@ -1099,12 +1145,12 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-    Kotlin モジュールを Apple フレームワークにコンパイルすると、Swift の `async`/`await` メカニズムを使用して [suspending functions（中断関数）](https://kotlinlang.org/docs/whatsnew14.html#support-for-kotlin-s-suspending-functions-in-swift-and-objective-c)を呼び出すことができます。
+    Kotlin モジュールを Apple フレームワークにコンパイルすると、[suspend 関数](https://kotlinlang.org/docs/whatsnew14.html#support-for-kotlin-s-suspending-functions-in-swift-and-objective-c) は Swift の `async`/`await` メカニズムを使用して呼び出すことができます。
    
-    `getLaunches` 関数には Kotlin で `@Throws(Exception::class)` アノテーションが付いているため、`Exception` クラスまたはそのサブクラスのインスタンスである例外は `NSError` として Swift に伝播されます。
-    そのため、そのような例外はすべて `loadLaunches()` 関数でキャッチできます。
+    Kotlin 側で `getLaunches` 関数には `@Throws(Exception::class)` アノテーションが付けられているため、`Exception` クラスまたはそのサブクラスのインスタンスである例外はすべて `NSError` として Swift に伝播されます。
+    したがって、このような例外はすべて `loadLaunches()` 関数でキャッチできます。
 
-3. アプリのエントリポイントである `iOSApp.swift` ファイルに移動し、Koin モジュール、ビュー、およびビューモデルを初期化します。
+3. アプリのエントリポイントである `iOSApp.swift` ファイルに移動し、Koin モジュール、ビュー、および ViewModel を初期化します:
 
     ```Swift
     import SwiftUI
@@ -1124,21 +1170,21 @@ Swift コードで Koin のクラスや関数を使用するために、特別�
     }
     ```
 
-4. IntelliJ IDEA で **iosApp** 実行構成に切り替え、シミュレーターを選択して実行し、結果を確認します。
+4. IntelliJ IDEA で、**iosApp** 構成に切り替え、シミュレーターを選択して実行し、結果を確認します:
 
-![iOS Application](ios-application.png){width=350}
+![iOS アプリケーション](ios-application.png){width=350}
 
-> プロジェクトの最終バージョンは [`final` ブランチ](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage/tree/final)で確認できます。
+> プロジェクトの最終バージョンは [`final` ブランチ](https://github.com/kotlin-hands-on/kmm-networking-and-data-storage/tree/final) で確認できます。
 >
 {style="note"}
 
 ## 次のステップ {id="what-s-next"}
 
-このチュートリアルでは、JSON の解析やメインスレッドでのデータベースへのリクエストなど、潜在的にリソースを多く消費する操作を取り上げました。並行コードを記述してアプリを最適化する方法については、[コルーチンガイド](https://kotlinlang.org/docs/coroutines-guide.html)を参照してください。
+このチュートリアルには、JSON のパースやメインスレッドでのデータベースへのリクエストなど、リソースを消費する可能性のある操作が含まれています。並行コードの作成方法やアプリの最適化について学ぶには、[コルーチンガイド](https://kotlinlang.org/docs/coroutines-guide.html) を参照してください。
 
-以下の追加の学習資料も参照できます。
+以下の追加の学習資料も確認できます:
 
-* [マルチプラットフォームプロジェクトで Ktor HTTP クライアントを使用する](https://ktor.io/docs/http-client-engines.html#mpp-config)
-* [Koin と依存関係注入について読む](https://insert-koin.io/docs/setup/why)
+* [マルチプラットフォームプロジェクトでの Ktor HTTP クライアントの使用](https://ktor.io/docs/http-client-engines.html#mpp-config)
+* [Koin と依存性注入について読む](https://insert-koin.io/docs/setup/why)
 * [Android アプリケーションを iOS で動作させる](multiplatform-integrate-in-existing-app.md)
-* [マルチプラットフォームプロジェクトの構造についてさらに詳しく知る](multiplatform-discover-project.md)
+* [マルチプラットフォームプロジェクトの構造について詳しく学ぶ](multiplatform-discover-project.md)

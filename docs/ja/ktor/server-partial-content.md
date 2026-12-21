@@ -17,35 +17,38 @@
 <b>クライアントの例</b>:
 <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/client-download-file-range">client-download-file-range</a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-partial-content/io.ktor.server.plugins.partialcontent/-partial-content.html) プラグインは、クライアントにHTTPメッセージの一部のみを返送するために使用される[HTTP範囲リクエスト（HTTP range requests）](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests)を処理するためのサポートを追加します。このプラグインは、コンテンツのストリーミングや中断したダウンロードの再開に役立ちます。
+[%plugin_name%](https://api.ktor.io/ktor-server-partial-content/io.ktor.server.plugins.partialcontent/-partial-content.html) プラグインは、HTTP メッセージの一部のみをクライアントに返送するために使用される [HTTP 範囲リクエスト（Range requests）](https://developer.mozilla.org/en-US/docs/Web/HTTP/Range_requests) を処理するサポートを追加します。このプラグインは、コンテンツのストリーミングや部分的なダウンロードの再開に役立ちます。
 
-`%plugin_name%` には以下の制限事項があります。
+`%plugin_name%` には以下の制限事項があります:
 - `HEAD` および `GET` リクエストに対してのみ動作し、クライアントが他のメソッドで `Range` ヘッダーを使用しようとした場合は `405 Method Not Allowed` を返します。
 - `Content-Length` ヘッダーが定義されているレスポンスに対してのみ動作します。
-- 範囲配信（range requests）の提供時には [Compression](server-compression.md) を無効化します。
+- 範囲（Range）を配信する際、[Compression](server-compression.md) を無効にします。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            上記コードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
             Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktorの依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            上記コードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
             Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
@@ -57,8 +60,8 @@
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
@@ -76,9 +79,10 @@
         <code-block lang="kotlin" code="            import io.ktor.server.application.*&#10;            import %package_name%.*&#10;            // ...&#10;            fun Application.module() {&#10;                install(%plugin_name%)&#10;                // ...&#10;            }"/>
     </TabItem>
 </Tabs>
+
 <p>
     <code>%plugin_name%</code> プラグインは、<a href="server-plugins.md#install-route">特定のルートにインストール</a>することもできます。
-    これは、アプリケーションの異なるリソースに対して異なる <code>%plugin_name%</code> 設定が必要な場合に役立ちます。
+    これは、アプリケーションの異なるリソースに対して異なる <code>%plugin_name%</code> 構成が必要な場合に役立ちます。
 </p>
 
-HTTP範囲リクエストを使用してファイルを配信するために `%plugin_name%` を使用する方法については、[File](server-responses.md#file) セクションを参照してください。
+HTTP 範囲リクエストを使用してファイルを配信するために `%plugin_name%` を使用する方法については、[File](server-responses.md#file) セクションを参照してください。

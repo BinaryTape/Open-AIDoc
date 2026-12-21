@@ -1,4 +1,4 @@
-[//]: # (title: Ktor Server におけるコンテンツネゴシエーションとシリアライゼーション)
+[//]: # (title: Ktor Server でのコンテンツネゴシエーションとシリアライズ)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="server-plugin"/>
@@ -13,45 +13,51 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="json-kotlinx"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor は Kotlin/Native をサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Native サーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
 <link-summary>
-ContentNegotiation プラグインには、主に2つの目的があります。クライアントとサーバー間でのメディアタイプのネゴシエーション、および特定の形式でのコンテンツのシリアライズ／デシリアライズです。
+ContentNegotiation プラグインには、クライアントとサーバー間のメディアタイプのネゴシエーションと、特定の形式でのコンテンツのシリアライズ/デシリアライズという 2 つの主な目的があります。
 </link-summary>
 
-[ContentNegotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) プラグインには、主に2つの目的があります。
-* クライアントとサーバー間でのメディアタイプのネゴシエーション。このために `Accept` および `Content-Type` ヘッダーを使用します。
-* 特定の形式でのコンテンツのシリアライズ／デシリアライズ。Ktor は標準で JSON、XML、CBOR、ProtoBuf の各形式をサポートしています。
+[ContentNegotiation](https://api.ktor.io/ktor-server-content-negotiation/io.ktor.server.plugins.contentnegotiation/-content-negotiation.html) プラグインには、主に 2 つの目的があります:
+* クライアントとサーバー間でのメディアタイプのネゴシエーション。これには `Accept` および `Content-Type` ヘッダーを使用します。
+* 特定の形式でのコンテンツのシリアライズ/デシリアライズ。Ktor は標準で JSON、XML、CBOR、ProtoBuf の各形式をサポートしています。
 
-> クライアント側では、コンテンツをシリアライズ／デシリアライズするために Ktor は [ContentNegotiation](client-serialization.md) プラグインを提供しています。
+> クライアント側では、Ktor はコンテンツのシリアライズ/デシリアライズを行う [ContentNegotiation](client-serialization.md) プラグインを提供しています。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 ### ContentNegotiation {id="add_content_negotiation_dependency"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -59,17 +65,17 @@ ContentNegotiation プラグインには、主に2つの目的があります。
     </TabItem>
 </Tabs>
 
-特定の形式用のシリアライザーには追加のアーティファクトが必要であることに注意してください。たとえば、kotlinx.serialization で JSON を使用するには `ktor-serialization-kotlinx-json` 依存関係が必要です。
+特定の形式のシリアライザーには追加のアーティファクトが必要であることに注意してください。たとえば、kotlinx.serialization では、JSON 用に `ktor-serialization-kotlinx-json` 依存関係が必要です。
 
-### シリアライゼーション {id="serialization_dependency"}
+### シリアライズ {id="serialization_dependency"}
 
 <snippet id="add_serialization_dependency">
 
-kotlinx.serialization コンバーターを使用する前に、[セットアップ](https://github.com/Kotlin/kotlinx.serialization#setup)セクションの説明に従って Kotlin serialization プラグインを追加する必要があります。
+kotlinx.serialization コンバーターを使用する前に、[Setup](https://github.com/Kotlin/kotlinx.serialization#setup) セクションの説明に従って Kotlin シリアライズプラグインを追加する必要があります。
 
 #### JSON {id="add_json_dependency"}
 
-JSON データをシリアライズ／デシリアライズするには、kotlinx.serialization、Gson、Jackson のいずれかのライブラリを選択できます。
+JSON データのシリアライズ/デシリアライズには、kotlinx.serialization、Gson、または Jackson のいずれかのライブラリを選択できます。
 
 <Tabs group="json-libraries">
 <TabItem title="kotlinx.serialization" group-key="kotlinx">
@@ -78,17 +84,20 @@ JSON データをシリアライズ／デシリアライズするには、kotlin
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-json"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.json"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -103,17 +112,20 @@ JSON データをシリアライズ／デシリアライズするには、kotlin
 
 <var name="artifact_name" value="ktor-serialization-gson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.gson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -128,17 +140,20 @@ JSON データをシリアライズ／デシリアライズするには、kotlin
 
 <var name="artifact_name" value="ktor-serialization-jackson"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.jackson"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -151,21 +166,24 @@ JSON データをシリアライズ／デシリアライズするには、kotlin
 
 #### XML {id="add_xml_dependency"}
 
-XML をシリアライズ／デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-xml` を追加します:
+XML をシリアライズ/デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-xml` を追加します:
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-xml"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.xml"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -175,21 +193,24 @@ XML をシリアライズ／デシリアライズするには、ビルドスク�
 
 #### CBOR {id="add_cbor_dependency"}
 
-CBOR をシリアライズ／デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-cbor` を追加します:
+CBOR をシリアライズ/デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-cbor` を追加します:
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-cbor"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.cbor"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -199,21 +220,24 @@ CBOR をシリアライズ／デシリアライズするには、ビルドスク
 
 #### ProtoBuf {id="add_protobuf_dependency"}
 
-ProtoBuf をシリアライズ／デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-protobuf` を追加します:
+ProtoBuf をシリアライズ/デシリアライズするには、ビルドスクリプトに `ktor-serialization-kotlinx-protobuf` を追加します:
 
 <var name="artifact_name" value="ktor-serialization-kotlinx-protobuf"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.serialization.kotlinx.protobuf"/>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a>を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -226,15 +250,15 @@ ProtoBuf をシリアライズ／デシリアライズするには、ビルド�
 ## ContentNegotiation のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> のインストール方法を示しています。
+    <code>%plugin_name%</code> プラグインをアプリケーションに<a href="server-plugins.md#install">インストール</a>するには、指定された<Links href="server-modules.md" summary="モジュールを使用すると、ルートをグループ化してアプリケーションを構造化できます。">モジュール</Links>内の <code>install</code> 関数に渡します。
+    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています:
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数呼び出し内でのインストール。
+        <code>embeddedServer()</code> 関数呼び出し内。
     </li>
     <li>
-        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内でのインストール。
+        <code>Application</code> クラスで明示的に定義された <code>module()</code> 拡張関数内。
     </li>
 </list>
 <Tabs>
@@ -248,7 +272,7 @@ ProtoBuf をシリアライズ／デシリアライズするには、ビルド�
 
 ## シリアライザーの設定 {id="configure_serializer"}
 
-Ktor は標準で [JSON](#register_json)、[XML](#register_xml)、[CBOR](#register_cbor) の各形式をサポートしています。また、独自のカスタムシリアライザーを実装することもできます。
+Ktor は標準で [JSON](#register_json)、[XML](#register_xml)、[CBOR](#register_cbor) の形式をサポートしています。また、独自のカスタムシリアライザーを実装することもできます。
 
 ### JSON シリアライザー {id="register_json"}
 
@@ -265,7 +289,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`json` メソッドを使用すると、[JsonBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-builder/) で提供されているシリアライゼーション設定を調整することもできます。たとえば次のようになります:
+`json` メソッドでは、[JsonBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/-json-builder/) が提供するシリアライズ設定を調整することもできます。たとえば:
 
 ```kotlin
 
@@ -289,7 +313,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`gson` メソッドを使用すると、[GsonBuilder](https://www.javadoc.io/doc/com.google.code.gson/gson/latest/com.google.gson/com/google/gson/GsonBuilder.html) で提供されているシリアライゼーション設定を調整することもできます。たとえば次のようになります:
+`gson` メソッドでは、[GsonBuilder](https://www.javadoc.io/doc/com.google.code.gson/gson/latest/com.google.gson/com/google/gson/GsonBuilder.html) が提供するシリアライズ設定を調整することもできます。たとえば:
 
 ```kotlin
 install(ContentNegotiation) {
@@ -314,7 +338,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`jackson` メソッドを使用すると、[ObjectMapper](https://fasterxml.github.io/jackson-databind/javadoc/2.9/com/fasterxml/jackson/databind/ObjectMapper.html) で提供されているシリアライゼーション設定を調整することもできます。たとえば次のようになります:
+`jackson` メソッドでは、[ObjectMapper](https://fasterxml.github.io/jackson-databind/javadoc/2.9/com/fasterxml/jackson/databind/ObjectMapper.html) が提供するシリアライズ設定を調整することもできます。たとえば:
 
 ```kotlin
 install(ContentNegotiation) {
@@ -324,7 +348,7 @@ install(ContentNegotiation) {
             indentArraysWith(DefaultPrettyPrinter.FixedSpaceIndenter.instance)
             indentObjectsWith(DefaultIndenter("  ", "\n"))
         })
-        registerModule(JavaTimeModule())  // java.time.* 型のサポート
+        registerModule(JavaTimeModule())  // support java.time.* types
     }
 }
 ```
@@ -344,7 +368,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`xml` メソッドを使用すると、XML シリアライゼーション設定にアクセスすることもできます。たとえば次のようになります:
+`xml` メソッドでは、XML のシリアライズ設定にアクセスすることもできます。たとえば:
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -370,7 +394,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`cbor` メソッドを使用すると、[CborBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-cbor/kotlinx.serialization.cbor/-cbor-builder/) で提供されている CBOR シリアライゼーション設定にアクセスすることもできます。たとえば次のようになります:
+`cbor` メソッドでは、[CborBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-cbor/kotlinx.serialization.cbor/-cbor-builder/) が提供する CBOR シリアライズ設定にアクセスすることもできます。たとえば:
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -395,7 +419,7 @@ install(ContentNegotiation) {
 }
 ```
 
-また、`protobuf` メソッドを使用すると、[ProtoBufBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-protobuf/kotlinx.serialization.protobuf/-proto-buf-builder/) で提供されている ProtoBuf シリアライゼーション設定にアクセスすることもできます。たとえば次のようになります:
+`protobuf` メソッドでは、[ProtoBufBuilder](https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-protobuf/kotlinx.serialization.protobuf/-proto-buf-builder/) が提供する ProtoBuf シリアライズ設定にアクセスすることもできます。たとえば:
 
 ```kotlin
 import io.ktor.server.plugins.contentnegotiation.*
@@ -411,7 +435,7 @@ install(ContentNegotiation) {
 
 ### カスタムシリアライザー {id="register_custom"}
 
-指定した `Content-Type` に対してカスタムシリアライザーを登録するには、`register` メソッドを呼び出す必要があります。以下の例では、`application/json` および `application/xml` データをデシリアライズするために2つの[カスタムシリアライザー](#implement_custom_serializer)が登録されています:
+指定した `Content-Type` に対してカスタムシリアライザーを登録するには、`register` メソッドを呼び出す必要があります。以下の例では、`application/json` および `application/xml` データをデシリアライズするために 2 つの[カスタムシリアライザー](#implement_custom_serializer)が登録されています:
 
 ```kotlin
 install(ContentNegotiation) {
@@ -423,7 +447,7 @@ install(ContentNegotiation) {
 ## データの受信と送信 {id="receive_send_data"}
 
 ### データクラスの作成 {id="create_data_class"}
-受信したデータをオブジェクトにデシリアライズするには、データクラスを作成する必要があります。たとえば次のようになります:
+受信したデータをオブジェクトにデシリアライズするには、データクラスを作成する必要があります。たとえば:
 ```kotlin
 data class Customer(val id: Int, val firstName: String, val lastName: String)
 ```
@@ -437,16 +461,16 @@ data class Customer(val id: Int, val firstName: String, val lastName: String)
 
 <snippet id="serialization_types">
 
-以下の型のシリアライズ／デシリアライズは、kotlinx.serialization ライブラリによってサポートされています:
+kotlinx.serialization ライブラリでは、以下の型のシリアライズ/デシリアライズがサポートされています:
 
-- [組み込みクラス (Builtin classes)](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/builtin-classes.md)
+- [組み込みクラス](https://github.com/Kotlin/kotlinx.serialization/blob/master/docs/builtin-classes.md)
 - [Sequence](https://kotlinlang.org/docs/sequences.html) のデシリアライズ
 - [Flow](https://kotlinlang.org/docs/flow.html) のシリアライズ
 
 </snippet>
 
 ### データの受信 {id="receive_data"}
-リクエストのコンテンツを受信して変換するには、パラメータとしてデータクラスを受け取る `receive` メソッドを呼び出します:
+リクエストのコンテンツを受信して変換するには、データクラスをパラメーターとして受け取る `receive` メソッドを呼び出します:
 ```kotlin
 
         post("/customer") {
@@ -455,7 +479,7 @@ data class Customer(val id: Int, val firstName: String, val lastName: String)
             call.respondText("Customer stored correctly", status = HttpStatusCode.Created)
 ```
 
-リクエストの処理には、そのリクエストの `Content-Type` に応じた[シリアライザー](#configure_serializer)が選択されて使用されます。以下の例は、サーバー側で `Customer` オブジェクトに変換される JSON または XML データを含むサンプルの [HTTP クライアント](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html)リクエストを示しています:
+リクエストの処理に使用する[シリアライザー](#configure_serializer)の選択には、リクエストの `Content-Type` が使用されます。以下の例は、サーバー側で `Customer` オブジェクトに変換される JSON または XML データを含むサンプル [HTTP クライアント](https://www.jetbrains.com/help/idea/http-client-in-product-code-editor.html)リクエストを示しています:
 
 <Tabs>
 <TabItem title="JSON">
@@ -485,7 +509,7 @@ Content-Type: application/xml
 </TabItem>
 </Tabs>
 
-完全なサンプルコードはこちらで確認できます: [json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
+完全な例はこちらで確認できます: [json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
 
 ### データの送信 {id="send_data"}
 レスポンスでデータオブジェクトを渡すには、`respond` メソッドを使用できます:
@@ -497,15 +521,15 @@ routing {
         call.respond(customer)
 ```
 
-この場合、Ktor は `Accept` ヘッダーを使用して必要な[シリアライザー](#configure_serializer)を選択します。完全なサンプルコードはこちらで確認できます: [json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
+この場合、Ktor は `Accept` ヘッダーを使用して必要な[シリアライザー](#configure_serializer)を選択します。完全な例はこちらで確認できます: [json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx)。
 
 ## カスタムシリアライザーの実装 {id="implement_custom_serializer"}
 
-Ktor では、データのシリアライズ／デシリアライズを行う独自の[シリアライザー](#configure_serializer)を作成できます。これを行うには、[ContentConverter](https://api.ktor.io/ktor-serialization/io.ktor.serialization/-content-converter/index.html) インターフェースを実装する必要があります:
+Ktor では、データのシリアライズ/デシリアライズを行う独自の[シリアライザー](#configure_serializer)を作成できます。これを行うには、[ContentConverter](https://api.ktor.io/ktor-serialization/io.ktor.serialization/-content-converter/index.html) インターフェースを実装する必要があります:
 ```kotlin
 interface ContentConverter {
     suspend fun serialize(contentType: ContentType, charset: Charset, typeInfo: TypeInfo, value: Any): OutgoingContent?
     suspend fun deserialize(charset: Charset, typeInfo: TypeInfo, content: ByteReadChannel): Any?
 }
 ```
-実装例として、[GsonConverter](https://github.com/ktorio/ktor/blob/main/ktor-shared/ktor-serialization/ktor-serialization-gson/jvm/src/GsonConverter.kt) クラスを参照してください。
+実装例として [GsonConverter](https://github.com/ktorio/ktor/blob/main/ktor-shared/ktor-serialization/ktor-serialization-gson/jvm/src/GsonConverter.kt) クラスを参照してください。

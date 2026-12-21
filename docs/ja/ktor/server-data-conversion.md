@@ -9,44 +9,51 @@
 <var name="example_name" value="data-conversion"/>
 
 <tldr>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">ネイティブサーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
 <link-summary>
 Ktor サーバー用の %plugin_name% プラグインを使用すると、値のリストをシリアライズおよびデシリアライズするためのカスタムコンバーターを追加できます。
 </link-summary>
 
-[%plugin_name%](https://api.ktor.io/ktor-utils/io.ktor.util.converters/-data-conversion/index.html) プラグインを使用すると、値のリストをシリアライズおよびデシリアライズできます。デフォルトでは、Ktor は [`DefaultConversionService`](https://api.ktor.io/ktor-utils/io.ktor.util.converters/-default-conversion-service/index.html) を介して、文字列や、数値型、符号なし整数型、`Uuid`、enum などの一般的な型を処理します。
+[%plugin_name%](https://api.ktor.io/ktor-utils/io.ktor.util.converters/-data-conversion/index.html) プラグインを使用すると、値のリストをシリアライズおよびデシリアライズできます。デフォルトでは、Ktor は [`DefaultConversionService`](https://api.ktor.io/ktor-utils/io.ktor.util.converters/-default-conversion-service/index.html) を介して、文字列や、数値型、符号なし整数型、`Uuid`、Enum などの一般的な型を処理します。
 
-`%plugin_name%` プラグインをインストールして設定することで、このサービスを拡張して追加の型を処理できるようになります。
+`%plugin_name%` プラグインをインストールして設定することで、このサービスを拡張して追加の型を処理できるようにすることができます。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
     <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">Ktor バージョンカタログ</a> を使用しています。
+            上記のコードスニペットでは、Ktor の依存関係を指定するために <a href="server-dependencies.topic#using-version-catalog">
+            Ktor バージョンカタログ</a> を使用しています。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -57,12 +64,12 @@ Ktor サーバー用の %plugin_name% プラグインを使用すると、値の
 ## %plugin_name% のインストール {id="install_plugin"}
 
 <p>
-    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定した <Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links> 内の <code>install</code> 関数に渡します。
-    以下の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
+    アプリケーションに <code>%plugin_name%</code> プラグインを<a href="server-plugins.md#install">インストール</a>するには、指定された <Links href="server-modules.md" summary="Modules allow you to structure your application by grouping routes.">モジュール</Links>内の <code>install</code> 関数に渡します。
+    次の例は、<code>%plugin_name%</code> をインストールする方法を示しています。
 </p>
 <list>
     <li>
-        <code>embeddedServer()</code> 関数の呼び出し内。
+        <code>embeddedServer()</code> 関数呼び出し内。
     </li>
     <li>
         <code>Application</code> クラスに明示的に定義された <code>module()</code> 拡張関数内。
@@ -81,11 +88,11 @@ Ktor サーバー用の %plugin_name% プラグインを使用すると、値の
 
 `%plugin_name%` の設定内で型変換を定義できます。指定した型に対して `convert<T>` メソッドを提供し、利用可能な関数を使用して値のリストをシリアライズおよびデシリアライズします。
 
-* 値のリストをデシリアライズするには、`decode()` 関数を使用します。これは URL 内の重複する値を表す文字列のリストを受け取り、デコードされた値を返します。
+* 値のリストをデシリアライズするには、`decode()` 関数を使用します。この関数は、URL 内の重複した値を表す文字列のリストを受け取り、デコードされた値を返します。
 
   ```kotlin
   decode { values -> // converter: (values: List<String>) -> Any?
-    //deserialize values
+    // 値をデシリアライズする
   }
   ```
 
@@ -93,7 +100,7 @@ Ktor サーバー用の %plugin_name% プラグインを使用すると、値の
 
   ```kotlin
      encode { value -> // converter: (value: Any?) -> List<String>
-       //serialize value
+       // 値をシリアライズする
       }
   ```
 
@@ -107,13 +114,12 @@ val dataConversion = application.conversionService
 
 その後、コンバーターサービスを使用してコールバック関数を呼び出すことができます。
 
-* `fromValues(values: List<String>, type: TypeInfo)` コールバック関数は、文字列のリストとしての `values` と、変換先の型を表す `TypeInfo` を受け取り、デコードされた値を返します。
+* `fromValues(values: List<String>, type: TypeInfo)` コールバック関数は、文字列のリストとしての `values` と、値の変換先となる `TypeInfo` を受け取り、デコードされた値を返します。
 * `toValues(value: Any?)` コールバック関数は、任意の値を受け取り、それを表す文字列のリストを返します。
 
 ## 例 {id="example"}
 
-以下の例では、`LocalDate` 型のコンバーターを定義し、値をシリアライズおよびデシリアライズするように設定しています。`encode` 関数が呼び出されると、サービスは `SimpleDateFormat` を使用して値を変換し、フォーマットされた値を含むリストを返します。
-`decode` 関数が呼び出されると、サービスは日付を `LocalDate` として変換して返します。
+次の例では、`LocalDate` 型のコンバーターが定義され、値のシリアライズおよびデシリアライズを行うように設定されています。`encode` 関数が呼び出されると、サービスは `SimpleDateFormat` を使用して値を変換し、フォーマットされた値を含むリストを返します。`decode` 関数が呼び出されると、サービスは日付を `LocalDate` として変換して返します。
 
 ```kotlin
     install(DataConversion) {

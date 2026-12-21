@@ -2,24 +2,24 @@
 
 <show-structure for="chapter" depth="2"/>
 
-<link-summary>了解如何將用戶端相依性新增至現有專案中。</link-summary>
+<link-summary>了解如何將用戶端相依性新增至現有專案。</link-summary>
 
-要在你的專案中使用 Ktor HTTP 用戶端，你需要[設定存儲庫](#repositories)並新增以下相依性：
+若要在專案中使用 Ktor HTTP 用戶端，你需要[設定存儲庫](#repositories)並新增以下相依性：
 
 - **[ktor-client-core](#client-dependency)**
 
-  `ktor-client-core` 包含 Ktor 用戶端的核心功能性。
+  `ktor-client-core` 包含 Ktor 用戶端的核心功能。
 - **[引擎相依性](#engine-dependency)**
 
   引擎用於處理網路請求。
   請注意，[特定平台](client-supported-platforms.md)可能需要特定的引擎來處理網路請求。
-- （可選）**[記錄相依性](#logging-dependency)**
+- (可選) **[記錄相依性](#logging-dependency)**
 
-  提供記錄架構以啟用結構化且具彈性的記錄功能。
+  提供記錄架構以啟用結構化且彈性的記錄功能。
 
-- （可選）**[外掛程式相依性](#plugin-dependency)**
+- (可選) **[外掛程式相依性](#plugin-dependency)**
 
-  外掛程式用於以特定功能性擴充用戶端。
+  外掛程式用於為用戶端擴充特定功能。
 
 <chapter title="設定存儲庫" id="repositories">
         <p>
@@ -28,11 +28,11 @@
         <list>
             <li>
                 <p>
-                    <control>正式發布（Production）</control>
+                    <control>正式版本 (Production)</control>
                 </p>
                 <p>
-                    Ktor 的正式發布版本可在 Maven Central 存儲庫中取得。
-                    你可以在建置指令碼中宣告此存儲庫，如下所示：
+                    Ktor 的正式版本發佈在 Maven Central 存儲庫中。
+                    你可以在組建指令碼中宣告此存儲庫，如下所示：
                 </p>
                 <Tabs group="languages">
                     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -44,8 +44,8 @@
                     <TabItem title="Maven" group-key="maven">
                         <note>
                             <p>
-                                你不需要在 <Path>pom.xml</Path> 檔案中新增 Maven Central 存儲庫，因為你的專案繼承自
-                                <a href="https://maven.apache.org/guides/introduction/introduction-to-the-pom.html#super-pom">Super POM</a> 的 Central 存儲庫。
+                                你不需要在 <Path>pom.xml</Path> 檔案中新增 Maven Central 存儲庫，因為你的專案已從
+                                <a href="https://maven.apache.org/guides/introduction/introduction-to-the-pom.html#super-pom">Super POM</a> 繼承了中央存儲庫。
                             </p>
                         </note>
                     </TabItem>
@@ -70,7 +70,7 @@
                     </TabItem>
                 </Tabs>
                 <p>
-                    請注意，Ktor EAP 可能需要 <a href="https://redirector.kotlinlang.org/maven/dev">Kotlin 開發存儲庫</a>：
+                    請注意，Ktor EAP 可能需要 <a href="https://redirector.kotlinlang.org/maven/dev">Kotlin dev 存儲庫</a>：
                 </p>
                 <Tabs group="languages">
                     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -89,13 +89,13 @@
 
 ## 新增相依性 {id="add-ktor-dependencies"}
 
-> 對於[不同的平台](client-supported-platforms.md)，Ktor 提供了帶有後綴（例如 `-jvm` 或 `-js`）的平台專用構件，例如 `ktor-client-core-jvm`。請注意，Gradle 會自動解析適用於給定平台的構件，而 Maven 則不支援此功能。這意味著在 Maven 中，你需要手動新增特定平台的後綴。
+> 針對[不同的平台](client-supported-platforms.md)，Ktor 提供了帶有後綴（例如 `-jvm` 或 `-js`）的平台特定構件，例如 `ktor-client-core-jvm`。請注意，Gradle 會自動解析適用於指定平台的構件，而 Maven 則不支援此功能。這意味著在 Maven 中，你需要手動新增平台特定後綴。
 >
 {type="tip"}
 
 ### 用戶端相依性 {id="client-dependency"}
 
-主要用戶端功能可在 `ktor-client-core` 構件中取得。根據你的建構系統，你可以透過以下方式新增它：
+主要用戶端功能在 `ktor-client-core` 構件中提供。根據你的建構系統，你可以透過以下方式新增：
 
 <var name="artifact_name" value="ktor-client-core"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.core"/>
@@ -105,14 +105,14 @@
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a>來指定 Ktor 相依性。
+            Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a>來指定 Ktor 相依性。
+            Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -127,12 +127,12 @@
 ```kotlin
 dependencyResolutionManagement {
     versionCatalogs {
-        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.2")
+        create("ktorLibs").from("io.ktor:ktor-version-catalog:3.6.3")
     }
 }
 ```
 
-接著，將 `ktor-client-core` 作為相依性新增至 `commonMain` 原始碼集：
+然後，將 `ktor-client-core` 作為相依性新增至 `commonMain` 原始碼集中：
 
 ```kotlin
 kotlin {
@@ -148,9 +148,9 @@ kotlin {
 
 ### 引擎相依性 {id="engine-dependency"}
 
-[引擎](client-engines.md)負責處理網路請求。Ktor 為不同平台提供了不同的用戶端引擎。
+[引擎](client-engines.md)負責處理網路請求。Ktor 針對不同平台提供了不同的用戶端引擎。
 
-例如，你可以透過以下方式新增 `CIO` 引擎：
+例如，你可以按如下方式新增 `CIO` 引擎：
 
 <var name="artifact_name" value="ktor-client-cio"/>
 <var name="ktor_version_catalog_name" value="ktorLibs.client.cio"/>
@@ -160,14 +160,14 @@ kotlin {
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a>來指定 Ktor 相依性。
+            Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
             上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目錄</a>來指定 Ktor 相依性。
+            Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -181,7 +181,7 @@ kotlin {
 
 對於多平台專案，你可以使用 `ktor-client-engine-defaults` 構件為每個目標平台提供精選的用戶端引擎。
 
-將該構件相依性新增至 `commonMain` 原始碼集：
+將該構件相依性新增至 `commonMain` 原始碼集中：
 
 ```kotlin
 kotlin {
@@ -197,12 +197,12 @@ kotlin {
 
 <note>
     上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-    Ktor 版本目錄</a>來指定 Ktor 相依性。
+    Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
 </note>
 
 ##### 使用特定引擎 {id="kmp-specific-engine"}
 
-如果你需要特定的引擎，請改為將其相依性新增至相對應的平台原始碼集。例如，要在 Android 上使用 `OkHttp`，請將 `ktorLibs.client.okhttp` 新增至 `androidMain` 原始碼集：
+如果你需要特定引擎，請改為將其相依性新增至對應的平台原始碼集中。例如，要在 Android 上使用 `OkHttp`，請將 `ktorLibs.client.okhttp` 新增至 `androidMain` 原始碼集：
 
 ```kotlin
 sourceSets {
@@ -214,22 +214,26 @@ sourceSets {
 
 <note>
     上述程式碼片段使用 <a href="server-dependencies.topic#using-version-catalog">
-    Ktor 版本目錄</a>來指定 Ktor 相依性。
+    Ktor 版本目錄 (Version Catalog)</a> 來指定 Ktor 相依性。
 </note>
 
-> 有關每個引擎所需的相依性，請參閱[新增引擎相依性](client-engines.md#dependencies)。
+> 有關各引擎所需的相依性，請參閱[新增引擎相依性](client-engines.md#dependencies)。
 > 
 {style="tip"}
 
 ### 記錄相依性 {id="logging-dependency"}
 
 <p>
-  在 <a href="client-engines.md#jvm">JVM</a> 上，Ktor 使用 Simple Logging Facade for Java
-  (<a href="https://www.slf4j.org/">SLF4J</a>) 作為記錄的抽象層。SLF4J 將記錄 API 與底層記錄實作分離，讓你能夠整合最符合應用程式需求的記錄架構。常見選擇包括 <a href="https://logback.qos.ch/">Logback</a> 或 <a href="https://logging.apache.org/log4j">Log4j</a>。如果未提供架構，SLF4J 將預設為無操作 (NOP) 實作，這實質上會停用記錄。
+  在 <a href="client-engines.md#jvm">JVM</a> 上，Ktor 使用 Java 簡易記錄門面
+  (<a href="https://www.slf4j.org/">SLF4J</a>) 作為記錄的抽象層。SLF4J 將記錄 API 與底層記錄實作分離，
+  讓你可以整合最符合應用程式需求的記錄架構。
+  常見的選擇包括 <a href="https://logback.qos.ch/">Logback</a> 或
+  <a href="https://logging.apache.org/log4j">Log4j</a>。如果未提供任何架構，SLF4J 將預設為無操作 (NOP) 實作，
+  這實際上會停用記錄功能。
 </p>
 
 <p>
-  如果你使用預設記錄器，請包含具有 SLF4J 實作的構件（例如 <a href="https://logback.qos.ch/">Logback</a>）以檢視記錄輸出：
+  如果你使用預設記錄器，請包含具有 SLF4J 實作的構件（例如 <a href="https://logback.qos.ch/">Logback</a>）以查看記錄輸出：
 </p>
 <var name="group_id" value="ch.qos.logback"/>
 <var name="artifact_name" value="logback-classic"/>
@@ -246,21 +250,21 @@ sourceSets {
     </TabItem>
 </Tabs>
 
-有關 Ktor 中記錄的更多資訊，請參閱 [Ktor Client 中的記錄](client-logging.md)。
+有關 Ktor 中記錄的更多資訊，請參閱 [Ktor 用戶端中的記錄](client-logging.md)。
 
 ### 外掛程式相依性 {id="plugin-dependency"}
 
-Ktor 允許你使用預設未提供的額外用戶端功能（[外掛程式](client-plugins.md)），例如授權與序列化。其中一些功能在單獨的構件中提供。你可以從所需外掛程式的主題中了解需要哪些相依性。
+Ktor 允許你使用預設未提供的額外用戶端功能（[外掛程式](client-plugins.md)），例如授權和序列化。其中一些功能是以獨立的構件提供。你可以從所需外掛程式的主題中了解需要哪些相依性。
 
-> 對於多平台專案，外掛程式相依性應新增至 `commonMain` 原始碼集。請注意，某些外掛程式在特定平台上可能具有[限制](client-engines.md#limitations)。
+> 對於多平台專案，外掛程式相依性應新增至 `commonMain` 原始碼集中。請注意，某些外掛程式可能對特定平台存在[限制](client-engines.md#limitations)。
 
 ## 確保 Ktor 版本一致性 {id="ensure-ktor-version-consistency"}
 
 <chapter title="使用 Ktor BOM 相依性">
 
-Ktor BOM 可讓你確保所有 Ktor 模組都使用相同一致的版本，而無需單獨為每個相依性指定版本。
+Ktor BOM 允許你確保所有 Ktor 模組使用相同且一致的版本，而無需單獨為每個相依性指定版本。
 
-若要新增 Ktor BOM 相依性，請在建置指令碼中宣告如下：
+若要新增 Ktor BOM 相依性，請在組建指令碼中宣告如下：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
@@ -277,10 +281,10 @@ Ktor BOM 可讓你確保所有 Ktor 模組都使用相同一致的版本，而�
 
 <var name="target_module" value="client"/>
 
-<chapter id="using-version-catalog" title="使用已發布的版本目錄">
+<chapter id="using-version-catalog" title="使用已發佈的版本目錄">
             <p>
-                你也可以透過使用已發布的版本目錄（version catalog）來集中管理 Ktor 相依性宣告。
-                這種方法具有以下優點：
+                你也可以透過使用已發佈的版本目錄 (Version Catalog) 來集中管理 Ktor 相依性宣告。
+                此方法提供以下好處：
             </p>
             <list id="published-version-catalog-benefits">
                 <li>
@@ -291,15 +295,15 @@ Ktor BOM 可讓你確保所有 Ktor 模組都使用相同一致的版本，而�
                 </li>
             </list>
             <p>
-                若要宣告目錄，請在
+                若要宣告該目錄，請在
                 <Path>settings.gradle.kts</Path>
                 中使用你選擇的名稱建立版本目錄：
             </p>
             <code-block lang="kotlin" code="                dependencyResolutionManagement {&#10;                    versionCatalogs {&#10;                        create(&quot;ktorLibs&quot;) {&#10;                            from(&quot;io.ktor:ktor-version-catalog:%ktor_version%&quot;)&#10;                        }&#10;                    }&#10;                }"/>
             <p>
-                然後，你可以透過參照目錄名稱，在模組的
+                接著，你可以在模組的
                 <Path>build.gradle.kts</Path>
-                中新增相依性：
+                中參照該目錄名稱來新增相依性：
             </p>
             <code-block lang="kotlin" code="                dependencies {&#10;                    implementation(ktorLibs.%target_module%.core)&#10;                    // ...&#10;                }"/>
         </chapter>

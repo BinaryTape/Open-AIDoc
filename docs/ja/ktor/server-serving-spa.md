@@ -4,35 +4,37 @@
 
 <tldr>
 <var name="example_name" value="single-page-application"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <link-summary>
-Ktor は React、Angular、Vue などを含むシングルページアプリケーションを配信する機能を提供します。
+Ktorは、React、Angular、Vueなどを含むシングルページアプリケーションを配信する機能を提供します。
 </link-summary>
 
-Ktor は React、Angular、Vue などのシングルページアプリケーションを配信する機能を提供します。
+Ktorは、React、Angular、Vueなどを含むシングルページアプリケーションを配信する機能を提供します。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
-シングルページアプリケーションを配信するには、[ktor-server-core](server-dependencies.topic#add-ktor-dependencies) 依存関係のみが必要です。
-特定の追加依存関係は不要です。
+シングルページアプリケーションを配信するには、[ktor-server-core](server-dependencies.topic#add-ktor-dependencies) の依存関係のみが必要です。
+特定の依存関係を追加する必要はありません。
 
 ## アプリケーションの配信 {id="configure"}
 
-シングルページアプリケーションを配信するには、コンテンツの配信元（ローカルファイルシステムまたはクラスパス）を定義する必要があります。
-少なくとも、シングルページアプリケーションが含まれるフォルダーまたはリソースパッケージを指定する必要があります。
+シングルページアプリケーションを配信するには、コンテンツをどこから配信するか（ローカルファイルシステムかクラスパスか）を定義する必要があります。
+最低限、シングルページアプリケーションが含まれるフォルダーまたはリソースパッケージを指定する必要があります。
 
 ### 特定のフレームワーク向けアプリケーションの配信 {id="serve-framework"}
 
-React、Angular、Vue などの特定のフレームワークを使用して作成されたシングルページアプリケーションのビルド成果物を配信できます。
-プロジェクトのルートに React アプリケーションを含む `react-app` フォルダーがあると仮定します。
-このアプリケーションは次の構造を持ち、メインページとして `index.html` ファイルが含まれています。
+React、Angular、Vueなどの特定のフレームワークを使用して作成されたシングルページアプリケーションのビルド成果物を配信できます。
+プロジェクトのルートに、Reactアプリケーションが含まれる `react-app` フォルダーがあるとします。
+このアプリケーションは以下のような構造になっており、メインページとして `index.html` ファイルを持っています。
 
 ```text
 react-app
@@ -58,14 +60,14 @@ fun Application.module() {
 }
 ```
 
-Ktor は自動的に `index.html` を検索します。
+Ktorは自動的に `index.html` を検索します。
 デフォルトページをカスタマイズする方法については、[配信設定のカスタマイズ](#serve-customize) を参照してください。
 
-> その他のフレームワークについては、`angular`、`vue`、`ember` などの対応する関数を使用してください。
+> 他のフレームワークの場合は、`angular`、`vue`、`ember` などの対応する関数を使用してください。
 
 ### 配信設定のカスタマイズ {id="serve-customize"}
 
-リソースからシングルページアプリケーションを配信する方法を説明するために、アプリケーションが `sample-web-app` リソースパッケージ内に配置されており、次のような構造になっていると仮定します。
+リソースからシングルページアプリケーションを配信する方法を説明するために、アプリケーションが次のような構造を持つ `sample-web-app` リソースパッケージ内に配置されていると仮定します。
 
 ```text
 sample-web-app
@@ -99,6 +101,6 @@ fun Application.module() {
 - `useResources`: リソースパッケージからのアプリケーションの配信を有効にします。
 - `filesPath`: アプリケーションが配置されているパスを指定します。
 - `defaultPage`: 配信するデフォルトのリソースとして `main.html` を指定します。
-- `ignoreFiles`: 末尾が `.txt` で終わるパスを無視します。
+- `ignoreFiles`: 末尾に `.txt` が含まれるパスを無視します。
 
-完全なサンプルは、こちらで確認できます: [single-page-application](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/single-page-application)
+完全なサンプルはこちらで確認できます: [single-page-application](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/single-page-application)。

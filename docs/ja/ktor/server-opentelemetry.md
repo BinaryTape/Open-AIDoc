@@ -1,4 +1,4 @@
-[//]: # (title: Ktor Server における OpenTelemetry を使用した分散トレーシング)
+[//]: # (title: Ktor Server での OpenTelemetry を使用した分散トレーシング)
 
 <show-structure for="chapter" depth="2"/>
 <primary-label ref="server-plugin"/>
@@ -11,28 +11,30 @@
 <b>必要な依存関係</b>: <code>io.opentelemetry.instrumentation:opentelemetry-ktor-3.0</code>
 </p>
 <var name="example_name" value="opentelemetry"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
 <snippet id="opentelemetry-description">
 
-Ktor は、トレース、メトリクス、ログなどのテレメトリデータを収集するためのオープンソースのオブザーバビリティフレームワークである [OpenTelemetry](https://opentelemetry.io/) と統合されています。アプリケーションのインストルメンテーションを行い、Grafana や Jaeger などの監視・オブザーバビリティツールにデータをエクスポートする標準的な方法を提供します。
+Ktor は、トレース、メトリクス、ログなどのテレメトリデータを収集するためのオープンソースのオブザーバビリティ（可観測性）フレームワークである [OpenTelemetry](https://opentelemetry.io/) と統合されています。これにより、アプリケーションを計装（インストルメント）し、Grafana や Jaeger などの監視およびオブザーバビリティツールにデータをエクスポートするための標準的な方法が提供されます。
 
 </snippet>
 
-`%plugin_name%` プラグインは、Ktor サーバーアプリケーションにおける受信 HTTP リクエストの分散トレーシングを可能にします。ルート、HTTP メソッド、ステータスコード情報を含む [スパン（span）](https://opentelemetry.io/docs/concepts/signals/traces/#spans) を自動的に作成し、受信リクエストヘッダーから既存のトレースコンテキストを抽出し、スパン名、属性、スパンの種類（kind）をカスタマイズできるようにします。
+`%plugin_name%` プラグインを使用すると、Ktor サーバーアプリケーションで受信した HTTP リクエストの分散トレーシングが可能になります。ルート、HTTP メソッド、ステータスコード情報を含む [スパン（span）](https://opentelemetry.io/docs/concepts/signals/traces/#spans) を自動的に作成し、受信リクエストヘッダーから既存のトレースコンテキストを抽出し、スパン名、属性、スパン種別（span kind）をカスタマイズできます。
 
-> クライアント側では、外部サービスへの送信 HTTP 呼び出しのトレースを収集する [KtorClientTelemetry](client-opentelemetry.md) プラグインが OpenTelemetry によって提供されています。
+> クライアント側では、OpenTelemetry は外部サービスへの送信 HTTP 呼び出しのトレースを収集する [KtorClientTelemetry](client-opentelemetry.md) プラグインを提供しています。
 
 ## 依存関係の追加 {id="add_dependencies"}
 
 <p>
-    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します:
+    <code>%plugin_name%</code> を使用するには、ビルドスクリプトに <code>%artifact_name%</code> アーティファクトを追加します。
 </p>
 
 <Tabs group="languages">
@@ -53,9 +55,9 @@ Ktor アプリケーションに `%plugin_name%` プラグインをインスト�
 
 ### 自動設定 {id="automatic-configuration"}
 
-OpenTelemetry を設定する一般的な方法は、[`AutoConfiguredOpenTelemetrySdk`](https://javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-extension-autoconfigure/latest/io/opentelemetry/sdk/autoconfigure/AutoConfiguredOpenTelemetrySdk.html) を使用することです。これにより、システムプロパティや環境変数に基づいてエクスポーターとリソースが自動的に構成され、セットアップが簡素化されます。
+OpenTelemetry を設定する一般的な方法は、[`AutoConfiguredOpenTelemetrySdk`](https://javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-extension-autoconfigure/latest/io/opentelemetry/sdk/autoconfigure/AutoConfiguredOpenTelemetrySdk.html) を使用することです。これにより、システムプロパティと環境変数に基づいてエクスポーターとリソースが自動的に設定され、セットアップが簡素化されます。
 
-自動検出された設定は引き続きカスタマイズできます。例えば、`service.name` リソース属性を追加することができます:
+自動検出された設定をさらにカスタマイズすることも可能です。たとえば、`service.name` リソース属性を追加できます。
 
 ```kotlin
 package com.example
@@ -78,9 +80,9 @@ fun getOpenTelemetry(serviceName: String): OpenTelemetry {
 
 ### プログラムによる設定 {id="programmatic-configuration"}
 
-環境ベースの設定に頼らず、コード内でエクスポーター、プロセッサー、プロパゲーターを定義するには、[`OpenTelemetrySdk`](https://javadoc.io/doc/io.opentelemetry/opentelemetry-sdk/latest/io/opentelemetry/sdk/OpenTelemetrySdk.html) を使用できます。
+環境ベースの設定に依存せず、コード内でエクスポーター、プロセッサー、プロパゲーターを定義したい場合は、[`OpenTelemetrySdk`](https://javadoc.io/doc/io.opentelemetry/opentelemetry-sdk/latest/io/opentelemetry/sdk/OpenTelemetrySdk.html) を使用できます。
 
-次の例は、OTLP エクスポーター、スパンプロセッサー、およびトレースコンテキストプロパゲーターを使用して、プログラムで OpenTelemetry を設定する方法を示しています:
+次の例は、OTLP エクスポーター、スパンプロセッサー、トレースコンテキストプロパゲーターを使用して OpenTelemetry をプログラムによって設定する方法を示しています。
 
 ```kotlin
 import io.opentelemetry.api.OpenTelemetry
@@ -107,15 +109,15 @@ fun configureOpenTelemetry(): OpenTelemetry {
 }
 ```
 
-テレメトリのセットアップを完全に制御する必要がある場合や、デプロイ環境で自動設定に頼ることができない場合は、このアプローチを使用してください。
+テレメトリのセットアップを完全に制御する必要がある場合や、デプロイ環境で自動設定を利用できない場合は、このアプローチを使用してください。
 
-> 詳細については、[OpenTelemetry SDK コンポーネントのドキュメント](https://opentelemetry.io/docs/languages/java/sdk/#sdk-components)を参照してください。
+> 詳細については、[OpenTelemetry SDK コンポーネントのドキュメント](https://opentelemetry.io/docs/languages/java/sdk/#sdk-components) を参照してください。
 >
 {style="tip"}
 
 ## %plugin_name% のインストール {id="install_plugin"}
 
-アプリケーションに `%plugin_name%` プラグインを[インストール](server-plugins.md#install)するには、指定された[モジュール](server-modules.md)内の `install` 関数に渡し、[設定済みの `OpenTelemetry` インスタンス](#configure-otel)を設定します:
+アプリケーションに `%plugin_name%` プラグインを[インストール](server-plugins.md#install)するには、指定された[モジュール](server-modules.md)内の `install` 関数に渡し、[設定済みの `OpenTelemetry` インスタンス](#configure-otel)を設定します。
 
 <Tabs>
 <TabItem title="embeddedServer">
@@ -164,13 +166,13 @@ fun configureOpenTelemetry(): OpenTelemetry {
 
 ## トレーシングの設定 {id="configuration"}
 
-Ktor サーバーが OpenTelemetry スパンをどのように記録およびエクスポートするかをカスタマイズできます。以下のオプションを使用して、どのリクエストをトレースするか、スパンをどのように命名するか、どのような属性を含めるか、スパンの種類をどのように決定するかを調整できます。
+Ktor サーバーが OpenTelemetry スパンを記録およびエクスポートする方法をカスタマイズできます。以下のオプションを使用すると、どのリクエストをトレースするか、スパンの名前付け、含まれる属性、スパン種別の決定方法を調整できます。
 
-> これらの概念の詳細については、[OpenTelemetry トレーシングドキュメント](https://opentelemetry.io/docs/concepts/signals/traces/)を参照してください。
+> これらの概念の詳細については、[OpenTelemetry トレーシングドキュメント](https://opentelemetry.io/docs/concepts/signals/traces/) を参照してください。
 
 ### 追加の HTTP メソッドのトレース {id="config-known-methods"}
 
-デフォルトでは、このプラグインは標準の HTTP メソッド（`GET`、`POST`、`PUT` など）をトレースします。追加のメソッドやカスタムメソッドをトレースするには、`knownMethods` プロパティを設定します:
+デフォルトでは、プラグインは標準の HTTP メソッド（`GET`、`POST`、`PUT` など）をトレースします。追加のメソッドやカスタムメソッドをトレースするには、`knownMethods` プロパティを設定します。
 
 ```kotlin
 install(%plugin_name%) {
@@ -181,7 +183,7 @@ install(%plugin_name%) {
 
 ### ヘッダーのキャプチャ {id="config-request-headers"}
 
-特定の HTTP リクエストヘッダーをスパン属性として含めるには、`capturedRequestHeaders` プロパティを使用します:
+特定の HTTP リクエストヘッダーをスパン属性として含めるには、`capturedRequestHeaders` プロパティを使用します。
 
 ```kotlin
 install(%plugin_name%) {
@@ -190,9 +192,9 @@ install(%plugin_name%) {
 }
 ```
 
-### スパンの種類（Span kind）の選択 {id="config-span-kind"}
+### スパン種別の選択 {id="config-span-kind"}
 
-リクエストの特性に基づいてスパンの種類（`SERVER`、`CLIENT`、`PRODUCER`、`CONSUMER` など）をオーバーライドするには、`spanKindExtractor` プロパティを使用します:
+リクエストの特性に基づいてスパン種別（`SERVER`、`CLIENT`、`PRODUCER`、`CONSUMER` など）をオーバーライドするには、`spanKindExtractor` プロパティを使用します。
 
 ```kotlin
 install(%plugin_name%) {
@@ -209,7 +211,7 @@ install(%plugin_name%) {
 
 ### カスタム属性の追加 {id="config-custom-attributes"}
 
-スパンの開始時または終了時にカスタム属性を付与するには、`attributesExtractor` プロパティを使用します:
+スパンの開始時または終了時にカスタム属性を付加するには、`attributesExtractor` プロパティを使用します。
 
 ```kotlin
 install(%plugin_name%) {
@@ -225,17 +227,17 @@ install(%plugin_name%) {
 }
 ```
 
-### その他のプロパティ {id="additional-properties"}
+### 追加プロパティ {id="additional-properties"}
 
-アプリケーション全体のトレーシング動作を微調整するために、プロパゲーター、属性の制限、インストルメンテーションの有効化/無効化などの追加の OpenTelemetry プロパティを設定することもできます。詳細については、[OpenTelemetry Java 設定ガイド](https://opentelemetry.io/docs/languages/java/configuration/)を参照してください。
+アプリケーション全体のトレーシング動作を微調整するために、プロパゲーター、属性の制限数、計装の有効化/無効化などの追加の OpenTelemetry プロパティを設定することもできます。詳細については、[OpenTelemetry Java 設定ガイド](https://opentelemetry.io/docs/languages/java/configuration/) を参照してください。
 
-## Grafana LGTM でテレメトリデータを検証する {id="verify-telemetry-data-with-grafana-lgtm"}
+## Grafana LGTM によるテレメトリデータの確認 {id="verify-telemetry-data-with-grafana-lgtm"}
 
-テレメトリデータを可視化および検証するために、Grafana などの分散トレーシングバックエンドにトレース、メトリクス、ログをエクスポートできます。`grafana/otel-lgtm` オールインワンイメージには、[Grafana](https://grafana.com/)、[Tempo](https://grafana.com/oss/tempo/)（トレース）、[Loki](https://grafana.com/oss/loki/)（ログ）、[Mimir](https://grafana.com/oss/mimir/)（メトリクス）がバンドルされています。
+テレメトリデータを可視化して確認するために、Grafana などの分散トレーシングバックエンドにトレース、メトリクス、ログをエクスポートできます。`grafana/otel-lgtm` オールインワンイメージには、[Grafana](https://grafana.com/)、[Tempo](https://grafana.com/oss/tempo/)（トレース）、[Loki](https://grafana.com/oss/loki/)（ログ）、[Mimir](https://grafana.com/oss/mimir/)（メトリクス）がバンドルされています。
 
-### Docker Compose を使用する {id="using-docker-compose"}
+### Docker Compose の使用 {id="using-docker-compose"}
 
-次の内容で **docker-compose.yml** ファイルを作成します:
+次の内容で **docker-compose.yml** ファイルを作成します。
 
 ```yaml
 services:
@@ -251,15 +253,15 @@ services:
     restart: unless-stopped
 ```
 
-Grafana LGTM オールインワンコンテナを起動するには、次のコマンドを実行します:
+Grafana LGTM オールインワンコンテナを起動するには、次のコマンドを実行します。
 
 ```shell
 docker compose up -d
 ```
 
-### Docker CLI を使用する {id="using-docker-cli"}
+### Docker CLI の使用 {id="using-docker-cli"}
 
-または、Docker コマンドラインを使用して Grafana を直接実行することもできます:
+または、Docker コマンドラインを使用して Grafana を直接実行することもできます。
 
 ```shell
 docker run -d --name grafana_lgtm \
@@ -273,7 +275,7 @@ docker run -d --name grafana_lgtm \
 
 ### アプリケーションのエクスポート設定 {id="application-export-configuration"}
 
-Ktor アプリケーションから OTLP エンドポイントにテレメトリを送信するには、gRPC プロトコルを使用するように OpenTelemetry SDK を設定します。SDK をビルドする前に、環境変数を介してこれらの値を設定できます:
+Ktor アプリケーションから OTLP エンドポイントにテレメトリを送信するには、gRPC プロトコルを使用するように OpenTelemetry SDK を設定します。SDK をビルドする前に、環境変数を介してこれらの値を設定できます。
 
 ```shell
 export OTEL_TRACES_EXPORTER=otlp
@@ -281,7 +283,7 @@ export OTEL_EXPORTER_OTLP_PROTOCOL=grpc
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
 ```
 
-または、JVM フラグを使用します:
+または、JVM フラグを使用します。
 
 ```text
 -Dotel.traces.exporter=otlp -Dotel.exporter.otlp.protocol=grpc -Dotel.exporter.otlp.endpoint=http://localhost:4317
@@ -296,7 +298,7 @@ export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
         <a href="http://localhost:3000/">http://localhost:3000/</a> で Grafana UI を開きます。
     </step>
     <step>
-        デフォルトの認証情報でログインします:
+        デフォルトの資格情報でログインします:
         <list>
             <li><ui-path>User:</ui-path><code>admin</code></li>
             <li><ui-path>Password:</ui-path><code>admin</code></li>
@@ -305,9 +307,9 @@ export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
     <step>
         左側のナビゲーションメニューで、<ui-path>Drilldown → Traces</ui-path> に移動します:
         <img src="opentelemetry-grafana-ui.png" alt="Grafana UI Drilldown traces view" width="706" corners="rounded"/>
-        <ui-path>Traces</ui-path> ビューに入ると、次の操作が可能です:
+        <ui-path>Traces</ui-path> ビューでは、以下の操作が行えます:
         <list>
-            <li>Rate（レート）、Errors（エラー）、または Duration（所要時間）メトリクスを選択する。</li>
+            <li>Rate（レート）、Errors（エラー）、Duration（所要時間）のメトリクスを選択する。</li>
             <li>スパンフィルター（サービス名やスパン名など）を適用してデータを絞り込む。</li>
             <li>トレースの表示、詳細の確認、スパンタイムラインの操作を行う。</li>
         </list>

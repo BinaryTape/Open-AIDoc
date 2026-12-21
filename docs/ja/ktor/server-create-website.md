@@ -1,6 +1,6 @@
 <topic xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:noNamespaceSchemaLocation="https://resources.jetbrains.com/writerside/1.0/topic.v2.xsd"
-       title="Ktor を使用して Kotlin で Web サイトを作成する" id="server-create-website">
+       title="Ktor と Kotlin で Web サイトを作成する" id="server-create-website">
 <show-structure for="chapter,procedure" depth="3"/>
 <tldr>
         <var name="example_name" value="tutorial-server-web-application"/>
@@ -11,12 +11,12 @@
             </a>
         </p>
         <p>
-            <b>使用プラグイン</b>: <Links href="server-static-content.md" summary="スタイルシート、スクリプト、画像などの静的コンテンツを配信する方法を学びます。">Static Content</Links>,
-            <Links href="server-thymeleaf.md" summary="必要な依存関係: io.ktor:%artifact_name% コード例: %example_name% ネイティブサーバーのサポート: ✖️">Thymeleaf</Links>
+            <b>使用するプラグイン</b>: <Links href="server-static-content.md" summary="スタイルシート、スクリプト、画像などの静的コンテンツを配信する方法を学びます。">Static Content</Links>,
+            <Links href="server-thymeleaf.md" summary="必要な依存関係: io.ktor:%artifact_name% コード例: %example_name% ネイティブサーバーサポート: ✖️">Thymeleaf</Links>
         </p>
     </tldr>
     <web-summary>
-        Ktor と Kotlin を使用して Web サイトを構築する方法を学びます。このチュートリアルでは、Thymeleaf テンプレートと Ktor ルーティングを組み合わせて、サーバー側で HTML ベースのユーザーインターフェースを生成する方法を説明します。
+        Ktor と Kotlin を使用して Web サイトを構築する方法を学びます。このチュートリアルでは、Thymeleaf テンプレートと Ktor ルートを組み合わせて、サーバー側で HTML ベースのユーザーインターフェースを生成する方法を説明します。
     </web-summary>
     <card-summary>
         Ktor と Thymeleaf テンプレートを使用して、Kotlin で Web サイトを構築する方法を学びます。
@@ -28,34 +28,35 @@
         このチュートリアルでは、Ktor と <a href="https://www.thymeleaf.org/">Thymeleaf</a> テンプレートを使用して、Kotlin でインタラクティブな Web サイトを構築する方法を学びます。
     </p>
     <p>
-        <Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を交えながら、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>では、JavaScript で記述されたシングルページアプリケーション（SPA）から利用される RESTful サービスの作成方法を学びました。これは非常に人気のあるアーキテクチャですが、すべてのプロジェクトに適しているわけではありません。
+        <Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を通じて、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>では、JavaScript で記述されたシングルページアプリケーション（SPA）から利用される RESTful サービスを作成する方法を学びました。これは非常に人気のあるアーキテクチャですが、すべてのプロジェクトに適しているわけではありません。
     </p>
     <p>
-        すべての実装をサーバー側に保持し、クライアントにはマークアップのみを送信したいと考える理由は数多くあります。例えば、以下のような理由です。
+        次のように、すべての実装をサーバー側に保持し、クライアントにはマークアップのみを送信したい理由は数多くあります。
     </p>
     <list>
         <li>シンプルさ – 単一のコードベースを維持できること。</li>
-        <li>セキュリティ – 攻撃者に手がかりを与える可能性のあるデータやコードをブラウザ上に置かないようにすること。</li>
+        <li>セキュリティ – 攻撃者に手がかりを与える可能性のあるデータやコードをブラウザ側に置かないようにすること。
+        </li>
         <li>
-            サポート性 – レガシーブラウザや JavaScript が無効化されているブラウザを含め、クライアントができるだけ幅広い環境を利用できるようにすること。
+            サポート性 – レガシーブラウザや JavaScript が無効化されている環境を含め、できる限り幅広いクライアントに対応できるようにすること。
         </li>
     </list>
     <p>
-        Ktor は、<Links href="server-templating.md" summary="HTML/CSS または JVM テンプレートエンジンで構築されたビューを操作する方法を学びます。">いくつかのサーバーページ技術</Links>と統合することで、このアプローチをサポートしています。
+        Ktor は、<Links href="server-templating.md" summary="HTML/CSS または JVM テンプレートエンジンで構築されたビューを操作する方法を学びます。">いくつかのサーバーページテクノロジー</Links>と統合することで、このアプローチをサポートしています。
     </p>
     <chapter title="前提条件" id="prerequisites">
         <p>
-            このチュートリアルは単独で進めることも可能ですが、RESTful API の作成方法を学ぶために、まずは<Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を交えながら、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>を完了することを強くお勧めします。
+            このチュートリアルは単独で進めることもできますが、RESTful API の作成方法を学ぶために、まずは<Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を通じて、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>を完了することを強くお勧めします。
         </p>
-        <p><a href="https://www.jetbrains.com/help/idea/installation-guide.html">IntelliJ IDEA</a> をインストールすることをお勧めしますが、お好みの他の IDE を使用することもできます。
+        <p><a href="https://www.jetbrains.com/help/idea/installation-guide.html">IntelliJ IDEA</a> のインストールを推奨しますが、お好みの別の IDE を使用することも可能です。
         </p>
     </chapter>
     <chapter title="タスクマネージャー Web アプリケーションの概要" id="hello-task-manager">
         <p>
-            このチュートリアルでは、<Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を交えながら、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>で作成したタスク管理アプリケーションを Web アプリケーションへと変換します。これを行うために、いくつかの Ktor <Links href="server-plugins.md" summary="プラグインは、シリアライゼーション、コンテンツエンコーディング、圧縮などの一般的な機能を提供します。">プラグイン</Links>を使用します。
+            このチュートリアルでは、<Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を通じて、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">前のチュートリアル</Links>で構築したタスク管理アプリケーションを Web アプリケーションへと変換します。これを行うために、いくつかの Ktor <Links href="server-plugins.md" summary="プラグインは、シリアライゼーション、コンテンツエンコーディング、圧縮などの共通機能を提供します。">プラグイン</Links>を使用します。
         </p>
         <p>
-            これらのプラグインは既存のプロジェクトに手動で追加することもできますが、新しいプロジェクトを生成して、前のチュートリアルからコードを段階的に取り入れていく方が簡単です。必要なコードはすべて手順の中で提示するため、手元に前回のプロジェクトがなくても問題ありません。
+            これらのプラグインを既存のプロジェクトへ手動で追加することもできますが、新しいプロジェクトを生成し、前のチュートリアルのコードを段階的に取り入れていく方が簡単です。必要なコードはすべて手順の中で提示するため、手元に前回のプロジェクトが残っていなくても問題ありません。
         </p>
         <procedure title="プラグインを含む初期プロジェクトを作成する" id="create-project">
             <step>
@@ -71,7 +72,7 @@
                     <Path>com.example.ktor-task-web-app</Path>
                     を入力します。
                     <img src="server_create_web_app_generator_project_artifact.png"
-                         alt="Ktor Project Generator project artifact name"
+                         alt="Ktor Project Generator のプロジェクトアーティファクト名"
                          style="block"
                          border-effect="line" width="706"/>
                 </p>
@@ -87,14 +88,14 @@
                 </list>
                 <p>
                     <img src="ktor_project_generator_add_plugins.gif"
-                         alt="Adding plugins in the Ktor Project Generator"
+                         alt="Ktor Project Generator でのプラグインの追加"
                          border-effect="line"
                          style="block"
                          width="706"/>
                     プラグインを追加すると、プロジェクト設定の下に
-                    3 つのプラグインがすべて一覧表示されます。
+                    3 つすべてのプラグインが一覧表示されます。
                     <img src="server_create_web_app_generator_plugins.png"
-                         alt="Ktor Project Generator plugins list"
+                         alt="Ktor Project Generator のプラグインリスト"
                          style="block"
                          border-effect="line" width="706"/>
                 </p>
@@ -102,7 +103,7 @@
             <step>
                 <p>
                     <control>Download</control>
-                    ボタンをクリックして、Ktor プロジェクトを生成およびダウンロードします。
+                    ボタンをクリックして、Ktor プロジェクトを生成してダウンロードします。
                 </p>
             </step>
         </procedure>
@@ -118,32 +119,32 @@
             </step>
             <step>
                 <Path>model</Path>
-                パッケージ内に、新しい
+                パッケージ内に、新しく
                 <Path>Task.kt</Path>
                 ファイルを作成します。
             </step>
             <step>
                 <p>
                     <Path>Task.kt</Path>
-                    ファイルに、優先度を表す <code>enum</code> とタスクを表す <code>data class</code> を追加します。
+                    ファイルに、優先度を表す <code>enum</code> と、タスクを表す <code>data class</code> を追加します。
                 </p>
                 <code-block lang="kotlin" code="package com.example.model&#10;&#10;enum class Priority {&#10;    Low, Medium, High, Vital&#10;}&#10;&#10;data class Task(&#10;    val name: String,&#10;    val description: String,&#10;    val priority: Priority&#10;)"/>
                 <p>
-                    ここでも、<code>Task</code> オブジェクトを作成し、表示できる形式でクライアントに送信したいと考えます。
+                    ここでも、<code>Task</code> オブジェクトを作成し、表示可能な形式でクライアントに送信できるようにします。
                 </p>
                 <p>
-                    これまでの手順を振り返ってみましょう。
+                    これまでの内容を振り返ってみましょう。
                 </p>
                 <list>
                     <li>
-                        <Links href="server-requests-and-responses.topic" summary="タスクマネージャーアプリケーションを構築しながら、Kotlin と Ktor におけるルーティング、リクエスト処理、パラメータの基本を学びます。">リクエストの処理とレスポンスの生成</Links>チュートリアルでは、タスクを HTML に変換する手書きの拡張関数を追加しました。
+                        <Links href="server-requests-and-responses.topic" summary="タスクマネージャーアプリケーションを構築することで、Kotlin と Ktor でのルーティング、リクエスト処理、パラメータの基礎を学びます。">リクエストの処理とレスポンスの生成</Links>チュートリアルでは、タスクを HTML に変換する手書きの拡張関数を追加しました。
                     </li>
                     <li>
-                        <Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を交えながら、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">RESTful API の作成</Links>チュートリアルでは、<code>kotlinx.serialization</code> ライブラリの <code>Serializable</code> 型で <code>Task</code> クラスにアノテーションを付けました。
+                        <Links href="server-create-restful-apis.topic" summary="JSON ファイルを生成する RESTful API の例を通じて、Kotlin と Ktor を使用してバックエンドサービスを構築する方法を学びます。">RESTful API の作成</Links>チュートリアルでは、<code>Task</code> クラスに <code>kotlinx.serialization</code> ライブラリの <code>Serializable</code> 型によるアノテーションを付加しました。
                     </li>
                 </list>
                 <p>
-                    今回の目的は、タスクの内容をブラウザに出力するサーバーページを作成することです。
+                    今回は、タスクの内容をブラウザに出力するサーバーページを作成することが目的です。
                 </p>
             </step>
             <step>
@@ -154,11 +155,11 @@
             </step>
             <step>
                 <p>
-                    <code>.configureRouting()</code> 関数に、以下のように <code>/tasks</code> のルートを追加します。
+                    <code>.configureRouting()</code> 関数内に、以下のように <code>/tasks</code> のルートを追加します。
                 </p>
                 <code-block lang="kotlin" code="fun Application.configureRouting() {&#10;    routing {&#10;        get(&quot;/&quot;) {&#10;            call.respondText(&quot;Hello, World!&quot;)&#10;        }&#10;        get(&quot;/html-thymeleaf&quot;) {&#10;            call.respond(ThymeleafContent(&quot;index&quot;, mapOf(&quot;user&quot; to ThymeleafUser(1, &quot;user1&quot;))))&#10;        }&#10;        // Add this additional route&#10;        get(&quot;/tasks&quot;) {&#10;            val tasks = listOf(&#10;                Task(&quot;cleaning&quot;, &quot;Clean the house&quot;, Priority.Low),&#10;                Task(&quot;gardening&quot;, &quot;Mow the lawn&quot;, Priority.Medium),&#10;                Task(&quot;shopping&quot;, &quot;Buy the groceries&quot;, Priority.High),&#10;                Task(&quot;painting&quot;, &quot;Paint the fence&quot;, Priority.Medium)&#10;            )&#10;            call.respond(ThymeleafContent(&quot;all-tasks&quot;, mapOf(&quot;tasks&quot; to tasks)))&#10;        }&#10;        staticResources(&quot;/static&quot;, &quot;static&quot;)&#10;    }&#10;}"/>
                 <p>
-                    サーバーが <code>/tasks</code> に対するリクエストを受信すると、タスクのリストを作成して Thymeleaf テンプレートに渡します。<code>ThymeleafContent</code> 型は、レンダリングするテンプレートの名前と、ページ上でアクセス可能にする値のテーブルを受け取ります。
+                    サーバーは <code>/tasks</code> へのリクエストを受信すると、タスクのリストを作成して Thymeleaf テンプレートに渡します。<code>ThymeleafContent</code> 型は、レンダリング対象のテンプレート名と、ページ上でアクセス可能にする値のテーブルを受け取ります。
                 </p>
             </step>
             <step>
@@ -168,16 +169,16 @@
                 ファイルを開きます。
             </step>
             <step>
-                <p>次のような <code>.configureThymeleaf</code> 関数が表示されているはずです。</p>
+                <p>以下の <code>.configureThymeleaf</code> 関数が表示されているはずです。</p>
                 <code-block lang="kotlin" code="fun Application.configureThymeleaf() {&#10;    install(Thymeleaf) {&#10;        setTemplateResolver(ClassLoaderTemplateResolver().apply {&#10;            prefix = &quot;templates/thymeleaf/&quot;&#10;            suffix = &quot;.html&quot;&#10;            characterEncoding = &quot;utf-8&quot;&#10;        })&#10;    }&#10;}"/>
                 <p>
-                    Thymeleaf プラグインの初期化設定において、Ktor はサーバーページを探す場所として
+                    Thymeleaf プラグインの初期化設定の中で、Ktor は
                     <Path>templates/thymeleaf</Path>
-                    フォルダを参照します。静的コンテンツと同様に、このフォルダは
+                    フォルダ内からサーバーページを検索します。静的コンテンツと同様に、このフォルダは
                     <Path>resources</Path>
-                    ディレクトリ内に存在することを想定しています。また、
+                    ディレクトリ内にあることが前提となります。また、サフィックスとして
                     <Path>.html</Path>
-                    という拡張子も想定されています。
+                    を期待します。
                 </p>
                 <p>
                     この場合、<code>all-tasks</code> という名前は
@@ -186,12 +187,12 @@
             </step>
             <step>
                 <Path>src/main/resources</Path>
-                に移動し、新しい <Path>templates/thymeleaf</Path>
+                に移動し、新しく <Path>templates/thymeleaf</Path>
                 ディレクトリを作成します。
             </step>
             <step>
                 <Path>src/main/resources/templates/thymeleaf</Path>
-                内に、新しい
+                内に、新しく
                 <Path>all-tasks.html</Path>
                 ファイルを作成します。
             </step>
@@ -205,41 +206,42 @@
                 <p>IntelliJ IDEA で実行ボタン
                     (<img src="intellij_idea_gutter_icon.svg"
                           style="inline" height="16" width="16"
-                          alt="intelliJ IDEA run icon"/>)
+                          alt="IntelliJ IDEA の実行アイコン"/>)
                     をクリックしてアプリケーションを起動します。</p>
             </step>
             <step>
                 <p>
-                    ブラウザで <a href="http://0.0.0.0:8080/tasks">http://0.0.0.0:8080/tasks</a> にアクセスします。以下のように、現在のすべてのタスクが表形式で表示されるはずです。
+                    ブラウザで <a href="http://0.0.0.0:8080/tasks">http://0.0.0.0:8080/tasks</a> にアクセスします。以下のように、現在のすべてのタスクが表形式で表示されます。
                 </p>
                 <img src="server_create_web_app_all_tasks.png"
-                     alt="A web browser window displaying a list of tasks" border-effect="rounded" width="706"/>
+                     alt="タスクのリストを表示している Web ブラウザウィンドウ" border-effect="rounded" width="706"/>
                 <p>
-                    すべてのサーバーページフレームワークと同様に、Thymeleaf テンプレートは静的コンテンツ（ブラウザに送信されるもの）と動的コンテンツ（サーバー上で実行されるもの）を混在させます。<a href="https://freemarker.apache.org/">Freemarker</a> などの別のフレームワークを選択した場合でも、構文が少し異なるだけで同様の機能を実現できます。
+                    すべてのサーバーページフレームワークと同様に、Thymeleaf テンプレートでも（ブラウザに送信される）静的コンテンツと（サーバー上で実行される）動的コンテンツが混在しています。<a href="https://freemarker.apache.org/">Freemarker</a> などの別のフレームワークを選択した場合でも、構文が少し異なるだけで同様の機能を実現できます。
                 </p>
             </step>
         </procedure>
     </chapter>
     <chapter title="GET ルートを追加する" id="add-get-routes">
-        <p>サーバーページをリクエストするプロセスを理解できたので、引き続き前のチュートリアルの機能をこちらに移植していきましょう。</p>
-        <p><control>Static Content</control>
-            プラグインを含めたため、
+        <p>サーバーページを要求するプロセスを理解できたところで、前のチュートリアルの機能をこちらに移植していきましょう。</p>
+        <p>
+            <control>Static Content</control>
+            プラグインを追加したため、
             <Path>Routing.kt</Path>
-            ファイルには以下のコードが存在します。
+            ファイルには以下のコードが含まれています。
         </p>
         <code-block lang="kotlin" code="            staticResources(&quot;/static&quot;, &quot;static&quot;)"/>
         <p>
-            これは、例えば <code>/static/index.html</code> に対するリクエストに対して、次のパスのコンテンツが配信されることを意味します。
+            これは、例えば <code>/static/index.html</code> へのリクエストに対して、次のパスのコンテンツが配信されることを意味します。
         </p>
         <code>src/main/resources/static/index.html</code>
         <p>
-            このファイルはすでに生成されたプロジェクトの一部に含まれているため、これから追加する機能のホームページとして利用できます。
+            このファイルは生成されたプロジェクトにすでに含まれているため、追加する機能のホームページとして利用できます。
         </p>
         <procedure title="index ページを再利用する">
             <step>
                 <p>
                     <Path>src/main/resources/static</Path>
-                    内の
+                    内にある
                     <Path>index.html</Path>
                     ファイルを開き、その内容を以下の実装に置き換えます。
                 </p>
@@ -247,41 +249,41 @@
             </step>
             <step>
                 <p>
-                    IntelliJ IDEA で再実行ボタン (<img src="intellij_idea_rerun_icon.svg"
+                    IntelliJ IDEA で再実行ボタン（<img src="intellij_idea_rerun_icon.svg"
                                                                    style="inline" height="16" width="16"
-                                                                   alt="intelliJ IDEA rerun icon"/>) をクリックしてアプリケーションを再起動します。
+                                                                   alt="IntelliJ IDEA の再実行アイコン"/>）をクリックして、アプリケーションを再起動します。
                 </p>
             </step>
             <step>
                 <p>
-                    ブラウザで <a href="http://localhost:8080/static/index.html">http://localhost:8080/static/index.html</a> にアクセスします。タスクの表示、フィルタリング、および作成を行うためのリンクボタンと 3 つの HTML フォームが表示されるはずです。
+                    ブラウザで <a href="http://localhost:8080/static/index.html">http://localhost:8080/static/index.html</a> にアクセスします。タスクの表示、フィルタリング、作成を行うためのリンクボタンと 3 つの HTML フォームが表示されます。
                 </p>
                 <img src="server_create_web_app_tasks_form.png"
-                     alt="A web browser displaying an HTML form" border-effect="rounded" width="706"/>
+                     alt="HTML フォームを表示している Web ブラウザ" border-effect="rounded" width="706"/>
                 <p>
-                    <code>name</code> または <code>priority</code> でタスクをフィルタリングする場合、GET リクエストを介して HTML フォームを送信していることに注目してください。これは、パラメータが URL の後のクエリ文字列（query string）に追加されることを意味します。
+                    タスクを <code>name</code> または <code>priority</code> でフィルタリングする際は、GET リクエストを通じて HTML フォームを送信している点に注意してください。つまり、パラメータは URL の後のクエリ文字列に追加されます。
                 </p>
                 <p>
-                    例えば、優先度が <code>Medium</code> のタスクを検索する場合、サーバーに送信されるリクエストは次のようになります。
+                    例えば、<code>Medium</code> 優先度のタスクを検索する場合、サーバーに送信されるリクエストは以下のようになります。
                 </p>
                 <code>http://localhost:8080/tasks/byPriority?priority=Medium</code>
             </step>
         </procedure>
         <procedure title="タスクリポジトリを再利用する" id="task-repository">
             <p>
-                タスク用のリポジトリは、前のチュートリアルとまったく同じものをそのまま使用できます。
+                タスクのリポジトリは、前のチュートリアルとまったく同じものを利用できます。
             </p>
             <p>
                 <Path>model</Path>
-                パッケージ内に新しい
+                パッケージ内に新しく
                 <Path>TaskRepository.kt</Path>
                 ファイルを作成し、以下のコードを追加します。
             </p>
             <code-block lang="kotlin" code="package com.example.model&#10;&#10;object TaskRepository {&#10;    private val tasks = mutableListOf(&#10;        Task(&quot;cleaning&quot;, &quot;Clean the house&quot;, Priority.Low),&#10;        Task(&quot;gardening&quot;, &quot;Mow the lawn&quot;, Priority.Medium),&#10;        Task(&quot;shopping&quot;, &quot;Buy the groceries&quot;, Priority.High),&#10;        Task(&quot;painting&quot;, &quot;Paint the fence&quot;, Priority.Medium)&#10;    )&#10;&#10;    fun allTasks(): List&lt;Task&gt; = tasks&#10;&#10;    fun tasksByPriority(priority: Priority) = tasks.filter {&#10;        it.priority == priority&#10;    }&#10;&#10;    fun taskByName(name: String) = tasks.find {&#10;        it.name.equals(name, ignoreCase = true)&#10;    }&#10;&#10;    fun addTask(task: Task) {&#10;        if (taskByName(task.name) != null) {&#10;            throw IllegalStateException(&quot;Cannot duplicate task names!&quot;)&#10;        }&#10;        tasks.add(task)&#10;    }&#10;}"/>
         </procedure>
-        <procedure title="GET リクエストのルートを再利用する" id="reuse-routes">
+        <procedure title="GET リクエスト用のルートを再利用する" id="reuse-routes">
             <p>
-                リポジトリを作成できたので、GET リクエスト用のルートを実装できます。
+                リポジトリの作成が完了したので、GET リクエスト用のルートを実装できます。
             </p>
             <step>
                 <Path>src/main/kotlin</Path>
@@ -291,11 +293,11 @@
             </step>
             <step>
                 <p>
-                    現在の <code>.configureRouting()</code> の内容を以下の実装に置き換えます。
+                    現在の <code>.configureRouting()</code> を以下の実装に置き換えます。
                 </p>
                 <code-block lang="kotlin" code="fun Application.configureRouting() {&#10;    routing {&#10;        get(&quot;/&quot;) {&#10;            call.respondText(&quot;Hello, World!&quot;)&#10;        }&#10;        get(&quot;/html-thymeleaf&quot;) {&#10;            call.respond(ThymeleafContent(&quot;index&quot;, mapOf(&quot;user&quot; to ThymeleafUser(1, &quot;user1&quot;))))&#10;        }&#10;        staticResources(&quot;/static&quot;, &quot;static&quot;)&#10;&#10;        route(&quot;/tasks&quot;) {&#10;            get {&#10;                val tasks = TaskRepository.allTasks()&#10;                call.respond(&#10;                    ThymeleafContent(&quot;all-tasks&quot;, mapOf(&quot;tasks&quot; to tasks))&#10;                )&#10;            }&#10;            get(&quot;/byName&quot;) {&#10;                val name = call.request.queryParameters[&quot;name&quot;]&#10;                if (name == null) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                    return@get&#10;                }&#10;                val task = TaskRepository.taskByName(name)&#10;                if (task == null) {&#10;                    call.respond(HttpStatusCode.NotFound)&#10;                    return@get&#10;                }&#10;                call.respond(&#10;                    ThymeleafContent(&quot;single-task&quot;, mapOf(&quot;task&quot; to task))&#10;                )&#10;            }&#10;            get(&quot;/byPriority&quot;) {&#10;                val priorityAsText = call.request.queryParameters[&quot;priority&quot;]&#10;                if (priorityAsText == null) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                    return@get&#10;                }&#10;                try {&#10;                    val priority = Priority.valueOf(priorityAsText)&#10;                    val tasks = TaskRepository.tasksByPriority(priority)&#10;&#10;&#10;                    if (tasks.isEmpty()) {&#10;                        call.respond(HttpStatusCode.NotFound)&#10;                        return@get&#10;                    }&#10;                    val data = mapOf(&#10;                        &quot;priority&quot; to priority,&#10;                        &quot;tasks&quot; to tasks&#10;                    )&#10;                    call.respond(ThymeleafContent(&quot;tasks-by-priority&quot;, data))&#10;                } catch (ex: IllegalArgumentException) {&#10;                    call.respond(HttpStatusCode.BadRequest)&#10;                }&#10;            }&#10;        }&#10;    }&#10;}"/>
                 <p>
-                    上記のコードは次のように要約できます。
+                    上記のコードの概要は以下のとおりです。
                 </p>
                 <list>
                     <li>
@@ -304,22 +306,21 @@
                         テンプレートを使用してブラウザに送信する次のビューを生成します。
                     </li>
                     <li>
-                        <code>/tasks/byName</code> への GET リクエストでは、サーバーは <code>queryString</code> からパラメータ <code>name</code> を取得し、一致するタスクを見つけ、
+                        <code>/tasks/byName</code> への GET リクエストでは、サーバーは <code>queryString</code> からパラメータ <code>name</code> を取得し、一致するタスクを検索して、
                         <Path>single-task</Path>
                         テンプレートを使用してブラウザに送信する次のビューを生成します。
                     </li>
                     <li>
-                        <code>/tasks/byPriority</code> への GET リクエストでは、サーバーは <code>queryString</code> からパラメータ
-                        <code>priority</code> を取得し、一致するタスクを見つけ、
+                        <code>/tasks/byPriority</code> への GET リクエストでは、サーバーは <code>queryString</code> からパラメータ <code>priority</code> を取得し、一致するタスクを検索して、
                         <Path>tasks-by-priority</Path>
                         テンプレートを使用してブラウザに送信する次のビューを生成します。
                     </li>
                 </list>
-                <p>これらすべてを機能させるには、追加のテンプレートを追加する必要があります。</p>
+                <p>これらすべてを機能させるには、追加のテンプレートを用意する必要があります。</p>
             </step>
             <step>
                 <Path>src/main/resources/templates/thymeleaf</Path>
-                に移動し、新しい
+                に移動し、新しく
                 <Path>single-task.html</Path>
                 ファイルを作成します。
             </step>
@@ -347,14 +348,12 @@
     </chapter>
     <chapter title="POST リクエストのサポートを追加する" id="add-post-requests">
         <p>
-            次に、以下の処理を行うために <code>/tasks</code> に POST リクエストハンドラーを追加します。
+            次に、以下の処理を行う POST リクエストハンドラーを <code>/tasks</code> に追加します。
         </p>
         <list>
             <li>フォームパラメータから情報を抽出する。</li>
             <li>リポジトリを使用して新しいタスクを追加する。</li>
-            <li>
-                <control>all-tasks</control>
-                テンプレートを再利用してタスクを表示する。
+            <li><control>all-tasks</control> テンプレートを再利用してタスクを表示する。
             </li>
         </list>
         <procedure>
@@ -372,9 +371,9 @@
             </step>
             <step>
                 <p>
-                    IntelliJ IDEA で再実行ボタン (<img src="intellij_idea_rerun_icon.svg"
+                    IntelliJ IDEA で再実行ボタン（<img src="intellij_idea_rerun_icon.svg"
                                                                    style="inline" height="16" width="16"
-                                                                   alt="intelliJ IDEA rerun icon"/>) をクリックしてアプリケーションを再起動します。
+                                                                   alt="IntelliJ IDEA の再実行アイコン"/>）をクリックして、アプリケーションを再起動します。
                 </p>
             </step>
             <step>
@@ -386,24 +385,23 @@
                     フォームに新しいタスクの詳細を入力します。
                 </p>
                 <img src="server_create_web_app_new_task.png"
-                     alt="A web browser displaying HTML forms" border-effect="rounded" width="706"/>
+                     alt="HTML フォームを表示している Web ブラウザ" border-effect="rounded" width="706"/>
             </step>
             <step>
-                <p>
-                    <control>Submit</control>
+                <p><control>Submit</control>
                     ボタンをクリックしてフォームを送信します。
-                    送信後、すべてのタスクのリスト内に新しいタスクが表示されます。
+                    送信後、全タスクのリストの中に新しいタスクが表示されていることが確認できます。
                 </p>
                 <img src="server_create_web_app_new_task_added.png"
-                     alt="A web browser displaying a list of tasks" border-effect="rounded" width="706"/>
+                     alt="タスクのリストを表示している Web ブラウザ" border-effect="rounded" width="706"/>
             </step>
         </procedure>
     </chapter>
     <chapter title="次のステップ" id="next-steps">
         <p>
-            おめでとうございます！これでタスクマネージャーを Web アプリケーションとして再構築し、Thymeleaf テンプレートの使い方を学習できました。</p>
+            お疲れ様でした！これで、タスクマネージャーの Web アプリケーションとしての再構築が完了し、Thymeleaf テンプレートの使い方を習得しました。</p>
         <p>
-            WebSockets の操作方法を学ぶには、<Links href="server-create-websocket-application.topic" summary="WebSockets のパワーを活用してコンテンツを送受信する方法を学びます。">次のチュートリアル</Links>に進んでください。
+            <Links href="server-create-websocket-application.topic" summary="WebSocket の機能を活用してコンテンツを送受信する方法を学びます。">次のチュートリアル</Links>に進み、WebSocket の使用方法を学びましょう。
         </p>
     </chapter>
 </topic>

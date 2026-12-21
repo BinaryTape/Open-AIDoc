@@ -9,23 +9,27 @@
 <p>
 <b>必要な依存関係</b>: <code>io.ktor:ktor-server-core</code>
 </p>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
 <b>サポートされているエンジン</b>: <code>Netty</code>, <code>CIO</code>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✖️
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">Native サーバー</Links>のサポート</b>: ✖️
 </p>
+
 </tldr>
 
-デフォルトでは、Ktorはクライアントが切断した場合でもリクエストの処理を継続します。[`%plugin_name%`](https://api.ktor.io/ktor-http/io.ktor.http/-http-request-lifecycle.html)プラグインを使用すると、クライアントが切断された直後にリクエストの処理をキャンセルできます。
+デフォルトでは、Ktor はクライアントが切断した場合でもリクエストの処理を続行します。[`%plugin_name%`](https://api.ktor.io/ktor-http/io.ktor.http/-http-request-lifecycle.html) プラグインを使用すると、クライアントが切断した時点で直ちにリクエスト処理をキャンセルできます。
 
-これは、クライアントがレスポンスを待たなくなった時点で処理を停止すべき、長時間実行されるリクエストやリソース集約型のリクエストに役立ちます。
+これは、クライアントがもはやレスポンスを待っていないときに実行を停止すべき、長時間実行されるリクエストやリソース消費の大きいリクエストに役立ちます。
 
 ## %plugin_name% のインストールと設定 {id="install_plugin"}
 
@@ -44,7 +48,7 @@ fun Application.module() {
 
 `cancelCallOnClose` プロパティが有効になっている場合、`%plugin_name%` プラグインはリクエストごとにキャンセルハンドラーをインストールします。クライアントが切断されると、その特定のルートを処理しているコルーチンのみがキャンセルされます。
 
-キャンセルは構造化並行性（structured concurrency）を通じて伝播するため、リクエストコルーチンから開始された子コルーチン（たとえば `launch` や `async` を使用して開始されたもの）もすべてキャンセルされます。次のサスペンションポイント（中断点）で `CancellationException` がスローされます。
+キャンセルは構造化並行性（structured concurrency）を通じて伝播するため、リクエストコルーチンから開始された子コルーチン（例えば `launch` や `async` を使用したもの）もすべてキャンセルされます。次のサスペンションポイント（中断点）で `CancellationException` がスローされます。
 
 ## キャンセルの処理 {id="handle_cancellation"}
 
@@ -72,8 +76,8 @@ fun Application.module() {
 }
 ```
 
-> コルーチンのキャンセルは協調的（cooperative）です。ブロッキングコードやCPUバウンドなコードは自動的には中断されません。
-> リクエスト処理で長時間実行される処理を行う場合は、`call.coroutineContext.ensureActive()` を呼び出してキャンセルに対応してください。
+> コルーチンのキャンセルは協調的（cooperative）です。ブロッキングコードや CPU バウンドなコードは自動的には中断されません。
+> リクエスト処理で長時間の処理を実行する場合は、`call.coroutineContext.ensureActive()` を呼び出してキャンセルに反応できるようにしてください。
 >
 > 詳細については、[コルーチンのキャンセル](https://kotlinlang.org/docs/cancellation-and-timeouts.html)を参照してください。
 {style="note"}
@@ -82,4 +86,4 @@ fun Application.module() {
 
 ## 制限事項 {id="limitations"}
 
-このプラグインは、`CIO` および `Netty` エンジンでのみ完全にサポートされています。サーブレットベースのエンジン（またはその他のサポートされていないエンジン）では、クライアントの切断を確実に検出できません。キャンセルは、サーバーがレスポンスの書き込みを試行したときにのみ検出できます。
+このプラグインは、`CIO` および `Netty` エンジンでのみ完全にサポートされています。サーブレットベースのエンジン（またはその他のサポートされていないエンジン）では、クライアントの切断を確実に検出できません。キャンセルは、サーバーがレスポンスを書き込もうとしたときにのみ検出されます。

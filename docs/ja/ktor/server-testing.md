@@ -1,4 +1,4 @@
-[//]: # (title: Ktor Serverでのテスト)
+[//]: # (title: Ktor Server でのテスト)
 
 <show-structure for="chapter" depth="3"/>
 
@@ -9,16 +9,16 @@
 </tldr>
 
 <link-summary>
-特別なテストエンジンを使用してサーバーアプリケーションをテストする方法を学びます。
+専用のテストエンジンを使用してサーバーアプリケーションをテストする方法を学びます。
 </link-summary>
 
-Ktorは、実際のWebサーバーを起動したりソケットにバインドしたりすることなく、アプリケーション呼び出しを直接実行するテストエンジンを提供します。リクエストは内部で処理されるため、フルサーバーを実行する場合と比較して、テストがより高速かつ高信頼になります。
+Ktor は、実際の Web サーバーを起動したりソケットにバインドしたりすることなく、アプリケーションの呼び出しを直接実行するテストエンジンを提供します。リクエストは内部で処理されるため、サーバー全体を実行する場合と比較して、テストが高速かつ高信頼になります。
 
 ## 依存関係の追加 {id="add-dependencies"}
 
-Ktorサーバーアプリケーションをテストするには、ビルドスクリプトに以下の依存関係を含めます。
+Ktor サーバーアプリケーションをテストするには、ビルドスクリプトに以下の依存関係を含めます。
 
-* `ktor-server-test-host` 依存関係はテストエンジンを提供します:
+* `ktor-server-test-host` 依存関係は、テストエンジンを提供します。
 
    <var name="artifact_name" value="ktor-server-test-host"/>
    <Tabs group="languages">
@@ -33,7 +33,7 @@ Ktorサーバーアプリケーションをテストするには、ビルドス�
        </TabItem>
    </Tabs>
 
-* `kotlin-test` 依存関係はアサーションを実行するためのユーティリティ関数セットを提供します:
+* `kotlin-test` 依存関係は、アサーションを実行するための一連のユーティリティ関数を提供します。
 
   <var name="group_id" value="org.jetbrains.kotlin"/>
   <var name="artifact_name" value="kotlin-test"/>
@@ -50,19 +50,19 @@ Ktorサーバーアプリケーションをテストするには、ビルドス�
       </TabItem>
   </Tabs>
 
-> [Nativeサーバー](server-native.md#add-dependencies)のテストでは、これらのアーティファクトを `nativeTest` ソースセットに追加してください。
+> [Native サーバー](server-native.md#add-dependencies)のテストでは、これらのアーティファクトを `nativeTest` ソースセットに追加してください。
 
 ## テストの概要 {id="overview"}
 
-[`testApplication {}`](https://api.ktor.io/ktor-server-test-host/io.ktor.server.testing/test-application.html) 関数と提供されている [HTTPクライアント](client-create-and-configure.md) を使用して、Ktorアプリケーションをテストできます。典型的なワークフローには以下のステップが含まれます。
+[`testApplication {}`](https://api.ktor.io/ktor-server-test-host/io.ktor.server.testing/test-application.html) 関数と提供されている [HTTP クライアント](client-create-and-configure.md) を使用して、Ktor アプリケーションをテストできます。一般的なワークフローには、以下のステップが含まれます。
 
-1. `testApplication {}` を使用して[テストを定義します](#junit-test-class)。
-2. アプリケーションの[テストインスタンスを設定して実行します](#configure-test-app)。
-3. 必要に応じて、[HTTPクライアントを設定します](#configure-client)。
-4. クライアントを使用してテストアプリケーションへ[HTTPリクエストを送信し](#make-request)、レスポンスを受信します。
-5. ステータスコード、ヘッダー、ボディコンテンツなどを含め、`kotlin.test` のアサーションを使用して[レスポンスを検証します](#assert)。
+1. `testApplication {}` を使用して[テストを定義する](#junit-test-class)。
+2. アプリケーションの[テストインスタンスを設定して実行する](#configure-test-app)。
+3. 必要に応じて、[HTTP クライアントを設定する](#configure-client)。
+4. クライアントを使用してテストアプリケーションに [HTTP リクエストを送信](#make-request)し、レスポンスを受信する。
+5. ステータスコード、ヘッダー、ボディコンテンツなど、`kotlin.test` のアサーションを使用して[レスポンスを検証する](#assert)。
 
-以下の例では、`GET /` リクエストに対してプレーンテキストで応答するシンプルなKtorアプリケーションをテストします。
+以下の例では、`GET /` リクエストに対してプレーンテキストで応答するシンプルな Ktor アプリケーションをテストします。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -119,21 +119,21 @@ fun Application.module() {
 
 > 完全なコード例については、[engine-main](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/engine-main) を参照してください。
 
-## JUnitテストクラスのセットアップ {id="junit-test-class"}
+## JUnit テストクラスのセットアップ {id="junit-test-class"}
 
-Ktorアプリケーションのテストを作成する前に、テストファイルとJUnitテストクラスを作成します。
+Ktor アプリケーションのテストを作成する前に、テストファイルと JUnit テストクラスを作成します。
 
 <procedure>
 
-1. プロジェクト内の `src/test/kotlin` ディレクトリを見つけるか、作成します。
-2. 新しいKotlinファイル（例: `ApplicationTest.kt`）を作成します。
-3. テストを含むKotlinクラスを定義します:
+1. プロジェクト内の `src/test/kotlin` ディレクトリを指定するか作成します。
+2. 新しい Kotlin ファイル（例: `ApplicationTest.kt`）を作成します。
+3. テストを含む Kotlin クラスを定義します。
     ```kotlin 
     class ApplicationTest {
         // ここにテスト関数を記述します
     }
     ```
-4. `@Test` アノテーションが付いたテスト関数を追加します。テストの内部で `testApplication {}` 関数を使用して、テスト環境でアプリケーションを実行します:
+4. `@Test` アノテーションを付与したテスト関数を追加します。テスト内では、`testApplication {}` 関数を使用してテスト環境でアプリケーションを実行します。
    ```kotlin 
     class ApplicationTest {
         @Test
@@ -144,77 +144,49 @@ Ktorアプリケーションのテストを作成する前に、テストファ�
     ```
 </procedure>
 
-`testApplication {}` 関数は、Ktorでのサーバーテストのエントリポイントです。隔離されたテスト環境を作成し、実際のWebサーバーを起動せずにアプリケーションを実行し、リクエストの送信やレスポンスのアサーションを行うための事前設定されたHTTPクライアントを提供します。
+`testApplication {}` 関数は、Ktor におけるサーバーテストのエントリポイントです。これにより、分離されたテスト環境が作成され、実際の Web サーバーを起動することなくアプリケーションが実行され、リクエストの送信やレスポンスのアサーションを行うための事前設定済み HTTP クライアントが提供されます。
 
-`testApplication {}` ブロック内では、ロードするモジュール、公開するルート、環境のセットアップ方法、モックする外部サービスなど、テストアプリケーションがどのように動作するかを設定します。
+`testApplication {}` ブロック内では、ロードするモジュール、公開するルート、環境のセットアップ方法、モックする外部サービスなど、テストアプリケーションの動作方法を設定します。
 
 次のセクションでは、利用可能な設定オプションについて説明します。
 
 ## テストアプリケーションの設定 {id="configure-test-app"}
 
-テストアプリケーションを設定する際、以下のことが可能です。
+テストアプリケーションを設定する際、以下の操作が可能です。
 
 - [アプリケーションモジュールの追加](#add-modules)
 - [ルートの追加](#add-routing)
 - [環境のカスタマイズ](#environment)
 - [外部サービスのモック](#external-services)
 
-> デフォルトでは、設定されたテストアプリケーションは[最初のクライアント呼び出し](#make-request)時に起動します。
-> オプションとして、`startApplication()` 関数を呼び出して手動でアプリケーションを起動することもできます。
+> デフォルトでは、設定されたテストアプリケーションは[最初のクライアント呼び出し時](#make-request)に起動します。
+> 必要に応じて、`startApplication()` 関数を呼び出して手動でアプリケーションを起動することもできます。
 > これは、アプリケーションの[ライフサイクルイベント](server-events.md#predefined-events)をテストする必要がある場合に便利です。
 
 ### アプリケーションモジュールの追加 {id="add-modules"}
 
-[モジュール](server-modules.md)は、[明示的にロードする](#explicit-module-loading)か、[環境を設定する](#configure-env)かのいずれかによって、テストアプリケーションにロードする必要があります。
+[モジュール](server-modules.md)は、[明示的に読み込む](#explicit-module-loading)か、[環境を設定する](#configure-env)かのいずれかの方法でテストアプリケーションにロードする必要があります。
 
-#### 明示的なモジュールのロード {id="explicit-module-loading"}
+#### 明示的なモジュールの読み込み {id="explicit-module-loading"}
 
-テストアプリケーションに手動でモジュールを追加するには、`application {}` ブロックを使用します:
+手動でテストアプリケーションにモジュールを追加するには、`application {}` ブロックを使用します。
 
 ```kotlin
-package com.example
-
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.application.Application
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testModule1() = testApplication {
-        application {
-            module1()
-            module2()
-        }
-        val response = client.get("/module1")
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertEquals("Hello from 'module1'!", response.bodyAsText())
+@Test
+fun testModule1() = testApplication {
+    application {
+        module1()
+        module2()
     }
-
-    @Test
-    fun testAccessApplicationInstance() = testApplication {
-        lateinit var configuredApplication: Application
-
-        application {
-            configuredApplication = this
-        }
-
-        startApplication()
-
-        // application プロパティにアクセス
-        val app: Application = application
-
-        // 同じインスタンスであることをアサート
-        assertSame(configuredApplication, app)
-    }
+    val response = client.get("/module1")
+    assertEquals(HttpStatusCode.OK, response.status)
+    assertEquals("Hello from 'module1'!", response.bodyAsText())
 }
 ```
 
-#### 設定ファイルからモジュールをロードする {id="configure-env"}
+#### 設定ファイルからのモジュールの読み込み {id="configure-env"}
 
-設定ファイルからモジュールをロードするには、`environment {}` ブロックを使用してテスト用の設定ファイルを指定します:
+設定ファイルからモジュールを読み込むには、`environment {}` ブロックを使用してテスト用の設定ファイルを指定します。
 
 ```kotlin
 @Test
@@ -227,11 +199,11 @@ fun testHello() = testApplication {
 }
 ```
 
-この方法は、テスト中にさまざまな環境を模倣したり、カスタム設定を使用したりする必要がある場合に便利です。
+この方法は、テスト中に異なる環境をシミュレートしたり、カスタム設定を使用したりする必要がある場合に便利です。
 
 ### アプリケーションインスタンスへのアクセス {id="access-application"}
 
-`application {}` ブロック内では、設定中の `Application` インスタンスにアクセスできます:
+`application {}` ブロック内では、設定中の `Application` インスタンスにアクセスできます。
 
 ```kotlin
 testApplication {
@@ -241,58 +213,36 @@ testApplication {
     }
 }
 ```
-さらに、`testApplication` スコープは `application` プロパティを公開しており、これはテストで使用されているのと同じ `Application` インスタンスを返します。これにより、テストコードからアプリケーションを直接調査または操作できます。
+さらに、`testApplication` スコープは `application` プロパティを公開しており、これによりテストで使用されているのと同じ `Application` インスタンスが返されます。これにより、テストコードからアプリケーションを直接検査したり操作したりできます。
 
 ```kotlin
-package com.example
+@Test
+fun testAccessApplicationInstance() = testApplication {
+    lateinit var configuredApplication: Application
 
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.application.Application
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testModule1() = testApplication {
-        application {
-            module1()
-            module2()
-        }
-        val response = client.get("/module1")
-        assertEquals(HttpStatusCode.OK, response.status)
-        assertEquals("Hello from 'module1'!", response.bodyAsText())
+    application {
+        configuredApplication = this
     }
 
-    @Test
-    fun testAccessApplicationInstance() = testApplication {
-        lateinit var configuredApplication: Application
+    startApplication()
 
-        application {
-            configuredApplication = this
-        }
+    // application プロパティにアクセス
+    val app: Application = application
 
-        startApplication()
-
-        // application プロパティにアクセス
-        val app: Application = application
-
-        // 同じインスタンスであることをアサート
-        assertSame(configuredApplication, app)
-    }
+    // 同一のインスタンスであることをアサート
+    assertSame(configuredApplication, app)
 }
 ```
 
-> `startApplication()` を呼び出す前、または最初のクライアントリクエストを行う前に `application` プロパティにアクセスすると `Application` インスタンスが返されますが、まだ起動していない可能性があります。
+> `startApplication()` を呼び出す前、または最初のクライアントリクエストを送信する前に `application` プロパティにアクセスすると `Application` インスタンスは返されますが、まだ起動していない可能性があります。
 > 
 {style="note"}
 
 ### ルートの追加 {id="add-routing"}
 
-`routing {}` ブロックを使用して、テストアプリケーションにルートを追加できます。このアプローチは、完全なモジュールをロードせずにルートをテストする場合や、テスト固有のエンドポイントを追加する場合に役立ちます。
+`routing {}` ブロックを使用して、テストアプリケーションにルートを追加できます。このアプローチは、完全なモジュールを読み込まずにルートをテストする場合や、テスト専用のエンドポイントを追加する場合に役立ちます。
 
-以下の例では、テストでユーザーセッションを初期化するために使用される `/login-test` エンドポイントを追加します:
+以下の例では、テスト内でユーザーセッションを初期化するために使用される `/login-test` エンドポイントを追加しています。
 
 ```kotlin
 fun testHello() = testApplication {
@@ -309,9 +259,9 @@ fun testHello() = testApplication {
 
 ### 環境のカスタマイズ {id="environment"}
 
-テストアプリケーションにカスタム環境を設定するには、`environment {}` 関数を使用します。
+テストアプリケーション用のカスタム環境を設定するには、`environment {}` 関数を使用します。
 
-例えば、`test/resources` フォルダから設定ファイルをロードするには:
+たとえば、`test/resources` フォルダから設定ファイルを読み込むには次のようにします。
 
 ```kotlin
 @Test
@@ -324,7 +274,7 @@ fun testHello() = testApplication {
 }
 ```
 
-あるいは、[`MapApplicationConfig`](https://api.ktor.io/ktor-server-core/io.ktor.server.config/-map-application-config/index.html) を使用してプログラムから設定プロパティを提供することもできます。これは、アプリケーションが起動する前にアプリケーション設定にアクセスする必要がある場合に役立ちます。
+あるいは、[`MapApplicationConfig`](https://api.ktor.io/ktor-server-core/io.ktor.server.config/-map-application-config/index.html) を使用してプログラムから設定プロパティを提供することもできます。これは、アプリケーションが起動する前にアプリケーション設定にアクセスする必要がある場合に便利です。
 
 ```kotlin
 @Test
@@ -337,9 +287,9 @@ fun testDevEnvironment() = testApplication {
 
 ### 外部サービスのモック {id="external-services"}
 
-`externalServices {}` 関数を使用して、外部サービスをシミュレートできます。そのブロック内で、モックしたい各サービスに対して `hosts() {}` 関数を使用します。`hosts() {}` ブロック内では、ルートを定義したりプラグインをインストールしたりすることで、モックサービスとして機能する `Application` を設定できます。
+`externalServices {}` 関数を使用して外部サービスをシミュレートできます。そのブロック内では、モックしたい各サービスに対して `hosts() {}` 関数を使用します。`hosts() {}` ブロック内では、ルートを定義したりプラグインをインストールしたりすることで、モックサービスとして機能する `Application` を設定できます。
 
-以下の例では、Google API からの JSON レスポンスをシミュレートします:
+以下の例では、Google API からの JSON レスポンスをシミュレートしています。
 
 ```kotlin
 @Test
@@ -368,9 +318,10 @@ fun testHello() = testApplication {
 
 ## クライアントの設定 {id="configure-client"}
 
-`testApplication {}` 関数は、`client` プロパティを通じて設定済みのHTTPクライアントを提供します。クライアントをカスタマイズして追加のプラグインをインストールするには、`createClient {}` 関数を使用します。
+`testApplication {}` 関数は、`client` プロパティを通じて設定済みの HTTP クライアントを提供します。
+クライアントをカスタマイズして追加のプラグインをインストールするには、`createClient {}` 関数を使用します。
 
-例えば、`POST/PUT` リクエストで[JSONデータを送信する](#json-data)ために、[`ContentNegotiation`](client-serialization.md) プラグインをインストールできます:
+たとえば、[`ContentNegotiation`](client-serialization.md) プラグインをインストールして、`POST/PUT` リクエストで [JSON データを送信](#json-data)できます。
 
 ```kotlin
 @Test
@@ -390,7 +341,7 @@ fun testPostCustomer() = testApplication {
 
 設定されたクライアントを使用して、[リクエストを送信](client-requests.md)し、[レスポンスを受信](client-responses.md)します。
 
-以下の例では、`POST` リクエストを処理する `/customer` エンドポイントをテストします:
+以下の例では、`POST` リクエストを処理する `/customer` エンドポイントをテストしています。
 
 ```kotlin
 @Test
@@ -414,7 +365,7 @@ fun testPostCustomer() = testApplication {
 
 ## 結果のアサーション {id="assert"}
 
-レスポンスを受信した後、[`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) ライブラリのアサーションを使用して結果を検証できます:
+レスポンスを受信した後、[`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) ライブラリのアサーションを使用して結果を検証できます。
 
 ```kotlin
 @Test
@@ -436,15 +387,15 @@ fun testPostCustomer() = testApplication {
 }
 ```
 
-## POST/PUTリクエストのテスト {id="test-post-put"}
+## POST/PUT リクエストのテスト {id="test-post-put"}
 
 ### フォームデータの送信 {id="form-data"}
 
-テストリクエストでフォームデータを送信するには、[`header()`](client-requests.md#headers) および [`setBody()`](client-requests.md#body) 関数を使用して `Content-Type` ヘッダーとリクエストボディを設定します。
+テストリクエストでフォームデータを送信するには、[`header()`](client-requests.md#headers) 関数と [`setBody()`](client-requests.md#body) 関数を使用して `Content-Type` ヘッダーとリクエストボディを設定します。
 
-#### キー/値ペア {id="x-www-form-urlencoded"}
+#### キー/値のペア {id="x-www-form-urlencoded"}
 
-POSTリクエストでキー/値のフォームパラメータを送信するには、`Content-Type` ヘッダーを `application/x-www-form-urlencoded` に設定し、[`formUrlEncode()`](https://api.ktor.io/ktor-http/io.ktor.http/form-url-encode.html) 関数を使用してパラメータをエンコードします:
+POST リクエストでキー/値のフォームパラメータを送信するには、`Content-Type` ヘッダーを `application/x-www-form-urlencoded` に設定し、[`formUrlEncode()`](https://api.ktor.io/ktor-http/io.ktor.http/form-url-encode.html) 関数を使用してパラメータをエンコードします。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -504,7 +455,7 @@ fun Application.main() {
 
 #### マルチパートフォームデータ {id="multipart-form-data"}
 
-`multipart/form-data` コンテンツタイプを使用してマルチパートフォームデータを構築し、ファイルのアップロードをテストできます:
+`multipart/form-data` コンテンツタイプを使用してマルチパートフォームデータを構築し、ファイルのアップロードをテストできます。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -607,11 +558,11 @@ fun Application.main() {
 
 > 完全なコード例については、[upload-file](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/upload-file) を参照してください。
 
-### JSONデータの送信 {id="json-data"}
+### JSON データの送信 {id="json-data"}
 
-`POST/PUT` リクエストでJSONデータをシリアライズおよびデシリアライズするには、新しいクライアントに [`ContentNegotiation`](client-serialization.md) プラグインをインストールします。
+`POST/PUT` リクエストで JSON データをシリアライズおよびデシリアライズするには、新しいクライアントに [`ContentNegotiation`](client-serialization.md) プラグインをインストールします。
 
-リクエスト内では、`contentType()` 関数を使用して `Content-Type` ヘッダーを、`setBody()` 関数を使用してリクエストボディを指定できます。
+リクエスト内では、`contentType()` 関数を使用して `Content-Type` ヘッダーを指定し、`setBody()` 関数を使用してリクエストボディを指定できます。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -685,11 +636,11 @@ data class Customer(val id: Int, val firstName: String, val lastName: String)
 
 > 完全な例については、[json-kotlinx](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/json-kotlinx) を参照してください。
 
-## テスト中のCookieの保持 {id="preserving-cookies"}
+## テスト中の Cookie の保持 {id="preserving-cookies"}
 
-リクエスト間でCookieを保持するには、新しいクライアントに [`HttpCookies`](client-cookies.md) プラグインをインストールします。
+リクエスト間で Cookie を保持するには、新しいクライアントに [`HttpCookies`](client-cookies.md) プラグインをインストールします。
 
-以下の例では、Cookieが保持されるため、リクエストごとにリロード回数が増加します:
+以下の例では、Cookie が保持されているため、リクエストごとにリロード回数が増加します。
 
 <Tabs>
 <TabItem title="ApplicationTest.kt">
@@ -775,41 +726,30 @@ fun Application.main() {
 
 > 完全な例については、[session-cookie-client](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/session-cookie-client) を参照してください。
 
-## HTTPSのテスト {id="https"}
+## HTTPS のテスト {id="https"}
 
-[HTTPSエンドポイント](server-ssl.md)をテストするには、[`URLBuilder.protocol`](client-requests.md#url) プロパティを使用してリクエストプロトコルを設定します:
+[HTTPS エンドポイント](server-ssl.md)をテストするには、[`URLBuilder.protocol`](client-requests.md#url) プロパティを使用してリクエストのプロトコルを設定します。
 
 ```kotlin
-package com.example
-
-import io.ktor.client.request.*
-import io.ktor.client.statement.*
-import io.ktor.http.*
-import io.ktor.server.testing.*
-import kotlin.test.*
-
-class ApplicationTest {
-    @Test
-    fun testRoot() = testApplication {
-        application {
-            module()
-        }
-        val response = client.get("/") {
-            url {
-                protocol = URLProtocol.HTTPS
-            }
-        }
-        assertEquals("Hello, world!", response.bodyAsText())
+@Test
+fun testRoot() = testApplication {
+    application {
+        module()
     }
+    val response = client.get("/") {
+        url {
+            protocol = URLProtocol.HTTPS
+        }
+    }
+    assertEquals("Hello, world!", response.bodyAsText())
 }
-
 ```
 
 > 完全な例については、[ssl-engine-main](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/ssl-engine-main) を参照してください。
 
-## WebSocketのテスト {id="testing-ws"}
+## WebSocket のテスト {id="testing-ws"}
 
-[`WebSockets`](client-websockets.topic) クライアントプラグインを使用して、[WebSocket通信](server-websockets.md)をテストできます:
+[`WebSockets`](client-websockets.topic) クライアントプラグインを使用することで、[WebSocket 通信](server-websockets.md)をテストできます。
 
 ```kotlin
 package com.example
@@ -843,11 +783,11 @@ class ModuleTest {
 }
 ```
 
-## HttpClientを使用したエンドツーエンドテスト {id="end-to-end"}
+## HttpClient を使用したエンドツーエンドテスト {id="end-to-end"}
 
-[Ktor HTTPクライアント](client-create-and-configure.md)を使用して、サーバーアプリケーションの完全なエンドツーエンドテストを実行できます。
+サーバーアプリケーションの完全なエンドツーエンドテストには、[Ktor HTTP クライアント](client-create-and-configure.md)を使用できます。
 
-以下の例では、HTTPクライアントが `TestServer` に対してテストリクエストを行います:
+以下の例では、HTTP クライアントが `TestServer` に対してテストリクエストを送信しています。
 
 ```kotlin
 import e2e.TestServer
@@ -868,5 +808,4 @@ class EmbeddedServerTest: TestServer() {
 }
 ```
 
-> 完全なエンドツーエンドテストの例については、[embedded-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server)
-> および [e2e](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/e2e) を参照してください。
+> 完全なエンドツーエンドテストの例については、[embedded-server](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/embedded-server) および [e2e](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/e2e) を参照してください。

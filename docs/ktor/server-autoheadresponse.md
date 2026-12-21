@@ -1,4 +1,4 @@
-[//]: # (title: AutoHeadResponse)
+[//]: # (title: 自动 HEAD 响应)
 
 <var name="plugin_name" value="AutoHeadResponse"/>
 <var name="artifact_name" value="ktor-server-auto-head-response"/>
@@ -7,31 +7,35 @@
 
 <tldr>
 <p>
-<b>所需依赖项</b>：<code>io.ktor:%artifact_name%</code>
+<b>必需的依赖项</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="autohead"/>
+
 <p>
-    <b>代码示例</b>：
+    <b>代码示例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">原生服务器</Links>支持</b>：✅
+    <b><Links href="server-native.md" summary="Ktor 支持 Kotlin/Native，允许您在无需额外运行时或虚拟机的情况下运行服务器。">Native 服务器</Links>支持</b>: ✅
 </p>
+
 </tldr>
 
 <link-summary>
-%plugin_name% 提供了为每个已定义 GET 的路由自动响应 HEAD 请求的能力。
+%plugin_name% 提供了为每个定义了 GET 的路由自动响应 HEAD 请求的功能。
 </link-summary>
 
-[%plugin_name%](https://api.ktor.io/ktor-server-auto-head-response/io.ktor.server.plugins.autohead/-auto-head-response.html) 插件为我们提供了为每个已定义 `GET` 的路由自动响应 `HEAD` 请求的能力。如果您需要在客户端获取实际内容之前先以某种方式处理响应，可以使用 `%plugin_name%` 来避免创建单独的 [head](server-routing.md#define_route) 处理程序。例如，调用 [respondFile](server-responses.md#file) 函数会自动向响应添加 `Content-Length` 和 `Content-Type` 标头，您可以在客户端下载文件之前获取这些信息。
+[%plugin_name%](https://api.ktor.io/ktor-server-auto-head-response/io.ktor.server.plugins.autohead/-auto-head-response.html) 插件使我们能够为每个定义了 `GET` 的路由自动响应 `HEAD` 请求。如果您需要在客户端获取实际内容之前先以某种方式处理响应，可以使用 `%plugin_name%` 来避免创建单独的 [head](server-routing.md#define_route) 处理程序。例如，调用 [respondFile](server-responses.md#file) 函数会自动向响应添加 `Content-Length` 和 `Content-Type` 标头，您可以在下载文件之前在客户端获取这些信息。
 
 ## 添加依赖项 {id="add_dependencies"}
 
 <p>
-    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 构件添加到您的构建脚本中：
+    要使用 <code>%plugin_name%</code>，请将 <code>%artifact_name%</code> 构件添加到构建脚本中：
 </p>
+
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
@@ -53,7 +57,7 @@
 </Tabs>
 
 ## 用法 {id="usage"}
-为了使用此功能性，我们需要在应用程序中安装 `AutoHeadResponse` 插件。
+为了利用此功能，我们需要在应用程序中安装 `AutoHeadResponse` 插件。
 
 ```kotlin
 import io.ktor.server.application.*
@@ -71,7 +75,7 @@ fun Application.main() {
 }
 ```
 
-在我们的示例中，`/home` 路由现在即使没有显式定义该动词，也会响应 `HEAD` 请求。
+在本例中，即使没有对该动词进行显式定义，`/home` 路由现在也会响应 `HEAD` 请求。
 
 需要注意的是，如果我们使用了此插件，同一 `GET` 路由的自定义 `HEAD` 定义将被忽略。
 

@@ -5,6 +5,6 @@
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: a code span left open (P3-60)"
+    "reason": "incomplete translation: unpaired backticks 1"
   }
 }

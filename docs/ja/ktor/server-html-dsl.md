@@ -7,34 +7,37 @@
 <b>必要な依存関係</b>: <code>io.ktor:%artifact_name%</code>
 </p>
 <var name="example_name" value="html"/>
+
 <p>
     <b>コード例</b>:
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 <p>
-    <b><Links href="server-native.md" summary="KtorはKotlin/Nativeをサポートしており、追加のランタイムや仮想マシンなしでサーバーを実行できます。">Nativeサーバー</Links>のサポート</b>: ✅
+    <b><Links href="server-native.md" summary="Ktor supports Kotlin/Native and allows you to run a server without an additional runtime or virtual machine.">ネイティブサーバー</Links>のサポート</b>: ✅
 </p>
+
 </tldr>
 
-HTML DSLは、[kotlinx.html](https://github.com/Kotlin/kotlinx.html)ライブラリをKtorに統合し、HTMLブロックを使用してクライアントに応答できるようにします。HTML DSLを使用すると、Kotlinで純粋なHTMLを記述したり、変数をビューに埋め込んだり、テンプレートを使用して複雑なHTMLレイアウトを構築したりすることができます。
+HTML DSLは、[kotlinx.html](https://github.com/Kotlin/kotlinx.html)ライブラリをKtorに統合し、クライアントへHTMLブロックで応答できるようにします。HTML DSLを使用すると、Kotlinで純粋なHTMLを記述したり、ビューに変数を埋め込んだり、テンプレートを使用して複雑なHTMLレイアウトを構築したりすることができます。
 
 ## 依存関係の追加 {id="add_dependencies"}
-HTML DSLは[インストール](server-plugins.md#install)を必要としませんが、`%artifact_name%`アーティファクトが必要です。次のようにビルドスクリプトに含めることができます。
+HTML DSLは[インストール](server-plugins.md#install)を必要としませんが、`%artifact_name%`アーティファクトが必要です。ビルドスクリプトに次のように追加できます。
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
             Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上記のスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
+            上記のコードスニペットでは、Ktorの依存関係を指定するために<a href="server-dependencies.topic#using-version-catalog">
             Ktorバージョンカタログ</a>を使用しています。
         </note>
     </TabItem>
@@ -46,7 +49,7 @@ HTML DSLは[インストール](server-plugins.md#install)を必要としませ�
 
 ## レスポンスでHTMLを送信する {id="html_response"}
 HTMLレスポンスを送信するには、必要な[ルート（route）](server-routing.md)内で[respondHtml](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/respond-html.html)メソッドを呼び出します。
-以下の例は、HTML DSLのサンプルと、クライアントに送信される対応するHTMLを示しています。
+以下の例は、サンプルのHTML DSLと、クライアントに送信される対応するHTMLを示しています。
 
 <Tabs>
 <TabItem title="Kotlin">
@@ -151,13 +154,13 @@ get("/login") {
 
 完全な例については、[auth-form-html-dsl](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/auth-form-html-dsl)を参照してください。
 
-> サーバー側でのフォームパラメーターの受け取りについての詳細は、[フォームパラメーター](server-requests.md#form_parameters)を参照してください。
+> サーバー側でフォームパラメータを受信する方法の詳細については、[フォームパラメータ](server-requests.md#form_parameters)を参照してください。
 > 
-> kotlinx.htmlを使用したHTMLの生成についての詳細は、[kotlinx.html wiki](https://github.com/Kotlin/kotlinx.html/wiki)を参照してください。
+> kotlinx.htmlを使用したHTMLの生成の詳細については、[kotlinx.html wiki](https://github.com/Kotlin/kotlinx.html/wiki)を参照してください。
 
-## 部分的なHTMLの送信 {id="html_fragments"}
+## 部分的なHTMLを送信する {id="html_fragments"}
 
-完全なHTMLドキュメントの生成に加えて、`.respondHtmlPartial()`関数を使用してHTMLフラグメント（断片）で応答することもできます。
+完全なHTMLドキュメントの生成に加えて、`.respondHtmlPartial()`関数を使用してHTMLフラグメント（部分HTML）で応答することもできます。
 
 HTMLフラグメントは、HTMXのようなライブラリで使用される動的更新など、完全な`<html>`ドキュメントを必要としない部分的なマークアップを返す場合に役立ちます。
 
@@ -201,16 +204,16 @@ fun Application.module() {
 </TabItem>
 </Tabs>
 
-この関数は`.respondHtml()`と同様に機能しますが、ルートHTML要素を追加せず、ビルダー内で定義したコンテンツのみをレンダリングします。
+この関数は`.respondHtml()`と同様に動作しますが、ルートのHTML要素を追加せず、ビルダー内で定義したコンテンツのみをレンダリングします。
 
 ## テンプレート {id="templates"}
 
-プレーンなHTMLの生成に加えて、Ktorは複雑なレイアウトを構築するために使用できるテンプレートエンジンを提供しています。ページ全体用のルートテンプレート、ページヘッダーやフッター用の子テンプレートなど、HTMLページのさまざまな部分に対してテンプレートの階層を作成できます。Ktorは、テンプレートを操作するための次のAPIを公開しています。
+通常のHTML生成に加えて、Ktorは複雑なレイアウトの構築に使用できるテンプレートエンジンを提供しています。ページ全体用のルートテンプレートや、ヘッダー・フッター用の子テンプレートなど、HTMLページのさまざまな部分に対してテンプレートの階層を作成できます。Ktorはテンプレートを操作するための次のAPIを公開しています：
 
 1. 指定されたテンプレートに基づいて構築されたHTMLで応答するには、[respondHtmlTemplate](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/respond-html-template.html)メソッドを呼び出します。
 2. テンプレートを作成するには、[Template](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-template/index.html)インターフェースを実装し、HTMLを提供する`Template.apply`メソッドをオーバーライドする必要があります。
-3. 作成したテンプレートクラス内では、さまざまなコンテンツタイプに対応するプレースホルダーを定義できます。
-    * [Placeholder](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-placeholder/index.html)はコンテンツを挿入するために使用されます。[PlaceholderList](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-placeholder-list/index.html)は、複数回出現するコンテンツ（リスト項目など）を挿入するために使用できます。
+3. 作成したテンプレートクラス内では、さまざまなコンテンツタイプ用のプレースホルダーを定義できます：
+    * [Placeholder](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-placeholder/index.html)はコンテンツを挿入するために使用されます。[PlaceholderList](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-placeholder-list/index.html)は、複数回現れるコンテンツ（リスト項目など）を挿入するために使用できます。
     * [TemplatePlaceholder](https://api.ktor.io/ktor-server-html-builder/io.ktor.server.html/-template-placeholder/index.html)は、子テンプレートを挿入してネストされたレイアウトを作成するために使用できます。
     
 
@@ -230,12 +233,12 @@ fun Application.module() {
 </body>
 ```
 このページのレイアウトは2つの部分に分割できます。
-* ページヘッダー用のルートレイアウトテンプレートと記事用の子テンプレート。
+* ページヘッダー用のルートレイアウトテンプレートと、記事用の子テンプレート。
 * 記事コンテンツ用の子テンプレート。
 
-これらのレイアウトを段階的に実装してみましょう。
+これらのレイアウトをステップ・バイ・ステップで実装してみましょう。
   
-1. `respondHtmlTemplate`メソッドを呼び出し、パラメーターとしてテンプレートクラスを渡します。この場合、`Template`インターフェースを実装する必要がある`LayoutTemplate`クラスになります。
+1. `respondHtmlTemplate`メソッドを呼び出し、パラメータとしてテンプレートクラスを渡します。この例では、`Template`インターフェースを実装する必要がある`LayoutTemplate`クラスです。
    ```kotlin
    get("/") {
        call.respondHtmlTemplate(LayoutTemplate()) {
@@ -261,7 +264,7 @@ fun Application.module() {
    }
    ```
 
-   このクラスは2つのプロパティを公開します。
+   このクラスは2つのプロパティを公開しています。
    * `header`プロパティは、`h1`タグ内に挿入されるコンテンツを指定します。
    * `content`プロパティは、記事コンテンツ用の子テンプレートを指定します。
 
@@ -285,7 +288,7 @@ fun Application.module() {
    }
    ```
 
-   このテンプレートは`articleTitle`、`articleText`、`list`プロパティを公開し、それらの値は`article`の内部に挿入されます。
+   このテンプレートは`articleTitle`、`articleText`、`list`プロパティを公開しており、それらの値は`article`内に挿入されます。
 
 4. テンプレートとして値のリストを提供するには、次のように新しいクラスを作成します。
    ```kotlin
@@ -311,10 +314,10 @@ fun Application.module() {
    }
    ```
 
-   このテンプレートは、`PlaceholderList`クラスを使用して、提供された項目から順不同リスト（`UL`）を生成します。
-   また、強調のために最初の項目を`<b>`要素でラップします。
+   このテンプレートは、`PlaceholderList`クラスを使用して、提供された項目から順序なしリスト（`UL`）を生成します。
+   また、最初の項目を強調のために`<b>`要素で囲みます。
 
-5. これで、指定したプロパティ値を使用して構築されたHTMLを送信する準備が整いました。
+5. これで、指定されたプロパティ値を使用して構築されたHTMLを送信する準備が整いました。
    ```kotlin
    get("/") {
        call.respondHtmlTemplate(LayoutTemplate()) {
@@ -337,4 +340,4 @@ fun Application.module() {
    }
    ```
 
-完全な例はこちらで確認できます: [html-templates](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/html-templates)。
+完全な例はここで確認できます: [html-templates](https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/html-templates)。

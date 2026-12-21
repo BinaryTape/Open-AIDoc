@@ -1,18 +1,18 @@
-# Unity + Koog：從 Kotlin 代理驅動您的遊戲
+# Unity + Koog：透過 Kotlin Agent 驅動你的遊戲
 
-[:material-github: Open on GitHub](
+[:material-github: 在 GitHub 上開啟](
 https://github.com/JetBrains/koog/blob/develop/examples/notebooks/UnityMcp.ipynb
 ){ .md-button .md-button--primary }
-[:material-download: Download .ipynb](
+[:material-download: 下載 .ipynb](
 https://raw.githubusercontent.com/JetBrains/koog/develop/examples/notebooks/UnityMcp.ipynb
 ){ .md-button }
 
-本筆記本將引導您使用模型內容協定 (Model Context Protocol, MCP) 搭配 Koog 構建一個精通 Unity 的 AI 代理。我們將連線到 Unity MCP 伺服器、探索工具、使用大型語言模型 (LLM) 進行規劃，並對您開啟的場景執行操作。
+本 Notebook 將引導你使用 Koog 與模型上下文協定 (Model Context Protocol, MCP) 來建置一個精通 Unity 的 AI Agent。我們將連線至 Unity MCP 伺服器、探索工具、透過 LLM 進行規劃，並針對你目前開啟的場景執行操作。
 
-> 前置需求
+> 必要條件
 > - 已安裝 Unity-MCP 伺服器外掛程式的 Unity 專案
 > - JDK 17+
-> - 在 `OPENAI_API_KEY` 環境變數中設定 OpenAI API 金鑰
+> - 設定於 OPENAI_API_KEY 環境變數中的 OpenAI API 金鑰
 
 ```kotlin
 %useLatestDescriptors
@@ -25,16 +25,16 @@ lateinit var process: Process
 
 ```
 
-## 1) 提供您的 OpenAI API 金鑰 {id="1-provide-your-openai-api-key"}
-我們從 `OPENAI_API_KEY` 環境變數讀取 API 金鑰，以便您可以讓機密資訊留在筆記本之外。
+## 1) 提供你的 OpenAI API 金鑰 {id="1-provide-your-openai-api-key"}
+我們從 `OPENAI_API_KEY` 環境變數中讀取 API 金鑰，以便避免將機密資料保留在 Notebook 中。
 
 ```kotlin
 val token = System.getenv("OPENAI_API_KEY") ?: error("OPENAI_API_KEY environment variable not set")
 val executor = simpleOpenAIExecutor(token)
 ```
 
-## 2) 設定 Unity 代理 {id="2-configure-the-unity-agent"}
-我們為 Unity 定義了一個簡潔的系統提示詞和代理設定。
+## 2) 設定 Unity Agent {id="2-configure-the-unity-agent"}
+我們為 Unity 定義了一個簡潔的系統提示詞 (system prompt) 和 Agent 設定。
 
 ```kotlin
 val agentConfig = AIAgentConfig(
@@ -53,7 +53,7 @@ val agentConfig = AIAgentConfig(
 ```
 
 ## 3) 啟動 Unity MCP 伺服器 {id="3-start-the-unity-mcp-server"}
-我們將從您的 Unity 專案目錄啟動 Unity MCP 伺服器，並透過 stdio 進行連線。
+我們將從你的 Unity 專案目錄中啟動 Unity MCP 伺服器，並透過 stdio 進行連線。
 
 ```kotlin
 // https://github.com/IvanMurzak/Unity-MCP
@@ -64,8 +64,8 @@ val process = ProcessBuilder(
 ).start()
 ```
 
-## 4) 從 Koog 連線並執行代理 {id="4-connect-from-koog-and-run-the-agent"}
-我們從 Unity MCP 伺服器探索工具，建構一個簡單的「計畫優先」策略，並執行一個僅使用工具來修改您目前開啟場景的代理。
+## 4) 從 Koog 進行連線並執行 Agent {id="4-connect-from-koog-and-run-the-agent"}
+我們從 Unity MCP 伺服器探索工具、建立一個小型的規劃優先 (plan-first) 策略，並執行一個僅透過工具來修改你已開啟場景的 Agent。
 
 ```kotlin
 import kotlinx.coroutines.runBlocking
@@ -84,7 +84,7 @@ runBlocking {
     val strategy = strategy<String, String>("unity_interaction") {
         val nodePlanIngredients by nodeLLMRequest(allowToolCalls = false)
         val interactionWithUnity by subgraphWithTask<String, String>(
-            // 使用計畫進行工作
+            // 處理計畫
             tools = toolRegistry.tools,
         ) { input ->
             "Start interacting with Unity according to the plan: $input"
@@ -93,9 +93,9 @@ runBlocking {
         edge(
             nodeStart forwardTo nodePlanIngredients transformed {
                 "Create detailed plan for " + agentInput + "" +
-                    "using the following tools: ${toolRegistry.tools.joinToString("
-") {\n                        it.name + "
-description:" + it.descriptor\n                    }}"
+                    "using the following tools: ${toolRegistry.tools.joinToString("\n") {
+                        it.name + "\ndescription:" + it.descriptor
+                    }}"
             }
         )
         edge(nodePlanIngredients forwardTo interactionWithUnity onAssistantMessage { true })
@@ -137,10 +137,10 @@ description:" + it.descriptor\n                    }}"
 }
 ```
 
-## 5) 關閉 MCP 程序 {id="5-shut-down-the-mcp-process"}
-在執行結束時，請務必清理外部 Unity MCP 伺服器程序。
+## 5) 關閉 MCP 行程 {id="5-shut-down-the-mcp-process"}
+在執行結束時，請務必清理外部的 Unity MCP 伺服器行程。
 
 ```kotlin
-// 關閉 Unity MCP 程序
+// 關閉 Unity MCP 行程
 process.destroy()
 ```

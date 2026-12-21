@@ -5,17 +5,19 @@
 <b>所需依赖项</b>：<code>io.ktor:ktor-server-html-builder</code>, <code>org.jetbrains.kotlin-wrappers:kotlin-css</code>
 </p>
 <var name="example_name" value="css-dsl"/>
+
 <p>
     <b>代码示例</b>：
     <a href="https://github.com/ktorio/ktor-documentation/tree/main/codeSnippets/snippets/%example_name%">
         %example_name%
     </a>
 </p>
+
 </tldr>
 
-CSS DSL 扩展了 [HTML DSL](server-html-dsl.md)，并允许你使用 [kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) 包装器在 Kotlin 中编写样式表。
+CSS DSL 扩展了 [HTML DSL](server-html-dsl.md)，允许你通过使用 [kotlin-css](https://github.com/JetBrains/kotlin-wrappers/blob/master/kotlin-css/README.md) 包装器在 Kotlin 中编写样式表。
 
-> 了解如何将样式表作为静态内容提供，请参阅[提供静态内容](server-static-content.md)。
+> 要了解如何将样式表作为静态内容提供，请参阅[提供静态内容](server-static-content.md)。
 
 ## 添加依赖项 {id="add_dependencies"}
 CSS DSL 不需要[安装](server-plugins.md#install)，但需要在构建脚本中包含以下构件：
@@ -65,7 +67,7 @@ CSS DSL 不需要[安装](server-plugins.md#install)，但需要在构建脚本�
 
 ## 提供 CSS {id="serve_css"}
 
-要发送 CSS 响应，你需要通过添加 `respondCss` 方法来扩展 `ApplicationCall`，以将样式表序列化为字符串，并使用 `CSS` 内容类型将其发送到客户端：
+要发送 CSS 响应，你需要通过添加 `respondCss` 方法来扩展 `ApplicationCall`，以将样式表序列化为字符串，并使用 `CSS` 内容类型将其发送给客户端：
 
 ```kotlin
 suspend inline fun ApplicationCall.respondCss(builder: CssBuilder.() -> Unit) {
@@ -73,7 +75,7 @@ suspend inline fun ApplicationCall.respondCss(builder: CssBuilder.() -> Unit) {
 }
 ```
 
-然后，你可以在所需的[路由](server-routing.md)中提供 CSS：
+然后，你可以在所需的[路由](server-routing.md)内提供 CSS：
 
 ```kotlin
 get("/styles.css") {

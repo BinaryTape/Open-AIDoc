@@ -1,13 +1,20 @@
 [//]: # (title: 图像与应用内图标)
-<web-summary>了解如何在 Compose Multiplatform 桌面端显示图像，从文件系统或网络加载图像，以及将它们用作窗口和托盘图标。</web-summary>
+<web-summary>了解如何在 Compose Multiplatform 桌面端中显示图像、从文件系统或网络加载图像，以及将图像用作窗口和托盘图标。</web-summary>
 
-与其它平台一样，Compose Multiplatform 桌面端从[多平台资源](compose-multiplatform-resources.md)库加载图像。桌面应用程序还可以通过 JVM API 从文件系统或网络读取图像，并将图像用作窗口和托盘图标。
+与其他平台一样，Compose Multiplatform 桌面端从[多平台资源](compose-multiplatform-resources.md)库加载图像。桌面应用程序还可以通过 JVM API 从文件系统或网络读取图像，并将图像用作窗口和托盘图标。
 
-此页面上的示例使用了 Kotlin 和 Compose Multiplatform 的徽标。这两个徽标都可以作为 [Kotlin 品牌资产](https://kotlinlang.org/docs/kotlin-brand-assets.html#kotlin-logo)包的一部分获取。
+> 本指南中的示例均为可运行的桌面应用。要尝试运行示例：
+> 1. 使用 [Kotlin Multiplatform IDE 插件](https://plugins.jetbrains.com/plugin/14936-kotlin-multiplatform)或[在线向导](https://kmp.jetbrains.com/?android=true&desktop=true&includeTests=false)创建一个 Compose Multiplatform 项目。
+> 2. 打开桌面端入口点文件。例如 `desktopApp/src/main/kotlin/com/example/my_desktop_app/main.kt`。
+> 3. 将其内容替换为所提供的示例。
+>
+{style="note" id="desktop-snippets-intro"}
+
+本页中的示例使用了 Kotlin 和 Compose Multiplatform 的徽标。这两个徽标均作为 [Kotlin 品牌资产](https://kotlinlang.org/docs/kotlin-brand-assets.html#kotlin-logo)软件包的一部分提供。
 
 ## 显示来自资源的图像 {id="displaying-images-from-resources"}
 
-要显示随应用程序打包的图像，请[将其添加到项目的多平台资源中](compose-multiplatform-resources-setup.md)，并构建项目以生成资源访问器。通过将访问器传递给 `painterResource()` 来创建 `Painter` 实例，并将生成的 `Painter` 传递给 `Image()` 可组合项：
+要显示随应用程序一起打包的图像，请[将其添加到项目的多平台资源中](compose-multiplatform-resources-setup.md)并构建项目以生成资源访问器。通过将访问器传递给 `painterResource()` 来创建 `Painter` 实例，并将生成的 `Painter` 传递给 `Image()` 可组合项：
 
 ```kotlin
 import androidx.compose.foundation.Image
@@ -41,27 +48,27 @@ fun main() = application {
 
 <img src="compose-desktop-images-resource.png" alt="来自多平台资源的图像" width="540"/>
 
-`painterResource()` 支持光栅化图像格式，例如 `.png`、`.jpg`、`.bmp` 和 `.webp`，以及 Android XML 矢量可绘制对象格式。有关将资源作为 `ImageBitmap` 或 `ImageVector` 值进行访问，以及有关使用图标、字体和字符串的详细信息，请参阅[在应用中使用多平台资源](compose-multiplatform-resources-usage.md)。
+`painterResource()` 支持光栅化图像格式（如 `.png`、`.jpg`、`.bmp` 和 `.webp`）以及 Android XML 矢量 drawable 格式。有关将资源作为 `ImageBitmap` 或 `ImageVector` 值进行访问，以及有关使用图标、字体和字符串的详细信息，请参阅[在应用中使用多平台资源](compose-multiplatform-resources-usage.md)。
 
-> 资源不必存储在公共源集（common source set）中。任何源集或模块都可以使用其自己的 `composeResources` 目录，因此你可以将桌面应用程序特定的图像与桌面相关的代码存储在一起。
+> 资源不必存储在公共源集中。任何源集或模块都可以使用自己的 `composeResources` 目录，因此你可以将桌面应用程序专用的图像存储在与桌面端相关代码相邻的位置。
 > 
-> 要使用在另一个模块中声明的资源，请将该模块生成的 `Res` 类设为 [public](compose-multiplatform-resources-usage.md#customizing-accessor-class-generation)。
+> 要使用在其他模块中声明的资源，请将该模块生成的 `Res` 类设为[公开 (public)](compose-multiplatform-resources-usage.md#customizing-accessor-class-generation)。
 >
 {style="tip"}
 
 ## 从文件系统或网络加载图像 {id="loading-images-from-the-file-system-or-the-network"}
 
-不属于应用程序一部分的图像（由用户选择或在运行时下载的文件）不是资源。请使用任何 JVM API 读取它们的字节，并使用资源库的以下函数之一对它们进行解码：
+不属于应用程序一部分的图像（由用户选择或在运行时下载的文件）不是资源。可以使用任意 JVM API 读取它们的字节，并使用资源库中的以下函数之一对其进行解码：
 
 | 图像格式 | 解码函数 | 结果 |
 |--------------|--------------------------|---------------|
 | 位图 | `decodeToImageBitmap()` | `ImageBitmap` |
-| XML 矢量 | `decodeToImageVector()` | `ImageVector` |
+| XML 矢量图 | `decodeToImageVector()` | `ImageVector` |
 | SVG | `decodeToSvgPainter()` | `Painter` |
 
 读取文件或网络响应会阻塞调用线程，因此请务必在 UI 线程之外执行这些操作。
 
-以下示例声明了一个 `AsyncImage()` 可组合项，它在 `Dispatchers.IO` 上下文中加载图像，并在准备就绪时显示图像：
+以下示例声明了一个 `AsyncImage()` 可组合项，它在 `Dispatchers.IO` 上下文中加载图像，并在准备就绪后显示该图像：
 
 ```kotlin
 import androidx.compose.foundation.Image
@@ -154,8 +161,8 @@ fun <T> AsyncImage(
             try {
                 load()
             } catch (e: IOException) {
-                // Instead of printing to the console, you can log the error
-                // or show a placeholder image.
+                // 除了打印到控制台，你还可以记录该错误
+                // 或显示占位图像。
                 e.printStackTrace()
                 null
             }
@@ -176,15 +183,15 @@ fun <T> AsyncImage(
 
 <img src="compose-desktop-images-async.png" alt="从文件系统和网络加载的图像" width="420"/>
 
-示例中的文件路径是相对于应用程序的工作目录进行解析的。
+示例中的文件路径相对于应用程序的工作目录进行解析。
 
-> 除了手动加载远程图像外，你还可以使用[专用的图像加载库](compose-multiplatform-resources-usage.md#remote-files)。
+> 除了手动加载远程图像外，你还可以使用[专用图像加载库](compose-multiplatform-resources-usage.md#remote-files)。
 >
 {style="tip"}
 
 ## 设置窗口图标 {id="setting-the-window-icon"}
 
-要将图像用作窗口图标，请将 `Painter` 实例作为 `icon` 参数传递给 `Window()` 可组合项：
+要将图像用作窗口图标，请将 `Painter` 实例作为 `icon` 形参传递给 `Window()` 可组合项：
 
 ```kotlin
 import androidx.compose.foundation.layout.Box
@@ -218,16 +225,16 @@ fun main() = application {
 
 图标的位置取决于操作系统：
 
-* 在 Windows 和 Linux 上，它是窗口及其任务栏条目的图标。
-* 在 macOS 上，应用程序图标来自应用程序包 (application bundle)。要更改 Dock 中的图标，请在[分发配置](compose-native-distribution.md#application-icon)中进行设置。
+* 在 Windows 和 Linux 上，它是窗口及其任务栏项的图标。
+* 在 macOS 上，应用程序图标来自于应用程序包 (application bundle)。若要更改 Dock 中的图标，请在[分发配置](compose-native-distribution.md#application-icon)中进行设置。
 
-以下屏幕截图显示了 macOS 上打包后的应用程序。窗口显示传递给 `icon` 参数的相同图像，而 Dock 图标来自在分发配置中声明的 `.icns` 文件：
+以下屏幕截图展示了 macOS 上已打包的应用程序。窗口显示传递给 `icon` 形参的相同图像，而 Dock 图标则来自于分发配置中声明的 `.icns` 文件：
 
-<img src="compose-desktop-images-window-icon.png" alt="打包后的应用程序及其 Dock 图标" width="426"/>
+<img src="compose-desktop-images-window-icon.png" alt="已打包的应用程序及其 Dock 图标" width="426"/>
 
 ### 单窗口应用程序图标 {id="single-window-application-icon"}
 
-`singleWindowApplication()` 函数在组合 (composition) 之外评估其 `icon` 参数，此时 `painterResource()` 不可用。相反，应使用 `Res.readBytes()` 读取资源，它接收 `composeResources` 目录下的文件路径，并将其解码为 `BitmapPainter`：
+`singleWindowApplication()` 函数在组合 (composition) 之外对其 `icon` 形参求值，此时 `painterResource()` 不可用。因此，应使用 `Res.readBytes()`（接收 `composeResources` 目录内的文件路径）读取资源，并将其解码为 `BitmapPainter`：
 
 ```kotlin
 import androidx.compose.material.Text
@@ -250,7 +257,7 @@ fun main() {
 
 ## 设置托盘图标 {id="setting-the-tray-icon"}
 
-要将图像用作[托盘](compose-desktop-tray.md)图标，请将 `Painter` 实例作为 `icon` 参数传递给 `Tray()` 可组合项：
+要将图像用作[托盘](compose-desktop-tray.md)图标，请将 `Painter` 实例作为 `icon` 形参传递给 `Tray()` 可组合项：
 
 ```kotlin
 import androidx.compose.foundation.Image
@@ -300,9 +307,9 @@ fun main() = application {
 
 <img src="compose-desktop-images-tray-icon.png" alt="macOS 菜单栏中的托盘图标" width="430"/>
 
-## 下一步 {id="what-s-next"}
+## 后续步骤 {id="what-s-next"}
 
 * 详细了解[多平台资源](compose-multiplatform-resources.md)以及[如何在公共代码中访问它们](compose-multiplatform-resources-usage.md)。
-* 了解如何向[系统托盘](compose-desktop-tray.md)添加应用程序图标。
-* 了解如何使用平台特定的应用程序图标[创建原生分发](compose-native-distribution.md)。
-* 探索有关[其它桌面组件](compose-desktop-components.md)的教程。
+* 了解如何将应用程序图标添加到[系统托盘](compose-desktop-tray.md)。
+* 了解如何通过平台专属的应用程序图标[创建原生分发包](compose-native-distribution.md)。
+* 探索关于[其他桌面组件](compose-desktop-components.md)的教程。

@@ -1,65 +1,71 @@
 # 使用 RTL 語言
 
-Compose Multiplatform 支援從右到左 (Right-to-Left, RTL) 的語言，例如阿拉伯語、希伯來語和波斯語。
-該架構會在使用 RTL 語言時，根據系統的區域設定 (locale) 自動處理大多數 RTL 需求，並調整配置 (layout)、對齊方式和文字輸入行為。
+Compose Multiplatform 提供對阿拉伯語、希伯來語和波斯語等從右至左 (Right-to-Left，RTL) 語言的支援。
+該架構會自動處理大多數 RTL 需求，並在採用 RTL 語言時根據系統的地區設定調整版面配置、對齊方式以及文字輸入行為。
 
-## 配置鏡像 {id="layout-mirroring"}
+## 版面配置鏡像 {id="layout-mirroring"}
 
-當系統區域設定為 RTL 語言時，Compose Multiplatform 會自動鏡像大多數 UI 組建 (component)。
-調整內容包括邊距 (padding)、邊界 (margin)、對齊方式和組建位置的變更：
+當系統地區設定設為 RTL 語言時，Compose Multiplatform 會自動鏡像大多數 UI 元件。
+調整項目包括對 padding（內距）、對齊方式以及元件位置的變更：
 
-* **邊距、邊界與對齊**  
-   預設的邊距和對齊方式會反轉。例如，在 `Modifier.padding(start: Dp, top: Dp, end: Dp, bottom: Dp)` 中，
-   LTR 的 `start` 邊距對應左側，`end` 邊距對應右側；
-   而在 RTL 語言中，`start` 對應右側，`end` 對應左側。
+* **Padding、margin 與對齊方式**  
+   預設的 padding 與對齊方式會反轉。例如在 `Modifier.padding(start: Dp, top: Dp, end: Dp, bottom: Dp)` 中，
+   LTR 的 `start` padding 對應到左側，`end` padding 對應到右側；
+   而在 RTL 語言中，`start` 對應到右側，`end` 則對應到左側。
 
-* **組建對齊**  
-   對於文字、導覽項目和圖示等 UI 元素，預設的 `Start` 對齊在 RTL 模式下會變為 `End`。
+* **元件對齊方式**  
+   對於文字、導覽項目和圖示等 UI 元素，預設的 `Start` 對齊方式在 RTL 模式下會變為 `End`。
 
 * **水平捲動清單**  
-   水平清單會反轉其項目對齊方式和捲動方向。
+   水平清單會反轉其項目對齊方式與捲動方向。
 
 * **按鈕定位**  
-   常見的 UI 模式（例如**取消**與**確認**按鈕的位置）會根據 RTL 的預期進行調整。
+   常見的 UI 模式（例如**取消**與**確認**按鈕的位置）會根據 RTL 的習慣進行調整。
 
-## 強制配置方向 {id="forcing-layout-direction"}
+## 強制設定版面配置方向 {id="forcing-layout-direction"}
 
-無論配置方向為何，你可能需要保留某些 UI 元素（例如標誌 logo 或圖示）的原始方向。
-你可以明確設定整個應用程式或單個組建的配置方向，從而覆寫系統預設基於區域設定的配置行為。
+無論版面配置方向為何，您可能都需要保留某些 UI 元素（例如標誌或圖示）的原始方向。
+您可以為整個應用程式或個別元件明確設定版面配置方向，
+覆寫系統預設基於地區設定的版面配置行為。
 
-若要排除某個元素的自動鏡像並強制執行特定方向，可以使用 `LayoutDirection.Rtl` 或 `LayoutDirection.Ltr`。
-要在某個作用域內指定配置方向，請使用 `CompositionLocalProvider()`，這可確保該配置方向套用於組合 (composition) 中的所有子組建：
+若要將某個元素排除在自動鏡像之外並強制指定特定方向，
+您可以使用 `LayoutDirection.Rtl` 或 `LayoutDirection.Ltr`。
+若要在某個作用域內指定版面配置方向，請使用 `CompositionLocalProvider()`，以確保該版面配置方向套用至組合中的所有子元件：
 
 ```kotlin
 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        // 此區塊中的組建將由左至右配置
+        // 此區塊中的元件將由左至右配置
         Text("LTR Latin")
         TextField("Hello world\nHello world")
     }
 }
 ```
 
-## 在 RTL 配置中處理文字輸入 {id="handling-text-input-in-rtl-layouts"}
+## 處理 RTL 版面配置中的文字輸入 {id="handling-text-input-in-rtl-layouts"}
 
-Compose Multiplatform 支援 RTL 配置中的各種文字輸入情境，包括混合方向內容、特殊字元、數字和表情符號。
+Compose Multiplatform 為 RTL 版面配置中的文字輸入提供了各種情境的支援，
+包括混合方向內容、特殊字元、數字和表情符號（emoji）。 
 
-當你設計支援 RTL 配置的應用程式時，請考慮以下方面。測試這些內容可以協助你識別潛在的在地化問題。
+在設計支援 RTL 版面配置的應用程式時，請考量以下幾點。
+對其進行測試有助於您找出潛在的在地化問題。
 
 ### 游標行為 {id="cursor-behavior"}
 
-在 RTL 配置中，游標 (cursor) 的行為應符合直覺，並與字元的邏輯方向一致。例如：
+游標在 RTL 版面配置中的行為應當符合直覺，並與字元的邏輯方向保持一致。例如：
 
-* 輸入阿拉伯語時，游標向左移動，但插入 LTR 內容時則遵循從左到右的行為。
-* 文字選取、刪除和插入等操作會遵循文字的自然方向流。
+* 以阿拉伯語輸入時，游標會由右至左移動，但插入 LTR 內容時則遵循由左至右的行為。
+* 文字選取、刪除和插入等操作均會遵循文字原生的方向流。
 
-### 雙向文字 (BiDi) {id="bidi-text"}
+### BiDi 文字 {id="bidi-text"}
 
-Compose Multiplatform 使用 [Unicode 雙向演算法 (Unicode Bidirectional Algorithm)](https://www.w3.org/International/articles/inline-bidi-markup/uba-basics) 來管理和渲染雙向 (BiDi) 文字，使標點符號和數字對齊。
+Compose Multiplatform 使用 [Unicode 雙向演算法 (Unicode Bidirectional Algorithm)](https://www.w3.org/International/articles/inline-bidi-markup/uba-basics)
+來管理並轉譯雙向 (BiDi) 文字，對齊標點符號與數字。
 
-文字應以預期的視覺順序顯示：標點符號和數字正確對齊，阿拉伯語腳本由右向左流動，而英語則由左向右流動。
+文字應以預期的視覺順序顯示：標點符號與數字正確對齊，
+阿拉伯文字由右至左流動，而英文則由左至右流動。
 
-以下測試範例包含拉丁字母和阿拉伯字母的文字，以及它們的雙向組合：
+以下測試範例包含拉丁字母與阿拉伯字母的文字，以及它們的雙向組合：
 
 ```kotlin
 import androidx.compose.foundation.border
@@ -83,7 +89,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-// 「Hello World」的阿拉伯語文字
+// 「Hello World」的阿拉伯文文字
 private val helloWorldArabic = "مرحبا بالعالم"
 
 // 雙向文字
@@ -121,7 +127,7 @@ fun App() {
     }
 }
 
-// BasicTextField() 的包裝函式，用以減少程式碼重複
+// BasicTextField() 的包裝函式，用於減少重複程式碼
 @Composable
 internal fun TextField(
     text: String = ""
@@ -142,15 +148,17 @@ internal fun TextField(
 
 <img src="compose-rtl-bidi.png" alt="BiDi text" width="600"/>
 
-Compose Multiplatform 還能確保在複雜的 BiDi 情況下（包括多行換行和 BiDi 內容的巢狀結構）具有正確的對齊和間距。
+Compose Multiplatform 還能確保在複雜的 BiDi 情況下具備適當的對齊方式與間距，
+包括多行換行以及 BiDi 內容的巢狀嵌套。
 
 ### 數字與表情符號 {id="numbers-and-emojis"}
 
-數字應根據周圍文字的方向一致地顯示。東阿拉伯數字在 RTL 文字中自然對齊，而西阿拉伯數字則遵循典型的 LTR 行為。
+數字應根據周圍文字的方向一致顯示。
+東阿拉伯數字在 RTL 文字中自然對齊，而西阿拉伯數字則遵循典型的 LTR 行為。
 
-表情符號應適應 RTL 和 LTR 上下文，在文字中保持正確的對齊和間距。
+表情符號應同時適應 RTL 與 LTR 上下文，在文字中維持適當的對齊方式與間距。
 
-以下測試範例包含表情符號、東阿拉伯數字和西阿拉伯數字，以及雙向文字：
+以下測試範例包含表情符號、東阿拉伯與西阿拉伯數字，以及雙向文字：
 
 ```kotlin
 import androidx.compose.foundation.border
@@ -173,10 +181,10 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-// 帶有表情符號的「Hello World」阿拉伯語文字
+// 帶有表情符號的「Hello World」阿拉伯文文字
 private val helloWorldArabic = "مرحبا بالعالم 🌎👋"
 
-// 帶有數字和表情符號的雙向文字
+// 包含數字與表情符號的雙向文字
 private val bidiText = "67890 Hello $helloWorldArabic 🎉"
 
 @Composable
@@ -193,7 +201,7 @@ fun App() {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         TextField("Hello world 👋🌎")
-                        TextField("Numbers: 12345")
+                        TextField("Numbers: 🔢12345")
                         TextField(bidiText)
                     }
                 }
@@ -202,7 +210,7 @@ fun App() {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Column(modifier = Modifier.fillMaxWidth()) {
                         TextField(helloWorldArabic)
-                        TextField("الأرقام: ١٢٣٤٥")
+                        TextField("الأرقام: 🔢١٢٣٤٥")
                         TextField(bidiText)
                     }
                 }
@@ -211,7 +219,7 @@ fun App() {
     }
 }
 
-// BasicTextField() 的包裝函式，用以減少程式碼重複
+// BasicTextField() 的包裝函式，用於減少重複程式碼
 @Composable
 internal fun TextField(
     text: String = ""
@@ -232,12 +240,12 @@ internal fun TextField(
 
 <img src="compose-rtl-emoji.png" alt="Numbers and emojis" width="600"/>
 
-## Web 目標的字體 {id="fonts-for-web-targets"}
+## Web 目標的字型 {id="fonts-for-web-targets"}
 
-Web 目標缺少用於渲染某些區域（例如阿拉伯語和中文）字元的內建字體。
-為了解決這個問題，你需要將自訂備援字體新增至資源中並預先載入它們，因為它們不會自動啟用。
+Web 目標缺少用於轉譯特定地區設定字元（例如阿拉伯文和中文）的內建字型。
+為了解決這個問題，您需要在資源中新增自訂的備援字型並進行預先載入，因為它們不會自動啟用。
 
-若要預先載入備援字體，請使用 `FontFamily.Resolver.preload()` 方法。例如：
+若要預先載入備援字型，請使用 `FontFamily.Resolver.preload()` 方法。例如：
 
 ```kotlin
 val fontFamilyResolver = LocalFontFamilyResolver.current
@@ -255,36 +263,39 @@ LaunchedEffect(Unit) {
 }
 ```
 
-有關預先載入 Web 目標資源的詳細資訊，請參閱 [preload API](compose-web-resources.md#preload-resources-using-the-compose-multiplatform-preload-api) 章節。
+如需 Web 目標資源預先載入的詳細資訊，請參閱關於
+[preload API](compose-web-resources.md#preload-resources-using-the-compose-multiplatform-preload-api) 的章節。
 
-## RTL 配置中的無障礙功能 {id="accessibility-in-rtl-layouts"}
+## RTL 版面配置中的無障礙功能 {id="accessibility-in-rtl-layouts"}
 
-Compose Multiplatform 支援 RTL 配置的無障礙功能，包括為螢幕閱讀器提供正確的文字方向和順序，以及處理手勢。
+Compose Multiplatform 支援 RTL 版面配置的無障礙功能，
+包括為螢幕閱讀器提供正確的文字方向與順序，以及手勢處理。
 
 ### 螢幕閱讀器 {id="screen-readers"}
 
-螢幕閱讀器會自動適應 RTL 配置，為使用者保持邏輯閱讀順序：
+螢幕閱讀器會自動適應 RTL 版面配置，為使用者維持邏輯朗讀順序：
 
-* RTL 文字由右向左閱讀，混合方向文字則遵循標準 BiDi 規則。
-* 標點符號和數字以正確的順序讀出。
+* RTL 文字會由右至左朗讀，而混合方向文字則遵循標準的 BiDi 規則。
+* 標點符號與數字會以正確的順序朗讀。
 
-在複雜的配置中，有必要定義遍歷語意 (traversal semantics) 以確保螢幕閱讀器具有正確的閱讀順序。
+在複雜的版面配置中，有必要定義遍歷語意，以確保螢幕閱讀器的朗讀順序正確。
 
 ### 基於焦點的導覽 {id="focus-based-navigation"}
 
-RTL 配置中的焦點導覽遵循配置的鏡像結構：
+RTL 版面配置中的焦點導覽遵循版面配置的鏡像結構：
 
-* 焦點由右向左、由上到下移動，遵循 RTL 內容的自然流。
-* 滑動或點擊等手勢會自動調整為鏡像配置。
+* 焦點會由右至左、由上至下移動，遵循 RTL 內容的自然流向。
+* 滑動或輕觸等手勢會自動配合鏡像版面配置進行調整。
 
-你還可以定義遍歷語意，以確保在使用向上或向下輕掃無障礙手勢時，不同遍歷群組之間能正確導覽。
+您也可以定義遍歷語意，以確保在向上滑動或向下滑動無障礙手勢時，能在不同的遍歷群組之間正確導覽。
 
-有關如何定義遍歷語意和設定遍歷索引的詳細資訊，請參閱 [無障礙功能](compose-accessibility.md#traversal-order) 章節。
+如需如何定義遍歷語意與設定遍歷索引的詳細資訊，
+請參閱[無障礙功能](compose-accessibility.md#traversal-order)章節。
 
 ## 已知問題 {id="known-issues"}
 
 我們持續改進對 RTL 語言的支援，並計劃解決以下已知問題：
 
-* 修正在 RTL 配置中輸入非 RTL 字元時的插入號位置 ([CMP-3096](https://youtrack.jetbrains.com/issue/CMP-3096))
+* 修正在 RTL 版面配置中輸入非 RTL 字元時的插入號位置 ([CMP-3096](https://youtrack.jetbrains.com/issue/CMP-3096))
 * 修正阿拉伯數字的插入號位置 ([CMP-2772](https://youtrack.jetbrains.com/issue/CMP-2772))
 * 修正 `TextDirection.Content` ([CMP-2446](https://youtrack.jetbrains.com/issue/CMP-2446))

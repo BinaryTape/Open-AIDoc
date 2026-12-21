@@ -1,66 +1,66 @@
 <contribute-url>https://github.com/Kotlin/kotlinx.coroutines/edit/master/docs/topics/</contribute-url>
 
-[//]: # (title: Flowオペレーター)
+[//]: # (title: Flow演算子)
 
-Flowオペレーターを使用すると、Flowパイプライン内の値を変換および処理できます。
-Kotlinは、主に2種類のFlowオペレーターを提供しています：
+Flow演算子を使用すると、Flowのパイプライン内で値を変換および処理できます。
+Kotlinには、主に2種類のFlow演算子が用意されています。
 
-* [**中間オペレーター（Intermediate operators）**](#intermediate-operators)は、上流（upstream）のFlowからの値を消費して操作を適用し、新しい下流（downstream）のFlowを返します。
-* [**終端オペレーター（Terminal operators）**](#terminal-operators)は、上流のFlowを収集（collect）することで、Flowパイプラインの実行をトリガーします。これらは結果を返す場合もあります。
+* [**中間演算子**](#intermediate-operators)は、アップストリーム（上流）のFlowから値を消費して操作を適用し、新しいダウンストリーム（下流）のFlowを返します。
+* [**終端演算子**](#terminal-operators)は、アップストリームのFlowを収集（collect）することで、Flowパイプラインの実行をトリガーします。結果の値を返す場合もあります。
 
-[`kotlinx.coroutines`](https://github.com/Kotlin/kotlinx.coroutines) ライブラリは幅広いFlowオペレーターを提供していますが、組み込みのオペレーターでは提供されていない動作が必要な場合には、カスタムオペレーターを定義することもできます。
+[`kotlinx.coroutines`](https://github.com/Kotlin/kotlinx.coroutines) ライブラリには豊富なFlow演算子が用意されていますが、組み込みの演算子では対応できない動作が必要な場合は、独自のカスタム演算子を定義することもできます。
 
-> 以下のセクションでは、対応する組み込みオペレーターと並行して、カスタム実装の例を紹介します。
+> 以下のセクションでは、組み込み演算子に対応するカスタム実装の例も併せて紹介しています。
 >
 {style="tip"}
 
-## 中間オペレーター {id="intermediate-operators"}
+## 中間演算子 {id="intermediate-operators"}
 
-中間オペレーターは、上流のFlowからの値を消費する新しい下流のFlowを返します。
-最終的な結果を収集する前に、いくつかの中間オペレーターを連鎖させてFlowパイプラインを構築できます。
+中間演算子は、アップストリームFlowから値を消費する新しいダウンストリームFlowを返します。
+最終的な結果をcollectする前に、複数の中間演算子をチェーンしてFlowパイプラインを構築できます。
 
-中間オペレーターは、その目的に応じて以下のカテゴリに分類できます：
+中間演算子は、その目的に応じて以下のカテゴリに分類できます。
 
-* [**変換オペレーター**](#transforming-operators)（Transforming operators）：値を下流に放出する前に変換します。
-* [**フィルタリングおよびサイズ制限オペレーター**](#filtering-and-size-limiting-operators)（Filtering and size-limiting operators）：どの上流の値を下流に継続させるかを制御します。
-* [**並行処理オペレーター**](#concurrent-processing-operators)（Concurrent processing operators）：放出と収集を別々に実行できるようにします。
-* [**合成オペレーター**](#combining-operators)（Combining operators）：複数の上流のFlowから値を収集し、1つの下流のFlowに放出します。
-* [**ライフサイクルオペレーター**](#lifecycle-operators)（Lifecycle operators）：収集の開始時や上流のFlowの完了時など、Flow収集中の特定のイベントに応じてアクションを実行します。
+* [**変換演算子**](#transforming-operators): ダウンストリームにemit（送出）する前に値を変換します。
+* [**フィルタリングおよびサイズ制限演算子**](#filtering-and-size-limiting-operators): アップストリームのどの値をダウンストリームへ流すかを制御します。
+* [**並行処理演算子**](#concurrent-processing-operators): emitとcollectを別々に並行して実行できるようにします。
+* [**結合演算子**](#combining-operators): 複数のアップストリームFlowから値をcollectし、1つのダウンストリームFlowにemitします。
+* [**ライフサイクル演算子**](#lifecycle-operators): Flowの収集開始時やアップストリームFlowの完了時など、Flowのcollect中における特定のイベントに応じてアクションを実行します。
 
-### 変換オペレーター {id="transforming-operators"}
+### 変換演算子 {id="transforming-operators"}
 
-変換オペレーターは、上流のFlowから放出された値を変換します。
-値を別の型に変換したり、値をスキップしたり、追加の値を下流に放出したりするために使用できます。
+変換演算子は、アップストリームFlowからemitされた値を変換します。
+値を別の型に変換したり、値をスキップしたり、追加の値をダウンストリームにemitしたりする用途に使用できます。
 
-> 変換オペレーターは中断ラムダ（suspending lambdas）を受け取るため、放出された各値を処理する際に、そのラムダ内で中断関数を呼び出すことができます。
-> Flowパイプラインが並行性を導入するオペレーターを使用していない限り、値は依然として逐次的に処理されます。
+> 変換演算子はサスペンディングラムダ（suspending lambda）を受け取るため、そのラムダ内ではemitされた各値を処理しながら中断関数（suspending function）を呼び出すことができます。
+> Flowパイプラインに並行性を導入する演算子を使用しない限り、値はシーケンシャル（順次）に処理されます。
 >
 {style="note"}
 
-[`.transform()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/transform.html) オペレーターは汎用的な変換オペレーターであり、[`.map()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map.html) や [`.filter()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/filter.html) のような、より具体的な変換オペレーターの基礎として使用できます。
+[`.transform()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/transform.html) 演算子は汎用的な変換演算子であり、[`.map()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map.html) や [`.filter()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/filter.html) などのより具体的な変換演算子の基盤として使用できます。
 
-以下は、`.transform()` オペレーターを使用して、各上流の値をその値と同じ回数だけ放出する例です：
+以下は、`.transform()` 演算子を使用して、アップストリームの各値をその数値と同じ回数だけemitする例です。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .transform() オペレーターを簡略化したカスタム実装
+// デフォルトの .transform() 演算子の簡略化されたカスタム実装
 inline fun <T, R> Flow<T>.myTransform(
-    // 下流に値を放出できる中断ラムダを受け取る
+    // ダウンストリームに値をemitできるサスペンディングラムダを受け取る
     crossinline transform: suspend FlowCollector<R>.(value: T) -> Unit
 ): Flow<R> = flow {
-    // 上流のFlowから値を収集する
+    // アップストリームFlowから値をcollectする
     this@myTransform.collect { value ->
-        // 変換を適用し、下流のFlowに値を放出する
+        // 変換を適用し、ダウンストリームFlowへ値をemitする
         this@flow.transform(value)
     }
 }
 
-// デフォルトの .transform() オペレーターを使用
+// デフォルトの .transform() 演算子を使用する例
 suspend fun main() = withContext(Dispatchers.Default) {
     val flow = (0..4).asFlow().transform { value ->
-        // 各値をその値と同じ回数だけ放出する
+        // 各値をその数値の回数分だけemitする
         repeat(value) {
             emit(value)
         }
@@ -71,15 +71,15 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-[`.map()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map.html) オペレーターを使用すると、各上流の値を1つの下流の値に変換できます。
+[`.map()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map.html) 演算子を使用すると、アップストリームの各値を1つのダウンストリームの値に変換できます。
 
-以下は、`.map()` を使用して各値を4倍にする例です：
+以下は、`.map()` を使用して各値を4倍にする例です。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .map() オペレーターを簡略化したカスタム実装
+// デフォルトの .map() 演算子の簡略化されたカスタム実装
 inline fun <T, R> Flow<T>.myMap(
     crossinline transform: suspend (value: T) -> R
 ): Flow<R> = transform { value ->
@@ -88,7 +88,7 @@ inline fun <T, R> Flow<T>.myMap(
 
 //sampleStart
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 各上流の値を4倍にする
+    // 各アップストリームの値を4倍にする
     val flow = (0..4).asFlow().map { it * 4 }
     println(flow.toList())
     // [0, 4, 8, 12, 16]
@@ -97,26 +97,26 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-条件に一致する上流の値のみを放出するには、[`.filter()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/filter.html) オペレーターを使用します。
+条件に一致するアップストリームの値のみをemitするには、[`.filter()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/filter.html) 演算子を使用します。
 
-以下は、`3` で割った余りが `1` になる値を放出する例です：
+以下は、`3` で割った余りが `1` になる値のみをemitする例です。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .filter() オペレーターを簡略化したカスタム実装
+// デフォルトの .filter() 演算子の簡略化されたカスタム実装
 inline fun <T> Flow<T>.myFilter(
     crossinline predicate: suspend (value: T) -> Boolean
 ): Flow<T> = transform { value ->
-    // 条件に一致する値のみを放出する
+    // 条件に一致する値のみをemitする
     if (predicate(value))
         emit(value)
 }
 
 //sampleStart
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 3で割った余りが1になる値のみを放出する
+    // 3で割った余りが1になる値のみをemitする
     val flow = (0..10).asFlow().filter { it % 3 == 1 }
     println(flow.toList())
     // [1, 4, 7, 10]
@@ -125,15 +125,15 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-一部のオペレーターは、`.map()` と `.filter()` のような他の変換オペレーターの動作を組み合わせることができます。例えば、値を変換し、条件に一致する結果のみを放出するといった具合です。
+演算子の中には、値を変換しつつ条件に一致する結果のみをemitすることで、`.map()` と `.filter()` のような他の変換演算子の動作を組み合わせたものもあります。
 
-例えば、[`.mapNotNull()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map-not-null.html) を使用すると、各上流の値を変換し、非null（non-null）の結果のみを放出できます：
+例えば、[`.mapNotNull()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/map-not-null.html) を使用すると、アップストリームの各値を変換し、null以外の結果のみをemitできます。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .mapNotNull() オペレーターを簡略化したカスタム実装
+// デフォルトの .mapNotNull() 演算子の簡略化されたカスタム実装
 inline fun <T, R: Any> Flow<T>.myMapNotNull(
     crossinline transform: suspend (value: T) -> R?
 ): Flow<R> = transform { value ->
@@ -155,21 +155,21 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-### フィルタリングおよびサイズ制限オペレーター {id="filtering-and-size-limiting-operators"}
+### フィルタリングおよびサイズ制限演算子 {id="filtering-and-size-limiting-operators"}
 
-フィルタリングおよびサイズ制限オペレーターは、Flowからどの値が下流に継続するかを制御します。
-連続した重複値の削除、Flowの開始部分の値をスキップ、または指定した数の値の後に収集をキャンセルするために使用できます。
+フィルタリングおよびサイズ制限演算子は、Flowからどの値をダウンストリームに流すかを制御します。
+連続する重複値を除外したり、Flowの先頭の値をスキップしたり、指定した個数の値を受け取った後にcollectをキャンセルしたりする用途に使用できます。
 
-連続した重複値を無視するには、[`.distinctUntilChanged()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html) オペレーターを使用します。
-これは、直前に放出された値と異なる場合にのみ値を放出します：
+連続する重複値を無視するには、[`.distinctUntilChanged()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html) 演算子を使用します。
+直前にemitされた値と異なる場合にのみ値をemitします。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .distinctUntilChanged() オペレーターを簡略化したカスタム版
+// デフォルトの .distinctUntilChanged() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myDistinctUntilChanged(): Flow<T> = flow {
-    var lastEmitted: Any? = Any() // 自分自身にのみ等しい値
+    var lastEmitted: Any? = Any() // 自身とのみ等しい値
     this@myDistinctUntilChanged.collect { value ->
         if (lastEmitted != value) {
             this@flow.emit(value)
@@ -179,7 +179,7 @@ fun <T> Flow<T>.myDistinctUntilChanged(): Flow<T> = flow {
 }
 
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 上流のFlowから連続した重複値を取り除く
+    // アップストリームFlowから連続する重複した値を除外する
     val flow = flowOf(1, 2, 3, 3, 3, 4, 5, 5, 1).distinctUntilChanged()
     println(flow.toList())
     // [1, 2, 3, 4, 5, 1]
@@ -188,14 +188,14 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-[`.drop()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/drop.html) オペレーターを使用すると、上流のFlowから放出された最初の数個の値をスキップできます。
-例えば、`.drop(2)` は最初の2つの値をスキップし、残りの値を下流に放出します：
+アップストリームFlowからemitされる最初の数個の値をスキップするには、[`.drop()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/drop.html) 演算子を使用できます。
+例えば、`.drop(2)` は最初の2つの値をスキップし、残りの値をダウンストリームにemitします。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .drop() オペレーターを簡略化したカスタム版
+// デフォルトの .drop() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myDrop(count: Int): Flow<T> = flow {
     require(count >= 0)
     var elementsAlreadyDropped = 0
@@ -210,7 +210,7 @@ fun <T> Flow<T>.myDrop(count: Int): Flow<T> = flow {
 
 //sampleStart
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 上流のFlowから最初の2つの値をスキップする    
+    // アップストリームFlowの最初の2つの値をスキップする    
     val flow = flowOf(1, 2, 3, 4, 5).drop(2)
     println(flow.toList())
     // [3, 4, 5]
@@ -219,8 +219,8 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-一定数の値の後に収集をキャンセルするには、[`.take()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/take.html) オペレーターを使用します。
-以下は、`.take()` オペレーターを使用して最初の3つの値のみを収集する例です：
+指定した個数の値を受け取った後にcollectをキャンセルするには、[`.take()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/take.html) 演算子を使用します。
+以下は、`.take()` 演算子を使用して最初の3つの値のみをcollectする例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -229,7 +229,7 @@ import kotlin.random.*
 import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 
-// デフォルトの .take() オペレーターを簡略化したカスタム版
+// デフォルトの .take() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myTake(count: Int): Flow<T> = flow {
     require(count > 0)
     val cancellationException = CancellationException()
@@ -239,14 +239,14 @@ fun <T> Flow<T>.myTake(count: Int): Flow<T> = flow {
             emit(it)
             --elementsRemaining
             if (elementsRemaining == 0) {
-                // 要求された数の値の後に上流のFlowをキャンセルする
+                // 要求された個数の値を受け取った後、アップストリームFlowをキャンセルする
                 throw cancellationException
             }
         }
     } catch (e: Throwable) {
         if (e === cancellationException) {
-            // 上流のFlowをキャンセルするために使用したCancellationExceptionを処理する
-            // .myTake() で設定された数値の後にFlowを完了させる
+            // アップストリームFlowのキャンセルに使用されたCancellationExceptionを処理する
+            // .myTake() で設定された個数の値に達した後にFlowを完了する
         } else {
             // 予期しない例外を再スローする
             throw e
@@ -256,7 +256,7 @@ fun <T> Flow<T>.myTake(count: Int): Flow<T> = flow {
 
 //sampleStart
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 上流のFlowから最初の3つの値のみを収集する
+    // アップストリームFlowから最初の3つの値のみをcollectする
     val flow = (0..1000).asFlow().take(3)
 
     println(flow.toList())
@@ -266,16 +266,16 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-### 並行処理オペレーター {id="concurrent-processing-operators"}
+### 並行処理演算子 {id="concurrent-processing-operators"}
 
-デフォルトでは、Flowパイプラインは値を逐次的に処理します。
-上流のFlowが値を放出し、収集側（collector）がそれを処理してから、次の値が放出されます。
+デフォルトでは、Flowパイプラインは値をシーケンシャルに処理します。
+アップストリームFlowが値をemitし、コレクター（collector）がその値を処理し終えてから次の値がemitされます。
 
-上流のFlowを下流の収集と並行して実行するには、バッファを導入する並行処理オペレーターを使用します。
-バッファは、上流のFlowが放出したものの、収集側がまだ処理していない値を格納します。
+アップストリームFlowとダウンストリームのcollectを並行して実行するには、並行処理演算子を使用してバッファを導入します。
+バッファは、アップストリームFlowがemitしたものの、コレクターがまだ処理していない値を保持します。
 
-このバッファを導入するオペレーターの1つが [`.buffer()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/buffer.html) オペレーターです。
-これを使用すると、バッファ容量やバッファがいっぱいになったときの動作を設定できます。例：
+このバッファを導入する演算子の1つが [`.buffer()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/buffer.html) 演算子です。
+バッファの容量や、バッファがいっぱいになったときの挙動を設定できます。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -290,7 +290,7 @@ suspend fun main() = withContext(Dispatchers.Default) {
             println("Emitted $it!")
         }
     }
-        // 上流のFlowが収集側より先に最大4つの値を放出できるようにする
+        // コレクターの処理より先行して、アップストリームFlowが最大4つの値をemitできるようにする
         .buffer(4)
         .collect {
             println("Processed $it!")
@@ -301,12 +301,12 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-収集側が上流のFlowよりも遅い場合、パイプラインには、収集側がまだ処理していない値を処理する方法が必要になります。
+コレクターの処理速度がアップストリームFlowよりも遅い場合、パイプラインにはまだ処理されていない値を扱う手段が必要になります。
 
-デフォルトでは、収集側は上流のFlowに対して *バックプレッシャー（backpressure）* を適用します。
-この戦略では、バッファがいっぱいになると上流のFlowは中断し、収集側がスペースを空けると再開します。
+デフォルトでは、コレクターはアップストリームFlowに対して*バックプレッシャー（背圧、backpressure）*を適用します。
+この戦略では、バッファがいっぱいになるとアップストリームFlowが中断（suspend）し、コレクターがバッファの空き領域を作ると再開します。
 
-上流のFlowを中断させる代わりに値を破棄するには、[`onBufferOverflow`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.channels/-buffer-overflow/) パラメータを設定します：
+アップストリームFlowを中断させる代わりに値を破棄（ドロップ）するには、[`onBufferOverflow`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-buffer-overflow/) パラメータを設定します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -322,8 +322,8 @@ suspend fun main() = withContext(Dispatchers.Default) {
             println("Emitted $it!")
         }
     }
-        // オーバーフロー動作を適用する前に最大4つの値を保存する
-        // バッファがいっぱいになったときに最も古いバッファ値を破棄する
+        // オーバーフローの動作を適用する前に最大4つの値を保持する
+        // バッファがいっぱいになった場合、最も古いバッファ値を破棄する
         .buffer(4, onBufferOverflow = BufferOverflow.DROP_OLDEST)
         .collect { value ->
             println("Processed $value!")
@@ -334,8 +334,8 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-また、[`.conflate()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/conflate.html) オペレーターを使用することもできます。これは `buffer(1, onBufferOverflow = BufferOverflow.DROP_OLDEST)` の短縮形です。
-最新の値のみを処理し、前の値が収集されている間に放出された値をスキップしたい場合に使用します。
+また、`buffer(1, onBufferOverflow = BufferOverflow.DROP_OLDEST)` の短縮形である [`.conflate()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/conflate.html) 演算子を使用することもできます。
+直前の値がcollectされている間にemitされた値をスキップし、最新の値のみを処理したい場合に使用します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -358,16 +358,16 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-`.conflate()` オペレーターは、収集側がどのバッファ値を処理するかにのみ影響します。
-すでに開始されている処理をキャンセルすることはありません。
-それを実現するには、代わりに [`collectLatest()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html) を使用してください。
+`.conflate()` 演算子は、コレクターがどのバッファ値を処理するかにのみ影響します。
+すでに開始された処理はキャンセルされません。
+処理自体をキャンセルしたい場合は、代わりに [`collectLatest()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html) を使用してください。
 
-これまでの例では、`.buffer()` および `.conflate()` オペレーターは、コルーチンコンテキストを変更せずに、別のコルーチンで上流のFlowを並行して実行しています。
+前述の例では、`.buffer()` および `.conflate()` 演算子はコルーチンコンテキストを変更することなく、別のコルーチンでアップストリームFlowを並行して実行します。
 
-上流のFlowを別のコルーチンコンテキストで実行するには、[`.flowOn()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flow-on.html) オペレーターを使用します。
-これによりディスパッチャーが変更される場合、`.flowOn()` は上流のFlowを別のコルーチンで収集し、上流の放出と下流の収集の間にバッファを使用します。
+アップストリームFlowを異なるコルーチンコンテキストで実行するには、[`.flowOn()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flow-on.html) 演算子を使用します。
+これによりディスパッチャが変更される場合、`.flowOn()` は別のコルーチンでアップストリームFlowをcollectし、アップストリームのemitとダウンストリームのcollectの間にバッファを使用します。
 
-以下は、`.flowOn()` を使用して上流のFlowを `Dispatchers.IO` で実行する簡略化された例です：
+以下は、`.flowOn()` を使用してアップストリームFlowを `Dispatchers.IO` で実行する簡略化された例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -390,12 +390,12 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-この例では、`.flowOn()` オペレーターによって上流の並行処理が導入される可能性がありますが、バッファの動作は明示的に設定されていません。
+この例では、`.flowOn()` 演算子によって並行したアップストリーム処理を導入できますが、バッファの動作は明示的には設定されていません。
 
-上流のFlowのコルーチンコンテキストとバッファ動作の両方を設定するには、`.flowOn()` を `.buffer()` または `.conflate()` と組み合わせます。
-これらのオペレーターを併用すると、オペレーターは *演算子融合（operator fusion）* を行い、単一のバッファを共有します。
+アップストリームFlowのコルーチンコンテキストとバッファの動作の両方を設定するには、`.flowOn()` を `.buffer()` または `.conflate()` と組み合わせます。
+これらを一緒に使用すると、演算子の融合（*operator fusion*）が行われ、単一のバッファが共有されます。
 
-以下は、`.flowOn(Dispatchers.IO)` を使用して上流のFlowを `Dispatchers.IO` で実行し、`.conflate()` を使用して最新のバッファ値を保持する例です：
+以下は、`.flowOn(Dispatchers.IO)` を使用してアップストリームFlowを `Dispatchers.IO` で実行し、`.conflate()` を使用して最新のバッファ値のみを保持する例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -431,11 +431,11 @@ suspend fun main() = withContext(Dispatchers.Default) {
             println("Emitted $signal")
         }
     }
-        // 上流のFlowをDispatchers.IOで実行
+        // アップストリームFlowをDispatchers.IOで実行
         .flowOn(Dispatchers.IO)
-        // 最新のバッファ値を保持し、古い値を破棄する
+        // 最新のバッファ値を保持し、古い値は破棄
         .conflate()
-        // 上流のFlowから最初の2つの値を取得する
+        // アップストリームFlowから最初の2つの値をcollect
         .take(2)
         .collect { temperature ->
             println("Received $temperature!")
@@ -446,16 +446,16 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-### 合成オペレーター {id="combining-operators"}
+### 結合演算子 {id="combining-operators"}
 
-合成オペレーターは、複数の上流のFlowから値を消費し、単一の下流のFlowを返します。
-収集側が複数のFlowからの値を必要とする場合に使用します。
+結合演算子は、複数のアップストリームFlowから値を消費し、単一のダウンストリームFlowを返します。
+コレクターが複数のFlowからの値を必要とする場合に使用します。
 
-2つの上流のFlowからの値をペアにするには、[`.zip()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/zip.html) オペレーターを使用します。
-これは各Flowからの最初の値を組み合わせ、次に各Flowからの2番目の値を組み合わせる、というように処理します。
-結果のFlowは、上流のFlowのいずれかが完了するとすぐに完了します。
+2つのアップストリームFlowの値をペアにするには、[`.zip()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/zip.html) 演算子を使用します。
+各Flowの1番目の値どうし、2番目の値どうしを順に結合していきます。
+結果のFlowは、いずれかのアップストリームFlowが完了した時点で完了します。
 
-例を示します：
+例を以下に示します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -466,7 +466,7 @@ import kotlin.time.TimeSource
 
 //sampleStart
 suspend fun main() = withContext(Dispatchers.Default) {
-    // 100ミリ秒ごとにティッカー値を放出する
+    // 100ミリ秒ごとにticker値をemitする
     val tickerFlow = flow {
         while (true) {
             emit(Unit)
@@ -476,7 +476,7 @@ suspend fun main() = withContext(Dispatchers.Default) {
 
     val start = TimeSource.Monotonic.markNow()
     tickerFlow
-        // 各ティッカーの放出を次の数値と組み合わせる
+        // 各tickerのemitを次の数値と結合する
         .zip(flowOf(1, 2, 3)) { _, value ->
             value
         }.collect {
@@ -487,8 +487,8 @@ suspend fun main() = withContext(Dispatchers.Default) {
 ```
 {kotlin-runnable="true"}
 
-複数のFlowからの最新の値を組み合わせるには、[`.combine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/combine.html) オペレーターを使用します。
-これは、いずれかの上流のFlowが値を放出するたびに、各上流のFlowからの最新の値を使用して新しい値を放出します：
+複数のFlowの最新の値を結合するには、[`.combine()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/combine.html) 演算子を使用します。
+いずれかのアップストリームFlowが値をemitするたびに、各アップストリームFlowの最新の値を使用して新しい値をemitします。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -518,17 +518,17 @@ val themeFlow = MutableStateFlow(
     Theme.Light
 )
 
-// 両方の上流Flowからの最新値を合成する
+// 両方のアップストリームFlowからの最新の値を結合する
 val uiStateFlow = combine(messagesFlow, themeFlow) { messages, theme ->
     UiState(messages, theme)
 }
 
 suspend fun main() {
     withContext(Dispatchers.Default) {
-        // 最初の更新が発生する前にサブスクライブするためにUNDISPATCHEDを使用
+        // 最初の更新が発生する前に購読（subscribe）するため、UNDISPATCHEDを使用する
         val uiUpdateJob = launch(start = CoroutineStart.UNDISPATCHED) {
             uiStateFlow.collect {
-                // UIを描画
+                // UIを描画する
                 println(it)
             }
         }
@@ -545,10 +545,10 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-この例では、`combine()` は `messagesFlow` と `themeFlow` の最新値から `uiStateFlow` を作成します。
-いずれかの上流のFlowを更新すると、最新のメッセージとテーマを含む新しい `UiState` が放出されます。
+この例では、`combine()` によって `messagesFlow` と `themeFlow` の最新値から `uiStateFlow` が作成されます。
+いずれかのアップストリームFlowが更新されると、最新のメッセージとテーマを含む新しい `UiState` がemitされます。
 
-複数のFlowから値を並行して収集し、それらの値を1つの下流のFlowに放出したい場合は、[`.merge()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/merge.html) オペレーターを使用します：
+複数のFlowから並行して値をcollectし、それらの値を1つのダウンストリームFlowにemitしたい場合は、[`.merge()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/merge.html) 演算子を使用します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -570,10 +570,10 @@ suspend fun main() {
         val rightClickFlow = MutableSharedFlow<RightClickEvent>()
 
         coroutineScope {
-            // 最初の更新が発生する前にサブスクライブするためにUNDISPATCHEDを使用
+            // 最初の更新が発生する前に購読するため、UNDISPATCHEDを使用する
             val collectJob = launch(start = CoroutineStart.UNDISPATCHED) {
 
-                // 両方の上流Flowを並行して収集し、それらの値を下流に放出する
+                // 両方のアップストリームFlowを並行してcollectし、その値をダウンストリームにemitする
                 merge(clickFlow, rightClickFlow).collect {
                     println("Observed an event: $it")
                 }
@@ -595,19 +595,19 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-### ライフサイクルオペレーター {id="lifecycle-operators"}
+### ライフサイクル演算子 {id="lifecycle-operators"}
 
-ライフサイクルオペレーターは、Flowの収集中の特定の時点で実行される中断ラムダを受け取ります。
-Flowが収集される前、各値が放出される前、収集が完了した後、またはFlowが値を放出せずに完了したときにロジックを配置するために使用できます。
+ライフサイクル演算子は、Flowの収集（collect）中の特定のタイミングで実行されるサスペンディングラムダを受け取ります。
+Flowがcollectされる前、各値がemitされる前、collectの完了後、または値がemitされずにFlowが完了したときにロジックを実行するために使用できます。
 
-[`.onStart()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-start.html) オペレーターは、上流のFlowが収集される前にそのラムダを実行します。
-放出される各値の前に実行する必要があるコードについては、[`.onEach()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-each.html) を使用してください。
+[`.onStart()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-start.html) 演算子は、アップストリームFlowがcollectされる前にそのラムダを実行します。
+emitされる各値の前に実行する必要があるコードには、[`.onEach()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-each.html) を使用します。
 
-> `.onStart()` と同様に、ホット（hot）Flowに対しては [`.onSubscription()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-subscription.html) を使用することで、購読者がFlowの収集を開始した後、かつ放出された値を収集する前にコードを実行できます。
+> `.onStart()` と同様に、ホットなFlow（hot flow）に対して [`.onSubscription()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-subscription.html) を使用すると、購読者（subscriber）がFlowのcollectを開始した後、emitされた値をcollectする前にコードを実行できます。
 >
 {style="note"}
 
-以下は、収集が始まる前と各値が下流に放出される前にメッセージを表示するためにこれらのオペレーターを使用する例です：
+以下は、これらの演算子を使用して、collect開始前およびダウンストリームに各値がemitされる前にメッセージを出力する例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -615,7 +615,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
-// デフォルトの .onStart() オペレーターを簡略化したカスタム版
+// デフォルトの .onStart() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myOnStart(
     action: suspend FlowCollector<T>.() -> Unit
 ): Flow<T> = flow {
@@ -637,8 +637,8 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-収集が完了した後にコードを実行するには、[`.onCompletion()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-completion.html) オペレーターを使用します。
-そのラムダは、上流のFlowが正常に完了したときに下流に値を放出することができます。例：
+collect完了後にコードを実行するには、[`.onCompletion()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-completion.html) 演算子を使用します。
+そのラムダは、アップストリームFlowが正常に完了した際にダウンストリームへ値をemitすることもできます。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -646,7 +646,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
-// デフォルトの .onCompletion() オペレーターを簡略化したカスタム版
+// デフォルトの .onCompletion() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myOnCompletion(
     action: suspend FlowCollector<T>.(cause: Throwable?) -> Unit
 ): Flow<T> = flow {
@@ -654,7 +654,7 @@ fun <T> Flow<T>.myOnCompletion(
     try {
         this@myOnCompletion.collect(this@flow)
     } catch (e: Throwable) {
-        // `action` を実行するが、もし `action` が `emit` を呼び出す場合はそこから `e` をスローする
+        // `action` を実行するが、もし `action` が `emit` を呼び出した場合は、そこから `e` をスローする
         FlowCollector<T> { throw e }.action(e)
         throw e
     }
@@ -666,7 +666,7 @@ suspend fun main() {
     withContext(Dispatchers.Default) {
         flowOf("Page 1", "Page 2", "Page 3").onCompletion {
             println("Almost done...")
-            // 上流のFlowが完了した後に、追加の値を放出する
+            // アップストリームFlowの完了後に追加の値をemitする
             emit("Last Page!")
         }.collect {
             println("Collected $it")
@@ -677,7 +677,7 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-上流のFlowが値を放出せずに完了したときにコードを実行するには、[`.onEmpty()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-empty.html) オペレーターを使用します：
+アップストリームFlowが値を1つもemitせずに完了したときにコードを実行するには、[`.onEmpty()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-empty.html) 演算子を使用します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -685,7 +685,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
-// デフォルトの .onEmpty() オペレーターを簡略化したカスタム版
+// デフォルトの .onEmpty() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myOnEmpty(
     action: suspend FlowCollector<T>.() -> Unit
 ): Flow<T> = flow {
@@ -703,7 +703,7 @@ fun <T> Flow<T>.myOnEmpty(
 suspend fun main() {
     withContext(Dispatchers.Default) {
         flowOf("Page 1", "Page 2", "Page 3").onEmpty {
-            // 上流のFlowが値を放出するため、何も出力されない
+            // アップストリームFlowが値をemitするため、何も出力されない
             println("No pages to load!")
         }.collect()
         flowOf<Int>().onEmpty {
@@ -716,13 +716,13 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-## 終端オペレーター {id="terminal-operators"}
+## 終端演算子 {id="terminal-operators"}
 
-終端オペレーターはFlowを収集します。
-放出された値を消費したり、収集された値に基づいて結果を返したり、[特定の `CoroutineScope` でFlowを収集](#collect-a-flow-in-a-specific-coroutinescope)したりするために使用できます。
+終端演算子はFlowをcollect（収集）します。
+emitされた値を消費したり、collectした値に基づいて結果を返したり、[特定の `CoroutineScope` でFlowをcollect](#collect-a-flow-in-a-specific-coroutinescope) したりするために使用できます。
 
-Flowを収集するには、[`collect()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect.html) オペレーターを使用します。
-`collect()` にラムダを渡すと、放出された各値を受け取ります：
+Flowをcollectするには、[`collect()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect.html) 演算子を使用します。
+ラムダを `collect()` に渡すと、emitされた各値を受け取ります。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -740,7 +740,7 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-ラムダなしで `collect()` を呼び出すこともできます：
+また、ラムダなしで `collect()` を呼び出すこともできます。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -758,7 +758,7 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-Flowを収集しつつ、新しい値が放出されたときに未完了の作業をキャンセルしたい場合は、[`collectLatest()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html) オペレーターを使用します：
+Flowをcollectしつつ、新しい値がemitされたときに未完了の処理をキャンセルしたい場合は、[`collectLatest()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html) 演算子を使用します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -794,8 +794,8 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-一部の終端オペレーターは、Flowを収集し、収集された値に基づいて結果を返します。
-例えば、[`.first()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/first.html) オペレーターを使用して、最初に放出された値を返し、その後収集をキャンセルすることができます：
+終端演算子の中には、Flowをcollectし、収集された値に基づいて結果を返すものもあります。
+例えば、[`.first()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/first.html) 演算子を使用すると、最初にemitされた値を返した後にcollectをキャンセルできます。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -814,16 +814,16 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-[`.toList()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/to-list.html) または [`.toSet()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/to-set.html) オペレーターを使用して、放出された値をコレクションに収集できます：
+[`.toList()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/to-list.html) や [`.toSet()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/to-set.html) 演算子を使用すると、emitされた値をコレクションに収集できます。
 
 ```kotlin
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
-// デフォルトの .toList() オペレーターを簡略化したカスタム実装
+// デフォルトの .toList() 演算子の簡略化されたカスタム実装
 suspend fun <T> Flow<T>.myToList(): List<T> = buildList {
     this@myToList.collect { value ->
-        // 放出された各値を結果リストに追加する
+        // emitされた各値を結果のリストに追加する
         add(value)
     }
 }
@@ -844,10 +844,10 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-放出された値を単一の結果にまとめるには、[`.reduce()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/reduce.html) または [`.fold()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/fold.html) オペレーターを使用します。
-`.fold()` オペレーターは指定した値を初期値として使用し、`.reduce()` オペレーターは代わりに最初に放出された値を初期値として使用します。
+emitされた値を1つの結果にまとめるには、[`.reduce()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/reduce.html) または [`.fold()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/fold.html) 演算子を使用します。
+`.fold()` 演算子は指定された初期値を使用しますが、`.reduce()` 演算子は代わりに最初にemitされた値を初期値として使用します。
 
-例を示します：
+例を以下に示します。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -856,12 +856,12 @@ import kotlinx.coroutines.flow.*
 //sampleStart
 suspend fun main() {
     withContext(Dispatchers.Default) {
-        // 最初に放出された値を初期値として使用する
+        // 最初にemitされた値を初期値として使用
         val reduced = flowOf(1, 2, 3).reduce { accumulator, value ->
             accumulator + value
         }
 
-        // 指定された初期値から開始する
+        // 指定された初期値から開始
         val folded = flowOf(1, 2, 3).fold(2) { accumulator, value ->
             accumulator + value
         }
@@ -877,15 +877,15 @@ suspend fun main() {
 ```
 {kotlin-runnable="true"}
 
-### 特定の `CoroutineScope` でFlowを起動する {id="collect-a-flow-in-a-specific-coroutinescope"}
+### 特定の `CoroutineScope` でFlowをcollectする {id="collect-a-flow-in-a-specific-coroutinescope"}
 
-画面や他の長寿命オブジェクトがFlowからの値を必要とする場合は、そのオブジェクトの `CoroutineScope` で収集側を開始します。
-これにより、オブジェクトが破棄されたときにオブジェクトの `CoroutineScope` をキャンセルすることで、収集も確実にキャンセルされるようになります。
+画面やその他の生存期間の長いオブジェクトがFlowの値を必要とする場合、そのオブジェクトの `CoroutineScope` でコレクターを開始します。
+これにより、オブジェクトが破棄されたときにそのオブジェクトの `CoroutineScope` をキャンセルすることで、Flowの収集も確実にキャンセルされるようになります。
 
-特定の `CoroutineScope` でFlowを収集するには、[`.launchIn()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/launch-in.html) 終端オペレーターを使用します。
-このオペレーターは、収集を行うコルーチンの `Job` を返します。
+特定の `CoroutineScope` でFlowをcollectするには、[`.launchIn()`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/launch-in.html) 終端演算子を使用します。
+この演算子は、collectを行うコルーチンの `Job` を返します。
 
-以下は、画面が `StateFlow` から値を収集し、画面が閉じたときに収集コルーチンを停止する例です：
+以下は、画面が `StateFlow` から値をcollectし、画面が閉じたときにcollectコルーチンを停止する例です。
 
 ```kotlin
 import kotlinx.coroutines.*
@@ -893,7 +893,7 @@ import kotlinx.coroutines.flow.*
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeSource
 
-// デフォルトの .launchIn() オペレーターを簡略化したカスタム版
+// デフォルトの .launchIn() 演算子の簡略化されたカスタムバージョン
 fun <T> Flow<T>.myLaunchIn(scope: CoroutineScope): Job = scope.launch {
     this@myLaunchIn.collect()
 }
@@ -907,7 +907,7 @@ class MyScreen(val scope: CoroutineScope) {
     val mousePosition get() = _mousePosition.asStateFlow()
 
     init {
-        // 画面のCoroutineScopeでStateFlowの収集を開始する
+        // 画面の CoroutineScope で StateFlow の収集を開始する
         mousePosition.onEach {
             updateStatusBar()
         }.launchIn(scope)

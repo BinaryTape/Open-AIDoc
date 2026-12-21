@@ -1,10 +1,10 @@
-[//]: # (title: Ktor 3.2.0 的最新变化)
+[//]: # (title: Ktor 3.2.0 最新变化)
 
 <show-structure for="chapter,procedure" depth="2"/>
 
 _[发布日期：2025 年 6 月 12 日](releases.md#release-details)_
 
-以下是此功能版本的主要亮点：
+以下是本次特性版本的亮点：
 
 * [Version Catalog](#published-version-catalog)
 * [依赖注入](#dependency-injection)
@@ -17,7 +17,7 @@ _[发布日期：2025 年 6 月 12 日](releases.md#release-details)_
 
 从 Ktor 3.2.0 开始，[应用程序模块](server-modules.md)支持挂起函数。
 
-> 随着挂起模块支持的引入，开发模式下的自动重载不再适用于阻塞函数引用。有关更多信息，请参阅[开发模式自动重载回归](#regression)。
+> 随着挂起模块支持的引入，开发模式下的自动重载不再适用于阻塞函数引用。要了解更多信息，请参阅[开发模式自动重载退化](#regression)。
 >
 {style="warning"}
 
@@ -31,7 +31,7 @@ fun Application.installEvents() {
 }
 ```
 
-现在你可以使用 `suspend` 关键字，从而允许在应用程序启动时执行异步代码：
+现在您可以使用 `suspend` 关键字，从而允许在应用程序启动时执行异步代码：
 
 ```kotlin
 suspend fun Application.installEvents() {
@@ -41,17 +41,17 @@ suspend fun Application.installEvents() {
 
 #### 并发模块加载 {id="concurrent-module-loading"}
 
-你还可以通过添加 `ktor.application.startup = concurrent` Gradle 属性来启用并发模块加载。
+您还可以通过添加 `ktor.application.startup = concurrent` Gradle 属性来启用并发模块加载。
 它会独立启动所有应用程序模块，因此当一个模块挂起时，其他模块不会被阻塞。
-这支持非顺序加载以实现依赖注入，并且在某些情况下可以加快加载速度。
+这支持依赖注入的非顺序加载，并在某些情况下加快加载速度。
 
-有关更多信息，请参阅[并发模块](server-modules.md#concurrent-modules)。
+要了解更多信息，请参阅[并发模块](server-modules.md#concurrent-modules)。
 
 ### 配置文件反序列化 {id="configuration-file-deserialization"}
 
-Ktor 3.2.0 在 `Application` 类上引入了新的 `.property()` 扩展，从而支持类型化配置加载。现在你可以将结构化配置部分直接反序列化为 Kotlin 数据类。
+Ktor 3.2.0 在 `Application` 类上引入了新的 `.property()` 扩展函数，以支持类型化配置加载。现在您可以将结构化配置部分直接反序列化为 Kotlin 数据类。
 
-此功能简化了访问配置值的方式，并在处理嵌套或分组设置时显著减少模板代码。
+该功能简化了访问配置值的方式，并在处理嵌套或分组设置时显著减少模板代码。
 
 考虑以下 **application.yaml** 文件：
 
@@ -62,19 +62,19 @@ database:
    password: "$DATABASE_PASSWORD:ktor123!"
 ```
 
-此前，你必须分别检索每个配置值。借助新的 `.property()` 扩展，你可以一次性加载整个配置部分：
+此前，您必须逐个检索每个配置值。借助新的 `.property()` 扩展函数，您可以一次性加载整个配置部分：
 
 <compare>
 <code-block lang="kotlin" code="data class DatabaseConfig(&#10;    val url: String,&#10;    val username: String,&#10;    val password: String? = null,&#10;)&#10;&#10;fun Application.module() {&#10;  val databaseConfig = DatabaseConfig(&#10;    url = environment.config.property(&quot;database.url&quot;).getString(),&#10;    username = environment.config.property(&quot;database.username&quot;).getString(),&#10;    password = environment.config.property(&quot;database.password&quot;).getString(),&#10;  )&#10;  // use configuration&#10;}"/>
 <code-block lang="kotlin" code="@Serializable &#10;data class DatabaseConfig(&#10;    val url: String,&#10;    val username: String,&#10;    val password: String? = null,&#10;)&#10;&#10;fun Application.module() {&#10;  val databaseConfig: DatabaseConfig = property(&quot;database&quot;)&#10;  // use configuration&#10;}"/>
 </compare>
 
-此功能同时支持 HOCON 和 YAML 配置格式，并使用 `kotlinx.serialization` 进行反序列化。
+该功能同时支持 HOCON 和 YAML 配置格式，并使用 `kotlinx.serialization` 进行反序列化。
 
-### `ApplicationTestBuilder` 具备可配置的 `client` {id="applicationtestbuilder-has-a-configurable-client"}
+### `ApplicationTestBuilder` 拥有可配置的 `client` {id="applicationtestbuilder-has-a-configurable-client"}
 
-从 Ktor 3.2.0 开始，`ApplicationTestBuilder` 类中的 `client` 属性变更为可变的（mutable）。此前该属性为只读。
-这一变更允许你配置自己的测试客户端，并在可以使用 `ApplicationTestBuilder` 类的任何地方复用它。例如，你可以从扩展函数中访问该客户端：
+从 Ktor 3.2.0 开始，`ApplicationTestBuilder` 类中的 `client` 属性是可变的。此前它是只读的。
+此项更改允许您配置自己的测试客户端，并在可以使用 `ApplicationTestBuilder` 类的任何位置复用它。例如，您可以从扩展函数内部访问该客户端：
 
 ```kotlin
 @Test
@@ -90,7 +90,7 @@ fun testRouteAfterAuthorization() = testApplication {
         }
     }
 
-    // 提取为扩展函数的可复用测试步骤
+    // 提取到扩展函数中的可复用测试步骤
     auth(token = AuthToken("swordfish"))
 
     val response = client.get("/route")
@@ -107,26 +107,26 @@ private fun ApplicationTestBuilder.auth(token: AuthToken) {
 
 ### 依赖注入 {id="dependency-injection"}
 
-Ktor 3.2.0 引入了依赖注入（DI）支持，使得直接从配置文件和应用程序代码中管理与装配依赖项变得更加轻松。新的 DI 插件简化了依赖项解析，支持异步加载，提供自动清理功能，并能与测试无缝集成。
+Ktor 3.2.0 引入了依赖注入（DI）支持，使您可以更轻松地直接从配置文件和应用程序代码中管理与装配依赖项。新的 DI 插件简化了依赖解析，支持异步加载，提供自动清理，并能够与测试无缝集成。
 
 <var name="artifact_name" value="ktor-server-di" />
 <var name="ktor_version_catalog_name" value="ktorLibs.server.di"/>
 
-要使用 DI，请在构建脚本中引入 `%artifact_name%` 构件：
+要使用 DI，请在构建脚本中包含 `%artifact_name%` 工件：
 
 <Tabs group="languages">
     <TabItem title="Gradle (Kotlin)" group-key="kotlin">
         <code-block lang="Kotlin" code="            implementation(%ktor_version_catalog_name%)"/>
         <note>
-            上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor Version Catalog</a> 来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Gradle (Groovy)" group-key="groovy">
         <code-block lang="Groovy" code="            implementation %ktor_version_catalog_name%"/>
         <note>
-            上述代码片段使用 <a href="server-dependencies.topic#using-version-catalog">
-            Ktor 版本目录</a> 来指定 Ktor 依赖项。
+            上述代码段使用 <a href="server-dependencies.topic#using-version-catalog">
+            Ktor Version Catalog</a> 来指定 Ktor 依赖项。
         </note>
     </TabItem>
     <TabItem title="Maven" group-key="maven">
@@ -134,9 +134,9 @@ Ktor 3.2.0 引入了依赖注入（DI）支持，使得直接从配置文件和�
     </TabItem>
 </Tabs>
 
-#### 基本依赖项注册 {id="basic-dependency-registration"}
+#### 基础依赖注册 {id="basic-dependency-registration"}
 
-你可以使用 lambda、函数引用或构造函数引用来注册依赖项：
+您可以使用 lambda、函数引用或构造函数引用来注册依赖项：
 
 ```kotlin
 dependencies {
@@ -148,14 +148,14 @@ dependencies {
   provide(BankServiceImpl::class)
   provide(::createBankTeller)
 
-  // 将 lambda 注册为依赖项
+  // 将 Lambda 注册为依赖项
   provide<() -> GreetingService> { { GreetingServiceImpl() } }
 }
 ```
 
-#### 基于配置的依赖项注册 {id="configuration-based-dependency-registration"}
+#### 基于配置的依赖注册 {id="configuration-based-dependency-registration"}
 
-你可以在配置文件中使用类路径引用以声明方式配置依赖项。这同时支持函数引用和类引用：
+您可以在配置文件中使用类路径引用来声明式配置依赖项。这同时支持函数引用和类引用：
 
 ```yaml
 # application.yaml
@@ -178,13 +178,13 @@ class UserRepository(val db: Database) {
 }
 ```
 
-形参会通过 `@Property` 和 `@Named` 等注解自动解析。
+实参会通过 `@Property` 和 `@Named` 等注解自动解析。
 
-#### 依赖项解析与注入 {id="dependency-resolution-and-injection"}
+#### 依赖解析与注入 {id="dependency-resolution-and-injection"}
 
 ##### 解析依赖项 {id="resolving-dependencies"}
 
-要解析依赖项，可以使用属性委托或直接解析：
+要解析依赖项，您可以使用属性委托或直接解析：
 
 ```kotlin
 // 使用属性委托
@@ -194,9 +194,9 @@ val service: GreetingService by dependencies
 val service = dependencies.resolve<GreetingService>()
 ```
 
-##### 异步依赖项解析 {id="asynchronous-dependency-resolution"}
+##### 异步依赖解析 {id="asynchronous-dependency-resolution"}
 
-为了支持异步加载，可以使用挂起函数：
+为了支持异步加载，您可以使用挂起函数：
 
 ```kotlin
 suspend fun Application.installEvents() {
@@ -214,7 +214,7 @@ DI 插件会自动挂起 `resolve()` 调用，直到所有依赖项准备就绪�
 
 ##### 注入到应用程序模块 {id="injecting-into-application-modules"}
 
-你可以通过指定模块形参，将依赖项直接注入到应用程序模块中。Ktor 将从 DI 容器中解析它们：
+您可以通过指定模块形参，将依赖项直接注入到应用程序模块中。Ktor 将从 DI 容器中解析它们：
 
 ```yaml
 ktor:
@@ -233,7 +233,7 @@ fun Application.logging(printStreamProvider: () -> PrintStream) {
 }
 ```
 
-使用 `@Named` 注入特定键名的依赖项：
+使用 `@Named` 注入指定键名的依赖项：
 
 ```kotlin
 fun Application.userRepository(@Named("mongo") database: Database) {
@@ -241,7 +241,7 @@ fun Application.userRepository(@Named("mongo") database: Database) {
 }
 ```
 
-##### 属性与配置注入 {id="property-and-configuration-injection"}
+##### 属性和配置注入 {id="property-and-configuration-injection"}
 
 使用 `@Property` 直接注入配置值：
 
@@ -258,15 +258,15 @@ val connection: Connection = application.property("connection")
 
 这简化了结构化配置的处理，并支持基本类型的自动解析。
 
-有关更多信息和高级用法，请参阅[依赖注入](server-dependency-injection.md)。
+要了解更多信息和高级用法，请参阅[依赖注入](server-dependency-injection.md)。
 
 ### 在 `testApplication` 中访问应用程序实例 {id="access-the-application-instance-in-testapplication"}
 
-现在你可以使用 `ApplicationTestBuilder.application` 属性，直接从 `testApplication {}` 代码块中访问正在运行的 `Application` 实例。
+现在，您可以使用 `ApplicationTestBuilder.application` 属性直接从 `testApplication {}` 代码块中访问正在运行的 `Application` 实例。
 
-此前，`Application` 实例仅在嵌套的 `application {}` 配置块内可用，这导致在测试后续步骤中引用该应用程序变得十分困难。新的 `application` 属性会在配置和启动后公开同一个实例。
+此前，`Application` 实例仅在嵌套的 `application {}` 配置块中可用，这导致在测试后续步骤中难以引用该应用程序。新的 `application` 属性在配置和启动后公开了同一个实例。
 
-以下示例使用 `application` 属性断言插件已安装：
+以下示例使用 `application` 属性来断言某个插件已安装：
 
 ```kotlin
 @Test
@@ -286,11 +286,11 @@ fun testAccessApplicationInstance() = testApplication {
 }
 ```
 
-### 开发模式自动重载回归 {id="regression"}
+### 开发模式自动重载退化 {id="regression"}
 
-作为支持挂起函数的副作用，阻塞函数引用（`Application::myModule`）在类型转换期间现在会被包装到匿名内部类中。这会导致自动重载失效，因为函数名称不再保留为稳定的引用。
+作为支持挂起函数的副作用，阻塞函数引用（`Application::myModule`）在类型转换期间现在会被包装为匿名内部类。这会导致自动重载失效，因为函数名称不再保留为稳定的引用。
 
-这意味着 `development` 模式下的自动重载仅适用于挂起函数模块和配置引用：
+这意味着开发模式下的自动重载仅适用于挂起函数模块和配置引用：
 
 ```kotlin
 // 挂起函数引用
@@ -306,15 +306,15 @@ ktor {
 
 ## Ktor Client {id="ktor-client"}
 
-### `SaveBodyPlugin` 和 `HttpRequestBuilder.skipSavingBody()` 已弃用 {id="savebodyplugin-and-httprequestbuilder-skipsavingbody-are-deprecated"}
+### 弃用 `SaveBodyPlugin` 和 `HttpRequestBuilder.skipSavingBody()` {id="savebodyplugin-and-httprequestbuilder-skipsavingbody-are-deprecated"}
 
-在 Ktor 3.2.0 之前，`SaveBodyPlugin` 默认安装。它会将整个响应体缓存到内存中，以便多次访问。为避免保存响应体，必须显式禁用该插件。
+在 Ktor 3.2.0 之前，`SaveBodyPlugin` 是默认安装的。它会将整个响应体缓存到内存中，以便进行多次访问。若要避免保存响应体，必须显式禁用该插件。
 
-从 Ktor 3.2.0 开始，`SaveBodyPlugin` 已被弃用，并由一个新的内部插件取代，该插件会自动为所有非流式请求保存响应体。这改善了资源管理并简化了 HTTP 响应的生命周期。
+从 Ktor 3.2.0 开始，`SaveBodyPlugin` 已被弃用，并替换为一个新的内部插件，该插件会自动为所有非流式请求保存响应体。这改善了资源管理并简化了 HTTP 响应生命周期。
 
-`HttpRequestBuilder.skipSavingBody()` 也已被弃用。如果你需要在不缓存响应体的情况下处理响应，请改用流式方法。
+此外，`HttpRequestBuilder.skipSavingBody()` 也已被弃用。如果您需要在不缓存响应体的情况下处理响应，请改用流式方式。
 
-<compare first-title="变更前" second-title="变更后">
+<compare first-title="之前" second-title="之后">
 
 ```kotlin
 val file = client.get("/some-file") {
@@ -330,16 +330,16 @@ client.prepareGet("/some-file").execute { response ->
 
 </compare>
 
-这种方法会直接对响应进行流式传输，从而防止响应体被保存在内存中。
+这种方式直接以流的形式传输响应，防止将响应体保存在内存中。
 
-### `.wrapWithContent()` 和 `.wrap()` 扩展函数已弃用 {id="the-wrapwithcontent-and-wrap-extension-functions-are-deprecated"}
+### 弃用 `.wrapWithContent()` 和 `.wrap()` 扩展函数 {id="the-wrapwithcontent-and-wrap-extension-functions-are-deprecated"}
 
-在 Ktor 3.2.0 中，[`.wrapWithContent()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.observer/wrap-with-content.html) 和 [`.wrap()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.observer/wrap.html) 扩展函数已被弃用，推荐使用新的 `.replaceResponse()` 函数。
+在 Ktor 3.2.0 中，[`.wrapWithContent()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.observer/wrap-with-content.html) 和 [`.wrap()`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.observer/wrap.html) 扩展函数已被弃用，取而代之的是新的 `.replaceResponse()` 函数。
 
-`.wrapWithContent()` 和 `.wrap()` 函数会将原始响应体替换为只能读取一次的 `ByteReadChannel`。如果直接传递同一个通道实例，而不是传递一个返回新通道的函数，多次读取响应体就会失败。这可能会破坏访问响应体的不同插件之间的兼容性，因为第一个读取它的插件会消耗掉响应体：
+`.wrapWithContent()` 和 `.wrap()` 函数会将原始响应体替换为只能读取一次的 `ByteReadChannel`。如果直接传递同一个通道实例而不是返回新通道的函数，多次读取响应体就会失败。这可能会破坏访问响应体的不同插件之间的兼容性，因为第一个读取它的插件会消耗掉响应体：
 
 ```kotlin
-// 将响应体替换为从 rawContent 一次性解码的通道
+// 将响应体替换为从 rawContent 解码一次的通道
 val decodedBody = decode(response.rawContent)
 val decodedResponse = call.wrapWithContent(decodedBody).response
 
@@ -350,7 +350,8 @@ decodedResponse.bodyAsText()
 decodedResponse.bodyAsText() 
 ```
 
-为避免此问题，请改用 `.replaceResponse()` 函数。它接受一个在每次访问时返回新通道的 lambda，从而确保与其他插件安全集成：
+为避免此问题，请改用 `.replaceResponse()` 函数。
+它接受一个在每次访问时都会返回新通道的 lambda，从而确保与其他插件安全集成：
 
 ```kotlin
 // 每次访问时将响应体替换为新的解码通道
@@ -359,52 +360,53 @@ call.replaceResponse {
 }
 ```
 
-### 访问已解析的 IP 地址 {id="access-resolved-ip-address"}
+### 访问解析后的 IP 地址 {id="access-resolved-ip-address"}
 
-现在可以在 `io.ktor.network.sockets.InetSocketAddress` 实例上使用新的 `.resolveAddress()` 函数。该函数允许你获取关联主机的原始已解析 IP 地址：
+您现在可以在 `io.ktor.network.sockets.InetSocketAddress` 实例上使用新的 `.resolveAddress()` 函数。
+该函数允许您获取关联主机的原始已解析 IP 地址：
 
 ```kotlin
 val address = InetSocketAddress("sample-proxy-server", 1080)
 val rawAddress = address.resolveAddress()
 ```
 
-它将已解析的 IP 地址作为 `ByteArray` 返回，如果无法解析该地址，则返回 `null`。
-返回的 `ByteArray` 大小取决于 IP 版本：对于 IPv4 地址包含 4 个字节，对于 IPv6 地址包含 16 个字节。
+它将解析后的 IP 地址作为 `ByteArray` 返回，如果无法解析地址，则返回 `null`。
+返回的 `ByteArray` 大小取决于 IP 版本：对于 IPv4 地址，它包含 4 字节；对于 IPv6 地址，它包含 16 字节。
 在 JS 和 Wasm 平台上，`.resolveAddress()` 将始终返回 `null`。
 
-### 清除 HTTP 缓存 {id="http-cache-clearing"}
+### HTTP 缓存清理 {id="http-cache-clearing"}
 
-现在可以使用 [`CacheStorage`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache.storage/-cache-storage/index.html) 上的新方法，在需要时清除缓存的 HTTP 响应。
+现在，您可以在 [`CacheStorage`](https://api.ktor.io/ktor-client-core/io.ktor.client.plugins.cache.storage/-cache-storage/index.html) 上使用新方法在需要时清理缓存的 HTTP 响应。
 
-- `.removeAll(url)` 移除与指定 URL 匹配的所有缓存条目。
-- `.remove(url, varyKeys)` 移除与给定 URL 和 `Vary` 键匹配的特定缓存条目。
+- `.removeAll(url)` 用于移除与指定 URL 匹配的所有缓存条目。
+- `.remove(url, varyKeys)` 用于移除与给定 URL 和 `Vary` 键匹配的特定缓存条目。
 
-这些方法让你对缓存失效以及如何管理过期或特定的缓存响应拥有更多控制权。
+这些方法为您提供了对缓存失效以及如何管理过期或特定缓存响应的更强控制力。
 
-## 共享 {id="shared"}
+## 通用 {id="shared"}
 
 ### HTMX 集成 {id="htmx-integration"}
 
-Ktor 3.2.0 引入了对 [HTMX](https://htmx.org/) 的实验性支持，这是一个现代 JavaScript 库，可通过 `hx-get` 和 `hx-swap` 等 HTML 特性实现动态交互。Ktor 的 HTMX 集成提供了：
+Ktor 3.2.0 引入了对 [HTMX](https://htmx.org/) 的实验性支持，HTMX 是一个现代 JavaScript 库，可通过 `hx-get` 和 `hx-swap` 等 HTML 属性实现动态交互。Ktor 的 HTMX 集成提供了：
 
-- 感知 HTMX 的路由，用于根据请求头处理 HTMX 请求。
-- HTML DSL 扩展，用于在 Kotlin 中生成 HTMX 特性。
+- 感知 HTMX 的路由，用于根据标头处理 HTMX 请求。
+- HTML DSL 扩展，用于在 Kotlin 中生成 HTMX 属性。
 - HTMX 标头常量和值，以消除字符串文字。
 
 Ktor 对 HTMX 的支持通过三个实验性模块提供：
 
-| 模块 | 描述 |
+| 模块 | 说明 |
 |--------------------|--------------------------------------------|
-| `ktor-htmx` | 核心定义和请求头常量 |
+| `ktor-htmx` | 核心定义与标头常量 |
 | `ktor-htmx-html` | 与 Kotlin HTML DSL 的集成 |
-| `ktor-server-htmx` | 对 HTMX 专用请求的路由支持 |
+| `ktor-server-htmx` | 针对 HTMX 特定请求的路由支持 |
 
-所有 API 均标有 `@ExperimentalKtorApi`，需要通过 `@OptIn(ExperimentalKtorApi::class)` 选择启用。
-有关更多信息，请参阅 [HTMX 集成](htmx-integration.md)。
+所有 API 均标记有 `@ExperimentalKtorApi`，并需要通过 `@OptIn(ExperimentalKtorApi::class)` 进行选择启用。
+要了解更多信息，请参阅 [HTMX 集成](htmx-integration.md)。
 
 ### Unix 域套接字 {id="unix-domain-sockets"}
 
-在 3.2.0 中，你可以配置 Ktor 客户端连接到 Unix 域套接字，并配置 Ktor 服务器侦听此类套接字。
+在 3.2.0 中，您可以设置 Ktor 客户端连接到 Unix 域套接字，并设置 Ktor 服务器侦听此类套接字。
 目前，Unix 域套接字仅在 CIO 引擎中受支持。
 
 服务器配置示例：
@@ -431,11 +433,11 @@ val response: HttpResponse = client.get("/") {
 }
 ```
 
-你也可以在[默认请求](client-default-request.md#unix-domain-sockets)中使用 Unix 域套接字。
+您还可以在[默认请求](client-default-request.md#unix-domain-sockets)中使用 Unix 域套接字。
 
-### 用于构建标头和形参的新 `.appendAll()` 重载 {id="new-appendall-overloads-for-building-headers-and-parameters"}
+### 用于构建标头和形参的全新 `.appendAll()` 重载 {id="new-appendall-overloads-for-building-headers-and-parameters"}
 
-[`StringValuesBuilder.appendAll()`](https://api.ktor.io/ktor-utils/io.ktor.util/append-all.html) 函数新增了接受 `Map` 或 `vararg Pair` 的重载。这允许你在单次调用中追加多个值，从而简化了标头、URL 参数以及其他基于 `StringValues` 的集合的构建。
+[`StringValuesBuilder.appendAll()`](https://api.ktor.io/ktor-utils/io.ktor.util/append-all.html) 函数新增了接受 `Map` 或 `vararg Pair` 的重载。这允许您在单次调用中追加多个值，从而简化标头、URL 参数以及其他基于 `StringValues` 的集合的构建过程。
 
 以下示例展示了如何使用这些新重载：
 
@@ -451,13 +453,13 @@ val headers = buildHeaders {
 }
 ```
 
-## 基础架构 {id="infrastructure"}
+## 基础设施 {id="infrastructure"}
 
 ### 已发布的 Version Catalog {id="published-version-catalog"}
 
-在此版本中，你现在可以使用官方[发布的版本目录](server-dependencies.topic#using-version-catalog)从单一来源管理所有 Ktor 依赖项。这消除了在依赖项中手动声明 Ktor 版本的需要。
+在此版本中，您现在可以使用官方[发布的 Version Catalog](server-dependencies.topic#using-version-catalog) 从单一来源管理所有 Ktor 依赖项。这消除了在依赖项中手动声明 Ktor 版本的需要。
 
-要将目录添加到你的项目中，请在 **settings.gradle.kts** 中配置 Gradle 的版本目录，然后在模块的 **build.gradle.kts** 文件中引用它：
+要将该 Catalog 添加到您的项目中，请在 **settings.gradle.kts** 中配置 Gradle 的 Version Catalog，然后在模块的 **build.gradle.kts** 文件中引用它：
 
 <Tabs>
 <TabItem title="settings.gradle.kts">
@@ -490,15 +492,15 @@ dependencies {
 
 ### 启用开发模式 {id="enabling-development-mode"}
 
-Ktor 3.2.0 简化了启用开发模式的操作。此前，启用开发模式需要在 `application` 块中进行显式配置。现在，你可以使用 `ktor.development` 属性以动态或显式方式启用它：
+Ktor 3.2.0 简化了开发模式的启用方式。此前，启用开发模式需要在 `application` 块中进行显式配置。现在，您可以使用 `ktor.development` 属性来动态或显式地启用它：
 
-* 根据项目属性动态启用开发模式：
+* 根据项目属性动态启用开发模式。
   ```kotlin
     ktor {
         development = project.ext.has("development")
     }
   ```
-* 显式将开发模式设置为 true：
+* 显式将开发模式设置为 true。
 
     ```kotlin
     ktor {
@@ -506,7 +508,7 @@ Ktor 3.2.0 简化了启用开发模式的操作。此前，启用开发模式需
     }
     ```
 
-默认情况下，如果定义了 Gradle 项目属性或系统属性 `io.ktor.development`，`ktor.development` 的值会自动从其中进行解析。这使你可以直接使用 Gradle CLI 标志启用开发模式：
+默认情况下，如果定义了 Gradle 项目属性或系统属性 `io.ktor.development`，`ktor.development` 的值会自动从中解析。这允许您直接使用 Gradle CLI 标志来启用开发模式：
 
 ```bash
 ./gradlew run -Pio.ktor.development=true
