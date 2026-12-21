@@ -39,6 +39,15 @@ async function mount(sample: HTMLElement) {
   target.setAttribute('theme', isDark() ? 'darcula' : 'idea')
   target.setAttribute('data-crosslink', 'enabled')
   if (sample.dataset.minCompilerVersion) target.setAttribute('data-min-compiler-version', sample.dataset.minCompilerVersion)
+  // The Kotlin tour's exercises run as JUnit tests with files the reader
+  // does not see, which Playground takes as hidden dependencies (P1-13)
+  if (sample.dataset.targetPlatform) target.setAttribute('data-target-platform', sample.dataset.targetPlatform)
+  for (const file of sample.querySelectorAll<HTMLTextAreaElement>(':scope > textarea.ws-runnable__hidden-file')) {
+    const dependency = document.createElement('textarea')
+    dependency.className = 'hidden-dependency'
+    dependency.textContent = file.value
+    target.append(dependency)
+  }
   const editor = document.createElement('div')
   editor.className = 'ws-runnable__editor'
   editor.append(target)
