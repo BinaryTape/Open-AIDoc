@@ -285,6 +285,34 @@ describe('removeStalePages', () => {
     upstream(demo, [])
     expect((await sync(demo)).held).toBe('upstream produced no pages')
   })
+
+  it('moves a restructured upstream whose pages say where they went (P2-104)', async () => {
+    // Spring AI 2.1.1 moved 139 of its 142 pages, each named by its new page
+    const many = Array.from({ length: 20 }, (_, i) => `p${i}.md`)
+    const moves = new Map(many.slice(0, 18).map((page) => [page, `new/${page}`]))
+    const demo = repo('demo', { ...defaultStrategy, getMovedPages: async () => moves })
+    upstream(demo, many.map((page) => `docs/${page}`))
+    await sync(demo)
+    publish('p1.md')
+
+    upstream(demo, [...many.slice(18), ...many.slice(0, 18).map((page) => `new/${page}`)].map((page) => `docs/${page}`))
+    const result = await sync(demo)
+    expect(result.held).toBeNull()
+    expect(result.removed).toHaveLength(18)
+    expect(result.removed.every(({ movedTo }) => movedTo?.startsWith('new/'))).toBe(true)
+    expect(translations('p1.md').some(existsSync)).toBe(false)
+    expect(JSON.parse(readFileSync('docs/.vitepress/redirects/demo.json', 'utf8'))).toHaveLength(18)
+  })
+
+  it('still holds when most pages go without a word, beside some that moved', async () => {
+    const many = Array.from({ length: 20 }, (_, i) => `p${i}.md`)
+    const demo = repo('demo', { ...defaultStrategy, getMovedPages: async () => new Map([['p0.md', 'new.md']]) })
+    upstream(demo, many.map((page) => `docs/${page}`))
+    await sync(demo)
+
+    upstream(demo, ['docs/new.md', ...many.slice(15).map((page) => `docs/${page}`)])
+    expect((await sync(demo)).held).toBe('14 of 20 pages would be removed (and 1 moved)')
+  })
 })
 
 describe('pages moved upstream', () => {
