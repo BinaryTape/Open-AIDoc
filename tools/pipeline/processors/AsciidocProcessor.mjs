@@ -137,7 +137,10 @@ class MarkdownConverter {
     const name = transform ?? node.getNodeName();
     const handler = this[`convert_${name}`];
     // Unknown block: its content, so no text is lost
-    const out = handler ? handler.call(this, node) : node.getContent?.() ?? "";
+    let out = handler ? handler.call(this, node) : node.getContent?.() ?? "";
+    // Links point at a block by its id ([[my-id]], [#my-id]): every block keeps
+    // it, whatever converts it (P3-65: an admonition's was dropped)
+    if (node.isBlock?.() && !name.startsWith("inline_") && !NO_ANCHOR.has(name)) out = withAnchor(node, out);
     // Asciidoctor joins sibling blocks with one newline; Markdown needs a blank line
     return node.isBlock?.() && !name.startsWith("inline_") ? `${out}\n` : out;
   }
@@ -544,6 +547,16 @@ function listItem(marker, item, prefix = "") {
 function withTitle(node, body) {
   const title = node.getTitle?.();
   return title ? `**${inlineText(title)}**\n\n${body}` : body;
+}
+
+/** Blocks whose Markdown has no place for an anchor before them. */
+const NO_ANCHOR = new Set(["list_item", "table_cell", "document", "embedded"]);
+
+/** The block's id before its Markdown, unless the Markdown already has it. */
+function withAnchor(node, out) {
+  const id = node.getId?.();
+  if (!id || out.includes(`id="${id}"`) || out.includes(`{#${id}}`)) return out;
+  return `<a id="${id}"></a>\n\n${out}`;
 }
 
 /** A block id (`[[my-id]]`, `[#my-id]`) other links point at. */

@@ -55,6 +55,23 @@ describe('verify-anchors', () => {
     expect(run(2).out).toContain('lower BASELINE')
   })
 
+  it('does not count links broken upstream too, in any language (P3-65)', () => {
+    page('ko/spring-ai/api/prompt.html', '<h2 id="prompts">Prompts</h2><a href="#stringtemplate">a</a>')
+    page('spring-ai/api/prompt.html', '<h2 id="prompts">Prompts</h2><a href="#stringtemplate">a</a> <a href="#other">b</a>')
+    const { code, out } = run(1)
+    expect(code).toBe(0)
+    expect(out).toContain('1 link(s) to 1 missing section(s)')
+    expect(out).toContain('not counting 1 broken upstream too')
+  })
+
+  it('tells when a link broken upstream works again', () => {
+    page('spring-ai/api/prompt.html', '<h2 id="stringtemplate">StringTemplate</h2><a href="#stringtemplate">a</a>')
+    const { code, out } = run()
+    expect(code).toBe(0)
+    expect(out).toContain('remove from KNOWN_UPSTREAM: /spring-ai/api/chatclient#entityparamspec')
+    expect(out).toContain('/spring-ai/api/prompt#stringtemplate')
+  })
+
   it('leaves links outside the content and to other sites or missing pages alone', () => {
     page(
       'ja/kotlin/control-flow.html',

@@ -4,5 +4,14 @@
       "zh-Hans"
     ],
     "reason": "incomplete translation (part 1/2): code block 17 (java) changed"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/api/mcp/mcp-client-boot-starter-docs.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: a warning block lost its id mcp-modern-re-exposed-tools, block ids now kept (P3-65)"
   }
 }
