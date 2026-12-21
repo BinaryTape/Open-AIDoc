@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { REPOS } from '../tools/pipeline/repos.config.mjs'
+import { syncedRef } from '../tools/pipeline/utils/release-tags.mjs'
 import {
   PROJECTS,
   buildPageTree,
@@ -60,8 +61,9 @@ describe('translate tool: the upstreams of the pipeline', () => {
     for (const repoConfig of REPOS) {
       const upstream = upstreams.find((u) => u.id === repoConfig.id)!
       expect(upstream.docType).toBe(repoConfig.docType)
-      // A branch (origin/main) or a release tag (v2.1.0)
-      expect(upstream.branch).toBe(repoConfig.branch.replace(/^origin\//, ''))
+      // A branch (origin/main), or for one that follows releases (Spring AI)
+      // the commit synced last
+      expect(upstream.branch).toBe(syncedRef(repoConfig))
     }
     // Was doc-restructuring-master, a branch left behind since Kotlin/kotlinx.serialization#3055
     expect(upstreams.find((u) => u.id === 'kotlinx-serialization')!.source).toBe('Kotlin/kotlinx.serialization@master')

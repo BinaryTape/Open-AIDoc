@@ -17,6 +17,8 @@ import fs from 'node:fs/promises';
 import { REPOS } from '../tools/pipeline/repos.config.mjs';
 import { defaultStrategy } from '../tools/pipeline/sync-strategies/strategy.mjs';
 import { fetchKoinSnapshot } from '../tools/pipeline/utils/koin-llms.mjs';
+// A release-following upstream (Spring AI) is read at the commit synced last
+import { syncedRef } from '../tools/pipeline/utils/release-tags.mjs';
 import { toContentRelPath } from '../shared/content-paths.ts';
 
 const DISPLAY_NAMES = {
@@ -81,7 +83,7 @@ export function buildProjects(repos = REPOS) {
       projects.push(project);
     }
     const snapshot = SNAPSHOTS[repoConfig.id];
-    const branch = repoConfig.branch.replace(/^origin\//, '');
+    const branch = syncedRef(repoConfig);
     project.repos.push({
       id: repoConfig.id,
       repo: repoConfig.repo,
@@ -211,7 +213,7 @@ async function publishedPagesOf(repoConfig, branch, files, fetchImpl) {
  */
 export async function listSourcePages(id, { repos = REPOS, fetchImpl = globalThis.fetch } = {}) {
   const repoConfig = repoConfigOf(id, repos);
-  const branch = repoConfig.branch.replace(/^origin\//, '');
+  const branch = syncedRef(repoConfig);
   const { files, published } = await cached(`files:${id}`, async () => {
     console.log(`  Fetching docs: ${id}`);
     if (SNAPSHOTS[id]) return { files: Object.keys(await snapshotOf(id, fetchImpl)), published: null };
@@ -246,7 +248,7 @@ export async function readSourceFile(id, file, { repos = REPOS, fetchImpl = glob
     if (content === undefined) throw new Error(`快照里没有 ${file}`);
     return content;
   }
-  const branch = repoConfig.branch.replace(/^origin\//, '');
+  const branch = syncedRef(repoConfig);
   return cached(`file:${id}:${file}`, async () => {
     const res = await fetchImpl(`https://raw.githubusercontent.com/${repoConfig.repo}/${branch}/${file}`);
     if (!res.ok) throw new Error(`Failed to fetch file (${res.status})`);

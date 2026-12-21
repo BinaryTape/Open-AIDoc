@@ -216,9 +216,11 @@ export const REPOS = [
     docType: "spring-ai",
     sidebarId: "spring-ai",
     repo: "spring-projects/spring-ai",
-    // The release docs.spring.io/spring-ai/reference shows. main has rewritten
-    // docs that are not released yet (2.1-SNAPSHOT): move the tag on each release.
-    branch: "v2.1.0",
+    // docs.spring.io/spring-ai/reference shows the latest release; main has
+    // docs not released yet. Each sync takes the newest release tag
+    // (utils/release-tags.mjs), never one older than this.
+    branch: "v2.1.1",
+    followReleases: /^v\d+\.\d+\.\d+$/,
     cloneDir: "spring-ai-repo",
     sourceDocRoot: "./spring-ai-docs/src/main/antora/modules/ROOT/pages",
     lastCheckFile: ".github/last_check_spring-ai.txt",

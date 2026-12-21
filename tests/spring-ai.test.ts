@@ -9,7 +9,13 @@ import {
   sidebarLink,
   withCallouts,
 } from '../tools/pipeline/processors/AsciidocProcessor.mjs'
-import { mapSpringAiDocPath, springAiOfficialUrl } from '../tools/pipeline/sync-strategies/strategy-spring-ai.mjs'
+import {
+  mapSpringAiDocPath,
+  pageAliases,
+  springAiMovedPages,
+  springAiOfficialUrl,
+  springAiStrategy,
+} from '../tools/pipeline/sync-strategies/strategy-spring-ai.mjs'
 
 // docs.spring.io/spring-ai is an Antora site: its AsciiDoc pages are converted
 // to Markdown before they are translated (tools/pipeline/processors/AsciidocProcessor.mjs).
@@ -181,5 +187,32 @@ describe('Spring AI: block ids (P3-65)', () => {
 
   it('keeps list items in their list', () => {
     expect(convert('= Page\n\n* [[item-id]]one\n* two\n')).toContain('- <a id="item-id"></a>one\n- two')
+  })
+})
+
+describe('Spring AI: pages moved upstream (P2-104)', () => {
+  it('reads :page-aliases: from the header only', () => {
+    expect(pageAliases('[[chatclient]]\n= ChatClient\n:page-aliases: api/chatclient.adoc, ROOT:api/chat.adoc,other:x.adoc\n\nText.\n:page-aliases: late.adoc\n'))
+      .toEqual(['api/chatclient.adoc', 'api/chat.adoc'])
+    expect(pageAliases('= Page\n\nNo aliases.\n')).toEqual([])
+  })
+
+  it('maps each old page to the page that replaces it', async () => {
+    const clone = mkdtempSync(join(tmpdir(), 'spring-ai-'))
+    try {
+      const pages = join(clone, 'spring-ai-docs/src/main/antora/modules/ROOT/pages')
+      mkdirSync(join(pages, 'chatclient'), { recursive: true })
+      mkdirSync(join(pages, 'mcp/client'), { recursive: true })
+      writeFileSync(join(pages, 'chatclient/index.adoc'), '= ChatClient\n:page-aliases: api/chatclient.adoc\n\nText.\n')
+      writeFileSync(join(pages, 'mcp/client/index.adoc'), '= MCP Client\n:page-aliases: api/mcp/mcp-client-boot-starter-docs.adoc\n')
+      writeFileSync(join(pages, 'index.adoc'), '= Spring AI\n')
+      expect(springAiStrategy.getMovedPages).toBe(springAiMovedPages)
+      expect([...(await springAiMovedPages(clone))]).toEqual([
+        ['api/chatclient.md', 'chatclient/index.md'],
+        ['api/mcp/mcp-client-boot-starter-docs.md', 'mcp/client/index.md'],
+      ])
+    } finally {
+      rmSync(clone, { recursive: true, force: true })
+    }
   })
 })

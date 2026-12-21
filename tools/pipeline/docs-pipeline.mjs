@@ -8,6 +8,7 @@ import { REPOS, validateRepos } from "./repos.config.mjs";
 import { mergeWork, readPending, writePending } from "./utils/pending.mjs";
 import { FatalApiError } from "./utils/llm-retry.mjs";
 import { removeStalePages } from "./utils/stale-pages.mjs";
+import { branchToSync } from "./utils/release-tags.mjs";
 import { writeLastModified } from "./utils/last-modified.mjs";
 import { applyRepoArtifacts, exportRepoChanges, formatSyncReport, stageChanges, updatedRepoIds } from "./sync-artifacts.mjs";
 
@@ -68,6 +69,12 @@ const files = {
  */
 const gitSource = {
   update: async (repoConfig, context) => {
+    // An upstream that follows releases syncs the newest one (P2-104)
+    const branch = await branchToSync(repoConfig, context.repoUrl(repoConfig));
+    if (branch !== repoConfig.branch) {
+      console.log(`Newest release of ${repoConfig.repo}: ${branch} (configured: ${repoConfig.branch})`);
+      repoConfig.branch = branch;
+    }
     if (!(await fs.pathExists(repoConfig.cloneDir))) {
       console.log(`Cloning full history of ${repoConfig.repo}...`);
       await git.clone(context.repoUrl(repoConfig), repoConfig.cloneDir, repoConfig.branch);

@@ -87,12 +87,49 @@ export function hasSitePage(docType) {
   return (page) => fs.existsSync(path.join("docs", docType, `${page}.md`));
 }
 
+/**
+ * Where upstream moved its pages: a page lists the pages it replaces in its
+ * header, `:page-aliases: api/chatclient.adoc, api/chat.adoc`, and Antora
+ * redirects those addresses to it (docs.spring.io answers 301). 2.1.1 moved
+ * 139 of the 142 pages of 2.1.0 so (P2-104).
+ * @param {string} repoPath - The clone
+ * @returns {Promise<Map<string, string>>} old page → new page, as .md under the pages directory
+ */
+export async function springAiMovedPages(repoPath) {
+  const moved = new Map();
+  const pagesDir = path.join(repoPath, PAGES_DIR);
+  if (!(await fs.pathExists(pagesDir))) return moved;
+  for (const file of (await glob("**/*.adoc", { cwd: pagesDir, posix: true })).sort()) {
+    const source = await fs.readFile(path.join(pagesDir, file), "utf8");
+    for (const alias of pageAliases(source)) moved.set(mapSpringAiDocPath(alias), mapSpringAiDocPath(file));
+  }
+  return moved;
+}
+
+/** The pages of this module a page's header names in :page-aliases:. */
+export function pageAliases(source) {
+  // The header: up to the first blank line after the title
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const title = lines.findIndex((line) => /^=\s/.test(line));
+  const end = lines.findIndex((line, i) => i > title && line.trim() === "");
+  const header = lines.slice(0, end < 0 ? lines.length : end);
+  return header
+    .filter((line) => line.startsWith(":page-aliases:"))
+    .flatMap((line) => line.slice(":page-aliases:".length).split(","))
+    .map((alias) => alias.trim())
+    // ROOT:api/x.adoc is this module; another module or component is not a page here
+    .map((alias) => alias.replace(/^ROOT:/, ""))
+    .filter((alias) => alias.endsWith(".adoc") && !alias.includes(":"));
+}
+
 export const springAiStrategy = {
   ...defaultStrategy,
 
   getDocPatterns: () => [`${PAGES_DIR}/**/*.adoc`],
 
   mapDocPath: mapSpringAiDocPath,
+
+  getMovedPages: springAiMovedPages,
 
   postSync: async (repoPath, context, repoConfig) => {
     await syncSpringAiSidebar(repoPath, repoConfig.sidebarId, hasSitePage(repoConfig.docType));

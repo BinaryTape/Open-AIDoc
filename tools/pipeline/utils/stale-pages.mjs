@@ -121,18 +121,33 @@ export async function removeStalePages(repoConfig, cloneDir, { repos, languages 
     stale = previous.filter((page) => !claimed.has(page));
   }
 
+  // Where upstream moved them, asked before their translations go: Koin
+  // finds its removed pages among the translations the site still has.
+  // (Koin asks over the network: only when a page went.)
+  const moved = stale.length > 0 ? await repoConfig.syncStrategy.getMovedPages(cloneDir) : new Map();
+  // A page upstream moved to one it still produces
+  const finalTarget = (page) => {
+    const seen = new Set([page]);
+    let target = moved.get(page);
+    while (target && moved.has(target) && !seen.has(target)) {
+      seen.add(target);
+      target = moved.get(target);
+    }
+    return target && currentSet.has(target) ? target : null;
+  };
+
+  // Only pages that went without a word count: a restructuring upstream
+  // declares (Spring AI 2.1.1 moved 139 of 142 pages, P2-104) is not a broken
+  // clone.
+  const gone = stale.filter((page) => !finalTarget(page));
   const limit = Math.max(MIN_REMOVED_LIMIT, (previous?.length ?? 0) * MAX_REMOVED_SHARE);
-  if (current.length === 0 || stale.length > limit) {
+  if (current.length === 0 || gone.length > limit) {
     // Keep the previous inventory, so the next sync weighs the same pages again.
     result.held = current.length === 0
       ? "upstream produced no pages"
-      : `${stale.length} of ${previous.length} pages would be removed`;
+      : `${gone.length} of ${previous.length} pages would be removed${gone.length < stale.length ? ` (and ${stale.length - gone.length} moved)` : ""}`;
     return result;
   }
-
-  // Where upstream moved them, asked before their translations go: Koin
-  // finds its removed pages among the translations the site still has.
-  const moved = await repoConfig.syncStrategy.getMovedPages(cloneDir);
 
   // Remove the translations of every stale page
   for (const page of stale) {
@@ -163,15 +178,6 @@ export async function removeStalePages(repoConfig, cloneDir, { repos, languages 
   }
 
   // Redirect each stale page upstream moved to a page it still produces
-  const finalTarget = (page) => {
-    const seen = new Set([page]);
-    let target = moved.get(page);
-    while (target && moved.has(target) && !seen.has(target)) {
-      seen.add(target);
-      target = moved.get(target);
-    }
-    return target && currentSet.has(target) ? target : null;
-  };
   const full = (page) => `${repoConfig.docType}/${page}`;
   const staleSet = new Set(stale.map(full));
   const redirects = new Map((await readRedirects(repoConfig)).map((r) => [r.from, r.to]));
