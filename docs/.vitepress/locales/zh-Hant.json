@@ -979,5 +979,7 @@
   "kmp.resources": "資源",
   "kmp.compose-drag-drop": "拖放",
   "kmp.compose-test": "測試 UI",
-  "kmp.compose-mutliplatform-community-libraries": "社群程式庫"
+  "kmp.compose-mutliplatform-community-libraries": "社群程式庫",
+  "glossary.ktor.query_string": "URL 中為指定參數賦值的部分，以 ? 字元開頭。",
+  "glossary.ktor.classpath": "JVM 用來尋找使用者類別和資源的位置清單。"
 }

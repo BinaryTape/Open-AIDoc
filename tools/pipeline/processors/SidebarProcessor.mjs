@@ -72,7 +72,7 @@ export async function syncSidebar(source, docType, baseUrl = '', mapHref = null)
  */
 export async function writeSidebar(docType, sidebarNodes, translateKeys, untitledKeys = new Set()) {
     await generateSidebarJson(docType, sidebarNodes);
-    await generateLocaleJson(translateKeys, untitledKeys);
+    await updateLocaleMessages(translateKeys, untitledKeys);
 }
 
 async function generateSidebarJson(prefix, sidebarNodes) {
@@ -80,7 +80,14 @@ async function generateSidebarJson(prefix, sidebarNodes) {
     await writeJson(sidebarFile, sidebarNodes)
 }
 
-async function generateLocaleJson(translateKeys, untitledKeys = new Set()) {
+/**
+ * Register messages in the locale files: the labels of a sidebar, the terms
+ * of a glossary. New and changed ones are in English until the run
+ * translates the files.
+ * @param {Map<string, string>} translateKeys - Locale key → English text; the unchanged ones are removed
+ * @param {Set<string>} [untitledKeys] - Keys to drop, unless translateKeys has them
+ */
+export async function updateLocaleMessages(translateKeys, untitledKeys = new Set()) {
     const LOCALE_DIR = 'docs/.vitepress/locales';
     // An entry upstream no longer gives a toc-title shows its page's title
     // (config/sidebar.config.ts), unless a label left from before is still there (P3-17)

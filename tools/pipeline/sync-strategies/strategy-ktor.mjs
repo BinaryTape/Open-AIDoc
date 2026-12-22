@@ -8,6 +8,7 @@ import {processMarkdownFile} from "../processors/MarkdownProcessor.mjs";
 import {expandIncludesForTask} from "../utils/writerside-include.mjs";
 import {movedPagesFromTree, pagesOfTree} from "../utils/moved-pages.mjs";
 import {syncLabels} from "../utils/writerside-labels.mjs";
+import {syncGlossary} from "../utils/writerside-glossary.mjs";
 import {copyVersionFile} from "../utils/version-file.mjs";
 
 // lib*.topic files are libraries of snippets included by other topics, not pages.
@@ -51,6 +52,7 @@ export const ktorStrategy = {
         // The versions its pages show (%ktor_version% …), in v.list at the root of the clone
         await copyVersionFile(context, repoConfig, ["v.list"], "ktor.v.list");
         await syncLabels(repoPath, context, repoConfig.docType);
+        await syncGlossary(repoPath, repoConfig.docType);
     },
 
     /**
