@@ -64,6 +64,18 @@ describe('verify-anchors', () => {
     expect(out).toContain('not counting 1 broken upstream too')
   })
 
+  it('knows the links of the other upstreams too, and still counts a new one (P3-67)', () => {
+    page('ja/coil/faq.html', '<h2 id="how-do-i-target-java-8-or-java-11">Java 8</h2>')
+    page('ja/coil/changelog.html', '<a href="/ja/coil/faq#how-do-i-target-java-8">a</a>')
+    expect(run().code).toBe(0)
+
+    page('ja/coil/changelog.html', '<a href="/ja/coil/faq#how-do-i-target-java-8">a</a> <a href="/ja/coil/faq#new">b</a>')
+    const { code, out } = run()
+    expect(code).toBe(1)
+    expect(out).toContain('/ja/coil/faq#new')
+    expect(out).not.toContain('- /ja/coil/faq#how-do-i-target-java-8')
+  })
+
   it('tells when a link broken upstream works again', () => {
     page('spring-ai/api/prompt.html', '<h2 id="stringtemplate">StringTemplate</h2><a href="#stringtemplate">a</a>')
     const { code, out } = run()

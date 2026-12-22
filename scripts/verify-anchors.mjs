@@ -16,16 +16,16 @@ import { readdir, readFile } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// 57 + 4 links to api/mcp/mcp-client-boot-starter-docs#mcp-modern-re-exposed-tools
-// until the page is translated again with its anchor (P3-65): lower to 57 then.
-const BASELINE = 61
+// The 4 links to /spring-ai/api/mcp/mcp-client-boot-starter-docs#mcp-modern-re-exposed-tools
+// (P3-65). The sync to Spring AI 2.1.1 removes that page (P2-104): lower to 0 then.
+const BASELINE = 4
 
 /**
  * Links broken on the official site too: the upstream source points at a
- * section it does not have (checked against Spring AI v2.1.0, P3-65). Keys are
- * the links as the build writes them (lower case, - for _). Not
- * counted, in every language; one that works again is reported, so the entry
- * can go.
+ * section it does not have (checked against Spring AI v2.1.0, P3-65, and the
+ * other official sites on 2026-12-22, P3-67). Keys are the links as the build
+ * writes them (lower case, - for _). Not counted, in every language; one that
+ * works again is reported, so the entry can go.
  */
 const KNOWN_UPSTREAM = new Map([
   ["/spring-ai/api/chatclient#entityparamspec", "the heading's id is _reliability_switches_entityparamspec"],
@@ -38,6 +38,22 @@ const KNOWN_UPSTREAM = new Map([
   // xref:…#_sse_webmvc_server[…] _(deprecated…)_: Asciidoctor reads the two _ as emphasis
   ["/spring-ai/api/mcp/mcp-stdio-sse-server-boot-starter-docs#sse-webmvc-server", "Asciidoctor turns #_sse… into emphasis"],
   ["/spring-ai/api/mcp/mcp-stdio-sse-server-boot-starter-docs#sse-webflux-server", "Asciidoctor turns #_sse… into emphasis"],
+  // Links to kotlinlang.org, insert-koin.io and coil-kt.github.io by their full
+  // address, which the site rewrites to its own pages
+  ["/kotlin/releases#release-details", "the page has no such section"],
+  ["/kotlin/maven#create-jar-file", "the page has no such section"],
+  ["/kotlin/js-project-setup#support-for-es2015-features", "the page has no such section"],
+  ["/kotlin/coroutines-basics#structured-concurrency", "the section is coroutine-scope-and-structured-concurrency"],
+  ["/kotlin/kotlin-evolution-principles#language-and-tooling-releases", "the page has no such section"],
+  ["/kmp/multiplatform-compatibility-guide#rename-of-android-target-to-androidtarget", "the section is android-target-rename"],
+  ["/koin/reference/koin-core/definitions#defining-a-singleton", "the page has no such section"],
+  ["/coil/getting_started#memory-cache", "the page has no such section"],
+  ["/coil/getting_started#image-sampling", "the page has no such section"],
+  ["/coil/faq#how-do-i-target-java-8", "the section is how-do-i-target-java-8-or-java-11"],
+  // koog/prompts/index.md names the nodes; the sections are called otherwise (llm-request-node, ...)
+  ["/koog/nodes-and-components#nodellmrequest", "the page has no such section"],
+  ["/koog/nodes-and-components#nodellmsendtoolresult", "the page has no such section"],
+  ["/koog/nodes-and-components#nodeappendprompt", "the page has no such section"],
 ])
 
 /** /ja/spring-ai/x#y → /spring-ai/x#y */
