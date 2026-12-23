@@ -1,4 +1,4 @@
-{% if not server %}## スキーマの定義{% endif %}
+{% if not server %}## スキーマの定義 {id="defining-the-schema"}{% endif %}
 
 SQLステートメントは、`src/main/sqldelight` 配下の `.sq` ファイルに記述します。
 通常、`.sq` ファイルの最初のステートメントでテーブルを作成しますが、インデックスの作成やデフォルトコンテンツのセットアップも可能です。

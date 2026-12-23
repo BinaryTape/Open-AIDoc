@@ -338,7 +338,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
 - JSON Schemaの場合、`Full` または `Simple` はモデルがサポートしているJSON Schema機能のバリアントを示します
 
 ??? "Google models"
-    #### Google models
+    #### Google models {id="google-models"}
 
     | Model                  | Temperature | JSON Schema | Completion | Multiple Choices | Tools | Tool Choice | Vision (Image) | Vision (Video) | Audio |
     |------------------------|-------------|-------------|------------|------------------|-------|-------------|----------------|----------------|-------|
@@ -351,7 +351,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | Gemini2_0FlashLite001  | ✓           | Full        | ✓          | ✓                | ✓     | ✓           | ✓              | ✓              | ✓     |
 
 ??? "OpenAI models"
-    #### OpenAI models
+    #### OpenAI models {id="openai-models"}
 
     | Model                    | Temperature | JSON Schema | Completion | Multiple Choices | Tools | Tool Choice | Vision (Image) | Vision (Video) | Audio | Speculation | Moderation |
     |--------------------------|-------------|-------------|------------|------------------|-------|-------------|----------------|----------------|-------|-------------|------------|
@@ -373,7 +373,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | Moderation.Omni          | -           | -           | -          | -                | -     | -           | ✓              | -              | -     | -           | ✓          |
 
 ??? "Anthropic models"
-    #### Anthropic models
+    #### Anthropic models {id="anthropic-models"}
 
     | Model      | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) |
     |------------|-------------|-------------|------------|-------|-------------|----------------|
@@ -389,9 +389,9 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | Haiku_3    | ✓           | -           | ✓          | ✓     | ✓           | ✓              |
 
 ??? "Ollama models"
-    #### Ollama models
+    #### Ollama models {id="ollama-models"}
 
-    ##### Meta models
+    ##### Meta models {id="meta-models"}
 
     | Model         | Temperature | JSON Schema | Tools | Moderation |
     |---------------|-------------|-------------|-------|------------|
@@ -400,7 +400,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | LLAMA_4       | ✓           | Simple      | ✓     | -          |
     | LLAMA_GUARD_3 | -           | -           | -     | ✓          |
 
-    ##### Alibaba models
+    ##### Alibaba models {id="alibaba-models"}
 
     | Model              | Temperature | JSON Schema | Tools |
     |--------------------|-------------|-------------|-------|
@@ -409,21 +409,21 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | QWQ                | ✓           | Simple      | ✓     |
     | QWEN_CODER_2_5_32B | ✓           | Simple      | ✓     |
 
-    ##### Groq models
+    ##### Groq models {id="groq-models"}
 
     | Model                     | Temperature | JSON Schema | Tools |
     |---------------------------|-------------|-------------|-------|
     | LLAMA_3_GROK_TOOL_USE_8B  | ✓           | Full        | ✓     |
     | LLAMA_3_GROK_TOOL_USE_70B | ✓           | Full        | ✓     |
 
-    ##### Granite models
+    ##### Granite models {id="granite-models"}
 
     | Model              | Temperature | JSON Schema | Tools | Vision (Image) |
     |--------------------|-------------|-------------|-------|----------------|
     | GRANITE_3_2_VISION | ✓           | Simple      | ✓     | ✓              |
 
 ??? "DeepSeek models"
-    #### DeepSeek models
+    #### DeepSeek models {id="deepseek-models"}
 
     | Model            | Temperature | JSON Schema | Completion | Speculation | Tools | Tool Choice | Vision (Image) |
     |------------------|-------------|-------------|------------|-------------|-------|-------------|----------------|
@@ -431,7 +431,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | DeepSeekReasoner | ✓           | Full        | ✓          | -           | ✓     | ✓           | -              |
 
 ??? "OpenRouter models"
-    #### OpenRouter models
+    #### OpenRouter models {id="openrouter-models"}
 
     | Model               | Temperature | JSON Schema | Completion | Speculation | Tools | Tool Choice | Vision (Image) |
     |---------------------|-------------|-------------|------------|-------------|-------|-------------|----------------|
@@ -465,12 +465,12 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | Gemini2_5Pro        | ✓           | Full        | ✓          | ✓           | ✓     | ✓           | ✓              |
 
 ??? "Bedrock models"
-    #### Bedrock models
+    #### Bedrock models {id="bedrock-models"}
 
     BedrockモデルはAWS Bedrockを通じてアクセスされ、InvokeModelまたはConverse APIのいずれかを使用します。
     **(C)** が付いているモデルはConverse専用であり、`BedrockAPIMethod.Converse`が必要です。
 
-    ##### Anthropic Claude (via Bedrock)
+    ##### Anthropic Claude (via Bedrock) {id="anthropic-claude-via-bedrock"}
 
     | Model                       | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |-----------------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
@@ -486,7 +486,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | AnthropicClaude4_5Haiku     | ✓           | -           | ✓          | ✓     | ✓           | ✓              | ✓        |
     | AnthropicClaude3Haiku       | ✓           | -           | ✓          | ✓     | ✓           | ✓              | ✓        |
 
-    ##### Amazon Nova
+    ##### Amazon Nova {id="amazon-nova"}
 
     | Model            | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
@@ -495,7 +495,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | AmazonNovaPro    | ✓           | -           | ✓          | ✓     | -           | -              | -        |
     | AmazonNovaPremier| ✓           | -           | ✓          | ✓     | -           | -              | -        |
 
-    ##### Meta Llama (via Bedrock)
+    ##### Meta Llama (via Bedrock) {id="meta-llama-via-bedrock"}
 
     | Model                    | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |--------------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
@@ -510,27 +510,27 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | MetaLlama3_0_70BInstruct | ✓           | -           | ✓          | -     | -           | -              | -        |
     | MetaLlama3_0_8BInstruct  | ✓           | -           | ✓          | -     | -           | -              | -        |
 
-    ##### Moonshot Kimi (Converse-only)
+    ##### Moonshot Kimi (Converse-only) {id="moonshot-kimi-converse-only"}
 
     | Model                          | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |--------------------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
     | MoonshotKimiK2_5 **(C)**       | ✓           | -           | ✓          | ✓     | ✓           | ✓              | -        |
     | MoonshotKimiK2Thinking **(C)** | ✓           | -           | ✓          | ✓     | ✓           | -              | -        |
 
-    ##### MiniMax (Converse-only)
+    ##### MiniMax (Converse-only) {id="minimax-converse-only"}
 
     | Model               | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |---------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
     | MiniMaxM2_5 **(C)** | ✓           | -           | ✓          | ✓     | ✓           | -              | -        |
 
-    ##### OpenAI GPT-OSS (Converse-only)
+    ##### OpenAI GPT-OSS (Converse-only) {id="openai-gpt-oss-converse-only"}
 
     | Model                    | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |--------------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
     | OpenAIGptOss120B **(C)** | ✓           | Full        | ✓          | ✓     | ✓           | -              | -        |
     | OpenAIGptOss20B **(C)**  | ✓           | Full        | ✓          | ✓     | ✓           | -              | -        |
 
-    ##### Google Gemma 3 (Converse-only)
+    ##### Google Gemma 3 (Converse-only) {id="google-gemma-3-converse-only"}
 
     | Model                      | Temperature | JSON Schema | Completion | Tools | Tool Choice | Vision (Image) | Document |
     |----------------------------|-------------|-------------|------------|-------|-------------|----------------|----------|
@@ -538,7 +538,7 @@ LLM機能（capabilities）は、大規模言語モデルがサポートでき�
     | GoogleGemma3_12BIt **(C)** | ✓           | Full        | ✓          | ✓     | ✓           | ✓              | ✓        |
     | GoogleGemma3_4BIt **(C)**  | ✓           | -           | ✓          | ✓     | ✓           | ✓              | -        |
 
-    ##### Embedding Models
+    ##### Embedding Models {id="embedding-models"}
 
     | Model                      | Embed |
     |----------------------------|-------|

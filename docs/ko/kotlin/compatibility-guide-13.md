@@ -16,7 +16,7 @@ _[언어의 현대성 유지](kotlin-evolution-principles.md)_와 _[편안한 �
 
 ## 호환되지 않는 변경 사항 {id="incompatible-changes"}
 
-### &lt;clinit&gt; 호출과 관련한 생성자 인자의 평가 순서 {id="evaluation-order-of-constructor-arguments-regarding-lt-clinit-gt-call"}
+### &lt;clinit&gt; 호출과 관련한 생성자 인자의 평가 순서 {id="evaluation-order-of-constructor-arguments-regarding-clinit-call"}
 
 > **이슈**: [KT-19532](https://youtrack.jetbrains.com/issue/KT-19532)
 >

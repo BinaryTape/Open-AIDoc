@@ -123,7 +123,7 @@ when (value) {
 
 公共 Kotlin 标准库的 `kotlin.ranges` 软件包中将引入以下新类型和操作：
 
-##### 新的 OpenEndRange&lt;T&gt; 接口 {id="new-openendrange-lt-t-gt-interface"}
+##### 新的 OpenEndRange&lt;T&gt; 接口 {id="new-openendrange-t-interface"}
 
 用于表示左闭右开区间的新接口与现有的 `ClosedRange<T>` 接口非常相似：
 
@@ -156,7 +156,7 @@ class IntRange : IntProgression(...), ClosedRange<Int>, OpenEndRange<Int> {
 
 将为目前定义了 `rangeTo` 运算符的相同类型和组合提供 `rangeUntil` 运算符。出于原型设计目的，我们目前将它们作为扩展函数提供，但为了保持一致性，我们计划在稳定左闭右开区间 API 之前将它们改为成员函数。
 
-#### 如何启用 ..&lt; 运算符 {id="how-to-enable-the-lt-operator"}
+#### 如何启用 ..&lt; 运算符 {id="how-to-enable-the-operator"}
 
 要使用 `..<` 运算符或为你自己的类型实现该运算符约定，请启用 `-language-version 1.8` 编译器选项。
 

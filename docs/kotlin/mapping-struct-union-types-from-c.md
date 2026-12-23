@@ -138,7 +138,7 @@ void union_by_pointer(MyUnion* u) {}
 
 Kotlin 提供了一个便捷的 API 来创建和使用这些类型。让我们看看如何在实践中使用它。
 
-### 创建 CValue&lt;T&gt; {id="create-a-cvalue-lt-t-gt"}
+### 创建 CValue&lt;T&gt; {id="create-a-cvalue-t"}
 
 `CValue<T>` 类型用于向 C 函数调用传递按值形参。使用 `cValue` 函数来创建 `CValue<T>` 实例。该函数需要一个[带有接收者的 lambda 函数](lambdas.md#function-literals-with-receiver)来原地初始化底层的 C 类型。该函数的声明如下：
 
@@ -171,7 +171,7 @@ fun callValue() {
 }
 ```
 
-### 将 struct 和 union 创建为 CValuesRef&lt;T&gt; {id="create-struct-and-union-as-cvaluesref-lt-t-gt"}
+### 将 struct 和 union 创建为 CValuesRef&lt;T&gt; {id="create-struct-and-union-as-cvaluesref-t"}
 
 在 Kotlin 中，`CValuesRef<T>` 类型用于传递 C 函数的指针类型形参。要在原生内存中分配 `MyStruct` 和 `MyUnion`，请对 `kotlinx.cinterop.NativePlacement` 类型使用以下扩展函数：
 
@@ -219,7 +219,7 @@ fun callRef() {
 
 由于内存是在 `memScoped {}` 块内管理的，它会在块结束时自动释放。避免在此作用域之外使用指针，以防止访问已释放的内存。如果你需要更长周期的分配（例如用于 C 库中的缓存），请考虑使用 `Arena()` 或 `nativeHeap`。
 
-### CValue&lt;T&gt; 与 CValuesRef&lt;T&gt; 之间的转换 {id="conversion-between-cvalue-lt-t-gt-and-cvaluesref-lt-t-gt"}
+### CValue&lt;T&gt; 与 CValuesRef&lt;T&gt; 之间的转换 {id="conversion-between-cvalue-t-and-cvaluesref-t"}
 
 有时你需要在一次函数调用中将结构体作为值传递，然后在另一次调用中将同一个结构体作为引用传递。
 

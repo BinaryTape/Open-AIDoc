@@ -16,7 +16,7 @@
 
 ## 不兼容变更 {id="incompatible-changes"}
 
-### 关于 &lt;clinit&gt; 调用的构造函数参数求值顺序 {id="evaluation-order-of-constructor-arguments-regarding-lt-clinit-gt-call"}
+### 关于 &lt;clinit&gt; 调用的构造函数参数求值顺序 {id="evaluation-order-of-constructor-arguments-regarding-clinit-call"}
 
 > **问题**：[KT-19532](https://youtrack.jetbrains.com/issue/KT-19532)
 >

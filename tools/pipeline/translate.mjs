@@ -6,7 +6,7 @@ import pLimit from "p-limit";
 import { toContentRelPath } from "../../shared/content-paths.ts";
 import { DOC_FRAMEWORKS } from "../../shared/doc-frameworks.ts";
 import { loadPageCheck } from "./utils/page-check.mjs";
-import { applySourceAnchors } from "./utils/heading-anchors.mjs";
+import { applySourceAnchors, applySourceChapterIds } from "./utils/heading-anchors.mjs";
 import { applySourceLinkAnchors } from "./utils/link-anchors.mjs";
 import { restoreTitleComment } from "./utils/title-comment.mjs";
 import { unwrapCodedTags } from "./utils/coded-tags.mjs";
@@ -515,7 +515,7 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null, fra
     );
   }
   // ...and a link whose anchor was translated with its text points at no heading.
-  const linked = applySourceLinkAnchors(anchored.content, source);
+  const linked = applySourceLinkAnchors(applySourceChapterIds(anchored.content, source).content, source);
 
   // One page the site cannot compile stops the whole site from building.
   const buildProblems = pageCheck ? await pageCheck(pagePath(targetPath), linked.content) : [];

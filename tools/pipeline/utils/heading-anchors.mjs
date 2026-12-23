@@ -14,6 +14,16 @@
 // spaces and more under a nested one, and is a fence all the same.
 const FENCE = /^\s*(`{3,}|~{3,})(.*)$/
 const ATX = /^(\s{0,3})(#{1,6})\s+(.*)$/
+// A heading in a Jinja condition: `{% if not server %}## Defining the Schema{% endif %}`
+// (SQLDelight's index_schema_sq.md)
+const CONDITIONAL_ATX = /^(\{%[^%]*%\})(#{1,6})\s+(.*?)(\{%[^%]*%\})\s*$/
+// The underline of a setext heading, and a line that can be the text of one:
+// no list, quote, table, heading, HTML or attribute line
+const SETEXT = /^\s{0,3}(=+|-{2,})\s*$/
+const SETEXT_TEXT = /^\s{0,3}(?![-*+>|#<{]|\d+[.)]\s|\[\/\/\])\S/
+// What opens an indented block in MkDocs: `??? "Google models"`, `!!! note`,
+// `=== "Kotlin"`. Its content is indented by four more spaces, headings too.
+const MK_CONTAINER = /^(\s*)(?:\?\?\?\+?|!!!|===)\s+\S/
 const ATTR_BLOCK = /\s*\{([^{}]*)\}\s*$/
 // markdown-it-attrs syntax: `#id`, `.class`, `key`, `key=value`, `key="value"`.
 // Heading text can end in braces of its own — `-target {es5|es2015|es2020}`,
@@ -82,12 +92,11 @@ export function headingAnchor(text, framework) {
  * @returns {string[]}
  */
 export function upstreamAnchors(headings, framework) {
-  const explicit = headings.map((h) => h.attrs?.match(/\bid="([^"]+)"|(?:^|\s)#([\w-]+)/))
-  const explicitId = (m) => m && (m[1] ?? m[2])
+  const explicit = headings.map((h) => explicitIdOf(h.attrs))
   if (framework === 'MKDocs') {
-    const used = new Set(explicit.map(explicitId).filter(Boolean))
+    const used = new Set(explicit.filter(Boolean))
     return headings.map((h, i) => {
-      const own = explicitId(explicit[i])
+      const own = explicit[i]
       if (own) return own
       let id = headingAnchor(h.text, framework)
       while (used.has(id) || !id) {
@@ -101,7 +110,7 @@ export function upstreamAnchors(headings, framework) {
   if (framework === 'Docusaurus') {
     const occurrences = new Map()
     return headings.map((h, i) => {
-      const own = explicitId(explicit[i])
+      const own = explicit[i]
       if (own) return own
       const base = headingAnchor(h.text, framework)
       let id = base
@@ -113,38 +122,92 @@ export function upstreamAnchors(headings, framework) {
       return id
     })
   }
-  return headings.map((h, i) => explicitId(explicit[i]) ?? headingAnchor(h.text, framework))
+  return headings.map((h, i) => explicit[i] ?? headingAnchor(h.text, framework))
 }
 
 /**
- * Heading lines outside fenced code blocks, in document order.
- * `attrs` is the trailing `{...}` block, if the heading carries one.
+ * Headings outside fenced code blocks, in document order: ATX ones, those in
+ * an MkDocs block or a Jinja condition, and setext ones (P3-57).
+ * `attrs` is the trailing `{...}` block, if the heading carries one;
+ * `attrsLine` its line when it stands alone below the heading, as Writerside
+ * allows (`### Types` / `{id="type-operations"}`), and `attrsBelow` what it
+ * holds. `prefix` and `suffix` are
+ * what surrounds the text on its line.
  */
 export function listHeadings(markdown) {
   const lines = markdown.split('\n')
   const code = codeLines(lines)
+  const commented = commentLines(lines, code)
   const headings = []
+  let containers = [] // indentation of the content of each open MkDocs block
+  const bodyStart = lines[0]?.trim() === '---' ? lines.findIndex((line, i) => i > 0 && line.trim() === '---') + 1 : 0
 
-  for (let index = 0; index < lines.length; index++) {
-    if (code[index]) continue
+  for (let index = bodyStart; index < lines.length; index++) {
+    if (code[index] || commented[index]) continue
+    const line = lines[index]
+    const add = (level, prefix, rest, suffix = '') => {
+      if (SNIPPET_MARKER.test(rest.trim())) return
+      const attrMatch = matchAttrBlock(rest)
+      const below = !suffix && /^\s*\{.*\}\s*$/.test(lines[index + 1] ?? '')
+        ? matchAttrBlock(lines[index + 1])
+        : null
+      headings.push({
+        index,
+        level,
+        prefix,
+        suffix,
+        text: attrMatch ? rest.slice(0, attrMatch.index) : rest,
+        attrs: attrMatch ? attrMatch[1] : below ? below[1] : null,
+        attrsLine: below ? index + 1 : null,
+        attrsBelow: below ? below[1] : null,
+      })
+    }
 
-    const match = lines[index].match(ATX)
-    if (!match) continue
+    const indent = line.match(/^\s*/)[0].length
+    if (line.trim()) containers = containers.filter((content) => indent >= content)
+    const container = line.match(MK_CONTAINER)
+    if (container) {
+      containers.push(container[1].length + 4)
+      continue
+    }
 
-    const [, indent, hashes, rest] = match
-    if (SNIPPET_MARKER.test(rest.trim())) continue
-
-    const attrMatch = matchAttrBlock(rest)
-    headings.push({
-      index,
-      indent,
-      level: hashes.length,
-      text: attrMatch ? rest.slice(0, attrMatch.index) : rest,
-      attrs: attrMatch ? attrMatch[1] : null,
-    })
+    const content = containers.at(-1) ?? 0
+    const atx = line.slice(content).match(ATX)
+    if (atx) {
+      add(atx[2].length, `${line.slice(0, content)}${atx[1]}${atx[2]} `, atx[3])
+      continue
+    }
+    const conditional = line.match(CONDITIONAL_ATX)
+    if (conditional) {
+      add(conditional[2].length, `${conditional[1]}${conditional[2]} `, conditional[3], conditional[4])
+      continue
+    }
+    const underline = lines[index + 1]?.match(SETEXT)
+    if (underline && SETEXT_TEXT.test(line) && !lines[index - 1]?.trim()) {
+      add(underline[1][0] === '=' ? 1 : 2, line.match(/^\s*/)[0], line.trimStart())
+    }
   }
 
   return headings
+}
+
+/**
+ * For each line, whether it is inside an HTML comment that opened on a line
+ * before: kotlin's compatibility guides keep a template in one, `### Title`,
+ * which a translation may drop. A comment that never ends hides nothing.
+ */
+function commentLines(lines, code) {
+  const commented = lines.map(() => false)
+  for (let i = 0; i < lines.length; i++) {
+    if (code[i]) continue
+    const open = lines[i].lastIndexOf('<!--')
+    if (open < 0 || lines[i].includes('-->', open)) continue
+    const end = lines.findIndex((line, j) => j > i && line.includes('-->'))
+    if (end < 0) break
+    commented.fill(true, i + 1, end + 1)
+    i = end
+  }
+  return commented
 }
 
 /**
@@ -187,6 +250,10 @@ export function codeLines(lines) {
  * see pairHeadings: only the headings whose counterpart is certain get an
  * anchor. A wrong anchor is worse than a missing one.
  *
+ * A heading that already has an id keeps it when the structures disagree;
+ * otherwise an id unlike upstream's is one the translation changed
+ * (`deferred_session_retrieval`) or an earlier rule gave, and is replaced.
+ *
  * @param {{framework?: string}} [options] - The documentation's framework (headingAnchor)
  * @returns {{content: string, added: number, drift: string | null, unpaired: number}}
  *   `drift` describes how the structures disagree, `unpaired` counts the
@@ -199,7 +266,7 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
 
   const lines = translated.split('\n')
   const used = new Set(
-    targetHeadings.map((h) => h.attrs?.match(/\bid="([^"]+)"/)?.[1]).filter(Boolean)
+    targetHeadings.map((h) => explicitIdOf(h.attrs)).filter(Boolean)
   )
   const titleAnchor = documentTitleAnchor(translated, framework)
   if (titleAnchor) used.add(titleAnchor)
@@ -215,11 +282,12 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
     if (h1.level !== 1) return
     const plain = headingAnchor(h1.text, framework)
     const repeat = sourceHeadings.slice(i + 1).find(
-      (h) => h.level > 1 && !(h.attrs && /\bid=|(^|\s)#/.test(h.attrs)) && headingAnchor(h.text, framework) === plain
+      (h) => h.level > 1 && !explicitIdOf(h.attrs) && headingAnchor(h.text, framework) === plain
     )
     if (repeat && plain && anchors.get(h1) === plain) anchors.set(repeat, plain)
   })
   let added = 0
+  const dropped = new Set() // lines whose attributes went to the heading above
 
   targetHeadings.forEach((target, i) => {
     const from = pairs.get(i)
@@ -228,9 +296,26 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
     // attribute block there leaks into the browser tab. Nothing links to a
     // page's own title anchor anyway.
     if (target.level === 1) return
-    if (target.attrs && /(^|\s)(id=|#)/.test(target.attrs)) return
 
     const anchor = anchors.get(from)
+    const own = explicitIdOf(target.attrs)
+    if (own) {
+      const replace = anchor && own !== anchor && !drift && !used.has(anchor)
+      // Its attributes on the line below, or a copy of its id left there
+      const stray =
+        target.attrsLine !== null &&
+        (target.attrs === target.attrsBelow || explicitIdOf(target.attrsBelow) === (replace ? anchor : own))
+      if (!stray && !replace) return
+      if (replace) {
+        used.delete(own)
+        used.add(anchor)
+      }
+      const attrs = target.attrs.trim().replace(EXPLICIT_ID, (whole, space) => `${space}id="${replace ? anchor : own}"`)
+      lines[target.index] = `${target.prefix}${target.text.trimEnd()} {${attrs}}${target.suffix}`
+      if (stray) dropped.add(target.attrsLine)
+      added++
+      return
+    }
     // A heading with no ASCII word characters (an upstream heading that is
     // itself CJK, say) has no anchor worth preserving.
     if (!anchor) return
@@ -240,19 +325,47 @@ export function applySourceAnchors(translated, source, { framework } = {}) {
     if (used.has(anchor)) return
     used.add(anchor)
 
-    const hashes = '#'.repeat(target.level)
     const text = target.text.trimEnd()
     const attrs = target.attrs ? `${target.attrs.trim()} id="${anchor}"` : `id="${anchor}"`
-    lines[target.index] = `${target.indent}${hashes} ${text} {${attrs}}`
+    lines[target.index] = `${target.prefix}${text} {${attrs}}${target.suffix}`
+    if (target.attrsLine !== null && target.attrs === target.attrsBelow) dropped.add(target.attrsLine)
     added++
   })
 
   return {
-    content: lines.join('\n'),
+    content: lines.filter((_, i) => !dropped.has(i)).join('\n'),
     added,
     drift,
     unpaired: targetHeadings.length - pairs.size,
   }
+}
+
+const CHAPTER = /<(?:chapter|procedure)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g
+const CHAPTER_ID = /(\sid\s*=\s*)(["'])(.*?)\2/
+
+/**
+ * Give the `<chapter>` and `<procedure>` tags of a translation the ids of the
+ * source: they are the anchors of a Writerside topic, and a translation can
+ * change one (`will-stop-writing-swift` for `will-you-stop-…`, P3-57). Only
+ * when the tags match one for one, with an id on the same ones.
+ * @returns {{content: string, restored: number}}
+ */
+export function applySourceChapterIds(translated, source) {
+  const idsOf = (text) => [...text.matchAll(CHAPTER)].map(([tag]) => tag.match(CHAPTER_ID)?.[3] ?? null)
+  const wanted = idsOf(source)
+  const own = idsOf(translated)
+  if (wanted.length !== own.length || wanted.some((id, i) => (id === null) !== (own[i] === null))) {
+    return { content: translated, restored: 0 }
+  }
+  let i = 0
+  let restored = 0
+  const content = translated.replace(CHAPTER, (tag) => {
+    const id = wanted[i]
+    if (id === own[i++]) return tag
+    restored++
+    return tag.replace(CHAPTER_ID, (_, start, quote) => `${start}${quote}${id}${quote}`)
+  })
+  return { content, restored }
 }
 
 /**
@@ -320,6 +433,14 @@ function matches(source, target) {
   )
 }
 
+const EXPLICIT_ID = /(^|\s)(?:id=(?:"([^"]*)"|'([^']*)'|([^\s"']+))|#([\w-]+))/
+
+/** The id an attribute block sets, if any. */
+function explicitIdOf(attrs) {
+  const match = attrs?.match(EXPLICIT_ID)
+  return match ? (match[2] ?? match[3] ?? match[4] ?? match[5]) || null : null
+}
+
 /** The trailing `{...}` of a heading, when it is an attribute block and not text. */
 function matchAttrBlock(rest) {
   const match = rest.match(ATTR_BLOCK)
@@ -336,8 +457,12 @@ function documentTitleAnchor(markdown, framework) {
   return ''
 }
 
+const ENTITIES = { lt: '<', gt: '>', amp: '&', quot: '"' }
+
 function stripInlineMarkup(text) {
   return text
+    // `CValue&lt;T&gt;` reads CValue<T>: `cvalue-t`, not `cvalue-lt-t-gt` (P3-57)
+    .replace(/&(lt|gt|amp|quot);/g, (_, name) => ENTITIES[name])
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1') // links and images
     .replace(/`([^`]*)`/g, '$1') // inline code
     // Emphasis. An underscore inside a word is text, not emphasis (CommonMark):

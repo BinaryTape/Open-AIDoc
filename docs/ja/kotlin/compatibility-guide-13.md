@@ -17,7 +17,7 @@ _[言語をモダンに保つこと](kotlin-evolution-principles.md)_ と _[快�
 
 ## 互換性のない変更 {id="incompatible-changes"}
 
-### &lt;clinit&gt; 呼び出しに関するコンストラクタ引数の評価順序 {id="evaluation-order-of-constructor-arguments-regarding-lt-clinit-gt-call"}
+### &lt;clinit&gt; 呼び出しに関するコンストラクタ引数の評価順序 {id="evaluation-order-of-constructor-arguments-regarding-clinit-call"}
 
 > **Issue**: [KT-19532](https://youtrack.jetbrains.com/issue/KT-19532)
 >
