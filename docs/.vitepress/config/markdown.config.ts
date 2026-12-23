@@ -37,6 +37,7 @@ import markdownItWsVideo from "../plugins/markdown/writerside/markdown-it-ws-vid
 import markdownItWsEditInfo from "../plugins/markdown/writerside/markdown-it-ws-edit-info"
 import markdownItWsTable from "../plugins/markdown/writerside/markdown-it-ws-table"
 import markdownItWsExternalLink from "../plugins/markdown/writerside/markdown-it-ws-external-link"
+import markdownItWsLinkTooltip from "../plugins/markdown/writerside/markdown-it-ws-link-tooltip"
 import { markdownItRewriteLinks } from '../plugins/markdown/writerside/markdown-it-ws-inline-link'
 
 // ===== MkDocs plugins =====
@@ -208,6 +209,8 @@ export function registerMarkdownPlugins(md: any) {
   md.use(markdownItWsEditInfo)
   md.use(markdownItWsTable)
   md.use(markdownItWsExternalLink)
+  // After the link rewriter and the button links, which have no tooltip (P2-95)
+  md.use(markdownItWsLinkTooltip)
 
   // Auto-titling (must be registered last as it overrides md.parse)
   md.use(markdownItAutoTitle)

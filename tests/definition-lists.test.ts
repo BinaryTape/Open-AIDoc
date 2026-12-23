@@ -24,7 +24,7 @@ describe('a Markdown definition list (a term, then ": definition" on the next li
     expect(html.match(/<dl/g)).toHaveLength(1)
     expect(html).toContain('<dt><code>logger</code></dt>')
     expect(html).toContain('<dt><code>format</code></dt>')
-    expect(html).toMatch(/<dd>Specifies a <a href="#choose_logger"><code>Logger<\/code><\/a> instance\.<\/dd>/)
+    expect(html).toMatch(/<dd>Specifies a <a href="#choose_logger"[^>]*><code>Logger<\/code><\/a> instance\.<\/dd>/)
     expect(html).not.toContain(': Specifies')
   })
 
