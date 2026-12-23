@@ -396,7 +396,7 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
 }
 
 /* A term with its definition in the title (P2-71) */
-.vp-doc .ws-tooltip {
+.vp-doc .ws-tooltip[title] {
   text-decoration: underline dotted;
   text-underline-offset: 4px;
   cursor: help;

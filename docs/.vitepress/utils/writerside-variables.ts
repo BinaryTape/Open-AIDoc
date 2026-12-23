@@ -34,7 +34,7 @@ export function pageVariables(source: string): Record<string, string> {
 }
 
 /** The source file (`ja/ktor/server-cors.md`) a link of the page at `relativePath` points at. */
-function linkTarget(relativePath: string, href: string): string {
+export function linkTarget(relativePath: string, href: string): string {
   const target = href.replace(/[?#].*$/, '').replace(/\.(md|html)$/, '')
   // `//server-cors`: the sync pipeline's form of a page of the same doc set
   if (target.startsWith('//')) return path.posix.join(path.posix.dirname(relativePath), `${target.slice(2)}.md`)
@@ -45,10 +45,15 @@ function linkTarget(relativePath: string, href: string): string {
 }
 
 /** Text out of Writerside or Markdown markup, for an attribute. */
-function plainText(markup: string): string {
+export function plainText(markup: string): string {
   return markup
+    // `receive<String>()` in code is text, not a tag
+    .replace(/`([^`]*)`/g, (code) => code.replace(/</g, '&lt;').replace(/>/g, '&gt;'))
     .replace(/<[^>]+>/g, '')
-    .replace(/!?\[([^\]]*)]\([^)]*\)/g, '$1')
+    // An address may hold a pair of brackets: `…/Darwin_(operating_system)`
+    .replace(/!?\[([^\]]*)]\((?:[^()]|\([^()]*\))*\)/g, '$1')
+    // [text][reference], [reference]
+    .replace(/!?\[([^\][]+)](?:\[[^\]]*])?/g, '$1')
     .replace(/(\*\*|__)(.+?)\1/g, '$2')
     .replace(/(^|\s)[*_]([^*_\s][^*_]*?)[*_](?=\s|$|[.,;:!?)])/g, '$1$2')
     .replace(/`([^`]*)`/g, '$1')
@@ -125,7 +130,7 @@ export function resolveLinkSummaries(
 
 // Pages by path, read again when the file changes (dev server)
 const pages = new Map<string, { mtime: number, source: string }>()
-function readDocsPage(relativePath: string): string | null {
+export function readDocsPage(relativePath: string): string | null {
   const file = path.resolve('docs', relativePath)
   if (!fs.existsSync(file)) return null
   const mtime = fs.statSync(file).mtimeMs
