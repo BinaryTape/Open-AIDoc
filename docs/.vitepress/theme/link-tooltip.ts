@@ -16,6 +16,8 @@ export function useLinkTooltip() {
   const route = useRoute()
   let tip: HTMLElement | undefined
   let current: HTMLElement | undefined
+  // The line of the link the tooltip is at, for a link over two lines
+  let lineIndex = 0
   let timer: ReturnType<typeof setTimeout> | undefined
 
   function element(): HTMLElement {
@@ -39,19 +41,23 @@ export function useLinkTooltip() {
     t.classList.remove('ws-tooltip-leave-active', 'ws-tooltip-leave-to', 'ws-tooltip-enter-active')
     t.textContent = link.dataset.tooltip ?? ''
     t.style.display = ''
-    const lines = [...link.getClientRects()]
-    // A link over two lines: the line under the pointer
-    const line = lines.find((r) => pointerY !== undefined && pointerY >= r.top && pointerY <= r.bottom) ?? lines[0]
-    if (!line) return hide()
-    const { x, y, below } = tooltipPosition(line, { width: t.offsetWidth, height: t.offsetHeight }, document.documentElement.clientWidth)
-    t.dataset.placement = below ? 'bottom' : 'top'
-    t.style.left = `${x}px`
-    t.style.top = `${y}px`
+    lineIndex = Math.max(0, [...link.getClientRects()].findIndex((r) => pointerY !== undefined && pointerY >= r.top && pointerY <= r.bottom))
+    place()
     t.classList.add('ws-tooltip-enter-from')
     void t.offsetWidth
     t.classList.add('ws-tooltip-enter-active')
     t.classList.remove('ws-tooltip-enter-from')
     link.setAttribute('aria-describedby', t.id)
+  }
+
+  /** Over the link; again when the page scrolls, as it does to a link the keyboard moves to */
+  function place() {
+    const line = current?.getClientRects()[lineIndex]
+    if (!line || !tip) return
+    const { x, y, below } = tooltipPosition(line, { width: tip.offsetWidth, height: tip.offsetHeight }, document.documentElement.clientWidth)
+    tip.dataset.placement = below ? 'bottom' : 'top'
+    tip.style.left = `${x}px`
+    tip.style.top = `${y}px`
   }
 
   function release() {
@@ -85,8 +91,7 @@ export function useLinkTooltip() {
     document.addEventListener('focusout', hide)
     document.addEventListener('click', hide)
     document.addEventListener('keydown', onKey)
-    // It does not move with the page
-    window.addEventListener('scroll', hide, { passive: true })
+    window.addEventListener('scroll', place, { passive: true })
     watch(() => route.path, hide)
   })
   onUnmounted(() => {
@@ -95,7 +100,7 @@ export function useLinkTooltip() {
     document.removeEventListener('focusout', hide)
     document.removeEventListener('click', hide)
     document.removeEventListener('keydown', onKey)
-    window.removeEventListener('scroll', hide)
+    window.removeEventListener('scroll', place)
     clearTimeout(timer)
     tip?.remove()
   })
