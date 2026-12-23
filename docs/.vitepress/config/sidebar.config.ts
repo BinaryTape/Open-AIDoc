@@ -38,6 +38,9 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
             collapsed: node.collapsed ?? undefined,
         };
 
+        const footerText = framework === 'Writerside' && node.link ? pageTitle(relativePrefixDir, node.link, variables) : null;
+        if (footerText && footerText !== out.text) out.docFooterText = footerText;
+
         if (node.include) {
             const includedSidebarPath = `docs/.vitepress/sidebar/${node.include}.sidebar.json`;
             const fallbackDocPath = path.join(relativePrefixDir, `${node.include}.md`);
@@ -120,6 +123,17 @@ export function getPageStatus(rootDir: string, filePath: string, locale: Record<
     if (!label) return '';
     const escaped = label.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     return `<span class="mk-status mk-status--${status}" role="img" title="${escaped}" aria-label="${escaped}"></span>`;
+}
+
+/**
+ * The title of a Writerside page, for the links to the previous and the next
+ * page: kotlinlang.org and ktor.io name a page there by its title, not by its
+ * label in the sidebar, which can be a mere "Overview" (P2-76). The sites of
+ * the other frameworks show the label. As HTML, which VitePress puts it in as.
+ */
+function pageTitle(rootDir: string, filePath: string, variables: Record<string, string>) {
+    const title = getTitleFromMarkdown('Writerside', rootDir, filePath.replace(/[?#].*$/, ''));
+    return title && substituteVariables(title, variables).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;');
 }
 
 function getWritersideTitle(content: string) {

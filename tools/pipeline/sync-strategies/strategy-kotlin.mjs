@@ -11,8 +11,10 @@ import {expandCodeSnippetsInDir, snippetsDirOf} from "../processors/MarkdownProc
 import {copyVersionFile as copyVariables} from "../utils/version-file.mjs";
 import {copyHiddenFiles, HIDDEN_FILES_DIR} from "../utils/hidden-files.mjs";
 
-// Upstream pages the site leaves out
-const REDUNDANT_FILES = ["kotlin-mascot.md", "debugging.md"];
+// Upstream pages the site leaves out. The last two are in kr.tree but 404 on
+// kotlinlang.org (P3-51). Their marks, hidden="true" and <no-index/>, do not
+// tell: js-react and code-style-migration-guide have both and are published.
+const REDUNDANT_FILES = ["kotlin-mascot.md", "debugging.md", "test-page.md", "components-stability-pre-1.4.md"];
 
 /**
  * The Kotlin tree links Multiplatform pages by their kotlinlang.org address
