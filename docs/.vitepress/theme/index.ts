@@ -18,6 +18,7 @@ import { startAos, usesAos } from './home-aos'
 import HomeLayout from './layout/Home.vue' // 调整路径，如果它在子目录，例如 './layouts/MyHomeLayout.vue'
 import { createI18n } from '../utils/i18n-utils'
 import Breadcrumbs from "../component/Breadcrumbs.vue";
+import DocVersion from '../component/DocVersion.vue'
 
 export default {
   extends: DefaultTheme,
@@ -32,7 +33,7 @@ export default {
       useSidebarActiveItem()
       return () => h(DefaultTheme.Layout, null, {
         // https://vitepress.dev/guide/extending-default-theme#layout-slots
-        'doc-before': () => h(Breadcrumbs),
+        'doc-before': () => [h(Breadcrumbs), h(DocVersion)],
       })
     },
   }),

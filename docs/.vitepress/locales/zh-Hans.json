@@ -743,6 +743,7 @@
   "progress.start-over": "重新开始",
   "progress.completed": "已完成",
   "page.last-modified": "最后修改：",
+  "page.doc-version": "版本：",
   "admonition.note": "注意",
   "admonition.abstract": "摘要",
   "admonition.info": "信息",

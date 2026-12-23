@@ -3,8 +3,11 @@ import fs from "fs-extra";
 import { glob } from "glob";
 import { defaultStrategy } from "./strategy.mjs";
 import { writeSidebar } from "../processors/SidebarProcessor.mjs";
-import { fetchKoinSnapshot, koinSidebar, pageFiles, siteRedirects } from "../utils/koin-llms.mjs";
+import { fetchKoinSnapshot, koinDocsVersion, koinSidebar, pageFiles, siteRedirects } from "../utils/koin-llms.mjs";
 import { snapshotSource } from "../utils/snapshot-source.mjs";
+
+/** The version shown above the title of the Koin pages (docs/.vitepress/utils/doc-version.ts) */
+export const VERSION_FILE = "docs/.vitepress/variables/koinVer.json";
 
 /** Page file in the clone (docs/intro/index.md) → path under /docs/ on the site (intro). */
 const urlOf = (file) => file.replace(/^docs\//, "").replace(/\.md$/, "").replace(/(^|\/)index$/, "");
@@ -50,12 +53,32 @@ export const koinStrategy = {
   /**
    * @override
    * The sidebar follows the groups and order of llms.txt, the index of the
-   * site's sidebar.
+   * site's sidebar. The version of the documentation is in it too.
    */
-  postSync: async (repoPath) => {
+  postSync: async (repoPath, context) => {
     await syncKoinSidebar(repoPath);
+    await syncKoinVersion(repoPath, context);
   },
 };
+
+/**
+ * Write the version the documentation is for, from llms.txt in the snapshot.
+ * The file is kept, with a warning, when llms.txt names none.
+ * @param {string} repoPath - Clone directory holding the snapshot
+ * @param {{gitAddPaths: Set<string>} | undefined} context - Pipeline context;
+ *   without one (a sidebar-only run) nothing is written
+ */
+export async function syncKoinVersion(repoPath, context, file = VERSION_FILE) {
+  if (!context) return;
+  const version = koinDocsVersion(await fs.readFile(path.join(repoPath, "llms.txt"), "utf8"));
+  if (!version) {
+    console.warn(`  ⚠️  Koin llms.txt names no version; keeping ${file}`);
+    return;
+  }
+  await fs.outputFile(file, JSON.stringify({ version }, null, 2) + "\n");
+  context.gitAddPaths.add(file);
+  console.log(`  Koin docs version: ${version}`);
+}
 
 /**
  * Write the Koin sidebar from llms.txt in the snapshot.
