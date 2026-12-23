@@ -124,7 +124,7 @@ when (value) {
 
 通用的 Kotlin 標準函式庫中的 `kotlin.ranges` 套件將引入以下新類型和操作：
 
-##### 新的 OpenEndRange&lt;T&gt; 介面 {id="new-openendrange-lt-t-gt-interface"}
+##### 新的 OpenEndRange&lt;T&gt; 介面 {id="new-openendrange-t-interface"}
 
 用於表示開放式範圍的新介面與現有的 `ClosedRange<T>` 介面非常相似：
 
@@ -157,7 +157,7 @@ class IntRange : IntProgression(...), ClosedRange<Int>, OpenEndRange<Int> {
 
 將為目前由 `rangeTo` 運算子定義的相同型別和組合提供 `rangeUntil` 運算子。我們以擴充函式的形式提供它們以供原型設計使用，但為了保持一致性，我們計劃在穩定開放式範圍 API 之前將其改為成員。
 
-#### 如何啟用 ..&lt; 運算子 {id="how-to-enable-the-lt-operator"}
+#### 如何啟用 ..&lt; 運算子 {id="how-to-enable-the-operator"}
 
 要使用 `..<` 運算子或為您自己的型別實作該運算子慣例，請啟用 `-language-version 1.8` 編譯器選項。
 

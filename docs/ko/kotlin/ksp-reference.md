@@ -350,8 +350,7 @@ ksDeclaration.annotations.any {
     </tr>
 </table>
 
-### `Types`
-{id="type-operations"}
+### `Types` {id="type-operations"}
 
 | **Java**           | **KSP 대응 항목**                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------ |

@@ -18,7 +18,7 @@ _[保持语言现代性](kotlin-evolution-principles.md)_ 和 _[舒适更新](ko
 
 ## 语言 {id="language"}
 
-### 回退修复正确约束处理的尝试
+### 回退修复正确约束处理的尝试 {id="rollback-attempt-to-fix-proper-constraints-processing"}
 
 > **问题**：[KT-53813](https://youtrack.jetbrains.com/issue/KT-53813)
 >

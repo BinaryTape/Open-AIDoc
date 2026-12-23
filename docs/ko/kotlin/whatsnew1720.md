@@ -122,7 +122,7 @@ when (value) {
 
 공통 Kotlin 표준 라이브러리의 `kotlin.ranges` 패키지에 다음과 같은 새로운 타입과 연산이 도입될 예정입니다:
 
-##### 새로운 OpenEndRange&lt;T&gt; 인터페이스 {id="new-openendrange-lt-t-gt-interface"}
+##### 새로운 OpenEndRange&lt;T&gt; 인터페이스 {id="new-openendrange-t-interface"}
 
 끝이 열린 범위를 나타내는 새로운 인터페이스는 기존 `ClosedRange<T>` 인터페이스와 매우 유사합니다:
 
@@ -155,7 +155,7 @@ class IntRange : IntProgression(...), ClosedRange<Int>, OpenEndRange<Int> {
 
 `rangeUntil` 연산자는 현재 `rangeTo` 연산자가 정의된 것과 동일한 타입 및 조합에 대해 제공될 것입니다. 프로토타입 목적으로는 확장 함수로 제공되지만, 일관성을 위해 나중에 끝이 열린 범위 API를 안정화하기 전에 멤버 함수로 만들 계획입니다.
 
-#### ..&lt; 연산자 활성화 방법 {id="how-to-enable-the-lt-operator"}
+#### ..&lt; 연산자 활성화 방법 {id="how-to-enable-the-operator"}
 
 `..<` 연산자를 사용하거나 고유한 타입에 대해 해당 연산자 관례를 구현하려면 `-language-version 1.8` 컴파일러 옵션을 활성화하세요.
 

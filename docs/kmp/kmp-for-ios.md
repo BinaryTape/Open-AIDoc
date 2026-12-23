@@ -135,7 +135,7 @@
             <li>应用生命周期和系统 API。</li>
         </list>
         <p>KMP 只是在旁边增加了一个共享层。这意味着 iOS 开发者继续拥有原生体验，共享业务逻辑通常是跨平台的共同努力，一些 iOS 工程师会贡献 Kotlin 代码，而另一些则主要关注 Swift。</p>
-        <chapter title="那么，你会停止编写 Swift 吗？" id="will-stop-writing-swift">
+        <chapter title="那么，你会停止编写 Swift 吗？" id="will-you-stop-writing-swift">
         <p>不会，你仍然会将大部分时间花在 Swift 上。而且，随着你对跨平台逻辑获得新见解并影向共享架构决策，你的角色将会得到扩展。</p>
     </chapter>
     </chapter>

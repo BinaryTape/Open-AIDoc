@@ -1,4 +1,4 @@
-{% if not server %}## 定义架构{% endif %}
+{% if not server %}## 定义架构 {id="defining-the-schema"}{% endif %}
 
 在 `src/main/sqldelight` 文件夹下的 `.sq` 文件中编写您的 SQL 语句。
 通常，`.sq` 文件中的第一个语句会创建一个表，但您也可以创建索引或设置默认内容。

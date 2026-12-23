@@ -16,7 +16,7 @@ _[保持語言現代化](kotlin-evolution-principles.md)_與_[舒適的更新](k
 
 ## 不相容變更 {id="incompatible-changes"}
 
-### 關於 &lt;clinit&gt; 呼叫的建構函式引數求值順序 {id="evaluation-order-of-constructor-arguments-regarding-lt-clinit-gt-call"}
+### 關於 &lt;clinit&gt; 呼叫的建構函式引數求值順序 {id="evaluation-order-of-constructor-arguments-regarding-clinit-call"}
 
 > **問題**：[KT-19532](https://youtrack.jetbrains.com/issue/KT-19532)
 >

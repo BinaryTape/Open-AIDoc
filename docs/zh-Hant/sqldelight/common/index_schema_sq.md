@@ -1,4 +1,4 @@
-{% if not server %}## 定義架構{% endif %}
+{% if not server %}## 定義架構 {id="defining-the-schema"}{% endif %}
 
 將您的 SQL 陳述式撰寫在 `src/main/sqldelight` 下的 `.sq` 檔案中。
 通常 `.sq` 檔案中的第一個陳述式會建立一個資料表，但您也可以建立索引或設定預設內容。

@@ -19,8 +19,7 @@ Kotlin에서 객체(object)를 사용하면 클래스를 정의하는 동시에 
 * **타입 안전(type-safe)한 설계가 필요한 경우:** 객체 표현식을 사용하여 인터페이스나 [추상 클래스](classes.md#abstract-classes)의 일회성 구현이 필요한 경우입니다.
 버튼 클릭 핸들러와 같은 시나리오에 유용할 수 있습니다.
 
-## 객체 선언 {id="object-declarations"}
-{id="object-declarations-overview"}
+## 객체 선언 {id="object-declarations-overview"}
 
 Kotlin에서는 `object` 키워드 뒤에 항상 이름이 붙는 객체 선언을 사용하여 단일 객체 인스턴스를 생성할 수 있습니다.
 이를 통해 클래스 정의와 인스턴스 생성을 한 번에 수행할 수 있으며, 싱글톤을 구현할 때 유용합니다.

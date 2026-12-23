@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   applySourceAnchors,
+  applySourceChapterIds,
   pairHeadings,
   headingAnchor,
   listHeadings,
@@ -114,11 +115,14 @@ describe('headings that share a slug (P3-46)', () => {
     ])
   })
 
-  it('leaves a Writerside repeat to VitePress, and never doubles an id the translation holds', () => {
+  it('leaves a Writerside repeat to VitePress', () => {
     const writerside = applySourceAnchors('# 甲\n\n## 类型\n\n## 类型', '# A\n\n## Types\n\n## Types')
     expect(ids(writerside.content)).toEqual([null, 'id="types"', null])
-    const pinned = applySourceAnchors('# 发布\n\n## 新增 {id="new-1"}\n\n## 新增', '# Releases\n\n## New\n\n## New', { framework: 'Docusaurus' })
-    expect(ids(pinned.content)).toEqual([null, 'id="new-1"', null])
+  })
+
+  it('never doubles an id the translation holds, when the headings do not match up', () => {
+    const { content } = applySourceAnchors('# 发布\n\n## 4.2.2\n\n## 说明 {id="422"}', '# Releases\n\n## 4.2.2', { framework: 'Docusaurus' })
+    expect(ids(content)).toEqual([null, null, 'id="422"'])
   })
 })
 
@@ -222,13 +226,19 @@ describe('applySourceAnchors', () => {
     expect(content).toBe('## 使用 `is` 操作符 {id="is-and-is-operators"}')
   })
 
-  it('leaves a heading that already carries an id alone', () => {
-    const { content, added } = applySourceAnchors(
-      '## 声明字符串 {id="kept"}',
-      '## Declare strings'
-    )
-    expect(added).toBe(0)
-    expect(content).toBe('## 声明字符串 {id="kept"}')
+  it('replaces an id unlike the one of the source (P3-57)', () => {
+    // ko/ktor/server-sessions had deferred_session_retrieval
+    const pinned = applySourceAnchors('## 세션 지연 조회 {id="deferred_session_retrieval"}', '## Deferred session retrieval {id="deferred-session-retrieval"}')
+    expect(pinned).toMatchObject({ added: 1, content: '## 세션 지연 조회 {id="deferred-session-retrieval"}' })
+    const derived = applySourceAnchors('## 声明 {.wide #old}', '## Declare strings')
+    expect(derived.content).toBe('## 声明 {.wide id="declare-strings"}')
+    const same = applySourceAnchors('## 声明 {id="declare-strings"}', '## Declare strings')
+    expect(same).toMatchObject({ added: 0, content: '## 声明 {id="declare-strings"}' })
+  })
+
+  it('keeps the ids of the translation when the headings do not match up', () => {
+    const translated = '## 甲 {id="kept"}\n\n## 乙 {id="also-kept"}'
+    expect(applySourceAnchors(translated, '## Something')).toMatchObject({ added: 0, content: translated })
   })
 
   it('merges the id into an existing attribute block', () => {
@@ -248,12 +258,9 @@ describe('applySourceAnchors', () => {
     expect(content).toBe('## 注解 {id="annotations"}\n\n## 注解')
   })
 
-  it('does not reuse an id the translation already pins', () => {
-    const { added } = applySourceAnchors(
-      '## 甲 {id="annotations"}\n\n## 乙',
-      '## Something\n\n## Annotations'
-    )
-    expect(added).toBe(0)
+  it('frees an id the translation has on the wrong heading for the right one', () => {
+    const { content } = applySourceAnchors('## 甲 {id="annotations"}\n\n## 乙', '## Something\n\n## Annotations')
+    expect(content).toBe('## 甲 {id="something"}\n\n## 乙 {id="annotations"}')
   })
 
   it('leaves the H1 alone so the page title stays clean', () => {
@@ -326,5 +333,81 @@ describe('pairing headings when the translation dropped one', () => {
     expect(content).toBe('### 守卫条件 {id="guard-conditions"}\n\n### 非局部 break {id="non-local-break"}')
     expect({ added, unpaired }).toEqual({ added: 2, unpaired: 0 })
     expect(drift).toMatch(/heading count differs \(source 4, translation 2\)/)
+  })
+})
+
+// Headings whose id was made from their translation, so a link copied from the
+// official site landed at the top of the page (P3-57).
+describe('headings the anchors missed (P3-57)', () => {
+  const anchored = (translated: string, source: string, framework = 'Writerside') => applySourceAnchors(translated, source, { framework }).content
+
+  it.each([
+    ['Create a CValue&lt;T&gt;', 'create-a-cvalue-t'], // kotlinlang.org/docs/mapping-struct-union-types-from-c.html
+    ['Evaluation order of constructor arguments regarding &lt;clinit&gt; call', 'evaluation-order-of-constructor-arguments-regarding-clinit-call'],
+    ['How to enable the ..&lt; operator', 'how-to-enable-the-operator'], // whatsnew1720.html
+  ])('reads the entities of a heading: %s', (text, anchor) => {
+    expect(headingAnchor(text)).toBe(anchor)
+  })
+
+  it('finds the headings in an MkDocs block, nested ones too', () => {
+    // docs.koog.ai/model-capabilities/#google-models
+    const page = (a: string, b: string, c: string) => `??? "${a}"\n    #### ${a}\n\n    text\n\n    === "Kotlin"\n\n        ##### ${b}\n\n    ##### ${c}\n\ntext`
+    expect(anchored(page('Google 模型', '元模型', '嵌入模型'), page('Google models', 'Meta models', 'Embedding models'), 'MKDocs')).toBe(
+      page('Google 模型', '元模型', '嵌入模型')
+        .replace('#### Google 模型', '#### Google 模型 {id="google-models"}')
+        .replace('##### 元模型', '##### 元模型 {id="meta-models"}')
+        .replace('##### 嵌入模型', '##### 嵌入模型 {id="embedding-models"}')
+    )
+  })
+
+  it('takes no indented code for a heading: outside a block, after one, or deeper in it', () => {
+    expect(listHeadings('text\n\n    # a comment')).toEqual([])
+    expect(listHeadings('!!! note\n    text\n\ntext\n\n    # a comment')).toEqual([])
+    expect(listHeadings('!!! note\n    text\n\n        # a comment')).toEqual([])
+    expect(listHeadings('!!! note\n    ```bash\n    # a comment\n    ```')).toEqual([])
+  })
+
+  it('finds a heading in a Jinja condition', () => {
+    // sqldelight.github.io/sqldelight/latest/android_sqlite/#defining-the-schema
+    expect(anchored('{% if not server %}## 定义架构{% endif %}', '{% if not server %}## Defining the Schema{% endif %}', 'MKDocs')).toBe(
+      '{% if not server %}## 定义架构 {id="defining-the-schema"}{% endif %}'
+    )
+  })
+
+  it('finds setext headings, and takes no front matter, table, list or rule for one', () => {
+    expect(anchored('# 准则\n\n感谢\n------\n\n文字', '# Conduct\n\nThanks\n------\n\ntext', 'MKDocs')).toBe('# 准则\n\n感谢 {id="thanks"}\n------\n\n文字')
+    expect(listHeadings('Title\n=====\n\nPart\n---').map((h) => [h.level, h.text])).toEqual([[1, 'Title'], [2, 'Part']])
+    expect(listHeadings('---\nstatus: beta\n---\n\ntext\n\n---\n\n- item\n---\n\n| a |\n---\n\none\ntwo\n---')).toEqual([])
+  })
+
+  it('moves an id on the line below to its heading, as Writerside reads it', () => {
+    // kotlinlang.org/docs/ksp-reference.html#type-operations
+    const source = '### `Types`\n{id="type-operations"}\n\ntext'
+    expect(anchored('### `Types`\n{id="type-operations"}\n\n文字', source)).toBe('### `Types` {id="type-operations"}\n\n文字')
+    expect(anchored('### 类型\n\n文字', source)).toBe('### 类型 {id="type-operations"}\n\n文字')
+    // The one below was left when the heading got an id of its own
+    expect(anchored('## 对象声明 {id="object-declarations"}\n{id="overview"}\n', '## Object declarations\n{id="overview"}\n')).toBe('## 对象声明 {id="overview"}\n')
+  })
+
+  it('counts no heading in an HTML comment', () => {
+    // compatibility-guide-1720 has a template in one, which a translation dropped
+    const source = '## Language\n\n<!--\n### Title\n-->\n\n### Rollback attempt'
+    expect(applySourceAnchors('## 语言\n\n### 回退', source)).toMatchObject({ drift: null, content: '## 语言 {id="language"}\n\n### 回退 {id="rollback-attempt"}' })
+    expect(listHeadings('<!--- INCLUDE\n\n## Shown').map((h) => h.text)).toEqual(['Shown'])
+  })
+})
+
+describe('applySourceChapterIds (P3-57)', () => {
+  const source = '<chapter title="So, will you stop writing Swift?" id="will-you-stop-writing-swift">\n<procedure title="Test" id="test">'
+
+  it('gives a chapter the id of the source back', () => {
+    const translated = '<chapter title="那么，你会停止编写 Swift 吗？" id="will-stop-writing-swift">\n<procedure title="测试" id="test">'
+    expect(applySourceChapterIds(translated, source)).toEqual({ content: translated.replace('will-stop', 'will-you-stop'), restored: 1 })
+  })
+
+  it('changes nothing when the tags do not match one for one', () => {
+    for (const translated of ['<chapter title="甲" id="other">', '<chapter title="甲" id="other">\n<procedure title="乙">']) {
+      expect(applySourceChapterIds(translated, source)).toEqual({ content: translated, restored: 0 })
+    }
   })
 })

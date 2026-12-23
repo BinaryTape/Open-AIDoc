@@ -15,8 +15,7 @@
 * **暫時修改現有類別的行為：** 你想要修改現有類別的行為，而不需要建立新的子類別。例如為特定操作暫時為物件新增功能。
 * **需要型別安全的設計：** 你需要透過物件運算式來一次性實作介面或[抽象類別](classes.md#abstract-classes)。這在按鈕點擊處理常式等情境中非常有用。
 
-## 物件宣告 {id="object-declarations"}
-{id="object-declarations-overview"}
+## 物件宣告 {id="object-declarations-overview"}
 
 你可以在 Kotlin 中使用物件宣告來建立單一物件實例，物件宣告在 `object` 關鍵字後面一律帶有名稱。
 這讓你在單一步驟中定義類別並建立其實例，非常適合用來實作單例：

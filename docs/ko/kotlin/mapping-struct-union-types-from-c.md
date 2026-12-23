@@ -138,7 +138,7 @@ C 구조체와 공용체 타입이 Kotlin/Native로 어떻게 매핑되는지 �
 
 Kotlin은 이러한 타입을 생성하고 작업하기 위한 편리한 API를 제공합니다. 실제로 어떻게 사용하는지 살펴보겠습니다.
 
-### CValue&lt;T&gt; 생성하기 {id="create-a-cvalue-lt-t-gt"}
+### CValue&lt;T&gt; 생성하기 {id="create-a-cvalue-t"}
 
 `CValue<T>` 타입은 C 함수 호출에 값에 의한 파라미터를 전달할 때 사용됩니다. `cValue` 함수를 사용하여 `CValue<T>` 인스턴스를 생성하세요. 이 함수는 해당 C 타입을 즉석에서 초기화하기 위해 [수신 객체가 있는 람다 함수 (lambda function with a receiver)](lambdas.md#function-literals-with-receiver)가 필요합니다. 함수는 다음과 같이 선언됩니다:
 
@@ -171,7 +171,7 @@ fun callValue() {
 }
 ```
 
-### CValuesRef&lt;T&gt;로 구조체 및 공용체 생성하기 {id="create-struct-and-union-as-cvaluesref-lt-t-gt"}
+### CValuesRef&lt;T&gt;로 구조체 및 공용체 생성하기 {id="create-struct-and-union-as-cvaluesref-t"}
 
 `CValuesRef<T>` 타입은 Kotlin에서 C 함수의 포인터 타입 파라미터를 전달하는 데 사용됩니다. 네이티브 메모리에 `MyStruct` 및 `MyUnion`을 할당하려면 `kotlinx.cinterop.NativePlacement` 타입의 다음 확장 함수를 사용하세요:
 
@@ -219,7 +219,7 @@ fun callRef() {
 
 메모리는 `memScoped {}` 블록 내부에서 관리되므로 블록 끝에서 자동으로 해제됩니다. 할당 해제된 메모리에 접근하는 것을 방지하기 위해 이 범위 밖에서 포인터를 사용하는 것은 피해야 합니다. (예를 들어 C 라이브러리의 캐싱을 위해) 더 오래 유지되어야 하는 할당이 필요한 경우 `Arena()` 또는 `nativeHeap` 사용을 고려하세요.
 
-### CValue&lt;T&gt;와 CValuesRef&lt;T&gt; 간의 변환 {id="conversion-between-cvalue-lt-t-gt-and-cvaluesref-lt-t-gt"}
+### CValue&lt;T&gt;와 CValuesRef&lt;T&gt; 간의 변환 {id="conversion-between-cvalue-t-and-cvaluesref-t"}
 
 때로는 한 함수 호출에서는 구조체를 값으로 전달하고, 다른 호출에서는 동일한 구조체를 참조로 전달해야 할 때가 있습니다.
 

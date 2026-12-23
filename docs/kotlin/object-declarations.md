@@ -15,8 +15,7 @@
 * **临时修改现有类的行为：** 你希望修改现有类的行为，而无需创建新的子类。例如，为特定操作临时向对象添加功能。
 * **需要类型安全设计：** 你需要使用对象表达式一次性实现接口或[抽象类](classes.md#abstract-classes)。这对于按钮点击处理程序等场景非常有用。
 
-## 对象声明 {id="object-declarations"}
-{id="object-declarations-overview"}
+## 对象声明 {id="object-declarations-overview"}
 
 你可以在 Kotlin 中使用对象声明来创建对象的单个实例，对象声明在 `object` 关键字之后始终带有一个名称。
 这允许你一步完成类的定义及其单一实例的创建，这对于实现单例非常有用：

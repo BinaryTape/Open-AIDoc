@@ -4,7 +4,9 @@
  *
  * Walks every translated document, finds the upstream English file it came
  * from, stamps the upstream anchor onto each translated heading, and puts the
- * upstream anchor back into each link whose anchor was translated.
+ * upstream anchor back into each link whose anchor was translated. Use clones
+ * at the commits last synced (.github/last_check_*.txt): an id that is not the
+ * source's is replaced.
  *
  *   node --import tsx scripts/backfill-heading-anchors.mjs [--prepare] [--dry-run] [--doc-type kotlin]
  *
@@ -14,7 +16,7 @@
  */
 import fs from "fs";
 import { eachTranslatedDoc, prepareClones } from "../tools/pipeline/utils/upstream-pairs.mjs";
-import { applySourceAnchors } from "../tools/pipeline/utils/heading-anchors.mjs";
+import { applySourceAnchors, applySourceChapterIds } from "../tools/pipeline/utils/heading-anchors.mjs";
 import { applySourceLinkAnchors } from "../tools/pipeline/utils/link-anchors.mjs";
 import { DOC_FRAMEWORKS } from "../shared/doc-frameworks.ts";
 
@@ -50,15 +52,16 @@ for await (const { docType, targetPath, sourcePath, relative } of eachTranslated
     totals.unpaired += headings.unpaired;
     driftReports.push(`${targetPath}: ${headings.unpaired} unpaired, ${headings.drift}`);
   }
-  const links = applySourceLinkAnchors(headings.content, source);
+  const chapters = applySourceChapterIds(headings.content, source);
+  const links = applySourceLinkAnchors(chapters.content, source);
   if (links.content === translated) continue;
 
   if (!dryRun) fs.writeFileSync(targetPath, links.content);
   tally.files++;
-  tally.anchors += headings.added;
+  tally.anchors += headings.added + chapters.restored;
   tally.links += links.restored;
   totals.written++;
-  totals.anchors += headings.added;
+  totals.anchors += headings.added + chapters.restored;
   totals.links += links.restored;
 }
 

@@ -348,8 +348,7 @@ ksDeclaration.annotations.any {
     </tr>
 </table>
 
-### `Types`
-{id="type-operations"}
+### `Types` {id="type-operations"}
 
 | **Java**           | **KSPでの同等機能**                                                                  |
 | ------------------ | ------------------------------------------------------------------------------------ |

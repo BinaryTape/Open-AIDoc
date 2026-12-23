@@ -138,7 +138,7 @@ Cの構造体および共用体型がKotlin/Nativeにどのようにマッピン
 
 Kotlinは、これらの型を作成し操作するための便利なAPIを提供しています。実際にどのように使用するか見ていきましょう。
 
-### CValue&lt;T&gt; の作成 {id="create-a-cvalue-lt-t-gt"}
+### CValue&lt;T&gt; の作成 {id="create-a-cvalue-t"}
 
 `CValue<T>` 型は、C関数の呼び出しに値渡しのパラメータを渡すために使用されます。`CValue<T>` インスタンスを作成するには、`cValue` 関数を使用します。この関数は、基盤となるC型をその場で初期化するために、[レシーバ付きラムダ関数](lambdas.md#function-literals-with-receiver)を必要とします。関数は次のように宣言されています：
 
@@ -171,7 +171,7 @@ fun callValue() {
 }
 ```
 
-### CValuesRef&lt;T&gt; として構造体と共用体を作成する {id="create-struct-and-union-as-cvaluesref-lt-t-gt"}
+### CValuesRef&lt;T&gt; として構造体と共用体を作成する {id="create-struct-and-union-as-cvaluesref-t"}
 
 `CValuesRef<T>` 型は、KotlinでC関数のポインタ型パラメータを渡すために使用されます。ネイティブメモリに `MyStruct` および `MyUnion` を割り当てるには、`kotlinx.cinterop.NativePlacement` 型の以下の拡張関数を使用します：
 
@@ -219,7 +219,7 @@ fun callRef() {
 
 メモリは `memScoped {}` ブロック内で管理されるため、ブロックの最後で自動的に解放されます。解放されたメモリへのアクセスを防ぐため、このスコープ外でポインタを使用しないでください。より長寿命の割り当てが必要な場合（例えば、Cライブラリでのキャッシュ用など）は、`Arena()` または `nativeHeap` の使用を検討してください。
 
-### CValue&lt;T&gt; と CValuesRef&lt;T&gt; の間の変換 {id="conversion-between-cvalue-lt-t-gt-and-cvaluesref-lt-t-gt"}
+### CValue&lt;T&gt; と CValuesRef&lt;T&gt; の間の変換 {id="conversion-between-cvalue-t-and-cvaluesref-t"}
 
 ある関数呼び出しでは構造体を値として渡し、別の呼び出しでは同じ構造体を参照として渡す必要がある場合があります。
 

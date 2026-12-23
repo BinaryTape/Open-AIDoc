@@ -121,7 +121,7 @@ when (value) {
 
 共通の Kotlin 標準ライブラリの `kotlin.ranges` パッケージに、以下の新しい型と操作が導入されます。
 
-##### 新しい OpenEndRange&lt;T&gt; インターフェース {id="new-openendrange-lt-t-gt-interface"}
+##### 新しい OpenEndRange&lt;T&gt; インターフェース {id="new-openendrange-t-interface"}
 
 オープンエンドの範囲を表す新しいインターフェースは、既存の `ClosedRange<T>` インターフェースと非常によく似ています。
 
@@ -154,7 +154,7 @@ class IntRange : IntProgression(...), ClosedRange<Int>, OpenEndRange<Int> {
 
 `rangeUntil` 演算子は、現在 `rangeTo` 演算子で定義されているのと同じ型と組み合わせに対して提供されます。プロトタイプの目的で拡張関数として提供していますが、一貫性のために、オープンエンド範囲 API を安定化させる前に、後でメンバー関数にする予定です。
 
-#### ..&lt; 演算子を有効にする方法 {id="how-to-enable-the-lt-operator"}
+#### ..&lt; 演算子を有効にする方法 {id="how-to-enable-the-operator"}
 
 `..<` 演算子を使用したり、独自の型に対してその演算子の規約を実装したりするには、`-language-version 1.8` コンパイラオプションを有効にします。
 
