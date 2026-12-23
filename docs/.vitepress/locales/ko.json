@@ -979,5 +979,7 @@
   "kmp.resources": "리소스",
   "kmp.compose-drag-drop": "드래그 앤 드롭",
   "kmp.compose-test": "UI 테스트",
-  "kmp.compose-mutliplatform-community-libraries": "커뮤니티 라이브러리"
+  "kmp.compose-mutliplatform-community-libraries": "커뮤니티 라이브러리",
+  "glossary.ktor.query_string": "URL에서 지정된 매개변수에 값을 할당하는 부분으로, ? 문자로 시작합니다.",
+  "glossary.ktor.classpath": "JVM이 사용자 클래스와 리소스를 찾는 위치의 목록입니다."
 }

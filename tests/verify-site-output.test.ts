@@ -40,6 +40,15 @@ describe('verify-site-output', () => {
     expect(result.stderr).not.toContain('undefined')
   })
 
+  it('fails on a page with a Writerside <format> or <tooltip> left on it (P2-71)', () => {
+    const result = verify({
+      'kmp/kmp-for-ios.html': '<p><format style="">Reality</format> <tooltip term="x">x</tooltip></p>',
+      'ktor/ok.html': '<p><b>Reality</b> <code>&lt;format&gt;</code></p>',
+    })
+    expect(result.stderr).toContain('- kmp/kmp-for-ios.html: 2 <format> or <tooltip> tags left on the page')
+    expect(result.stderr).not.toContain('ktor/ok.html: 1 <format>')
+  })
+
   it('fails on a lean page module that lost code with the static HTML', () => {
     // P0-10: the code between two static strings went with them.
     const full = 'o[0]||=[a(`<p>One</p>`,2),i(`li`,null,[o[1]||=a(`<p>Two</p>`,2)])]'

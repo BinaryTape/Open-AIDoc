@@ -12,6 +12,7 @@ import markdownItWsVars from "../plugins/markdown/writerside/markdown-it-ws-vars
 import markdownItWsClassstyles from "../plugins/markdown/writerside/markdown-it-ws-classstyles"
 import markdownItWsRenderInline from "../plugins/markdown/writerside/markdown-it-ws-render-inline"
 import markdownItWsRename from "../plugins/markdown/writerside/markdown-it-ws-rename"
+import markdownItWsInlineTags from "../plugins/markdown/writerside/markdown-it-ws-inline-tags"
 import markdownItWsTopicTitle from "../plugins/markdown/writerside/markdown-it-ws-topicTitle"
 import markdownItWsEmptyLinkText from "../plugins/markdown/writerside/markdown-it-ws-empty-link-text"
 import markdownItWsSecondaryLabel from "../plugins/markdown/writerside/markdown-it-ws-secondary-label"
@@ -124,6 +125,7 @@ export function registerMarkdownPlugins(md: any) {
   md.use(markdownItWsAssets)
   md.use(markdownItWsVars)
   md.use(markdownItWsRename)
+  md.use(markdownItWsInlineTags)
   md.use(markdownItWsTopicTitle)
   // After the link rewriter: its core rule after `inline` then runs after this one, on the source hrefs.
   md.use(markdownItWsEmptyLinkText)

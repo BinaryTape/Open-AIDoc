@@ -919,5 +919,7 @@
   "kmp.resources": "Resources",
   "kmp.compose-drag-drop": "Drag and drop",
   "kmp.compose-test": "Testing UI",
-  "kmp.compose-mutliplatform-community-libraries": "Community libraries"
+  "kmp.compose-mutliplatform-community-libraries": "Community libraries",
+  "glossary.ktor.query_string": "A part of a URL that assigns values to specified parameters and starts with the ? character.",
+  "glossary.ktor.classpath": "A list of locations where the JVM looks for user classes and resources."
 }

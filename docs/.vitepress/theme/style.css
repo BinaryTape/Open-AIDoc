@@ -395,6 +395,13 @@ html:not(.dark) .vp-doc [class*="language-text"] code {
   scroll-margin-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 24px);
 }
 
+/* A term with its definition in the title (P2-71) */
+.vp-doc .ws-tooltip {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+
 /* Koin task lists (P2-85), as Docusaurus shows them: no bullets, the
    checkboxes in line with the text around the list; a list inside an item
    keeps its indent */

@@ -980,5 +980,7 @@
   "kmp.resources": "リソース",
   "kmp.compose-drag-drop": "ドラッグ＆ドロップ",
   "kmp.compose-test": "UIのテスト",
-  "kmp.compose-mutliplatform-community-libraries": "コミュニティライブラリ"
+  "kmp.compose-mutliplatform-community-libraries": "コミュニティライブラリ",
+  "glossary.ktor.query_string": "URL のうち、指定したパラメーターに値を割り当てる部分。? 文字で始まります。",
+  "glossary.ktor.classpath": "JVM がユーザークラスとリソースを検索する場所のリスト。"
 }

@@ -56,6 +56,11 @@ for (const file of htmlFiles) {
     }
   }
 
+  // Writerside's <format> and <tooltip> are written as HTML (P2-71); left as
+  // they are, the browser shows neither the style nor the definition
+  const writersideTags = bodyHtml.match(/<(?:format|tooltip)[\s>]/g)?.length ?? 0
+  if (writersideTags > 0) errors.push(`${relativeFile}: ${writersideTags} <format> or <tooltip> tags left on the page`)
+
   if (relativeFile !== '404.html') {
     // VitePress leaves the search box out of every page unless the top-level
     // themeConfig sets `search` (P2-102); the 404 page has no nav bar
