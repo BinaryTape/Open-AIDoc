@@ -60,6 +60,12 @@ describe('pagesOf', () => {
     upstream(kotlin, ['docs/topics/a/lambdas.md', 'docs/topics/b/home.topic', 'docs/topics/debugging.md', 'docs/kr.tree'])
     expect(await pagesOf(kotlin, kotlin.cloneDir)).toEqual(['home.md', 'lambdas.md'])
 
+    // In the tree, but 404 on kotlinlang.org (P3-51)
+    upstream(kotlin, ['docs/topics/js-react.md', 'docs/topics/test-page.md', 'docs/topics/components-stability-pre-1.4.md'], {
+      'docs/kr.tree': '<instance-profile>' + ['js-react', 'test-page', 'components-stability-pre-1.4'].map((p) => `<toc-element hidden="true" topic="${p}.md"/>`).join('') + '</instance-profile>',
+    })
+    expect(await pagesOf(kotlin, kotlin.cloneDir)).toEqual(['js-react.md'])
+
     const ktor = { ...repo('ktor', ktorStrategy, 'ktor'), sourceDocRoot: './topics' }
     upstream(ktor, ['topics/lib.topic', 'topics/server-cors.md', 'topics/welcome.topic'])
     expect(await pagesOf(ktor, ktor.cloneDir)).toEqual(['server-cors.md', 'welcome.md'])
