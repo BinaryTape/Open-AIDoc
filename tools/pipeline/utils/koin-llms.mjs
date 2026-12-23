@@ -94,6 +94,17 @@ export function parseLlmsIndex(text) {
 }
 
 /**
+ * The version the documentation is for, as the site's pages show it above their
+ * title ("Version: 4.2"): the minor version of the Koin release llms.txt names
+ * in its key facts, `- Versions: Koin 4.2.2, Koin Compiler Plugin 1.2.1, …`.
+ * @param {string} indexText - llms.txt
+ * @returns {string | null} null when it names none
+ */
+export function koinDocsVersion(indexText) {
+  return /^- Versions:\s+Koin\s+v?(\d+\.\d+)(?:\.\d+)?(?![\w-]|\.\d)/m.exec(indexText)?.[1] ?? null;
+}
+
+/**
  * The Koin sidebar, in the groups and order of llms.txt. Group labels are
  * translation keys (`koin.platforms-android`); pages keep the title of their
  * translation, as before.

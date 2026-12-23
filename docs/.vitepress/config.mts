@@ -18,6 +18,7 @@ import { NOSCRIPT_AOS } from './config/noscript.config'
 import { WS_INLINE_TAGS } from './config/inline-tags.config'
 import { docFrameworkClass } from './doc-frameworks'
 import { readLastModified, upstreamModifiedOf } from './utils/last-modified'
+import { docVersionOf, readKoinVersion } from './utils/doc-version'
 import { kotlinDocsDark, kotlinDocsLight } from './plugins/shiki/kotlin-docs-themes'
 
 // ===== Vite plugins =====
@@ -31,6 +32,7 @@ const mkDiffGrammar = JSON.parse(readFileSync(mkDiffGrammarPath, 'utf-8'))
 // (kotlinlang.org, ktor.io) tells them apart, for the kotlin-docs themes (P2-8).
 // When each Writerside page last changed upstream, recorded by the docs pipeline (P2-2)
 const upstreamDates = readLastModified(resolve(__dirname, 'last-modified'))
+const koinVersion = readKoinVersion(resolve(__dirname, 'variables'))
 const kotlinDocsPunctuation = JSON.parse(readFileSync(resolve(__dirname, './plugins/shiki/shiki-kotlin-punctuation.json'), 'utf-8'))
 
 /**
@@ -138,6 +140,9 @@ export default defineConfig({
       pageData.upstreamModified = upstreamModified
       pageData.frontmatter.editLink = false
     }
+    // "Version: 4.2" above the title of a Koin page (component/DocVersion.vue, P2-91)
+    const docVersion = docVersionOf(pageData.relativePath, koinVersion)
+    if (docVersion) pageData.docVersion = docVersion
   },
 
   // Redirects for pages moved upstream (Cloudflare Pages' _redirects)
