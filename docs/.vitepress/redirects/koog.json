@@ -1,7 +1,7 @@
 [
   {
     "from": "koog/a2a-client.md",
-    "to": "koog/a2a/a2a-client.md"
+    "to": "koog/a2a/client/index.md"
   },
   {
     "from": "koog/a2a-koog-integration.md",
@@ -13,7 +13,15 @@
   },
   {
     "from": "koog/a2a-server.md",
-    "to": "koog/a2a/a2a-server.md"
+    "to": "koog/a2a/server/index.md"
+  },
+  {
+    "from": "koog/a2a/a2a-client.md",
+    "to": "koog/a2a/client/index.md"
+  },
+  {
+    "from": "koog/a2a/a2a-server.md",
+    "to": "koog/a2a/server/index.md"
   },
   {
     "from": "koog/annotation-based-tools.md",

@@ -2,23 +2,23 @@
 
 <no-index/>
 
-他のプログラミング言語と同様に、Kotlin でもコードの評価結果が真（true）であるかどうかに基づいて分岐処理を行うことができます。このようなコードを**条件式（conditional expressions）**と呼びます。また、Kotlin ではループを作成して反復処理を行うこともできます。
+他のプログラミング言語と同様に、Kotlin でもコードの一部分が true（真）と評価されるかどうかに基づいて決定を下すことができます。このようなコードのまとまりを**条件式**（conditional expression）と呼びます。また、Kotlin ではループを作成して反復処理を行うこともできます。
 
 ## 条件式 {id="conditional-expressions"}
 
-Kotlin では、条件式を評価するために `if` と `when` が提供されています。
+Kotlin では、条件式をチェックするために `if` と `when` が用意されています。 
 
-> `if` と `when` のどちらを使うか迷った場合は、以下の理由から `when` を使用することをおすすめします。
+> `if` と `when` のどちらを選ぶか迷った場合は、以下の理由から `when` の使用をお勧めします。
 > 
 > * コードが読みやすくなる。
-> * 新しい分岐を追加しやすくなる。
+> * 分岐（ブランチ）の追加が容易になる。
 > * コードのミスを減らすことができる。
 > 
 {style="note"}
 
 ### If {id="if"}
 
-`if` を使用するには、丸括弧 `()` 内に条件式を記述し、その結果が真（true）の場合に実行する処理を波括弧 `{}` 内に記述します。
+`if` を使用するには、丸括弧 `()` 内に条件式を記述し、その結果が true の場合に実行する処理を中括弧 `{}` 内に記述します。
 
 ```kotlin
 fun main() {
@@ -39,7 +39,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-if"}
 
-Kotlin には三項演算子 `condition ? then : else` はありません。代わりに、`if` を式（expression）として使用できます。実行する処理が1行だけの場合は、波括弧 `{}` を省略できます。
+Kotlin には三項演算子 `condition ? then : else` は存在しません。その代わりに、`if` を式（expression）として使用できます。実行する処理が1行だけの場合、中括弧 `{}` は省略可能です。
 
 ```kotlin
 fun main() { 
@@ -47,7 +47,7 @@ fun main() {
     val a = 1
     val b = 2
 
-    println(if (a > b) a else b) // 値（2）を返します
+    println(if (a > b) a else b) // 値を返す: 2
 //sampleEnd
 }
 ```
@@ -57,13 +57,13 @@ fun main() {
 
 複数の分岐を持つ条件式がある場合は、`when` を使用します。
 
-`when` の使用方法:
+`when` の使い方：
 
 * 評価したい値を丸括弧 `()` 内に配置します。
-* 分岐を波括弧 `{}` 内に配置します。
-* 各分岐で `->` を使用して、条件チェックと、チェックに合致したときに実行する処理を区切ります。
+* 各分岐を中括弧 `{}` 内に配置します。
+* 各分岐で `->` を使用して、条件チェックとそれが合致した場合に実行するアクションを区切ります。
 
-`when` は文（statement）としても式（expression）としても使用できます。**文**は値を返さず、アクションを実行します。
+`when` は文（statement）としても式（expression）としても使用できます。**文**（statement）は何も返さず、代わりにアクションを実行します。
 
 以下は、`when` を文として使用する例です。
 
@@ -77,7 +77,7 @@ fun main() {
         "1" -> println("One")
         // obj が "Hello" と等しいかをチェック
         "Hello" -> println("Greeting")
-        // デフォルト文
+        // デフォルトの文
         else -> println("Unknown")     
     }
     // Greeting
@@ -86,13 +86,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-statement"}
 
-> 分岐の条件は、いずれかが満たされるまで順番にチェックされます。したがって、最初に一致した分岐のみが実行されます。
+> すべての分岐条件は、そのうちの1つが満たされるまで順番にチェックされます。したがって、最初に合致した分岐のみが実行されます。
 >
 {style="note"}
 
-**式**は、後でコード内で使用できる値を返します。
+**式**（expression）は、後でコード内で使用できる値を返します。
 
-以下は、`when` を式として使用する例です。`when` 式の結果はすぐに変数へ代入され、後で `println()` 関数で使用されています。
+以下は、`when` を式として使用する例です。`when` 式の結果はすぐに変数へ代入され、その変数は後で `println()` 関数で使用されます。
 
 ```kotlin
 fun main() {
@@ -100,11 +100,11 @@ fun main() {
     val obj = "Hello"    
     
     val result = when (obj) {
-        // obj が "1" と等しい場合、result に "One" を設定
+        // obj が "1" と等しい場合、result を "One" に設定
         "1" -> "One"
-        // obj が "Hello" と等しい場合、result に "Greeting" を設定
+        // obj が "Hello" と等しい場合、result を "Greeting" に設定
         "Hello" -> "Greeting"
-        // それまでの条件が満たされない場合、result に "Unknown" を設定
+        // それ以前の条件が満たされない場合、result を "Unknown" に設定
         else -> "Unknown"
     }
     println(result)
@@ -114,13 +114,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression"}
 
-ここまでに見てきた `when` の例には、いずれも対象（subject）となる `obj` が指定されていました。しかし、`when` は対象を指定せずに使用することもできます。
+ここまでに見てきた `when` の例には、どちらも主語（subject）として `obj` がありました。しかし、`when` は主語なしでも使用できます。
 
-次の例では、対象を**持たない** `when` 式を使用して、一連の Boolean 式をチェックしています。
+次の例では、主語**なし**の `when` 式を使用して、一連の Boolean 式をチェックしています。
 
 ```kotlin
 fun main() {
-    val trafficLightState = "Red" // "Green"、"Yellow"、または "Red" のいずれか
+    val trafficLightState = "Red" // "Green"、"Yellow"、または "Red" になり得ます
 
     val trafficAction = when {
         trafficLightState == "Green" -> "Go"
@@ -135,11 +135,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression-boolean"}
 
-ただし、同じコードを `trafficLightState` を対象として記述することもできます。
+ただし、同じコードを `trafficLightState` を主語にして書くこともできます。
 
 ```kotlin
 fun main() {
-    val trafficLightState = "Red" // "Green"、"Yellow"、または "Red" のいずれか
+    val trafficLightState = "Red" // "Green"、"Yellow"、または "Red" になり得ます
 
     val trafficAction = when (trafficLightState) {
         "Green" -> "Go"
@@ -154,24 +154,19 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression-boolean-subject"}
 
-対象を指定して `when` を使用すると、コードが読みやすく保守しやすくなります。また、`when` 式に対象を指定すると、Kotlin がすべての可能性のあるケースがカバーされているかを検証するのにも役立ちます。対象を指定せずに `when` 式を使用する場合は、else 分岐を提供する必要があります。
+主語を持つ `when` を使用すると、コードが読みやすく、保守しやすくなります。また、`when` 式で主語を使用すると、Kotlin が考えられるすべてのケースをカバーしているかどうかをチェックするのにも役立ちます。主語を持たない `when` 式を使用する場合は、else 分岐を提供する必要があります。
 
 ## 練習問題: 条件式 {id="practice-conditional-expressions"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="2つのサイコロの目が一致するか判定する" id="conditional-expressions-exercise-1">
+<def title="2つのサイコロの出目が一致するかどうかをチェックする" id="conditional-expressions-exercise-1">
 
-2つのサイコロを振って同じ目が出たら勝ちとなる簡単なゲームを作成してください。`if` を使用して、サイコロの目が一致した場合は `You win :)` を出力し、一致しない場合は `You lose :(` を出力してください。
+2つのサイコロを振って同じ目が出たら勝ちになる簡単なゲームを作成してください。出目が一致した場合は `You win :)` を、そうでない場合は `You lose :(` を `if` を使って出力してください。
 
-> この演習では、ランダムな `Int` を取得するために `Random.nextInt()` 関数を使用できるようにパッケージをインポートします。パッケージのインポートに関する詳細は、[パッケージとインポート](packages.md)を参照してください。
+> この演習では、ランダムな `Int` を取得するために `Random.nextInt()` 関数を使用できるようにパッケージをインポートします。
+> パッケージのインポートに関する詳細は、[パッケージとインポート](packages.md)を参照してください。
 >
 {style="tip"}
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        サイコロの結果を比較するには、<a href="operator-overloading.md#equality-and-inequality-operators">等価演算子</a>（<code>==</code>）を使用します。
-    </def>
-</deflist>
 
 ```kotlin
 import kotlin.random.Random
@@ -179,10 +174,13 @@ import kotlin.random.Random
 fun main() {
     val firstResult = Random.nextInt(6)
     val secondResult = Random.nextInt(6)
-    // ここにコードを記述してください
+    // ここにコードを書いてください
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise1Test.kt" validate="false" id="kotlin-tour-control-flow-conditional-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/conditional-exercise-1.checks.yaml" id="kotlin-tour-control-flow-conditional-exercise-1"}
+
+> サイコロの結果を比較するには、[等価演算子](operator-overloading.md#equality-and-inequality-operators)（`==`）を使用します。
+{style="hint"}
 
 ```kotlin
 import kotlin.random.Random
@@ -196,12 +194,12 @@ fun main() {
         println("You lose :(")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-control-flow-conditional-solution-1"}
+{solution="true" id="kotlin-tour-control-flow-conditional-solution-1"}
 
 </def>
-<def title="ゲームコントローラーのボタンに対応するアクションを出力する" id="conditional-expressions-exercise-2">
+<def title="ゲーム機のボタンに対応するアクションを出力する" id="conditional-expressions-exercise-2">
 
-`when` 式を使用して、表にある任意のゲームコントローラーのボタンに対応するアクションを出力するように次のプログラムを更新してください。`button` の初期値は `"A"` ですが、他のボタンを試すために変更することもできます。
+`when` 式を使用して、表にある任意のゲーム機ボタンに対応するアクションを出力するように次のプログラムを更新してください。`button` の初期値は `"A"` ですが、他のボタンを試すために変更してもかまいません。
 
 | **ボタン** | **アクション**          |
 |------------|-------------------------|
@@ -216,11 +214,11 @@ var button = "A"
 
 fun main() {
     println(
-        // ここにコードを記述してください
+        // ここにコードを書いてください
     )
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise2Test.kt" validate="false" id="kotlin-tour-control-flow-conditional-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/conditional-exercise-2.checks.yaml" id="kotlin-tour-control-flow-conditional-exercise-2"}
 
 ```kotlin
 var button = "A"
@@ -237,37 +235,38 @@ fun main() {
     )
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise2Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-control-flow-conditional-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-conditional-solution-2"}
 
 </def>
 </deflist>
 
-## 範囲（Ranges） {id="ranges"}
+## 範囲（レンジ） {id="ranges"}
 
-ループについて説明する前に、ループで反復処理を行うための「範囲（Range）」を作成する方法を理解しておくと便利です。
+ループについて説明する前に、ループが反復処理を行うための範囲（レンジ）を構築する方法を知っておくと便利です。
 
 Kotlin で範囲を作成する最も一般的な方法は、`..` 演算子を使用することです。例えば、`1..4` は `1, 2, 3, 4` と同等です。
 
-終端の値を含まない範囲を宣言するには、`..<` 演算子を使用します。例えば、`1..<4` は `1, 2, 3` と同等です。
+末尾の値を含まない範囲を宣言するには、`..<` 演算子を使用します。例えば、`1..<4` は `1, 2, 3` と同等です。
 
 逆順の範囲を宣言するには、[`downTo`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/down-to.html) を使用します。例えば、`4 downTo 1` は `4, 3, 2, 1` と同等です。
 
-ステップが 1 以外（特定の刻み幅）で増加する範囲を宣言するには、[`step`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/step.html) と任意の増分値を使用します。例えば、`1..5 step 2` は `1, 3, 5` と同等です。
+1 以外のステップで増加する範囲を宣言するには、[`step`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/step.html) と任意の増分値を使用します。
+例えば、`1..5 step 2` は `1, 3, 5` と同等です。
 
-`Char` の範囲に対しても同様の操作が行えます。
+`Char` の範囲でも同様のことができます。
 
-* `'a'..'d'` は `'a', 'b', 'c', 'd'` と同等です。
-* `'z' downTo 's' step 2` は `'z', 'x', 'v', 't'` と同等です。
+* `'a'..'d'` は `'a', 'b', 'c', 'd'` と同等
+* `'z' downTo 's' step 2` は `'z', 'x', 'v', 't'` と同等
 
-## ループ（Loops） {id="loops"}
+## ループ {id="loops"}
 
 プログラミングにおける最も一般的な2つのループ構造は、`for` と `while` です。値の範囲を反復処理してアクションを実行するには `for` を使用します。特定の条件が満たされるまでアクションを継続するには `while` を使用します。
 
 ### For {id="for"}
 
-新しく学んだ範囲の知識を活用して、1 から 5 までの数値を反復処理し、毎回その数値を出力する `for` ループを作成できます。
+範囲について学んだ知識を活用して、1 から 5 までの数値を反復処理し、その都度数値を出力する `for` ループを作成できます。
 
-キーワード `in` とともに、イテレータと範囲を丸括弧 `()` 内に配置します。実行したい処理は波括弧 `{}` 内に記述します。
+丸括弧 `()` 内にキーワード `in` とともにイテレータと範囲を配置します。実行したいアクションを中括弧 `{}` 内に追加します。
 
 ```kotlin
 fun main() {
@@ -302,17 +301,17 @@ fun main() {
 
 ### While {id="while"}
 
-`while` は次の2つの方法で使用できます。
+`while` は2通りの方法で使用できます。
 
-  * 条件式が真（true）である間、コードブロックを実行する（`while`）。
-  * 先にコードブロックを実行してから、条件式をチェックする（`do-while`）。
+  * 条件式が true の間、コードブロックを実行する。（`while`）
+  * 先にコードブロックを実行してから、条件式をチェックする。（`do-while`）
 
-最初のユースケース（`while`）:
+1つ目の使用例（`while`）：
 
-* while ループが継続するための条件式を丸括弧 `()` 内に宣言します。
-* 実行したい処理を波括弧 `{}` 内に記述します。
+* while ループを継続するための条件式を丸括弧 `()` 内で宣言します。
+* 完了したいアクションを中括弧 `{}` 内に追加します。
 
-> 以下の例では、[インクリメント演算子](operator-overloading.md#increments-and-decrements) `++` を使用して、変数 `cakesEaten` の値をインクリメントしています。
+> 以下の例では、[インクリメント演算子](operator-overloading.md#increments-and-decrements) `++` を使用して、変数 `cakesEaten` の値を増やしています。
 >
 {style="tip"}
 
@@ -332,10 +331,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-while-loop"}
 
-2つ目のユースケース（`do-while`）:
+2つ目の使用例（`do-while`）：
 
-* while ループが継続するための条件式を丸括弧 `()` 内に宣言します。
-* キーワード `do` とともに、実行したい処理を波括弧 `{}` 内に定義します。
+* while ループを継続するための条件式を丸括弧 `()` 内で宣言します。
+* キーワード `do` とともに、完了したいアクションを中括弧 `{}` 内に定義します。
 
 ```kotlin
 fun main() {
@@ -361,16 +360,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-while-do-loop"}
 
-条件式やループに関する詳細情報と例については、[条件とループ](control-flow.md)を参照してください。
+条件式とループの詳細およびサンプルについては、[条件とループ](control-flow.md)を参照してください。
 
-Kotlin の制御フローの基本を理解したところで、次は独自の[関数](kotlin-tour-functions.md)を記述する方法を学びましょう。
+これで Kotlin の制御フローの基本がわかりました。次は独自の[関数](kotlin-tour-functions.md)を作成する方法を学びましょう。
 
 ## 練習問題: ループ {completion-point="true" id="practice-loops"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="while ループと do-while ループを使用してピザのスライスをカウントする" id="loops-exercise-1">
+<def title="while ループと do-while ループを使用してピザのスライスを数える" id="loops-exercise-1">
 
-8枚のスライスが集まってピザが丸ごと1枚分になるまでピザのスライスをカウントするプログラムがあります。このプログラムを次の2つの方法でリファクタリングしてください。
+ピザが1枚分（8スライス）になるまでピザのスライスを数えるプログラムがあります。このプログラムを以下の2つの方法でリファクタリングしてください。
 
 * `while` ループを使用する。
 * `do-while` ループを使用する。
@@ -398,7 +397,7 @@ fun main() {
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/kotlin-tour-control-flow/ControlFlowLoopsExercise1Test.kt" id="kotlin-tour-control-flow-loops-exercise-1"}
 
 ```kotlin
 fun main() {
@@ -411,7 +410,7 @@ fun main() {
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 1" id="kotlin-tour-control-flow-loops-exercise-1-solution-1"}
+{solution="true" id="kotlin-tour-control-flow-loops-exercise-1-solution-1"}
 
 ```kotlin
 fun main() {
@@ -424,31 +423,25 @@ fun main() {
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 2" id="kotlin-tour-control-flow-loops-exercise-1-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-loops-exercise-1-solution-2"}
 
 </def>
-<def title="Fizz Buzz ゲームを作成する" id="loops-exercise-2">
+<def title="Fizz buzz ゲームをプレイする" id="loops-exercise-2">
 
-[Fizz Buzz](https://en.wikipedia.org/wiki/Fizz_buzz) ゲームをシミュレートするプログラムを作成してください。1 から 100 までの数値を順番に出力し、3 で割り切れる数は "fizz" に、5 で割り切れる数は "buzz" に置き換えます。3 と 5 の両方で割り切れる数は "fizzbuzz" に置き換える必要があります。
-
-<deflist collapsible="true">
-    <def title="ヒント 1">
-        数値をカウントするには <code>for</code> ループを使用し、各ステップで何を出力するかを決定するには <code>when</code> 式を使用します。
-    </def>
-</deflist>
-
-<deflist collapsible="true">
-    <def title="ヒント 2">
-        除算の余りを取得するには剰余演算子（<code>%</code>）を使用します。余りが 0 と等しいかどうかを判定するには<a href="operator-overloading.md#equality-and-inequality-operators">等価演算子</a>（<code>==</code>）を使用します。
-    </def>
-</deflist>
+[Fizz buzz](https://en.wikipedia.org/wiki/Fizz_buzz) ゲームをシミュレートするプログラムを作成してください。1 から 100 までの数値を順番に出力し、3 で割り切れる数は "fizz" という単語に、5 で割り切れる数は "buzz" という単語に置き換えます。3 と 5 の両方で割り切れる数は "fizzbuzz" に置き換える必要があります。
 
 ```kotlin
 fun main() {
-    // ここにコードを記述してください
+    // ここにコードを書いてください
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise2Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/kotlin-tour-control-flow/ControlFlowLoopsExercise2Test.kt" id="kotlin-tour-control-flow-loops-exercise-2"}
+
+> 数値をカウントするには `for` ループを使用し、各ステップで何を出力するかを決定するには `when` 式を使用してください。
+{style="hint"}
+
+> ある数を別の数で割った余りを取得するには剰余演算子（`%`）を使用します。余りが 0 と等しいかどうかをチェックするには[等価演算子](operator-overloading.md#equality-and-inequality-operators)（`==`）を使用します。
+{style="hint"}
 
 ```kotlin
 fun main() {
@@ -464,26 +457,23 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise2Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-control-flow-loops-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-loops-solution-2"}
 
 </def>
-<def title="指定された文字で始まる単語を出力する" id="loops-exercise-3">
+<def title="特定の文字で始まる単語を出力する" id="loops-exercise-3">
 
 単語のリストがあります。`for` と `if` を使用して、文字 `l` で始まる単語のみを出力してください。
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        <code>String</code> 型の <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/starts-with.html"><code>.startsWith()</code></a> 関数を使用します。
-    </def>
-</deflist>
 
 ```kotlin
 fun main() {
     val words = listOf("dinosaur", "limousine", "magazine", "language")
-    // ここにコードを記述してください
+    // ここにコードを書いてください
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise3Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/loops-exercise-3.checks.yaml" id="kotlin-tour-control-flow-loops-exercise-3"}
+
+> `String` 型の [`.startsWith()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/starts-with.html) 関数を使用してください。
+{style="hint"}
 
 ```kotlin
 fun main() {
@@ -494,7 +484,7 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise3Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-control-flow-loops-solution-3"}
+{solution="true" id="kotlin-tour-control-flow-loops-solution-3"}
 
 </def>
 </deflist>

@@ -1,24 +1,26 @@
-[//]: # (title: 测试多平台应用 − 教程)
+[//]: # (title: 测试多平台应用 – 教程)
 
 <secondary-label ref="IntelliJ IDEA"/>
 <secondary-label ref="Android Studio"/>
 
 <tldr>
-<p>本教程使用 IntelliJ IDEA，但您也可以在 Android Studio 中进行操作——两款 IDE 具有相同的核心功能和 Kotlin Multiplatform 支持。</p>
+<p>本教程使用 IntelliJ IDEA，但你也可以在 Android Studio 中跟随操作——这两款 IDE 具有相同的核心功能和 Kotlin Multiplatform 支持。</p>
 </tldr>
 
-在本教程中，您将学习如何在 Kotlin Multiplatform 应用程序中创建、配置和运行测试。
+在本教程中，你将学习如何在 Kotlin Multiplatform 项目中创建、配置和运行测试。
 
-多平台项目的测试可以分为两类：
+多平台项目的测试分为两类：
 
-* 通用代码测试。此类测试可以使用任何受支持的框架在任何平台上运行。
-* 平台特定代码测试。这对于测试平台特定逻辑至关重要。它们使用平台特定的框架，并可以受益于其附加功能，例如更丰富的 API 和更广泛的断言。
+* **通用代码的测试。** 你只需使用 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库编写一次，它们就会通过平台专属的测试运行程序在每个目标上运行。
+* **平台专属代码的测试。** 它们用于测试平台专属逻辑，并可以使用该平台测试框架的 API，例如 Android 上的 JUnit。
 
-多平台项目对这两类测试均提供支持。本教程将首先向您展示如何在简单的 Kotlin Multiplatform 项目中设置、创建并运行通用代码的单元测试。随后，您将处理一个更复杂的示例，该示例需要针对通用代码和平台特定代码同时编写测试。
+在本页中，你将首先在一个简单的项目中设置、创建并运行通用代码的单元测试。
+然后，你将为 Android 和 iOS 添加平台专属代码及测试。
 
-> 本教程假定您已熟悉：
-> * Kotlin Multiplatform 项目的布局。如果尚未了解，请在开始前完成[本教程](multiplatform-upgrade-app.md)。
-> * 常用单元测试框架（如 [JUnit](https://junit.org/junit5/)）的基础知识。
+> 本教程假定你熟悉：
+>
+> * Kotlin Multiplatform 项目的布局。如果还不熟悉，请先完成[让 Android 应用程序在 iOS 上运行](multiplatform-upgrade-app.md)教程。
+> * 单元测试框架的基础知识，例如 [JUnit](https://junit.org/)。
 >
 {style="tip"}
 
@@ -29,56 +31,65 @@
 1. 在[快速入门指南](quickstart.md)中，按照说明[设置用于 Kotlin Multiplatform 开发的环境](quickstart.md#set-up-the-environment)。
 2. 在 IntelliJ IDEA 中，选择 **File** | **New** | **Project**。
 3. 在左侧面板中，选择 **Kotlin Multiplatform**。
-4. 在 **New Project** 窗口中指定以下字段：
+4. 在 **New Project** 窗口中填写以下字段：
 
     * **Name**：KMP testing
     * **Project ID**：kmp.project.testing
 
 5. 选择 **Android** 目标。
-   如果您使用的是 Mac，也请选择 **iOS**。请务必选择 **Do not share UI** 选项。
-6. 取消选中 **Include tests** 并点击 **Create**。
+   如果你在 macOS 上进行开发，还需选择 **iOS** 并勾选 **Share UI** 选项。
+6. 取消勾选 **Include tests** 并点击 **Create**。
 
    ![创建简单的多平台项目](create-test-multiplatform-project.png){width=800}
 
+向导会将包含 Compose Multiplatform UI 在内的共享代码放在 `shared` 模块中。
+本教程中的所有代码和测试都将添加到该模块中。
+
 ### 编写代码 {id="write-code"}
 
-在 `sharedLogic/src/commonMain/kotlin` 目录下，创建一个新的 `common.example.search` 软件包。
-在此软件包中，创建包含以下函数的 Kotlin 文件 `Grep.kt`：
+1. 在 `shared/src/commonMain/kotlin` 目录中，创建新的 `common.example.search` 软件包。
+2. 在该软件包中，创建包含以下函数的 `Grep.kt` 文件：
 
-```kotlin
-fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
-    val regex = pattern.toRegex()
-    lines.filter(regex::containsMatchIn)
-        .forEach(action)
-}
-```
+    ```kotlin
+    fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
+        val regex = pattern.toRegex()
+        lines.filter(regex::containsMatchIn)
+            .forEach(action)
+    }
+    ```
 
-该函数的设计类似于 [UNIX `grep` 命令](https://en.wikipedia.org/wiki/Grep)。在这里，该函数接受多行文本、一个用作正则表达式的模式，以及一个每当某行匹配该模式时调用的函数。
+该函数类似于 [UNIX `grep` 命令](https://en.wikipedia.org/wiki/Grep)。
+它接收多行文本、一个用作正则表达式的模式 (pattern)，以及一个针对匹配该模式的每一行所调用的函数。
 
 ### 添加测试 {id="add-tests"}
 
-现在，我们来测试通用代码。关键部分是用于通用测试的源集，它将 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) API 库作为依赖项。
+要测试通用代码，你需要包含 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库依赖项的 `commonTest` 源集。
 
-1. 在 `sharedLogic/build.gradle.kts` 文件中，检查是否存在对 `kotlin.test` 库的依赖项：
+1. 在 `shared/build.gradle.kts` 文件中，检查 `commonTest` 源集是否具有 `kotlin.test` 依赖项：
 
     ```kotlin
-   sourceSets {
-       //...
-       commonTest.dependencies {
-           implementation(libs.kotlin.test)
-       }
-   }
-   ```
-   
-2. `commonTest` 源集用于存储所有通用测试。您需要在项目中创建一个同名目录：
+    kotlin {
+        //...
+        sourceSets {
+            //...
+            commonTest.dependencies {
+                implementation(libs.kotlin.test)
+            }
+        }
+    }
+    ```
 
-    1. 右键点击 `sharedLogic/src` 目录并选择 **New | Directory**。IDE 将显示选项列表。
-    2. 开始键入 `commonTest/kotlin` 路径以缩小选择范围，然后从列表中选择该项：
+   即使你取消勾选了 **Include tests** 选项，向导也会添加此依赖项。
 
-      ![创建通用测试目录](create-common-test-dir.png){width=350}
+2. 为 `commonTest` 源集创建目录：
 
-3. 在 `commonTest/kotlin` 目录下，创建一个新的 `common.example.search` 软件包。
-4. 在此软件包中，创建 `Grep.kt` 文件并使用以下单元测试进行更新：
+    1. 右键点击 `shared/src` 目录并选择 **New | Directory**。IDE 会显示一个选项列表。
+    2. 开始输入 `commonTest/kotlin` 路径以缩小选择范围，然后从列表中选择它：
+
+       ![创建 common test 目录](create-common-test-dir.png){width=350}
+
+3. 在 `commonTest/kotlin` 目录中，创建新的 `common.example.search` 软件包。
+4. 在该软件包中，创建包含以下单元测试的 `GrepTest.kt` 文件：
 
     ```kotlin
     import kotlin.test.Test
@@ -110,47 +121,61 @@ fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
     }
     ```
 
-如您所见，导入的注解和断言既不针对特定平台，也不针对特定框架。
-稍后运行此测试时，平台特定的框架将提供测试运行程序。
+    导入的注解和断言既非平台特定，也非框架特定。
+    当你运行测试时，平台专属的框架会提供一个兼容的测试运行程序。
 
 #### 探索 `kotlin.test` API {initial-collapse-state="collapsed" collapsible="true" id="explore-the-kotlin-test-api"}
 
-[`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库提供了与平台无关的注解和断言，供您在测试中使用。诸如 `Test` 之类的注解会映射到所选框架提供的注解或其最接近的对等项。
+[`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/) 库为你的测试提供了平台无关的注解和断言。
+诸如 `Test` 之类的注解会映射到所选框架的注解或其最接近的等效项。
 
-断言通过 [`Asserter` 接口](https://kotlinlang.org/api/latest/kotlin.test/kotlin.test/-asserter/)的实现来执行。该接口定义了测试中通常执行的各种检查。该 API 拥有一个默认实现，但通常情况下您将使用特定于框架的实现。
+断言通过 [`Asserter` 接口](https://kotlinlang.org/api/latest/kotlin.test/kotlin.test/-asserter/) 的实现执行。
+该接口定义了测试中通常执行的检查。
+该 API 具有默认实现，但通常会使用框架特定的实现。
 
-例如，JVM 上支持 JUnit 4、JUnit 5 和 TestNG 框架。在 Android 上，调用 `assertEquals()` 可能会导致调用 `asserter.assertEquals()`，其中 `asserter` 对象是 `JUnit4Asserter` 的实例。而在 iOS 上，`Asserter` 类型的默认实现会与 Kotlin/Native 测试运行程序结合使用。
+例如，JVM 上支持 JUnit 4、JUnit 5 和 TestNG 框架。
+在 Android 本地测试中，对 `assertEquals()` 的调用会导致调用 `asserter.assertEquals()`，其中的 `asserter` 对象是 `JUnit4Asserter` 的实例。
+而在 iOS 测试中，`Asserter` 类型的默认实现会与 Kotlin/Native 测试运行程序一起使用。
 
 ### 运行测试 {id="run-tests"}
 
-您可以通过以下方式执行测试：
+要在 IDE 中运行测试，请使用以下选项之一：
 
-* 使用装订区域中的 **Run** 图标运行 `shouldFindMatches()` 测试函数。
-* 使用测试文件的上下文菜单运行该测试文件。
-* 使用装订区域中的 **Run** 图标运行 `GrepTest` 测试类。
+* 点击 `shouldFindMatches()` 函数或 `GrepTest` 类旁边装订区域中的 **Run** 图标。
+* 右键点击 `GrepTest.kt` 文件并选择 **Run**。
+* 将文本光标置于测试中，然后按 <shortcut>⌃ ⇧ F10</shortcut>/<shortcut>Ctrl+Shift+F10</shortcut>。
 
-还可以使用便捷的 <shortcut>⌃ ⇧ F10</shortcut>/<shortcut>Ctrl+Shift+F10</shortcut> 快捷键。
-无论选择哪种方式，您都会看到用于运行测试的目标列表：
+IDE 会提示你选择要在其上运行测试的目标：
 
 ![运行测试任务](run-test-tasks.png){width=300}
 
-对于 `android` 选项，测试使用 JUnit 4 运行。对于 `iosSimulatorArm64`，Kotlin 编译器会检测测试注解并创建一个*测试二进制文件*，该文件由 Kotlin/Native 自带的测试运行程序执行。
+* 对于 **android (local)**，测试将作为 Android 本地测试使用 JUnit 4 运行程序在你计算机的 JVM 上运行。
+* 对于 **iosSimulatorArm64**，Kotlin 编译器会检测测试注解并创建*测试二进制文件*。Kotlin/Native 测试运行程序会在 iOS 模拟器上执行该二进制文件。
 
-以下是成功运行测试所生成的输出示例：
+以下是测试成功运行的输出示例：
 
 ![测试输出](run-test-results.png){width=700}
 
-## 处理更复杂的项目 {id="work-with-more-complex-projects"}
+你还可以使用 Gradle 为单个目标运行测试：
+
+```shell
+# Android 本地测试
+./gradlew :shared:testAndroidHostTest
+# iOS 模拟器测试
+./gradlew :shared:iosSimulatorArm64Test
+```
+
+若要仅运行部分测试，请添加带有测试类或模式的 `--tests` 选项，例如 `--tests "common.example.search.GrepTest"`。
+
+## 添加平台专属代码和测试 {id="add-platform-specific-code-and-tests"}
 
 ### 为通用代码编写测试 {id="write-tests-for-common-code"}
 
-您已经通过 `grep()` 函数为通用代码创建了测试。现在，让我们考虑使用 `CurrentRuntime` 类进行更高级的通用代码测试。该类包含执行代码所在平台的详细信息。
-例如，对于在本地 JVM 上运行的 Android 单元测试，它可能包含值“OpenJDK”和“17.0”。
+在本节中，你将创建并测试一个 `CurrentRuntime` 类，该类保存执行代码的平台详细信息。
+例如，在 JVM 上运行的 Android 本地测试中，它将 `OpenJDK` 作为名称，并将 `21.0` 作为版本。
 
-应使用平台的名称和版本字符串来创建 `CurrentRuntime` 的实例，其中版本是可选的。当存在版本时，如果可用，您只需提取字符串开头的数字部分。
-
-1. 在 `commonMain/kotlin` 目录下，创建一个新的 `org.kmp.testing` 软件包。
-2. 在此软件包中，创建 `CurrentRuntime.kt` 文件并使用以下实现进行更新：
+1. 在 `shared/src/commonMain/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+2. 在该软件包中，创建包含以下实现的 `CurrentRuntime.kt` 文件：
 
     ```kotlin
     class CurrentRuntime(val name: String, rawVersion: String?) {
@@ -161,7 +186,9 @@ fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
         val version = parseVersion(rawVersion)
     
         override fun toString() = "$name version $version"
-    
+        
+        // `CurrentRuntime` 仅保留版本字符串开头的数字。
+        // 如果没有数字，则版本为 `unknown`。
         private fun parseVersion(rawVersion: String?): String {
             val result = rawVersion?.let { versionRegex.find(it) }
             return result?.value ?: "unknown"
@@ -169,8 +196,8 @@ fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
     }
     ```
 
-3. 在 `commonTest/kotlin` 目录下，创建一个新的 `org.kmp.testing` 软件包。
-4. 在此软件包中，创建 `CurrentRuntimeTest.kt` 文件并使用以下与平台及框架无关的测试进行更新：
+3. 在 `shared/src/commonTest/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+4. 在该软件包中，创建包含以下与平台和框架无关的测试的 `CurrentRuntimeTest.kt` 文件：
 
     ```kotlin
     import kotlin.test.Test
@@ -203,29 +230,44 @@ fun grep(lines: List<String>, pattern: String, action: (String) -> Unit) {
     }
     ```
 
-您可以使用 [IDE 中提供的](#run-tests)任何方式运行此测试。
+要运行这些测试，请使用[前面介绍的](#run-tests)任意选项。
 
-### 添加平台特定测试 {id="add-platform-specific-tests"}
+### 添加平台专属测试 {id="add-platform-specific-tests"}
 
-> 此处为了简明扼要，使用了 [expect 与 actual 声明机制](multiplatform-connect-to-apis.md)。在更复杂的代码中，更好的方法是使用接口和工厂函数。
+> 为简洁起见，本教程使用了[预期声明与实际声明](multiplatform-connect-to-apis.md)。
+> 在更复杂的代码中，建议改用接口和工厂函数。
 >
 {style="note"}
 
-现在您已经具备了编写通用代码测试的经验，接下来我们来探索为 Android 和 iOS 编写平台特定测试。
-
-为了创建 `CurrentRuntime` 的实例，请在通用的 `CurrentRuntime.kt` 文件中按如下方式声明一个函数：
+要在每个平台上创建 `CurrentRuntime` 的实例，请将以下声明添加到通用的 `CurrentRuntime.kt` 文件中：
 
 ```kotlin
 expect fun determineCurrentRuntime(): CurrentRuntime
 ```
 
-该函数应针对每个受支持的平台提供单独的实现。否则，构建将失败。
-除了在每个平台上实现此函数之外，您还应该提供测试。让我们为 Android 和 iOS 创建测试。
+每个目标都需要该函数的 `actual` 实现。
+否则构建将失败。
+在接下来的步骤中，你将为 Android 和 iOS 添加相应的实现及其测试。
 
 #### 针对 Android {id="for-android"}
 
-1. 在 `androidMain/kotlin` 目录下，创建一个新的 `org.kmp.testing` 软件包。
-2. 在此软件包中，创建 `AndroidRuntime.kt` 文件并使用 expected `determineCurrentRuntime()` 函数的 actual 实现进行更新：
+1. 在 `shared/build.gradle.kts` 文件中，检查 `kotlin.android {}` 块是否通过 `withHostTest {}` 启用了本地测试：
+
+   ```kotlin
+   kotlin {
+       android {
+           //...
+           withHostTest {
+               isIncludeAndroidResources = true
+           }
+       }
+   }
+   ```
+
+   Kotlin Multiplatform 向导默认会添加此配置。
+    
+2. 在 `shared/src/androidMain/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+3. 在该软件包中，创建包含 `determineCurrentRuntime()` 函数实际实现的 `AndroidRuntime.kt` 文件：
 
     ```kotlin
     actual fun determineCurrentRuntime(): CurrentRuntime {
@@ -237,16 +279,15 @@ expect fun determineCurrentRuntime(): CurrentRuntime
     }
     ```
 
-3. 在 `sharedLogic/src` 目录中创建用于测试的目录：
+4. 为 `androidHostTest` 源集创建目录：
  
-   1. 右键点击 `sharedLogic/src` 目录并选择 **New | Directory**。IDE 将显示选项列表。
-   2. 开始键入 `androidHostTest/kotlin` 路径以缩小选择范围，然后从列表中选择该项：
+   1. 右键点击 `shared/src` 目录并选择 **New | Directory**。IDE 会显示一个选项列表。
+   2. 开始输入 `androidHostTest/kotlin` 路径以缩小选择范围，然后从列表中选择它：
 
-      ![创建 Android 测试目录](create-android-test-dir.png){width=350}
+      ![创建 Android test 目录](create-android-test-dir.png){width=350}
 
-4. 在 `androidHostTest/kotlin` 目录下，创建一个新的 `org.kmp.testing` 软件包。
-5. 在此软件包中，创建 `AndroidRuntimeTest.kt` 文件并使用以下 Android 测试进行更新。
-   为了使测试通过，请务必设置运行时的实际名称和版本（不过观察测试如何失败也很有帮助）：
+5. 在 `androidHostTest/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+6. 在该软件包中，创建包含以下 Android 测试的 `AndroidRuntimeTest.kt` 文件：
 
     ```kotlin
     import kotlin.test.Test
@@ -258,19 +299,27 @@ expect fun determineCurrentRuntime(): CurrentRuntime
         fun shouldDetectAndroid() {
             val runtime = determineCurrentRuntime()
             assertContains(runtime.name, "OpenJDK")
-            assertEquals(runtime.version, "21.0")
+            assertEquals("21.0", runtime.version)
         }
     }
     ```
-   
-Android 特定的测试在本地 JVM 上运行可能看起来有些奇怪。这是因为这些测试作为本地单元测试在当前计算机上运行。如 [Android Studio 文档](https://developer.android.com/studio/test/test-in-android-studio)中所述，这些测试不同于在设备或模拟器上运行的插桩测试。
 
-您可以向项目中添加其他类型的测试。若要了解插桩测试，请参阅这份 [Touchlab 指南](https://touchlab.co/understanding-and-configuring-your-kmm-test-suite/)。
+   该测试期望的是运行 Gradle 的 JVM。向导已在 `gradle/gradle-daemon-jvm.properties` 文件中为 Gradle 设置了 JDK 21。
+   如果你使用了不同的 JDK，测试将会失败。请将期望值替换为你 JVM 的名称和版本，或者先运行测试以查看测试失败时的报告方式。
+
+`androidHostTest` 源集中的 Android 测试属于*本地测试*，这意味着它们运行在你计算机的 JVM 上，而不是 Android 设备上。
+这就是测试检测到 OpenJDK 而非 Android 的原因。
+在设备或模拟器上运行的测试被称为*插桩测试*，并使用 `androidDeviceTest` 源集。
+要了解如何进行设置，请参阅[测试 Compose Multiplatform UI](compose-test.md#add-the-testing-library-to-dependencies) 中的示例以及 [Android 文档](https://developer.android.com/studio/test/test-in-android-studio)。
 
 #### 针对 iOS {id="for-ios"}
 
-1. 在 `iosMain/kotlin` 目录下，创建一个新的 `org.kmp.testing` 目录。
-2. 在此目录中，创建 `IOSRuntime.kt` 文件并使用 expected `determineCurrentRuntime()` 函数的 actual 实现进行更新：
+> 要运行 iOS 测试，你需要一台安装了 Xcode 的 macOS 设备。
+>
+{style="note"}
+
+1. 在 `shared/src/iosMain/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+2. 在该软件包中，创建包含 `determineCurrentRuntime()` 函数实际实现的 `IOSRuntime.kt` 文件：
 
     ```kotlin
     import kotlin.experimental.ExperimentalNativeApi
@@ -283,13 +332,13 @@ Android 特定的测试在本地 JVM 上运行可能看起来有些奇怪。这�
     }
     ```
 
-3. 在 `sharedLogic/src` 目录下创建一个新目录：
+3. 为 `iosTest` 源集创建目录：
    
-   1. 右键点击 `sharedLogic/src` 目录并选择 **New | Directory**。IDE 将显示选项列表。
-   2. 开始键入 `iosTest/kotlin` 路径以缩小选择范围，然后从列表中选择该项：
+   1. 右键点击 `shared/src` 目录并选择 **New | Directory**。IDE 会显示一个选项列表。
+   2. 开始输入 `iosTest/kotlin` 路径以缩小选择范围，然后从列表中选择它。
 
-4. 在 `iosTest/kotlin` 目录下，创建一个新的 `org.kmp.testing` 目录。
-5. 在此目录中，创建 `IOSRuntimeTest.kt` 文件并使用以下 iOS 测试进行更新：
+4. 在 `iosTest/kotlin` 目录中，创建新的 `org.kmp.testing` 软件包。
+5. 在该软件包中，创建包含以下 iOS 测试的 `IOSRuntimeTest.kt` 文件：
 
     ```kotlin 
     import kotlin.test.Test
@@ -299,50 +348,56 @@ Android 特定的测试在本地 JVM 上运行可能看起来有些奇怪。这�
         @Test
         fun shouldDetectOS() {
             val runtime = determineCurrentRuntime()
-            assertEquals(runtime.name, "ios")
-            assertEquals(runtime.version, "unknown")
+            assertEquals("ios", runtime.name)
+            assertEquals("unknown", runtime.version)
         }
     }
     ```
 
 ### 运行多个测试并分析报告 {id="run-multiple-tests-and-analyze-reports"}
 
-至此，您已经拥有了通用、Android 和 iOS 实现的代码及其测试。
-项目中的目录结构应类似于：
+你的项目现在包含了通用、Android 和 iOS 代码及其测试。
+`shared` 模块的结构如下所示：
 
-![整个项目结构](code-and-test-structure.png){width=300}
+![整个项目的结构](code-and-test-structure.png){width=300}
 
-您可以从上下文菜单运行单个测试或使用快捷键。另一个选项是使用 Gradle 任务。例如，如果您运行 `allTests` Gradle 任务，项目中的每个测试都将使用相应的测试运行程序运行：
+要使用对应的测试运行程序运行项目中的所有测试，请运行 `allTests` Gradle 任务：在 IDE 中，双击 Gradle 工具窗口中的 **KMPtesting | Tasks | verification | allTests**。
 
 ![Gradle 测试任务](gradle-alltests.png){width=700}
 
-运行测试时，除了 IDE 中的输出外，还会生成 HTML 报告。您可以在 `sharedLogic/build/reports/tests` 目录中找到它们：
+你也可以在终端中运行 `allTests` 任务：
+
+```shell
+./gradlew allTests
+```
+
+Gradle 会在 `shared/build/reports/tests` 目录中生成 HTML 测试报告：
 
 ![多平台测试的 HTML 报告](shared-tests-folder-reports.png){width=300}
 
-运行 `allTests` 任务并检查其生成的报告：
+* `allTests/index.html` 整合了 Android 本地测试和 iOS 模拟器测试的结果。
+* `testAndroidHostTest` 和 `iosSimulatorArm64Test` 包含各个目标的报告。
 
-* `allTests/index.html` 文件包含通用测试和 iOS 测试的合并报告（iOS 测试依赖于通用测试，并在其之后运行）。
-* `testDebugUnitTest` 和 `testReleaseUnitTest` 文件夹包含两个默认 Android 构建变体（flavor）的报告。（目前，Android 测试报告不会自动与 `allTests` 报告合并。）
+通用测试会在每个目标上运行，因此整合报告会在每个目标的选项卡中列出它们：
 
 ![多平台测试的 HTML 报告](multiplatform-test-report.png){width=700}
 
-## 在多平台项目中使用测试的规则 {id="rules-for-using-tests-in-multiplatform-projects"}
+## 多平台项目测试建议 {id="recommendations-for-testing-multiplatform-projects"}
 
-现在，您已经在 Kotlin Multiplatform 应用程序中创建、配置并执行了测试。
-在未来的项目中处理测试时，请记住：
+在多平台项目中处理测试时，请遵循以下建议：
 
-* 为通用代码编写测试时，仅使用多平台库，如 [kotlin.test](https://kotlinlang.org/api/latest/kotlin.test/)。请将依赖项添加到 `commonTest` 源集中。
-* 来自 `kotlin.test` API 的 `Asserter` 类型应仅间接使用。虽然 `Asserter` 实例是可见的，但您无需在测试中使用它。
-* 始终保持在测试库 API 范围内。幸运的是，编译器和 IDE 会阻止您使用特定于框架的功能。
-* 尽管使用哪个框架在 `commonTest` 中运行测试并不重要，但最好使用您打算使用的各个框架来运行测试，以检查开发环境是否已正确设置。
-* 考虑物理特性的差异。例如，滚动惯性和摩擦力数值因平台和设备而异，因此设置相同的滚动速度可能会导致不同的滚动位置。请务必在目标平台上测试组件，以确保符合预期行为。
-* 为平台特定代码编写测试时，您可以使用相应框架的功能，例如注解和扩展。
-* 您既可以从 IDE 运行测试，也可以使用 Gradle 任务运行测试。
-* 运行测试时，会自动生成 HTML 测试报告。
+* 在通用测试中，仅使用多平台库，例如 [`kotlin.test`](https://kotlinlang.org/api/latest/kotlin.test/)。请将其依赖项添加到 `commonTest` 源集中。
+* 仅通过断言函数间接使用 `kotlin.test` API 中的 `Asserter` 类型。`Asserter` 实例虽然可见，但并非设计用于在测试中直接使用。
+* 严格遵守测试库 API。编译器和 IDE 会阻止你在通用测试中使用框架特定的功能。
+* 运行通用测试的框架取决于目标。在你支持的每个目标上运行通用测试，以检查你的环境配置是否正确。
+* 在平台专属测试中，你可以使用平台框架的功能，例如注解和扩展。
+* 你可以从 IDE 运行测试，也可以使用 Gradle 任务运行测试。Gradle 会自动生成 HTML 测试报告。
 
 ## 后续步骤 {id="what-s-next"}
 
-* 在[了解多平台项目结构](multiplatform-discover-project.md)中探索多平台项目的布局。
-* [TestBalloon](https://infix-de.github.io/testBalloon/latest/) 是一个多平台测试框架，支持所有 Kotlin Multiplatform 目标以及 [Kotlin Power Assert](https://kotlinlang.org/docs/power-assert.html) 和其他断言库。
-* [Kotest](https://kotest.io/) 是另一个多平台测试框架，允许以多种风格编写测试，并支持对常规测试的补充方法。其中包括[数据驱动型](https://kotest.io/docs/framework/datatesting/data-driven-testing.html)和[基于属性的](https://kotest.io/docs/proptest/property-based-testing.html)测试。
+* 使用 [Compose Multiplatform UI 测试 API](compose-test.md) 测试共享 UI。`commonTest` 中的 UI 测试也可以作为 Android 本地测试运行，这需要使用 [Robolectric](compose-test.md#run-common-ui-tests-as-android-local-tests)。若要使用 JUnit 规则在桌面端测试 UI，请参阅[使用 JUnit 测试 Compose Multiplatform UI](compose-desktop-ui-testing.md)。
+* 了解如何[测试项目的本地化](compose-localization-tests.md)。
+* 在[了解 Multiplatform 项目结构](multiplatform-discover-project.md#integration-with-tests)中探索多平台项目的布局。
+* 尝试其他多平台测试框架：
+  * [TestBalloon](https://infix-de.github.io/testBalloon/latest/) 支持所有 Kotlin Multiplatform 目标、[Kotlin Power Assert](https://kotlinlang.org/docs/power-assert.html) 以及其他断言库。
+  * [Kotest](https://kotest.io/) 允许你使用不同风格编写测试，并支持[数据驱动](https://kotest.io/docs/framework/datatesting/data-driven-testing.html)和[基于属性的测试](https://kotest.io/docs/proptest/property-based-testing.html)。

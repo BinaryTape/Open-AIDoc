@@ -1,45 +1,47 @@
 [//]: # (title: 測試 Compose Multiplatform UI)
 
-Compose Multiplatform 中的 UI 測試使用與 Jetpack Compose 測試 API 相同的尋找器 (finders)、斷言 (assertions)、操作 (actions) 和比對器 (matchers)。
-如果你對它們還不熟悉，請閱讀 Jetpack Compose 指南中的[測試您的 Compose 版面配置](https://developer.android.com/jetpack/compose/testing)文章。
+Compose Multiplatform 中的 UI 測試使用與 Jetpack Compose 測試 API 相同的尋找器 (finders)、斷言 (assertions)、動作 (actions) 與比對器 (matchers)。
+如果你對它們不熟悉，請閱讀 Jetpack Compose 指南中的[測試你的 Compose 版面配置](https://developer.android.com/jetpack/compose/testing)文章。
 
-> 此 API 處於[實驗性 (Experimental)](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels) 階段。
-> 未來可能會有所變更。
+UI 測試屬於通用測試：它們使用 `commonTest` 原始碼集與 `kotlin.test` 註解。
+若要了解如何在多平台專案中編寫與執行通用及特定平台測試，請參閱[測試你的多平台應用程式](multiplatform-run-tests.md)教學。
+
+> 此 API 為[實驗性功能](supported-platforms.md#compose-multiplatform-ui-framework-stability-levels)，未來可能會有所變更。
 >
 {style="warning"}
 
-## Compose Multiplatform 測試與 Jetpack Compose 有何不同 {id="how-compose-multiplatform-testing-is-different-from-jetpack-compose"}
+## Compose Multiplatform 測試與 Jetpack Compose 的差異 {id="how-compose-multiplatform-testing-is-different-from-jetpack-compose"}
 
 Compose Multiplatform 通用測試 API 不依賴 JUnit 的 `TestRule` 類別。
-取而代之的是，你從 `androidx.compose.ui.test.v2` 套件呼叫 `runComposeUiTest()` 函式，並在 `ComposeUiTest` 接收者上呼叫測試函式。
+相反地，你需要呼叫來自 `androidx.compose.ui.test.v2` 套件的 `runComposeUiTest()` 函式，並在 `ComposeUiTest` 接收器 (receiver) 上叫用測試函式。
 
-不過，以 JUnit 為基礎的 API 仍適用於[桌面目標](compose-desktop-ui-testing.md)。
+不過，[桌面目標](compose-desktop-ui-testing.md)仍可使用基於 JUnit 的 API。
 
-> `androidx.compose.ui.test.v2` 套件包含用於設定測試環境的函式新版本，例如 `runComposeUiTest()`。
-> 其來自 `androidx.compose.ui.test` 套件的舊版本已遭棄用。
+> `androidx.compose.ui.test.v2` 套件包含設定測試環境函式的新版本，例如 `runComposeUiTest()`。
+> 其來自 `androidx.compose.ui.test` 套件的先前版本已被棄用。
 > 
-> 對於尋找器、斷言、操作和其他測試 API，請使用一般的 `androidx.compose.ui.test` 套件。
+> 至於尋找器、斷言、動作和其他測試 API，請使用一般的 `androidx.compose.ui.test` 套件。
 > 
-> 若要遷移現有測試，請參閱[遷移至 Compose UI 測試 v2](#migrate-to-compose-ui-tests-v2)。
+> 若要遷移現有的測試，請參閱[遷移至 Compose UI 測試 v2](#migrate-to-compose-ui-tests-v2)。
 >
 {style="note"}
 
-## 使用 Compose Multiplatform 編寫並執行測試 {id="write-and-run-tests-with-compose-multiplatform"}
+## 使用 Compose Multiplatform 編寫與執行測試 {id="write-and-run-tests-with-compose-multiplatform"}
 
-首先，將測試用的原始碼集與必要的相依性新增至模組中。
+首先，在模組中新增用於測試的原始碼集與必要的相依性。
 接著，編寫並執行範例測試。
 
 ### 建立測試原始碼集 {id="create-the-test-source-set"}
 
-為了提供具體的範例，本頁面的說明遵循 [Kotlin Multiplatform 精靈](https://kmp.jetbrains.com/)為所有平台均使用 Compose Multiplatform UI 的專案所產生的專案結構，其中共享程式碼位於 `shared` 模組中。
-如果你的專案中有某些平台使用原生 UI，精靈會將共享的 Compose 程式碼放在 `sharedUI` 模組中。
+為了提供具體的範例，本頁的說明遵循 [Kotlin Multiplatform 精靈](https://kmp.jetbrains.com/) 為所有平台皆採用 Compose Multiplatform UI 的專案所產生的專案結構，其中共用程式碼位於 `shared` 模組中。
+如果專案中的某些平台使用原生 UI，精靈會將共用的 Compose 程式碼放在 `sharedUI` 模組中。
 
 當你在精靈中選取 **Include tests** 選項時，它會產生包含範例測試的 `*Test` 原始碼集。
 如果你沒有 `*Test` 原始碼集，請建立 `shared/src/commonTest/kotlin` 目錄。
 
 ### 將測試程式庫新增至相依性 {id="add-the-testing-library-to-dependencies"}
 
-> 如果你的模組具有不同的名稱（例如 `sharedUI`），請將路徑與指令中的 `shared` 替換為你的模組名稱。
+> 如果你的模組名稱不同（例如 `sharedUI`），請將路徑和指令中的 `shared` 替換為你的模組名稱。
 >
 {style="note"}
 
@@ -66,11 +68,11 @@ Compose Multiplatform 通用測試 API 不依賴 JUnit 的 `TestRule` 類別。
    }
    ```
 
-若要在 Android 模擬器或裝置上執行檢測測試 (instrumented tests)，請進行以下變更：
+若要在 Android 模擬器或裝置上執行儀器化測試 (instrumented tests)，請進行以下變更：
 
 1. 在 `shared/build.gradle.kts` 檔案中，檢查 `kotlin.android {}` 區塊是否：
-   * 將檢測測試原始碼集設定為相依於通用測試原始碼集，
-   * 設定 Android 測試檢測執行器 (instrumentation runner)。
+   * 將儀器化測試原始碼集配置為相依於通用測試原始碼集，
+   * 設定 Android 測試儀器化執行器 (instrumentation runner)。
    
    Kotlin Multiplatform 精靈預設會產生此配置：
 
@@ -88,7 +90,7 @@ Compose Multiplatform 通用測試 API 不依賴 JUnit 的 `TestRule` 類別。
    }
    ```
 
-2. 在 `gradle/libs.versions.toml` 檔案中，新增宣告測試用來顯示 UI 之 activity 的程式庫：
+2. 在 `gradle/libs.versions.toml` 檔案中，新增宣告測試用來顯示 UI 之 Activity 的程式庫：
 
    ```toml
    [versions]
@@ -99,29 +101,29 @@ Compose Multiplatform 通用測試 API 不依賴 JUnit 的 `TestRule` 類別。
    ```
 
 3. 在 `shared/build.gradle.kts` 檔案中，為 `androidDeviceTest` 原始碼集新增相依性。
-   Kotlin Multiplatform 精靈預設會將 `androidx-testRunner` 程式庫新增至版本目錄 (version catalog) 以及該原始碼集中：
+   Kotlin Multiplatform 精靈預設會將 `androidx-testRunner` 程式庫新增至版本目錄 (version catalog) 與原始碼集中：
 
    ```kotlin
    kotlin {
        // ...
        sourceSets {
            getByName("androidDeviceTest").dependencies {
-               // Runs the tests on the device
+               // 在裝置上執行測試
                implementation(libs.androidx.testRunner)
-               // Declares the activity that the tests use to display the UI
+               // 宣告測試用來顯示 UI 的 Activity
                implementation(libs.androidx.compose.uiTestManifest)
            }
        }
    }
    ```
 
-變更建置檔案後，在主選單中選取 **Build | Sync Project with Gradle Files**，或點擊建置指令碼編輯器中的 Gradle 重新整理按鈕。
+變更建置檔案後，請在主選單中選取 **Build | Sync Project with Gradle Files**，或點擊建置指令碼編輯器中的 Gradle 重新整理按鈕。
 
 現在，你已準備好編寫並執行 Compose Multiplatform UI 的通用測試。
 
-### 編寫並執行通用 UI 測試 {id="write-and-run-common-ui-tests"}
+### 編寫與執行通用 UI 測試 {id="write-and-run-common-ui-tests"}
 
-在 `shared/src/commonTest/kotlin/<package>` 目錄中，建立一個名為 `ExampleTest.kt` 的檔案，並將以下程式碼複製到其中：
+在 `shared/src/commonTest/kotlin/<package>` 目錄中，建立名為 `ExampleTest.kt` 的檔案，並將以下程式碼複製到其中：
 
 ```kotlin
 import androidx.compose.material3.Button
@@ -144,7 +146,7 @@ class ExampleTest {
     fun myTest() = runComposeUiTest {
         // 宣告範例 UI 以展示 API 呼叫
         //
-        // 替換為你自己的宣告以測試專案程式碼
+        // 替換為你自己的宣告以測試專案中的程式碼
         setContent {
             var text by remember { mutableStateOf("Hello") }
             Text(
@@ -159,7 +161,7 @@ class ExampleTest {
             }
         }
 
-        // 使用 Compose Multiplatform 測試 API 的斷言與操作來測試宣告的 UI
+        // 使用 Compose Multiplatform 測試 API 的斷言與動作測試所宣告的 UI
         onNodeWithTag("text").assertTextEquals("Hello")
         onNodeWithTag("button").performClick()
         onNodeWithTag("text").assertTextEquals("Compose")
@@ -172,7 +174,7 @@ class ExampleTest {
 <Tabs>
 <TabItem title="iOS Simulator">
 
-請使用以下選項之一：
+使用以下任一選項：
 * 在 IntelliJ IDEA 中，點擊 `myTest()` 函式旁邊欄中的綠色執行圖示，選擇 **Run | ExampleTest.myTest**，然後在快顯視窗中選取測試的 iOS 目標。
 * 在終端中執行以下指令：
 
@@ -189,12 +191,12 @@ class ExampleTest {
 ./gradlew :shared:connectedAndroidTest
 ```
 
-邊欄執行圖示的 **android (local)** 選項會啟動 Android 本機測試。若要使用它，請[設定 Robolectric](#run-common-ui-tests-as-android-local-tests)。
+邊欄執行圖示中的 **android (local)** 選項會啟動 Android 本機測試。若要使用它，請[設定 Robolectric](#run-common-ui-tests-as-android-local-tests)。
 
 </TabItem>
 <TabItem title="Desktop">
 
-請使用以下選項之一：
+使用以下任一選項：
 * 在 IntelliJ IDEA 中，點擊 `myTest()` 函式旁邊欄中的綠色執行圖示，選擇 **Run | ExampleTest.myTest**，然後在快顯視窗中選取 JVM 目標。
 * 在終端中執行以下指令：
 
@@ -203,9 +205,9 @@ class ExampleTest {
    ```
 
 </TabItem>
-<TabItem title="Web (headless browser)">
+<TabItem title="Web (headless 瀏覽器)">
 
-在終端中執行以下指令之一：
+在終端中執行以下任一指令：
 
 * 針對 Wasm 目標：
 
@@ -222,12 +224,17 @@ class ExampleTest {
 </TabItem>
 </Tabs>
 
+> 各平台的物理特性有所不同。例如，捲動慣性與摩擦力會因平台和裝置而異，因此相同的捲動速度可能會導致不同的捲動位置。
+> 請在每個目標平台上執行 UI 測試，以檢查預期行為。
+>
+{style="tip"}
+
 ### 將通用 UI 測試作為 Android 本機測試執行 {id="run-common-ui-tests-as-android-local-tests"}
 
-Android 本機測試在 JVM 上執行，因此它們需要 [Robolectric](https://robolectric.org/) 來提供 Android 架構。
+Android 本機測試在 JVM 上執行，因此需要 [Robolectric](https://robolectric.org/) 來提供 Android 架構。
 
-Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解在通用程式碼中無法使用。
-若要僅在 Android 上套用它，請為你的測試宣告一個帶有平台特定實作的基底類別：
+Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，而該註解在通用程式碼中無法使用。
+若要僅在 Android 上套用它，請為測試宣告一個具有特定平台實作的基底類別：
 
 1. 在 `gradle/libs.versions.toml` 檔案中，新增 Robolectric：
 
@@ -239,9 +246,9 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
    robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
    ```
 
-   如果你尚未設定檢測測試，也請[新增對應的相依性](#add-the-testing-library-to-dependencies)。
+   如果你尚未設定儀器化測試，也請[新增對應的相依性](#add-the-testing-library-to-dependencies)。
 
-2. 在 `shared/build.gradle.kts` 檔案中，為 `androidHostTest` 原始碼集新增相依性：
+2. 在 `shared/build.gradle.kts` 檔案中，新增 `androidHostTest` 原始碼集的相依性：
 
    ```kotlin
    kotlin {
@@ -249,7 +256,7 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
        sourceSets {
            getByName("androidHostTest").dependencies {
                implementation(libs.robolectric)
-               // Declares the activity that the tests use to display the UI
+               // 宣告測試用來顯示 UI 的 Activity
                implementation(libs.androidx.compose.uiTestManifest)
            }
        }
@@ -265,8 +272,8 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
    expect abstract class PlatformUiTest()
    ```
 
-   Expected 和 actual 類別處於 [Beta](https://kotlinlang.org/docs/components-stability.html#stability-levels-explained) 階段，因此編譯器會針對每個宣告回報警告。
-   若要隱藏這些警告，請將 `-Xexpect-actual-classes` 編譯器選項新增至 `shared/build.gradle.kts` 檔案：
+   Expected 與 actual 類別目前處於 [Beta](https://kotlinlang.org/docs/components-stability.html#stability-levels-explained) 階段，因此編譯器會對每個宣告回報警告。
+   若要隱藏這些警告，請在 `shared/build.gradle.kts` 檔案中新增 `-Xexpect-actual-classes` 編譯器選項：
 
    ```kotlin
    kotlin {
@@ -277,7 +284,7 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
    }
    ```
 
-4. 在 `shared/src/androidHostTest/kotlin/<package>` 目錄中，建立帶有使用 Robolectric 測試執行器之 Android 實作的 `PlatformUiTest.android.kt` 檔案：
+4. 在 `shared/src/androidHostTest/kotlin/<package>` 目錄中，建立使用 Robolectric 測試執行器的 Android 實作檔案 `PlatformUiTest.android.kt`：
 
    ```kotlin
    import org.junit.runner.RunWith
@@ -287,9 +294,9 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
    actual abstract class PlatformUiTest actual constructor()
    ```
 
-5. 在每個其他測試原始碼集的 `<package>` 目錄中，建立一個帶有空實作的檔案，例如 `shared/src/iosTest/kotlin/<package>/PlatformUiTest.ios.kt`。
-   對於精靈產生的專案，這些是 `iosTest`、`jvmTest` 和 `webTest` 原始碼集。
-   如果你[執行檢測測試](#add-the-testing-library-to-dependencies)，也請新增 `androidDeviceTest` 原始碼集：
+5. 在其他各個測試原始碼集的 `<package>` 目錄中，建立包含空白實作的檔案，例如 `shared/src/iosTest/kotlin/<package>/PlatformUiTest.ios.kt`。
+   對於精靈產生的專案，這些是 `iosTest`、`jvmTest` 與 `webTest` 原始碼集。
+   如果你有[執行儀器化測試](#add-the-testing-library-to-dependencies)，也請一併為 `androidDeviceTest` 原始碼集新增：
 
    ```kotlin
    actual abstract class PlatformUiTest actual constructor()
@@ -303,7 +310,7 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
    }
    ```
 
-7. 使用以下選項之一執行測試：
+7. 使用以下任一選項執行測試：
 
    * 在 Android Studio 或 IntelliJ IDEA 中，點擊 `myTest()` 函式旁邊欄中的綠色執行圖示，選擇 **Run | ExampleTest.myTest**，然後在快顯視窗中選取 **android (local)**。
    * 在終端中執行以下指令：
@@ -314,17 +321,17 @@ Robolectric 需要 `@RunWith(RobolectricTestRunner::class)` 註解，該註解�
 
 ## 遷移至 Compose UI 測試 v2 {id="migrate-to-compose-ui-tests-v2"}
 
-Jetpack Compose 引入了用於設定測試環境的 [v2 版本測試 API](https://developer.android.com/develop/ui/compose/testing/migrate-v2)，例如 `runComposeUiTest()`。
-從 1.11.0 開始，Compose Multiplatform 在 `androidx.compose.ui.test.v2` 套件中於所有平台上支援相同的 v2 API。
+Jetpack Compose 推出了設定測試環境測試 API 的 [v2 版本](https://developer.android.com/develop/ui/compose/testing/migrate-v2)，例如 `runComposeUiTest()`。
+從 1.11.0 開始，Compose Multiplatform 也在 `androidx.compose.ui.test.v2` 套件中跨所有平台支援相同的 v2 API。
 
-v2 函式取代了來自 `androidx.compose.ui.test` 套件中對應的函式（例如現已遭棄用的 `runComposeUiTest()`、`runSkikoComposeUiTest()` 和 `runDesktopComposeUiTest()`）。
-其他測試 API（如尋找器、斷言和操作）不受影響，仍保留在 `androidx.compose.ui.test` 套件中。
+v2 函式取代了來自 `androidx.compose.ui.test` 套件的對應函式（例如現已被棄用的 `runComposeUiTest()`、`runSkikoComposeUiTest()` 和 `runDesktopComposeUiTest()`）。
+其他測試 API（如尋找器、斷言和動作）則不受影響，仍保留在 `androidx.compose.ui.test` 套件中。
 
 > v2 函式改變了協同程式執行的時機。
-> 因此，遷移後的測試可能仍會通過，但不再能檢查其最初編寫所針對的行為。
-> 如果你遷移了測試，請確保在其涵蓋的行為損壞時，測試仍會失敗。
+> 因此，遷移後的測試可能仍然通過，但不再能驗證其當初編寫所要檢查的行為。
+> 如果你要遷移測試，請確保在其涵蓋的行為損壞時，該測試仍然會失敗。
 >
-> 請謹慎遷移現有測試，或者考慮將它們保留在已棄用的函式上，並僅將 v2 用於新測試。
+> 遷移現有測試時請務必謹慎，或者考慮讓現有測試繼續使用已棄用的函式，僅對新測試採用 v2。
 >
 {style="warning"}
 
@@ -335,12 +342,12 @@ v2 函式取代了來自 `androidx.compose.ui.test` 套件中對應的函式（�
     <code-block lang="kotlin" code="        import androidx.compose.ui.test.v2.runComposeUiTest"/>
 </compare>
 
-v2 函式使用 `StandardTestDispatcher` 作為預設測試調度器，而非 `UnconfinedTestDispatcher`。
-啟動的協同程式會排入佇列並依序執行，而不是立即執行。
-這使測試的行為更接近正式環境程式碼，並揭示立即執行可能會隱藏的時序問題。
+v2 函式使用 `StandardTestDispatcher` 作為預設的測試派遣器，而非 `UnconfinedTestDispatcher`。
+啟動的協同程式會進入佇列並依序執行，而不是立即執行。
+這使得測試的行為更接近正式環境程式碼，並能揭露立即執行可能掩蓋的時間順序問題。
 
-標準同步 API（例如 `waitForIdle()`）會執行排入佇列的協同程式，因此大多數測試不需要其他變更即可正常運作。
-如果測試在啟動協同程式後立即檢查其結果，請在斷言之前執行排入佇列的任務，例如透過呼叫 `waitForIdle()` 或 `mainClock.advanceTimeBy()`：
+標準同步 API（例如 `waitForIdle()`）會執行佇列中的協同程式，因此大多數測試無需進行其他變更即可正常運作。
+如果測試在啟動協同程式後立即檢查結果，請在進行斷言前執行佇列中的任務，例如透過呼叫 `waitForIdle()` 或 `mainClock.advanceTimeBy()`：
 
 ```kotlin
 import androidx.compose.material3.Text
@@ -362,7 +369,7 @@ class SaveTest {
             Text("Profile")
         }
 
-        // 將協同程式排入佇列，但不執行它
+        // 將協同程式排入佇列，但尚未執行
         scope.launch { saved = true }
 
         // 執行排入佇列的協同程式。
@@ -373,7 +380,7 @@ class SaveTest {
 }
 ```
 
-若要在自訂協同程式上下文 (coroutine context) 中執行組合 (composition)，請將帶有 `effectContext` 參數的 `ComposeUiTestConfig` 物件傳遞給 `runComposeUiTest()` 函式：
+若要在自訂的協同程式上下文中執行組合 (composition)，請將帶有 `effectContext` 參數的 `ComposeUiTestConfig` 物件傳遞給 `runComposeUiTest()` 函式：
 
 ```kotlin
 import androidx.compose.ui.test.ComposeUiTestConfig
@@ -390,17 +397,17 @@ class CustomContextTest {
         ComposeUiTestConfig(effectContext = CoroutineName("composition"))
     ) {
         setContent {
-            // 你正在測試的 UI
+            // 你的受測 UI
         }
     }
 }
 ```
 
-關於常見失敗的更多範例以及如何修正它們，請參閱 [Jetpack Compose 測試遷移指南](https://developer.android.com/develop/ui/compose/testing/migrate-v2)。
+有關常見失敗情況及其修復方式的更多範例，請參閱 [Jetpack Compose 測試遷移指南](https://developer.android.com/develop/ui/compose/testing/migrate-v2)。
 
 ## 後續步驟 {id="what-s-next"}
 
-* 如需 Kotlin Multiplatform 專案中測試的整體概觀，請參閱[了解基本專案結構](multiplatform-discover-project.md#integration-with-tests)以及[測試你的多平台應用程式](multiplatform-run-tests.md)教學。
-* 有關為桌面目標設定並執行基於 JUnit 的測試之詳細資訊，請參閱[使用 JUnit 測試 Compose Multiplatform UI](compose-desktop-ui-testing.md)。
-* 關於在地化測試，請參閱[在不同平台上測試語言區域](compose-localization-tests.md#testing-locales-on-different-platforms)。
-* 有關 Android Studio 中進階測試（包括自動化）的資訊，請參閱 Android Studio 文件中的[測試您的應用程式](https://developer.android.com/studio/test)文章。
+* 如需 Kotlin Multiplatform 專案中測試的通盤概覽，請參閱[了解基本專案結構](multiplatform-discover-project.md#integration-with-tests)與[測試你的多平台應用程式](multiplatform-run-tests.md)教學。
+* 有關為桌面目標設定與執行基於 JUnit 之測試的詳細資訊，請參閱[使用 JUnit 測試 Compose Multiplatform UI](compose-desktop-ui-testing.md)。
+* 有關在地化測試，請參閱[在不同平台上測試語系](compose-localization-tests.md#testing-locales-on-different-platforms)。
+* 有關 Android Studio 中進階測試（包含自動化）的資訊，請參閱 Android Studio 文件中的[測試你的應用程式](https://developer.android.com/studio/test)文章。

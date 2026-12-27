@@ -1,19 +1,74 @@
-# 可観測性 (Observability)
+# オブザーバビリティ (Observability)
 
-Spring AI は、Spring エコシステムの可観測性（Observability）機能をベースにして構築されており、AI 関連の操作に関するインサイトを提供します。コアコンポーネントである `ChatClient`（`Advisor` を含む）、`ChatModel`、`EmbeddingModel`、`ImageModel`、および `VectorStore` に対して、メトリクスとトレーシング機能を提供します。
+Spring AIは、すべてのAI操作に対して[Micrometer observation](https://docs.micrometer.io/micrometer/reference/observation.html)を記録します。
+Spring Bootは各observationをタイマーメトリクスに変換し、トレーシングが有効な場合はスパン (span) に変換します。
+また、モデルの呼び出しでは使用されたトークン数もカウントされます。
 
-アプリケーションでメトリクスとトレーシングのサポートを有効にする方法については、[Spring Boot Metrics](https://docs.spring.io/spring-boot/reference/actuator/metrics.html) および [Spring Boot Tracing](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) のドキュメントを参照してください。
+## 観測される対象 {#_what_is_observed}
 
-::: info
-低カーディナリティ（Low-cardinality）のキーはメトリクスとトレースの両方に追加されますが、高カーディナリティ（High-cardinality）のキーはトレースにのみ追加されます。
+| コンポーネント | Observation名 | ログ出力またはエクスポート可能なコンテンツ |
+| --- | --- | --- |
+| [ChatClient](#_chat_client) | `spring.ai.chat.client` | プロンプトと補完 (completion) |
+| [Advisors](#_chat_client_advisors) | `spring.ai.advisor`（アドバイザーごとに1つ） | なし |
+| [Chat](#_chat_model)、[embedding](#_embeddingmodel)、[image](#_image_model)、[text-to-speech](#_text_to_speech_model)、[transcription](#_transcription_model)、[decision](#_decision_model) モデル | `gen_ai.client.operation`（`gen_ai.operation.name` キーで識別） | チャットプロンプトと補完、画像プロンプト、テキスト読み上げのテキスト、文字起こし |
+| [ツール呼び出し](#_tool_calling) | `spring.ai.tool` | ツール呼び出しの引数と結果 |
+| [ベクターストア](#_vector_stores) | `db.vector.client.operation` | クエリのレスポンス |
+
+また、モデル呼び出しによって `gen_ai.client.token.usage` カウンターがインクリメントされます。
+Prometheusでこれらのobservationが生成する時系列の一覧については、[メトリクスリファレンス](./metrics.md)を参照してください。
+
+各observationには、メトリクスのタグやスパンの属性となる低カーディナリティ (low-cardinality) キーと、スパンの属性にのみなる高カーディナリティ (high-cardinality) キーがあります。
+プロンプト、補完、ツールの引数などのコンテンツは、サイズが大きくなる可能性があり、個人データが含まれることもあるため、デフォルトでは記録されません。
+後述の各セクションにあるプロパティを設定することで、それらのコンテンツのログ記録を有効にできます。
+
+## ChatClient呼び出しのトレース {#_the_trace_of_a_chatclient_call}
+
+`ChatClient` の呼び出しは[アドバイザーのチェーン](../advisors/index.md)であり、そのトレースにはそのチェーンが表示されます。
+`spring.ai.chat.client` スパンには、アドバイザーが実行される順序でネストされた、各アドバイザーごとの `spring.ai.advisor` スパンが1つずつ含まれます。
+モデル呼び出しは、最後のアドバイザーである `ChatModelCallAdvisor` 内の `gen_ai.client.operation` スパンとなります。
+
+以下のトレースは、[`QuestionAnswerAdvisor`](../rag/index.md#_questionansweradvisor) と1つのツール呼び出しを含む呼び出しの例です。
+`ToolCallingAdvisor` の後のアドバイザーはツールループのラウンドごとに実行されるため、ベクターストアのクエリとモデルの呼び出しが2回現れます。
+
+![ChatClient呼び出しのスパン](/spring-ai/spring-ai-trace.svg)
+
+## メトリクスとトレーシングの有効化 {#_enabling_metrics_and_tracing}
+
+Spring AIは、`ObservationRegistry` が利用可能になるとすぐにobservationを作成します。
+レジストリとメトリクスを取得するにはSpring Boot Actuatorを追加し、スパンを取得するにはトレーシングブリッジとエクスポーターを追加します。
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+
+<!-- Prometheus形式のメトリクス（/actuator/prometheus） -->
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-registry-prometheus</artifactId>
+</dependency>
+
+<!-- OpenTelemetry (OTLP) を介したトレースとメトリクス -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-opentelemetry</artifactId>
+</dependency>
+```
+
+エクスポーターとその設定については、[Spring Boot Metrics](https://docs.spring.io/spring-boot/reference/actuator/metrics.html) および [Spring Boot Tracing](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) を参照してください。
+Spring Bootはデフォルトでトレースを10%サンプリングします。開発中にすべての呼び出しを確認したい場合は、`management.tracing.sampling.probability=1.0` を設定してください。
+
+::: tip
+observationのキーを変更するには、`ChatModelObservationConvention` などの規約タイプのBean、または `ObservationFilter` を定義します。
 :::
 
 ## Chat Client {#_chat_client}
 
-`spring.ai.chat.client` のオブザベーションは、ChatClient の `call()` または `stream()` 操作が呼び出されたときに記録されます。
-これらは呼び出しの実行に費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`spring.ai.chat.client` observationは、ChatClientの `call()` または `stream()` 操作が呼び出されたときに記録されます。
+これらは呼び出しの実行にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -75,14 +130,14 @@ Spring AI は、Spring エコシステムの可観測性（Observability）機�
 </td>
 <td>
 
-Spring AI におけるフレームワーク API の種類: `chat_client`。
+Spring AIにおけるフレームワークAPIの種類: `chat_client`。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <tbody>
@@ -118,7 +173,7 @@ Spring AI におけるフレームワーク API の種類: `chat_client`。
 </td>
 <td>
 
-チャットメモリ使用時における会話の識別子。
+会話の識別子: チャットメモリの会話ID、またはセッションメモリのセッションID。
 
 </td>
 </tr>
@@ -139,26 +194,27 @@ Spring AI におけるフレームワーク API の種類: `chat_client`。
 
 ### プロンプトと補完データ {#_prompt_and_completion_data}
 
-`ChatClient` のプロンプト（Prompt）および補完（Completion）データは通常サイズが大きく、機密情報が含まれている可能性があります。
+`ChatClient` のプロンプトと補完データは一般的にサイズが大きく、機密情報が含まれる可能性があります。
 そのため、デフォルトではエクスポートされません。
 
-Spring AI は、デバッグやトラブルシューティングを支援するために、プロンプトおよび補完データのログ出力をサポートしています。
+Spring AIは、デバッグやトラブルシューティングに役立てるために、プロンプトと補完データのログ出力をサポートしています。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.chat.client.observations.log-prompt` | チャットクライアントのプロンプト内容をログ出力するかどうか。 | `false` |
-| `spring.ai.chat.client.observations.log-completion` | チャットクライアントの補完内容をログ出力するかどうか。 | `false` |
+| `spring.ai.chat.client.observations.log-prompt` | チャットクライアントのプロンプト内容をログに出力するかどうか。 | `false` |
+| `spring.ai.chat.client.observations.log-completion` | チャットクライアントの補完内容をログに出力するかどうか。 | `false` |
 
 ::: warning
-チャットクライアントのプロンプトおよび補完データのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+チャットクライアントのプロンプトおよび補完データのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
 ### チャットクライアントアドバイザー {#_chat_client_advisors}
 
-`spring.ai.advisor` のオブザベーションは、アドバイザーが実行されたときに記録されます。
-これらはアドバイザー内で費やされた時間（内部のアドバイザーで費やされた時間を含む）を測定し、関連するトレーシング情報を伝播します。
+`spring.ai.advisor` observationは、アドバイザーが実行されたときに記録されます。
+これらはアドバイザー内で費やされた時間（内部アドバイザーで費やされた時間を含む）を測定し、関連するトレーシング情報を伝播します。
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -220,14 +276,14 @@ Spring AI は、デバッグやトラブルシューティングを支援する�
 </td>
 <td>
 
-Spring AI におけるフレームワーク API の種類: `advisor`。
+Spring AIにおけるフレームワークAPIの種類: `advisor`。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -263,23 +319,23 @@ Spring AI におけるフレームワーク API の種類: `advisor`。
 ## Chat Model {#_chat_model}
 
 ::: info
-OpenAI と Anthropic の両方のチャットモデルは、HTTP レイヤーのオブザベーション（チャットモデルレイヤー + HTTP レイヤー）を***出力します***が、OpenAI のストリーミング呼び出しには特定の制限が1つあります。
-HTTP レイヤーのオブザベーションには、HTTP メソッド、URI、ステータスコードが含まれ、ダウンストリームサービス（AI ゲートウェイ、プロキシ、OpenAI 互換推論サーバー）へワイヤ上で `traceparent` を伝播します。
+OpenAIとAnthropicの両方のチャットモデルは、HTTPレイヤーのobservation（チャットモデルレイヤー + HTTPレイヤー）を***発行します***が、OpenAIのストリーミング呼び出しに固有の制限が1つあります。
+HTTPレイヤーのobservationはHTTPメソッド、URI、ステータスコードを保持し、ダウンストリームサービス（AIゲートウェイ、プロキシ、OpenAI互換推論サーバー）へネットワーク越しに `traceparent` を伝播します。
 
-同期呼び出しおよび Anthropic のストリーミング呼び出しの場合、`okhttp.requests` スパンは正しく `gen_ai.client.operation` スパンの下にネストされます。
-OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録されますが、チャットモデルスパンを親として***持ちません***。SDK の非同期ストリーミングパスが Spring AI の HTTP クライアントを呼び出す前に `ForkJoinPool.commonPool()` に切り替わるため、その境界で呼び出し元スレッドのオブザベーションコンテキストが失われます。
+同期呼び出しおよびAnthropicのストリーミング呼び出しの場合、`okhttp.requests` スパンは `gen_ai.client.operation` スパンの下に正しくネストされます。
+OpenAIのストリーミング呼び出しの場合、HTTPスパンは記録されますが、チャットモデルスパンの配下には***配置されません***。これは、SDKの非同期ストリーミングパスがSpring AIのHTTPクライアントを呼び出す前に `ForkJoinPool.commonPool()` に切り替わり、その境界で呼び出し元スレッドのobservationコンテキストが失われるためです。
 
-詳細については、[OpenAI チャットドキュメント](../api/chat/openai-chat.md#_observability) および [Anthropic チャットドキュメント](../api/chat/anthropic-chat.md#_observability) を参照してください。
+詳細については、[OpenAIチャットのドキュメント](../integrations/models/openai/chat.md#_observability)および[Anthropicチャットのドキュメント](../integrations/models/anthropic/chat.md#_observability)を参照してください。
 :::
 
-`gen_ai.client.operation` のオブザベーションは、ChatModel の `call` または `stream` メソッドを呼び出したときに記録されます。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`gen_ai.client.operation` observationは、ChatModelの `call` または `stream` メソッドを呼び出したときに記録されます。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
 ::: warning
-`gen_ai.client.token.usage` メトリクスは、1 回のモデル呼び出しで使用された入力トークンと出力トークンの数を測定します。
+`gen_ai.client.token.usage` メトリクスは、単一のモデル呼び出しで使用された入力および出力トークンの数を測定します。
 :::
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -317,7 +373,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-クライアントの計装（Instrumentation）によって識別されるモデルプロバイダー。
+クライアントの計装 (instrumentation) によって識別されるモデルプロバイダー。
 
 </td>
 </tr>
@@ -329,7 +385,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
@@ -348,7 +404,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -374,7 +430,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルリクエストの frequency_penalty 設定。
+モデルリクエストのfrequency penalty設定。
 
 </td>
 </tr>
@@ -386,7 +442,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルがリクエストに対して生成する最大トークン数。
+リクエストに対してモデルが生成する最大トークン数。
 
 </td>
 </tr>
@@ -398,7 +454,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルリクエストの presence_penalty 設定。
+モデルリクエストのpresence penalty設定。
 
 </td>
 </tr>
@@ -410,7 +466,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルがそれ以降のトークン生成を停止するために使用するシーケンスのリスト。
+モデルがそれ以上のトークン生成を停止するために使用するシーケンスのリスト。
 
 </td>
 </tr>
@@ -434,7 +490,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルリクエストの temperature 設定。
+モデルリクエストのtemperature設定。
 
 </td>
 </tr>
@@ -446,7 +502,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルリクエストの top_k サンプリング設定。
+モデルリクエストのtop_kサンプリング設定。
 
 </td>
 </tr>
@@ -458,7 +514,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-モデルリクエストの top_p サンプリング設定。
+モデルリクエストのtop_pサンプリング設定。
 
 </td>
 </tr>
@@ -470,7 +526,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-受信した各生成結果に対応する、モデルがトークン生成を停止した理由。
+受信した各生成に対応する、モデルがトークンの生成を停止した理由。
 
 </td>
 </tr>
@@ -482,7 +538,7 @@ OpenAI のストリーミング呼び出しの場合、HTTP スパンは記録�
 </td>
 <td>
 
-AI レスポンスの一意の識別子。
+AIレスポンスの一意の識別子。
 
 </td>
 </tr>
@@ -518,7 +574,7 @@ AI レスポンスの一意の識別子。
 </td>
 <td>
 
-モデルの入力（プロンプト）で使用されたトークン数。
+モデルの入力（プロンプト）で使用されたトークンの数。
 
 </td>
 </tr>
@@ -530,7 +586,7 @@ AI レスポンスの一意の識別子。
 </td>
 <td>
 
-モデルの出力（補完）で使用されたトークン数。
+モデルの出力（補完）で使用されたトークンの数。
 
 </td>
 </tr>
@@ -542,7 +598,7 @@ AI レスポンスの一意の識別子。
 </td>
 <td>
 
-モデルとのやり取りで使用されたトークンの総数。
+モデルのやり取りで使用されたトークンの総数。
 
 </td>
 </tr>
@@ -554,7 +610,7 @@ AI レスポンスの一意の識別子。
 </td>
 <td>
 
-リクエスト内でモデルに提供されたツール定義のリスト。
+リクエストでモデルに提供されたツール定義のリスト。
 
 </td>
 </tr>
@@ -562,32 +618,35 @@ AI レスポンスの一意の識別子。
 </table>
 
 ::: info
-ユーザートークンを測定するために、前の表にはオブザベーショントレースに存在する値がリストされています。
+ユーザートークンを測定するための値については、前述の表にobservationトレース内に存在する値が記載されています。
 `ChatModel` から提供されるメトリクス名 `gen_ai.client.token.usage` を使用してください。
 :::
 
 ### チャットプロンプトと補完データ {#_chat_prompt_and_completion_data}
 
-チャットプロンプトおよび補完データは通常サイズが大きく、機密情報が含まれている可能性があります。
+チャットのプロンプトと補完データは一般的にサイズが大きく、機密情報が含まれる可能性があります。
 そのため、デフォルトではエクスポートされません。
 
-Spring AI は、トラブルシューティングのシナリオで役立つチャットプロンプトおよび補完データのログ出力をサポートしています。トレーシングが利用可能な場合、ログには関連付けを容易にするトレース情報が含まれます。
+Spring AIは、トラブルシューティングのシナリオで役立つチャットプロンプトおよび補完データのログ出力をサポートしています。
+トレーシングが利用可能な場合、より優れた相関付けのためにログにトレース情報が含まれます。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.chat.observations.log-prompt` | プロンプトの内容をログ出力するかどうか。`true` または `false` | `false` |
-| `spring.ai.chat.observations.log-completion` | 補完の内容をログ出力するかどうか。`true` または `false` | `false` |
-| `spring.ai.chat.observations.include-error-logging` | オブザベーションにエラーログを含めるかどうか。`true` または `false` | `false` |
+| `spring.ai.chat.observations.log-prompt` | プロンプトの内容をログに出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.chat.observations.log-completion` | 補完の内容をログに出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.chat.observations.include-error-logging` | observationにエラーログを含めるかどうか。`true` または `false` | `false` |
 
 ::: warning
-チャットプロンプトおよび補完データのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+チャットのプロンプトおよび補完データのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
-## ツール呼び出し (Tool Calling) {#_tool_calling}
+## ツール呼び出し {#_tool_calling}
 
-`spring.ai.tool` のオブザベーションは、チャットモデルとの対話のコンテキスト内でツール呼び出しを実行するときに記録されます。これらはツール呼び出しの完了に費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`spring.ai.tool` observationは、チャットモデルとの対話のコンテキストでツール呼び出しを実行するときに記録されます。
+これらはツール呼び出しの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -637,7 +696,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つチ�
 </td>
 <td>
 
-Spring AI によって実行される操作の種類。常に `tool_call`。
+Spring AIによって実行された操作の種類。常に `tool_call`。
 
 </td>
 </tr>
@@ -668,7 +727,7 @@ Spring AI によって実行される操作の種類。常に `tool_call`。
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <tbody>
@@ -716,7 +775,7 @@ Spring AI によって実行される操作の種類。常に `tool_call`。
 </td>
 <td>
 
-チャットモデルによって識別されるツール呼び出しの ID。
+チャットモデルによって識別されたツール呼び出しのID。
 
 </td>
 </tr>
@@ -740,7 +799,7 @@ Spring AI によって実行される操作の種類。常に `tool_call`。
 </td>
 <td>
 
-ツール呼び出し実行の結果。（有効化されている場合のみ）
+ツール呼び出しの実行結果。（有効化されている場合のみ）
 
 </td>
 </tr>
@@ -749,33 +808,33 @@ Spring AI によって実行される操作の種類。常に `tool_call`。
 
 ### ツール呼び出しの引数と結果データ {#_tool_call_arguments_and_result_data}
 
-ツール呼び出しの入力引数と結果は、機密情報となる可能性があるため、デフォルトではエクスポートされません。
+ツール呼び出しの入力引数と結果は、機密情報である可能性があるため、デフォルトではエクスポートされません。
 
-Spring AI は、ツール呼び出しの引数および結果データをスパン属性としてエクスポートすることをサポートしています。
+Spring AIは、ツール呼び出しの引数と結果データをスパン属性としてエクスポートすることをサポートしています。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.tools.observations.include-content` | オブザベーションにツール呼び出しの内容を含めるかどうか。`true` または `false` | `false` |
+| `spring.ai.tools.observations.include-content` | observationにツール呼び出しの内容を含めるかどうか。`true` または `false` | `false` |
 
 ::: warning
-オブザベーションにツール呼び出しの引数と結果を含める設定を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+ツール呼び出しの引数と結果のobservationへの含有を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
 ## EmbeddingModel {#_embeddingmodel}
 
 ::: info
-可観測性機能は現在、以下の AI モデルプロバイダーの `EmbeddingModel` 実装でのみサポートされています: Mistral AI、Ollama、OpenAI。
-追加の AI モデルプロバイダーは、将来のリリースでサポートされる予定です。
+Google GenAI、Mistral AI、Ollama、OpenAI、Transformers (ONNX)、Google Vertex AIの `EmbeddingModel` 実装は、observationを記録します。
 :::
 
-`gen_ai.client.operation` のオブザベーションは、埋め込みモデルのメソッド呼び出し時に記録されます。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`gen_ai.client.operation` observationは、埋め込みモデルのメソッド呼び出し時に記録されます。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
 ::: warning
-`gen_ai.client.token.usage` メトリクスは、1 回のモデル呼び出しで使用された入力トークンと出力トークンの数を測定します。
+`gen_ai.client.token.usage` メトリクスは、単一のモデル呼び出しで使用された入力および出力トークンの数を測定します。
 :::
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -825,7 +884,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
@@ -844,7 +903,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -870,7 +929,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-出力される結果の埋め込みが持つ次元数。
+結果として得られる出力埋め込みの次元数。
 
 </td>
 </tr>
@@ -882,7 +941,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-モデルの入力で使用されたトークン数。
+モデルの入力で使用されたトークンの数。
 
 </td>
 </tr>
@@ -894,7 +953,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-モデルとのやり取りで使用されたトークンの総数。
+モデルのやり取りで使用されたトークンの総数。
 
 </td>
 </tr>
@@ -902,25 +961,24 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </table>
 
 ::: info
-ユーザートークンを測定するために、前の表にはオブザベーショントレースに存在する値がリストされています。
+ユーザートークンを測定するための値については、前述の表にobservationトレース内に存在する値が記載されています。
 `EmbeddingModel` から提供されるメトリクス名 `gen_ai.client.token.usage` を使用してください。
 :::
 
 ## Image Model {#_image_model}
 
 ::: info
-可観測性機能は現在、以下の AI モデルプロバイダーの `ImageModel` 実装でのみサポートされています: OpenAI、Stability AI。
-追加の AI モデルプロバイダーは、将来のリリースでサポートされる予定です。
+Google GenAI、OpenAI、Stability AIの `ImageModel` 実装は、observationを記録します。
 :::
 
-`gen_ai.client.operation` のオブザベーションは、画像モデルのメソッド呼び出し時に記録されます。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`gen_ai.client.operation` observationは、画像モデルのメソッド呼び出し時に記録されます。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
 ::: warning
-`gen_ai.client.token.usage` メトリクスは、1 回のモデル呼び出しで使用された入力トークンと出力トークンの数を測定します。
+`gen_ai.client.token.usage` メトリクスは、単一のモデル呼び出しで使用された入力および出力トークンの数を測定します。
 :::
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -970,14 +1028,14 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -1039,7 +1097,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-モデルの入力で使用されたトークン数。
+モデルの入力で使用されたトークンの数。
 
 </td>
 </tr>
@@ -1051,7 +1109,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-モデルの出力で使用されたトークン数。
+モデルの出力で使用されたトークンの数。
 
 </td>
 </tr>
@@ -1063,7 +1121,7 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 </td>
 <td>
 
-モデルとのやり取りで使用されたトークンの総数。
+モデルのやり取りで使用されたトークンの総数。
 
 </td>
 </tr>
@@ -1072,33 +1130,35 @@ Spring AI は、ツール呼び出しの引数および結果データをスパ�
 
 ### 画像プロンプトデータ {#_image_prompt_data}
 
-画像プロンプトデータは通常サイズが大きく、機密情報が含まれている可能性があります。
+画像プロンプトデータは一般的にサイズが大きく、機密情報が含まれる可能性があります。
 そのため、デフォルトではエクスポートされません。
 
-Spring AI は、トラブルシューティングのシナリオで役立つ画像プロンプトデータのログ出力をサポートしています。トレーシングが利用可能な場合、ログには関連付けを容易にするトレース情報が含まれます。
+Spring AIは、トラブルシューティングのシナリオで役立つ画像プロンプトデータのログ出力をサポートしています。
+トレーシングが利用可能な場合、より優れた相関付けのためにログにトレース情報が含まれます。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.image.observations.log-prompt` | 画像プロンプトの内容をログ出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.image.observations.log-prompt` | 画像プロンプトの内容をログに出力するかどうか。`true` または `false` | `false` |
 
 ::: warning
-画像プロンプトデータのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+画像プロンプトデータのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
 ## Text-to-Speech Model {#_text_to_speech_model}
 
 ::: info
-可観測性機能は現在、以下の AI モデルプロバイダーの `TextToSpeechModel` 実装でのみサポートされています: OpenAI、ElevenLabs、Google GenAI。
+現在、オブザーバビリティ機能は、OpenAI、ElevenLabs、Google GenAIの各AIモデルプロバイダーの `TextToSpeechModel` 実装でのみサポートされています。
 :::
 
-`gen_ai.client.operation` のオブザベーションは、`call` および `stream` を問わずテキスト読み上げモデルのメソッド呼び出し時に記録されます（ストリーミング呼び出しは、購読からストリームの終了までが 1 つのオブザベーションとなります）。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`gen_ai.client.operation` observationは、テキスト読み上げモデルのメソッド呼び出し（`call` と `stream` の両方）時に記録されます（ストリーミング呼び出しは、購読からストリームの終了までが1つのobservationになります）。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
 ::: warning
-`gen_ai.client.token.usage` メトリクスは、1 回のモデル呼び出しで使用された入力トークンと出力トークンの数を測定します。
+`gen_ai.client.token.usage` メトリクスは、単一のモデル呼び出しで使用された入力および出力トークンの数を測定します。
 :::
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -1148,14 +1208,14 @@ Spring AI は、トラブルシューティングのシナリオで役立つ画�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -1181,7 +1241,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つ画�
 </td>
 <td>
 
-音声を合成するための声（ボイス）。
+音声を合成するための声 (voice)。
 
 </td>
 </tr>
@@ -1224,36 +1284,37 @@ Spring AI は、トラブルシューティングのシナリオで役立つ画�
 </tbody>
 </table>
 
-### 音声合成テキストデータ {#_text_to_speech_text_data}
+### テキスト読み上げのテキストデータ {#_text_to_speech_text_data}
 
-モデルに渡されるテキストには機密情報が含まれる可能性があるため、デフォルトではエクスポートされません。
-返される音声データがエクスポートされることは決してありません。
+モデルに渡されたテキストには機密情報が含まれる可能性があるため、デフォルトではエクスポートされません。
+返される音声データは一切エクスポートされません。
 
-Spring AI は、トラブルシューティングのシナリオで役立つテキストのログ出力をサポートしています。
-トレーシングが利用可能な場合、ログには関連付けを容易にするトレース情報が含まれます。
+Spring AIは、トラブルシューティングのシナリオで役立つテキストのログ出力をサポートしています。
+トレーシングが利用可能な場合、より優れた相関付けのためにログにトレース情報が含まれます。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.audio.speech.observations.log-text` | テキスト読み上げモデルに渡されたテキストをログ出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.audio.speech.observations.log-text` | テキスト読み上げモデルに渡されたテキストをログに出力するかどうか。`true` または `false` | `false` |
 
 ::: warning
-テキスト読み上げテキストのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+テキスト読み上げのテキストのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
 ## Transcription Model {#_transcription_model}
 
 ::: info
-可観測性機能は現在、以下の AI モデルプロバイダーの `TranscriptionModel` 実装でのみサポートされています: OpenAI、Google GenAI。
+現在、オブザーバビリティ機能は、OpenAIおよびGoogle GenAIのAIモデルプロバイダーの `TranscriptionModel` 実装でのみサポートされています。
 :::
 
-`gen_ai.client.operation` のオブザベーションは、`call` および `stream` を問わず文字起こしモデルのメソッド呼び出し時に記録されます。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`gen_ai.client.operation` observationは、文字起こしモデルのメソッド呼び出し（`call` と `stream` の両方）時に記録されます。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
 ::: warning
-`gen_ai.client.token.usage` メトリクスは、1 回のモデル呼び出しで使用された入力トークンと出力トークンの数を測定します。
+`gen_ai.client.token.usage` メトリクスは、単一のモデル呼び出しで使用された入力および出力トークンの数を測定します。
 :::
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -1303,14 +1364,14 @@ Spring AI は、トラブルシューティングのシナリオで役立つテ�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -1343,31 +1404,32 @@ Spring AI は、トラブルシューティングのシナリオで役立つテ�
 </tbody>
 </table>
 
-モデルに渡される音声については記述されることはなく（その名前は呼び出し元のマシン上のパスになります）、また、モデルが一度消費するストリームである可能性があるため、オブザベーションハンドラーによって読み取られることもありません。
+モデルに渡された音声データに関する記述は一切行われず（その名前は呼び出し元のマシン上のパスになるため）、モデルが一度だけ消費するストリームである可能性があるため、observationハンドラーによって読み取られることもありません。
 
 ### 文字起こしデータ {#_transcript_data}
 
-文字起こしモデルが返すトランスクリプト（文字起こし結果）は原則として個人データであるため、デフォルトではエクスポートされません。
+文字起こしモデルが返す文字起こしテキストは原則として個人データであるため、デフォルトではエクスポートされません。
 
-Spring AI は、トラブルシューティングのシナリオで役立つトランスクリプトのログ出力をサポートしています。
-トレーシングが利用可能な場合、ログには関連付けを容易にするトレース情報が含まれます。
+Spring AIは、トラブルシューティングのシナリオで役立つ文字起こしのログ出力をサポートしています。
+トレーシングが利用可能な場合、より優れた相関付けのためにログにトレース情報が含まれます。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.audio.transcription.observations.log-transcript` | 文字起こしモデルによって返されたトランスクリプトをログ出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.audio.transcription.observations.log-transcript` | 文字起こしモデルによって返された文字起こしをログに出力するかどうか。`true` または `false` | `false` |
 
 ::: warning
-トランスクリプトのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+文字起こしのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
 ## Decision Model {#_decision_model}
 
-`gen_ai.client.operation` のオブザベーションは、`decision` という操作名でディシジョンモデルのメソッド呼び出し時に記録されます。
-これらはメソッドの完了までに費やされた時間を測定し、関連するトレーシング情報を伝播します。
-複数の質問を含むリクエストは 1 つの操作として扱われ、その所要時間とトークン使用量は 1 回だけ記録されます。
-ディシジョンリクエストには生成パラメーターが含まれないため、それらは記録されません。
+`gen_ai.client.operation` observationは、`decision` という操作名で決定モデル (decision model) のメソッド呼び出し時に記録されます。
+これらはメソッドの完了にかかった時間を測定し、関連するトレーシング情報を伝播します。
+複数の質問を含むリクエストは1つの操作となり、その所要時間とトークン使用量は1回だけ記録されます。
+決定リクエストには生成パラメーターが含まれないため、それらは記録されません。
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -1417,7 +1479,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </td>
 <td>
 
-リクエストの対象となっているモデルの名前。
+リクエストの送信先となるモデルの名前。
 
 </td>
 </tr>
@@ -1436,7 +1498,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -1462,7 +1524,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </td>
 <td>
 
-プロバイダーが報告した場合の、AI レスポンスの一意の識別子。
+AIレスポンスの一意の識別子（プロバイダーから報告された場合）。
 
 </td>
 </tr>
@@ -1474,7 +1536,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </td>
 <td>
 
-モデルの入力で使用されたトークン数。
+モデルの入力で使用されたトークンの数。
 
 </td>
 </tr>
@@ -1486,7 +1548,7 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </td>
 <td>
 
-モデルの出力で使用されたトークン数。
+モデルの出力で使用されたトークンの数。
 
 </td>
 </tr>
@@ -1498,21 +1560,21 @@ Spring AI は、トラブルシューティングのシナリオで役立つト�
 </td>
 <td>
 
-モデルとのやり取りで使用されたトークンの総数。
+モデルのやり取りで使用されたトークンの総数。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-## ベクターストア (Vector Stores) {#_vector_stores}
+## ベクターストア {#_vector_stores}
 
-Spring AI のすべてのベクターストア実装は、Micrometer を介してメトリクスと分散トレーシングデータを提供するように計装されています。
+Spring AIにおけるすべてのベクターストア実装は、[Amazon Bedrock Knowledge Base](../integrations/vector-stores/bedrock-knowledge-base.md) ストアを除き、Micrometerを通じてメトリクスと分散トレーシングデータを提供するよう計装されています。
 
-`db.vector.client.operation` のオブザベーションは、ベクターストアとやり取りするときに記録されます。
-これらは `query`、`add`、`upsert`、および `delete` 操作に費やされた時間を測定し、関連するトレーシング情報を伝播します。
+`db.vector.client.operation` observationは、ベクターストアと対話するときに記録されます。
+これらは `query`、`add`、`upsert`、`delete` 操作にかかった時間を測定し、関連するトレーシング情報を伝播します。
 
-**低カーディナリティキー (Low Cardinality Keys)**
+**低カーディナリティキー**
 
 <table>
 <thead>
@@ -1538,7 +1600,7 @@ Spring AI のすべてのベクターストア実装は、Micrometer を介し�
 </td>
 <td>
 
-実行されている操作またはコマンドの名前。`add`、`upsert`、`delete`、または `query` のいずれか。
+実行されている操作またはコマンドの名前。`add`、`upsert`、`delete`、`query` のいずれか。
 
 </td>
 </tr>
@@ -1550,7 +1612,7 @@ Spring AI のすべてのベクターストア実装は、Micrometer を介し�
 </td>
 <td>
 
-クライアントの計装によって識別されるデータベース管理システム（DBMS）製品。`pg_vector`、`azure`、`cassandra`、`chroma`、`elasticsearch`、`milvus`、`neo4j`、`opensearch`、`qdrant`、`redis`、`typesense`、`weaviate`、`pinecone`、`oracle`、`mongodb`、`gemfire`、`simple` のいずれか。
+クライアントの計装によって識別されるデータベース管理システム (DBMS) 製品。`VectorStoreProvider` の値のいずれか: `azure`、`cassandra`、`chroma`、`couchbase`、`elasticsearch`、`gemfire`、`mariadb`、`milvus`、`mongodb`、`neo4j`、`opensearch`、`oracle`、`pg_vector`、`pinecone`、`qdrant`、`redis`、`s3_vector`、`simple`、`typesense`、`weaviate`。
 
 </td>
 </tr>
@@ -1562,14 +1624,14 @@ Spring AI のすべてのベクターストア実装は、Micrometer を介し�
 </td>
 <td>
 
-Spring AI におけるフレームワーク API の種類: `vector_store`。
+Spring AIにおけるフレームワークAPIの種類: `vector_store`。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-**高カーディナリティキー (High Cardinality Keys)**
+**高カーディナリティキー**
 
 <table>
 <thead>
@@ -1595,7 +1657,7 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 </td>
 <td>
 
-データベース内のコレクション（テーブル、コンテナー）の名前。
+データベース内のコレクション（テーブル、コンテナ）の名前。
 
 </td>
 </tr>
@@ -1607,7 +1669,7 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 </td>
 <td>
 
-サーバーのアドレスとポート内で完全修飾されたデータベースの名前。
+サーバーのアドレスとポートを含めて完全修飾されたデータベースの名前。
 
 </td>
 </tr>
@@ -1643,7 +1705,7 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 </td>
 <td>
 
-ベクトルのフィールド名（例: フィールド名）。
+ベクトルの名前フィールド（例: フィールド名）。
 
 </td>
 </tr>
@@ -1655,7 +1717,7 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 </td>
 <td>
 
-実行されている検索クエリのコンテンツ。
+実行されている検索クエリの内容。
 
 </td>
 </tr>
@@ -1674,24 +1736,12 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 <tr>
 <td>
 
-`db.vector.query.response.documents`
-
-</td>
-<td>
-
-類似度検索クエリから返されたドキュメント。オプション。
-
-</td>
-</tr>
-<tr>
-<td>
-
 `db.vector.query.similarity_threshold`
 
 </td>
 <td>
 
-すべての検索スコアを受け入れる類似度のしきい値。しきい値 0.0 は、任意の類似度を受け入れるか、類似度しきい値フィルタリングを無効にすることを意味します。しきい値 1.0 は、完全一致が必要であることを意味します。
+すべての検索スコアを受け入れる類似度のしきい値。しきい値が 0.0 の場合は、すべての類似度が受け入れられるか、類似度しきい値フィルタリングが無効になります。しきい値が 1.0 の場合は、完全一致が必要です。
 
 </td>
 </tr>
@@ -1712,98 +1762,22 @@ Spring AI におけるフレームワーク API の種類: `vector_store`。
 
 ### レスポンスデータ {#_response_data}
 
-ベクトル検索のレスポンスデータは通常サイズが大きく、機密情報が含まれている可能性があります。
+ベクトル検索のレスポンスデータは一般的にサイズが大きく、機密情報が含まれる可能性があります。
 そのため、デフォルトではエクスポートされません。
 
-Spring AI は、トラブルシューティングのシナリオで役立つベクトル検索レスポンスデータのログ出力をサポートしています。トレーシングが利用可能な場合、ログには関連付けを容易にするトレース情報が含まれます。
+Spring AIは、トラブルシューティングのシナリオで役立つように、クエリが返したドキュメントを `INFO` レベルでログ出力することをサポートしています。
+ドキュメントはログにのみ書き込まれ、observationに追加されることはありません。
+トレーシングが利用可能な場合、より優れた相関付けのためにログにトレース情報が含まれます。
 
-| プロパティ | 説明 | デフォルト値 |
+| プロパティ | 説明 | デフォルト |
 | --- | --- | --- |
-| `spring.ai.vectorstore.observations.log-query-response` | ベクターストアクエリレスポンスの内容をログ出力するかどうか。`true` または `false` | `false` |
+| `spring.ai.vectorstore.observations.log-query-response` | ベクターストアのクエリレスポンス内容をログに出力するかどうか。`true` または `false` | `false` |
 
 ::: warning
-ベクトル検索レスポンスデータのログ出力を有効にすると、機密情報や個人情報が漏洩するリスクがあります。取り扱いには十分注意してください。
+ベクトル検索のレスポンスデータのログ記録を有効にすると、機密情報や個人情報が漏洩するリスクがあります。
+取り扱いには十分注意してください。
 :::
 
-## その他のメトリクスリファレンス {#_more_metrics_reference}
+## このセクションの内容 {#_in_this_section}
 
-このセクションでは、Spring AI コンポーネントによって出力され、Prometheus に表示されるメトリクスについて説明します。
-
-### メトリクスの命名規則 {#_metric_naming_conventions}
-
-Spring AI は Micrometer を使用しています。ベースとなるメトリクス名にはドット（例: `gen_ai.client.operation`）が使用され、Prometheus はこれをアンダースコアと標準のサフィックスを付けてエクスポートします。
-
-- ***Timer*** → `<base>_seconds_count`、`<base>_seconds_sum`、`<base>_seconds_max`、および（サポートされている場合）`<base>_active_count`
-- ***Counter*** → `<base>_total`（単調増加）
-
-::: info
-以下は、ベースメトリクス名が Prometheus の時系列にどのように展開されるかを示しています。
-
-| ベースメトリクス名 | エクスポートされる時系列 |
-| --- | --- |
-| `gen_ai.client.operation` | `gen_ai_client_operation_seconds_count`<br> `gen_ai_client_operation_seconds_sum`<br> `gen_ai_client_operation_seconds_max`<br> `gen_ai_client_operation_active_count` |
-| `db.vector.client.operation` | `db_vector_client_operation_seconds_count`<br> `db_vector_client_operation_seconds_sum`<br> `db_vector_client_operation_seconds_max`<br> `db_vector_client_operation_active_count` |
-:::
-
-#### 関連ドキュメント {#_references}
-
-- OpenTelemetry — [Semantic Conventions for Generative AI (overview)](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
-- Micrometer — [Naming Meters](https://docs.micrometer.io/micrometer/reference/concepts/naming.html)
-
-### Chat Client メトリクス {#_chat_client_metrics}
-
-| メトリクス名 | タイプ | 単位 | 説明 |
-| --- | --- | --- | --- |
-| `gen_ai_chat_client_operation_seconds_sum` | Timer | seconds | ChatClient 操作（call/stream）に費やされた合計時間 |
-| `gen_ai_chat_client_operation_seconds_count` | Counter | count | 完了した ChatClient 操作の数 |
-| `gen_ai_chat_client_operation_seconds_max` | Gauge | seconds | 観測された ChatClient 操作の最大所要時間 |
-| `gen_ai_chat_client_operation_active_count` | Gauge | count | 現在実行中の ChatClient 操作の数 |
-
-**アクティブ vs 完了**: `***active_count` は実行中の呼び出しを示し、`_seconds***` シリーズは完了した呼び出しのみを反映します。
-
-### Chat Model メトリクス（モデルプロバイダーの実行） {#_chat_model_metrics_model_provider_execution}
-
-| メトリクス名 | タイプ | 単位 | 説明 |
-| --- | --- | --- | --- |
-| `gen_ai_client_operation_seconds_sum` | Timer | seconds | チャットモデル操作の実行に費やされた合計時間 |
-| `gen_ai_client_operation_seconds_count` | Counter | count | 完了したチャットモデル操作の数 |
-| `gen_ai_client_operation_seconds_max` | Gauge | seconds | チャットモデル操作で観測された最大所要時間 |
-| `gen_ai_client_operation_active_count` | Gauge | count | 現在実行中のチャットモデル操作の数 |
-
-#### トークン使用量 {#_token_usage}
-
-| メトリクス名 | タイプ | 単位 | 説明 |
-| --- | --- | --- | --- |
-| `gen_ai_client_token_usage_total` | Counter | tokens | 消費された総トークン数。トークンタイプでラベル付けされます |
-
-#### ラベル {#_labels}
-
-| ラベル | 意味 |
-| --- | --- |
-| `gen_ai_token_type=input` | モデルに送信されたプロンプトトークン |
-| `gen_ai_token_type=output` | モデルによって返された補完トークン |
-| `gen_ai_token_type=total` | 入力 + 出力 |
-
-### ベクターストアメトリクス {#_vector_store_metrics}
-
-| メトリクス名 | タイプ | 単位 | 説明 |
-| --- | --- | --- | --- |
-| `db_vector_client_operation_seconds_sum` | Timer | seconds | ベクターストア操作（add/upsert/delete/query）に費やされた合計時間 |
-| `db_vector_client_operation_seconds_count` | Counter | count | 完了したベクターストア操作の数 |
-| `db_vector_client_operation_seconds_max` | Gauge | seconds | ベクターストア操作で観測された最大所要時間 |
-| `db_vector_client_operation_active_count` | Gauge | count | 現在実行中のベクターストア操作の数 |
-
-#### ラベル {#_labels_2}
-
-| ラベル | 意味 |
-| --- | --- |
-| `db_operation_name` | 操作タイプ（`add`、`upsert`、`delete`、`query`） |
-| `db_system` | ベクター DB/プロバイダー（`redis`、`chroma`、`pgvector`、…） |
-| `spring_ai_kind` | `vector_store` |
-
-### アクティブと完了の理解 {#_understanding_active_vs_completed}
-
-- ***Active (`*_active_count`)*** — 進行中の操作（並行性/負荷）の瞬間的なゲージ。
-- ***Completed (`*_seconds_sum|count|max`)*** — 完了した操作の統計情報:
-- `_seconds_sum / _seconds_count` → 平均レイテンシー
-- `_seconds_max` → 前回のスクレイプ以降の最高記録（レジストリの動作に依存）
+- [メトリクスリファレンス](./metrics.md)

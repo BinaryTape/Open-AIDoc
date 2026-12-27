@@ -1,13 +1,13 @@
 ---
 search:
-exclude: true
+  exclude: true
 ---
 
 # --8<-- [start:prerequisites]
-确保你的环境与项目满足以下要求：
+请确保你的环境和项目满足以下要求：
 
 - JDK 17+
-- JVM 上为 Kotlin 2.3.10+，JS、WasmJS 与 iOS 上为 2.4+
+- JVM 平台需 Kotlin 2.3.10+，JS、WasmJS 和 iOS 平台需 2.4+
 - Gradle 8.0+ 或 Maven 3.8+
 # --8<-- [end:prerequisites]
 
@@ -19,10 +19,10 @@ exclude: true
     ``` kotlin title="build.gradle.kts"
     dependencies {
         // 稳定版
-        implementation("ai.koog:koog-agents:1.4.0")
+        implementation("ai.koog:koog-agents:1.5.0")
 
         // Beta
-        implementation("ai.koog:koog-agents-additions:1.4.0-beta")
+        implementation("ai.koog:koog-agents-additions:1.5.0-beta")
     }
     ```
 
@@ -31,10 +31,10 @@ exclude: true
     ``` groovy title="build.gradle"
     dependencies {
         // 稳定版
-        implementation 'ai.koog:koog-agents:1.4.0'
+        implementation 'ai.koog:koog-agents:1.5.0'
 
         // Beta
-        implementation 'ai.koog:koog-agents-additions:1.4.0-beta'
+        implementation 'ai.koog:koog-agents-additions:1.5.0-beta'
     }
     ```
 
@@ -46,14 +46,14 @@ exclude: true
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
 
         <!-- Beta -->
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-additions-jvm</artifactId>
-            <version>1.4.0-beta</version>
+            <version>1.5.0-beta</version>
         </dependency>
     </dependency>
     ```

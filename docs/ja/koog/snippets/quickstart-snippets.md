@@ -6,9 +6,9 @@ exclude: true
 # --8<-- [start:prerequisites]
 環境およびプロジェクトが以下の要件を満たしていることを確認してください。
 
-- JDK 17 以上
-- JVM では Kotlin 2.3.10 以上、JS、WasmJS、iOS では 2.4 以上
-- Gradle 8.0 以上、または Maven 3.8 以上
+- JDK 17+
+- JVM では Kotlin 2.3.10+、JS、WasmJS、iOS では 2.4+
+- Gradle 8.0+ または Maven 3.8+
 # --8<-- [end:prerequisites]
 
 # --8<-- [start:dependencies]
@@ -19,10 +19,10 @@ exclude: true
     ``` kotlin title="build.gradle.kts"
     dependencies {
         // Stable
-        implementation("ai.koog:koog-agents:1.4.0")
+        implementation("ai.koog:koog-agents:1.5.0")
 
         // Beta
-        implementation("ai.koog:koog-agents-additions:1.4.0-beta")
+        implementation("ai.koog:koog-agents-additions:1.5.0-beta")
     }
     ```
 
@@ -31,10 +31,10 @@ exclude: true
     ``` groovy title="build.gradle"
     dependencies {
         // Stable
-        implementation 'ai.koog:koog-agents:1.4.0'
+        implementation 'ai.koog:koog-agents:1.5.0'
 
         // Beta
-        implementation 'ai.koog:koog-agents-additions:1.4.0-beta'
+        implementation 'ai.koog:koog-agents-additions:1.5.0-beta'
     }
     ```
 
@@ -46,20 +46,20 @@ exclude: true
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
 
         <!-- Beta -->
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-additions-jvm</artifactId>
-            <version>1.4.0-beta</version>
+            <version>1.5.0-beta</version>
         </dependency>
     </dependency>
     ```
 # --8<-- [end:dependencies]
 
 # --8<-- [start:api-key]
-LLM プロバイダーから API キーを取得するか、Ollama を使用してローカル LLM を実行します。
+LLM プロバイダーから API キーを取得するか、Ollama を介してローカル LLM を実行します。
 詳細については、[クイックスタート](../quickstart.md)を参照してください。
 # --8<-- [end:api-key]

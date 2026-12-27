@@ -1,36 +1,36 @@
 [//]: # (title: EAP 向けにビルドを設定する)
 
 <tldr>
-    <p>現在利用可能なプレビューバージョンはありません。</p>
-    <!-- <p>Latest Kotlin EAP release: <strong>%kotlinEapVersion%</strong></p> -->
-    <!-- <p><a href="eap.md#build-details">Explore Kotlin EAP release details</a></p> -->
+    <!-- <p>No preview versions are currently available.</p> -->
+    <p>最新の Kotlin EAP リリース: <strong>%kotlinEapVersion%</strong></p>
+    <p><a href="eap.md#build-details">Kotlin EAP リリースの詳細を見る</a></p>
 </tldr>
 
-Kotlin の EAP バージョンを使用するようにビルドを設定するには、以下の手順を行う必要があります。
+EAP バージョンの Kotlin を使用するようにビルドを設定するには、以下を行う必要があります。
 
-* Kotlin の EAP バージョンを指定します。[利用可能な EAP バージョンの一覧はこちら](eap.md#build-details)。
+* Kotlin の EAP バージョンを指定します。[利用可能な EAP バージョンはこちらに記載されています](eap.md#build-details)。
 * 依存関係のバージョンを EAP のものに変更します。
 Kotlin の EAP バージョンは、以前にリリースされたバージョンのライブラリとは動作しない可能性があります。
 
-次の手順では、Gradle および Maven でビルドを設定する方法について説明します。
+以下の手順では、Gradle および Maven でビルドを設定する方法を説明します。
 
-* [Gradle で設定する](#configure-in-gradle)
-* [Maven で設定する](#configure-in-maven)
+* [Gradle での設定](#configure-in-gradle)
+* [Maven での設定](#configure-in-maven)
 
-## Gradle で設定する {id="configure-in-gradle"}
+## Gradle での設定 {id="configure-in-gradle"}
 
 このセクションでは、以下の方法について説明します。
 
-* [Kotlin バージョンを調整する](#adjust-the-kotlin-version)
-* [依存関係のバージョンを調整する](#adjust-versions-in-dependencies)
+* [Kotlin バージョンの調整](#adjust-the-kotlin-version)
+* [依存関係のバージョン調整](#adjust-versions-in-dependencies)
 
-### Kotlin バージョンを調整する {id="adjust-the-kotlin-version"}
+### Kotlin バージョンの調整 {id="adjust-the-kotlin-version"}
 
-`build.gradle(.kts)` 内の `plugins` ブロックで、`KOTLIN-EAP-VERSION` を `%kotlinEapVersion%` などの実際の EAP バージョンに変更します。[利用可能な EAP バージョンの一覧はこちら](eap.md#build-details)。
+`build.gradle(.kts)` 内の `plugins` ブロックで、`KOTLIN-EAP-VERSION` を `%kotlinEapVersion%` などの実際の EAP バージョンに変更します。[利用可能な EAP バージョンはこちらに記載されています](eap.md#build-details)。
 
-または、`settings.gradle(.kts)` の `pluginManagement` ブロックで EAP バージョンを指定することもできます。詳細は [Gradle のドキュメント](https://docs.gradle.org/current/userguide/plugins.html#sec:plugin_version_management) を参照してください。
+または、`settings.gradle(.kts)` の `pluginManagement` ブロックで EAP バージョンを指定することもできます。詳細は [Gradle ドキュメント](https://docs.gradle.org/current/userguide/plugins.html#sec:plugin_version_management) を参照してください。
 
-マルチプラットフォームプロジェクトの例は以下のとおりです。
+以下はマルチプラットフォームプロジェクトの例です。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -63,21 +63,21 @@ repositories {
 </tab>
 </tabs>
 
-### 依存関係のバージョンを調整する {id="adjust-versions-in-dependencies"}
+### 依存関係のバージョン調整 {id="adjust-versions-in-dependencies"}
 
-プロジェクトで kotlinx ライブラリを使用している場合、ライブラリのバージョンが Kotlin の EAP バージョンと互換性がない可能性があります。
+プロジェクトで kotlinx ライブラリを使用している場合、それらのライブラリのバージョンが Kotlin の EAP バージョンと互換性がない可能性があります。
 
 この問題を解決するには、依存関係で互換性のあるライブラリのバージョンを指定する必要があります。互換性のあるライブラリの一覧については、[EAP ビルドの詳細](eap.md#build-details) を参照してください。
 
-> ほとんどの場合、特定のリリースにおける最初の EAP バージョンに対してのみライブラリが作成され、これらのライブラリはそのリリースの後続の EAP バージョンでも動作します。
+> ほとんどの場合、特定のリリースにおける最初の EAP バージョンに対してのみライブラリが作成され、それらのライブラリはそのリリースの以降の EAP バージョンでも動作します。
 > 
-> 次の EAP バージョンで互換性のない変更がある場合は、ライブラリの新しいバージョンをリリースします。
+> 次の EAP バージョンで互換性のない変更がある場合は、ライブラリの新しいバージョンがリリースされます。
 >
 {style="note"}
 
-例を示します。
+以下に例を示します。
 
-**kotlinx.coroutines** ライブラリの場合は、`%kotlinEapVersion%` と互換性のあるバージョン番号（`%coroutinesEapVersion%`）を追加します。
+**kotlinx.coroutines** ライブラリの場合、`%kotlinEapVersion%` と互換性のあるバージョン番号（`%coroutinesEapVersion%`）を追加します。
 
 <tabs group="build-script">
 <tab title="Kotlin" group-key="kotlin">
@@ -100,9 +100,10 @@ dependencies {
 </tab>
 </tabs>
 
-## Maven で設定する {id="configure-in-maven"}
+## Maven での設定 {id="configure-in-maven"}
 
-サンプルの Maven プロジェクト定義で、`KOTLIN-EAP-VERSION` を `%kotlinEapVersion%` などの実際のバージョンに置き換えます。[利用可能な EAP バージョンの一覧はこちら](eap.md#build-details)。
+Maven プロジェクト定義のサンプルで、`KOTLIN-EAP-VERSION` を `%kotlinEapVersion%` などの実際のバージョンに置き換えます。
+[利用可能な EAP バージョンはこちらに記載されています](eap.md#build-details)。
 
 ```xml
 <project ...>
@@ -147,6 +148,6 @@ dependencies {
 
 ## 問題が発生した場合 {id="if-you-run-into-any-problems"}
 
-* [課題トラッカー（YouTrack）](https://kotl.in/issue) に問題を報告してください。
-* [Kotlin Slack の #eap チャンネル](https://app.slack.com/client/T09229ZC6/C0KLZSCHF) でサポートを求めてください（[招待はこちらから](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)）。
-* 最新の安定版にロールバックします: [ビルドスクリプトファイルで変更してください](#adjust-the-kotlin-version)。
+* [課題トラッカーである YouTrack](https://kotl.in/issue) に問題を報告してください。
+* [Kotlin Slack の #eap チャンネル](https://app.slack.com/client/T09229ZC6/C0KLZSCHF) でサポートを求めてください（[招待を受ける](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up)）。
+* 最新の安定版にロールバックする: [ビルドスクリプトファイル内で変更します](#adjust-the-kotlin-version)。

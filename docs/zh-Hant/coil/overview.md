@@ -1,15 +1,15 @@
 ![Coil](/coil/coil_full_colored.svg)
 
-一個適用於 [Android](https://www.android.com/) 與 [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 的圖片載入程式庫。Coil 具備以下特點：
+適用於 [Android](https://www.android.com/) 與 [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 的圖片載入程式庫。Coil 具備以下特點：
 
-- **快速**：Coil 執行了多項最佳化，包括記憶體與磁碟快取、縮減圖片取樣、自動暫停／取消請求等。
-- **輕量**：Coil 僅相依於 Kotlin、Coroutines 和 Okio，並能與 Google 的 R8 程式碼縮減工具無縫協作。
-- **易於使用**：Coil 的 API 善用 Kotlin 的語言特性，力求簡潔並大幅減少樣板程式碼。
-- **現代化**：Coil 以 Kotlin 為優先，並能與 Compose、Coroutines、Okio、OkHttp 和 Ktor 等現代化程式庫互通。
+- **快速**：Coil 執行了多項最佳化，包括記憶體與磁碟快取、圖片降採樣、自動暫停／取消請求等。
+- **輕量**：Coil 僅相依於 Kotlin、協同程式 (Coroutines) 與 Okio，並能與 Google 的 R8 程式碼縮減工具無縫協作。
+- **易於使用**：Coil 的 API 充分運用 Kotlin 的語言特性，力求簡潔並盡可能減少樣板程式碼。
+- **現代化**：Coil 以 Kotlin 優先，並可與現代主流程式庫（包括 Compose、Coroutines、Okio、OkHttp 和 Ktor）互通。
 
 Coil 是 **Co**routine **I**mage **L**oader 的縮寫。
 
-翻譯版本：[日本語](README-ja.md), [한국어](README-ko.md), [Русский](README-ru.md), [Svenska](README-sv.md), [Türkçe](README-tr.md), [中文](README-zh.md), [پارسی](README-fa.md), [O'zbekcha](README-uz.md)
+其他語言版本：[日本語](README-ja.md)、[한국어](README-ko.md)、[Русский](README-ru.md)、[Svenska](README-sv.md)、[Türkçe](README-tr.md)、[中文](README-zh.md)、[پارسی](README-fa.md)、[O'zbekcha](README-uz.md)、[العربية](README-ar.md)
 
 ## 快速入門 {id="quick-start"}
 
@@ -20,7 +20,7 @@ implementation("io.coil-kt.coil3:coil-compose:3.7.0")
 implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
 ```
 
-若要載入圖片，請使用 `AsyncImage` composable：
+若要載入圖片，請使用 `AsyncImage` Composable：
 
 ```kotlin
 AsyncImage(

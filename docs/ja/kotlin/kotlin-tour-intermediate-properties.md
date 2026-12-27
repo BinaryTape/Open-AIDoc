@@ -2,22 +2,22 @@
 
 <no-index/>
 
-初級ツアーでは、クラスインスタンスの特徴を宣言するためにプロパティがどのように使用され、どのようにアクセスするかを学びました。この章では、Kotlin におけるプロパティの仕組みをさらに深く掘り下げ、コード内でプロパティを活用する他の方法を探ります。
+入門ツアーでは、クラスインスタンスの特性を宣言するためにプロパティがどのように使用されるか、またそれらにアクセスする方法を学びました。この章では、Kotlin におけるプロパティの仕組みをさらに深く掘り下げ、コードでプロパティを活用するための他の方法を探ります。
 
 ## バッキングフィールド (Backing fields) {id="backing-fields"}
 
-Kotlin では、プロパティにはデフォルトの `get()` および `set()` 関数（プロパティアクセサと呼ばれます）があり、値の取得と変更を処理します。これらのデフォルト関数はコード上では明示的に見えませんが、コンパイラが自動的に生成して背後でプロパティアクセスを管理します。これらのアクセサは、プロパティの実際の値を保存するために**バッキングフィールド**（裏打ちフィールド）を使用します。
+Kotlin では、プロパティにはデフォルトの `get()` および `set()` 関数（プロパティアクセサと呼ばれます）があり、値の取得と変更を処理します。これらのデフォルト関数はコード上に明示的には見えませんが、コンパイラが舞台裏でプロパティアクセスを管理するために自動的に生成します。これらのアクセサは、実際のプロパティ値を格納するために**バッキングフィールド (backing field)** を使用します。
 
-バッキングフィールドは、以下のいずれかに該当する場合に存在します:
+バッキングフィールドは、以下のいずれかに該当する場合に存在します。
 
-* プロパティにデフォルトの `get()` または `set()` 関数を使用している。
-* コード内で `field` キーワードを使用してプロパティ値にアクセスしようとしている。
+* プロパティに対してデフォルトの `get()` または `set()` 関数を使用している場合。
+* コード内で `field` キーワードを使用してプロパティ値にアクセスしようとしている場合。
 
-> `get()` および `set()` 関数は、ゲッターおよびセッターとも呼ばれます。
+> `get()` および `set()` 関数は、ゲッター（getter）やセッター（setter）とも呼ばれます。
 >
 {style="tip"}
 
-例えば、以下のコードの `category` プロパティにはカスタムの `get()` や `set()` 関数がないため、デフォルトの実装が使用されます:
+例えば、次のコードにはカスタムの `get()` や `set()` 関数を持たず、デフォルトの実装を使用する `category` プロパティがあります。
 
 ```kotlin
 class Contact(val id: Int, var email: String) {
@@ -25,7 +25,7 @@ class Contact(val id: Int, var email: String) {
 }
 ```
 
-内部的には、これは以下の疑似コードと同等です:
+内部的には、これは以下の擬似コードと同等です。
 
 ```kotlin
 class Contact(val id: Int, var email: String) {
@@ -40,10 +40,10 @@ class Contact(val id: Int, var email: String) {
 
 この例では:
 
-* `get()` 関数はフィールドからプロパティ値を取得します: `""`。
-* `set()` 関数はパラメータとして `value` を受け取り、それをフィールドに代入します（ここでの `value` は `""`）。 
+* `get()` 関数はフィールドからプロパティ値 `""` を取得します。
+* `set()` 関数はパラメータとして `value` を受け取り、それをフィールドに代入します（ここでは `value` は `""`）。
 
-バッキングフィールドへのアクセスは、無限ループを引き起こすことなく `get()` または `set()` 関数に追加のロジックを加えたい場合に役立ちます。例えば、`name` プロパティを持つ `Person` クラスがあるとします:
+バッキングフィールドへのアクセスは、無限ループを引き起こすことなく `get()` または `set()` 関数内に追加のロジックを加えたい場合に役立ちます。例えば、`name` プロパティを持つ `Person` クラスがあるとします。
 
 ```kotlin
 class Person {
@@ -51,13 +51,13 @@ class Person {
 }
 ```
 
-`name` プロパティの最初の文字が確実に大文字になるように、[`.replaceFirstChar()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/replace-first-char.html) および [`.uppercase()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/uppercase-char.html) 拡張関数を使用するカスタムの `set()` 関数を作成するとします。しかし、`set()` 関数内でプロパティを直接参照すると、無限ループが発生し、実行時に `StackOverflowError` が発生します:
+`name` プロパティの最初の文字が確実に大文字になるようにしたいと考え、[`.replaceFirstChar()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/replace-first-char.html) および [`.uppercase()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/uppercase-char.html) 拡張関数を使用するカスタムの `set()` 関数を作成したとします。しかし、`set()` 関数内でプロパティを直接参照すると、無限ループが発生し、実行時に `StackOverflowError` が発生します。
 
 ```kotlin
 class Person {
     var name: String = ""
         set(value) {
-            // これにより実行時エラーが発生します
+            // これは実行時エラーを引き起こします
             name = value.replaceFirstChar { firstChar -> firstChar.uppercase() }
         }
 }
@@ -71,7 +71,7 @@ fun main() {
 ```
 {validate="false" kotlin-runnable="true" id="kotlin-tour-properties-stackoverflow"}
 
-これを修正するには、`set()` 関数内で `field` キーワードを使ってバッキングフィールドを参照します:
+これを解決するには、`set()` 関数内でプロパティ自体の代わりに `field` キーワードを使用してバッキングフィールドを参照します。
 
 ```kotlin
 class Person {
@@ -90,36 +90,36 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-properties-backingfield"}
 
-バッキングフィールドは、ロギングの追加、プロパティ値が変更された際の通知の送信、あるいは変更前後のプロパティ値を比較するロジックの実装などにも役立ちます。
+バッキングフィールドは、ログ出力を追加したい場合や、プロパティ値が変更されたときに通知を送信したい場合、あるいはプロパティの古い値と新しい値を比較する追加ロジックを使用したい場合にも便利です。
 
 詳細については、[バッキングフィールド](properties.md#backing-fields)を参照してください。
 
 ## 拡張プロパティ (Extension properties) {id="extension-properties"}
 
-拡張関数と同様に、拡張プロパティも存在します。拡張プロパティを使用すると、ソースコードを変更することなく既存のクラスに新しいプロパティを追加できます。ただし、Kotlin の拡張プロパティにはバッキングフィールドが**ありません**。これは、`get()` 関数および `set()` 関数を自分で記述する必要があることを意味します。さらに、バッキングフィールドがないため、いかなる状態も保持できません。
+拡張関数と同様に、拡張プロパティも存在します。拡張プロパティを使用すると、ソースコードを変更することなく、既存のクラスに新しいプロパティを追加できます。ただし、Kotlin の拡張プロパティにはバッキングフィールドが**ありません**。これは、`get()` や `set()` 関数を自分で記述する必要があることを意味します。さらに、バッキングフィールドがないため、拡張プロパティは状態を保持することができません。
 
-拡張プロパティを宣言するには、拡張したいクラス名の後に `.` を付け、その後にプロパティ名を記述します。通常のクラスプロパティと同様に、プロパティの型を宣言する必要があります。
-例:
+拡張プロパティを宣言するには、拡張したいクラス名の後に `.` を付け、プロパティの名前を続けます。通常のクラスプロパティと同様に、プロパティの型を宣言する必要があります。
+例えば:
 
 ```kotlin
 val String.lastChar: Char
 ```
 {validate="false"}
 
-拡張プロパティは、継承を使用せずにプロパティに計算された値を持たせたい場合に最も役立ちます。拡張プロパティは、パラメータが 1 つだけ（レシーバ）の関数のように動作すると考えることができます。
+拡張プロパティは、継承を使用せずにプロパティに計算された値を持たせたい場合に最も役立ちます。拡張プロパティは、パラメータがレシーバ1つだけの関数のように機能すると考えることができます。
 
-例えば、`firstName` と `lastName` という 2 つのプロパティを持つ `Person` というデータクラスがあるとします。
+例えば、`firstName` と `lastName` という2つのプロパティを持つ `Person` というデータクラスがあるとします。
 
 ```kotlin
 data class Person(val firstName: String, val lastName: String)
 ```
 
-`Person` データクラスを変更したり継承したりせずに、その人物のフルネームにアクセスできるようにしたいとします。これは、カスタム `get()` 関数を持つ拡張プロパティを作成することで実現できます:
+`Person` データクラスを変更したり継承したりすることなく、その人のフルネームにアクセスできるようにしたいとします。これは、カスタムの `get()` 関数を持つ拡張プロパティを作成することで実現できます。
 
 ```kotlin
 data class Person(val firstName: String, val lastName: String)
 
-// フルネームを取得するための拡張プロパティ
+// フルネームを取得する拡張プロパティ
 val Person.fullName: String
     get() = "$firstName $lastName"
 
@@ -137,23 +137,23 @@ fun main() {
 > 
 {style="note"}
 
-拡張関数と同様に、Kotlin 標準ライブラリでも拡張プロパティが広く使用されています。例えば、`CharSequence` の [`lastIndex` プロパティ](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/last-index.html)を参照してください。
+拡張関数と同様に、Kotlin 標準ライブラリでも拡張プロパティが広く使われています。例えば、`CharSequence` の [`lastIndex` プロパティ](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/last-index.html) を参照してください。
 
-## 委任プロパティ (Delegated properties) {id="delegated-properties"}
+## 委譲プロパティ (Delegated properties) {id="delegated-properties"}
 
-委任（Delegation）については、すでに[クラスとインターフェース](kotlin-tour-intermediate-classes-interfaces.md#delegation)の章で学びました。委任はプロパティでも使用でき、プロパティアクセサの処理を別のオブジェクトに委任することができます。これは、単純なバッキングフィールドでは処理できない、データベーステーブル、ブラウザセッション、マップへの値の保存など、より複雑なプロパティ保存要件がある場合に役立ちます。また、プロパティの取得および設定のロジックが委任先オブジェクトにのみ含まれるため、ボイラープレートコードを削減することもできます。
+[クラスとインターフェース](kotlin-tour-intermediate-classes-interfaces.md#delegation) の章ですでに委譲について学びました。プロパティでも委譲を使用して、そのプロパティアクセサを別のオブジェクトに委譲することができます。これは、データベースのテーブル、ブラウザセッション、マップに値を保存するなど、単純なバッキングフィールドでは対応できない複雑なプロパティ保存要件がある場合に役立ちます。また、プロパティの取得や設定のロジックが委譲先のオブジェクトにのみ含まれるため、委譲プロパティを使用するとボイラープレートコードも削減されます。
 
-構文はクラスでの委任の使用に似ていますが、異なるレベルで機能します。プロパティを宣言し、その後に `by` キーワードと委任先のオブジェクトを指定します。例:
+構文はクラスでの委譲の使用と似ていますが、異なるレベルで機能します。プロパティを宣言し、続けて `by` キーワードと委譲先のオブジェクトを指定します。例えば:
 
 ```kotlin
 val displayName: String by Delegate
 ```
 
-ここで、委任プロパティ `displayName` は、そのプロパティアクセサの処理を `Delegate` オブジェクトに委任します。
+ここでは、委譲プロパティ `displayName` はそのプロパティアクセサとして `Delegate` オブジェクトを参照します。
 
-委任先のすべてのオブジェクトは、Kotlin が委任プロパティの値を取得するために使用する `getValue()` 演算子関数を**必ず**持っていなければなりません。プロパティがミュータブル（可変）な場合は、Kotlin が値を設定できるように `setValue()` 演算子関数も持っている必要があります。
+委譲先のオブジェクトには、委譲プロパティの値を取得するために Kotlin が使用する `getValue()` 演算子関数が**必須**です。プロパティが可変（mutable）の場合は、Kotlin がその値を設定するための `setValue()` 演算子関数も必要です。
 
-デフォルトでは、`getValue()` 関数と `setValue()` 関数は次のような構造を持ちます:
+デフォルトでは、`getValue()` と `setValue()` 関数は次のような構造を持ちます。
 
 ```kotlin
 operator fun getValue(thisRef: Any?, property: KProperty<*>): String {}
@@ -164,17 +164,17 @@ operator fun setValue(thisRef: Any?, property: KProperty<*>, value: String) {}
 
 これらの関数において:
 
-* `operator` キーワードは、これらの関数が演算子関数であることを示し、`get()` および `set()` 関数をオーバーロードできるようにします。
-* `thisRef` パラメータは、委任プロパティを**含む**オブジェクトを参照します。デフォルトでは型が `Any?` に設定されていますが、より具体的な型を指定することもできます。
-* `property` パラメータは、アクセスまたは変更されるプロパティを参照します。このパラメータを使用して、プロパティの名前や型などの情報にアクセスできます。デフォルトでは型が `KProperty<*>` に設定されていますが、`Any?` を使用することもできます。コード内でこれを変更することについて心配する必要はありません。
+* `operator` キーワードは、これらの関数を演算子関数としてマークし、`get()` および `set()` 関数をオーバーロードできるようにします。
+* `thisRef` パラメータは、委譲プロパティを**含んでいる**オブジェクトを参照します。デフォルトでは型は `Any?` に設定されていますが、より具体的な型を宣言することもできます。
+* `property` パラメータは、値がアクセスまたは変更されるプロパティを参照します。このパラメータを使用して、プロパティの名前や型などの情報にアクセスできます。デフォルトでは型は `KProperty<*>` に設定されていますが、`Any?` を使用することもできます。通常、コード内でこれを変更することを気にする必要はありません。
 
-`getValue()` 関数の戻り値の型はデフォルトで `String` ですが、必要に応じて調整できます。
+`getValue()` 関数の戻り値の型はデフォルトでは `String` ですが、必要に応じて調整できます。
 
 `setValue()` 関数には追加のパラメータ `value` があり、プロパティに新しく代入される値を保持するために使用されます。
 
-では、実際にはどのように見えるでしょうか？例えば、ユーザーの表示名のように、計算コストが高く、アプリケーションのパフォーマンスが重視されるために 1 回だけ計算したいプロパティがあるとします。委任プロパティを使用して表示名をキャッシュすれば、計算は 1 回だけで済み、その後はパフォーマンスに影響を与えることなくいつでもアクセスできます。
+では、これは実際にはどのように見えるでしょうか？例えば、操作の負荷が高くアプリケーションのパフォーマンスが重視されるため、ユーザーの表示名のように一度だけ計算されるプロパティを用意したいとします。委譲プロパティを使用して表示名をキャッシュすれば、計算は一度だけで済み、その後はパフォーマンスに影響を与えることなくいつでもアクセスできます。
 
-まず、委任先となるオブジェクトを作成する必要があります。この場合、オブジェクトは `CachedStringDelegate` クラスのインスタンスになります:
+まず、委譲先となるオブジェクトを作成する必要があります。この場合、オブジェクトは `CachedStringDelegate` クラスのインスタンスになります。
 
 ```kotlin
 class CachedStringDelegate {
@@ -182,7 +182,7 @@ class CachedStringDelegate {
 }
 ```
 
-`cachedValue` プロパティにはキャッシュされた値が格納されます。`CachedStringDelegate` クラス内で、委任プロパティの `get()` 関数に期待する振る舞いを `getValue()` 演算子関数の本体に追加します:
+`cachedValue` プロパティには、キャッシュされた値が格納されます。`CachedStringDelegate` クラス内で、委譲プロパティの `get()` 関数に望む動作を `getValue()` 演算子関数の本体に追加します。
 
 ```kotlin
 class CachedStringDelegate {
@@ -200,9 +200,9 @@ class CachedStringDelegate {
 }
 ```
 
-`getValue()` 関数は、`cachedValue` プロパティが `null` かどうかを確認します。もし `null` であれば、`"Default Value"` を代入し、ロギング目的で文字列を出力します。すでに `cachedValue` プロパティが計算されていれば、プロパティは `null` ではありません。その場合は、ロギング目的で別の文字列を出力します。最後に、この関数は Elvis 演算子を使用して、キャッシュされた値、または値が `null` の場合は `"Unknown"` を返します。
+`getValue()` 関数は、`cachedValue` プロパティが `null` かどうかを確認します。もし `null` であれば、関数は `"Default Value"` を代入し、ロギング目的で文字列を出力します。`cachedValue` プロパティがすでに計算されている場合、プロパティは `null` ではありません。この場合、ロギング目的で別の文字列が出力されます。最後に、この関数は Elvis 演算子を使用して、キャッシュされた値、または値が `null` の場合は `"Unknown"` を返します。
 
-これで、キャッシュしたいプロパティ（`val displayName`）を `CachedStringDelegate` クラスのインスタンスに委任できるようになりました:
+これで、キャッシュしたいプロパティ (`val displayName`) を `CachedStringDelegate` クラスのインスタンスに委譲できるようになります。
 
 ```kotlin
 class CachedStringDelegate {
@@ -226,12 +226,12 @@ class User(val firstName: String, val lastName: String) {
 fun main() {
     val user = User("John", "Doe")
 
-    // 初回アクセス時に値が計算されてキャッシュされる
+    // 初回アクセス時に値が計算されキャッシュされる
     println(user.displayName)
     // Computed and cached: John Doe
     // John Doe
 
-    // 2回目以降のアクセスではキャッシュから値を取得する
+    // 以降のアクセスではキャッシュから値を取得する
     println(user.displayName)
     // Accessed from cache: John Doe
     // John Doe
@@ -241,24 +241,24 @@ fun main() {
 
 この例では:
 
-* ヘッダーに `firstName` と `lastName` の 2 つのプロパティを持ち、クラス本体に `displayName` プロパティを持つ `User` クラスを作成しています。
-* `displayName` プロパティを `CachedStringDelegate` クラスのインスタンスに委任します。
-* `user` という `User` クラスのインスタンスを作成します。
-* `user` インスタンスの `displayName` プロパティにアクセスした結果を出力します。
+* ヘッダーに `firstName` と `lastName` の2つのプロパティを持ち、クラス本体に `displayName` という1つのプロパティを持つ `User` クラスを作成します。
+* `displayName` プロパティを `CachedStringDelegate` クラスのインスタンスに委譲します。
+* `User` クラスのインスタンス `user` を作成します。
+* `user` インスタンスで `displayName` プロパティにアクセスした結果を出力します。
 
-`getValue()` 関数内で、`thisRef` パラメータの型が `Any?` 型からオブジェクト型の `User` に絞り込まれていることに注目してください。これにより、コンパイラが `User` クラスの `firstName` および `lastName` プロパティにアクセスできるようになります。
+なお、`getValue()` 関数において、`thisRef` パラメータの型が `Any?` 型からオブジェクトの型である `User` に絞り込まれていることに注目してください。これは、コンパイラが `User` クラスの `firstName` および `lastName` プロパティにアクセスできるようにするためです。
 
 ### 標準デリゲート (Standard delegates) {id="standard-delegates"}
 
-Kotlin 標準ライブラリには便利なデリゲートがいくつか用意されているため、常に独自に作成する必要はありません。これらのデリゲートを使用する場合、標準ライブラリが自動的に提供してくれるため、`getValue()` や `setValue()` 関数を定義する必要はありません。
+Kotlin 標準ライブラリは便利なデリゲートをいくつか提供しているため、常にゼロから作成する必要はありません。これらのデリゲートのいずれかを使用する場合、標準ライブラリが自動的に提供するため、`getValue()` および `setValue()` 関数を定義する必要はありません。
 
 #### 遅延プロパティ (Lazy properties) {id="lazy-properties"}
 
-プロパティに最初にアクセスしたときにのみ初期化するには、遅延プロパティを使用します。標準ライブラリは委任用に `Lazy` インターフェースを提供しています。
+プロパティへの最初のアクセス時にのみ初期化を行うには、遅延プロパティを使用します。標準ライブラリは委譲用に `Lazy` インターフェースを提供しています。
 
-`Lazy` インターフェースのインスタンスを作成するには、`lazy()` 関数を使用し、`get()` 関数が初めて呼び出されたときに実行するラムダ式を渡します。以降の `get()` 関数の呼び出しでは、初回の呼び出しで返されたのと同じ結果が返されます。遅延プロパティでは、ラムダ式を渡すために[末尾のラムダ (trailing lambda)](kotlin-tour-functions.md#trailing-lambdas) の構文を使用します。
+`Lazy` インターフェースのインスタンスを作成するには、`lazy()` 関数を使用し、`get()` 関数が初めて呼び出されたときに実行するラムダ式を渡します。以降の `get()` 関数の呼び出しでは、最初の呼び出しで提供されたのと同じ結果が返されます。遅延プロパティは [末尾のラムダ (trailing lambda)](kotlin-tour-functions.md#trailing-lambdas) 構文を使用してラムダ式を渡します。
 
-例:
+例えば:
 
 ```kotlin
 class Database {
@@ -288,7 +288,7 @@ fun main() {
     // Connecting to the database...
     // Data: [Data1, Data2, Data3]
 
-    // 2回目以降のアクセスでは既存の接続を使用する
+    // 以降のアクセスでは既存の接続を使用する
     fetchData()
     // Data: [Data1, Data2, Data3]
 }
@@ -300,27 +300,27 @@ fun main() {
 * `connect()` および `query()` メンバ関数を持つ `Database` クラスがあります。
 * `connect()` 関数はコンソールに文字列を出力し、`query()` 関数は SQL クエリを受け取ってリストを返します。
 * 遅延プロパティである `databaseConnection` プロパティがあります。
-* `lazy()` 関数に渡されたラムダ式は:
+* `lazy()` 関数に提供されたラムダ式は:
   * `Database` クラスのインスタンスを作成します。
-  * このインスタンス（`db`）の `connect()` メンバ関数を呼び出します。
-  * そのインスタンスを返します。
-* 次のような `fetchData()` 関数があります:
+  * このインスタンス (`db`) の `connect()` メンバ関数を呼び出します。
+  * インスタンスを返します。
+* 次の処理を行う `fetchData()` 関数があります:
   * `databaseConnection` プロパティの `query()` 関数を呼び出して SQL クエリを作成します。
-  * SQL クエリの結果を `data` 変数に代入します。
+  * SQL クエリを `data` 変数に代入します。
   * `data` 変数をコンソールに出力します。
-* `main()` 関数が `fetchData()` 関数を呼び出します。初めて呼び出されたときに遅延プロパティが初期化されます。2 回目以降は、初回と同じ結果が返されます。
+* `main()` 関数は `fetchData()` 関数を呼び出します。初めて呼び出されたときに遅延プロパティが初期化されます。2回目には、最初の呼び出しと同じ結果が返されます。
 
-遅延プロパティは、初期化にリソースが多く消費される場合だけでなく、プロパティがコード内で使用されない可能性がある場合にも便利です。さらに、遅延プロパティはデフォルトでスレッドセーフであるため、並行処理を行う環境で特に役立ちます。
+遅延プロパティは、初期化に多くのリソースを消費する場合だけでなく、プロパティがコード内で使用されない可能性がある場合にも便利です。さらに、遅延プロパティはデフォルトでスレッドセーフであるため、並行環境で作業している場合に特に有利です。
 
 詳細については、[遅延プロパティ](delegated-properties.md#lazy-properties)を参照してください。
 
 #### 監視可能プロパティ (Observable properties) {id="observable-properties"}
 
-プロパティの値が変更されたかどうかを監視するには、監視可能プロパティ（Observable properties）を使用します。監視可能プロパティは、プロパティ値の変更を検出し、それをきっかけに何らかの処理をトリガーしたい場合に役立ちます。標準ライブラリは委任用に `Delegates` オブジェクトを提供しています。
+プロパティの値が変更されたかどうかを監視するには、監視可能プロパティ（observable property）を使用します。監視可能プロパティは、プロパティ値の変更を検出し、その情報を利用して何らかの処理をトリガーしたい場合に役立ちます。標準ライブラリは委譲用に `Delegates` オブジェクトを提供しています。
 
-監視可能プロパティを作成するには、まず `kotlin.properties.Delegates.observable` をインポートする必要があります。次に、`observable()` 関数を使用し、プロパティが変更されるたびに実行されるラムダ式を渡します。遅延プロパティと同様に、監視可能プロパティでもラムダ式を渡すために[末尾のラムダ (trailing lambda)](kotlin-tour-functions.md#trailing-lambdas) の構文を使用します。
+監視可能プロパティを作成するには、まず `kotlin.properties.Delegates.observable` をインポートする必要があります。次に、`observable()` 関数を使用し、プロパティが変更されるたびに実行するラムダ式を指定します。遅延プロパティと同様に、監視可能プロパティも [末尾のラムダ (trailing lambda)](kotlin-tour-functions.md#trailing-lambdas) 構文を使用してラムダ式を渡します。
 
-例:
+例えば:
 
 ```kotlin
 import kotlin.properties.Delegates.observable
@@ -348,43 +348,31 @@ fun main() {
 
 この例では:
 
-* 監視可能プロパティ `temperature` を持つ `Thermostat` クラスがあります。
+* 監視可能プロパティである `temperature` を含む `Thermostat` クラスがあります。
 * `observable()` 関数はパラメータとして `20.0` を受け取り、それを使用してプロパティを初期化します。
-* `observable()` 関数に渡されたラムダ式には:
-  * 3 つのパラメータがあります:
+* `observable()` 関数に提供されたラムダ式は:
+  * 3つのパラメータを持ちます:
     * `_`: プロパティ自体を参照します。
     * `old`: プロパティの古い値です。
     * `new`: プロパティの新しい値です。
-  * `new` パラメータが `25` より大きいかどうかをチェックし、結果に応じてコンソールに文字列を出力します。
+  * `new` パラメータが `25` より大きいかどうかを確認し、その結果に応じてコンソールに文字列を出力します。
 * `main()` 関数は:
-  * `thermostat` という名前の `Thermostat` クラスのインスタンスを作成します。
-  * インスタンスの `temperature` プロパティの値を `22.5` に更新し、温度の更新を出力する処理をトリガーします。
-  * インスタンスの `temperature` プロパティの値を `27.0` に更新し、警告を出力する処理をトリガーします。
+  * `Thermostat` クラスのインスタンス `thermostat` を作成します。
+  * インスタンスの `temperature` プロパティの値を `22.5` に更新し、温度更新の出力ステートメントをトリガーします。
+  * インスタンスの `temperature` プロパティの値を `27.0` に更新し、警告の出力ステートメントをトリガーします。
 
-監視可能プロパティは、ロギングやデバッグ目的だけでなく、UI の更新やデータの妥当性チェックなどの追加検証を実行するユースケースにも活用できます。
+監視可能プロパティは、ログの記録やデバッグ目的だけでなく、UI の更新やデータの妥当性検証などの追加チェックを実行するユースケースにも活用できます。
 
-詳細については、[監視可能プロパティ](delegated-properties.md#observable-properties)を参照してください。
+詳細については、[監視可能プロパティ (Observable properties)](delegated-properties.md#observable-properties)を参照してください。
 
-## 演習 {completion-point="true" id="practice"}
+## 練習問題 {completion-point="true" id="practice"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
 <def title="在庫切れの本を見つける" id="properties-exercise-1">
 
-書店の在庫管理システムを管理しています。在庫はリストに保存されており、各要素は特定の書籍の数量を表しています。例えば、`listOf(3, 0, 7, 12)` は、1 冊目の本が 3 冊、2 冊目が 0 冊、3 冊目が 7 冊、4 冊目が 12 冊あることを意味します。
+書店の在庫管理システムを管理しています。在庫は、各要素が特定の本の数量を表すリストに格納されています。例えば、`listOf(3, 0, 7, 12)` は、店に1冊目の本が3冊、2冊目の本が0冊、3冊目の本が7冊、4冊目の本が12冊あることを意味します。
 
-在庫切れの本のすべてのインデックスのリストを返す `findOutOfStockBooks()` という関数を作成してください。
-
-<deflist collapsible="true">
-    <def title="ヒント 1">
-        標準ライブラリの <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/indices.html"><code>indices</code></a> 拡張プロパティを使用します。
-    </def>
-</deflist>
-
-<deflist collapsible="true">
-    <def title="ヒント 2">
-        ミュータブルリストを手動で作成して返す代わりに、<a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html"><code>buildList()</code></a> 関数を使用してリストを作成・管理できます。<code>buildList()</code> 関数は、以前の章で学んだレシーバ付きラムダを使用します。
-    </def>
-</deflist>
+在庫切れの本のインデックスのリストを返す `findOutOfStockBooks()` という関数を記述してください。
 
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> {
@@ -397,7 +385,13 @@ fun main() {
     // [1, 3]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/FindOutOfStockBooksTest.kt" validate="false" id="kotlin-tour-properties-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-1.checks.yaml" id="kotlin-tour-properties-exercise-1"}
+
+> 標準ライブラリの [`indices`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/indices.html) 拡張プロパティを使用してください。
+{style="hint"}
+
+> 可変リストを手動で作成して返す代わりに、[`buildList()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html) 関数を使用してリストを作成・管理することもできます。`buildList()` 関数は、前の章で学んだレシーバ付きラムダを使用します。
+{style="hint"}
 
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> {
@@ -416,7 +410,7 @@ fun main() {
     // [1, 3]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/FindOutOfStockBooksTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 1" id="kotlin-tour-properties-solution-1-1"}
+{solution="true" id="kotlin-tour-properties-solution-1-1"}
 
 ```kotlin
 fun findOutOfStockBooks(inventory: List<Int>): List<Int> = buildList {
@@ -433,22 +427,16 @@ fun main() {
     // [1, 3]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/FindOutOfStockBooksTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 2" id="kotlin-tour-properties-solution-1-2"}
+{solution="true" id="kotlin-tour-properties-solution-1-2"}
 
 </def>
 <def title="キロメートルをマイルに変換する" id="properties-exercise-2">
 
-距離をキロメートルとマイルの両方で表示する必要がある旅行アプリがあります。キロメートル単位の距離をマイルに変換するための、`Double` 型に対する `asMiles` という拡張プロパティを作成してください:
+キロメートルとマイルの両方で距離を表示する必要がある旅行アプリがあります。キロメートル単位の距離をマイルに変換する、`Double` 型の拡張プロパティ `asMiles` を作成してください。
 
 > キロメートルをマイルに変換する計算式は `miles = kilometers * 0.621371` です。
 >
 {style="note"}
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        拡張プロパティにはカスタムの <code>get()</code> 関数が必要であることを思い出してください。
-    </def>
-</deflist>
 
 ```kotlin
 val // ここにコードを書いてください
@@ -463,7 +451,10 @@ fun main() {
     // 42.195 km is 26.218749345 miles
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/AsMilesTest.kt" validate="false" id="kotlin-tour-properties-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-2.checks.yaml" id="kotlin-tour-properties-exercise-2"}
+
+> 拡張プロパティにはカスタムの `get()` 関数が必要であることを思い出してください。
+{style="hint"}
 
 ```kotlin
 val Double.asMiles: Double
@@ -479,12 +470,12 @@ fun main() {
     // 42.195 km is 26.218749345 miles
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/AsMilesTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-properties-solution-2"}
+{solution="true" id="kotlin-tour-properties-solution-2"}
 
 </def>
 <def title="ヘルスチェックを遅延初期化する" id="properties-exercise-3">
 
-クラウドシステムの状態を判定できるシステムヘルスチェッカーがあります。ただし、ヘルスチェックを実行するために実行できる 2 つの関数は、パフォーマンスへの負荷が大きいです。負荷の高い関数が必要な場合にのみ実行されるように、遅延プロパティを使用してチェックを初期化してください:
+クラウドシステムの状態を判定できるシステムヘルスチェッカーがあります。ただし、ヘルスチェックを実行するために実行できる2つの関数は負荷が高い処理です。遅延プロパティを使用してチェックを初期化し、負荷の高い関数が必要な場合にのみ実行されるようにしてください。
 
 ```kotlin
 fun checkAppServer(): Boolean {
@@ -509,7 +500,7 @@ fun main() {
     // Application server is online and healthy
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/LazyHealthCheckTest.kt" validate="false" id="kotlin-tour-properties-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-3.checks.yaml" id="kotlin-tour-properties-exercise-3"}
 
 ```kotlin
 fun checkAppServer(): Boolean {
@@ -535,12 +526,12 @@ fun main() {
    // Application server is online and healthy
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/LazyHealthCheckTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-properties-solution-3"}
+{solution="true" id="kotlin-tour-properties-solution-3"}
 
 </def>
-<def title="予算の変動を追跡する" id="properties-exercise-4">
+<def title="予算の変更を追跡する" id="properties-exercise-4">
 
-シンプルな予算追跡アプリを作成しています。このアプリはユーザーの残りの予算の変化を監視し、特定のしきい値を下回ったときに通知する必要があります。初期予算額を含む `totalBudget` プロパティで初期化される `Budget` クラスがあります。クラス内に、以下を出力する `remainingBudget` という監視可能プロパティを作成してください:
+シンプルな予算管理アプリを構築しています。アプリはユーザーの残り予算の変更を監視し、特定のしきい値を下回ったときに常に通知する必要があります。初期予算額を含む `totalBudget` プロパティで初期化される `Budget` クラスがあります。クラス内に `remainingBudget` という名前の監視可能プロパティを作成し、以下を出力してください:
 
 * 値が初期予算の 20% 未満になったときの警告。
 * 予算が前回の値から増加したときの励ましのメッセージ。
@@ -563,7 +554,7 @@ fun main() {
     // Good news: Your remaining budget increased to 300.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/BudgetTest.kt" validate="false" id="kotlin-tour-properties-exercise-4"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-properties/properties-exercise-4.checks.yaml" id="kotlin-tour-properties-exercise-4"}
 
 ```kotlin
 import kotlin.properties.Delegates.observable
@@ -589,7 +580,7 @@ fun main() {
     // Good news: Your remaining budget increased to 300.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/BudgetTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-properties-solution-4"}
+{solution="true" id="kotlin-tour-properties-solution-4"}
 
 </def>
 </deflist>
