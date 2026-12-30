@@ -9,7 +9,7 @@ import {movedPagesFromTree, pagesOfTree} from "../utils/moved-pages.mjs";
 import {syncLabels} from "../utils/writerside-labels.mjs";
 import {expandCodeSnippetsInDir, snippetsDirOf} from "../processors/MarkdownProcessor.mjs";
 import {copyVersionFile as copyVariables} from "../utils/version-file.mjs";
-import {copyHiddenFiles, HIDDEN_FILES_DIR} from "../utils/hidden-files.mjs";
+import {assertExercises, copyHiddenFiles, HIDDEN_FILES_DIR} from "../utils/hidden-files.mjs";
 
 // Upstream pages the site leaves out. The last two are in kr.tree but 404 on
 // kotlinlang.org (P3-51). Their marks, hidden="true" and <no-index/>, do not
@@ -142,6 +142,7 @@ export function kotlinFamilyStrategy(root, versionFile = () => null) {
             if (snippetsPath) {
                 console.log(`  Running Kotlin postDetect: Expand code snippets from ${snippetsPath}`);
                 await expandCodeSnippetsInDir(docsPath, snippetsPath);
+                await assertExercises(docsPath, snippetsPath);
             }
 
             console.log(` Running Kotlin postDetect: Convert topic files - ${repoPath}`);
