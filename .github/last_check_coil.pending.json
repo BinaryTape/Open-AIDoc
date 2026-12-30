@@ -1,0 +1,40 @@
+{
+  "docs/changelog.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/compose.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/image_loaders.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/svgs.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/upgrading_to_coil3.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/videos.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  }
+}

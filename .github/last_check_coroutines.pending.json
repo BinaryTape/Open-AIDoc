@@ -1,0 +1,21 @@
+{
+  "docs/coroutine-context-and-dispatchers.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/coroutines-flow.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/exception-handling.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  }
+}

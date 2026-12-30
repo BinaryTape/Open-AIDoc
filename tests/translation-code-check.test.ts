@@ -140,6 +140,26 @@ describe('checkTranslation, English left next to its translation (P3-62)', () =>
     ])
   })
 
+  // zh-Hant, both live until P1-20: the sentence is wrapped, or no translated
+  // line stands right next to it
+  it('finds a paragraph wrapped over several lines, or alone between blank lines', () => {
+    const wrapped = '* If your project has any Git repository dependencies, specify the path to\n  the Podspec in the Podfile.\n\n  For example, declare it.'
+    expect(untranslatedSentences(`對 Podfile 進行變更：\n\n${wrapped.replace('For example, declare it.', '例如，請宣告它。')}`, `Make changes:\n\n${wrapped}`)).toEqual([
+      'If your project has any Git repository dependencies, specify the path to the Podspec in the Podfile.',
+    ])
+    const alone = 'To add the requirement to an API element, use the annotation:'
+    expect(untranslatedSentences(`第一段。\n\n${alone}\n\n第二段。`, `One.\n\n${alone}\n\nTwo.`)).toEqual([alone])
+  })
+
+  it('leaves program output and error messages between translated paragraphs alone', () => {
+    // koog/examples/VaccumAgent: an indented code block
+    const output = '    Agent says: moved to the next cell and it is already clean.'
+    expect(untranslatedSentences(`输出：\n\n${output}\n\n完成。`, `Output:\n\n${output}\n\nDone.`)).toEqual([])
+    // ktor/client-create-new-application
+    const message = "<emphasis>Suspend function 'get' should be called only from a coroutine or another suspend function</emphasis>."
+    expect(untranslatedSentences(`错误：\n\n${message}\n\n修复它。`, `Error:\n\n${message}\n\nFix it.`)).toEqual([])
+  })
+
   it('leaves English kept on purpose alone: a licence, a comment, a list of names', () => {
     const licence = 'Licensed under the Apache License, Version 2.0 (the "License");\nyou may not use this file except in compliance with the License.'
     expect(untranslatedSentences(`以下はライセンスです。\n\n${licence}`, `Here is the licence.\n\n${licence}`)).toEqual([])

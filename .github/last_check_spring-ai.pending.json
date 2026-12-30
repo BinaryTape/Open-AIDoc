@@ -1,4 +1,114 @@
 {
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/advisors/built-in.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/advisors/custom.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/advisors/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/agent-utils.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/chat-client.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/foundations.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/patterns.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/subagents.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/advisors.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/response-metadata.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/responses.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/concepts.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/evaluation/llm-as-judge.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/get-started/project-setup.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/anthropic/chat.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/bedrock/converse.md": {
+    "langs": [
+      "ko",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/deepseek.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/google-genai/chat.md": {
     "langs": [
       "ja",
@@ -8,11 +118,391 @@
     ],
     "reason": "manual: rejected for translated comments in application.properties blocks, now accepted"
   },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/google-genai/decision.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/jinfer/chat.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/jitllm/chat.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/mistral-ai/chat.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/ollama/chat.md": {
+    "langs": [
+      "ko",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/ollama/decision.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai-compatible/docker-model-runner.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/responses.md": {
+    "langs": [
+      "ko",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/speech.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/stores/chat-memory-repositories.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/stores/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/apache-cassandra.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/bedrock-knowledge-base.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/couchbase.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/redis.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/s3-vector-store.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/client.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/index.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/server.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/special-params.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/client/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/client/modern.md": {
+    "langs": [
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/client/transports.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/security.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/modern.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/stateless.md": {
     "langs": [
       "ja"
     ],
     "reason": "incomplete translation: code blocks 11/10"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/chat-memory.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/chat-client.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/compaction.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/concepts.md": {
+    "langs": [
+      "ja",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/extending.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/recall.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/system-messages.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/models/audio/speech.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/multimodality.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/prompts/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/prompts/patterns.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/rag/etl/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/rag/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/rag/vector-store/batching.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/rag/vector-store/index.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/reference/glossary.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/reference/modules.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/resilience/guardrails.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/structured-output/validation.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/argument-augmentation.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/confirmation.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/loop.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/mcp.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/reference.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/tool-calling-advisor.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/tool-search.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tutorials/sessions.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/anthropic-sdk.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/archive.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/session-memory.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-0.md": {
     "langs": [
@@ -21,5 +511,14 @@
       "zh-Hant"
     ],
     "reason": "manual: a code span in the source was converted wrong"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-1.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
   }
 }

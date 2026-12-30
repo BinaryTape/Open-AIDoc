@@ -1,0 +1,483 @@
+{
+  "docs/advent-of-code.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/async-programming.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/coding-conventions.md": {
+    "langs": [
+      "ko",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "docs/comparison-to-java.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/compatibility-guide-13.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-69)"
+  },
+  "docs/compatibility-guide-14.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/compatibility-guide-15.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/compatibility-guide-16.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "docs/compatibility-guide-18.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68, P3-69)"
+  },
+  "docs/compatibility-guide-19.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/compatibility-guide-20.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20, P3-69)"
+  },
+  "docs/compatibility-guide-21.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/compatibility-guide-22.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-69)"
+  },
+  "docs/compatibility-guide-24.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-69)"
+  },
+  "docs/compatibility-guide-25.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-69)"
+  },
+  "docs/competitive-programming.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/compiler-reference.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
+  },
+  "docs/components-stability.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/constructing-collections.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/custom-compiler-plugins.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/data-analysis-libraries.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/data-classes.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/destructuring-declarations.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/exceptions.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/extensions.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/generics.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/gsoc-2023.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/inline-functions.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/java-interop.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/js-frameworks.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/js-get-started.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/js-react.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/js-to-kotlin-interop.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/jvm-code-analysis.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/jvm-test-maven.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/k2-compiler-migration-guide.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/keyword-reference.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/kotlin-language-features-and-proposals.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/kotlin-tips.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/ksp-kotlin-model.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/lambdas.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/native-app-with-c-and-libcurl.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/native-arc-integration.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/native-c-interop.md": {
+    "langs": [
+      "ko",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20, P3-68)"
+  },
+  "docs/native-faq.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/native-lib-import-stability.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/native-libraries.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/native-objc-interop.md": {
+    "langs": [
+      "ja",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
+  },
+  "docs/native-swift-export-migration-guide.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/null-safety.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/numbers.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "docs/object-declarations.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/opt-in-requirements.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/reflection.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/slack-code-of-conduct.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/strings.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/unsigned-integer-types.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/wasm-js-interop.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew11.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew12.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew14.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "docs/whatsnew1430.md": {
+    "langs": [
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/whatsnew15.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew1530.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20, P3-68)"
+  },
+  "docs/whatsnew16.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/whatsnew1620.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/whatsnew1720.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/whatsnew1820.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew1920.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/whatsnew20.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/whatsnew21.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/whatsnew23.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew2320.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/whatsnew24.md": {
+    "langs": [
+      "ja",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/whatsnew25.md": {
+    "langs": [
+      "ko",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  }
+}

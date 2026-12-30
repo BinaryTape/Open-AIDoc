@@ -1,0 +1,20 @@
+{
+  "docs/api-guidelines-backward-compatibility.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/api-guidelines-readability.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/api-guidelines-simplicity.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  }
+}

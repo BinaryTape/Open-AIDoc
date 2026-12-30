@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { fixKoreanParticle, restoreEscapedGt, simplifiedLeftovers } from '../tools/pipeline/utils/script-fixes.mjs'
+import { fixKoreanParticle, fixTypos, foreignCharacters, restoreEscapedGt, simplifiedLeftovers } from '../tools/pipeline/utils/script-fixes.mjs'
 import { checkTranslation } from '../tools/pipeline/utils/translation-check.mjs'
 
 describe('restoreEscapedGt (P3-55)', () => {
@@ -88,5 +88,30 @@ describe('the zh-TW glossary (P3-63)', () => {
       .map(([en, term]) => `${en} => ${term}`)
     expect(simplified).toEqual([])
     expect(tw['run configuration']).toBe('運行配置')
+  })
+})
+
+describe('fixTypos (P3-68)', () => {
+  it('puts right the slips that came back on several pages', () => {
+    expect(fixTypos('不受影向，并影向决策', 'zh-Hans')).toEqual({ content: '不受影响，并影响决策', fixed: 2 })
+    expect(fixTypos('這意義著符合結構結構（schema）', 'zh-Hant').content).toBe('這意味著符合結構（schema）')
+    expect(fixTypos('僅包含配置配置（scheme）、主機', 'zh-Hant').content).toBe('僅包含配置（scheme）、主機')
+    expect(fixTypos('警告ととも無視されます。警告とともスキップします。', 'ja').content).toBe('警告とともに無視されます。警告とともにスキップします。')
+  })
+
+  it('leaves right sentences, code and other languages alone', () => {
+    expect(fixTypos('摄影向导、电影向来如此', 'zh-Hans').fixed).toBe(0)
+    expect(fixTypos('將資料結構結構化，並為配置配置金鑰', 'zh-Hant').fixed).toBe(0)
+    expect(fixTypos('警告とともに無視、もっともスキップ', 'ja').fixed).toBe(0)
+    expect(fixTypos('```text\n影向\n```', 'zh-Hans').fixed).toBe(0)
+    expect(fixTypos('影向', 'zh-Hant').fixed).toBe(0)
+  })
+})
+
+describe('foreignCharacters (P3-68)', () => {
+  it('rejects a translation with Thai characters its source has not', () => {
+    expect(foreignCharacters('実際のนี่実装', 'the actual implementation')).toBe(3)
+    expect(checkTranslation('実際のนี่実装', 'the actual implementation', 'ja')).toContain('characters of another language 3')
+    expect(foreignCharacters('ภาษาไทย の例', 'an example in ภาษาไทย')).toBe(0)
   })
 })

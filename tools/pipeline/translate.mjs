@@ -10,7 +10,7 @@ import { applySourceAnchors, applySourceChapterIds } from "./utils/heading-ancho
 import { applySourceLinkAnchors } from "./utils/link-anchors.mjs";
 import { restoreTitleComment } from "./utils/title-comment.mjs";
 import { unwrapCodedTags } from "./utils/coded-tags.mjs";
-import { fixKoreanParticle, restoreEscapedGt } from "./utils/script-fixes.mjs";
+import { fixKoreanParticle, fixTypos, restoreEscapedGt } from "./utils/script-fixes.mjs";
 import { repairFromSource } from "./utils/source-repairs.mjs";
 import { stripWrapperFence } from "./utils/wrapper-fence.mjs";
 import { checkTranslation } from "./utils/translation-check.mjs";
@@ -135,7 +135,7 @@ export function getLocalePromptTemplate(langDisplayName) {
 7. **Do not re-translate already translated values.** If a value is already in ${langDisplayName} (e.g., matches the Glossary/known translations, or clearly contains only ${langDisplayName} text), **leave it unchanged**. If a value mixes English with placeholders/brands, translate only the human-readable English parts and preserve the rest.
 
 ## 2) Terminology & Placeholders
-1. **Glossary has highest priority.** Use the translations from the Glossary exactly as given.
+1. **Glossary has highest priority.** Use the translations from the Glossary exactly as given. Where an entry lists several translations separated by "；", pick the one whose note in brackets fits, and leave the note out.
 2. **Consistency.** If a term isn’t in the Glossary, keep it consistent with the values already translated in this JSON.
 3. **Do not alter placeholders or code-like fragments:**
    - API/class/method/config names, flags, CLI commands.
@@ -314,6 +314,7 @@ export function getPromptTemplate(targetLang, langDisplayName) {
     
     ### 術語表 (Glossary)
     * 以下術語必須使用指定翻譯：
+    * 譯名以「；」分隔多個譯法時，依括號中說明的情境選用其中一個；括號中的說明不要寫入譯文。
     {RELEVANT_TERMS}
 
     ---
@@ -401,6 +402,7 @@ export function getPromptTemplate(targetLang, langDisplayName) {
     
     ### 术语表 (Glossary)
     * 以下术语必须使用指定翻译：
+    * 译名以“；”分隔多个译法时，按括号中说明的场景选用其中一个；括号中的说明不要写进译文。
     {RELEVANT_TERMS}
 
     ---
@@ -514,6 +516,7 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null, fra
   translated = restoreEscapedGt(translated, source).content;
   // ...and Japanese now and then gets the Korean particle 의 for の.
   if (targetLang === "ja") translated = fixKoreanParticle(translated).content;
+  translated = fixTypos(translated, targetLang).content;
 
   // A summary, a truncated page or an invented stub is not written; the
   // current translation, if any, stays until a complete one arrives.

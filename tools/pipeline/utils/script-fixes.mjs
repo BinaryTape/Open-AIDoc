@@ -83,3 +83,46 @@ export function simplifiedLeftovers(translated, source) {
   const count = (text) => [...text].filter((ch) => SIMPLIFIED_ONLY.has(ch)).length
   return Math.max(0, count(translated) - count(source))
 }
+
+/**
+ * Slips that came back on several pages (P3-68). Each pattern is no word of
+ * its language, so replacing it cannot change a sentence that is right.
+ * @type {Record<string, [RegExp, string][]>}
+ */
+const TYPOS = {
+  // 影响; 摄影向, 电影向 are the end of one word and the start of another
+  'zh-Hans': [[/(?<![摄电投])影向/g, '影响']],
+  'zh-Hant': [
+    [/意義著/g, '意味著'],
+    // "schema" and "scheme"; 結構結構化 would be a structure being structured
+    [/結構結構(?!化)/g, '結構'],
+    [/配置配置(?=（scheme|協定 ?\(scheme)/g, '配置'],
+  ],
+  // "with a warning": とともに before a verb
+  ja: [[/ととも(?=無視|スキップ)/g, 'とともに']],
+}
+
+/**
+ * Put right the slips in TYPOS, outside fenced code.
+ * @returns {{content: string, fixed: number}}
+ */
+export function fixTypos(translated, lang) {
+  let fixed = 0
+  const content = mapProse(translated, (line) =>
+    (TYPOS[lang] ?? []).reduce(
+      (text, [typo, word]) => text.replace(typo, () => (fixed++, word)),
+      line
+    )
+  )
+  return { content, fixed }
+}
+
+/**
+ * How many Thai characters a translation has that its source has not: none of
+ * the target languages uses them, but a model once put one into a Japanese
+ * sentence (実際のนี่実装; P3-68).
+ */
+export function foreignCharacters(translated, source) {
+  const count = (text) => (text.match(/[\u0e00-\u0e7f]/g) ?? []).length
+  return Math.max(0, count(translated) - count(source))
+}
