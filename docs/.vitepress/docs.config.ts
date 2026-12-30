@@ -4,7 +4,7 @@ import { kotlinRewriteHref } from "./link-rewrites/kotlin.link-rewrite";
 import { koogRewriteHref } from "./link-rewrites/koog.link-rewrite";
 import { ktorRewriteHref } from "./link-rewrites/ktor.link-rewrite";
 import { kmpRewriteHref } from "./link-rewrites/kmp.link-rewrite";
-import { springAiRewriteHref } from "./link-rewrites/spring-ai.link-rewrite";
+import { officialSpringAiUrl, springAiRewriteHref } from "./link-rewrites/spring-ai.link-rewrite";
 import { DOC_FRAMEWORKS, type DocFramework } from "./doc-frameworks";
 
 export type DocsItemConfig = {
@@ -14,6 +14,8 @@ export type DocsItemConfig = {
     framework: DocFramework;
     /** Build-time LinkRewrite: map upstream/in-doc hrefs to local routes. */
     rewriteHref?: (env: any, href: string) => string;
+    /** A page's address on the official site: where the sidebar links while a language lacks it. */
+    officialUrl?: (page: string, suffix?: string) => string;
 }
 export const DocsTypeConfig: { [key: string]: DocsItemConfig } = {
     koin: {
@@ -69,7 +71,8 @@ export const DocsTypeConfig: { [key: string]: DocsItemConfig } = {
         title: "Spring AI",
         path: "/spring-ai/",
         framework: DOC_FRAMEWORKS["spring-ai"],
-        rewriteHref: springAiRewriteHref
+        rewriteHref: springAiRewriteHref,
+        officialUrl: officialSpringAiUrl
     }
 }
 

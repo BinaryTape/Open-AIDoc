@@ -1,0 +1,25 @@
+{
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/google-genai/chat.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: rejected for translated comments in application.properties blocks, now accepted"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/stateless.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "incomplete translation: code blocks 11/10"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-0.md": {
+    "langs": [
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: a code span in the source was converted wrong"
+  }
+}

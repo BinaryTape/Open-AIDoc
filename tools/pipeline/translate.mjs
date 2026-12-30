@@ -13,6 +13,7 @@ import { unwrapCodedTags } from "./utils/coded-tags.mjs";
 import { fixKoreanParticle, restoreEscapedGt } from "./utils/script-fixes.mjs";
 import { stripWrapperFence } from "./utils/wrapper-fence.mjs";
 import { checkTranslation } from "./utils/translation-check.mjs";
+import { rejectionFeedback } from "./utils/retry-feedback.mjs";
 import { splitSource } from "./utils/split-source.mjs";
 import { FatalApiError, TranslationRejected, withRetry } from "./utils/llm-retry.mjs";
 
@@ -94,6 +95,18 @@ function prepareTranslationPrompt(sourceText, targetLang, { isLocaleFile = false
 
   // Insert variables into template
   return fillPromptTemplate(promptTemplate, targetLang, sourceText, relevantTerms);
+}
+
+/** The prompt of an attempt after a rejected one: the same, and what was wrong. */
+export function withFeedback(prompt, feedback) {
+  if (!feedback) return prompt;
+  return `${prompt}
+
+An earlier translation of this document was rejected by an automatic check:
+
+${feedback}
+
+Translate the document above again, in full, without these problems. Return only the translation.`;
 }
 
 // Fill prompt template with variables, using language-appropriate fallback text
@@ -459,19 +472,22 @@ function saveRejected(filePath, targetLang, text, reason) {
  * Parts already translated are kept in `done` (index → text), so a retry
  * after one part was rejected asks only for the parts still missing.
  */
-async function translateSource(filePath, targetLang, source, done) {
+async function translateSource(filePath, targetLang, source, done, rejection) {
   const parts = splitSource(source, PART_CHARS);
   for (const [i, part] of parts.entries()) {
     if (done.has(i)) continue;
     const label = parts.length > 1 ? ` (part ${i + 1}/${parts.length})` : "";
-    const translated = cleanupTranslation(await callGemini(prepareTranslationPrompt(part, targetLang), targetLang), part);
+    // What was wrong with one part says nothing about the others
+    const feedback = rejection?.part === undefined || rejection.part === i ? rejection?.feedback : undefined;
+    const prompt = withFeedback(prepareTranslationPrompt(part, targetLang), feedback);
+    const translated = cleanupTranslation(await callGemini(prompt, targetLang), part);
     // A part is checked on its own: one cut short fails here, where the
     // whole page could still pass with only one part's code blocks missing.
     const problems = parts.length > 1 ? checkTranslation(translated, part, targetLang) : [];
     if (problems.length > 0) {
       const reason = `incomplete translation${label}: ${problems.join("; ")}`;
       saveRejected(filePath, targetLang, translated, reason);
-      throw new TranslationRejected(reason);
+      throw new TranslationRejected(reason, { feedback: rejectionFeedback(translated, part, problems), part: i });
     }
     done.set(i, translated);
   }
@@ -479,8 +495,8 @@ async function translateSource(filePath, targetLang, source, done) {
 }
 
 // Translate one file into one language and write the result
-async function translateUnit(filePath, targetLang, source, pageCheck = null, framework = undefined, done = new Map()) {
-  let translated = await translateSource(filePath, targetLang, source, done);
+async function translateUnit(filePath, targetLang, source, pageCheck = null, framework = undefined, done = new Map(), rejection = undefined) {
+  let translated = await translateSource(filePath, targetLang, source, done, rejection);
 
   // A Writerside title comment rewritten as YAML frontmatter leaves the
   // page with no H1 at all.
@@ -500,7 +516,7 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null, fra
     saveRejected(filePath, targetLang, translated, reason);
     // Every part is asked for again: the fault may lie in any of them.
     done.clear();
-    throw new TranslationRejected(reason);
+    throw new TranslationRejected(reason, { feedback: rejectionFeedback(translated, source, problems) });
   }
 
   const targetPath = getTargetPath(filePath, targetLang);
@@ -523,7 +539,7 @@ async function translateUnit(filePath, targetLang, source, pageCheck = null, fra
     const reason = `does not build: ${summarizeProblems(buildProblems)}`;
     saveRejected(filePath, targetLang, linked.content, reason);
     done.clear();
-    throw new TranslationRejected(reason);
+    throw new TranslationRejected(reason, { feedback: `- ${reason}` });
   }
 
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
@@ -705,7 +721,7 @@ export async function translateFiles(repoConfig, work, { pageCheck = undefined }
         // Parts translated so far, kept across retries
         const done = new Map();
         try {
-          translatedPaths.push(await withRetry(() => translateUnit(file, lang, source, pageCheck, DOC_FRAMEWORKS[repoConfig.docType], done), {
+          translatedPaths.push(await withRetry((rejection) => translateUnit(file, lang, source, pageCheck, DOC_FRAMEWORKS[repoConfig.docType], done, rejection), {
             label: `${file} → ${lang}`,
           }));
         } catch (error) {

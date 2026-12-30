@@ -78,15 +78,28 @@ const SLASH_COMMENTS = new Set([
   'css', 'scss', 'hocon', 'protobuf', 'proto', 'graphql',
 ])
 
+// Languages of the SQL and markup kinds, which have comments of their own
+const SQL = new Set(['sql', 'sqldelight', 'sq'])
+const MARKUP = new Set(['xml', 'html', 'vue'])
+
+/** A block can be marked with a file name: `application.properties` is properties. */
+function languageOf(lang) {
+  return lang.replace(/^.*\./, '')
+}
+
 /**
  * The code of a block without its comments, the text inside its string
  * literals, and whitespace: what no translation may change.
  */
-export function codeSkeleton(code, lang) {
+export function codeSkeleton(code, marked) {
+  const lang = languageOf(marked)
   const slash = SLASH_COMMENTS.has(lang)
-  const hash = HASH_COMMENTS.has(lang)
-  const xml = lang === 'xml' || lang === 'html' || lang === 'vue'
-  const sql = lang === 'sql' || lang === 'sqldelight' || lang === 'sq'
+  const xml = MARKUP.has(lang)
+  const sql = SQL.has(lang)
+  // A language not listed gets the comments most have, `#` and `//`: a
+  // translated comment taken for code fails every attempt, so the page never
+  // arrives (Spring AI's google-genai/chat).
+  const hash = HASH_COMMENTS.has(lang) || !(slash || xml || sql)
   let out = ''
   let i = 0
   while (i < code.length) {
@@ -191,7 +204,7 @@ export function changedCodeBlocks(translated, source) {
     const other = out[n]
     if (block.lang !== other.lang) {
       changed.push(`code block ${n + 1} is ${other.lang || 'unmarked'}, not ${block.lang || 'unmarked'}`)
-    } else if (!TEXT_LANGS.has(block.lang) && !holdsProse(block.code) && codeSkeleton(block.code, block.lang) !== codeSkeleton(other.code, other.lang)) {
+    } else if (!TEXT_LANGS.has(languageOf(block.lang)) && !holdsProse(block.code) && codeSkeleton(block.code, block.lang) !== codeSkeleton(other.code, other.lang)) {
       changed.push(`code block ${n + 1} (${block.lang}) changed`)
     }
   }

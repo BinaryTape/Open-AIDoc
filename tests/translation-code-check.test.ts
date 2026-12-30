@@ -36,6 +36,16 @@ describe('checkTranslation, code a translation changed (P3-59)', () => {
     ])
   })
 
+  // spring-ai google-genai/chat: rejected in every language, three times each
+  it('accepts translated comments in a block marked with a file name or a language it does not know', () => {
+    for (const lang of ['application.properties', 'application.yml', 'shellscript', 'promql']) {
+      const source = fence(lang, '# Force the model to always call a function\nmode=ANY')
+      expect(changedCodeBlocks(fence(lang, '# 强制模型始终调用函数\nmode=ANY'), source), lang).toEqual([])
+      expect(changedCodeBlocks(fence(lang, '# 强制模型始终调用函数\nmode=NONE'), source), lang).toEqual([`code block 1 (${lang}) changed`])
+    }
+    expect(changedCodeBlocks(fence('cypher', '// 查询\nMATCH (n)'), fence('cypher', '// Query\nMATCH (n)'))).toEqual([])
+  })
+
   // kotlin/delegated-properties, zh-Hans: "```class Resource"
   it('rejects a fence whose first line of code went into its language', () => {
     const source = fence('kotlin', 'class Resource\n\nval owner: Owner')
