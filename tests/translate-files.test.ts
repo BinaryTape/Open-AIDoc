@@ -56,6 +56,11 @@ describe('translateFiles', () => {
     expect(pending).toEqual({})
     expect(translatedPaths).toHaveLength(1)
     expect(readFileSync(join(dir, 'docs/demo/guide.md'), 'utf8')).toContain('正文 4。')
+
+    // The second attempt is told what was wrong with the first
+    const [first, second] = generateContent.mock.calls.map(([request]) => request.contents)
+    expect(first).not.toContain('was rejected')
+    expect(second).toContain('- headings 0/4')
   })
 
   it('keeps the current translation when no complete one arrives, and leaves it pending', async () => {

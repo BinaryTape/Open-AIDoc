@@ -102,6 +102,14 @@ describe('Spring AI: AsciiDoc to Markdown', () => {
     expect(convert('= T\n\nimage::spring-ai-api.jpg[API, width=600]\n')).toContain('![API](/spring-ai/spring-ai-api.jpg)')
   })
 
+  // upgrading/spring-ai-2-0: the spans came out crossed, and ko never passed the backtick check
+  it('keeps backticks inside a code span', () => {
+    expect(convert('= T\n\nProduces ``metadata.day: `MONDAY` `` instead of `metadata.day: "MONDAY"`.\n')).toBe(
+      '# T\n\nProduces ``metadata.day: `MONDAY` `` instead of `metadata.day: "MONDAY"`.\n',
+    )
+    expect(convert('= The `x` option\n\n|===\n|A |B\n\n|`a` |``b``s\n|===\n')).toBe('# The `x` option\n\n| A | B |\n| --- | --- |\n| `a` | `b`s |\n')
+  })
+
   it('writes characters, not entities, except those Markdown or Vue would read as markup', () => {
     expect(convert("= T\n\nIt's -- `Map<String, Object>` and a <b> tag.\n")).toContain('It’s — `Map<String, Object>` and a &lt;b&gt; tag.')
   })

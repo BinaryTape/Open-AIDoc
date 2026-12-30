@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   ROOT_SIDEBAR_DOC_TYPES,
@@ -129,5 +129,29 @@ describe('sidebar href entries', () => {
       nodes.map((n) => (n.link?.endsWith('/kotlin/wasm-get-started') ? n : n.items && find(n.items))).find(Boolean)
     const sidebar = generateSidebar({ lang: 'ja' } as any, { path: 'kmp', framework: 'Writerside', type: 'kmp' } as any)
     expect(find(sidebar).link).toBe('/ja/kotlin/wasm-get-started')
+  })
+})
+
+describe('a page one language does not have yet', () => {
+  // ja mcp/server/stateless was linked from 209 pages while it was a 404
+  it('links to the official site there, and to the site everywhere else', async () => {
+    const { default: generateSidebar } = await import('../docs/.vitepress/config/sidebar.config')
+    const { DocsTypeConfig } = await import('../docs/.vitepress/docs.config')
+    const flat = (nodes: any[]): any[] => nodes.flatMap((n) => [n, ...flat(n.items ?? [])])
+    const official = 'https://docs.spring.io/spring-ai/reference/'
+    for (const lang of ['zh-Hans', 'zh-Hant', 'ja', 'ko']) {
+      const root = lang === 'zh-Hans' ? '/' : `/${lang}/`
+      const links = flat(generateSidebar({ lang } as any, DocsTypeConfig['spring-ai'])).map((n) => n.link).filter(Boolean)
+      const local = links.filter((link) => link.startsWith(`${root}spring-ai/`))
+      expect(local.length, lang).toBeGreaterThan(100)
+      for (const link of local) {
+        const page = link.slice(1).replace(/[?#].*$/, '').replace(/\/$/, '/index')
+        expect(readFileSync(resolve(docsRoot, `${page}.md`), 'utf8'), link).not.toBe('')
+      }
+      for (const page of ['mcp/server/stateless', 'upgrading/spring-ai-2-0']) {
+        const translated = existsSync(resolve(docsRoot, `.${root}spring-ai/${page}.md`))
+        expect(links).toContain(translated ? `${root}spring-ai/${page}` : `${official}${page}.html`)
+      }
+    }
   })
 })

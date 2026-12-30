@@ -15,10 +15,10 @@ export default function generateSidebar(localeConfig: SideLocaleConfig, docsConf
     // A Writerside label can hold %variables%, as the page text does: KMP's
     // "Compose Multiplatform %org.jetbrains.compose-eap%" (P2-31)
     const variables = writersideVariables(docsConfig.type);
-    return generateSidebarNode(localeConfig.lang, docsConfig.framework, docsConfig.type, sidebarPrefixDir, relativePrefixDir, withStatus, variables);
+    return generateSidebarNode(localeConfig.lang, docsConfig.framework, docsConfig.type, sidebarPrefixDir, relativePrefixDir, withStatus, variables, docsConfig.officialUrl);
 }
 
-function generateSidebarNode(lang: string, framework: string, type: string, sidebarPrefixDir: string, relativePrefixDir: string, withStatus: boolean, variables: Record<string, string>) {
+function generateSidebarNode(lang: string, framework: string, type: string, sidebarPrefixDir: string, relativePrefixDir: string, withStatus: boolean, variables: Record<string, string>, officialUrl?: DocsItemConfig["officialUrl"]) {
     const sidebarPath = `docs/.vitepress/sidebar/${type}.sidebar.json`;
     const sidebar = JSON.parse(fs.readFileSync(sidebarPath, 'utf8'));
     const locale: Record<string, string> = JSON.parse(fs.readFileSync(`docs/.vitepress/locales/${lang}.json`, 'utf8'));
@@ -34,7 +34,7 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
         const out = {
             ...node,
             text: localizedText && localizedText + status,
-            link: node.link ? `${sidebarPrefixDir}${node.link}` : node.href ? localizeHref(lang, node.href) : undefined,
+            link: node.link ? pageLink(sidebarPrefixDir, relativePrefixDir, node.link, officialUrl) : node.href ? localizeHref(lang, node.href) : undefined,
             collapsed: node.collapsed ?? undefined,
         };
 
@@ -47,7 +47,7 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
 
             if (fs.existsSync(includedSidebarPath)) {
                 // The included pages are in this doc type's directory, with its variables
-                out.items = generateSidebarNode(lang, framework, node.include, sidebarPrefixDir, relativePrefixDir, withStatus, variables);
+                out.items = generateSidebarNode(lang, framework, node.include, sidebarPrefixDir, relativePrefixDir, withStatus, variables, officialUrl);
             } else if (fs.existsSync(fallbackDocPath)) {
                 // Some upstream Writerside trees reference an optional child
                 // documentation set that is not part of this repository. Keep
@@ -77,6 +77,20 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
     };
 
     return sidebar.map(localizeNode);
+}
+
+/**
+ * The route of a page. A new page can be missing in one language until its
+ * translation passes the checks: there it links to the official site, where
+ * known, instead of a 404. Back to the route once the page is in.
+ */
+function pageLink(sidebarPrefixDir: string, relativePrefixDir: string, link: string, officialUrl?: DocsItemConfig["officialUrl"]) {
+    if (officialUrl) {
+        const [, target, suffix] = link.match(/^([^?#]*)(.*)$/)!;
+        const page = target === '' || target.endsWith('/') ? `${target}index` : target;
+        if (!fs.existsSync(path.join(relativePrefixDir, `${page}.md`))) return officialUrl(page, suffix);
+    }
+    return `${sidebarPrefixDir}${link}`;
 }
 
 /**

@@ -27,10 +27,23 @@ const SIDEBAR_DIR = "docs/.vitepress/sidebar";
 /**
  * Stage what a run changed: the paths it recorded, every sidebar file (a
  * strategy may regenerate any of them) and pending files it removed.
+ *
+ * A path can be recorded both ways: removing stale pages emptied Spring AI's
+ * pending file, then the translations that failed wrote it again, and the
+ * commit deleted it with them (12-27). What is on disk now decides.
  */
 export async function stageChanges(context) {
   const sidebarFiles = await glob("*.json", { cwd: SIDEBAR_DIR });
   sidebarFiles.forEach((f) => context.gitAddPaths.add(`${SIDEBAR_DIR}/${f}`));
+
+  for (const file of context.gitRemovePaths) {
+    if (await fs.pathExists(file)) {
+      context.gitRemovePaths.delete(file);
+      context.gitAddPaths.add(file);
+    } else {
+      context.gitAddPaths.delete(file);
+    }
+  }
 
   if (context.gitAddPaths.size > 0) {
     await execa("git", ["add", "-A", "--", ...context.gitAddPaths]);

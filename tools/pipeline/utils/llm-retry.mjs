@@ -14,9 +14,17 @@
 
 /** A response arrived but is not usable as a translation. */
 export class TranslationRejected extends Error {
-  constructor(message) {
+  /**
+   * @param {string} message
+   * @param {{feedback?: string, part?: number}} [options] - What to tell the
+   *   model on the next attempt, and the part of the page it is about (none:
+   *   the whole page)
+   */
+  constructor(message, { feedback, part } = {}) {
     super(message)
     this.name = 'TranslationRejected'
+    this.feedback = feedback
+    this.part = part
   }
 }
 
@@ -56,7 +64,8 @@ export function suggestedDelayMs(error) {
 
 /**
  * Run `fn`, retrying according to the policy above.
- * @param {() => Promise<T>} fn
+ * @param {(rejection?: TranslationRejected) => Promise<T>} fn - Given the last
+ *   rejection, so it can ask for what was wrong
  * @param {object} options
  * @param {string} options.label - Shown in logs, e.g. `docs/x.md → ja`
  * @param {number} [options.maxAttempts] - Attempts in total, for transient failures
@@ -74,14 +83,18 @@ export async function withRetry(fn, {
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
   let rejections = 0
+  let rejection
   for (let attempt = 1; ; attempt++) {
     try {
-      return await fn()
+      return await fn(rejection)
     } catch (error) {
       const kind = classifyError(error)
       if (kind === 'fatal') throw new FatalApiError(`${label}: ${error.message}`, { cause: error })
       if (kind === 'permanent' || attempt >= maxAttempts) throw error
-      if (kind === 'rejected' && ++rejections >= maxRejections) throw error
+      if (kind === 'rejected') {
+        if (++rejections >= maxRejections) throw error
+        rejection = error
+      }
 
       const backoff = Math.min(baseDelayMs * 2 ** (attempt - 1), MAX_BACKOFF_MS) * (0.75 + Math.random() * 0.5)
       const delay = kind === 'rejected' ? 0 : Math.max(backoff, suggestedDelayMs(error) ?? 0)

@@ -89,7 +89,7 @@ export function convertAntoraPage(source, { page, module, pageTitles = new Map()
     converter,
   });
   converter.document = doc;
-  return tidy(doc.convert());
+  return tidy(doc.convert()).replaceAll(TICK, "`");
 }
 
 /**
@@ -469,6 +469,7 @@ function inlineText(text) {
 
 function decodeEntities(text, { keepMarkup = false } = {}) {
   return String(text)
+    .replaceAll(TICK, "`")
     .replace(/&#8203;/g, "")
     // The thin spaces around an em dash (` -- `): plain spaces read and translate better
     .replace(/&#8201;/g, " ")
@@ -490,11 +491,18 @@ function stripTags(text) {
   return String(text).replace(/<[^>]+>/g, "");
 }
 
+/**
+ * A backtick this converter writes. Asciidoctor goes over a text once for
+ * ``…`` and again for `…`, so a real one would be read as its own markup the
+ * second time: ``metadata.day: `MONDAY` `` came out with its spans crossed.
+ */
+const TICK = "\uE000";
+
 function codeSpan(text) {
   const runs = text.match(/`+/g) ?? [];
   const ticks = "`".repeat(Math.max(0, ...runs.map((r) => r.length)) + 1);
   const pad = text.startsWith("`") || text.endsWith("`") ? " " : "";
-  return `${ticks}${pad}${text}${pad}${ticks}`;
+  return `${ticks}${pad}${text}${pad}${ticks}`.replaceAll("`", TICK);
 }
 
 function fence(code, info) {

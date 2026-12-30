@@ -91,10 +91,10 @@ export function lostInlineTags(translated, source) {
 }
 
 /** Paragraphs outside code with an odd number of single backticks. */
-function oddBacktickParagraphs(text) {
+export function oddBacktickParagraphs(text) {
   return proseOf(text)
     .split(/\n\s*\n/)
-    .filter((paragraph) => (paragraph.replace(/``+/g, '').match(/`/g) ?? []).length % 2 === 1).length
+    .filter((paragraph) => (paragraph.replace(/``+/g, '').match(/`/g) ?? []).length % 2 === 1)
 }
 
 /**
@@ -103,7 +103,7 @@ function oddBacktickParagraphs(text) {
  * paragraph, or a closing one opens a new span.
  */
 export function unpairedBackticks(translated, source) {
-  return Math.max(0, oddBacktickParagraphs(translated) - oddBacktickParagraphs(source))
+  return Math.max(0, oddBacktickParagraphs(translated).length - oddBacktickParagraphs(source).length)
 }
 
 /** Counts of the non-empty cells of the table rows of a text, outside code, in order. */
