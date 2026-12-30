@@ -72,7 +72,8 @@ function fakeModel({ contents: prompt }: { contents: string }) {
     return reply(JSON.stringify(values, null, 2))
   }
 
-  const doc = prompt.match(/```markdown\n {4}([\s\S]*)\n {4}```$/)
+  // A retry says below the document what was wrong with the last answer
+  const doc = prompt.match(/```markdown\n {4}([\s\S]*?)\n {4}```(?:\n\nAn earlier translation[\s\S]*)?$/)
   if (!doc) throw new Error('fake model: unrecognised prompt')
   const custom = override(doc[1], lang)
   if (custom instanceof Error) throw custom
