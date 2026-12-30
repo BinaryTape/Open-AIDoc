@@ -2,15 +2,15 @@
 
 <no-index/>
 
-與其他程式語言一樣，Kotlin 能夠根據一段程式碼的求值結果是否為 true 來做出決策。這類程式碼稱為**條件運算式**。Kotlin 也能建立迴圈並進行反覆運算。
+與其他程式語言一樣，Kotlin 能夠根據某段程式碼的求值結果是否為 true 來做出決策。這類程式碼稱為**條件運算式**。Kotlin 也能建立並執行迴圈。
 
 ## 條件運算式 {id="conditional-expressions"}
 
-Kotlin 提供了 `if` 與 `when` 來檢查條件運算式。 
+Kotlin 提供 `if` 與 `when` 來檢查條件運算式。 
 
 > 如果你必須在 `if` 與 `when` 之間做出選擇，我們建議使用 `when`，因為它：
 > 
-> * 讓你的程式碼更容易閱讀。
+> * 讓你的程式碼更易於閱讀。
 > * 讓新增其他分支更加容易。
 > * 能減少程式碼中的錯誤。
 > 
@@ -18,7 +18,7 @@ Kotlin 提供了 `if` 與 `when` 來檢查條件運算式。
 
 ### If {id="if"}
 
-要使用 `if`，請將條件運算式放在圓括號 `()` 內，並將結果為 true 時要執行的動作放在花括號 `{}` 內：
+要使用 `if`，請將條件運算式放在圓括號 `()` 內，並將結果為 true 時要執行的操作放在花括號 `{}` 內：
 
 ```kotlin
 fun main() {
@@ -39,7 +39,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-if"}
 
-Kotlin 中沒有三元運算子 `condition ? then : else`。相反地，`if` 可以作為運算式使用。如果每個動作只有一行程式碼，則花括號 `{}` 是可選的：
+Kotlin 中沒有三元運算子 `condition ? then : else`。相反地，`if` 可以作為運算式使用。如果每個操作只有一行程式碼，花括號 `{}` 是可選的：
 
 ```kotlin
 fun main() { 
@@ -47,7 +47,7 @@ fun main() {
     val a = 1
     val b = 2
 
-    println(if (a > b) a else b) // 傳回值：2
+    println(if (a > b) a else b) // Returns a value: 2
 //sampleEnd
 }
 ```
@@ -61,9 +61,9 @@ fun main() {
 
 * 將要評估的值放在圓括號 `()` 內。
 * 將分支放在花括號 `{}` 內。
-* 在每個分支中使用 `->`，將每個檢查條件與檢查成功時要執行的動作分隔開來。
+* 在每個分支中使用 `->`，將各項檢查與檢查符合時要執行的操作分隔開來。
 
-`when` 既可作為陳述式，也可作為運算式使用。**陳述式**不傳回任何內容，而是執行動作。
+`when` 既可以作為陳述式使用，也可以作為運算式使用。**陳述式**不傳回任何內容，而是執行操作。
 
 以下是將 `when` 作為陳述式使用的範例：
 
@@ -73,11 +73,11 @@ fun main() {
     val obj = "Hello"
 
     when (obj) {
-        // 檢查 obj 是否等於 "1"
+        // Checks whether obj equals to "1"
         "1" -> println("One")
-        // 檢查 obj 是否等於 "Hello"
+        // Checks whether obj equals to "Hello"
         "Hello" -> println("Greeting")
-        // 預設陳述式
+        // Default statement
         else -> println("Unknown")     
     }
     // Greeting
@@ -90,9 +90,9 @@ fun main() {
 >
 {style="note"}
 
-**運算式**會傳回一個值，供程式碼後續使用。
+**運算式**會傳回一個值，供稍後在程式碼中使用。
 
-以下是將 `when` 作為運算式使用的範例。`when` 運算式會立即指派給一個變數，稍後該變數會與 `println()` 函式一起使用：
+以下是將 `when` 作為運算式使用的範例。`when` 運算式會立即指派給一個變數，稍後再於 `println()` 函式中使用：
 
 ```kotlin
 fun main() {
@@ -100,11 +100,11 @@ fun main() {
     val obj = "Hello"    
     
     val result = when (obj) {
-        // 若 obj 等於 "1"，將 result 設為 "One"
+        // If obj equals "1", sets result to "one"
         "1" -> "One"
-        // 若 obj 等於 "Hello"，將 result 設為 "Greeting"
+        // If obj equals "Hello", sets result to "Greeting"
         "Hello" -> "Greeting"
-        // 若前面的條件皆不滿足，則將 result 設為 "Unknown"
+        // Sets result to "Unknown" if no previous condition is satisfied
         else -> "Unknown"
     }
     println(result)
@@ -114,13 +114,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression"}
 
-到目前為止你看到的 `when` 範例都具有一個主體：`obj`。但是 `when` 也可以在沒有主體的情況下使用。
+到目前為止你看到的 `when` 範例都有一個主體：`obj`。但 `when` 也可以在沒有主體的情況下使用。
 
-此範例使用**沒有**主體的 `when` 運算式來檢查一系列布林運算式：
+此範例使用**不帶**主體的 `when` 運算式來檢查一系列布林運算式：
 
 ```kotlin
 fun main() {
-    val trafficLightState = "Red" // 這可以是 "Green"、"Yellow" 或 "Red"
+    val trafficLightState = "Red" // This can be "Green", "Yellow", or "Red"
 
     val trafficAction = when {
         trafficLightState == "Green" -> "Go"
@@ -135,11 +135,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression-boolean"}
 
-不過，你也可以撰寫相同的程式碼，但將 `trafficLightState` 作為其主體：
+不過，你也可以將同樣的程式碼改為以 `trafficLightState` 作為主體：
 
 ```kotlin
 fun main() {
-    val trafficLightState = "Red" // 這可以是 "Green"、"Yellow" 或 "Red"
+    val trafficLightState = "Red" // This can be "Green", "Yellow", or "Red"
 
     val trafficAction = when (trafficLightState) {
         "Green" -> "Go"
@@ -154,25 +154,19 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-when-expression-boolean-subject"}
 
-使用帶有主體的 `when` 可以讓你的程式碼更容易閱讀和維護。當你在 `when` 運算式中使用主體時，它也有助於 Kotlin 檢查是否已涵蓋所有可能的情況。否則，如果你在 `when` 運算式中未使用主體，則必須提供一個 else 分支。
+帶有主體使用 `when` 可以讓你的程式碼更易於閱讀與維護。當你在 `when` 運算式中使用主體時，它還能協助 Kotlin 檢查是否涵蓋了所有可能的情況。否則，如果你在 `when` 運算式中未使用主體，則需要提供一個 else 分支。
 
 ## 練習：條件運算式 {id="practice-conditional-expressions"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="檢查兩次擲骰子結果是否相符" id="conditional-expressions-exercise-1">
+<def title="檢查兩次擲骰子點數是否相符" id="conditional-expressions-exercise-1">
 
-建立一個簡單的遊戲：擲兩個骰子時，若點數相同即獲勝。使用 `if`，在骰子點數相符時印出 `You win :)`，否則印出 `You lose :(`。
+建立一個簡單的遊戲：如果擲出兩顆骰子的點數相同就算獲勝。使用 `if`，在骰子點數相符時印出 `You win :)`，否則印出 `You lose :(`。
 
-> 在本練習中，你需要匯入套件，以便使用 `Random.nextInt()` 函式為你提供一個隨機 `Int`。
-> 若要了解更多有關匯入套件的資訊，請參閱[套件與匯入](packages.md)。
+> 在此練習中，你需要匯入套件以便使用 `Random.nextInt()` 函式來產生隨機的 `Int`。
+> 如需匯入套件的詳細資訊，請參閱[套件與匯入](packages.md)。
 >
 {style="tip"}
-
-<deflist collapsible="true">
-    <def title="提示">
-        使用<a href="operator-overloading.md#equality-and-inequality-operators">相等運算子</a> (<code>==</code>) 來比較骰子的結果。 
-    </def>
-</deflist>
 
 ```kotlin
 import kotlin.random.Random
@@ -180,10 +174,13 @@ import kotlin.random.Random
 fun main() {
     val firstResult = Random.nextInt(6)
     val secondResult = Random.nextInt(6)
-    // 在此處編寫你的程式碼
+    // Write your code here
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise1Test.kt" validate="false" id="kotlin-tour-control-flow-conditional-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/conditional-exercise-1.checks.yaml" id="kotlin-tour-control-flow-conditional-exercise-1"}
+
+> 使用[相等運算子](operator-overloading.md#equality-and-inequality-operators) (`==`) 來比較骰子結果。
+{style="hint"}
 
 ```kotlin
 import kotlin.random.Random
@@ -197,14 +194,14 @@ fun main() {
         println("You lose :(")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案" id="kotlin-tour-control-flow-conditional-solution-1"}
+{solution="true" id="kotlin-tour-control-flow-conditional-solution-1"}
 
 </def>
-<def title="印出遊戲主機按鈕的動作" id="conditional-expressions-exercise-2">
+<def title="印出遊戲主機按鈕對應的操作" id="conditional-expressions-exercise-2">
 
-使用 `when` 運算式更新以下程式，使其印出表格中任意遊戲主機按鈕對應的動作。`button` 的初始值為 `"A"`，但你可以修改它來嘗試其他按鈕。
+使用 `when` 運算式更新以下程式，使其印出表格中任何遊戲主機按鈕對應的操作。`button` 的初始值為 `"A"`，但你可以修改它來嘗試其他按鈕。
 
-| **按鈕** | **動作**              |
+| **按鈕** | **操作**              |
 |------------|-------------------------|
 | A          | Yes                     |
 | B          | No                      |
@@ -217,11 +214,11 @@ var button = "A"
 
 fun main() {
     println(
-        // 在此處編寫你的程式碼
+        // Write your code here
     )
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise2Test.kt" validate="false" id="kotlin-tour-control-flow-conditional-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/conditional-exercise-2.checks.yaml" id="kotlin-tour-control-flow-conditional-exercise-2"}
 
 ```kotlin
 var button = "A"
@@ -238,22 +235,22 @@ fun main() {
     )
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowConditionalExercise2Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案" id="kotlin-tour-control-flow-conditional-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-conditional-solution-2"}
 
 </def>
 </deflist>
 
 ## 範圍 {id="ranges"}
 
-在討論迴圈之前，先了解如何建構供迴圈反覆運算的範圍會很有幫助。
+在討論迴圈之前，了解如何建構供迴圈逐一迭代的範圍會很有幫助。
 
-在 Kotlin 中建立範圍最常見的方法是使用 `..` 運算子。例如，`1..4` 等同於 `1, 2, 3, 4`。
+在 Kotlin 中建立範圍最常見的方式是使用 `..` 運算子。例如，`1..4` 等同於 `1, 2, 3, 4`。
 
-要宣告一個不包含結束值的範圍，請使用 `..<` 運算子。例如，`1..<4` 等同於 `1, 2, 3`。
+若要宣告不包含結束值的範圍，請使用 `..<` 運算子。例如，`1..<4` 等同於 `1, 2, 3`。
 
-要以遞減順序宣告範圍，請使用 [`downTo`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/down-to.html)。例如，`4 downTo 1` 等同於 `4, 3, 2, 1`。
+若要以遞減順序宣告範圍，請使用 [`downTo`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/down-to.html)。例如，`4 downTo 1` 等同於 `4, 3, 2, 1`。
 
-要宣告步進值不為 1 的範圍，請使用 [`step`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/step.html) 及你所需的遞增值。
+若要宣告步進值不為 1 的範圍，請使用 [`step`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/step.html) 以及你期望的遞增值。
 例如，`1..5 step 2` 等同於 `1, 3, 5`。
 
 你也可以對 `Char` 範圍執行相同的操作：
@@ -263,19 +260,19 @@ fun main() {
 
 ## 迴圈 {id="loops"}
 
-程式設計中最常見的兩種迴圈結構是 `for` 和 `while`。使用 `for` 遍歷某個範圍的值並執行動作。使用 `while` 持續執行動作，直到滿足特定條件為止。
+程式設計中最常見的兩種迴圈結構是 `for` 與 `while`。使用 `for` 可以在數值範圍上進行迭代並執行操作。使用 `while` 可以在特定條件滿足之前持續執行操作。
 
 ### For {id="for"}
 
-利用你剛學到的範圍知識，你可以建立一個 `for` 迴圈來遍歷數字 1 到 5，並每次印出該數字。
+運用你剛學到的範圍知識，可以建立一個 `for` 迴圈來逐一迭代數字 1 到 5，並在每次迭代時印出該數字。
 
-將反覆運算器與範圍放在圓括號 `()` 內，並加上關鍵字 `in`。將你想要完成的動作新增在花括號 `{}` 內：
+將迭代變數與範圍放在帶有關鍵字 `in` 的圓括號 `()` 內。將你想要完成的操作放在花括號 `{}` 內：
 
 ```kotlin
 fun main() {
 //sampleStart
     for (number in 1..5) { 
-        // number 是反覆運算器，1..5 是範圍
+        // number is the iterator and 1..5 is the range
         print(number)
     }
     // 12345
@@ -284,7 +281,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-for-loop"}
 
-集合也可以透過迴圈進行反覆運算：
+集合也可以透過迴圈進行迭代：
 
 ```kotlin
 fun main() { 
@@ -304,17 +301,17 @@ fun main() {
 
 ### While {id="while"}
 
-`while` 可以透過兩種方式使用：
+`while` 有兩種使用方式：
 
-  * 當條件運算式為 true 時執行程式碼區塊。（`while`）
-  * 先執行程式碼區塊，然後再檢查條件運算式。（`do-while`）
+  * 當條件運算式為 true 時執行程式碼區塊。(`while`)
+  * 先執行程式碼區塊，然後再檢查條件運算式。(`do-while`)
 
-在第一種使用案例（`while`）中：
+在第一種使用案例 (`while`) 中：
 
-* 在圓括號 `()` 內宣告 while 迴圈繼續執行的條件運算式。 
-* 在花括號 `{}` 內加入你要完成的動作。
+* 在圓括號 `()` 內宣告讓 while 迴圈繼續執行的條件運算式。
+* 在花括號 `{}` 內加入你想要完成的操作。
 
-> 以下範例使用[遞增運算子](operator-overloading.md#increments-and-decrements) `++` 來增加 `cakesEaten` 變數的值。
+> 以下範例使用[遞增運算子](operator-overloading.md#increments-and-decrements) `++` 來遞增 `cakesEaten` 變數的值。
 >
 {style="tip"}
 
@@ -334,10 +331,10 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-while-loop"}
 
-在第二種使用案例（`do-while`）中：
+在第二種使用案例 (`do-while`) 中：
 
-* 在圓括號 `()` 內宣告 while 迴圈繼續執行的條件運算式。
-* 配合關鍵字 `do`，在花括號 `{}` 內定義你要完成的動作。
+* 在圓括號 `()` 內宣告讓 while 迴圈繼續執行的條件運算式。
+* 使用關鍵字 `do` 並在花括號 `{}` 內定義你想要完成的操作。
 
 ```kotlin
 fun main() {
@@ -363,16 +360,16 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-while-do-loop"}
 
-如需更多條件運算式與迴圈的詳細資訊及範例，請參閱[條件與迴圈](control-flow.md)。
+如需條件運算式與迴圈的詳細資訊和範例，請參閱[條件式與迴圈](control-flow.md)。
 
-現在你已經了解了 Kotlin 控制流程的基礎知識，接下來該學習如何撰寫你自己的[函式](kotlin-tour-functions.md)了。
+現在你已經了解 Kotlin 控制流程的基本概念，接著是學習如何撰寫自己的[函式](kotlin-tour-functions.md)了。
 
 ## 練習：迴圈 {completion-point="true" id="practice-loops"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="使用 while 和 do-while 迴圈計算披薩切片數量" id="loops-exercise-1">
+<def title="使用 while 與 do-while 迴圈計算披薩切片數量" id="loops-exercise-1">
 
-你有一個計算披薩切片數量的程式，直到湊齊一整片 8 切片的披薩為止。請透過兩種方式重構此程式：
+你有一個計算披薩切片數量的程式，直到湊滿一整顆具有 8 片的披薩為止。請用兩種方式重構此程式：
 
 * 使用 `while` 迴圈。
 * 使用 `do-while` 迴圈。
@@ -380,7 +377,7 @@ fun main() {
 ```kotlin
 fun main() {
     var pizzaSlices = 0
-    // 從這裡開始重構
+    // Start refactoring here
     pizzaSlices++
     println("There's only $pizzaSlices slice/s of pizza :(")
     pizzaSlices++
@@ -396,11 +393,11 @@ fun main() {
     pizzaSlices++
     println("There's only $pizzaSlices slice/s of pizza :(")
     pizzaSlices++
-    // 在這裡結束重構
+    // End refactoring here
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/kotlin-tour-control-flow/ControlFlowLoopsExercise1Test.kt" id="kotlin-tour-control-flow-loops-exercise-1"}
 
 ```kotlin
 fun main() {
@@ -413,7 +410,7 @@ fun main() {
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案 1" id="kotlin-tour-control-flow-loops-exercise-1-solution-1"}
+{solution="true" id="kotlin-tour-control-flow-loops-exercise-1-solution-1"}
 
 ```kotlin
 fun main() {
@@ -426,31 +423,25 @@ fun main() {
     println("There are $pizzaSlices slices of pizza. Hooray! We have a whole pizza! :D")
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise1Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案 2" id="kotlin-tour-control-flow-loops-exercise-1-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-loops-exercise-1-solution-2"}
 
 </def>
-<def title="玩 Fizz buzz 遊戲" id="loops-exercise-2">
+<def title="進行 Fizz buzz 遊戲" id="loops-exercise-2">
 
-撰寫一個模擬 [Fizz buzz](https://en.wikipedia.org/wiki/Fizz_buzz) 遊戲的程式。你的任務是遞增印出從 1 到 100 的數字：任何可被 3 整除的數字替換為單字 "fizz"，任何可被 5 整除的數字替換為單字 "buzz"。同時能被 3 和 5 整除的數字則必須替換為單字 "fizzbuzz"。
-
-<deflist collapsible="true">
-    <def title="提示 1">
-        使用 <code>for</code> 迴圈計數，並使用 <code>when</code> 運算式決定每一步要印出的內容。 
-    </def>
-</deflist>
-
-<deflist collapsible="true">
-    <def title="提示 2">
-        使用取模運算子 (<code>%</code>) 傳回除法運算的餘數。使用<a href="operator-overloading.md#equality-and-inequality-operators">相等運算子</a> (<code>==</code>) 檢查餘數是否等於零。
-    </def>
-</deflist>
+編寫一個模擬 [Fizz buzz](https://en.wikipedia.org/wiki/Fizz_buzz) 遊戲的程式。你的任務是遞增印出 1 到 100 的數字，將任何可被 3 整除的數字替換為單字 "fizz"，將任何可被 5 整除的數字替換為單字 "buzz"。任何同時可被 3 與 5 整除的數字都必須替換為單字 "fizzbuzz"。
 
 ```kotlin
 fun main() {
-    // 在此處編寫你的程式碼
+    // Write your code here
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise2Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/kotlin-tour-control-flow/ControlFlowLoopsExercise2Test.kt" id="kotlin-tour-control-flow-loops-exercise-2"}
+
+> 使用 `for` 迴圈計數，並使用 `when` 運算式決定每一步要印出什麼內容。
+{style="hint"}
+
+> 使用模數運算子 (`%`) 取得數字相除後的餘數。使用[相等運算子](operator-overloading.md#equality-and-inequality-operators) (`==`) 檢查餘數是否等於零。
+{style="hint"}
 
 ```kotlin
 fun main() {
@@ -466,26 +457,23 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise2Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案" id="kotlin-tour-control-flow-loops-solution-2"}
+{solution="true" id="kotlin-tour-control-flow-loops-solution-2"}
 
 </def>
 <def title="印出以指定字母開頭的單字" id="loops-exercise-3">
 
-你有一個單字清單。請使用 `for` 與 `if` 僅印出以字母 `l` 開頭的單字。
-
-<deflist collapsible="true">
-    <def title="提示">
-        使用 <code>String</code> 型別的 <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/starts-with.html"><code>.startsWith()</code></a> 函式。 
-    </def>
-</deflist>
+你有一份單字清單。使用 `for` 與 `if` 僅印出以字母 `l` 開頭的單字。
 
 ```kotlin
 fun main() {
     val words = listOf("dinosaur", "limousine", "magazine", "language")
-    // 在此處編寫你的程式碼
+    // Write your code here
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise3Test.kt" validate="false" id="kotlin-tour-control-flow-loops-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-control-flow/loops-exercise-3.checks.yaml" id="kotlin-tour-control-flow-loops-exercise-3"}
+
+> 對於 `String` 型別，請使用 [`.startsWith()`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.text/starts-with.html) 函式。
+{style="hint"}
 
 ```kotlin
 fun main() {
@@ -496,7 +484,7 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/basics/ControlFlowLoopsExercise3Test.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="範例解決方案" id="kotlin-tour-control-flow-loops-solution-3"}
+{solution="true" id="kotlin-tour-control-flow-loops-solution-3"}
 
 </def>
 </deflist>

@@ -2,21 +2,21 @@
 
 <no-index/>
 
-初級編のツアーでは、データを保持し、コード内で共有できる特性の集まりを管理するために、クラスやデータクラスを使用する方法を学びました。やがて、プロジェクト内でコードを効率的に共有するために階層構造を作成したくなるでしょう。この章では、コードを共有するためにKotlinが提供しているオプションと、それらがどのようにコードをより安全で保守しやすくするかについて説明します。
+入門ツアー（beginner tour）では、データを保持し、コード内で共有できる特性の集まりを管理するために、クラスやデータクラスを使用する方法を学びました。やがて、プロジェクト内で効率的にコードを共有するために階層構造を作成したくなるでしょう。この章では、コードを共有するためにKotlinが提供する選択肢と、それらによってコードをより安全で保守しやすくする方法について説明します。
 
 ## クラスの継承 {id="class-inheritance"}
 
-前の章では、元のソースコードを変更することなく拡張関数を使用してクラスを拡張する方法を説明しました。しかし、クラス**間**でコードを共有することが有用な、より複雑なものに取り組んでいる場合はどうでしょうか？そのような場合は、クラスの継承を使用できます。
+前の章では、元のソースコードを変更することなくクラスを拡張するために拡張関数を使用する方法を学びました。しかし、クラス**間**でコードを共有することが有用となるような、より複雑なものに取り組んでいる場合はどうでしょうか？そのような場合は、クラスの継承を使用できます。
 
 デフォルトでは、Kotlinのクラスは継承できません。Kotlinは意図しない継承を防ぎ、クラスの保守性を高めるためにこのように設計されています。
 
-Kotlinのクラスは**単一継承**のみをサポートしています。つまり、**一度に1つのクラス**からしか継承できません。このクラスは**親（parent）**と呼ばれます。
+Kotlinのクラスは**単一継承**のみをサポートしています。つまり、一度に継承できるのは**1つのクラスのみ**です。このクラスは**親（親クラス/スーパークラス）**と呼ばれます。
 
-クラスの親がさらに別のクラス（祖父母）から継承することで、階層が形成されます。Kotlinのクラス階層の最上位にある共通の親クラスは `Any` です。すべてのクラスは最終的に `Any` クラスを継承しています：
+あるクラスの親は別のクラス（祖父母クラス）から継承でき、階層を形成します。Kotlinのクラス階層の頂点にある共通の親クラスは `Any` です。すべてのクラスは最終的に `Any` クラスを継承しています。
 
 ![Any型を持つクラス階層の例](any-type-class.png){width="200"}
 
-`Any` クラスはメンバ関数として `toString()` 関数を自動的に提供します。そのため、この継承された関数を任意のクラスで使用できます。例えば：
+`Any` クラスは、メンバー関数として `toString()` 関数を自動的に提供します。そのため、作成したどのクラスでも、この継承された関数を使用できます。例えば：
 
 ```kotlin
 class Car(val make: String, val model: String, val numberOfDoors: Int)
@@ -37,32 +37,32 @@ fun main() {
 
 ### 抽象クラス {id="abstract-classes"}
 
-抽象クラスはデフォルトで継承可能です。抽象クラスの目的は、他のクラスが継承または実装するためのメンバを提供することです。そのため、コンストラクタは持っていますが、そこからインスタンスを生成することはできません。子クラス内では、`override` キーワードを使用して親のプロパティや関数の振る舞いを定義します。このように、子クラスが親クラスのメンバを「オーバーライド（override）」すると言います。
+抽象クラス（abstract class）は、デフォルトで継承可能です。抽象クラスの目的は、他のクラスが継承または実装するためのメンバーを提供することです。そのため、コンストラクタは持っていますが、そこからインスタンスを直接生成することはできません。子クラス内では、`override` キーワードを使用して親のプロパティや関数の振る舞いを定義します。このように、子クラスが親クラスのメンバーを「オーバーライド（上書き）」すると表現します。
 
-> 継承された関数やプロパティの振る舞いを定義することを、**実装（implementation）**と呼びます。
+> 継承された関数やプロパティの振る舞いを定義することを、**実装**と呼びます。
 > 
 {style="tip"}
 
-抽象クラスには、実装**を持つ**関数やプロパティと、抽象関数や抽象プロパティとして知られる実装**を持たない**関数やプロパティの両方を含めることができます。
+抽象クラスには、実装を**持つ**関数やプロパティだけでなく、抽象関数や抽象プロパティと呼ばれる、実装を**持たない**関数やプロパティも含めることができます。
 
-抽象クラスを作成するには、`abstract` キーワードを使用します：
+抽象クラスを作成するには、`abstract` キーワードを使用します。
 
 ```kotlin
 abstract class Animal
 ```
 
-実装**を持たない**関数やプロパティを宣言する場合も、`abstract` キーワードを使用します：
+実装を**持たない**関数やプロパティを宣言する場合も、`abstract` キーワードを使用します。
 
 ```kotlin
 abstract fun makeSound()
 abstract val sound: String
 ```
 
-例えば、さまざまな製品カテゴリを定義するために子クラスを作成できる、`Product` という抽象クラスを作成したいとします：
+例えば、異なる製品カテゴリを定義するための子クラスを作成できるよう、`Product` という抽象クラスを作成したいとします。
 
 ```kotlin
 abstract class Product(val name: String, var price: Double) {
-    // 製品カテゴリ用の抽象プロパティ
+    // 製品カテゴリのための抽象プロパティ
     abstract val category: String
 
     // すべての製品で共有できる関数
@@ -74,11 +74,11 @@ abstract class Product(val name: String, var price: Double) {
 
 この抽象クラスでは：
 
-* コンストラクタには、製品の `name` と `price` のための2つのパラメータがあります。
+* コンストラクタには、製品の `name`（名前）と `price`（価格）の2つのパラメータがあります。
 * 製品カテゴリを文字列として保持する抽象プロパティがあります。
 * 製品に関する情報を出力する関数があります。
 
-電子機器用の子クラスを作成してみましょう。子クラスで `category` プロパティの実装を定義する前に、`override` キーワードを使用する必要があります：
+電化製品（electronics）用の子クラスを作成してみましょう。子クラスで `category` プロパティの実装を定義する前に、`override` キーワードを使用する必要があります。
 
 ```kotlin
 class Electronic(name: String, price: Double, val warranty: Int) : Product(name, price) {
@@ -86,17 +86,17 @@ class Electronic(name: String, price: Double, val warranty: Int) : Product(name,
 }
 ```
 
-`Electronic` クラスは：
+この `Electronic` クラスは：
 
-* 抽象クラス `Product` を継承しています。
-* コンストラクタに、電子機器固有の追加パラメータ `warranty` を持っています。
-* `category` プロパティをオーバーライドして、文字列 `"Electronic"` を設定しています。
+* `Product` 抽象クラスを継承しています。
+* コンストラクタに電化製品固有の追加パラメータ `warranty`（保証期間）を持っています。
+* `category` プロパティをオーバーライドして、文字列 `"Electronic"` を持つようにしています。
 
-これで、これらのクラスを次のように使用できます：
+これで、これらのクラスを以下のように使用できます。
 
 ```kotlin
 abstract class Product(val name: String, var price: Double) {
-    // 製品カテゴリ用の抽象プロパティ
+    // 製品カテゴリのための抽象プロパティ
     abstract val category: String
 
     // すべての製品で共有できる関数
@@ -111,7 +111,7 @@ class Electronic(name: String, price: Double, val warranty: Int) : Product(name,
 
 //sampleStart
 fun main() {
-    // Electronicクラスのインスタンスを生成
+    // Electronic クラスのインスタンスを作成
     val laptop = Electronic(name = "Laptop", price = 1000.0, warranty = 2)
 
     println(laptop.productInfo())
@@ -121,23 +121,23 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-abstract-class"}
 
-抽象クラスはこのようにコードを共有するのに優れていますが、Kotlinのクラスは単一継承しかサポートしていないため制限があります。複数のソースから継承する必要がある場合は、インターフェースの使用を検討してください。
+抽象クラスはこのようにコードを共有するのに適していますが、Kotlinのクラスは単一継承しかサポートしていないため、制約があります。複数のソースから継承する必要がある場合は、インターフェースの使用を検討してください。
 
 ## インターフェース {id="interfaces"}
 
-インターフェースはクラスと似ていますが、いくつかの違いがあります：
+インターフェースはクラスと似ていますが、いくつか違いがあります。
 
-* インターフェースのインスタンスを作成することはできません。コンストラクタやヘッダーも持ちません。
-* その関数とプロパティは、デフォルトで暗黙的に継承可能です。Kotlinでは、それらを「オープン（open）」であると言います。
-* 実装を与えない場合でも、関数に `abstract` とマークする必要はありません。
+* インターフェースのインスタンスを作成することはできません。コンストラクタやヘッダーを持ちません。
+* その関数やプロパティは、デフォルトで暗黙的に継承可能です。Kotlinでは、これを「オープン（open）」であると表現します。
+* 実装を与えない場合でも、関数を `abstract` とマークする必要はありません。
 
-抽象クラスと同様に、クラスが後で継承して実装できる関数とプロパティのセットを定義するためにインターフェースを使用します。このアプローチにより、具体的な実装の詳細ではなく、インターフェースによって記述された抽象化に集中できるようになります。インターフェースを使用すると、コードは次のようになります：
+抽象クラスと同様に、インターフェースを使用して、クラスが後で継承・実装できる一連の関数やプロパティを定義します。このアプローチにより、具体的な実装の詳細ではなく、インターフェースによって記述される抽象化に集中することができます。インターフェースを使用すると、コードは次のようになります。
 
-* さまざまな部分を分離し、独立して進化させることができるため、よりモジュール化されます。
+* 異なるパーツを分離してそれぞれ独立して発展させられるため、よりモジュール化されます。
 * 関連する関数をまとまりのあるセットにグループ化することで、理解しやすくなります。
-* テスト用に実装をモックと迅速に差し替えることができるため、テストが容易になります。
+* テスト時に実装をモックへ迅速に差し替えられるため、テストが容易になります。
 
-インターフェースを宣言するには、`interface` キーワードを使用します：
+インターフェースを宣言するには、`interface` キーワードを使用します。
 
 ```kotlin
 interface PaymentMethod
@@ -145,15 +145,15 @@ interface PaymentMethod
 
 ### インターフェースの実装 {id="interface-implementation"}
 
-インターフェースは多重継承をサポートしているため、1つのクラスが複数のインターフェースを同時に実装できます。まず、クラスが**1つ**のインターフェースを実装するシナリオを考えてみましょう。
+インターフェースは多重継承をサポートしているため、1つのクラスが一度に複数のインターフェースを実装できます。まず、クラスが**1つの**インターフェースを実装するシナリオを考えてみましょう。
 
-インターフェースを実装するクラスを作成するには、クラスヘッダーの後にコロンを追加し、その後に実装するインターフェース名を続けます。インターフェースにはコンストラクタがないため、インターフェース名の後に丸括弧 `()` は使用しません：
+インターフェースを実装するクラスを作成するには、クラスヘッダーの後にコロンを追加し、続けて実装したいインターフェース名を記述します。インターフェースにはコンストラクタがないため、インターフェース名の後に丸括弧 `()` は使用しません。
 
 ```kotlin
 class CreditCardPayment : PaymentMethod
 ```
 
-例えば：
+例：
 
 ```kotlin
 interface PaymentMethod {
@@ -163,7 +163,7 @@ interface PaymentMethod {
 
 class CreditCardPayment(val cardNumber: String, val cardHolderName: String, val expiryDate: String) : PaymentMethod {
     override fun initiatePayment(amount: Double): String {
-        // クレジットカードによる決済処理をシミュレート
+        // クレジットカードでの支払い処理をシミュレート
         return "Payment of $$amount initiated using Credit Card ending in ${cardNumber.takeLast(4)}."
     }
 }
@@ -178,19 +178,19 @@ fun main() {
 
 この例では：
 
-* `PaymentMethod` は、実装を持たない `initiatePayment()` 関数を持つインターフェースです。
-* `CreditCardPayment` は `PaymentMethod` インターフェースを実装するクラスです。
-* `CreditCardPayment` クラスは、継承された `initiatePayment()` 関数をオーバーライドしています。
-* `paymentMethod` は `CreditCardPayment` クラスのインスタンスです。
-* オーバーライドされた `initiatePayment()` 関数が、引数 `100.0` で `paymentMethod` インスタンスに対して呼び出されます。
+* `PaymentMethod` は、実装のない `initiatePayment()` 関数を持つインターフェースです。
+* `CreditCardPayment` は、`PaymentMethod` インターフェースを実装するクラスです。
+* `CreditCardPayment` クラスは、継承された `initiatePayment()` 関数をオーバーライドします。
+* `paymentMethod` は、`CreditCardPayment` クラスのインスタンスです。
+* オーバーライドされた `initiatePayment()` 関数が、パラメータ `100.0` を渡して `paymentMethod` インスタンス上で呼び出されます。
 
-**複数**のインターフェースを実装するクラスを作成するには、クラスヘッダーの後にコロンを追加し、実装するインターフェース名をカンマ区切りで続けます：
+**複数の**インターフェースを実装するクラスを作成するには、クラスヘッダーの後にコロンを追加し、続けて実装したいインターフェース名をカンマで区切って記述します。
 
 ```kotlin
 class CreditCardPayment : PaymentMethod, PaymentType
 ```
 
-例えば：
+例：
 
 ```kotlin
 interface PaymentMethod {
@@ -204,7 +204,7 @@ interface PaymentType {
 class CreditCardPayment(val cardNumber: String, val cardHolderName: String, val expiryDate: String) : PaymentMethod,
     PaymentType {
     override fun initiatePayment(amount: Double): String {
-        // クレジットカードによる決済処理をシミュレート
+        // クレジットカードでの支払い処理をシミュレート
         return "Payment of $$amount initiated using Credit Card ending in ${cardNumber.takeLast(4)}."
     }
 
@@ -224,25 +224,25 @@ fun main() {
 
 この例では：
 
-* `PaymentMethod` は実装を持たない `initiatePayment()` 関数を持つインターフェースです。
-* `PaymentType` は初期化されていない `paymentType` プロパティを持つインターフェースです。
-* `CreditCardPayment` は `PaymentMethod` と `PaymentType` の両インターフェースを実装するクラスです。
-* `CreditCardPayment` クラスは、継承された `initiatePayment()` 関数と `paymentType` プロパティをオーバーライドしています。
-* `paymentMethod` は `CreditCardPayment` クラスのインスタンスです。
-* オーバーライドされた `initiatePayment()` 関数が、引数 `100.0` で `paymentMethod` インスタンスに対して呼び出されます。
-* `paymentMethod` インスタンス上で、オーバーライドされた `paymentType` プロパティにアクセスしています。
+* `PaymentMethod` は、実装のない `initiatePayment()` 関数を持つインターフェースです。
+* `PaymentType` は、初期化されていない `paymentType` プロパティを持つインターフェースです。
+* `CreditCardPayment` は、`PaymentMethod` と `PaymentType` の両インターフェースを実装するクラスです。
+* `CreditCardPayment` クラスは、継承された `initiatePayment()` 関数と `paymentType` プロパティをオーバーライドします。
+* `paymentMethod` は、`CreditCardPayment` クラスのインスタンスです。
+* オーバーライドされた `initiatePayment()` 関数が、パラメータ `100.0` を渡して `paymentMethod` インスタンス上で呼び出されます。
+* オーバーライドされた `paymentType` プロパティが、`paymentMethod` インスタンス上でアクセスされます。
 
-インターフェースとインターフェースの継承に関する詳細については、[インターフェース](interfaces.md)を参照してください。
+インターフェースおよびインターフェースの継承の詳細については、[インターフェース](interfaces.md)を参照してください。
 
-## 委譲（Delegation） {id="delegation"}
+## 委譲 {id="delegation"}
 
-インターフェースは便利ですが、インターフェースに多くの関数が含まれていると、その子クラスに大量のボイラープレートコードが発生してしまう可能性があります。クラスの振る舞いの一部だけをオーバーライドしたい場合でも、多くのコードを繰り返し記述しなければなりません。
+インターフェースは便利ですが、インターフェースに多くの関数が含まれていると、その子クラスに大量のボイラープレートコードが生じる可能性があります。クラスの振る舞いの一部だけをオーバーライドしたい場合でも、多くの記述を繰り返す必要があります。
 
-> ボイラープレートコードとは、ソフトウェアプロジェクトの複数の箇所で、ほとんどまたは全く変更されずに再利用されるコードの塊のことです。
+> ボイラープレートコード（Boilerplate code）とは、ソフトウェアプロジェクトの複数の箇所でほとんど変更されずに再利用されるコードの塊のことです。
 > 
 {style="tip"}
 
-例えば、いくつかの関数と `color` という1つのプロパティを含む `DrawingTool` というインターフェースがあるとします：
+例えば、いくつかの関数と `color` という1つのプロパティを含む `DrawingTool` というインターフェースがあるとします。
 
 ```kotlin
 interface DrawingTool {
@@ -253,7 +253,7 @@ interface DrawingTool {
 }
 ```
 
-`DrawingTool` インターフェースを実装し、そのすべてのメンバの実装を提供する `PenTool` というクラスを作成します：
+`DrawingTool` インターフェースを実装し、そのすべてのメンバーの実装を提供する `PenTool` というクラスを作成します。
 
 ```kotlin
 class PenTool : DrawingTool {
@@ -273,9 +273,9 @@ class PenTool : DrawingTool {
 }
 ```
 
-`PenTool` と同様の振る舞いを持ちながら、`color` の値だけが異なるクラスを作成したいとします。1つのアプローチは、`PenTool` クラスのインスタンスのように、`DrawingTool` インターフェースを実装するオブジェクトをパラメータとして受け取る新しいクラスを作成することです。その後、クラスの内部で `color` プロパティをオーバーライドします。
+ここで、`PenTool` と同じ振る舞いを持ちながら、`color` の値だけが異なるクラスを作成したいとします。ひとつの方法は、`PenTool` クラスのインスタンスのように、`DrawingTool` インターフェースを実装するオブジェクトをパラメータとして受け取る新しいクラスを作成することです。そして、クラスの内部で `color` プロパティをオーバーライドします。
 
-しかしこのシナリオでは、`DrawingTool` インターフェースの各メンバに対する実装を追加する必要があります：
+しかし、このシナリオでは `DrawingTool` インターフェースの各メンバーに対して実装を追加する必要があります。
 
 ```kotlin
 interface DrawingTool {
@@ -339,19 +339,19 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-interface-non-delegation"}
 
-`DrawingTool` インターフェースに大量のメンバ関数がある場合、`CanvasSession` クラス内のボイラープレートコードの量が膨大になる可能性があることがわかります。しかし、代替案があります。
+`DrawingTool` インターフェースに大量のメンバー関数がある場合、`CanvasSession` クラス内のボイラープレートコードの量が多くなることがわかります。しかし、これに代わる方法があります。
 
-Kotlinでは、`by` キーワードを使用して、インターフェースの実装をクラスインスタンスに委譲できます。例えば：
+Kotlinでは、`by` キーワードを使用して、インターフェースの実装をクラスインスタンスに委譲（delegate）することができます。例えば：
 
 ```kotlin
 class CanvasSession(val tool: DrawingTool) : DrawingTool by tool
 ```
 
-ここで、`tool` はメンバ関数の実装の委譲先となる `PenTool` クラスインスタンスの名前です。
+ここで `tool` は、メンバー関数の実装が委譲される `PenTool` クラスインスタンスの名前です。
 
-これにより、`CanvasSession` クラスでメンバ関数の実装を追加する必要がなくなります。コンパイラが `PenTool` クラスからこれを自動的に行ってくれます。これにより、大量のボイラープレートコードを書く手間が省けます。代わりに、子クラスで変更したい振る舞いについてのみコードを追加します。
+これで、`CanvasSession` クラス内にメンバー関数の実装を追加する必要がなくなります。コンパイラが `PenTool` クラスからこれらを自動的に処理してくれます。これにより、大量のボイラープレートコードを書く手間が省けます。代わりに、子クラスで変更したい振る舞いのコードのみを追加します。
 
-例えば、`color` プロパティの値を変更したい場合：
+例えば、`color` プロパティの値を変更したい場合は次のようになります。
 
 ```kotlin
 interface DrawingTool {
@@ -379,7 +379,7 @@ class PenTool : DrawingTool {
 
 //sampleStart
 class CanvasSession(val tool: DrawingTool) : DrawingTool by tool {
-    // ボイラープレートコードは不要です！
+    // ボイラープレートコードは不要！
     override val color: String = "blue"
 }
 //sampleEnd
@@ -405,24 +405,18 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-interface-delegation"}
 
-必要に応じて、`CanvasSession` クラスで継承されたメンバ関数の振る舞いをオーバーライドすることもできますが、継承されたすべてのメンバ関数に対して新しいコード行を追加する必要はもうありません。
+必要に応じて、`CanvasSession` クラスで継承されたメンバー関数の振る舞いをオーバーライドすることもできますが、継承されたすべてのメンバー関数に対して新しいコード行を追加する必要はなくなりました。
 
 詳細については、[委譲（Delegation）](delegation.md)を参照してください。
 
 ## 演習 {completion-point="true" id="practice"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="抽象クラスを使用したスマートデバイスの実装" id="classes-interfaces-exercise-1">
+<def title="抽象クラスを使ってスマートデバイスを実装する" id="classes-interfaces-exercise-1">
 
-スマートホームシステムを開発していると想像してください。スマートホームには通常、いくつかの基本機能を備えつつ、それぞれ独自の動作をするさまざまな種類のデバイスがあります。以下のコードサンプルで、子クラスの `SmartLight` が正常にコンパイルできるように、`SmartDevice` という `abstract` クラスを完成させてください。
+スマートホームシステムを開発していると想像してください。スマートホームには通常、いくつかの基本機能を備えつつも固有の振る舞いを持つ、さまざまな種類のデバイスがあります。以下のコードサンプルで、子クラス `SmartLight` が正常にコンパイルできるように、`SmartDevice` という `abstract` クラスを完成させてください。
 
-次に、`SmartDevice` クラスを継承し、どのサーモスタットが加熱中かまたはオフになっているかを説明する出力文を返す `turnOn()` および `turnOff()` 関数を実装する、`SmartThermostat` という別の子クラスを作成してください。最後に、温度の測定値を入力として受け取り、`$name thermostat set to $temperature°C.` と出力する `adjustTemperature()` という別の関数を追加してください。
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        <code>SmartDevice</code> クラスに <code>turnOn()</code> および <code>turnOff()</code> 関数を追加して、後で <code>SmartThermostat</code> クラスでそれらの振る舞いをオーバーライドできるようにします。
-    </def>
-</deflist>
+次に、`SmartDevice` クラスを継承し、どのサーモスタットが加熱中か電源が切れているかを説明する出力文を返す `turnOn()` 関数および `turnOff()` 関数を実装した、`SmartThermostat` という別の子クラスを作成してください。最後に、温度測定値を入力として受け取り、`$name thermostat set to $temperature°C.` と出力する `adjustTemperature()` という別の関数を追加してください。
 
 ```kotlin
 abstract class // ここにコードを書いてください
@@ -462,7 +456,10 @@ fun main() {
     // Bedroom Thermostat thermostat is now off.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/SmartDeviceTest.kt" validate="false" id="kotlin-tour-classes-interfaces-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-1.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-1"}
+
+> `SmartDevice` クラスに `turnOn()` 関数と `turnOff()` 関数を追加しておくと、後で `SmartThermostat` クラスでそれらの振る舞いをオーバーライドできます。
+{style="hint"}
 
 ```kotlin
 abstract class SmartDevice(val name: String) {
@@ -517,23 +514,17 @@ fun main() {
     // Bedroom Thermostat thermostat is now off.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/SmartDeviceTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-classes-interfaces-solution-1"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-1"}
 
 </def>
-<def title="メディアインターフェースの実装" id="classes-interfaces-exercise-2">
+<def title="メディアのインターフェースを実装する" id="classes-interfaces-exercise-2">
 
-`Audio`、`Video`、`Podcast` のような特定のメディアクラスを実装するために使用できる `Media` というインターフェースを作成してください。インターフェースには以下を含める必要があります：
+`Audio`、`Video`、`Podcast` などの特定のメディアクラスを実装するために使用できる、`Media` というインターフェースを作成してください。インターフェースには以下を含める必要があります。
 
 * メディアのタイトルを表す `title` というプロパティ。
-* メディアを再生するための `play()` という関数。
+* メディアを再生する `play()` という関数。
 
-次に、`Media` インターフェースを実装する `Audio` というクラスを作成してください。`Audio` クラスはコンストラクタで `title` プロパティを使用し、さらに `String` 型の `composer` という追加のプロパティを持つ必要があります。クラス内で `play()` 関数を実装し、`"Playing audio: $title, composed by $composer"` と出力するようにしてください。
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        クラスヘッダーで <code>override</code> キーワードを使用することで、インターフェースのプロパティをコンストラクタ内で実装できます。
-    </def>
-</deflist>
+次に、`Media` インターフェースを実装する `Audio` というクラスを作成してください。`Audio` クラスはコンストラクタで `title` プロパティを使用し、さらに `String` 型の `composer`（作曲者）という追加プロパティを持つ必要があります。クラス内で、`"Playing audio: $title, composed by $composer"` と出力するように `play()` 関数を実装してください。
 
 ```kotlin
 interface // ここにコードを書いてください
@@ -546,7 +537,10 @@ fun main() {
    // Playing audio: Symphony No. 5, composed by Beethoven
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/AudioTest.kt" validate="false" id="kotlin-tour-classes-interfaces-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-2.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-2"}
+
+> クラスヘッダーで `override` キーワードを使用すると、コンストラクタ内でインターフェースのプロパティを実装できます。
+{style="hint"}
 
 ```kotlin
 interface Media {
@@ -566,20 +560,20 @@ fun main() {
    // Playing audio: Symphony No. 5, composed by Beethoven
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/AudioTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-classes-interfaces-solution-2"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-2"}
 
 </def>
-<def title="インターフェースと抽象クラスの組み合わせ" id="classes-interfaces-exercise-3">
+<def title="インターフェースと抽象クラスを組み合わせる" id="classes-interfaces-exercise-3">
 
-Eコマースアプリケーション向けの決済処理システムを構築しています。各支払い方法は、支払いの承認とトランザクションの処理ができる必要があります。一部の支払いでは、返金処理もできる必要があります。
+eコマースアプリケーション向けの決済処理システムを構築しています。各決済方法は、支払いを承認（authorize）し、取引を処理（process）できる必要があります。また、一部の決済では返金を処理できる必要もあります。
 
-1. `Refundable` インターフェースに、返金を処理する `refund()` という関数を追加します。
+1. `Refundable` インターフェースに、返金を処理するための `refund()` という関数を追加してください。
 
 2. `PaymentMethod` 抽象クラスで：
-   * 金額を受け取り、その金額を含むメッセージを出力する `authorize()` という関数を追加します。
-   * 同様に金額を受け取る `processPayment()` という抽象関数を追加します。
+   * 金額を受け取り、その金額を含むメッセージを出力する `authorize()` という関数を追加してください。
+   * 同じく金額を受け取る `processPayment()` という抽象関数を追加してください。
 
-3. `Refundable` インターフェースと `PaymentMethod` 抽象クラスを実装する `CreditCard` というクラスを作成します。このクラスで、以下の文を出力するように `refund()` と `processPayment()` 関数の実装を追加します：
+3. `Refundable` インターフェースと `PaymentMethod` 抽象クラスを実装する `CreditCard` というクラスを作成してください。このクラスで、以下の文を出力するように `refund()` 関数と `processPayment()` 関数の実装を追加してください。
    * `"Refunding $amount to the credit card."`
    * `"Processing credit card payment of $amount."`
 
@@ -605,7 +599,7 @@ fun main() {
     // Refunding $50.0 to the credit card.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/CreditCardTest.kt" validate="false" id="kotlin-tour-classes-interfaces-exercise-3"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-3.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-3"}
 
 ```kotlin
 interface Refundable {
@@ -641,16 +635,16 @@ fun main() {
     // Refunding $50.0 to the credit card.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/CreditCardTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-classes-interfaces-solution-3"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-3"}
 
 </def>
-<def title="インターフェースの委譲による振る舞いのカスタマイズ" id="classes-interfaces-exercise-4">
+<def title="インターフェースの委譲を使って振る舞いをカスタマイズする" id="classes-interfaces-exercise-4">
 
-基本的な機能を備えたシンプルなメッセージングアプリがありますが、コードを大幅に重複させることなく、_スマート（smart）_ メッセージ向けの機能を追加したいと考えています。
+基本的な機能を備えたシンプルなメッセージングアプリがありますが、コードを大幅に重複させることなく、_スマート_メッセージ用の機能を追加したいと考えています。
 
 以下のコードで、`Messenger` インターフェースを継承しつつ、その実装を `BasicMessenger` クラスのインスタンスに委譲する `SmartMessenger` というクラスを定義してください。
 
-`SmartMessenger` クラスで、スマートメッセージを送信するように `sendMessage()` 関数をオーバーライドしてください。この関数は入力として `message` を受け取り、`"Sending a smart message: $message"` と出力文を返す必要があります。さらに、`BasicMessenger` クラスの `sendMessage()` 関数を呼び出し、メッセージの先頭に `[smart]` を付加してください。
+`SmartMessenger` クラスで、スマートメッセージを送信するために `sendMessage()` 関数をオーバーライドしてください。この関数は入力として `message` を受け取り、`"Sending a smart message: $message"` という文を出力する必要があります。さらに、`BasicMessenger` クラスの `sendMessage()` 関数を呼び出し、メッセージの先頭に `[smart]` を付加してください。
 
 > `SmartMessenger` クラスで `receiveMessage()` 関数を書き直す必要はありません。
 > 
@@ -687,7 +681,7 @@ fun main() {
     // Sending message: [smart] Hello from SmartMessenger!
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/SmartMessengerTest.kt" validate="false" id="kotlin-tour-classes-interfaces-exercise-4"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-classes-interfaces/classes-interfaces-exercise-4.checks.yaml" id="kotlin-tour-classes-interfaces-exercise-4"}
 
 ```kotlin
 interface Messenger {
@@ -725,7 +719,7 @@ fun main() {
     // Sending message: [smart] Hello from SmartMessenger!
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/SmartMessengerTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-classes-interfaces-solution-4"}
+{solution="true" id="kotlin-tour-classes-interfaces-solution-4"}
 
 </def>
 </deflist>
@@ -734,9 +728,9 @@ fun main() {
 
 <list columns="2" id="tour-nav">
   <li>
-    <a as="button" href="kotlin-tour-intermediate-lambdas-receiver.md" mode="outline" icon="arrow-left" icon-position="left">Previous step</a>
+    <a as="button" href="kotlin-tour-intermediate-lambdas-receiver.md" mode="outline" icon="arrow-left" icon-position="left">前のステップ</a>
   </li>
   <li>
-    <a as="button" href="kotlin-tour-intermediate-objects.md" mode="classic" icon="arrow-right" icon-position="right">Next step</a>
+    <a as="button" href="kotlin-tour-intermediate-objects.md" mode="classic" icon="arrow-right" icon-position="right">次のステップ</a>
   </li>
 </list>

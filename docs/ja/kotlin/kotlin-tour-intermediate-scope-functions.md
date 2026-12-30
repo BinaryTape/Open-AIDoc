@@ -2,32 +2,32 @@
 
 <no-index/>
 
-この章では、拡張関数の理解を深めた上で、よりイディオマティック（Kotlinらしい慣用的）なコードを書くためのスコープ関数（scope functions）の使い方を学びます。
+この章では、拡張関数についての理解を深めた上で、より慣用的な（idiomaticな）コードを書くためのスコープ関数の使い方を学びます。
 
 ## スコープ関数 {id="scope-functions"}
 
-プログラミングにおいて、スコープとは変数やオブジェクトが認識される範囲のことです。最も一般的に言及されるスコープは、グローバルスコープとローカルスコープです。
+プログラミングにおいて、スコープとは変数やオブジェクトが認識される（有効な）範囲のことです。最も一般的に言及されるスコープは、グローバルスコープとローカルスコープです。
 
 * **グローバルスコープ** – プログラム内のどこからでもアクセスできる変数またはオブジェクト。
-* **ローカルスコープ** – それらが定義されているブロックまたは関数内からのみアクセスできる変数またはオブジェクト。
+* **ローカルスコープ** – それが定義されているブロックまたは関数内からのみアクセスできる変数またはオブジェクト。
 
-Kotlinには、オブジェクトの周囲に一時的なスコープを作成し、コードを実行できるようにするスコープ関数もあります。
+Kotlinには、オブジェクトを中心とした一時的なスコープを作成し、コードを実行できるようにするスコープ関数もあります。
 
-スコープ関数を使用すると、一時的なスコープ内でオブジェクトの名前を繰り返し参照する必要がなくなるため、コードをより簡潔に記述できます。スコープ関数によって、オブジェクトへのアクセス方法はキーワード `this` を介して参照するか、キーワード `it` を介して引数として使用するかのいずれかになります。
+スコープ関数を使うと、一時的なスコープ内でオブジェクトの名前を繰り返し参照する必要がなくなるため、コードがより簡潔になります。スコープ関数によって、キーワード `this` を介してオブジェクトを参照するか、キーワード `it` を介して引数として使用することでオブジェクトにアクセスできます。
 
-Kotlinには、`let`、`apply`、`run`、`also`、`with` の合計5つのスコープ関数があります。
+Kotlinには、`let`、`apply`、`run`、`also`、`with` の計5つのスコープ関数があります。
 
-各スコープ関数はラムダ式を受け取り、オブジェクトそのもの、またはラムダ式の結果のいずれかを返します。このツアーでは、各スコープ関数とその使い方を説明します。
+各スコープ関数はラムダ式を受け取り、オブジェクトそのもの、またはラムダ式の結果のいずれかを返します。このツアーでは、各スコープ関数とその使い方について説明します。
 
-> Kotlinデベロッパーアドボケイトの Sebastian Aigner によるスコープ関数に関するトーク [Back to the Stdlib: Making the Most of Kotlin's Standard Library](https://youtu.be/DdvgvSHrN9g?feature=shared&t=1511) もご覧いただけます。
+> KotlinデベロッパーアドボケイトのSebastian Aignerによるスコープ関数の講演、[Back to the Stdlib: Making the Most of Kotlin's Standard Library](https://youtu.be/DdvgvSHrN9g?feature=shared&t=1511) もご覧いただけます。
 > 
 {style="tip"}
 
 ### Let {id="let"}
 
-コード内でnullチェックを実行し、後でその返されたオブジェクトを使って別のアクションを実行したい場合は、`let` スコープ関数を使用します。
+コード内でnullチェックを行い、その後返されたオブジェクトに対してさらなるアクションを実行したい場合は、`let` スコープ関数を使用します。
 
-次の例を考えてみましょう。
+次の例を考えてみましょう：
 
 ```kotlin
 fun sendNotification(recipientAddress: String): String {
@@ -46,17 +46,17 @@ fun main() {
 ```
 {validate = "false"}
 
-この例には2つの関数があります。
+この例には2つの関数があります：
 * `sendNotification()`: 関数パラメータ `recipientAddress` を持ち、文字列を返します。
 * `getNextAddress()`: 関数パラメータを持たず、文字列を返します。
 
-この例では、null許容の `String` 型を持つ変数 `address` を作成しています。しかし、`sendNotification()` 関数を呼び出す際に、この関数は `address` が `null` 値になる可能性を想定していないため、問題が発生します。その結果、コンパイラはエラーを報告します。
+この例では、null許容の `String` 型を持つ変数 `address` を作成しています。しかし、`sendNotification()` 関数は `address` が `null` 値になる可能性を想定していないため、この関数を呼び出すときに問題が生じます。その結果、コンパイラはエラーを報告します：
 
 ```text
 Argument type mismatch: actual type is 'String?', but 'String' was expected.
 ```
 
-初級ツアーで学んだように、if条件でnullチェックを実行するか、[エルビス演算子 `?:`](kotlin-tour-null-safety.md#use-elvis-operator) を使用できることはすでに知っているでしょう。しかし、返されたオブジェクトを後でコード内で使用したい場合はどうすればよいでしょうか？ これは、if条件**と**else分岐を使用して実現できます。
+初級ツアーで学んだように、if条件によるnullチェックを実行するか、[Elvis演算子 `?:`](kotlin-tour-null-safety.md#use-elvis-operator) を使用できます。しかし、返されたオブジェクトを後でコード内で使用したい場合はどうでしょうか？これは、if条件**および**else分岐を使って実現できます：
 
 ```kotlin
 fun sendNotification(recipientAddress: String): String {
@@ -79,7 +79,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-let-non-null-if"}
 
-しかし、より簡潔なアプローチは、`let` スコープ関数を使用することです。
+しかし、より簡潔なアプローチは `let` スコープ関数を使用することです：
 
 ```kotlin
 fun sendNotification(recipientAddress: String): String {
@@ -102,21 +102,21 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-let-non-null"}
 
-この例では、以下を行っています。
+この例では：
 * `address` と `confirm` という変数を作成します。
-* `address` 変数に対して `let` スコープ関数を安全呼び出し（セーフコール）で使用します。
+* `address` 変数に対して `let` スコープ関数の安全呼び出し（safe call）を使用します。
 * `let` スコープ関数内に一時的なスコープを作成します。
-* `sendNotification()` 関数をラムダ式として `let` スコープ関数に渡します。
-* 一時的なスコープを利用して、`it` を介して `address` 変数を参照します。
-* その結果を `confirm` 変数に代入します。
+* `let` スコープ関数にラムダ式として `sendNotification()` 関数を渡します。
+* 一時的なスコープを使用して、`it` 経由で `address` 変数を参照します。
+* 結果を `confirm` 変数に代入します。
 
-このアプローチにより、コードは `address` 変数が `null` 値である可能性を処理でき、後でコード内で `confirm` 変数を使用できるようになります。
+このアプローチにより、コードは `address` 変数が `null` 値になる可能性を処理でき、後でコード内で `confirm` 変数を使用できるようになります。
 
 ### Apply {id="apply"}
 
-クラスインスタンスなどのオブジェクトを、コードの後の方ではなく、作成時に初期化するには `apply` スコープ関数を使用します。このアプローチにより、コードが読みやすく、管理しやすくなります。
+クラスインスタンスなどのオブジェクトを、コードの後の方ではなく作成時に初期化するには、`apply` スコープ関数を使用します。このアプローチにより、コードが読みやすく管理しやすくなります。
 
-次の例を考えてみましょう。
+次の例を考えてみましょう：
 
 ```kotlin
 class Client() {
@@ -147,7 +147,7 @@ fun main() {
 
 この例では、`main()` 関数内で `token` プロパティを初期化し、メンバ関数を呼び出す前に、`Client` クラスのインスタンスとして `client` を作成しています。
 
-この例はコンパクトですが、実際の開発では、クラスインスタンスを作成してから設定して使用する（およびそのメンバ関数を呼び出す）までに時間が空くことがあります。しかし、`apply` スコープ関数を使用すれば、クラスインスタンスの作成、設定、メンバ関数の呼び出しをすべてコード内の同じ場所で行うことができます。
+この例はコンパクトですが、実際の現場では、クラスインスタンスを作成してから設定して（そのメンバ関数を）使用するまでに間が空いてしまうことがあります。しかし、`apply` スコープ関数を使用すれば、クラスインスタンスの作成、設定、メンバ関数の呼び出しをすべてコードの同じ場所で行うことができます：
 
 ```kotlin
 class Client() {
@@ -176,23 +176,23 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-apply-after"}
 
-この例では、以下を行っています。
+この例では：
 
 * `Client` クラスのインスタンスとして `client` を作成します。
 * `client` インスタンスに対して `apply` スコープ関数を使用します。
-* `apply` スコープ関数内に一時的なスコープを作成し、プロパティや関数にアクセスする際に `client` インスタンスを明示的に参照しなくても済むようにします。
-* `token` プロパティを更新し、`connect()` および `authenticate()` 関数を呼び出すラムダ式を `apply` スコープ関数に渡します。
+* `apply` スコープ関数内に一時的なスコープを作成することで、プロパティや関数にアクセスする際に明示的に `client` インスタンスを参照する必要がなくなります。
+* `apply` スコープ関数にラムダ式を渡し、`token` プロパティを更新して `connect()` および `authenticate()` 関数を呼び出します。
 * `main()` 関数内で `client` インスタンスの `getData()` メンバ関数を呼び出します。
 
-ご覧のとおり、この方法は大規模なコードを扱う場合に非常に便利です。
+ご覧のとおり、この方法は大規模なコードを扱う際に便利です。
 
 ### Run {id="run"}
 
-`apply` と同様に、`run` スコープ関数を使用してオブジェクトを初期化できますが、コード内の特定のタイミングでオブジェクトを初期化し、**かつ**直ちに結果を計算したい場合は `run` を使用する方が適しています。
+`apply` と同様に、`run` スコープ関数を使用してオブジェクトを初期化できますが、`run` はコード内の特定のタイミングでオブジェクトを初期化し、**かつ**直ちに結果を計算する場合に使用するのが適しています。
 
-先ほどの `apply` 関数の例を続けますが、今回はリクエストごとに `connect()` と `authenticate()` 関数がグループ化されて呼び出されるようにしたいとします。
+`apply` 関数の前述の例を続けますが、今回はリクエストごとに呼び出されるように `connect()` と `authenticate()` 関数をグループ化したいとします。
 
-例：
+たとえば：
 
 ```kotlin
 class Client() {
@@ -224,28 +224,28 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-run"}
 
-この例では、以下を行っています。
+この例では：
 
 * `Client` クラスのインスタンスとして `client` を作成します。
 * `client` インスタンスに対して `apply` スコープ関数を使用します。
-* `apply` スコープ関数内に一時的なスコープを作成し、プロパティや関数にアクセスする際に `client` インスタンスを明示的に参照しなくても済むようにします。
-* `token` プロパティを更新するラムダ式を `apply` スコープ関数に渡します。
+* `apply` スコープ関数内に一時的なスコープを作成することで、プロパティや関数にアクセスする際に明示的に `client` インスタンスを参照する必要がなくなります。
+* `apply` スコープ関数にラムダ式を渡し、`token` プロパティを更新します。
 
-`main()` 関数では、以下を行っています。
+`main()` 関数では：
 
-* 型が `String` の `result` 変数を作成します。
+* `String` 型の `result` 変数を作成します。
 * `client` インスタンスに対して `run` スコープ関数を使用します。
-* `run` スコープ関数内に一時的なスコープを作成し、プロパティや関数にアクセスする際に `client` インスタンスを明示的に参照しなくても済むようにします。
-* `connect()`、`authenticate()`、`getData()` 関数を呼び出すラムダ式を `run` スコープ関数に渡します。
-* その結果を `result` 変数に代入します。
+* `run` スコープ関数内に一時的なスコープを作成することで、プロパティや関数にアクセスする際に明示的に `client` インスタンスを参照する必要がなくなります。
+* `run` スコープ関数にラムダ式を渡し、`connect()`、`authenticate()`、および `getData()` 関数を呼び出します。
+* 結果を `result` 変数に代入します。
 
 これで、返された結果をコードの以降の処理で使用できます。
 
 ### Also {id="also"}
 
-オブジェクトを使って追加のアクションを実行し、その後そのオブジェクトを返してコード内で引き続き使用したい場合（ログの記録など）には、`also` スコープ関数を使用します。
+ログの出力など、オブジェクトに対して追加のアクションを実行した後にそのオブジェクトを返し、コード内で引き続き使用したい場合は、`also` スコープ関数を使用します。
 
-次の例を考えてみましょう。
+次の例を考えてみましょう：
 
 ```kotlin
 fun main() {
@@ -261,19 +261,19 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-also-before"}
 
-この例では、以下を行っています。
+この例では：
 
 * 文字列のリストを含む `medals` 変数を作成します。
-* `List<String>` 型を持つ `reversedLongUppercaseMedals` 変数を作成します。
+* `List<String>` 型の `reversedLongUppercaseMedals` 変数を作成します。
 * `medals` 変数に対して `.map()` 拡張関数を使用します。
-* `it` キーワードを介して `medals` 内の各項目を参照し、その項目に対して `.uppercase()` 拡張関数を呼び出すラムダ式を `.map()` 関数に渡します。
+* `.map()` 関数にラムダ式を渡し、`it` キーワード経由で `medals` 内の各項目を参照して `.uppercase()` 拡張関数を呼び出します。
 * `medals` 変数に対して `.filter()` 拡張関数を使用します。
-* `it` キーワードを介して `medals` 内の各項目を参照し、リスト内の項目が4文字を超えているかどうかをチェックする述語（predicate）としてラムダ式を `.filter()` 関数に渡します。
+* `.filter()` 関数に述語（predicate）としてラムダ式を渡し、`it` キーワード経由で `medals` 内の各項目を参照してリストの項目が4文字を超えているかどうかをチェックします。
 * `medals` 変数に対して `.reversed()` 拡張関数を使用します。
-* その結果を `reversedLongUppercaseMedals` 変数に代入します。
+* 結果を `reversedLongUppercaseMedals` 変数に代入します。
 * `reversedLongUppercaseMedals` 変数に含まれるリストを出力します。
 
-関数呼び出しの合間にログ出力を追加して、`medals` 変数に何が起きているかを確認できると便利です。`also` 関数はそれに役立ちます。
+`medals` 変数に何が起きているかを確認するために、関数呼び出しの合間にロギングを追加できると便利です。`also` 関数はそれに役立ちます：
 
 ```kotlin
 fun main() {
@@ -293,21 +293,21 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-also-after"}
 
-現在の例では、以下を行っています。
+今回の例では：
 
 * `medals` 変数に対して `also` スコープ関数を使用します。
-* `also` スコープ関数内に一時的なスコープを作成し、関数パラメータとして使用する際に `medals` 変数を明示的に参照しなくても済むようにします。
-* `it` キーワードを介して `medals` 変数を関数パラメータとして使用し、`println()` 関数を呼び出すラムダ式を `also` スコープ関数に渡します。
+* `also` スコープ関数内に一時的なスコープを作成することで、関数パラメータとして使用する際に明示的に `medals` 変数を参照する必要がなくなります。
+* `also` スコープ関数にラムダ式を渡し、`it` キーワード経由で `medals` 変数を関数パラメータとして使用して `println()` 関数を呼び出します。
 
-`also` 関数はオブジェクトそのものを返すため、ログ記録だけでなく、デバッグ、複数の操作のチェーン、メインのコードフローに影響を与えないその他の副作用操作を実行するのにも役立ちます。
+`also` 関数はオブジェクトそのものを返すため、ロギングだけでなく、デバッグ、複数の操作のチェーン、コードのメインフローに影響を与えないその他の副作用操作を実行するのにも役立ちます。
 
 ### With {id="with"}
 
 他のスコープ関数とは異なり、`with` は拡張関数ではないため、構文が異なります。レシーバオブジェクトを引数として `with` に渡します。
 
-あるオブジェクトに対して複数の関数を呼び出したい場合は、`with` スコープ関数を使用します。
+1つのオブジェクトに対して複数の関数を呼び出したい場合は、`with` スコープ関数を使用します。
 
-この例を考えてみましょう。
+この例を考えてみましょう：
 
 ```kotlin
 class Canvas {
@@ -333,11 +333,11 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-with-before"}
 
-この例では、`rect()`、`circ()`、`text()` の3つのメンバ関数を持つ `Canvas` クラスを作成しています。これらの各メンバ関数は、指定された関数パラメータから構築された文を出力します。
+この例では、`rect()`、`circ()`、`text()` という3つのメンバ関数を持つ `Canvas` クラスを作成します。これらのメンバ関数はそれぞれ、渡された関数パラメータから構築された文を出力します。
 
-この例では、`Canvas` クラスのインスタンスとして `mainMonitorPrimaryBufferBackedCanvas` を作成してから、そのインスタンスに対して異なる関数パラメータを持つ一連のメンバ関数を呼び出しています。
+この例では、`Canvas` クラスのインスタンスとして `mainMonitorPrimaryBufferBackedCanvas` を作成した上で、異なる関数パラメータを指定してインスタンスの一連のメンバ関数を呼び出しています。
 
-このコードが読みにくいことがわかります。`with` 関数を使用すると、コードがすっきりします。
+このコードは読みにくいことがわかります。`with` 関数を使用すると、コードがすっきりと整理されます：
 
 ```kotlin
 class Canvas {
@@ -366,39 +366,33 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-scope-function-with-after"}
 
-この例では、以下を行っています。
+この例では：
 * `mainMonitorSecondaryBufferBackedCanvas` インスタンスをレシーバとして `with` スコープ関数を使用します。
-* `with` スコープ関数内に一時的なスコープを作成し、メンバ関数を呼び出す際に `mainMonitorSecondaryBufferBackedCanvas` インスタンスを明示的に参照しなくても済むようにします。
-* 異なる関数パラメータを持つ一連のメンバ関数を呼び出すラムダ式を `with` スコープ関数に渡します。
+* `with` スコープ関数内に一時的なスコープを作成することで、メンバ関数を呼び出す際に明示的に `mainMonitorSecondaryBufferBackedCanvas` インスタンスを参照する必要がなくなります。
+* `with` スコープ関数にラムダ式を渡し、異なる関数パラメータを持つ一連のメンバ関数を呼び出します。
 
-これでコードがはるかに読みやすくなり、ミスを犯す可能性が低くなります。
+これでコードがはるかに読みやすくなり、ミスをする可能性も低くなります。
 
 ## ユースケースの概要 {id="use-case-overview"}
 
-このセクションでは、Kotlinで使用できるさまざまなスコープ関数と、コードをよりイディオマティックにするためのそれらの主なユースケースについて説明しました。この表をクイックリファレンスとして使用できます。これらの関数をコードで使用するために、関数がどのように動作するかを完全に理解しておく必要はないという点に留意することが重要です。
+このセクションでは、Kotlinで利用可能なさまざまなスコープ関数と、コードをより慣用的にするための主なユースケースについて説明しました。この表をクイックリファレンスとして使用できます。これらの関数をコードで使用するために、その仕組みを完全に理解している必要はない点に留意することが重要です。
 
 | 関数 | `x` へのアクセス方法 | 戻り値 | ユースケース |
 |---|---|---|---|
-| `let` | `it` | ラムダの結果 | コード内でnullチェックを実行し、後で返されたオブジェクトを使って別のアクションを実行する。 |
+| `let` | `it` | ラムダ式の結果 | コード内でnullチェックを行い、後で返されたオブジェクトに対してさらなるアクションを実行する。 |
 | `apply` | `this` | `x` | 作成時にオブジェクトを初期化する。 |
-| `run` | `this` | ラムダの結果 | 作成時にオブジェクトを初期化し、**かつ**結果を計算する。 |
+| `run` | `this` | ラムダ式の結果 | 作成時にオブジェクトを初期化し、**かつ**結果を計算する。 |
 | `also` | `it` | `x` | オブジェクトを返す前に追加のアクションを完了する。 |
-| `with` | `this` | ラムダの結果 | オブジェクトに対して複数の関数を呼び出す。 |
+| `with` | `this` | ラムダ式の結果 | 1つのオブジェクトに対して複数の関数を呼び出す。 |
 
 スコープ関数の詳細については、[スコープ関数](scope-functions.md)を参照してください。
 
 ## 練習問題 {completion-point="true" id="practice"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="安全呼び出しと let を使用した関数の書き換え" id="scope-functions-exercise-1">
+<def title="安全呼び出しとletを使用して関数を書き直す" id="scope-functions-exercise-1">
 
-`.getPriceInEuros()` 関数を、安全呼び出し演算子 `?.` と `let` スコープ関数を使用する単一式関数（single-expression function）として書き換えてください。
-
-<deflist collapsible="true">
-    <def title="ヒント">
-        安全呼び出し演算子 <code>?.</code> を使用して、<code>getProductInfo()</code> 関数から <code>priceInDollars</code> プロパティに安全にアクセスします。次に、<code>let</code> スコープ関数を使用して、<code>priceInDollars</code> の値をユーロに変換します。
-    </def>
-</deflist>
+`.getPriceInEuros()` 関数を、安全呼び出し演算子 `?.` と `let` スコープ関数を使用する単一式関数として書き直してください。
 
 ```kotlin
 data class ProductInfo(val priceInDollars: Double?)
@@ -409,7 +403,7 @@ class Product {
     }
 }
 
-// この関数を書き換えてください
+// この関数を書き直してください
 fun Product.getPriceInEuros(): Double? {
     val info = getProductInfo()
     if (info == null) return null
@@ -434,7 +428,10 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetPriceInEurosTest.kt" validate="false" id="kotlin-tour-scope-functions-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-scope-functions/scope-functions-exercise-1.checks.yaml" id="kotlin-tour-scope-functions-exercise-1"}
+
+> 安全呼び出し演算子 `?.` を使用して、`getProductInfo()` 関数から `priceInDollars` プロパティに安全にアクセスします。次に、`let` スコープ関数を使用して `priceInDollars` の値をユーロに変換します。
+{style="hint"}
 
 ```kotlin
 data class ProductInfo(val priceInDollars: Double?)
@@ -463,12 +460,12 @@ fun main() {
     }
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetPriceInEurosTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-scope-functions-solution-1"}
+{solution="true" id="kotlin-tour-scope-functions-solution-1"}
 
 </def>
-<def title="apply と also のチェーン" id="scope-functions-exercise-2">
+<def title="applyとalsoをチェーンする" id="scope-functions-exercise-2">
 
-ユーザーのメールアドレスを更新する `updateEmail()` 関数があります。`apply` スコープ関数を使用してメールアドレスを更新し、続いて `also` スコープ関数を使用してログメッセージ `Updating email for user with ID: ${it.id}` を出力してください。
+ユーザーのメールアドレスを更新する `updateEmail()` 関数があります。`apply` スコープ関数を使用してメールアドレスを更新し、次に `also` スコープ関数を使用してログメッセージ `Updating email for user with ID: ${it.id}` を出力してください。
 
 ```kotlin
 data class User(val id: Int, var email: String)
@@ -484,7 +481,7 @@ fun main() {
     // Updated User: User(id=1, email=new_email@example.com)
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/UpdateEmailTest.kt" validate="false" id="kotlin-tour-scope-functions-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-scope-functions/scope-functions-exercise-2.checks.yaml" id="kotlin-tour-scope-functions-exercise-2"}
 
 ```kotlin
 data class User(val id: Int, var email: String)
@@ -502,7 +499,7 @@ fun main() {
     // Updated User: User(id=1, email=new_email@example.com)
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/UpdateEmailTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-scope-functions-solution-2"}
+{solution="true" id="kotlin-tour-scope-functions-solution-2"}
 
 </def>
 </deflist>
@@ -511,9 +508,9 @@ fun main() {
 
 <list columns="2" id="tour-nav">
   <li>
-    <a as="button" href="kotlin-tour-intermediate-extension-functions.md" mode="outline" icon="arrow-left" icon-position="left">前のステップ</a>
+    <a as="button" href="kotlin-tour-intermediate-extension-functions.md" mode="outline" icon="arrow-left" icon-position="left">Previous step</a>
   </li>
   <li>
-    <a as="button" href="kotlin-tour-intermediate-lambdas-receiver.md" mode="classic" icon="arrow-right" icon-position="right">次のステップ</a>
+    <a as="button" href="kotlin-tour-intermediate-lambdas-receiver.md" mode="classic" icon="arrow-right" icon-position="right">Next step</a>
   </li>
 </list>

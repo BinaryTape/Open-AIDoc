@@ -237,16 +237,85 @@
         "text": "koog.a2a-protocol",
         "items": [
           {
-            "text": "koog.a2a-server-implementation",
-            "link": "a2a/a2a-server"
+            "text": "koog.getting-started",
+            "link": "a2a/getting-started"
           },
           {
-            "text": "koog.a2a-client-implementation",
-            "link": "a2a/a2a-client"
+            "text": "koog.a2a-server",
+            "items": [
+              {
+                "text": "koog.http-transport",
+                "link": "a2a/server/transport"
+              },
+              {
+                "text": "koog.agent-executor",
+                "link": "a2a/server/agent-executor"
+              },
+              {
+                "text": "koog.responses-and-streaming",
+                "link": "a2a/server/streaming"
+              },
+              {
+                "text": "koog.storage-and-tenants",
+                "link": "a2a/server/storage"
+              },
+              {
+                "text": "koog.push-notifications",
+                "link": "a2a/server/push-notifications"
+              },
+              {
+                "text": "koog.security",
+                "link": "a2a/server/security"
+              },
+              {
+                "text": "koog.shutdown",
+                "link": "a2a/server/shutdown"
+              }
+            ],
+            "link": "a2a/server/index",
+            "collapsed": true
+          },
+          {
+            "text": "koog.a2a-client",
+            "items": [
+              {
+                "text": "koog.calls-and-streaming",
+                "link": "a2a/client/calls"
+              }
+            ],
+            "link": "a2a/client/index",
+            "collapsed": true
+          },
+          {
+            "text": "koog.errors",
+            "link": "a2a/errors"
           },
           {
             "text": "koog.a2a-and-koog-integration",
             "link": "a2a/a2a-koog-integration"
+          },
+          {
+            "text": "koog.migrating-from-0-3",
+            "link": "a2a/migration-from-v0_3"
+          },
+          {
+            "text": "koog.a2a-0-3-deprecated",
+            "items": [
+              {
+                "text": "koog.a2a-0-3-server",
+                "link": "a2a/v0_3/a2a-server"
+              },
+              {
+                "text": "koog.a2a-0-3-client",
+                "link": "a2a/v0_3/a2a-client"
+              },
+              {
+                "text": "koog.a2a-0-3-and-koog-integration",
+                "link": "a2a/v0_3/a2a-koog-integration"
+              }
+            ],
+            "link": "a2a/v0_3/index",
+            "collapsed": true
           }
         ],
         "link": "a2a/index",

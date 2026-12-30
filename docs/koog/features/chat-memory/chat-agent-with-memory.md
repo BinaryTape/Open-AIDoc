@@ -1,21 +1,21 @@
-# 构建具有记忆功能的聊天 Agent
+# 构建带记忆功能的聊天 agent
 
-本指南演示了如何使用 [ChatMemory](index.md) 功能创建一个对话式命令行聊天应用程序，该程序可在多次 Agent 交互中记住先前的消息。
+本指南演示了如何使用 [ChatMemory](index.md) 功能创建一个对话式命令行应用程序，该程序可在多次 agent 交互中记住先前的消息。
 
 该 CLI 应用程序执行以下循环：
 
 - 从控制台读取输入
-- 如果输入不是 `/bye` 且非空，它将使用用户输入和指定的会话 ID 运行 Agent
-- Agent 首先加载该会话 ID 之前的对话历史记录，并将这些消息连同用户输入一起添加到提示中
-- Agent 执行 LLM 交互
-- 在运行结束、返回响应之前，Agent 将完整的对话历史记录存储在指定的会话 ID 下，并将大小限制为最近的 20 条消息
-- 随后应用程序输出 Agent 的响应
+- 如果输入不是 `/bye` 且不为空，则使用用户输入和指定的会话 ID 运行 agent
+- agent 首先加载该会话 ID 之前的对话历史记录，并将这些消息与用户输入一起添加到 prompt 中
+- agent 执行 LLM 交互
+- 在运行结束时、返回响应之前，agent 会将完整的对话历史记录存储在指定的会话 ID 下，并将大小限制为最近的 20 条消息
+- 然后应用程序打印出 agent 的响应
 
-流程图如下：
+示意图如下：
 
 ```mermaid
 graph TB
-    subgraph agent [带有聊天记忆的 Agent]
+    subgraph agent [带聊天记忆的 Agent]
         load[加载聊天历史记录]
         save[保存聊天历史记录]
         llm([LLM 交互])
@@ -30,7 +30,7 @@ graph TB
     
     start --> read
     read --"/bye"--> exit
-    read --"empty"--> read
+    read --"为空"--> read
     read --"用户输入"--> agent
     agent --"Agent 响应"--> print --> read
 ```
@@ -41,14 +41,14 @@ graph TB
 
     --8<-- "quickstart-snippets.md:prerequisites"
 
-    将主要的 [Koog agents 软件包](https://central.sonatype.com/artifact/ai.koog/koog-agents/)和 [chat memory 功能软件包](https://mvnrepository.com/artifact/ai.koog/agents-features-memory)添加为依赖项：
+    添加核心 [Koog agents 软件包](https://central.sonatype.com/artifact/ai.koog/koog-agents/)和 [chat memory 功能软件包](https://mvnrepository.com/artifact/ai.koog/agents-features-memory)作为依赖项：
 
     === "Gradle (Kotlin)"
     
         ```kotlin title="build.gradle.kts"
         dependencies {
-            implementation("ai.koog:koog-agents:1.4.0")
-            implementation("ai.koog:agents-features-memory:1.4.0")
+            implementation("ai.koog:koog-agents:1.5.0")
+            implementation("ai.koog:agents-features-memory:1.5.0")
         }
         ```
     
@@ -56,8 +56,8 @@ graph TB
     
         ```groovy title="build.gradle"
         dependencies {
-            implementation 'ai.koog:koog-agents:1.2.0'
-            implementation 'ai.koog:agents-features-memory:1.2.0'
+            implementation 'ai.koog:koog-agents:1.5.0'
+            implementation 'ai.koog:agents-features-memory:1.5.0'
         }
         ```
     
@@ -67,18 +67,18 @@ graph TB
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>koog-agents-jvm</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
         </dependency>
         <dependency>
             <groupId>ai.koog</groupId>
             <artifactId>agents-features-memory-jvm</artifactId>
-            <version>1.2.0</version>
+            <version>1.5.0</version>
         </dependency>
         ```
 
     --8<-- "quickstart-snippets.md:api-key"
 
-    本页上的示例假设您已设置 `OPENAI_API_KEY` 环境变量。
+    本页中的示例假定你已设置 `OPENAI_API_KEY` 环境变量。
 
 === "Kotlin"
 
@@ -100,7 +100,7 @@ graph TB
                 systemPrompt = "You are a helpful assistant."
             ) {
                 install(ChatMemory) {
-                    windowSize(20) // 仅保留最近 20 条消息
+                    windowSize(20) // 仅保留最近的 20 条消息
                 }
             }
 
@@ -130,7 +130,7 @@ graph TB
                         .llmModel(OpenAIModels.Chat.GPT5_2)
                         .systemPrompt("You are a helpful assistant.")
                         .install(ChatMemory.Feature, config -> {
-                            config.windowSize(20); // 仅保留最近 20 条消息
+                            config.windowSize(20); // 仅保留最近的 20 条消息
                         })
                         .build();
     
@@ -153,15 +153,17 @@ graph TB
 
 ## 实现细节 {id="implementation-details"}
 
-`agent.run()` 的第二个实参是用于标识和区分进行中对话的[会话 ID](index.md#session-ids)。
-在我们的示例中，它是一个常量，因为一次只进行一个对话。
-在实际应用程序中，例如，您可以为与同一用户相关的对话使用单独的唯一 ID。
+`agent.run()` 的第二个实参是用于标识和区分当前进行中对话的[会话 ID](index.md#session-ids)。
+在我们的示例中，它是一个常量，因为一次只有一个对话。
+在实际应用程序中，例如，你可以为与同一用户相关的对话设置单独的唯一 ID。
 
-Agent 使用默认的[历史记录提供程序](index.md#history-providers)，它将对话历史记录存储在内存中。
-这意味着应用程序退出时历史记录将会丢失。
-在实际应用程序中，您应该实现自定义历史记录提供程序，以便将历史记录持久化存储在数据库或文件中。
+agent 使用默认的[历史记录提供程序](index.md#history-providers)，它将对话历史记录存储在内存中。
+这意味着当应用程序退出时，历史记录将会丢失。
+在实际应用程序中，你应该实现一个自定义历史记录提供程序，以便将历史记录持久化存储在数据库或文件中。
 
-`windowSize(20)` [预处理程序](index.md#preprocessors)确保了有限的上下文大小：Agent 最多只存储最近的 20 条消息。如果不进行此限制，提示大小可能会超出上下文限制。
+`windowSize(20)` [预处理程序](index.md#preprocessors)可确保上下文大小受限：
+agent 最多只存储最近的 20 条消息。
+如果不设置此项，prompt 的大小可能会超出上下文限制。
 
 ## 示例会话 {id="example-session"}
 
@@ -176,4 +178,4 @@ You: What's my name?
 Assistant: Your name is Alice!
 ```
 
-尽管每次交互都是一次单独的 Agent 运行，但 Agent 依然正确回答了 "Your name is Alice!"，因为 `ChatMemory` 功能在处理第三条消息之前加载了先前的交流记录。
+尽管每次交互都是一次独立的 agent 运行，但 agent 仍能正确回答 "Your name is Alice!"，这是因为 `ChatMemory` 功能在处理第三条消息之前已加载了较早的交流记录。

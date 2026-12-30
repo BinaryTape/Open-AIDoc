@@ -1,40 +1,44 @@
 [//]: # (title: 使用 JUnit 測試 Compose Multiplatform UI)
 
-Compose Multiplatform 桌面版提供了一個基於 JUnit 與 Jetpack Compose 測試 API 的測試 API。
-有關實作的更多詳細資訊，請參閱 Jetpack Compose 文件中的 [測試您的 Compose 版面配置](https://developer.android.com/develop/ui/compose/testing) 
-指南。
+Compose Multiplatform 桌面版提供了以 JUnit 和 Jetpack Compose 測試 API 為基礎的測試 API。
+有關實作的詳細資訊，請參閱 Jetpack Compose 文件中的[測試 Compose 版面配置](https://developer.android.com/develop/ui/compose/testing)指南。
 
-> 關於在所有支援平台上的 UI 測試功能，請參閱 [測試 Compose Multiplatform UI](compose-test.md) 文章。
+> 有關所有受支援平台上可用的 UI 測試功能，請參閱[測試 Compose Multiplatform UI](compose-test.md)一文。
 >
 {style="tip"}
 
-為了觀察基於 JUnit 的測試實際運作，讓我們從 [Kotlin Multiplatform 精靈](https://kmp.jetbrains.com/) 產生的專案開始。
-如果您是在現有專案中加入測試，您可能需要將路徑和指令中的 `shared` 替換為您正在測試的模組名稱。
+本頁的說明遵循由 [Kotlin Multiplatform 精靈](https://kmp.jetbrains.com/)為包含桌面目標的專案所產生的專案結構。如果您要將測試新增至現有專案，請將路徑和指令中的 `shared` 替換為您正在測試的模組名稱。
 
-建立測試原始碼集並加入必要的相依性：
+若要設定並執行以 JUnit 為基礎的測試：
 
-1. 建立一個測試目錄：`shared/src/desktopTest/kotlin`。
-2. 在 `shared/build.gradle.kts` 檔案中，加入以下相依性：
+1. 建立桌面測試目錄：`shared/src/jvmTest/kotlin`。
+   如果您在精靈中選取了 **Include tests** 選項，該目錄便已存在。
+2. 在 `gradle/libs.versions.toml` 檔案中，將以 JUnit 為基礎的 UI 測試程式庫新增至 `[libraries]` 區段：
+
+   ```toml
+   [libraries]
+   compose-uiTestJunit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "composeMultiplatform" }
+   ```
+
+3. 在 `shared/build.gradle.kts` 檔案中，將以下相依性新增至 `jvmTest` 原始碼集：
 
    ```kotlin
    kotlin { 
        //...
        sourceSets { 
            //...
-           val desktopTest by getting { 
-               dependencies {
-                   implementation(compose.desktop.uiTestJUnit4)
-                   implementation(compose.desktop.currentOs)
-               }
+           jvmTest.dependencies {
+               implementation(libs.compose.uiTestJunit4)
            }
        }
    }
    ```
 
-3. 建立一個名為 `ExampleTest.kt` 的測試檔案，並將以下程式碼複製到其中：
+4. 在 `shared/src/jvmTest/kotlin` 目錄中，建立一個 `ExampleTest.kt` 檔案並將以下程式碼複製到其中：
 
     ```kotlin
-    import androidx.compose.material.*
+    import androidx.compose.material3.Button
+    import androidx.compose.material3.Text
     import androidx.compose.runtime.*
     import androidx.compose.ui.Modifier
     import androidx.compose.ui.test.*
@@ -49,7 +53,7 @@ Compose Multiplatform 桌面版提供了一個基於 JUnit 與 Jetpack Compose �
     
         @Test
         fun myTest(){
-            // 宣告一個模擬 UI 以展示 API 呼叫
+            // 宣告模擬 UI 以示範 API 呼叫
             //
             // 替換為您自己的宣告以測試專案中的程式碼
             rule.setContent {
@@ -67,7 +71,7 @@ Compose Multiplatform 桌面版提供了一個基於 JUnit 與 Jetpack Compose �
                 }
             }
     
-            // 使用基於 JUnit 測試 API 的斷言和操作來測試宣告的 UI
+            // 使用以 JUnit 為基礎的測試 API 之斷言與操作來測試宣告的 UI
             rule.onNodeWithTag("text").assertTextEquals("Hello")
             rule.onNodeWithTag("button").performClick()
             rule.onNodeWithTag("text").assertTextEquals("Compose")
@@ -75,13 +79,14 @@ Compose Multiplatform 桌面版提供了一個基於 JUnit 與 Jetpack Compose �
     }
     ```
 
-4. 若要執行測試，請點擊 `myTest()` 函式旁邊邊欄中的執行圖示，或在終端中執行以下指令：
+5. 若要執行測試，請點擊 `myTest()` 函式旁邊欄中的執行圖示，或在終端中執行以下指令：
 
    ```shell
-   ./gradlew desktopTest
+   ./gradlew :shared:jvmTest
    ```
    
-## 接續步驟 {id="what-s-next"}
+## 後續步驟 {id="what-s-next"}
 
-* 了解如何 [建立與執行多平台測試](multiplatform-run-tests.md)。
-* 有關 Kotlin 專案中基於 JUnit 測試的一般概覽，請參閱 [在 JVM 中使用 JUnit 測試程式碼](https://kotlinlang.org/docs/jvm-test-using-junit.html) 教學。
+* 使用[通用測試 API](compose-test.md) 編寫可在所有平台上執行的 UI 測試。
+* 了解如何[建立與執行多平台測試](multiplatform-run-tests.md)。
+* 有關在 Kotlin 專案中進行以 JUnit 為基礎之測試的整體概述，請參閱[在 JVM 中使用 JUnit 測試程式碼](https://kotlinlang.org/docs/jvm-test-using-junit.html)教學。

@@ -2,20 +2,20 @@
 
 <no-index/>
 
-初級ツアーでは、コード内で `null` 値を処理する方法を学びました。この章では、Null安全（Null safety）機能の一般的なユースケースと、それらを最大限に活用する方法について説明します。
+初心者向けツアーでは、コード内で `null` 値を扱う方法を学びました。本章では、Null安全機能の一般的なユースケースと、それらを最大限に活用する方法について解説します。
 
 ## スマートキャストと安全なキャスト {id="smart-casts-and-safe-casts"}
 
-Kotlinでは、明示的に宣言しなくても型を推論できる場合があります。変数やオブジェクトを特定の型に属しているかのように扱うようKotlinに指示する処理を、**キャスト（casting）**と呼びます。型が推論された場合のように自動的にキャストされる場合、それは**スマートキャスト（smart casting）**と呼ばれます。
+Kotlin は、明示的な宣言がなくても型を推論できる場合があります。変数やオブジェクトを特定の型に属しているかのように扱うよう Kotlin に指示する処理を、**キャスト（casting）**と呼びます。型推論時などのように、型が自動的にキャストされる処理は**スマートキャスト（smart casting）**と呼ばれます。
 
 ### is および !is 演算子 {id="is-and-is-operators"}
 
-キャストがどのように機能するかを見る前に、オブジェクトが特定の型であるかどうかを確認する方法を見てみましょう。これには、`when` や `if` 条件式とともに `is` および `!is` 演算子を使用できます。
+キャストの仕組みを詳しく見る前に、オブジェクトが特定の型であるかどうかを確認する方法を見てみましょう。これには、`when` や `if` 条件式で `is` および `!is` 演算子を使用できます。
 
-* `is` は、オブジェクトがその型であるかどうかをチェックし、Boolean値を返します。
-* `!is` は、オブジェクトがその型**ではない**かどうかをチェックし、Boolean値を返します。
+* `is` は、オブジェクトがその型であるかどうかをチェックし、Boolean 値を返します。
+* `!is` は、オブジェクトがその型で**ない**かどうかをチェックし、Boolean 値を返します。
 
-例:
+例：
 
 ```kotlin
 fun printObjectType(obj: Any) {
@@ -46,13 +46,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-casts"}
 
-> `when` 条件式を `is` および `!is` 演算子とともに使用する例は、[オープンクラスとその他の特殊なクラス](kotlin-tour-intermediate-open-special-classes.md#sealed-classes)の章ですでに確認しました。
+> [オープンなクラスとその他の特別なクラス](kotlin-tour-intermediate-open-special-classes.md#sealed-classes)の章で、`is` および `!is` 演算子を使った `when` 条件式の使用例をすでに見ました。
 > 
 {style="tip"}
 
 ### as および as? 演算子 {id="as-and-as-operators"}
 
-オブジェクトを別の型に明示的に*キャスト*するには、`as` 演算子を使用します。これには、null許容型からその非null型へのキャストも含まれます。キャストが不可能な場合、プログラムは**実行時（at runtime）**にクラッシュします。そのため、これは**安全ではない（unsafe）**キャスト演算子と呼ばれます。
+オブジェクトを明示的に他の型へ*キャスト*するには、`as` 演算子を使用します。これには、nullable（null許容）型からその非 null 対応型へのキャストも含まれます。キャストが不可能な場合、プログラムは**実行時（at runtime）**にクラッシュします。そのため、これは**アンセーフ（unsafe）**キャスト演算子と呼ばれます。
 
 ```kotlin
 fun main() {
@@ -60,14 +60,14 @@ fun main() {
     val a: String? = null
     val b = a as String
 
-    // 実行時エラーが発生
+    // 実行時にエラーが発生する
     print(b)
 //sampleEnd
 }
 ```
 {kotlin-runnable="true" validate="false" id="kotlin-tour-null-safety-as-operator"}
 
-オブジェクトを非null型に明示的にキャストしつつ、失敗時にエラーをスローする代わりに `null` を返したい場合は、`as?` 演算子を使用します。`as?` 演算子は失敗してもエラーを発生させないため、**安全な（safe）**演算子と呼ばれます。
+オブジェクトを非 null 型に明示的にキャストしつつ、失敗時にエラーをスローする代わりに `null` を返したい場合は、`as?` 演算子を使用します。`as?` 演算子は失敗してもエラーを発生させないため、**セーフ（safe）**キャスト演算子と呼ばれます。
 
 ```kotlin
 fun main() {
@@ -83,7 +83,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-safe-operator"}
 
-`as?` 演算子をElvis演算子 `?:` と組み合わせることで、複数行のコードを1行に短縮できます。たとえば、次の `calculateTotalStringLength()` 関数は、混在したリストに含まれるすべての文字列の長さの合計を計算します。
+`as?` 演算子とエルビス演算子 `?:` を組み合わせることで、複数行のコードを1行にまとめることができます。たとえば、次の `calculateTotalStringLength()` 関数は、混在したリストに含まれるすべての文字列の長さの合計を計算します。
 
 ```kotlin
 fun calculateTotalStringLength(items: List<Any>): Int {
@@ -93,7 +93,7 @@ fun calculateTotalStringLength(items: List<Any>): Int {
         totalLength += if (item is String) {
             item.length
         } else {
-            0  // String 以外の要素には 0 を加算
+            0  // String 以外のアイテムには 0 を加算
         }
     }
 
@@ -103,14 +103,14 @@ fun calculateTotalStringLength(items: List<Any>): Int {
 
 この例では：
 
-* `totalLength` 変数をカウンターとして使用しています。
-* `for` ループを使用してリスト内のすべての要素を反復処理しています。
-* `if` と `is` 演算子を使用して、現在の要素が文字列であるかどうかをチェックしています：
+* カウンターとして `totalLength` 変数を使用します。
+* `for` ループを使用して、リスト内のすべてのアイテムを反復処理します。
+* `if` と `is` 演算子を使用して、現在のアイテムが文字列であるかどうかをチェックします：
   * 文字列である場合、文字列の長さがカウンターに加算されます。
   * 文字列でない場合、カウンターはインクリメントされません。
 * `totalLength` 変数の最終的な値を返します。
 
-このコードは次のように短縮できます：
+このコードは次のように短縮できます。
 
 ```kotlin
 fun calculateTotalStringLength(items: List<Any>): Int {
@@ -118,15 +118,15 @@ fun calculateTotalStringLength(items: List<Any>): Int {
 }
 ```
 
-この例では [`.sumOf()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/sum-of.html) 拡張関数を使用し、以下を行うラムダ式を渡しています：
+この例では、[`.sumOf()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/sum-of.html) 拡張関数を使用し、以下を行うラムダ式を渡しています：
 
-* リスト内の各要素に対して、`as?` を使用して `String` への安全なキャストを実行します。
-* 安全な呼び出し `?.` を使用して、呼び出し結果が `null` でない場合に `length` プロパティにアクセスします。
-* 安全な呼び出しが `null` を返した場合に、Elvis演算子 `?:` を使用して `0` を返します。
+* リスト内の各アイテムについて、`as?` を使用して `String` への安全なキャストを実行します。
+* 呼び出し結果が `null` 値でない場合に、安全呼び出し `?.` を使用して `length` プロパティにアクセスします。
+* 安全呼び出しが `null` 値を返した場合に、エルビス演算子 `?:` を使用して `0` を返します。
 
-## Null値とコレクション {id="null-values-and-collections"}
+## Null 値とコレクション {id="null-values-and-collections"}
 
-Kotlinでは、コレクションを扱う際に `null` 値の処理や不要な要素のフィルタリングが必要になることがよくあります。Kotlinには、リスト、セット、マップなどのコレクションを操作する際に、クリーンで効率的かつNull安全なコードを書くための便利な関数が用意されています。
+Kotlin でコレクションを扱う際、`null` 値の処理や不要な要素のフィルタリングが頻繁に必要になります。Kotlin には、リスト、セット、マップ、その他のコレクション型を扱う際に、クリーンで効率的、かつ Null 安全なコードを書くための便利な関数が用意されています。
 
 リストから `null` 値をフィルタリングするには、[`filterNotNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/filter-not-null.html) 関数を使用します：
 
@@ -144,7 +144,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-filternotnull"}
 
-リストの作成時に直接 `null` 値のフィルタリングを行いたい場合は、[`listOfNotNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/list-of-not-null.html) 関数を使用します：
+リストを作成する際に `null` 値のフィルタリングを直接行いたい場合は、[`listOfNotNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/list-of-not-null.html) 関数を使用します：
 
 ```kotlin
 fun main() {
@@ -164,27 +164,27 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-listofnotnull"}
 
-これら両方の例において、すべての要素が `null` 値である場合は空のリストが返されます。
+これら両方の例において、すべてのアイテムが `null` 値の場合は空のリストが返されます。
 
-Kotlinには、コレクション内の値を検索するための関数も用意されています。値が見つからない場合、エラーを発生させる代わりに `null` 値を返します：
+Kotlin には、コレクション内の値を検索するための関数も用意されています。値が見つからない場合、これらはエラーを発生させる代わりに `null` 値を返します：
 
-* [`maxOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/max-or-null.html) は最大値を見つけます。存在しない場合は `null` 値を返します。
-* [`minOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/min-or-null.html) は最小値を見つけます。存在しない場合は `null` 値を返します。
+* [`maxOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/max-or-null.html) は最大値を検索します。存在しない場合は `null` 値を返します。
+* [`minOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/min-or-null.html) は最小値を検索します。存在しない場合は `null` 値を返します。
 
-例:
+例：
 
 ```kotlin
 fun main() {
 //sampleStart
-    // 1週間にわたって記録された気温
+    // 1週間に記録された気温
     val temperatures = listOf(15, 18, 21, 21, 19, 17, 16)
   
-    // その週の最高気温を見つける
+    // その週の最高気温を検索
     val maxTemperature = temperatures.maxOrNull()
     println("Highest temperature recorded: ${maxTemperature ?: "No data"}")
     // Highest temperature recorded: 21
 
-    // その週の最低気温を見つける
+    // その週の最低気温を検索
     val minTemperature = temperatures.minOrNull()
     println("Lowest temperature recorded: ${minTemperature ?: "No data"}")
     // Lowest temperature recorded: 15
@@ -193,18 +193,18 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-collections"}
 
-この例では、関数が `null` 値を返した場合に出力する文を指定するためにElvis演算子 `?:` を使用しています。
+この例では、関数が `null` 値を返した場合に出力する文字列を指定するために、エルビス演算子 `?:` を使用しています。
 
-> `maxOrNull()` および `minOrNull()` 関数は、`null` 値を**含まない**コレクションで使用するように設計されています。そうでない場合、関数が目的の値を見つけられなかったのか、それとも `null` 値を見つけたのかを区別できないためです。
+> `maxOrNull()` および `minOrNull()` 関数は、`null` 値を含ま**ない**コレクションで使用するように設計されています。そうでない場合、関数が目的の値を見つけられなかったのか、それとも `null` 値を見つけたのかを判別できなくなります。
 >
 {style="note"}
 
-ラムダ式とともに [`singleOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/single-or-null.html) 関数を使用すると、条件に一致する単一の要素を検索できます。一致する要素が存在しないか、複数存在する場合、この関数は `null` 値を返します：
+条件に一致する単一のアイテムを検索するには、ラムダ式を指定した [`singleOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/single-or-null.html) 関数を使用できます。一致するアイテムが存在しないか、複数存在する場合、この関数は `null` 値を返します：
 
 ```kotlin
 fun main() {
 //sampleStart
-    // 1週間にわたって記録された気温
+    // 1週間に記録された気温
     val temperatures = listOf(15, 18, 21, 21, 19, 17, 16)
 
     // ちょうど30度の日が1日だけあったかチェック
@@ -216,13 +216,13 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-singleornull"}
 
-> `singleOrNull()` 関数は、`null` 値を**含まない**コレクションで使用するように設計されています。
+> `singleOrNull()` 関数は、`null` 値を含ま**ない**コレクションで使用するように設計されています。
 >
 {style="note"}
 
-一部の関数は、ラムダ式を使用してコレクションを変換し、目的を果たせない場合には `null` 値を返します。
+ラムダ式を使用してコレクションを変換し、目的を達成できない場合に `null` 値を返す関数もあります。
 
-ラムダ式でコレクションを変換し、`null` でない最初の値を返すには、[`firstNotNullOfOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first-not-null-of-or-null.html) 関数を使用します。該当する値が存在しない場合、この関数は `null` 値を返します：
+ラムダ式でコレクションを変換し、`null` でない最初の値を返すには、[`firstNotNullOfOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first-not-null-of-or-null.html) 関数を使用します。そのような値が存在しない場合、関数は `null` 値を返します：
 
 ```kotlin
 fun main() {
@@ -243,7 +243,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-firstnotnullofornull"}
 
-ラムダ式を使用してコレクションの各要素を順次処理し、累積値を作成する（またはコレクションが空の場合は `null` 値を返す）には、[`reduceOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/reduce-or-null.html) 関数を使用します：
+ラムダ式を使用して各コレクションアイテムを順番に処理し、累積値を作成する（またはコレクションが空の場合は `null` 値を返す）には、[`reduceOrNull()`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/reduce-or-null.html) 関数を使用します：
 
 ```kotlin
 fun main() {
@@ -265,31 +265,31 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-null-safety-reduceornull"}
 
-この例でも、関数が `null` 値を返した場合に出力する文を指定するためにElvis演算子 `?:` を使用しています。
+この例でも、関数が `null` 値を返した場合に出力する文字列を指定するために、エルビス演算子 `?:` を使用しています。
 
-> `reduceOrNull()` 関数は、`null` 値を**含まない**コレクションで使用するように設計されています。
+> `reduceOrNull()` 関数は、`null` 値を含ま**ない**コレクションで使用するように設計されています。
 >
 {style="note"}
 
-コードをより安全にするために使用できる関数については、Kotlinの[標準ライブラリ](https://kotlinlang.org/api/core/kotlin-stdlib/)を調べてみてください。
+Kotlin の[標準ライブラリ](https://kotlinlang.org/api/core/kotlin-stdlib/)を探索して、コードをより安全にするために使用できる関数をさらに見つけてみてください。
 
-## アーリーリターンとElvis演算子 {id="early-returns-and-the-elvis-operator"}
+## 早期リターンとエルビス演算子 {id="early-returns-and-the-elvis-operator"}
 
-初級ツアーでは、ある時点以降の関数の処理を停止するために[アーリーリターン（early return）](kotlin-tour-functions.md#early-returns-in-functions)を使用する方法を学びました。Elvis演算子 `?:` をアーリーリターンと組み合わせて使用することで、関数内の事前条件をチェックできます。このアプローチはネストしたチェックを使用する必要がないため、コードを簡潔に保つ優れた方法です。コードの複雑さが軽減されるため、メンテナンスも容易になります。例：
+初心者向けツアーでは、特定のポイント以降の処理を停止させるための[早期リターン](kotlin-tour-functions.md#early-returns-in-functions)の使い方を学びました。関数内で前提条件をチェックするために、エルビス演算子 `?:` を早期リターンと組み合わせて使用できます。このアプローチではネストしたチェックを使用する必要がないため、コードを簡潔に保つのに最適です。コードの複雑さが軽減されるため、メンテナンスも容易になります。たとえば：
 
 ```kotlin
 data class User(
     val id: Int,
     val name: String,
-    // 友達のユーザーIDのリスト
+    // 友人のユーザーIDリスト
     val friends: List<Int>
 )
 
-// ユーザーの友達の数を取得する関数
+// ユーザーの友人数を取得する関数
 fun getNumberOfFriends(users: Map<Int, User>, userId: Int): Int {
     // ユーザーを取得、見つからない場合は -1 を返す
     val user = users[userId] ?: return -1
-    // 友達の数を返す
+    // 友人数を返す
     return user.friends.size
 }
 
@@ -314,20 +314,20 @@ fun main() {
 
 この例では：
 
-* ユーザーの `id`、`name`、および友達のリストのプロパティを持つ `User` データクラスがあります。
+* ユーザーの `id`、`name`、および友人のリストをプロパティに持つ `User` データクラスがあります。
 * `getNumberOfFriends()` 関数は：
-  * `User` インスタンスのマップと、整数としてのユーザーIDを受け取ります。
-  * 指定されたユーザーIDで `User` インスタンスのマップの値にアクセスします。
-  * マップの値が `null` 値である場合、Elvis演算子を使用して値 `-1` で関数から早期リターン（アーリーリターン）します。
+  * `User` インスタンスのマップと、整数としてのユーザー ID を受け取ります。
+  * 指定されたユーザー ID を使用して、`User` インスタンスのマップの値にアクセスします。
+  * マップの値が `null` 値の場合、エルビス演算子を使用して値 `-1` で関数を早期リターンします。
   * マップから見つかった値を `user` 変数に代入します。
-  * `size` プロパティを使用して、ユーザーの友達リスト内の友達の数を返します。
+  * `size` プロパティを使用して、ユーザーの友人リスト内の友人数を返します。
 * `main()` 関数は：
-  * 3つの `User` インスタンスを作成します。
-  * これらの `User` インスタンスのマップを作成し、`users` 変数に代入します。
-  * `users` 変数に対して値 `1` および `2` で `getNumberOfFriends()` 関数を呼び出し、`"Alice"` には2人の友達、`"Bob"` には1人の友達を返します。
-  * `users` 変数に対して値 `4` で `getNumberOfFriends()` 関数を呼び出し、値 `-1` で早期リターンをトリガーします。
+  * 3つの `User` インスタンスを作成します。 
+  * これらの `User` インスタンスのマップを作成し、`users` 変数に代入します。 
+  * 値 `1` および `2` を指定して `users` 変数に対して `getNumberOfFriends()` 関数を呼び出し、`"Alice"` には2人の友人を、`"Bob"` には1人の友人を返します。
+  * 値 `4` を指定して `users` 変数に対して `getNumberOfFriends()` 関数を呼び出し、早期リターンがトリガーされて値 `-1` が返されます。
 
-アーリーリターンを使わなくてもコードをより簡潔に書けることに気づくかもしれません。しかし、そのアプローチでは `users[userId]` が `null` 値を返す可能性があるため、複数の安全な呼び出しが必要になり、コードがわずかに読みにくくなります：
+早期リターンを使わなくてもコードをより簡潔に書けることに気づくかもしれません。しかし、そのアプローチでは `users[userId]` が `null` 値を返す可能性があるため、複数の安全呼び出しが必要となり、コードがやや読みにくくなります：
 
 ```kotlin
 fun getNumberOfFriends(users: Map<Int, User>, userId: Int): Int {
@@ -337,25 +337,23 @@ fun getNumberOfFriends(users: Map<Int, User>, userId: Int): Int {
 ```
 {validate="false"}
 
-この例ではElvis演算子で1つの条件のみをチェックしていますが、クリティカルなエラーパスをカバーするために複数のチェックを追加することもできます。Elvis演算子を使用したアーリーリターンは、プログラムが不要な処理を行うのを防ぎ、`null` 値や無効なケースが検出されたらすぐに停止することで、コードをより安全にします。
+この例ではエルビス演算子で1つの条件のみをチェックしていますが、クリティカルなエラーパスを網羅するために複数のチェックを追加できます。エルビス演算子を伴う早期リターンは、プログラムが無駄な処理を行うのを防ぎ、`null` 値や無効なケースが検出された時点で即座に停止することで、コードをより安全にします。
 
-コード内で `return` を使用する方法の詳細については、[リターンとジャンプ](returns.md)を参照してください。
+コード内での `return` の使い方の詳細については、[リターンとジャンプ](returns.md)を参照してください。
 
 ## 演習 {completion-point="true" id="practice"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="安全なキャストとElvis演算子でユーザーデータを検証する" id="null-safety-exercise-1">
+<def title="安全なキャストとエルビス演算子によるユーザーデータの検証" id="null-safety-exercise-1">
 
-あなたは、ユーザーがさまざまな種類の通知を有効または無効にできるアプリの通知システムを開発しています。
-次の条件を満たすように `getNotificationPreferences()` 関数を完成させてください：
+ユーザーがさまざまな種類の通知を有効化または無効化できるアプリの通知システムを開発しています。`getNotificationPreferences()` 関数を完成させ、以下を満たすようにしてください：
 
-1. `validUser` 変数で `as?` 演算子を使用して、`user` が `User` クラスのインスタンスであるかどうかをチェックします。そうでない場合は、空のリストを返します。
-2. `userName` 変数でElvis `?:` 演算子を使用して、ユーザーの名前が `null` の場合はデフォルトで `"Guest"` になるようにします。
-3. 最後のreturn文では、`.takeIf()` 関数を使用して、有効になっている場合にのみメールおよびSMSの通知設定を含めます。
-4. `main()` 関数が正常に実行され、期待される出力が表示されるようにします。
+1. `validUser` 変数は `as?` 演算子を使用して `user` が `User` クラスのインスタンスであるかどうかをチェックします。そうでない場合は、空のリストを返します。
+2. `userName` 変数はエルビス `?:` 演算子を使用して、ユーザーの名前が `null` の場合にデフォルトで `"Guest"` になるようにします。
+3. 最後の return 文は `.takeIf()` 関数を使用して、有効になっている場合のみメールおよび SMS の通知設定を含めるようにします。
+4. `main()` 関数が正常に実行され、期待通りの出力が得られます。
 
-> [`takeIf()` 関数](scope-functions.md#takeif-and-takeunless)は、指定された条件がtrueの場合は元の値を返し、
-> そうでない場合は `null` を返します。例:
+> [`takeIf()` 関数](scope-functions.md#takeif-and-takeunless)は、指定された条件が true の場合は元の値を返し、それ以外の場合は `null` を返します。たとえば：
 >
 > ```kotlin
 > fun main() {
@@ -364,8 +362,7 @@ fun getNumberOfFriends(users: Map<Int, User>, userId: Int): Int {
 >     // ユーザーにアクティブなセッションがある
 >     val hasSession = true
 > 
->     // ユーザーがログインしており、かつアクティブなセッションがある場合に
->     // ダッシュボードへのアクセスを許可する
+>     // ユーザーがログインしており、アクティブなセッションがある場合にダッシュボードへのアクセスを許可する
 >     val canAccessDashboard = userIsLoggedIn.takeIf { hasSession }
 > 
 >     println(canAccessDashboard ?: "Access denied")
@@ -379,10 +376,10 @@ fun getNumberOfFriends(users: Map<Int, User>, userId: Int): Int {
 data class User(val name: String?)
 
 fun getNotificationPreferences(user: Any, emailEnabled: Boolean, smsEnabled: Boolean): List<String> {
-    val validUser = // ここにコードを書いてください
-    val userName = // ここにコードを書いてください
+    val validUser = // Write your code here
+    val userName = // Write your code here
 
-    return listOfNotNull( /* ここにコードを書いてください */)
+    return listOfNotNull( /* Write your code here */)
 }
 
 fun main() {
@@ -398,7 +395,7 @@ fun main() {
     // []
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetNotificationPreferencesTest.kt" validate="false" id="kotlin-tour-null-safety-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-null-safety/null-safety-exercise-1.checks.yaml" id="kotlin-tour-null-safety-exercise-1"}
 
 ```kotlin
 data class User(val name: String?)
@@ -426,12 +423,12 @@ fun main() {
     // []
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetNotificationPreferencesTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-null-safety-solution-1"}
+{solution="true" id="kotlin-tour-null-safety-solution-1"}
 
 </def>
-<def title="singleOrNull() を使用してアクティブなサブスクリプションを1つ見つける" id="null-safety-exercise-2">
+<def title="singleOrNull() を使用して単一のアクティブなサブスクリプションを検索する" id="null-safety-exercise-2">
 
-あなたは、ユーザーが複数のサブスクリプションを持つことができるものの、**同時にアクティブにできるのは1つだけ**であるサブスクリプション型ストリーミングサービスで作業しています。`getActiveSubscription()` 関数を完成させ、`singleOrNull()` 関数と述語（プレディケート）を使用して、アクティブなサブスクリプションが複数ある場合に `null` 値を返すようにしてください：
+ユーザーが複数のサブスクリプションを保持できるものの、**同時にアクティブにできるのは1つだけ**というサブスクリプション制ストリーミングサービスを担当しています。`getActiveSubscription()` 関数を完成させ、述語（predicate）を伴う `singleOrNull()` 関数を使用して、アクティブなサブスクリプションが複数ある場合に `null` 値を返すようにしてください：
 
 ```kotlin
 data class Subscription(val name: String, val isActive: Boolean)
@@ -456,7 +453,7 @@ fun main() {
     // null
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveSubscriptionTest.kt" validate="false" id="kotlin-tour-null-safety-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-null-safety/null-safety-exercise-2.checks.yaml" id="kotlin-tour-null-safety-exercise-2"}
 
 ```kotlin
 data class Subscription(val name: String, val isActive: Boolean)
@@ -483,7 +480,7 @@ fun main() {
     // null
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveSubscriptionTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 1" id="kotlin-tour-null-safety-solution-2-1"}
+{solution="true" id="kotlin-tour-null-safety-solution-2-1"}
 
 ```kotlin
 data class Subscription(val name: String, val isActive: Boolean)
@@ -509,18 +506,22 @@ fun main() {
     // null
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveSubscriptionTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 2" id="kotlin-tour-null-safety-solution-2-2"}
+{solution="true" id="kotlin-tour-null-safety-solution-2-2"}
 
 </def>
 <def title="mapNotNull() を使用してアクティブなユーザー名をフィルタリングする" id="null-safety-exercise-3">
 
-あなたは、ユーザーがユーザー名とアカウントステータスを持つソーシャルメディアプラットフォームで作業しています。現在アクティブなユーザー名のリストを確認したいと考えています。[`mapNotNull()` 関数](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/map-not-null.html)に述語を指定して、ユーザーがアクティブな場合はユーザー名を返し、そうでない場合は `null` 値を返すように `getActiveUsernames()` 関数を完成させてください：
+ユーザー名とアカウントステータスを持つユーザーが存在するソーシャルメディアプラットフォームを担当しています。現在アクティブなユーザー名のリストを確認したいと考えています。`getActiveUsernames()` 関数を完成させ、[`mapNotNull()` 関数](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/map-not-null.html)に、アクティブな場合はユーザー名を返し、そうでない場合は `null` 値を返す述語を設定してください：
+
+> 演習1と同様に、ユーザーがアクティブかどうかをチェックする際に [`takeIf()` 関数](scope-functions.md#takeif-and-takeunless)を使用できます。
+>
+{style="tip"}
 
 ```kotlin
 data class User(val username: String, val isActive: Boolean)
 
 fun getActiveUsernames(users: List<User>): List<String> {
-    return users.mapNotNull { /* ここにコードを書いてください */ }
+    return users.mapNotNull { /* Write your code here */ }
 }
 
 fun main() {
@@ -534,11 +535,7 @@ fun main() {
     // [alice123, charlie99]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveUsernamesTest.kt" validate="false" id="kotlin-tour-null-safety-exercise-3"}
-
-> 演習1と同様に、ユーザーがアクティブかどうかをチェックする際に [`takeIf()` 関数](scope-functions.md#takeif-and-takeunless)を使用できます。
->
-{ style = "tip" }
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-null-safety/null-safety-exercise-3.checks.yaml" id="kotlin-tour-null-safety-exercise-3"}
 
 ```kotlin
 data class User(val username: String, val isActive: Boolean)
@@ -560,7 +557,7 @@ fun main() {
     // [alice123, charlie99]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveUsernamesTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 1" id="kotlin-tour-null-safety-solution-3-1"}
+{solution="true" id="kotlin-tour-null-safety-solution-3-1"}
 
 ```kotlin
 data class User(val username: String, val isActive: Boolean)
@@ -579,25 +576,25 @@ fun main() {
     // [alice123, charlie99]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/GetActiveUsernamesTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例 2" id="kotlin-tour-null-safety-solution-3-2"}
+{solution="true" id="kotlin-tour-null-safety-solution-3-2"}
 
 </def>
-<def title="アーリーリターンとElvis演算子で在庫を検証する" id="null-safety-exercise-4">
+<def title="早期リターンとエルビス演算子による在庫の検証" id="null-safety-exercise-4">
 
-あなたは、ECプラットフォームの在庫管理システムで作業しています。販売処理を行う前に、利用可能な在庫に基づいて製品の要求数量が有効であるかどうかを確認する必要があります。
+Eコマースプラットフォームの在庫管理システムを担当しています。販売を処理する前に、利用可能な在庫に基づいて製品のリクエスト数量が有効かどうかを確認する必要があります。
 
-アーリーリターンとElvis演算子（該当する場合）を使用して、以下をチェックするように `validateStock()` 関数を完成させてください：
+`validateStock()` 関数を完成させ、早期リターンとエルビス演算子（適用可能な場合）を使用して以下をチェックするようにしてください：
 
 * `requested` 変数が `null` である。
 * `available` 変数が `null` である。
 * `requested` 変数が負の値である。
 * `requested` 変数の数量が `available` 変数の数量より大きい。
 
-上記のいずれの場合でも、関数は値 `-1` で早期リターンしなければなりません。
+上記すべてのケースにおいて、関数は値 `-1` で早期リターンしなければなりません。
 
 ```kotlin
 fun validateStock(requested: Int?, available: Int?): Int {
-    // ここにコードを書いてください
+    // Write your code here
 }
 
 fun main() {
@@ -609,7 +606,7 @@ fun main() {
     // -1
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/ValidateStockTest.kt" validate="false" id="kotlin-tour-null-safety-exercise-4"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-null-safety/null-safety-exercise-4.checks.yaml" id="kotlin-tour-null-safety-exercise-4"}
 
 ```kotlin
 fun validateStock(requested: Int?, available: Int?): Int {
@@ -631,7 +628,7 @@ fun main() {
     // -1
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/ValidateStockTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-null-safety-solution-4"}
+{solution="true" id="kotlin-tour-null-safety-solution-4"}
 
 </def>
 </deflist>

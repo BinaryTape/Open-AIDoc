@@ -1,17 +1,72 @@
 # 可观测性
 
-Spring AI 基于 Spring 生态系统中的可观测性功能，为与 AI 相关的操作提供洞察。它为其核心组件提供指标和跟踪功能：`ChatClient`（包括 `Advisor`）、`ChatModel`、`EmbeddingModel`、`ImageModel` 和 `VectorStore`。
+Spring AI 会为每个 AI 操作记录一次 [Micrometer observation](https://docs.micrometer.io/micrometer/reference/observation.html)。
+Spring Boot 会将每个 observation 转换为定时器指标（timer metric），并且在启用跟踪时将其转换为 span。
+模型调用还会统计它们所使用的 token 数量。
 
-请参阅 [Spring Boot Metrics](https://docs.spring.io/spring-boot/reference/actuator/metrics.html) 与 [Spring Boot Tracing](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) 文档，在你的应用程序中启用指标与跟踪支持。
+## 被观测的内容 {#_what_is_observed}
 
-::: info
-低基数键将同时添加到指标和跟踪中，而高基数键仅会添加到跟踪中。
+| 组件 | Observation 名称 | 可记录或导出的内容 |
+| --- | --- | --- |
+| [ChatClient](#_chat_client) | `spring.ai.chat.client` | 提示词（Prompt）与补全（Completion） |
+| [Advisors](#_chat_client_advisors) | `spring.ai.advisor`，每个 advisor 一个 | 无 |
+| [Chat](#_chat_model)、[embedding](#_embeddingmodel)、[image](#_image_model)、[text-to-speech](#_text_to_speech_model)、[transcription](#_transcription_model) 和 [decision](#_decision_model) 模型 | `gen_ai.client.operation`，通过 `gen_ai.operation.name` 键进行区分 | 聊天提示词与补全、图像提示词、文本转语音文本、语音转录文本 |
+| [工具调用](#_tool_calling) | `spring.ai.tool` | 工具调用实参与结果 |
+| [向量存储](#_vector_stores) | `db.vector.client.operation` | 查询响应 |
+
+模型调用还会递增 `gen_ai.client.token.usage` 计数器。
+[指标参考](./metrics.md)列出了这些 observation 在 Prometheus 中生成的时间序列。
+
+每个 observation 都包含低基数键（low-cardinality keys，会转换为指标的标签以及 span 的属性）和高基数键（high-cardinality keys，仅转换为 span 的属性）。
+提示词、补全内容、工具实参以及其他内容默认从不记录，因为它们可能非常庞大且可能包含个人数据。
+下文各节中的配置属性可以开启对这些内容的日志记录。
+
+## ChatClient 调用的跟踪 {#_the_trace_of_a_chatclient_call}
+
+`ChatClient` 调用本质上是一个 [advisor 链](../advisors/index.md)，其跟踪（trace）会展现出该调用链。
+`spring.ai.chat.client` span 为每个 advisor 包含一个 `spring.ai.advisor` span，并按照 advisor 的运行顺序嵌套。
+模型调用则是位于最后一个 advisor（`ChatModelCallAdvisor`）内部的 `gen_ai.client.operation` span。
+
+以下跟踪是一个包含 [`QuestionAnswerAdvisor`](../rag/index.md#_questionansweradvisor) 和一次工具调用的调用示例。
+位于 `ToolCallingAdvisor` 之后的 advisor 会在工具循环的每一轮中运行一次，因此向量存储查询和模型调用会出现两次：
+
+![ChatClient 调用的 span](/spring-ai/spring-ai-trace.svg)
+
+## 启用指标与跟踪 {#_enabling_metrics_and_tracing}
+
+只要 `ObservationRegistry` 可用，Spring AI 就会立即创建 observation。
+添加 Spring Boot Actuator 以获取注册表和指标，并添加一个包含导出器（exporter）的跟踪桥接器（tracing bridge）以获取 span：
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+
+<!-- Prometheus 格式的指标，位于 /actuator/prometheus -->
+<dependency>
+    <groupId>io.micrometer</groupId>
+    <artifactId>micrometer-registry-prometheus</artifactId>
+</dependency>
+
+<!-- 通过 OpenTelemetry (OTLP) 获取跟踪和指标 -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-opentelemetry</artifactId>
+</dependency>
+```
+
+有关导出器及其配置，请参阅 [Spring Boot 指标](https://docs.spring.io/spring-boot/reference/actuator/metrics.html)与 [Spring Boot 跟踪](https://docs.spring.io/spring-boot/reference/actuator/tracing.html)。
+Spring Boot 默认按 10% 的比例对跟踪进行采样；在开发过程中，可设置 `management.tracing.sampling.probability=1.0` 来查看每次调用。
+
+::: tip
+若要修改 observation 的键，可以定义一个对应约定类型的 Bean（例如 `ChatModelObservationConvention`）或一个 `ObservationFilter`。
 :::
 
 ## Chat Client {#_chat_client}
 
-当调用 ChatClient 的 `call()` 或 `stream()` 操作时，会记录 `spring.ai.chat.client` 观测。
-它们测量执行调用所花费的时间，并传播相关的跟踪信息。
+当调用 ChatClient 的 `call()` 或 `stream()` 操作时，会记录 `spring.ai.chat.client` observation。
+它们会度量执行调用所花费的时间，并传播相关的跟踪信息。
 
 **低基数键**
 
@@ -39,7 +94,7 @@ Spring AI 基于 Spring 生态系统中的可观测性功能，为与 AI 相关�
 </td>
 <td>
 
-始终为 `framework`。
+固定为 `framework`。
 
 </td>
 </tr>
@@ -51,7 +106,7 @@ Spring AI 基于 Spring 生态系统中的可观测性功能，为与 AI 相关�
 </td>
 <td>
 
-始终为 `spring_ai`。
+固定为 `spring_ai`。
 
 </td>
 </tr>
@@ -63,7 +118,7 @@ Spring AI 基于 Spring 生态系统中的可观测性功能，为与 AI 相关�
 </td>
 <td>
 
-Chat 模型的响应是否为流式 - `true or false`
+聊天模型响应是否为流式 — `true 或 false`
 
 </td>
 </tr>
@@ -106,7 +161,7 @@ Spring AI 中的框架 API 类型：`chat_client`。
 </td>
 <td>
 
-已配置的 Chat Client Advisor 列表。
+已配置的聊天客户端 advisor 列表。
 
 </td>
 </tr>
@@ -118,7 +173,7 @@ Spring AI 中的框架 API 类型：`chat_client`。
 </td>
 <td>
 
-使用聊天记忆（Chat Memory）时对话的标识符。
+会话标识符：聊天内存（chat memory）的会话 ID，或会话内存（session memory）的 session ID。
 
 </td>
 </tr>
@@ -130,33 +185,34 @@ Spring AI 中的框架 API 类型：`chat_client`。
 </td>
 <td>
 
-传递给 Chat Client 的工具名称。
+传递给聊天客户端的工具名称。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-### Prompt 和 Completion 数据 {#_prompt_and_completion_data}
+### 提示词与补全数据 {#_prompt_and_completion_data}
 
-`ChatClient` 的 Prompt 和 Completion 数据通常体积较大，且可能包含敏感信息。
-出于这些原因，默认不会导出它们。
+`ChatClient` 的提示词与补全数据通常体量较大，且可能包含敏感信息。
+出于这些原因，默认情况下不会将其导出。
 
-Spring AI 支持记录 Prompt 和 Completion 数据的日志，以帮助进行调试和故障排除。
+Spring AI 支持记录提示词与补全数据的日志，以帮助进行调试和故障排除。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.chat.client.observations.log-prompt` | 是否记录 Chat Client 的 Prompt 内容日志。 | `false` |
-| `spring.ai.chat.client.observations.log-completion` | 是否记录 Chat Client 的 Completion 内容日志。 | `false` |
+| `spring.ai.chat.client.observations.log-prompt` | 是否记录聊天客户端提示词内容。 | `false` |
+| `spring.ai.chat.client.observations.log-completion` | 是否记录聊天客户端补全内容。 | `false` |
 
 ::: warning
-如果启用 Chat Client 的 Prompt 和 Completion 数据的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用聊天客户端提示词与补全数据的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
-### Chat Client Advisor {#_chat_client_advisors}
+### Chat Client Advisors {#_chat_client_advisors}
 
-当 Advisor 执行时，会记录 `spring.ai.advisor` 观测。
-它们测量在 Advisor 中花费的时间（包括在内部 Advisor 上花费的时间），并传播相关的跟踪信息。
+当执行 advisor 时，会记录 `spring.ai.advisor` observation。
+它们会度量在 advisor 中花费的时间（包括在内部嵌套的 advisor 中花费的时间），并传播相关的跟踪信息。
 
 **低基数键**
 
@@ -184,7 +240,7 @@ Spring AI 支持记录 Prompt 和 Completion 数据的日志，以帮助进行�
 </td>
 <td>
 
-始终为 `framework`。
+固定为 `framework`。
 
 </td>
 </tr>
@@ -196,7 +252,7 @@ Spring AI 支持记录 Prompt 和 Completion 数据的日志，以帮助进行�
 </td>
 <td>
 
-始终为 `spring_ai`。
+固定为 `spring_ai`。
 
 </td>
 </tr>
@@ -253,7 +309,7 @@ Spring AI 中的框架 API 类型：`advisor`。
 </td>
 <td>
 
-Advisor 链中的 Advisor 顺序。
+Advisor 在 advisor 链中的顺序。
 
 </td>
 </tr>
@@ -263,20 +319,20 @@ Advisor 链中的 Advisor 顺序。
 ## Chat Model {#_chat_model}
 
 ::: info
-OpenAI 和 Anthropic 的 Chat 模型***确实***会发出 HTTP 层观测（Chat Model 层 + HTTP 层），但对 OpenAI 流式调用存在一项限制。
-HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下游服务（AI 网关、代理、OpenAI 兼容推理服务器）传播 `traceparent`。
+OpenAI 和 Anthropic 聊天模型***确实***会发出 HTTP 层 observation（聊天模型层 + HTTP 层），但针对 OpenAI 流式调用存在一项限制。
+HTTP 层 observation 包含 HTTP 方法、URI、状态码，并在网络上传播 `traceparent` 至下游服务（AI 网关、代理、兼容 OpenAI 的推理服务器）。
 
-对于同步调用以及 Anthropic 流式调用，`okhttp.requests` Span 会正确嵌套在 `gen_ai.client.operation` Span 之下。
-对于 OpenAI 流式调用，虽然记录了 HTTP Span，但它***没有***挂在 Chat Model Span 下作为父级——SDK 的异步流式处理路径在调用 Spring AI 的 HTTP 客户端之前跳转到了 `ForkJoinPool.commonPool()`，在此边界处丢失了调用线程的观测上下文。
+对于同步调用以及 Anthropic 流式调用，`okhttp.requests` span 会正确嵌套在 `gen_ai.client.operation` span 下。
+对于 OpenAI 流式调用，HTTP span 会被记录，但***不会***以聊天模型 span 为父级——因为该 SDK 的异步流式执行路径在调用 Spring AI 的 HTTP 客户端之前跳转到了 `ForkJoinPool.commonPool()`，从而在该边界处丢失了调用线程的 observation 上下文。
 
-详情请参阅 [OpenAI 聊天文档](../api/chat/openai-chat.md#_observability) 和 [Anthropic 聊天文档](../api/chat/anthropic-chat.md#_observability)。
+有关详细信息，请参阅 [OpenAI 聊天文档](../integrations/models/openai/chat.md#_observability)和 [Anthropic 聊天文档](../integrations/models/anthropic/chat.md#_observability)。
 :::
 
-当调用 ChatModel 的 `call` 或 `stream` 方法时，会记录 `gen_ai.client.operation` 观测。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
+调用 ChatModel 的 `call` 或 `stream` 方法时，会记录 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
 
 ::: warning
-`gen_ai.client.token.usage` 指标测量单次模型调用所使用的输入与输出 Token 数量。
+`gen_ai.client.token.usage` 指标用于度量单次模型调用所使用的输入与输出 token 数量。
 :::
 
 **低基数键**
@@ -305,7 +361,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-正在执行的操作的名称。
+正在执行的操作名称。
 
 </td>
 </tr>
@@ -317,7 +373,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -329,7 +385,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -386,7 +442,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-模型为请求生成的最大 Token 数量。
+模型为请求生成的最大 token 数量。
 
 </td>
 </tr>
@@ -410,7 +466,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-模型用于停止继续生成 Token 的停止序列列表。
+模型用于停止生成后续 token 的序列列表。
 
 </td>
 </tr>
@@ -434,7 +490,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-模型请求的采样温度（temperature）设置。
+模型请求的温度（temperature）设置。
 
 </td>
 </tr>
@@ -470,7 +526,7 @@ HTTP 层观测携带 HTTP 方法、URI、状态码，并通过网络线路向下
 </td>
 <td>
 
-模型停止生成 Token 的原因，对应收到的每个生成项。
+模型停止生成 token 的原因，对应于接收到的每个生成结果。
 
 </td>
 </tr>
@@ -494,7 +550,7 @@ AI 响应的唯一标识符。
 </td>
 <td>
 
-写入提供商托管缓存的输入 Token 数量。
+写入提供商托管缓存的输入 token 数量。
 
 </td>
 </tr>
@@ -506,7 +562,7 @@ AI 响应的唯一标识符。
 </td>
 <td>
 
-从提供商托管缓存中提供的输入 Token 数量。
+从提供商托管缓存中读取的输入 token 数量。
 
 </td>
 </tr>
@@ -518,7 +574,7 @@ AI 响应的唯一标识符。
 </td>
 <td>
 
-模型输入（Prompt）中使用的 Token 数量。
+模型输入（提示词）中使用的 token 数量。
 
 </td>
 </tr>
@@ -530,7 +586,7 @@ AI 响应的唯一标识符。
 </td>
 <td>
 
-模型输出（Completion）中使用的 Token 数量。
+模型输出（补全）中使用的 token 数量。
 
 </td>
 </tr>
@@ -542,7 +598,7 @@ AI 响应的唯一标识符。
 </td>
 <td>
 
-模型交互中使用的总 Token 数量。
+模型交互中使用的 token 总数。
 
 </td>
 </tr>
@@ -562,30 +618,33 @@ AI 响应的唯一标识符。
 </table>
 
 ::: info
-关于测量用户 Token，上表列出了观测跟踪中存在的值。
+对于用户 token 的度量，上表列出了 observation 跟踪中存在的值。
 请使用 `ChatModel` 提供的指标名称 `gen_ai.client.token.usage`。
 :::
 
-### Chat Prompt 和 Completion 数据 {#_chat_prompt_and_completion_data}
+### 聊天提示词与补全数据 {#_chat_prompt_and_completion_data}
 
-Chat Prompt 和 Completion 数据通常体积较大，且可能包含敏感信息。
-出于这些原因，默认不会导出它们。
+聊天提示词与补全数据通常体量较大，且可能包含敏感信息。
+出于这些原因，默认情况下不会将其导出。
 
-Spring AI 支持记录 Chat Prompt 和 Completion 数据的日志，这在排查故障场景下非常有用。当跟踪可用时，日志将包含跟踪信息以便更好地进行关联。
+Spring AI 支持记录聊天提示词与补全数据的日志，这在故障排除场景中非常有用。
+当跟踪可用时，日志将包含跟踪信息以便更好地进行关联分析。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.chat.observations.log-prompt` | 记录 Prompt 内容日志。`true` 或 `false` | `false` |
-| `spring.ai.chat.observations.log-completion` | 记录 Completion 内容日志。`true` 或 `false` | `false` |
-| `spring.ai.chat.observations.include-error-logging` | 在观测中包含错误日志记录。`true` 或 `false` | `false` |
+| `spring.ai.chat.observations.log-prompt` | 记录提示词内容。`true` 或 `false` | `false` |
+| `spring.ai.chat.observations.log-completion` | 记录补全内容。`true` 或 `false` | `false` |
+| `spring.ai.chat.observations.include-error-logging` | 在 observation 中包含错误日志。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用 Chat Prompt 和 Completion 数据的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用聊天提示词与补全数据的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
 ## 工具调用 {#_tool_calling}
 
-在 Chat 模型交互的上下文中执行工具调用时，会记录 `spring.ai.tool` 观测。它们测量完成工具调用所花费的时间，并传播相关的跟踪信息。
+在聊天模型交互的上下文中执行工具调用时，会记录 `spring.ai.tool` observation。
+它们度量完成工具调用所花费的时间，并传播相关的跟踪信息。
 
 **低基数键**
 
@@ -613,7 +672,7 @@ Spring AI 支持记录 Chat Prompt 和 Completion 数据的日志，这在排查
 </td>
 <td>
 
-正在执行的操作的名称。始终为 `execute_tool`。
+正在执行的操作名称。固定为 `execute_tool`。
 
 </td>
 </tr>
@@ -625,7 +684,7 @@ Spring AI 支持记录 Chat Prompt 和 Completion 数据的日志，这在排查
 </td>
 <td>
 
-负责该操作的提供商。始终为 `spring_ai`。
+负责该操作的提供商。固定为 `spring_ai`。
 
 </td>
 </tr>
@@ -637,7 +696,7 @@ Spring AI 支持记录 Chat Prompt 和 Completion 数据的日志，这在排查
 </td>
 <td>
 
-Spring AI 执行的操作类型。始终为 `tool_call`。
+Spring AI 执行的操作类型。固定为 `tool_call`。
 
 </td>
 </tr>
@@ -661,7 +720,7 @@ Spring AI 执行的操作类型。始终为 `tool_call`。
 </td>
 <td>
 
-工具的类型。默认情况下为 `function`。
+工具的类型。默认值为 `function`。
 
 </td>
 </tr>
@@ -716,7 +775,7 @@ Spring AI 执行的操作类型。始终为 `tool_call`。
 </td>
 <td>
 
-工具调用的 ID，由 Chat 模型识别。
+聊天模型识别出的工具调用 ID。
 
 </td>
 </tr>
@@ -749,30 +808,30 @@ Spring AI 执行的操作类型。始终为 `tool_call`。
 
 ### 工具调用实参与结果数据 {#_tool_call_arguments_and_result_data}
 
-工具调用的输入实参和结果默认不会导出，因为它们可能包含敏感内容。
+来自工具调用的输入实参和结果默认不会导出，因为它们可能包含敏感数据。
 
-Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
+Spring AI 支持将工具调用实参与结果数据导出为 span 属性。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.tools.observations.include-content` | 在观测中包含工具调用内容。`true` 或 `false` | `false` |
+| `spring.ai.tools.observations.include-content` | 在 observation 中包含工具调用内容。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用在观测中包含工具调用实参与结果，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果在 observation 中启用工具调用实参和结果的包含选项，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
 ## EmbeddingModel {#_embeddingmodel}
 
 ::: info
-可观测性功能目前仅支持来自以下 AI 模型提供商的 `EmbeddingModel` 实现：Mistral AI、Ollama 和 OpenAI。
-未来的版本将支持更多的 AI 模型提供商。
+Google GenAI、Mistral AI、Ollama、OpenAI、Transformers (ONNX) 和 Google Vertex AI 的 `EmbeddingModel` 实现均会记录 observation。
 :::
 
-在调用 Embedding 模型方法时会记录 `gen_ai.client.operation` 观测。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
+调用嵌入模型方法时会记录 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
 
 ::: warning
-`gen_ai.client.token.usage` 指标测量单次模型调用所使用的输入与输出 Token 数量。
+`gen_ai.client.token.usage` 指标用于度量单次模型调用所使用的输入与输出 token 数量。
 :::
 
 **低基数键**
@@ -801,7 +860,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-正在执行的操作的名称。
+正在执行的操作名称。
 
 </td>
 </tr>
@@ -813,7 +872,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -825,7 +884,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -870,7 +929,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-生成的输出 Embedding 所具有的维度数。
+生成的输出嵌入所具有的维度数。
 
 </td>
 </tr>
@@ -882,7 +941,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-模型输入中使用的 Token 数量。
+模型输入中使用的 token 数量。
 
 </td>
 </tr>
@@ -894,7 +953,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-模型交互中使用的总 Token 数量。
+模型交互中使用的 token 总数。
 
 </td>
 </tr>
@@ -902,22 +961,21 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </table>
 
 ::: info
-关于测量用户 Token，上表列出了观测跟踪中存在的值。
+对于用户 token 的度量，上表列出了 observation 跟踪中存在的值。
 请使用 `EmbeddingModel` 提供的指标名称 `gen_ai.client.token.usage`。
 :::
 
 ## Image Model {#_image_model}
 
 ::: info
-可观测性功能目前仅支持来自以下 AI 模型提供商的 `ImageModel` 实现：OpenAI、Stability AI。
-未来的版本将支持更多的 AI 模型提供商。
+Google GenAI、OpenAI 和 Stability AI 的 `ImageModel` 实现均会记录 observation。
 :::
 
-在调用 Image 模型方法时会记录 `gen_ai.client.operation` 观测。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
+调用图像模型方法时会记录 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
 
 ::: warning
-`gen_ai.client.token.usage` 指标测量单次模型调用所使用的输入与输出 Token 数量。
+`gen_ai.client.token.usage` 指标用于度量单次模型调用所使用的输入与输出 token 数量。
 :::
 
 **低基数键**
@@ -946,7 +1004,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-正在执行的操作的名称。
+正在执行的操作名称。
 
 </td>
 </tr>
@@ -958,7 +1016,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -970,7 +1028,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -1003,7 +1061,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-返回所生成图像的格式。
+返回生成图像的格式。
 
 </td>
 </tr>
@@ -1015,7 +1073,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-要生成的图像尺寸（例如 `1024x1024`）。
+要生成的图像大小（例如 `1024x1024`）。
 
 </td>
 </tr>
@@ -1039,7 +1097,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-模型输入中使用的 Token 数量。
+模型输入中使用的 token 数量。
 
 </td>
 </tr>
@@ -1051,7 +1109,7 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-模型输出中使用的 Token 数量。
+模型输出中使用的 token 数量。
 
 </td>
 </tr>
@@ -1063,26 +1121,28 @@ Spring AI 支持将工具调用的实参与结果数据导出为 Span 属性。
 </td>
 <td>
 
-模型交互中使用的总 Token 数量。
+模型交互中使用的 token 总数。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-### 图像 Prompt 数据 {#_image_prompt_data}
+### 图像提示词数据 {#_image_prompt_data}
 
-图像 Prompt 数据通常体积较大，且可能包含敏感信息。
-出于这些原因，默认不会导出它们。
+图像提示词数据通常体量较大，且可能包含敏感信息。
+出于这些原因，默认情况下不会将其导出。
 
-Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下非常有用。当跟踪可用时，日志将包含跟踪信息以便更好地进行关联。
+Spring AI 支持记录图像提示词数据的日志，这在故障排除场景中非常有用。
+当跟踪可用时，日志将包含跟踪信息以便更好地进行关联分析。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.image.observations.log-prompt` | 记录图像 Prompt 内容日志。`true` 或 `false` | `false` |
+| `spring.ai.image.observations.log-prompt` | 记录图像提示词内容。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用图像 Prompt 数据的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用图像提示词数据的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
 ## Text-to-Speech Model {#_text_to_speech_model}
@@ -1091,11 +1151,11 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 可观测性功能目前仅支持来自以下 AI 模型提供商的 `TextToSpeechModel` 实现：OpenAI、ElevenLabs、Google GenAI。
 :::
 
-在调用文本转语音模型方法时（无论是 `call` 还是 `stream`，流式调用为一个观测，从订阅开始直到流结束），都会记录 `gen_ai.client.operation` 观测。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
+调用文本转语音模型的方法时（无论 `call` 还是 `stream`，流式调用为单个 observation，从订阅开始直到流结束），都会记录 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
 
 ::: warning
-`gen_ai.client.token.usage` 指标测量单次模型调用所使用的输入与输出 Token 数量。
+`gen_ai.client.token.usage` 指标用于度量单次模型调用所使用的输入与输出 token 数量。
 :::
 
 **低基数键**
@@ -1124,7 +1184,7 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 </td>
 <td>
 
-正在执行的操作的名称：`text_to_speech`。
+正在执行的操作名称：`text_to_speech`。
 
 </td>
 </tr>
@@ -1136,7 +1196,7 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -1148,7 +1208,7 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -1181,7 +1241,7 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 </td>
 <td>
 
-用于合成语音的音色。
+用于合成语音的声音。
 
 </td>
 </tr>
@@ -1205,7 +1265,7 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 </td>
 <td>
 
-合成语音的语速。
+合成语音的速度。
 
 </td>
 </tr>
@@ -1226,18 +1286,19 @@ Spring AI 支持记录图像 Prompt 数据日志，这在排查故障场景下�
 
 ### 文本转语音文本数据 {#_text_to_speech_text_data}
 
-提供给模型的文本可能包含敏感信息，因此默认不会导出。
-返回的音频则绝不会导出。
+提供给模型的文本可能包含敏感信息，因此默认情况下不会将其导出。
+返回的音频则绝不会被导出。
 
-Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
-当跟踪可用时，日志将包含跟踪信息以便更好地进行关联。
+Spring AI 支持记录文本的日志，这在故障排除场景中非常有用。
+当跟踪可用时，日志将包含跟踪信息以便更好地进行关联分析。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.audio.speech.observations.log-text` | 记录提供给文本转语音模型的文本日志。`true` 或 `false` | `false` |
+| `spring.ai.audio.speech.observations.log-text` | 记录提供给文本转语音模型的文本。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用文本转语音文本的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用文本转语音文本的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
 ## Transcription Model {#_transcription_model}
@@ -1246,11 +1307,11 @@ Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
 可观测性功能目前仅支持来自以下 AI 模型提供商的 `TranscriptionModel` 实现：OpenAI、Google GenAI。
 :::
 
-在调用转录模型方法时（无论是 `call` 还是 `stream`），都会记录 `gen_ai.client.operation` 观测。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
+调用语音转录模型的方法时（无论 `call` 还是 `stream`），都会记录 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
 
 ::: warning
-`gen_ai.client.token.usage` 指标测量单次模型调用所使用的输入与输出 Token 数量。
+`gen_ai.client.token.usage` 指标用于度量单次模型调用所使用的输入与输出 token 数量。
 :::
 
 **低基数键**
@@ -1279,7 +1340,7 @@ Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
 </td>
 <td>
 
-正在执行的操作的名称：`transcription`。
+正在执行的操作名称：`transcription`。
 
 </td>
 </tr>
@@ -1291,7 +1352,7 @@ Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -1303,7 +1364,7 @@ Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -1343,29 +1404,30 @@ Spring AI 支持记录文本日志，这在排查故障场景下非常有用。
 </tbody>
 </table>
 
-提供给模型的音频绝不会被描述（其名称通常是调用方计算机上的路径），并且绝不会被观测处理程序读取，因为该音频可能是一个模型仅消费一次的流。
+提供给模型的音频绝不会被描述（其名称通常是调用方机器上的路径），也绝不会被 observation 处理程序读取，因为该音频可能是模型仅消费一次的流。
 
-### 转录数据 {#_transcript_data}
+### 语音转录文本数据 {#_transcript_data}
 
-转录模型返回的转录文本通常属于个人数据，因此默认不会导出。
+转录模型返回的转录文本通常属于个人数据，因此默认情况下不会将其导出。
 
-Spring AI 支持记录转录文本日志，这在排查故障场景下非常有用。
-当跟踪可用时，日志将包含跟踪信息以便更好地进行关联。
+Spring AI 支持记录转录文本的日志，这在故障排除场景中非常有用。
+当跟踪可用时，日志将包含跟踪信息以便更好地进行关联分析。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.audio.transcription.observations.log-transcript` | 记录转录模型返回的转录文本日志。`true` 或 `false` | `false` |
+| `spring.ai.audio.transcription.observations.log-transcript` | 记录转录模型返回的转录文本。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用转录文本的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用转录文本的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
 ## Decision Model {#_decision_model}
 
-在调用 Decision 模型方法时会记录 `gen_ai.client.operation` 观测，其操作名称为 `decision`。
-它们测量方法完成所花费的时间，并传播相关的跟踪信息。
-包含多个问题的请求被视为单个操作：其持续时间和 Token 使用量仅记录一次。
-Decision 请求不携带任何生成参数，因此不会记录任何生成参数。
+调用决策模型方法时，会记录带有 `decision` 操作名称的 `gen_ai.client.operation` observation。
+它们度量完成方法所花费的时间，并传播相关的跟踪信息。
+包含多个问题的请求被视为单个操作：其持续时间和 token 使用量仅记录一次。
+决策请求不携带生成参数，因此不会记录任何生成参数。
 
 **低基数键**
 
@@ -1393,7 +1455,7 @@ Decision 请求不携带任何生成参数，因此不会记录任何生成参�
 </td>
 <td>
 
-正在执行的操作的名称，始终为 `decision`。
+正在执行的操作名称，固定为 `decision`。
 
 </td>
 </tr>
@@ -1405,7 +1467,7 @@ Decision 请求不携带任何生成参数，因此不会记录任何生成参�
 </td>
 <td>
 
-客户端插桩识别的模型提供商。
+客户端仪表化识别出的模型提供商。
 
 </td>
 </tr>
@@ -1417,7 +1479,7 @@ Decision 请求不携带任何生成参数，因此不会记录任何生成参�
 </td>
 <td>
 
-正在请求的模型名称。
+请求所发送到的模型名称。
 
 </td>
 </tr>
@@ -1462,7 +1524,7 @@ Decision 请求不携带任何生成参数，因此不会记录任何生成参�
 </td>
 <td>
 
-AI 响应的唯一标识符（当提供商上报时）。
+AI 响应的唯一标识符（当提供商返回时）。
 
 </td>
 </tr>
@@ -1474,7 +1536,7 @@ AI 响应的唯一标识符（当提供商上报时）。
 </td>
 <td>
 
-模型输入中使用的 Token 数量。
+模型输入中使用的 token 数量。
 
 </td>
 </tr>
@@ -1486,7 +1548,7 @@ AI 响应的唯一标识符（当提供商上报时）。
 </td>
 <td>
 
-模型输出中使用的 Token 数量。
+模型输出中使用的 token 数量。
 
 </td>
 </tr>
@@ -1498,19 +1560,19 @@ AI 响应的唯一标识符（当提供商上报时）。
 </td>
 <td>
 
-模型交互中使用的总 Token 数量。
+模型交互中使用的 token 总数。
 
 </td>
 </tr>
 </tbody>
 </table>
 
-## 向量存储 (Vector Stores) {#_vector_stores}
+## 向量存储 {#_vector_stores}
 
-Spring AI 中的所有向量存储实现都经过插桩，可通过 Micrometer 提供指标和分布式跟踪数据。
+除 [Amazon Bedrock Knowledge Base](../integrations/vector-stores/bedrock-knowledge-base.md) 存储之外，Spring AI 中的所有向量存储实现均已完成仪表化，可通过 Micrometer 提供指标和分布式跟踪数据。
 
-当与 Vector Store 交互时，会记录 `db.vector.client.operation` 观测。
-它们测量在 `query`、`add`、`upsert` 和 `delete` 操作上花费的时间，并传播相关的跟踪信息。
+与向量存储交互时，会记录 `db.vector.client.operation` observation。
+它们度量在 `query`、`add`、`upsert` 和 `delete` 操作上花费的时间，并传播相关的跟踪信息。
 
 **低基数键**
 
@@ -1538,7 +1600,7 @@ Spring AI 中的所有向量存储实现都经过插桩，可通过 Micrometer �
 </td>
 <td>
 
-正在执行的操作或命令的名称。取值为 `add`、`upsert`、`delete` 或 `query` 之一。
+正在执行的操作或命令名称。为 `add`、`upsert`、`delete` 或 `query` 之一。
 
 </td>
 </tr>
@@ -1550,7 +1612,7 @@ Spring AI 中的所有向量存储实现都经过插桩，可通过 Micrometer �
 </td>
 <td>
 
-客户端插桩识别的数据库管理系统（DBMS）产品。取值为 `pg_vector`、`azure`、`cassandra`、`chroma`、`elasticsearch`、`milvus`、`neo4j`、`opensearch`、`qdrant`、`redis`、`typesense`、`weaviate`、`pinecone`、`oracle`、`mongodb`、`gemfire`、`simple` 之一。
+客户端仪表化识别出的数据库管理系统（DBMS）产品。为 `VectorStoreProvider` 的值之一：`azure`、`cassandra`、`chroma`、`couchbase`、`elasticsearch`、`gemfire`、`mariadb`、`milvus`、`mongodb`、`neo4j`、`opensearch`、`oracle`、`pg_vector`、`pinecone`、`qdrant`、`redis`、`s3_vector`、`simple`、`typesense`、`weaviate`。
 
 </td>
 </tr>
@@ -1595,7 +1657,7 @@ Spring AI 中的框架 API 类型：`vector_store`。
 </td>
 <td>
 
-数据库内的集合（表、容器）名称。
+数据库中集合（表、容器）的名称。
 
 </td>
 </tr>
@@ -1674,24 +1736,12 @@ Spring AI 中的框架 API 类型：`vector_store`。
 <tr>
 <td>
 
-`db.vector.query.response.documents`
-
-</td>
-<td>
-
-相似度搜索查询返回的文档。可选。
-
-</td>
-</tr>
-<tr>
-<td>
-
 `db.vector.query.similarity_threshold`
 
 </td>
 <td>
 
-接受所有搜索分数的相似度阈值。阈值 0.0 表示接受任意相似度或禁用相似度阈值筛选。阈值 1.0 表示要求完全匹配。
+接受所有搜索得分的相似度阈值。阈值 0.0 表示接受任何相似度或禁用相似度阈值筛选。阈值 1.0 表示要求完全匹配。
 
 </td>
 </tr>
@@ -1703,7 +1753,7 @@ Spring AI 中的框架 API 类型：`vector_store`。
 </td>
 <td>
 
-查询返回的前 k 个最相似向量。
+查询返回的 top-k 个最相似向量。
 
 </td>
 </tr>
@@ -1712,98 +1762,22 @@ Spring AI 中的框架 API 类型：`vector_store`。
 
 ### 响应数据 {#_response_data}
 
-向量搜索响应数据通常体积较大，且可能包含敏感信息。
-出于这些原因，默认不会导出它们。
+向量搜索响应数据通常体量较大，且可能包含敏感信息。
+出于这些原因，默认情况下不会将其导出。
 
-Spring AI 支持记录向量搜索响应数据日志，这在排查故障场景下非常有用。当跟踪可用时，日志将包含跟踪信息以便更好地进行关联。
+Spring AI 支持以 `INFO` 级别记录查询返回的文档日志，这在故障排除场景中非常有用。
+文档仅写入日志，绝不会添加到 observation 中。
+当跟踪可用时，日志将包含跟踪信息以便更好地进行关联分析。
 
-| 属性 | 描述 | 默认值 |
+| 属性 | 描述 | 默认 |
 | --- | --- | --- |
-| `spring.ai.vectorstore.observations.log-query-response` | 记录向量存储查询响应内容日志。`true` 或 `false` | `false` |
+| `spring.ai.vectorstore.observations.log-query-response` | 记录向量存储查询响应内容。`true` 或 `false` | `false` |
 
 ::: warning
-如果启用向量搜索响应数据的日志记录，会有泄露敏感或私密信息的风险。请务必谨慎！
+如果启用向量搜索响应数据的日志记录，可能会有泄露敏感或隐私信息的风险。
+请谨慎操作！
 :::
 
-## 更多指标参考 {#_more_metrics_reference}
+## 本节内容 {#_in_this_section}
 
-本节记录了 Spring AI 组件发出的指标在 Prometheus 中的呈现形式。
-
-### 指标命名约定 {#_metric_naming_conventions}
-
-Spring AI 使用 Micrometer。基础指标名称使用点号（例如 `gen_ai.client.operation`），Prometheus 会将其导出为带下划线和标准后缀的形式：
-
-- ***Timers（计时器）*** → `<base>_seconds_count`、`<base>_seconds_sum`、`<base>_seconds_max` 以及（受支持时）`<base>_active_count`
-- ***Counters（计数器）*** → `<base>_total`（单调递增）
-
-::: info
-以下展示了基础指标名称如何展开为 Prometheus 时间序列。
-
-| 基础指标名称 | 导出的时间序列 |
-| --- | --- |
-| `gen_ai.client.operation` | `gen_ai_client_operation_seconds_count`<br> `gen_ai_client_operation_seconds_sum`<br> `gen_ai_client_operation_seconds_max`<br> `gen_ai_client_operation_active_count` |
-| `db.vector.client.operation` | `db_vector_client_operation_seconds_count`<br> `db_vector_client_operation_seconds_sum`<br> `db_vector_client_operation_seconds_max`<br> `db_vector_client_operation_active_count` |
-:::
-
-#### 参考 {#_references}
-
-- OpenTelemetry — [生成式 AI 语义约定（概览）](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
-- Micrometer — [计量器命名（Naming Meters）](https://docs.micrometer.io/micrometer/reference/concepts/naming.html)
-
-### Chat Client 指标 {#_chat_client_metrics}
-
-| 指标名称 | 类型 | 单位 | 描述 |
-| --- | --- | --- | --- |
-| `gen_ai_chat_client_operation_seconds_sum` | Timer | seconds | 在 ChatClient 操作（call/stream）中花费的总时间 |
-| `gen_ai_chat_client_operation_seconds_count` | Counter | count | 已完成的 ChatClient 操作数量 |
-| `gen_ai_chat_client_operation_seconds_max` | Gauge | seconds | 观测到的 ChatClient 操作最大持续时间 |
-| `gen_ai_chat_client_operation_active_count` | Gauge | count | 当前正在进行的 ChatClient 操作数量 |
-
-**活动中（Active）对比已完成（Completed）**：`***active_count` 显示正在进行的调用；`_seconds***` 系列仅反映已完成的调用。
-
-### Chat Model 指标（模型提供商执行） {#_chat_model_metrics_model_provider_execution}
-
-| 指标名称 | 类型 | 单位 | 描述 |
-| --- | --- | --- | --- |
-| `gen_ai_client_operation_seconds_sum` | Timer | seconds | 执行 Chat 模型操作的总时间 |
-| `gen_ai_client_operation_seconds_count` | Counter | count | 已完成的 Chat 模型操作数量 |
-| `gen_ai_client_operation_seconds_max` | Gauge | seconds | 观测到的 Chat 模型操作最大持续时间 |
-| `gen_ai_client_operation_active_count` | Gauge | count | 当前正在进行的 Chat 模型操作数量 |
-
-#### Token 使用量 {#_token_usage}
-
-| 指标名称 | 类型 | 单位 | 描述 |
-| --- | --- | --- | --- |
-| `gen_ai_client_token_usage_total` | Counter | tokens | 消耗的总 Token 数，按 Token 类型标记 |
-
-#### 标签 {#_labels}
-
-| 标签 | 含义 |
-| --- | --- |
-| `gen_ai_token_type=input` | 发送给模型的 Prompt Token |
-| `gen_ai_token_type=output` | 模型返回的 Completion Token |
-| `gen_ai_token_type=total` | 输入 + 输出 |
-
-### Vector Store 指标 {#_vector_store_metrics}
-
-| 指标名称 | 类型 | 单位 | 描述 |
-| --- | --- | --- | --- |
-| `db_vector_client_operation_seconds_sum` | Timer | seconds | 在向量存储操作（add/upsert/delete/query）中花费的总时间 |
-| `db_vector_client_operation_seconds_count` | Counter | count | 已完成的向量存储操作数量 |
-| `db_vector_client_operation_seconds_max` | Gauge | seconds | 观测到的向量存储操作最大持续时间 |
-| `db_vector_client_operation_active_count` | Gauge | count | 当前正在进行的向量存储操作数量 |
-
-#### 标签 {#_labels_2}
-
-| 标签 | 含义 |
-| --- | --- |
-| `db_operation_name` | 操作类型（`add`、`upsert`、`delete`、`query`） |
-| `db_system` | 向量数据库/提供商（`redis`、`chroma`、`pgvector` 等） |
-| `spring_ai_kind` | `vector_store` |
-
-### 理解活动中（Active）与已完成（Completed） {#_understanding_active_vs_completed}
-
-- ***活动中（`*_active_count`）*** — 正在进行的操作的瞬时度量（并发/负载）。
-- ***已完成（`*_seconds_sum|count|max`）*** — 已完成操作的统计信息：
-- `_seconds_sum / _seconds_count` → 平均延迟
-- `_seconds_max` → 自上次抓取以来的最高水位线（取决于注册表行为）
+- [指标参考](./metrics.md)

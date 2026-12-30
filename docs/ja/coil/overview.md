@@ -1,19 +1,19 @@
 ![Coil](/coil/coil_full_colored.svg)
 
-[Android](https://www.android.com/) および [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 向けの画像読み込みライブラリです。Coil には以下の特徴があります：
+[Android](https://www.android.com/) および [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/) 向けの画像読み込みライブラリです。Coil には以下のような特徴があります：
 
-- **高速**: Coil はメモリやディスクのキャッシュ、画像のダウンサンプリング、リクエストの自動一時停止／キャンセルなど、多くの最適化を行います。
-- **軽量**: Coil が依存しているのは Kotlin、Coroutines、Okio のみで、Google の R8 コードシュリンカーともシームレスに動作します。
-- **使いやすい**: Coil の API は Kotlin の言語機能を活用しており、シンプルで定型コード（ボイラープレート）を最小限に抑えられます。
-- **モダン**: Coil は Kotlin ファーストであり、Compose、Coroutines、Okio、OkHttp、Ktor などのモダンなライブラリとシームレスに連携します。
+- **高速**: メモリおよびディスクのキャッシング、画像のダウンサンプリング、リクエストの自動一時停止/キャンセルなど、数多くの最適化を行います。
+- **軽量**: Kotlin、Coroutines、Okio のみに依存しており、Google の R8 コード縮小ツールとシームレスに連携します。
+- **使いやすい**: Coil の API は Kotlin の言語機能を活用しており、シンプルでボイラープレート（定型コード）を最小限に抑えられます。
+- **モダン**: Kotlin ファーストで設計されており、Compose、Coroutines、Okio、OkHttp、Ktor などのモダンなライブラリとシームレスに相互運用できます。
 
-Coil は **Co**routine **I**mage **L**oader の頭字語です。
+Coil は **Co**routine **I**mage **L**oader の頭字語（アクロニム）です。
 
-Translations: [日本語](README-ja.md), [한국어](README-ko.md), [Русский](README-ru.md), [Svenska](README-sv.md), [Türkçe](README-tr.md), [中文](README-zh.md), [پارسی](README-fa.md), [O'zbekcha](README-uz.md)
+翻訳: [日本語](README-ja.md), [한국어](README-ko.md), [Русский](README-ru.md), [Svenska](README-sv.md), [Türkçe](README-tr.md), [中文](README-zh.md), [پارسی](README-fa.md), [O'zbekcha](README-uz.md), [العربية](README-ar.md)
 
 ## クイックスタート {id="quick-start"}
 
-Compose ライブラリと[ネットワークライブラリ](https://coil-kt.github.io/coil/network/)をインポートします：
+Compose ライブラリおよび[ネットワークライブラリ](https://coil-kt.github.io/coil/network/)をインポートします：
 
 ```kotlin
 implementation("io.coil-kt.coil3:coil-compose:3.7.0")

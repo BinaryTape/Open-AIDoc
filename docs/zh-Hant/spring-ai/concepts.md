@@ -1,208 +1,230 @@
 # AI 概念
 
-本節說明 Spring AI 所使用的核心概念。建議仔細閱讀，以瞭解 Spring AI 實作背後的設計理念。
+本頁面說明建構 Spring AI 所基於的核心概念。
+每個小節將先以通用概念描述，接著指出 Spring AI 中對應實作的部分。
+您無需具備機器學習背景也能輕鬆閱讀。
 
 ## 模型 {#_models}
 
-AI 模型是專為處理和產生資訊而設計的演算法，通常用於模仿人類的認知功能。
-透過從大型資料集中學習模式與見解，這些模型可以進行預測、產生文字與圖片或其他輸出，進而強化跨產業的各種應用程式。
+AI 模型是透過從大量資料中學習模式，並利用這些模式為新輸入產生對應輸出的程式。
+Spring AI 所支援的模型均為預先訓練（pre-trained）模型：模型提供者已經完成訓練，您只需透過 API 使用它們，無需自行進行任何訓練。
 
-AI 模型有許多不同類型，各自適用於特定使用案例。
-雖然 ChatGPT 及其生成式 AI 功能透過文字輸入與輸出吸引了眾多使用者，但許多模型與公司提供了多樣化的輸入與輸出形式。
-在 ChatGPT 出現之前，許多人就已對 Midjourney 和 Stable Diffusion 等文字生成圖片模型深深著迷。
+不同的模型在輸入與輸出方面有所不同：
 
-下表根據輸入與輸出類型對幾種模型進行了分類：
+![Spring AI 的模型類型及其輸入與輸出](/spring-ai/spring-ai-model-types.svg)
 
-![Model types](/spring-ai/spring-ai-concepts-model-types.jpg)
+聊天模型（Chat models，亦稱為大型語言模型，LLM）功能最為全面，Spring AI 的大部分功能都是圍繞著它們建構的。
+其他類型的模型則各司其職，通常在處理特定工作時速度更快且成本更低。
 
-Spring AI 目前支援將語言、圖片和音訊作為輸入與輸出進行處理的模型。
-上表的最後一行接受文字作為輸入並輸出數字，這種形式通常稱為文字嵌入（embedding text），代表 AI 模型內部使用的資料結構。
-Spring AI 支援嵌入向量，以實現更進階的使用案例。
+**在 Spring AI 中：** 每種模型類型都有便攜且一致的 API（例如 `ChatModel` 或 `EmbeddingModel`），並已針對多個提供者進行實作。
+請參閱[模型 API](./models/index.md)與[模型提供者](./integrations/models/index.md)。
 
-讓 GPT 等模型脫穎而出的關鍵在於其預先訓練（pre-trained）的特性，如同 GPT（Chat Generative Pre-trained Transformer）中的「P」所示。
-這種預先訓練特性將 AI 轉變成一種通用的開發者工具，不需要具備深厚的機器學習或模型訓練背景即可使用。
+## 訊息與角色 {#_messages_and_roles}
 
-## 提示詞 {#_prompts}
+聊天模型接收的不是單一字串，
+而是一個訊息清單，且每條訊息都有其角色：
 
-提示詞（Prompt）是引導 AI 模型產生特定輸出的語言輸入基礎。
-對於熟悉 ChatGPT 的人來說，提示詞可能看起來只是輸入到對話方塊並傳送給 API 的文字。
-然而，它的涵蓋範圍遠不止於此。
-在許多 AI 模型中，提示詞的文字不僅僅是一個單純的字串。
+- **系統（system）**訊息指示模型的行為方式，例如使用的語氣或需遵守的規則。
+- **使用者（user）**訊息包含使用者的提問。
+- **助手（assistant）**訊息包含模型先前的回覆，以便模型能延續對話。
+- **工具（tool）**訊息包含模型所要求的工具呼叫結果。
 
-ChatGPT 的 API 在提示詞中包含多個文字輸入，每個文字輸入都被指派了一個角色。
-例如有 system 角色，它告訴模型該如何表現，並為互動設定上下文環境。
-還有 user 角色，這通常是來自使用者的輸入。
+訊息所能承載的不僅僅是文字。
+對於[多模態（multimodal）](./multimodality.md)模型，使用者訊息可以包含圖片、音訊或文件。
+助手訊息可以包含推理過程（某些模型在產生回答前會先產出推理），以及呼叫工具的請求。
+Spring AI 將這些內容作為每條訊息中的有序部分清單進行管理。
 
-撰寫有效的提示詞既是一門藝術，也是一門科學。
-ChatGPT 是為人類對話而設計的。
-這與使用像 SQL 之類的工具來「提問」截然不同。
-人們必須像與另一個人對話一樣與 AI 模型進行溝通。
+**在 Spring AI 中：** `SystemMessage`、`UserMessage`、`AssistantMessage` 與 `ToolResponseMessage`，以及它們的[訊息組成部分](./models/chat.md#message-parts)。
 
-這種互動風格極為重要，以至於「提示詞工程」（Prompt Engineering）已成為一門獨立的學門。
-用來提升提示詞有效性的技術正在蓬勃發展。
-花時間精心打造提示詞可以大幅改善產生的輸出品質。
+## 提示詞與提示詞範本 {#_prompts_and_prompt_templates}
 
-分享提示詞已成為一種社群風氣，學術界也正在對此主題進行積極的研究。
-舉例來說，建立有效的提示詞可能非常反直覺（與 SQL 形成強烈對比），一篇[近期的研究論文](https://arxiv.org/abs/2205.11916)發現，最有效的提示詞之一竟然是以這句話開頭：「深呼吸，然後一步一步處理這個問題。」（Take a deep breath and work on this step by step.）。
-這應該能向您表明語言是多麼重要。
-我們目前甚至還未完全掌握如何最有效地利用這項技術的早期迭代版本（例如 ChatGPT 3.5），更不用說正在開發的新版本了。
+提示詞（Prompt）是指在單一請求中傳送給模型的所有內容：包括訊息以及相關選項（如模型名稱或溫度值 temperature）。
 
-### 提示詞範本 {#_prompt_templates}
+提示詞的措辭會對回覆結果產生巨大影響。
+撰寫效果良好的提示詞稱為「提示工程」（prompt engineering），其技巧會隨著模型的演進而改變。
+一個著名的例子是，在問題中加入「讓我們一步一步思考」（Let’s think step by step），能讓模型在推理任務上表現得更出色（[Kojima et al., 2022](https://arxiv.org/abs/2205.11916)）。
 
-建立有效的提示詞涉及建立請求的上下文，並將請求中的部分內容替換為特定於使用者輸入的值。
+大多數提示詞都包含固定部分以及隨著每個請求變化的動態部分。
+提示詞範本保留了固定部分，並為其餘部分提供占位符號：
 
-這個程序使用傳統的文字型範本引擎來建立與管理提示詞。
-Spring AI 為此採用了開源程式庫 [StringTemplate](https://www.stringtemplate.org/)。
-
-例如，考慮以下簡單的提示詞範本：
-
-```
-Tell me a {adjective} joke about {content}.
+```text
+Tell me a {adjective} joke about {topic}.
 ```
 
-在 Spring AI 中，提示詞範本可以比喻為 Spring MVC 架構中的「View」。
-模型物件（通常是 `java.util.Map`）用於填入範本中的占位符號。
-「呈現」（rendered）後的字串即成為提供給 AI 模型的提示詞內容。
+範本就像 Spring MVC 中的檢視：透過鍵值對應的 Map 來填入占位符號，最終生成的結果文字將發送給模型。
 
-傳送給模型的提示詞具體資料格式具有相當大的多樣性。
-提示詞最初只是單純的字串，後來演進為包含多條訊息，其中每條訊息中的每個字串代表模型的一個相異角色。
+**在 Spring AI 中：** `PromptTemplate`，由 `TemplateRenderer` 進行轉譯，預設以 [StringTemplate](https://www.stringtemplate.org/) 為基礎。
+請參閱[提示詞與範本](./prompts/index.md)以及[提示工程模式](./prompts/patterns.md)。
 
-## 嵌入 {#_embeddings}
+## Token 與上下文視窗 {#_tokens_and_the_context_window}
 
-嵌入（Embeddings）是文字、圖片或影片的數值表示形式，用於捕捉輸入內容之間的關聯性。
+模型閱讀的不是單字，而是 Token：即單詞的片段。
+以英文來說，一個 Token 平均大約是四分之三個單字，因此 100 個英文單字大約相當於 130 個 Token。
 
-嵌入的運作方式是將文字、圖片和影片轉換為浮點數陣列，稱為向量（vectors）。
-這些向量旨在捕捉文字、圖片和影片的語意。
-嵌入陣列的長度稱為向量的維度（dimensionality）。
+![拆分為 Token 的句子](/spring-ai/spring-ai-tokens.svg)
 
-透過計算兩段文字的向量表示形式之間的數值距離，應用程式可以判定用於產生嵌入向量的物件之間的相似度。
+Token 的重要性體現在兩個層面：
 
-![Embeddings](/spring-ai/spring-ai-embeddings.jpg)
+- **成本。** 託管模型會根據輸入與輸出的 Token 數量進行計費。
+- **上下文視窗（Context window）。** 模型在單一請求中能處理的 Token 數量是有限的。
+  這個限制取決於模型本身，範圍從幾千到上百萬個 Token 不等。
 
-作為探索 AI 的 Java 開發人員，您不需要理解這些向量表示背後複雜的數學理論或特定實作。
-只要對它們在 AI 系統中的角色和功能有基本的認識就足夠了，特別是當您將 AI 功能整合到應用程式中時。
+過長的對話、大型文件或過多的工具都可能填滿上下文視窗。
+因此，應用程式必須做出取捨：是傳送文件的相關片段、對話的近期部分，還是特定任務所需的工具。
 
-嵌入在檢索增強生成（RAG）模式等實際應用中特別重要。
-它們能將資料表示為語意空間中的點，這類似於歐幾里得幾何的 2D 空間，但處於更高的維度中。
-這意味著就像歐幾里得幾何中平面上的點可以根據其座標判定遠近一樣，在語意空間中，點的鄰近程度反映了語意上的相似性。
-關於相似主題的句子在這個多維空間中會位於更接近的位置，就像圖形上彼此相鄰的點一樣。
-這種鄰近性有助於進行文字分類、語意搜尋甚至是產品推薦等任務，因為它允許 AI 根據相關概念在擴展語意版圖中的「位置」來辨識和分組。
+**在 Spring AI 中：** 每次呼叫的 Token 使用量都會記錄在[回應元資料](./chatclient/response-metadata.md)與[指標](./observability/index.md)中。
+[壓實（Compaction）](./memory/session/compaction.md)可讓對話保持在上下文視窗內，[擷取（Retrieval）](./rag/index.md)可篩選出文件的相關部分，而[工具搜尋](./tools/tool-search.md)則負責選取相關的工具。
 
-您可以將此語意空間視為一個向量。
+## 串流 {#_streaming}
 
-## Token {#_tokens}
+聊天模型是逐個 Token 產生回答的，對於較長的回覆可能需要耗費數秒。
+應用程式無需等待完整回答產生，而是可以採用串流（streaming）方式：在產生回應時以小片段形式接收，並即時展示給使用者。
 
-Token 是 AI 模型運作方式的基礎組件。
-在輸入時，模型會將文字轉換為 Token。在輸出時，模型會將 Token 轉回文字。
+**在 Spring AI 中：** `ChatClient` 除了 `call()` 之外，還提供了 `stream()` 方法，傳回響應式的 `Flux`。
+聊天模型、文字轉語音（text-to-speech）模型與語音轉錄（transcription）模型皆支援串流。
+請參閱[回應與串流](./chatclient/responses.md)。
 
-在英文中，一個 Token 大約對應 75% 的單字。作為參考，莎士比亞全集總共約 900,000 個單字，換算後約為 120 萬個 Token。
+## 嵌入向量 {#_embeddings}
 
-![Tokens](/spring-ai/spring-ai-concepts-tokens.png)
+嵌入向量（Embedding）是由一組數字構成的清單（即向量），用來表示一段文字或一張圖片的語意。
+它由嵌入模型計算得出。
 
-或許更重要的是：Token = 金錢。
-在託管 AI 模型的環境中，您的費用取決於所使用的 Token 數量。輸入與輸出都會計入總 Token 數量中。
+語意相似的文字所轉換出的向量在空間中會彼此接近。
+透過測量兩個向量之間的距離，應用程式即可計算出兩段文字的相似程度，即使它們使用的是截然不同的詞彙。
+這正是語意搜尋、推薦系統以及檢索增強生成（RAG）的基礎。
 
-此外，模型會受到 Token 上限的限制，限制單次 API 呼叫中所處理的文字量。
-這個門檻通常稱為「上下文視窗」（context window）。模型不會處理超出此限制的任何文字。
+![文字、其嵌入向量以及在向量空間中的距離](/spring-ai/spring-ai-embeddings.svg)
 
-例如，ChatGPT3 有 4K Token 的上限，而 GPT4 則提供不同的選項，例如 8K、16K 和 32K。
-Anthropic 的 Claude AI 模型具有 100K Token 的限制，而 Meta 近期的研究更產生了 1M Token 上限的模型。
+您不需要知道這些數字是如何計算出來的即可使用嵌入向量。
+只需了解「向量接近代表語意相似」即可。
 
-若要使用 GPT4 來摘要莎士比亞全集，您需要制定軟體工程策略來切分資料，並在模型的上下文視窗限制內呈現資料。
-Spring AI 專案可以協助您完成這項任務。
+**在 Spring AI 中：** [`EmbeddingModel`](./models/embeddings.md) 用於計算嵌入向量，而 [`VectorStore`](./rag/vector-store/index.md) 則負責儲存它們並找出與查詢最接近的結果。
 
 ## 結構化輸出 {#_structured_output}
 
-即使您要求以 JSON 格式回覆，AI 模型的輸出在傳統上通常以 `java.lang.String` 形式傳回。
-它可能是格式正確的 JSON，但它不是 JSON 資料結構，它只是一個字串。
-此外，在提示詞中直接要求「輸出 JSON」並不能保證 100% 精確。
+聊天模型預設以純文字回答。
+然而，應用程式通常需要結構化資料：例如 Java 物件、清單或 Map。
 
-這種複雜性催生了一個專門領域，涵蓋建立提示詞以產生預期輸出，接著將產生的單純字串轉換為可用於應用程式整合的資料結構。
+從模型取得結構化資料有兩種方式：
 
-![Structured Output Converter Architecture](/spring-ai/structured-output-architecture.jpg)
+- **格式指示（Format instructions）。** 應用程式在提示詞中加入預期格式的描述（例如 JSON 結構結構定義 schema），並對回覆的文字進行轉換。
+  這種方式適用於任何模型，但模型仍有可能以非預期格式回答。
+- **原生結構化輸出（Native structured output）。** 許多提供者本身就能將回覆限制在特定的 JSON schema 內。
 
-[結構化輸出轉換](./api/structured-output.md)採用精心打造的提示詞，通常需要與模型進行多次互動才能達成所需的格式。
+在這兩種情況下，應用程式都可以根據 schema 驗證回覆內容，並在回答無效時要求模型進行自我修正。
 
-## 將您的資料與 API 導入 AI 模型 {#_bringing_your_data_apis_to_the_ai_model}
+![帶有格式指示的結構化輸出](/spring-ai/spring-ai-structured-output.svg)
 
-您該如何為 AI 模型提供尚未經過訓練的資訊？
+**在 Spring AI 中：** `ChatClient` 可透過 `.entity(…)` 傳回 Java 型別。
+請參閱[結構化輸出](./structured-output/index.md)、[提供者原生結構化輸出](./structured-output/native.md)以及[結構結構定義驗證與自我修正](./structured-output/validation.md)。
 
-請注意，GPT 3.5/4.0 的資料集僅涵蓋至 2021 年 9 月。
-因此，對於需要該日期之後的知識問題，模型會表示它不知道答案。
-一個有趣的冷知識是，該資料集大約為 650 GB。
+## 將您的資料與 API 導入模型 {#_bringing_your_data_apis_to_the_ai_model}
 
-目前有三種技術可自訂 AI 模型以納入您的資料：
+模型只能掌握其訓練資料中包含的知識。
+它的知識截止於特定的日期，且從未見過非公開的資料，例如貴公司的內部文件與資料庫。
+此外，模型本身無法獨立採取行動：它無法主動查詢資料或更改任何內容。
 
-- ***微調 (Fine Tuning)***：這是傳統的機器學習技術，涉及剪裁模型並變更其內部權重。
-  然而，這對機器學習專家來說是一項具有挑戰性的程序，且由於 GPT 等模型規模龐大，該過程極度耗費資源。此外，某些模型可能不提供此選項。
-- ***提示詞填塞 (Prompt Stuffing)***：一種更實用的替代方案是將您的資料內嵌在提供給模型的提示詞中。鑑於模型的 Token 上限，需要採取相應技術在模型的上下文視窗內呈現相關資料。
-  這種方法通俗地稱為「填塞提示詞」（stuffing the prompt）。
-  Spring AI 程式庫可協助您實作基於「填塞提示詞」技術的解決方案，該技術亦稱為[檢索增強生成 (RAG)](./concepts.md#concept-rag)。
+有三種方法可以改變這一點：
 
-![Prompt stuffing](/spring-ai/spring-ai-prompt-stuffing.jpg)
-
-- ***[工具呼叫 (Tool Calling)](./concepts.md#concept-fc)***：此技術允許註冊工具（使用者定義的服務），將大型語言模型連接至外部系統的 API。
-  Spring AI 大幅簡化了支援[工具呼叫](./api/tools.md)所需編寫的程式碼。
+- **微調（Fine-tuning）**：使用您的資料對模型進行進一步訓練。
+  這需要機器學習專業知識與大量的運算資源，且許多模型並不提供此功能。
+- **在提示詞中新增上下文**：在發出請求時，將該請求所需的資訊一併提供給模型。
+  這是最常見的方法，其中檢索增強生成（RAG）是其核心技術。
+- **工具呼叫（Tool calling）**：允許模型要求您的應用程式執行程式碼、提取資訊或採取行動。
 
 ### 檢索增強生成 {#concept-rag}
 
-名為檢索增強生成（Retrieval Augmented Generation, RAG）的技術應運而生，用以解決將相關資料納入提示詞以獲得準確 AI 模型回應的挑戰。
+檢索增強生成（Retrieval Augmented Generation，RAG）會將與問題相關的文件片段加入到提示詞中。
+它包含兩個階段：
 
-該方法採用批次處理風格的程式設計模型，工作程序會從您的文件中讀取非結構化資料、進行轉換，然後寫入向量資料庫中。
-從高層次來看，這是一個 ETL（擷取、轉換與載入）管線。
-向量資料庫用於 RAG 技術中的檢索部分。
+1. **資料攝取（Ingestion）**，預先完成。
+   讀取文件、將其拆分成多個區塊（chunks）、計算每個區塊的嵌入向量，並將這些區塊儲存在向量存儲庫中。
+   一個區塊應盡可能保持相關內容的完整性（例如整個段落或整個表格），且相對於上下文視窗而言應該要足夠小。
+2. **檢索（Retrieval）**，針對每個問題即時執行。
+   找出嵌入向量與問題最接近的區塊，將它們加入提示詞中，並讓模型根據這些資料進行回答。
 
-作為將非結構化資料載入向量資料庫的一部分，最重要的轉換之一是將原始文件分割成較小的片段。
-將原始文件分割成較小片段的程序有兩個重要步驟：
+![檢索增強生成：資料攝取與檢索](/spring-ai/spring-ai-rag.svg)
 
-1. 分割文件為多個部分，同時保留內容的語意邊界。
-   例如，對於包含段落與表格的文件，應避免在段落或表格的中間分割文件。
-   對於程式碼，應避免在方法實作的中間分割程式碼。
-2. 將文件的各個部分進一步分割為大小僅佔 AI 模型 Token 上限極小比例的片段。
-
-RAG 的下一個階段是處理使用者輸入。
-當 AI 模型要回答使用者的問題時，該問題以及所有「相似」的文件片段都會被放入傳送給 AI 模型的提示詞中。
-這就是使用向量資料庫的原因：它非常擅長尋找相似的內容。
-
-![Spring AI RAG](/spring-ai/spring-ai-rag.jpg)
-
-- [ETL 管線](./api/etl-pipeline.md)提供了關於編排從資料來源擷取資料並儲存在結構化向量儲存庫中流程的進一步資訊，確保資料在傳遞給 AI 模型時處於最佳的檢索格式。
-- [ChatClient - RAG](./api/chatclient.md#_retrieval_augmented_generation) 說明如何使用 `QuestionAnswerAdvisor` 在應用程式中啟用 RAG 功能。
+**在 Spring AI 中：** [ETL 管線](./rag/etl/index.md)負責資料攝取，而 `QuestionAnswerAdvisor` 與 `RetrievalAugmentationAdvisor` 負責檢索。
+請參閱[檢索增強生成](./rag/index.md)以及[與您的文件對話](./tutorials/rag.md)教學。
 
 ### 工具呼叫 {#concept-fc}
 
-大型語言模型（LLM）在訓練完成後即被凍結，導致知識過時，且它們無法存取或修改外部資料。
+工具呼叫（Tool calling）允許模型使用您的程式碼。
+應用程式向模型描述其工具：包含名稱、描述以及每個工具的參數架構（schema）。
+當模型需要使用工具時，它不會直接產生回答，而是發出呼叫該工具的請求，並附帶它所選擇的引數。
+應用程式執行該工具並將結果傳回給模型，模型隨後繼續處理，直到能給出最終回答。
 
-[工具呼叫](./api/tools.md)機制解決了這些缺點。
-它允許您將自己的服務註冊為工具，以將大型語言模型連接至外部系統的 API。
-這些系統可以為 LLM 提供即時資料，並代表它們執行資料處理操作。
+![工具呼叫迴圈](/spring-ai/spring-ai-tool-calling.svg)
 
-Spring AI 大幅簡化了支援工具叫用所需編寫的程式碼。
-它會替您處理工具叫用的對話流程。
-您可以將工具提供為帶有 `@Tool` 註解的方法，並在提示詞選項中提供該工具，使其可供模型使用。
-此外，您可以在單一提示詞中定義並參照多個工具。
+模型本身絕不會直接執行程式碼。
+它只負責提出請求，最終由您的應用程式決定要執行什麼。
 
-![The main sequence of actions for tool calling](/spring-ai/tools/tool-calling-01.jpg)
+**在 Spring AI 中：** 工具是標註有 `@Tool` 的方法，透過 `.tools(…)` 傳遞給 `ChatClient`。
+`ToolCallingAdvisor` 會自動為您處理呼叫循環。
+請參閱[工具呼叫](./tools/index.md)以及[為模型賦予工具](./tutorials/tools.md)教學。
 
-1. 當我們希望讓模型能夠使用某個工具時，我們會在聊天請求中包含其定義。每個工具定義包含名稱、描述以及輸入參數的架構（schema）。
-2. 當模型決定呼叫工具時，它會傳送包含工具名稱及依照定義架構建構之輸入參數的回應。
-3. 應用程式負責使用工具名稱識別工具，並使用提供的輸入參數執行該工具。
-4. 工具呼叫的結果由應用程式處理。
-5. 應用程式將工具呼叫結果傳回給模型。
-6. 模型使用工具呼叫結果作為額外上下文，產生最終回應。
+### 模型上下文協定 {#concept-mcp}
 
-請遵循[工具呼叫](./api/tools.md)文件，以取得有關如何在不同 AI 模型中使用此功能的進一步資訊。
+模型上下文協定（Model Context Protocol，MCP）是一種開放標準，用於向 AI 應用程式提供工具、資源與提示詞。
+提供這些內容的程式稱為 MCP 伺服器，而 AI 應用程式則透過 MCP 用戶端來使用它們。
+藉由 MCP，工具只需撰寫一次，即可被任何支援該協定的應用程式重複使用。
 
-## 評估 AI 回應 {#concept-evaluating-ai-responses}
+**在 Spring AI 中：** MCP 用戶端將 MCP 伺服器上的工具包裝為可用的 Spring AI 工具，而 MCP 伺服器則可公開您自己的工具、資源與提示詞。
+請參閱[模型上下文協定](./mcp/index.md)以及 Spring AI 應用程式中用戶端與伺服器的[架構圖](./mcp/index.md#mcp-architecture)。
 
-有效評估 AI 系統回應使用者請求的輸出，對於確保最終應用程式的準確性與實用性至關重要。
-幾種新興技術能夠使用預先訓練模型本身來達到此目的。
+## 建議器 {#_advisors}
 
-此評估程序涉及分析產生的回應是否符合使用者的意圖以及查詢的上下文。關聯性、連貫性與事實正確性等指標可用於衡量 AI 產生回應的品質。
+許多應用程式在呼叫模型時都需要類似的環節：加入對話歷程記錄、加入擷取的文件、執行工具、記錄請求日誌，或驗證回答內容。
+建議器（Advisor）是在呼叫模型前後執行的組件，能夠修改請求與回應內容。
+多個 Advisor 可以鏈接在一起（類似 Servlet 過濾器），使每個 Advisor 各自負責單一關注點。
 
-其中一種方法是將使用者的請求與 AI 模型的回應同時呈現給模型，詢問該回應是否與提供的資料一致。
+**在 Spring AI 中：** 記憶機制、RAG、工具呼叫與防護欄均以 Advisor 的形式實作，您也可以自訂專屬的 Advisor。
+請參閱[建議器](./advisors/index.md)。
 
-此外，利用向量資料庫中儲存的資訊作為補充資料可以強化評估程序，協助判定回應的關聯性。
+## 記憶與工作階段 {#_memory_and_sessions}
 
-Spring AI 專案提供了 `Evaluator` API，目前提供存取評估模型回應的基本策略。
-如需更多資訊，請參閱[評估測試](./api/testing.md)文件。
+模型是無狀態的：它不會記住先前的請求。
+為了維持對話連續性，應用程式必須儲存先前的對話內容，並在發送新請求時將相關部分一併傳送。
+
+工作階段（Session）負責保存單次對話，將對話中發生的訊息與事件記錄為日誌。
+當對話長度超過上下文視窗的限制時，應用程式會對其進行壓實，例如僅保留最近的對話輪次，或是對先前的對話進行摘要。
+
+**在 Spring AI 中：** [工作階段記憶](./memory/session/index.md)儲存對話、壓縮內容，並允許模型對其進行搜尋。
+請參閱[記憶](./memory/index.md)以及[具有工作階段的對話應用程式](./tutorials/sessions.md)教學。
+
+## 代理 {#_agents}
+
+代理（Agent）是一種由模型決定下一步行動的應用程式。
+它呼叫工具、讀取結果，並決定下一個步驟，在此迴圈中持續運作，直到任務完成。
+由於模型會採取實際行動，代理通常會請求人為介入以核准關鍵操作。
+圍繞模型以使其正常運作的所有支援機制（從迴圈與工具到記憶與檢查機制），統稱為代理的*安全裝備*（harness）：代理（Agent）= 模型（Model）+ 安全裝備（Harness）。
+
+工作流程（Workflow）則是相反的做法：由應用程式決定步驟，並在固定節點呼叫模型。
+許多應用程式會將兩者結合使用。
+
+**在 Spring AI 中：** 代理是由本頁面提到的各個基礎模組所構建而成。
+對於基於 `ChatClient` 構建的代理，其 Harness 的骨幹就是用戶端的 Advisor 鏈。
+透過孵化中的 [`Agent<I, O>`](./agents/foundations.md) API，`ModelGraphAgent` 可以將 Harness 建構為型別安全的圖（graph），而 `GraphAgent` 則能在工作流程中協調多個代理。
+請參閱[代理 Harness](./agents/index.md#agent-harness)、[以圖形表示的代理](./agents/graph.md)、[工作流程模式範例](./agents/patterns.md)與[工具呼叫確認](./tools/confirmation.md)。
+
+## 評估與防護輸出 {#concept-evaluating-ai-responses}
+
+模型的回答並非完全確定性的，且可能會出現錯誤。
+兩種實務做法有助於改善此問題：
+
+- **評估（Evaluation）**：檢查回答的品質，通常在測試階段進行。
+  常見的做法是要求另一個模型來判斷該回答是否與問題相關，或是否有檢索到的文件作為依據支援。
+- **防護欄（Guardrails）**：在應用程式執行時檢查輸入與輸出，並阻擋不合規的內容（例如提示詞注入或有害內容）。
+  審核（moderation）或決策模型執行此檢查時，通常比一般聊天模型更快且更便宜。
+
+**在 Spring AI 中：** `Evaluator` API 提供 `RelevancyEvaluator` 與 `FactCheckingEvaluator`，請參閱[評估與測試](./evaluation/index.md)。
+關於防護欄，請參閱[防護欄](./resilience/guardrails.md)。
+
+## 可觀測性 {#_observability}
+
+AI 應用程式通常比多數傳統應用程式更難掌握其運作狀況：模型的回覆不固定、呼叫耗時且伴隨成本，而且代理可能需要執行多個步驟。
+可觀測性（Observability）讓這一切變得透明可見，包括每次呼叫的耗時與 Token 使用量等指標，以及追蹤請求在模型、Advisor、工具與向量存儲庫之間傳遞路徑的追蹤（traces）。
+
+**在 Spring AI 中：** 透過 Micrometer 為 `ChatClient`、Advisor、模型、工具及向量存儲庫提供指標與追蹤支援。
+請參閱[可觀測性](./observability/index.md)。

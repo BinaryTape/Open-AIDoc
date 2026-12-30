@@ -2,9 +2,9 @@
 
 <no-index/>
 
-Kotlin 中的每个变量和数据结构都有一个类型。类型之所以重要，是因为它能告诉编译器允许你对该变量或数据结构执行哪些操作。换句话说，也就是它拥有哪些函数与属性。
+Kotlin 中的每个变量和数据结构都有一个类型。类型非常重要，因为它们会告知编译器允许对该变量或数据结构执行哪些操作。换言之，即它具有哪些函数和属性。
 
-在上一章的示例中，Kotlin 能够确定 `customers` 的类型为 [`Int`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int/)。Kotlin **推断**类型的能力被称为**类型推断**。`customers` 被赋予了一个整数值，Kotlin 由此推断出 `customers` 具有数值类型 `Int`。因此，编译器知道你可以对 `customers` 执行算术运算：
+在上一章的示例中，Kotlin 能够确定 `customers` 的类型为 [`Int`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int/)。Kotlin **推断**类型的能力被称为**类型推断**。`customers` 被赋予了一个整数值。Kotlin 据此推断出 `customers` 的数值类型为 `Int`。因此，编译器知道你可以对 `customers` 执行算术运算：
 
 ```kotlin
 fun main() {
@@ -30,35 +30,35 @@ fun main() {
 > 
 {style="tip"}
 
-总体而言，Kotlin 具有以下基本类型：
+总的来说，Kotlin 具有以下基本类型：
 
-| **类别**                                                   | **基本类型**                       | **示例代码**                                                      |
+| **类别**                                                  | **基本类型**                       | **代码示例**                                                      |
 |-----------------------------------------------------------|------------------------------------|-------------------------------------------------------------------|
 | [整数](numbers.md#integer-types)                          | `Byte`, `Short`, `Int`, `Long`     | `val year: Int = 2020`<br/> `val amount: Long = 350_000_000`      |
 | [无符号整数](unsigned-integer-types.md)                    | `UByte`, `UShort`, `UInt`, `ULong` | `val score: UInt = 100u`                                          |
 | [浮点数](numbers.md#floating-point-types)                 | `Float`, `Double`                  | `val currentTemp: Float = 24.5f`<br/> `val price: Double = 19.99` |
-| [布尔](booleans.md)                                       | `Boolean`                          | `val isEnabled: Boolean = true`                                   |
+| [布尔类型](booleans.md)                                   | `Boolean`                          | `val isEnabled: Boolean = true`                                   |
 | [字符](characters.md)                                     | `Char`                             | `val separator: Char = ','`                                       |
 | [字符串](strings.md)                                      | `String`                           | `val message: String = "Hello, world!"`                           |
 
 有关基本类型及其属性的更多信息，请参阅[类型概述](types-overview.md)。
 
-掌握了这些知识后，你就可以声明变量并在稍后进行初始化。只要变量在首次读取前已完成初始化，Kotlin 就能正确处理。
+掌握了这些知识后，你可以先声明变量并在稍后对其进行初始化。只要变量在第一次被读取之前完成初始化，Kotlin 就能正确处理。
 
-要声明一个变量而不立即初始化它，请使用 `:` 指定其类型。例如：
+要声明变量而不进行初始化，请使用 `:` 指定其类型。例如：
 
 ```kotlin
 fun main() {
 //sampleStart
     // 声明变量但不进行初始化
     val d: Int
-    // 初始化变量
+    // 变量已初始化
     d = 3
 
-    // 显式指定类型并初始化变量
+    // 显式声明类型并初始化变量
     val e: String = "hello"
 
-    // 变量已被初始化，因此可以被读取
+    // 变量可以被读取，因为它们已经被初始化
     println(d) // 3
     println(e) // hello
 //sampleEnd
@@ -66,7 +66,7 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-basic-types-initialization"}
 
-如果在读取变量之前没有对其进行初始化，你将会看到一个错误：
+如果在读取变量之前未对其进行初始化，你将会看到错误：
 
 ```kotlin
 fun main() {
@@ -101,7 +101,7 @@ fun main() {
     val f = '\n'
 }
 ```
-{validate="false" kotlin-runnable="true" id="kotlin-tour-basic-types-exercise"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/basics/kotlin-tour-basic-types/exercise.checks.yaml" id="kotlin-tour-basic-types-exercise"}
 
 ```kotlin
 fun main() {
@@ -113,7 +113,7 @@ fun main() {
     val f: Char = '\n'
 }
 ```
-{initial-collapse-state="collapsed" collapsible="true" collapsed-title="参考解答" id="kotlin-tour-basic-types-solution"}
+{solution="true" id="kotlin-tour-basic-types-solution"}
 
 </def>
 </deflist>

@@ -1,19 +1,19 @@
-[//]: # (title: オープンクラスと特殊なクラス)
+[//]: # (title: Openクラスと特殊なクラス)
 
 <no-index/>
 
-この章では、オープンクラス、それらとインターフェースとの連携方法、およびKotlinで使用可能なその他の特殊な種類のクラスについて学びます。
+この章では、openクラス、インターフェースとの連携方法、およびKotlinで利用できるその他の特殊な種類のクラスについて学びます。
 
-## オープンクラス {id="open-classes"}
+## Openクラス {id="open-classes"}
 
-インターフェースや抽象クラスを使用できない場合、クラスを **open** として宣言することで、明示的に継承可能にすることができます。
+インターフェースや抽象クラスを使用できない場合、クラスを **open** として宣言することで、明示的に継承可能にできます。
 これを行うには、クラス宣言の前に `open` キーワードを使用します。
 
 ```kotlin
 open class Vehicle(val make: String, val model: String)
 ```
 
-別のクラスから継承するクラスを作成するには、クラスヘッダーの後にコロンを追加し、続けて継承したい親クラスのコンストラクター呼び出しを記述します。この例では、`Car` クラスが `Vehicle` クラスを継承しています。
+別のクラスから継承するクラスを作成するには、クラスヘッダーの後にコロン（`:`）を追加し、続いて継承したい親クラスのコンストラクタ呼び出しを記述します。この例では、`Car` クラスが `Vehicle` クラスを継承しています。
 
 ```kotlin
 open class Vehicle(val make: String, val model: String)
@@ -21,41 +21,41 @@ open class Vehicle(val make: String, val model: String)
 class Car(make: String, model: String, val numberOfDoors: Int) : Vehicle(make, model)
 
 fun main() {
-    // Carクラスのインスタンスを作成
+    // Carクラスのインスタンスを作成します
     val car = Car("Toyota", "Corolla", 4)
 
-    // 車の詳細を出力
+    // 車の詳細を出力します
     println("Car Info: Make - ${car.make}, Model - ${car.model}, Number of doors - ${car.numberOfDoors}")
     // Car Info: Make - Toyota, Model - Corolla, Number of doors - 4
 }
 ```
 {kotlin-runnable="true" id="kotlin-tour-classes-open-class"}
 
-通常のクラスインスタンスを作成するときと同様に、クラスが親クラスから継承している場合、親クラスのヘッダーで宣言されているすべてのパラメーターを初期化する必要があります。したがって、この例では、`Car` クラスの `car` インスタンスは親クラスのパラメーターである `make` と `model` を初期化しています。
+通常のクラスインスタンスを作成するときと同様に、クラスが親クラスから継承している場合、親クラスのヘッダーで宣言されているすべてのパラメータを初期化する必要があります。したがって、この例では、`Car` クラスの `car` インスタンスが親クラスのパラメータである `make` と `model` を初期化しています。
 
-### 継承した振る舞いのオーバーライド {id="overriding-inherited-behavior"}
+### 継承した動作のオーバーライド {id="overriding-inherited-behavior"}
 
-クラスから継承しつつ、その振る舞いの一部を変更したい場合は、継承した振る舞いをオーバーライドできます。
+クラスから継承しつつ、その動作の一部を変更したい場合は、継承した動作をオーバーライドできます。
 
-デフォルトでは、親クラスのメンバー関数やプロパティをオーバーライドすることはできません。抽象クラスと同様に、特別なキーワードを追加する必要があります。
+デフォルトでは、親クラスのメンバ関数やプロパティをオーバーライドすることはできません。抽象クラスと同様に、特別なキーワードを追加する必要があります。
 
-#### メンバー関数 {id="member-functions"}
+#### メンバ関数 {id="member-functions"}
 
-親クラスの関数をオーバーライドできるようにするには、親クラスでの宣言の前に `open` キーワードを使用します。
+親クラスの関数がオーバーライドされることを許可するには、親クラスの関数宣言の前に `open` キーワードを使用します。
 
 ```kotlin
 open fun displayInfo() {}
 ```
 {validate="false"}
 
-継承したメンバー関数をオーバーライドするには、子クラスでの関数宣言の前に `override` キーワードを使用します。
+継承したメンバ関数をオーバーライドするには、子クラスの関数宣言の前に `override` キーワードを使用します。
 
 ```kotlin
 override fun displayInfo() {}
 ```
 {validate="false"}
 
-例：
+例えば、次のようになります。
 
 ```kotlin
 open class Vehicle(val make: String, val model: String) {
@@ -74,7 +74,7 @@ fun main() {
     val car1 = Car("Toyota", "Corolla", 4)
     val car2 = Car("Honda", "Civic", 2)
 
-    // オーバーライドされたdisplayInfo()関数を使用
+    // オーバーライドされたdisplayInfo()関数を使用します
     car1.displayInfo()
     // Car Info: Make - Toyota, Model - Corolla, Number of Doors - 4
     car2.displayInfo()
@@ -83,19 +83,19 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-class-override-function"}
 
-この例では：
+この例では以下を行っています。
 
-* `Vehicle` クラスを継承する `Car` クラスの2つのインスタンス（`car1` と `car2`）を作成します。
-* ドアの数も出力するように、`Car` クラスの `displayInfo()` 関数をオーバーライドします。
+* `Vehicle` クラスを継承する `Car` クラスの2つのインスタンス、`car1` と `car2` を作成します。
+* `Car` クラスで `displayInfo()` 関数をオーバーライドし、ドアの数も出力するようにします。
 * `car1` および `car2` インスタンスでオーバーライドされた `displayInfo()` 関数を呼び出します。
 
 #### プロパティ {id="properties"}
 
-Kotlinでは、プロパティに `open` キーワードを使用して継承可能にし、後でオーバーライドすることは一般的なプラクティスではありません。多くの場合、プロパティがデフォルトで継承可能である抽象クラスまたはインターフェースを使用します。
+Kotlinでは、`open` キーワードを使用してプロパティを継承可能にし、後でオーバーライドすることは一般的なプラクティスではありません。多くの場合、プロパティがデフォルトで継承可能である抽象クラスやインターフェースを使用します。
 
-オープンクラス内のプロパティには、子クラスからアクセスできます。一般的には、新しいプロパティでオーバーライドするよりも、直接アクセスする方が適しています。
+openクラス内のプロパティは子クラスからアクセスできます。一般的に、新しいプロパティでオーバーライドするよりも、直接アクセスする方が優れています。
 
-例えば、後でオーバーライドしたい `transmissionType` というプロパティがあるとします。プロパティをオーバーライドする構文は、メンバー関数をオーバーライドする構文とまったく同じです。次のように記述できます。
+例えば、後でオーバーライドしたい `transmissionType` というプロパティがあるとします。プロパティをオーバーライドするための構文は、メンバ関数をオーバーライドする場合とまったく同じです。以下のように記述できます。
 
 ```kotlin
 open class Vehicle(val make: String, val model: String) {
@@ -107,7 +107,7 @@ class Car(make: String, model: String, val numberOfDoors: Int) : Vehicle(make, m
 }
 ```
 
-しかし、これは良いプラクティスではありません。代わりに、継承可能なクラスのコンストラクターにプロパティを追加し、子クラス `Car` を作成するときにその値を宣言することができます。
+しかし、これは良いプラクティスではありません。代わりに、継承可能なクラスのコンストラクタにプロパティを追加し、`Car` 子クラスを作成するときにその値を宣言することができます。
 
 ```kotlin
 open class Vehicle(val make: String, val model: String, val transmissionType: String = "Manual")
@@ -115,16 +115,16 @@ open class Vehicle(val make: String, val model: String, val transmissionType: St
 class Car(make: String, model: String, val numberOfDoors: Int) : Vehicle(make, model, "Automatic")
 ```
 
-プロパティをオーバーライドする代わりに直接アクセスすることで、よりシンプルで読みやすいコードになります。親クラスで一度プロパティを宣言し、コンストラクターを介してその値を渡すことで、子クラスでの不要なオーバーライドを排除できます。
+プロパティをオーバーライドする代わりに直接アクセスすることで、よりシンプルで読みやすいコードになります。親クラスで一度プロパティを宣言し、コンストラクタを介してその値を渡すことで、子クラスでの不要なオーバーライドを排除できます。
 
-クラスの継承とクラスの振る舞いのオーバーライドの詳細については、[継承](inheritance.md)を参照してください。
+クラスの継承とクラスの動作のオーバーライドについて詳しくは、[継承（Inheritance）](inheritance.md)を参照してください。
 
-### オープンクラスとインターフェース {id="open-classes-and-interfaces"}
+### Openクラスとインターフェース {id="open-classes-and-interfaces"}
 
-クラスを継承し、**かつ**複数のインターフェースを実装するクラスを作成できます。この場合、コロンの後にまず親クラスを宣言してから、インターフェースを列挙する必要があります。
+クラスの継承 **と** 複数のインターフェースの実装を同時に行うクラスを作成できます。この場合、コロンの後に親クラスを最初に宣言してから、インターフェースを列挙する必要があります。
 
 ```kotlin
-// インターフェースの定義
+// インターフェースを定義します
 interface EcoFriendly {
     val emissionLevel: String
 }
@@ -139,7 +139,7 @@ open class Vehicle(val make: String, val model: String)
 // 子クラス
 open class Car(make: String, model: String, val numberOfDoors: Int) : Vehicle(make, model)
 
-// Carを継承し、2つのインターフェースを実装する新しいクラス
+// Carから継承し、2つのインターフェースを実装する新しいクラス
 class ElectricCar(
     make: String,
     model: String,
@@ -154,23 +154,23 @@ class ElectricCar(
 
 ## 特殊なクラス {id="special-classes"}
 
-抽象クラス、オープンクラス、データクラスに加えて、Kotlinには特定の振る舞いを制限したり、小さなオブジェクトを作成する際のパフォーマンスへの影響を軽減したりするなど、さまざまな目的のために設計された特殊な種類のクラスがあります。
+抽象クラス、openクラス、データクラスに加えて、Kotlinには特定の動作を制限したり、小さなオブジェクトを作成する際のパフォーマンスへの影響を軽減したりするなど、さまざまな目的のために設計された特殊な種類のクラスがあります。
 
-### シールドクラス {id="sealed-classes"}
+### Sealedクラス {id="sealed-classes"}
 
-継承を制限したい場合があります。これはシールドクラス（sealed class）で行うことができます。シールドクラスは、特殊な種類の[抽象クラス](kotlin-tour-intermediate-classes-interfaces.md#abstract-classes)です。クラスをsealedとして宣言すると、同じパッケージ内でのみそのクラスから子クラスを作成できます。このスコープの外側でシールドクラスを継承することはできません。
+継承を制限したい場合があります。これはsealedクラスを使用して行えます。sealedクラスは、特殊な種類の[抽象クラス](kotlin-tour-intermediate-classes-interfaces.md#abstract-classes)です。クラスをsealedとして宣言すると、同じパッケージ内からしかその子クラスを作成できなくなります。このスコープ外からsealedクラスを継承することはできません。
 
-> パッケージとは、関連するクラスや関数のコードの集まりで、通常は1つのディレクトリ内にあります。Kotlinのパッケージの詳細については、[パッケージとインポート](packages.md)を参照してください。
+> パッケージとは、関連するクラスや関数を集めたコードのコレクションであり、通常はディレクトリ内に配置されます。Kotlinのパッケージについて詳しくは、[パッケージとインポート（Packages and imports）](packages.md)を参照してください。
 > 
 {style="tip"}
 
-シールドクラスを作成するには、`sealed` キーワードを使用します。
+sealedクラスを作成するには、`sealed` キーワードを使用します。
 
 ```kotlin
 sealed class Mammal
 ```
 
-シールドクラスは、`when` 式と組み合わせると特に役立ちます。`when` 式を使用することで、考えられるすべての子クラスに対する振る舞いを定義できます。例えば：
+sealedクラスは、`when` 式と組み合わせると特に便利です。`when` 式を使用することで、考えられるすべての子クラスに対する動作を定義できます。例えば、次のようになります。
 
 ```kotlin
 sealed class Mammal(val name: String)
@@ -192,24 +192,24 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-sealed-classes"}
 
-この例では：
+この例では以下を行っています。
 
-* コンストラクターに `name` パラメーターを持つ `Mammal` という名前のシールドクラスがあります。
-* `Cat` クラスは `Mammal` シールドクラスを継承し、自身のコンストラクターの `catName` パラメーターを `Mammal` クラスの `name` パラメーターとして使用します。
-* `Human` クラスは `Mammal` シールドクラスを継承し、自身のコンストラクターの `humanName` パラメーターを `Mammal` クラスの `name` パラメーターとして使用します。また、コンストラクターに `job` パラメーターも持っています。
+* コンストラクタに `name` パラメータを持つ `Mammal` というsealedクラスがあります。
+* `Cat` クラスは `Mammal` sealedクラスを継承し、自身のコンストラクタの `catName` パラメータを `Mammal` クラスの `name` パラメータとして使用します。
+* `Human` クラスは `Mammal` sealedクラスを継承し、自身のコンストラクタの `humanName` パラメータを `Mammal` クラスの `name` パラメータとして使用します。また、コンストラクタに `job` パラメータも持っています。
 * `greetMammal()` 関数は `Mammal` 型の引数を受け取り、文字列を返します。
 * `greetMammal()` 関数の本体内には、[`is` 演算子](typecasts.md#is-and-is-operators)を使用して `mammal` の型をチェックし、実行するアクションを決定する `when` 式があります。
-* `main()` 関数は、`name` パラメーターを `Snowy` とした `Cat` クラスのインスタンスを渡して `greetMammal()` 関数を呼び出します。
+* `main()` 関数は、`Cat` クラスのインスタンスと `Snowy` という `name` パラメータを使用して `greetMammal()` 関数を呼び出します。
 
-> このツアーでは、[Null安全性](kotlin-tour-intermediate-null-safety.md)の章で `is` 演算子について詳しく説明します。
+> 本ツアーでは、`is` 演算子について[Null安全性（Null safety）](kotlin-tour-intermediate-null-safety.md)の章で詳しく説明します。
 > 
 {style="tip"}
 
-シールドクラスとその推奨されるユースケースの詳細については、[シールドクラスとインターフェース](sealed-classes.md)を参照してください。
+sealedクラスと推奨されるユースケースについて詳しくは、[SealedクラスとSealedインターフェース（Sealed classes and interfaces）](sealed-classes.md)を参照してください。
 
-### enumクラス {id="enum-classes"}
+### Enumクラス {id="enum-classes"}
 
-enumクラスは、有限個の個別の値をクラスで表現したい場合に役立ちます。enumクラスにはenum定数が含まれ、それら自体がそのenumクラスのインスタンスです。
+Enumクラスは、クラス内で有限の明確な値のセットを表したい場合に便利です。enumクラスにはenum定数が含まれ、これらはそれ自体がenumクラスのインスタンスです。
 
 enumクラスを作成するには、`enum` キーワードを使用します。
 
@@ -225,7 +225,7 @@ enum class State {
 }
 ```
 
-`State` enumクラスには、`IDLE`、`RUNNING`、`FINISHED` というenum定数があります。enum定数にアクセスするには、クラス名に続けて `.` とenum定数名を記述します。
+`State` enumクラスには、`IDLE`、`RUNNING`、`FINISHED` というenum定数があります。enum定数にアクセスするには、クラス名の後に `.` とenum定数名を続けます。
 
 ```kotlin
 val state = State.RUNNING
@@ -251,9 +251,9 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-enum-classes"}
 
-enumクラスは、通常のクラスと同様にプロパティやメンバー関数を持つことができます。
+enumクラスには、通常のクラスと同様にプロパティやメンバ関数を持たせることができます。
 
-例えば、HTMLを扱っていて、いくつかの色を含むenumクラスを作成したいとしましょう。各色に、RGB値を16進数として保持するプロパティ（ここでは `rgb` と呼びます）を持たせたいとします。enum定数を作成する際には、このプロパティで初期化する必要があります。
+例えば、HTMLを扱っていて、いくつかの色を含むenumクラスを作成したいとします。各色に、RGB値を16進数として保持する `rgb` というプロパティを持たせたいとします。enum定数を作成する際は、このプロパティで初期化する必要があります。
 
 ```kotlin
 enum class Color(val rgb: Int) {
@@ -264,11 +264,11 @@ enum class Color(val rgb: Int) {
 }
 ```
 
-> Kotlinは16進数を整数として格納するため、`rgb` プロパティの型は `String` ではなく `Int` 型になります。
+> Kotlinは16進数を整数として格納するため、`rgb` プロパティの型は `String` ではなく `Int` になります。
 >
 {style="note"}
 
-このクラスにメンバー関数を追加するには、セミコロン `;` でenum定数と区切ります。
+このクラスにメンバ関数を追加するには、セミコロン `;` を使ってenum定数と区切ります。
 
 ```kotlin
 enum class Color(val rgb: Int) {
@@ -283,11 +283,11 @@ enum class Color(val rgb: Int) {
 fun main() {
     val red = Color.RED
     
-    // enum定数でcontainsRed()関数を呼び出す
+    // enum定数のcontainsRed()関数を呼び出します
     println(red.containsRed())
     // true
 
-    // クラス名経由でenum定数のcontainsRed()関数を呼び出す
+    // クラス名経由でenum定数のcontainsRed()関数を呼び出します
     println(Color.BLUE.containsRed())
     // false
   
@@ -297,28 +297,28 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-interface-enum-classes-members"}
 
-この例では、`containsRed()` メンバー関数は `this` キーワードを使用してenum定数の `rgb` プロパティの値にアクセスし、16進数の値の最上位ビットに `FF` が含まれているかどうかをチェックして真偽値を返します。
+この例では、`containsRed()` メンバ関数が `this` キーワードを使用してenum定数の `rgb` プロパティの値にアクセスし、16進数値の先頭ビットに `FF` が含まれているかどうかをチェックしてブール値を返します。
 
-詳細については、[enumクラス](enum-classes.md)を参照してください。
+詳細については、[Enumクラス（Enum classes）](enum-classes.md)を参照してください。
 
-### インライン値クラス {id="inline-value-classes"}
+### インラインバリュークラス {id="inline-value-classes"}
 
-コード内で、クラスから小さなオブジェクトを作成し、短時間だけ使用したい場合があります。このアプローチはパフォーマンスに影響を与える可能性があります。インライン値クラスは、このパフォーマンスへの影響を回避する特別な種類のクラスです。ただし、値のみを保持できます。
+コード内で、クラスから小さなオブジェクトを作成して短時間だけ使用したい場合があります。このアプローチはパフォーマンスに影響を与える可能性があります。インラインバリュークラスは、このようなパフォーマンスへの影響を回避する特別な種類のクラスです。ただし、値のみを保持できます。
 
-インライン値クラスを作成するには、`value` キーワードと `@JvmInline` アノテーションを使用します。
+インラインバリュークラスを作成するには、`value` キーワードと `@JvmInline` アノテーションを使用します。
 
 ```kotlin
 @JvmInline
 value class Email
 ```
 
-> `@JvmInline` アノテーションは、コンパイル時にコードを最適化するようKotlinに指示します。詳細については、[アノテーション](annotations.md)を参照してください。
+> `@JvmInline` アノテーションは、コードのコンパイル時に最適化を行うようKotlinに指示します。詳しくは、[アノテーション（Annotations）](annotations.md)を参照してください。
 > 
 {style="tip"}
 
-インライン値クラスは、クラスヘッダーで初期化される単一のプロパティを**必ず**持っていなければなりません。
+インラインバリュークラスは、クラスヘッダーで初期化される単一のプロパティを **必ず** 持たなければなりません。
 
-メールアドレスを保持するクラスを作成したいとしましょう。
+メールアドレスを受け取るクラスを作成したいとしましょう。
 
 ```kotlin
 // addressプロパティはクラスヘッダーで初期化されます。
@@ -337,27 +337,27 @@ fun main() {
 ```
 {kotlin-runnable="true" id="kotlin-tour-inline-value-class"}
 
-この例では：
+この例では以下を行っています。
 
-* `Email` は、クラスヘッダーに1つのプロパティ `address` を持つインライン値クラスです。
+* `Email` は、クラスヘッダーに1つのプロパティ `address` を持つインラインバリュークラスです。
 * `sendEmail()` 関数は `Email` 型のオブジェクトを受け取り、標準出力に文字列を出力します。
-* `main()` 関数では：
-    * `myEmail` という名前の `Email` クラスのインスタンスを作成します。
+* `main()` 関数は以下を行います。
+    * `myEmail` という `Email` クラスのインスタンスを作成します。
     * `myEmail` オブジェクトを渡して `sendEmail()` 関数を呼び出します。
 
-インライン値クラスを使用すると、クラスがインライン化され、オブジェクトを作成することなくコードで直接使用できます。これにより、メモリフットプリントを大幅に削減し、コードの実行時パフォーマンスを向上させることができます。
+インラインバリュークラスを使用することで、クラスがインライン化され、オブジェクトを作成せずにコード内で直接使用できるようになります。これにより、メモリフットプリントが大幅に削減され、コードの実行時パフォーマンスが向上します。
 
-インライン値クラスの詳細については、[インライン値クラス](inline-classes.md)を参照してください。
+インラインバリュークラスについて詳しくは、[インラインバリュークラス（Inline value classes）](inline-classes.md)を参照してください。
 
 ## 練習問題 {completion-point="true" id="practice"}
 
 <deflist appearance="clear" collapsible="true" numbered="true">
-<def title="シールドクラスで配送ステータスをモデル化する" id="special-classes-exercise-1">
+<def title="sealedクラスを使用して配送状況をモデル化する" id="special-classes-exercise-1">
 
-あなたは配送サービスを管理しており、荷物のステータスを追跡する方法が必要です。次のステータスを表すデータクラスを含む `DeliveryStatus` という名前のシールドクラスを作成してください：`Pending`、`InTransit`、`Delivered`、`Canceled`。`main()` 関数のコードが正常に実行されるように、`DeliveryStatus` クラス宣言を完成させてください。
+あなたは配送サービスを管理しており、荷物のステータスを追跡する方法が必要です。`Pending`、`InTransit`、`Delivered`、`Canceled` の各ステータスを表すデータクラスを含む、`DeliveryStatus` というsealedクラスを作成してください。`main()` 関数のコードが正常に実行されるように、`DeliveryStatus` クラスの宣言を完成させてください。
 
 ```kotlin
-sealed class // ここにコードを記述してください
+sealed class // Write your code here
 
 fun printDeliveryStatus(status: DeliveryStatus) {
     when (status) {
@@ -392,7 +392,7 @@ fun main() {
     // The delivery was canceled due to: Address not found.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/DeliveryStatusTest.kt" validate="false" id="kotlin-tour-special-classes-exercise-1"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-open-special-classes/special-classes-exercise-1.checks.yaml" id="kotlin-tour-special-classes-exercise-1"}
 
 ```kotlin
 sealed class DeliveryStatus {
@@ -435,18 +435,18 @@ fun main() {
     // The delivery was canceled due to: Address not found.
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/DeliveryStatusTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-special-classes-solution-1"}
+{solution="true" id="kotlin-tour-special-classes-solution-1"}
 
 </def>
-<def title="enumクラスで問題の種類を定義する" id="special-classes-exercise-2">
+<def title="enumクラスを使用して問題の種類を定義する" id="special-classes-exercise-2">
 
-プログラム内で、さまざまなステータスやエラーの種類を処理できるようにしたいと考えています。データクラスまたはオブジェクトで宣言されたさまざまなステータスをキャプチャするシールドクラスがあります。さまざまな問題の種類を表す `Problem` という名前のenumクラス（`NETWORK`、`TIMEOUT`、`UNKNOWN`）を作成して、以下のコードを完成させてください。
+プログラム内で、さまざまなステータスやエラーの種類を処理できるようにしたいと考えています。データクラスまたはオブジェクトで宣言されたさまざまなステータスを取得するためのsealedクラスがあります。さまざまな問題の種類（`NETWORK`、`TIMEOUT`、`UNKNOWN`）を表す `Problem` というenumクラスを作成して、以下のコードを完成させてください。
 
 ```kotlin
 sealed class Status {
     data object Loading : Status()
     data class Error(val problem: Problem) : Status() {
-        // ここにコードを記述してください
+        // Write your code here
     }
 
     data class OK(val data: List<String>) : Status()
@@ -474,7 +474,7 @@ fun main() {
     // Data received: [Data1, Data2]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/StatusProblemTest.kt" validate="false" id="kotlin-tour-special-classes-exercise-2"}
+{kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt" kotlin-checks-file="tour/intermediate/kotlin-tour-intermediate-open-special-classes/special-classes-exercise-2.checks.yaml" id="kotlin-tour-special-classes-exercise-2"}
 
 ```kotlin
 sealed class Status {
@@ -512,7 +512,7 @@ fun main() {
     // Data received: [Data1, Data2]
 }
 ```
-{kotlin-runnable="true" kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt,tour/intermediate/StatusProblemTest.kt" initial-collapse-state="collapsed" collapsible="true" collapsed-title="解答例" id="kotlin-tour-special-classes-solution-2"}
+{solution="true" id="kotlin-tour-special-classes-solution-2"}
 
 </def>
 </deflist>
