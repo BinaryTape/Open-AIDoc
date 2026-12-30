@@ -1,5 +1,6 @@
 import { onMounted, watch } from 'vue'
 import { useRoute } from 'vitepress'
+import { unmetChecks, type ExerciseCheck } from '../../../shared/exercise-checks'
 import { decodeSampleRanges, withSampleMarkers } from '../utils/runnable-code'
 
 /**
@@ -28,6 +29,65 @@ const loadPlayground = () => (playground ??= import('kotlin-playground').then((m
 
 const isDark = () => document.documentElement.classList.contains('dark')
 
+/** What Playground calls during a run, for an exercise with requirements besides its test. */
+function checkRuns(sample: HTMLElement, editor: HTMLElement) {
+  const checks: ExerciseCheck[] = JSON.parse(sample.dataset.checks ?? '[]')
+  if (!checks.length) return {}
+
+  const panel = document.createElement('div')
+  panel.className = 'ws-runnable__unmet'
+  panel.setAttribute('role', 'status')
+  editor.append(panel)
+
+  let playground: any
+  let testsPassed: boolean | undefined
+  let timer = 0
+  const clear = () => {
+    clearTimeout(timer)
+    panel.replaceChildren()
+    sample.classList.remove('is-unmet')
+  }
+  const show = () => {
+    const errors: string[] = (playground?.state.errors ?? [])
+      .filter((error: any) => error.severity === 'ERROR').map((error: any) => plain(error.message))
+    // Neither: the compiler service did not answer
+    if (!errors.length && testsPassed === undefined) return
+    const unmet = unmetChecks(checks, { source: playground.getCode(), errors, testsPassed: testsPassed === true })
+    if (!unmet.length) return
+    // They stand in for "Passed" and for the compiler's errors, not for what a failed test says
+    sample.classList.toggle('is-unmet', errors.length > 0 || testsPassed === true)
+    const heading = document.createElement('p')
+    heading.className = 'ws-runnable__unmet-heading'
+    heading.textContent = sample.dataset.checksLabel ?? ''
+    panel.replaceChildren(heading, ...unmet.map((check) => {
+      const item = document.createElement('div')
+      item.innerHTML = `<p><strong>${check.title ?? ''}</strong></p>${check.message ?? ''}`
+      return item
+    }))
+  }
+  // Playground stores the errors right after these calls
+  const showSoon = () => {
+    clearTimeout(timer)
+    timer = window.setTimeout(show)
+  }
+  return {
+    getInstance: (instance: any) => { playground = instance },
+    onRun: () => {
+      clear()
+      testsPassed = undefined
+      // A request that fails would leave those of the run before
+      if (playground) playground.state.errors = []
+    },
+    onTestPassed: () => { testsPassed = true; showSoon() },
+    onTestFailed: () => { testsPassed = false; showSoon() },
+    onError: showSoon,
+    onCloseConsole: clear,
+  }
+}
+
+/** A compiler message without its HTML entities. */
+const plain = (message: string) => new DOMParser().parseFromString(message.replace(/</g, '&lt;'), 'text/html').body.textContent ?? ''
+
 async function mount(sample: HTMLElement) {
   const block = sample.querySelector(':scope > div[class*="language-"]')
   const code = block?.querySelector('pre code')?.textContent
@@ -54,7 +114,7 @@ async function mount(sample: HTMLElement) {
   sample.append(editor)
 
   try {
-    await (await loadPlayground())(target, { callback: () => sample.classList.add('is-mounted') })
+    await (await loadPlayground())(target, { ...checkRuns(sample, editor), callback: () => sample.classList.add('is-mounted') })
   } catch (error) {
     console.error('Kotlin Playground:', error)
     editor.remove()
@@ -64,7 +124,7 @@ async function mount(sample: HTMLElement) {
 
 function unmount(sample: HTMLElement) {
   sample.querySelector(':scope > .ws-runnable__editor')?.remove()
-  sample.classList.remove('is-mounted')
+  sample.classList.remove('is-mounted', 'is-unmet')
   delete sample.dataset.wsPlayground
 }
 

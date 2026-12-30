@@ -150,3 +150,33 @@
 .Layout .icon {
   background-image: none;
 }
+
+/* The requirements of an exercise a run leaves unmet (theme/kotlin-playground.ts).
+   They replace Playground's output when that says "Passed", or lists compiler
+   errors the requirement explains. */
+.vp-doc .ws-runnable.is-unmet .output-wrapper,
+.vp-doc .ws-runnable.is-unmet .console-close {
+  display: none;
+}
+
+.vp-doc .ws-runnable__unmet:not(:empty) {
+  margin: -8px 0 16px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  background-color: var(--vp-c-danger-soft);
+}
+
+.vp-doc .ws-runnable__unmet p {
+  margin: 0;
+  line-height: 24px;
+}
+
+.vp-doc .ws-runnable__unmet > div,
+.vp-doc .ws-runnable__unmet p + p {
+  margin-top: 8px;
+}
+
+.vp-doc .ws-runnable__unmet-heading {
+  font-weight: 600;
+  color: var(--vp-c-danger-1);
+}

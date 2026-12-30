@@ -1,4 +1,6 @@
 import { codeBlockAttrs } from '../../../utils/code-block-attrs'
+import { isWritersideDoc } from '../../../utils/doctype-utils'
+import { pageMessage } from '../../../utils/page-messages'
 
 /**
  * Writerside collapsible code blocks:
@@ -22,14 +24,16 @@ export default function markdownItWsCollapsibleCode(md) {
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
     const html = renderFence(tokens, idx, options, env, self)
     const attrs = codeBlockAttrs(tokens[idx])
-    if (attrs.collapsible !== 'true') return html
+    // The answer to an exercise, folded as kotlinlang.org keeps it behind a button
+    const solution = attrs.solution === 'true' && isWritersideDoc(env)
+    if (attrs.collapsible !== 'true' && !solution) return html
 
     const expanded = (attrs['initial-collapse-state'] ?? attrs['default-state']) === 'expanded'
     const id = attrs.id ? ` id="${md.utils.escapeHtml(attrs.id)}"` : ''
     // v-pre: the summary is code-like text, `{{` in it is not a Vue interpolation.
     return `<details class="ws-code-collapse"${id}${expanded ? ' open' : ''}>` +
       `<summary class="ws-code-collapse__summary" v-pre><span class="ws-code-collapse__synopsis">` +
-      `${md.utils.escapeHtml(synopsis(tokens[idx].content, attrs))}<span class="ws-code-collapse__ending"> {...}</span></span></summary>` +
+      `${md.utils.escapeHtml((solution && pageMessage(env.relativePath, 'exercise.solution')) || synopsis(tokens[idx].content, attrs))}<span class="ws-code-collapse__ending"> {...}</span></span></summary>` +
       `${html}</details>\n`
   }
 }
