@@ -93,6 +93,23 @@ it('a summary keeps the type arguments in code and drops the marks of references
   expect(linkSummaryOf('# T\n\nUse `receive<String>()` of [Darwin](https://w.org/D_(os)) and [Job], [flow][f].')).toBe('Use receive&lt;String&gt;() of Darwin and Job, flow.')
 })
 
+it.each([
+  // Emphasis next to Chinese, Japanese and Korean text, which has no space around it
+  ['_Feature_ 更名为 _Plugin_，以更好地描述', 'Feature 更名为 Plugin，以更好地描述'],
+  ['Kotlin 使用了 _協同程式 (coroutines)_。協同程式', 'Kotlin 使用了 協同程式 (coroutines)。協同程式'],
+  ['这也被称为*挂起点*。 如果', '这也被称为挂起点。 如果'],
+  ['개념인 _코루틴(coroutines)_을 사용', '개념인 코루틴(coroutines)을 사용'],
+  ['不透明（_opaque_）權杖', '不透明（opaque）權杖'],
+  ['the *path* and _UI thread_.', 'the path and UI thread.'],
+  // No emphasis
+  ['使用 token_use 或 refresh_token 声明', '使用 token_use 或 refresh_token 声明'],
+  ['名为 `application.*` 的文件、`/user/*` 和 `*.kt`', '名为 application.* 的文件、/user/* 和 *.kt'],
+  ['通配符 (`*`) 和 <code>_a_</code>', '通配符 (*) 和 _a_'],
+  ['2 * 3 * 4', '2 * 3 * 4'],
+])('a summary drops the marks of emphasis only: %s', (source, text) => {
+  expect(linkSummaryOf(`# T\n\n${source}`)).toBe(text)
+})
+
 describe('the rendered page', () => {
   let md: MarkdownRenderer
   beforeAll(async () => { md = await createMarkdownRenderer('docs', { config: registerMarkdownPlugins }) })

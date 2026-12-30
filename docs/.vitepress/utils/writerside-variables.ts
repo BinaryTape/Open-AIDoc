@@ -46,17 +46,22 @@ export function linkTarget(relativePath: string, href: string): string {
 
 /** Text out of Writerside or Markdown markup, for an attribute. */
 export function plainText(markup: string): string {
+  // Code is text as it stands: `receive<String>()` is no tag, `/user/*` no emphasis
+  const code: string[] = []
+  const keep = (text: string) => `\0${code.push(text) - 1}\0`
   return markup
-    // `receive<String>()` in code is text, not a tag
-    .replace(/`([^`]*)`/g, (code) => code.replace(/</g, '&lt;').replace(/>/g, '&gt;'))
+    .replace(/`([^`]*)`/g, (_, text) => keep(text.replace(/</g, '&lt;').replace(/>/g, '&gt;')))
+    .replace(/<code\b[^>]*>([^<]*)<\/code>/g, (_, text) => keep(text))
     .replace(/<[^>]+>/g, '')
     // An address may hold a pair of brackets: `…/Darwin_(operating_system)`
     .replace(/!?\[([^\]]*)]\((?:[^()]|\([^()]*\))*\)/g, '$1')
     // [text][reference], [reference]
     .replace(/!?\[([^\][]+)](?:\[[^\]]*])?/g, '$1')
     .replace(/(\*\*|__)(.+?)\1/g, '$2')
-    .replace(/(^|\s)[*_]([^*_\s][^*_]*?)[*_](?=\s|$|[.,;:!?)])/g, '$1$2')
-    .replace(/`([^`]*)`/g, '$1')
+    // Any neighbour but a Latin letter or a digit, as in `token_use`: Chinese,
+    // Japanese and Korean have no space around emphasis (`_코루틴_을`, `*挂起点*。`)
+    .replace(/(?<![A-Za-z0-9*_\\/])([*_])(?![\s*_.,;:!?)/])([^*_]*[^\s*_\\])\1(?![A-Za-z0-9*_])/g, '$2')
+    .replace(/\0(\d+)\0/g, (_, i) => code[Number(i)])
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/"/g, '&quot;')
