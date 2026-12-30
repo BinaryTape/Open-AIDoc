@@ -26,7 +26,7 @@ describe('HTML links to other sites', () => {
       '<p><a href="https://a.example" target="_self">a</a> <a href="//b.example" rel="me">b</a> <a href="server-routing.md">c</a> <a :href="x">d</a></p>\n',
       'ktor/x.md',
     )
-    expect(anchors(html)).toEqual([
+    expect(anchors(html.replace(/ data-tooltip="[^"]*"/g, ''))).toEqual([
       '<a href="https://a.example" target="_self">',
       '<a href="//b.example" rel="me" target="_blank">',
       '<a href="/ktor/server-routing">',

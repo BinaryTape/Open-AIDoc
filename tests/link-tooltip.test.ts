@@ -30,7 +30,8 @@ describe('Link', () => {
 
   it('styles the tooltip as kotlinlang.org and ktor.io do, shown by script and not on hover alone', () => {
     const vue = readFileSync('docs/.vitepress/component/Link.vue', 'utf8')
-    const rule = /\n\.ws-tooltip \{([^}]*)\}/.exec(vue)?.[1] ?? ''
+    const css = readFileSync('docs/.vitepress/styles/ws-tooltip.css', 'utf8')
+    const rule = /\n\.ws-tooltip\[role="tooltip"\] \{([^}]*)\}/.exec(css)?.[1] ?? ''
     expect(rule).toContain('max-width: min(320px, calc(100vw - 10px))')
     expect(rule).toContain('padding: 24px')
     expect(rule).toContain('border: 1px solid var(--ws-tooltip-border)')
@@ -38,7 +39,7 @@ describe('Link', () => {
     expect(rule).toContain('line-height: 24px')
     expect(rule).toContain('text-align: left')
     expect(rule).not.toContain('min-width')
-    expect(vue).not.toMatch(/:hover \.ws-tooltip/)
+    expect(vue + css).not.toMatch(/:hover \.ws-tooltip/)
   })
 })
 

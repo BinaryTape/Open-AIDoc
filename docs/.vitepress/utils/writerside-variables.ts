@@ -34,7 +34,7 @@ export function pageVariables(source: string): Record<string, string> {
 }
 
 /** The source file (`ja/ktor/server-cors.md`) a link of the page at `relativePath` points at. */
-function linkTarget(relativePath: string, href: string): string {
+export function linkTarget(relativePath: string, href: string): string {
   const target = href.replace(/[?#].*$/, '').replace(/\.(md|html)$/, '')
   // `//server-cors`: the sync pipeline's form of a page of the same doc set
   if (target.startsWith('//')) return path.posix.join(path.posix.dirname(relativePath), `${target.slice(2)}.md`)
@@ -45,13 +45,23 @@ function linkTarget(relativePath: string, href: string): string {
 }
 
 /** Text out of Writerside or Markdown markup, for an attribute. */
-function plainText(markup: string): string {
+export function plainText(markup: string): string {
+  // Code is text as it stands: `receive<String>()` is no tag, `/user/*` no emphasis
+  const code: string[] = []
+  const keep = (text: string) => `\0${code.push(text) - 1}\0`
   return markup
+    .replace(/`([^`]*)`/g, (_, text) => keep(text.replace(/</g, '&lt;').replace(/>/g, '&gt;')))
+    .replace(/<code\b[^>]*>([^<]*)<\/code>/g, (_, text) => keep(text))
     .replace(/<[^>]+>/g, '')
-    .replace(/!?\[([^\]]*)]\([^)]*\)/g, '$1')
+    // An address may hold a pair of brackets: `…/Darwin_(operating_system)`
+    .replace(/!?\[([^\]]*)]\((?:[^()]|\([^()]*\))*\)/g, '$1')
+    // [text][reference], [reference]
+    .replace(/!?\[([^\][]+)](?:\[[^\]]*])?/g, '$1')
     .replace(/(\*\*|__)(.+?)\1/g, '$2')
-    .replace(/(^|\s)[*_]([^*_\s][^*_]*?)[*_](?=\s|$|[.,;:!?)])/g, '$1$2')
-    .replace(/`([^`]*)`/g, '$1')
+    // Any neighbour but a Latin letter or a digit, as in `token_use`: Chinese,
+    // Japanese and Korean have no space around emphasis (`_코루틴_을`, `*挂起点*。`)
+    .replace(/(?<![A-Za-z0-9*_\\/])([*_])(?![\s*_.,;:!?)/])([^*_]*[^\s*_\\])\1(?![A-Za-z0-9*_])/g, '$2')
+    .replace(/\0(\d+)\0/g, (_, i) => code[Number(i)])
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/"/g, '&quot;')
@@ -125,7 +135,7 @@ export function resolveLinkSummaries(
 
 // Pages by path, read again when the file changes (dev server)
 const pages = new Map<string, { mtime: number, source: string }>()
-function readDocsPage(relativePath: string): string | null {
+export function readDocsPage(relativePath: string): string | null {
   const file = path.resolve('docs', relativePath)
   if (!fs.existsSync(file)) return null
   const mtime = fs.statSync(file).mtimeMs

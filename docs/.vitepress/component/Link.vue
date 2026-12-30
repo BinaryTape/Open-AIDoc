@@ -101,56 +101,6 @@ function place() {
   width: fit-content;
 }
 
-/* Measured on kotlinlang.org and ktor.io (.link__popover): at most 320px wide,
-   24px padding, a 1px border, 16px text on 24px lines, left-aligned; dark on
-   ktor.io's dark theme. */
-.ws-tooltip {
-  --ws-tooltip-bg: #fff;
-  --ws-tooltip-text: #19191c;
-  --ws-tooltip-border: rgba(25, 25, 28, 0.2);
-  position: absolute;
-  z-index: 9999;
-  box-sizing: border-box;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 10px));
-  padding: 24px;
-  border: 1px solid var(--ws-tooltip-border);
-  background: var(--ws-tooltip-bg);
-  color: var(--ws-tooltip-text);
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  letter-spacing: normal;
-  text-align: left;
-  white-space: normal;
-  pointer-events: none;
-}
-
-.dark .ws-tooltip {
-  --ws-tooltip-bg: #19191c;
-  --ws-tooltip-text: rgba(255, 255, 255, 0.8);
-}
-
-.ws-tooltip-enter-active {
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.ws-tooltip-leave-active {
-  transition: opacity 0.25s, transform 0.25s;
-}
-
-.ws-tooltip-enter-from,
-.ws-tooltip-leave-to {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.ws-tooltip-enter-from[data-placement="bottom"],
-.ws-tooltip-leave-to[data-placement="bottom"] {
-  transform: translateY(-10px);
-}
-
 .ws-link-container .ws-tooltip-wrapper {
   margin-bottom: 12px;
 }

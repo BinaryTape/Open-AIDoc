@@ -10,6 +10,7 @@ import { registerDocsComponents } from './docs-components'
 import { useKotlinPlayground } from './kotlin-playground'
 import { useOpenAnchorTarget } from './open-anchor-target'
 import { useLinkedTabs } from './linked-tabs'
+import { useLinkTooltip } from './link-tooltip'
 import { useDarkImages } from './dark-images'
 import { useMkTabControls } from './mk-tab-controls'
 import { useTourProgress } from './tour-progress'
@@ -27,6 +28,7 @@ export default {
       useKotlinPlayground()
       useOpenAnchorTarget()
       useLinkedTabs()
+      useLinkTooltip()
       useDarkImages()
       useMkTabControls()
       useTourProgress()
