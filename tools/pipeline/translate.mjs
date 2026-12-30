@@ -11,6 +11,7 @@ import { applySourceLinkAnchors } from "./utils/link-anchors.mjs";
 import { restoreTitleComment } from "./utils/title-comment.mjs";
 import { unwrapCodedTags } from "./utils/coded-tags.mjs";
 import { fixKoreanParticle, restoreEscapedGt } from "./utils/script-fixes.mjs";
+import { repairFromSource } from "./utils/source-repairs.mjs";
 import { stripWrapperFence } from "./utils/wrapper-fence.mjs";
 import { checkTranslation } from "./utils/translation-check.mjs";
 import { rejectionFeedback } from "./utils/retry-feedback.mjs";
@@ -480,7 +481,13 @@ async function translateSource(filePath, targetLang, source, done, rejection) {
     // What was wrong with one part says nothing about the others
     const feedback = rejection?.part === undefined || rejection.part === i ? rejection?.feedback : undefined;
     const prompt = withFeedback(prepareTranslationPrompt(part, targetLang), feedback);
-    const translated = cleanupTranslation(await callGemini(prompt, targetLang), part);
+    const answer = cleanupTranslation(await callGemini(prompt, targetLang), part);
+    // Mistakes the source settles are put right rather than asked about
+    // again: a model can repeat them on every attempt.
+    const { content: translated, codeLines, codeSpans } = repairFromSource(answer, part);
+    if (codeLines + codeSpans > 0) {
+      console.log(`  🔧 ${filePath} → ${targetLang}${label}: ${codeLines} code line(s) put back, ${codeSpans} code span(s) closed`);
+    }
     // A part is checked on its own: one cut short fails here, where the
     // whole page could still pass with only one part's code blocks missing.
     const problems = parts.length > 1 ? checkTranslation(translated, part, targetLang) : [];

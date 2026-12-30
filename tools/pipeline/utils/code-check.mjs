@@ -204,11 +204,16 @@ export function changedCodeBlocks(translated, source) {
     const other = out[n]
     if (block.lang !== other.lang) {
       changed.push(`code block ${n + 1} is ${other.lang || 'unmarked'}, not ${block.lang || 'unmarked'}`)
-    } else if (!TEXT_LANGS.has(languageOf(block.lang)) && !holdsProse(block.code) && codeSkeleton(block.code, block.lang) !== codeSkeleton(other.code, other.lang)) {
+    } else if (mustKeepCode(block) && codeSkeleton(block.code, block.lang) !== codeSkeleton(other.code, other.lang)) {
       changed.push(`code block ${n + 1} (${block.lang}) changed`)
     }
   }
   return changed
+}
+
+/** Whether a translation must keep the code of this source block: it is not text, nor holds any. */
+export function mustKeepCode({ lang, code }) {
+  return !TEXT_LANGS.has(languageOf(lang)) && !holdsProse(code)
 }
 
 // A line of a code block that is an English sentence: some sources put an
