@@ -2,18 +2,22 @@
 import markdownItContainer from 'markdown-it-container'
 import { isWritersideDoc } from '../../../utils/doctype-utils'
 import { calloutClass, calloutLabel, isCalloutType, type CalloutType } from '../../../utils/ws-callout'
+import { pageMessage } from '../../../utils/page-messages'
 import { parseCodeBlockAttrs } from '../../../utils/code-block-attrs'
 
 // Writerside callouts. A blockquote followed by a `{style="note|tip|warning"}`
 // line (or ending with a `> {style="…"}` line) becomes a callout of that
 // style; any other blockquote in a Writerside topic is a tip, as on the
-// upstream sites.
+// upstream sites. `{style="hint"}`, the hint of a Kotlin tour exercise, is
+// folded: kotlinlang.org keeps it behind a button.
 //
 // The source may have CRLF or LF line endings: the local Windows checkout has
 // CRLF, the production build on Linux LF.
 
 const QUOTE_LINE = /^([ \t]*)>/
 const FENCE = /^[ \t]*(`{3,}|~{3,})/
+
+const isStyle = (value: string) => value === 'hint' || isCalloutType(value)
 
 export default function markdownItWsContainer(md: any) {
   const escape = md.utils.escapeHtml
@@ -35,6 +39,12 @@ export default function markdownItWsContainer(md: any) {
       const [, type, id] = tokens[idx].info.trim().split(/\s+/)
       return open(type, env, id)
     }
+  })
+
+  md.use(markdownItContainer, 'ws-hint', {
+    render: (tokens: any[], idx: number, _options: any, env: any) => tokens[idx].nesting === 1
+      ? `<details class="ws-hint"><summary>${escape(pageMessage(env?.relativePath, 'exercise.hint') ?? 'Hint')}</summary>\n`
+      : '</details>\n'
   })
 
   const renderBlockquoteOpen = md.renderer.rules.blockquote_open ??
@@ -83,7 +93,7 @@ function transformCallouts(lines: string[]): string[] {
     const afterBlank = !attrs && lines[end + 1]?.trim() === '' ? parseAttrList(lines[end + 2]) : null
     if (attrs) {
       consumedUpTo = end + 1
-    } else if (afterBlank && isCalloutType(afterBlank.style ?? afterBlank.type ?? '')) {
+    } else if (afterBlank && isStyle(afterBlank.style ?? afterBlank.type ?? '')) {
       attrs = afterBlank
       consumedUpTo = end + 2
     } else {
@@ -95,7 +105,7 @@ function transformCallouts(lines: string[]): string[] {
     while (body.length && body[0].trim() === '') body.shift()
     while (body.length && body.at(-1)!.trim() === '') body.pop()
 
-    if (!type || !isCalloutType(type) || body.length === 0) {
+    if (!type || !isStyle(type) || body.length === 0) {
       output.push(...lines.slice(index, end + 1))
       index = end
       continue
@@ -103,7 +113,7 @@ function transformCallouts(lines: string[]): string[] {
 
     const indent = quoteMatch[1]
     const id = attrs?.id && /^[\w-]+$/.test(attrs.id) ? ` ${attrs.id}` : ''
-    output.push(`${indent}::: ws-callout ${type}${id}`)
+    output.push(type === 'hint' ? `${indent}::: ws-hint` : `${indent}::: ws-callout ${type}${id}`)
     output.push(...body.map((bodyLine) => bodyLine.trim() ? indent + bodyLine : ''))
     output.push(`${indent}:::`)
     index = consumedUpTo

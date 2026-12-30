@@ -1,6 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import MarkdownIt from 'markdown-it'
+import { localePageRelPath, splitLocalePath } from '../../../../../shared/content-paths'
+import type { ExerciseCheck } from '../../../../../shared/exercise-checks'
+import { isExercise, fileList, readExercise } from '../../../../../shared/exercise-files'
 import { codeBlockAttrs } from '../../../utils/code-block-attrs'
+import { pageMessage } from '../../../utils/page-messages'
 import { encodeSampleRanges } from '../../../utils/runnable-code'
 import { isWritersideDoc } from '../../../utils/doctype-utils'
 import { sampleRanges } from './markdown-it-ws-code-clean'
@@ -30,22 +35,45 @@ import { sampleRanges } from './markdown-it-ws-code-clean'
  * The Kotlin tour's exercises (P1-13) run as JUnit tests, with test files
  * the reader does not see:
  *
- *   {kotlin-runnable="true" kotlin-target-platform="exercise"
- *    kotlin-hidden-files="ExerciseUtils.kt,tour/basics/HelloWorldTest.kt"}
+ *   {kotlin-target-platform="exercise" kotlin-hidden-files="ExerciseUtils.kt"
+ *    kotlin-checks-file="tour/basics/kotlin-tour-hello-world/exercise.checks.yaml"}
  *
- * become `data-target-platform="junit"` and one hidden <textarea> per file,
- * read from the copies the sync pipeline keeps (tools/pipeline/utils/
- * hidden-files.mjs). A file missing there fails the build: the exercise
- * would otherwise run as a plain program and check nothing.
+ * become `data-target-platform="junit"`, one hidden <textarea> per Kotlin
+ * file, and `data-checks`, what the code must meet besides the test
+ * (shared/exercise-checks.ts). They are read from the copies the sync
+ * pipeline keeps (tools/pipeline/utils/hidden-files.mjs). A file missing
+ * there, or a form not known, fails the build: the exercise would otherwise
+ * run as a plain program and check nothing, or not run at all.
  */
 const HIDDEN_FILES_DIR = path.resolve('docs/.vitepress/kotlin-snippets')
 
-const hiddenFile = (file: string, page: string) => {
+const hiddenFile = (file: string) => {
   const from = path.join(HIDDEN_FILES_DIR, file)
-  if (!fs.existsSync(from)) {
-    throw new Error(`${page}: the exercise's hidden file ${file} is not in ${HIDDEN_FILES_DIR} (synced by the docs pipeline)`)
+  return fs.existsSync(from) ? fs.readFileSync(from, 'utf8').replace(/\r\n/g, '\n') : null
+}
+
+function exerciseOf(attrs: Record<string, string>, page: string) {
+  try {
+    return readExercise(attrs, hiddenFile)
+  } catch (error) {
+    throw new Error(`${page}: ${(error as Error).message} (${HIDDEN_FILES_DIR}, synced by the docs pipeline)`)
   }
-  return fs.readFileSync(from, 'utf8').replace(/\r\n/g, '\n')
+}
+
+/** The checks with their Markdown texts as HTML, links to Kotlin docs pages going to this site's. */
+function checksForPage(checks: ExerciseCheck[], page: string): ExerciseCheck[] {
+  const { locale } = splitLocalePath(page)
+  const text = new MarkdownIt()
+  text.normalizeLink = ((normalize) => (url: string) => {
+    const [, name, hash] = url.match(/^https:\/\/kotlinlang\.org\/docs\/([\w-]+)\.html(#.*)?$/) ?? []
+    const file = name && localePageRelPath(locale, `kotlin/${name}.md`)
+    return normalize(file && fs.existsSync(path.resolve('docs', file)) ? `/${file.slice(0, -3)}${hash ?? ''}` : url)
+  })(text.normalizeLink)
+  return checks.map((check) => ({
+    ...check,
+    ...(check.title && { title: text.renderInline(check.title) }),
+    ...(check.message && { message: text.render(check.message).trim() }),
+  }))
 }
 
 export default function markdownItWsRunnable(md) {
@@ -55,21 +83,29 @@ export default function markdownItWsRunnable(md) {
     const html = renderFence(tokens, idx, options, env, self)
     const token = tokens[idx]
     const attrs = codeBlockAttrs(token)
-    if (attrs['kotlin-runnable'] !== 'true' || !isWritersideDoc(env)) return html
+    const isTask = isExercise(attrs)
+    if ((attrs['kotlin-runnable'] !== 'true' && !isTask) || !isWritersideDoc(env)) return html
 
     const escape = md.utils.escapeHtml
-    const exercise = attrs['kotlin-target-platform'] === 'exercise'
-    const hidden = (attrs['kotlin-hidden-files'] ?? '').split(',').map((file) => file.trim()).filter(Boolean)
+    const page = env.relativePath ?? 'a page'
+    const { files: hidden, checks } = isTask
+      ? exerciseOf(attrs, page)
+      : { files: fileList(attrs['kotlin-hidden-files']), checks: [] }
     const data = [
       ['data-sample', encodeSampleRanges(sampleRanges(token))],
       ['data-min-compiler-version', attrs['kotlin-min-compiler-version']],
-      ['data-target-platform', exercise ? 'junit' : undefined],
+      ['data-target-platform', isTask ? 'junit' : undefined],
+      ['data-checks', checks.length ? JSON.stringify(checksForPage(checks, page)) : undefined],
+      ['data-checks-label', checks.length ? pageMessage(page, 'exercise.unmet') : undefined],
       // A collapsible block's <details> carries the id.
       ['id', attrs.collapsible === 'true' ? undefined : attrs.id],
     ].filter(([, value]) => value).map(([name, value]) => ` ${name}="${escape(value)}"`).join('')
     // v-pre: Kotlin's ${…} and {{ must reach the page as written
-    const files = hidden.map((file) =>
-      `<textarea class="ws-runnable__hidden-file" data-file="${escape(file)}" hidden v-pre>${escape(hiddenFile(file, env.relativePath ?? 'a page'))}</textarea>`).join('')
+    const files = hidden.map((file) => {
+      const text = hiddenFile(file)
+      if (text === null) throw new Error(`${page}: the sample's hidden file ${file} is not in ${HIDDEN_FILES_DIR} (synced by the docs pipeline)`)
+      return `<textarea class="ws-runnable__hidden-file" data-file="${escape(file)}" hidden v-pre>${escape(text)}</textarea>`
+    }).join('')
     return `<div class="ws-runnable"${data}>${html}${files}</div>\n`
   }
 }
