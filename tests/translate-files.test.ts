@@ -63,6 +63,16 @@ describe('translateFiles', () => {
     expect(second).toContain('- headings 0/4')
   })
 
+  it('puts right what the source settles, without asking again', async () => {
+    generateContent.mockResolvedValue(reply(COMPLETE.replace('val x2 = 2', 'val x2 := 2')))
+
+    const { pending } = await translateFiles(repoConfig, work(['zh-Hans']))
+
+    expect(generateContent).toHaveBeenCalledTimes(1)
+    expect(pending).toEqual({})
+    expect(readFileSync(join(dir, 'docs/demo/guide.md'), 'utf8')).toContain('val x2 = 2')
+  })
+
   it('keeps the current translation when no complete one arrives, and leaves it pending', async () => {
     mkdirSync(join(dir, 'docs/ja/demo'), { recursive: true })
     writeFileSync(join(dir, 'docs/ja/demo/guide.md'), 'previous translation')

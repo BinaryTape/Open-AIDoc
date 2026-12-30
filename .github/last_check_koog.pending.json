@@ -1,0 +1,9 @@
+{
+  "docs/docs/a2a/errors.md": {
+    "langs": [
+      "ja",
+      "ko"
+    ],
+    "reason": "manual: a link with a misspelled anchor (#recover-from-ended-stream)"
+  }
+}

@@ -16,28 +16,18 @@ import { readdir, readFile } from 'node:fs/promises'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// The 4 links to /spring-ai/api/mcp/mcp-client-boot-starter-docs#mcp-modern-re-exposed-tools
-// (P3-65). The sync to Spring AI 2.1.1 removes that page (P2-104): lower to 0 then.
-const BASELINE = 4
+// koog/a2a/errors in ja and ko links to client/calls#recover-from-ended-stream,
+// a misspelled anchor. Both are queued for translation again: lower to 0 then.
+const BASELINE = 2
 
 /**
  * Links broken on the official site too: the upstream source points at a
- * section it does not have (checked against Spring AI v2.1.0, P3-65, and the
- * other official sites on 2026-12-22, P3-67). Keys are the links as the build
+ * section it does not have (checked against the official sites on 2026-12-22,
+ * P3-67). Keys are the links as the build
  * writes them (lower case, - for _). Not counted, in every language; one that
  * works again is reported, so the entry can go.
  */
 const KNOWN_UPSTREAM = new Map([
-  ["/spring-ai/api/chatclient#entityparamspec", "the heading's id is _reliability_switches_entityparamspec"],
-  ["/spring-ai/api/chat/groq-chat#low-level-api", "<<low-level-api>>: the page has no such section"],
-  ["/spring-ai/api/chat/openai-chat#low-level-api", "<<low-level-api>>: the page has no such section"],
-  ["/spring-ai/api/prompt#stringtemplate", "<<StringTemplate>>: the page has no such section"],
-  ["/spring-ai/api/tools#tool-search-tool", "the section moved to api/tools/tool-search-tool"],
-  ["/spring-ai/upgrade-notes#upgrading-to-2-0-0-m5", "the notes have no 2.0.0-M5 section"],
-  ["/spring-ai/upgrade-notes#run-all-m3-migrations", "<<run-all-m3-migrations>>: the notes have no such section"],
-  // xref:…#_sse_webmvc_server[…] _(deprecated…)_: Asciidoctor reads the two _ as emphasis
-  ["/spring-ai/api/mcp/mcp-stdio-sse-server-boot-starter-docs#sse-webmvc-server", "Asciidoctor turns #_sse… into emphasis"],
-  ["/spring-ai/api/mcp/mcp-stdio-sse-server-boot-starter-docs#sse-webflux-server", "Asciidoctor turns #_sse… into emphasis"],
   // Links to kotlinlang.org, insert-koin.io and coil-kt.github.io by their full
   // address, which the site rewrites to its own pages
   ["/kotlin/releases#release-details", "the page has no such section"],

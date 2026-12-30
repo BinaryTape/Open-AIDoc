@@ -54,9 +54,11 @@ export function listLinks(markdown) {
  * Otherwise the links are aligned by their page part (longest common
  * subsequence).
  *
- * Only an anchor the model evidently translated — one with non-ASCII
- * characters — is replaced. An ASCII anchor that differs from the source's
- * belongs to a link the translation reordered, and is left alone.
+ * An anchor the model evidently translated — one with non-ASCII characters —
+ * is replaced, and so is one the source has on no link to that page: the
+ * model misspelled it (`#recover-from-ended-stream` for `…-an-ended-stream`).
+ * Any other ASCII anchor that differs from the paired link's belongs to a link
+ * the translation reordered, and is left alone.
  *
  * @returns {{content: string, restored: number}}
  */
@@ -71,9 +73,15 @@ export function applySourceLinkAnchors(translated, source) {
     ? targetLinks.map((link, i) => [link, sourceLinks[i]])
     : alignLinks(sourceLinks, targetLinks);
 
+  // The page's own sections count too: upstream links two entries of a list to
+  // one section now and then, and the model points each at its own.
+  const sections = [...translated.matchAll(/\{#([^}\s]+)\}|\bid="([^"]+)"/g)].map((match) => `#${match[1] ?? match[2]}`);
+  const known = new Set([...sourceLinks.map((link) => link.href), ...sections]);
+  const sourceHrefs = new Set(sourceLinks.map((link) => link.href));
+  const used = new Set(targetLinks.map((link) => link.href));
   const edits = [];
   for (const [target, from] of pairs) {
-    const href = restoredHref(from.href, target.href);
+    const href = restoredHref(from.href, target.href) ?? misspelledHref(from.href, target.href, { known, used, sourceHrefs });
     if (href !== null) edits.push({ start: target.start, end: target.start + target.href.length, href });
   }
 
@@ -99,6 +107,22 @@ export function restoredHref(source, translated) {
   if (sourcePage === targetPage) return ASCII.test(safeDecode(targetHash)) ? null : source;
   if (targetPage === "" && targetHash === sourceHash) return source;
   return null;
+}
+
+/**
+ * The source link target, when the translated one is the same page with an
+ * anchor no link of the source has, nor a section of the page; null otherwise.
+ * With links to one page reordered, the paired link may be another one, so the
+ * anchor the translation is missing is taken; with several missing, which was
+ * meant is not certain.
+ */
+function misspelledHref(source, translated, { known, used, sourceHrefs }) {
+  if (known.has(translated) || !source.includes("#") || !translated.includes("#")) return null;
+  if (splitHash(source)[0] !== splitHash(translated)[0]) return null;
+  const page = splitHash(source)[0];
+  const missing = [...sourceHrefs].filter((href) => href.includes("#") && splitHash(href)[0] === page && !used.has(href));
+  if (missing.length === 1) return missing[0];
+  return missing.length === 0 ? source : null;
 }
 
 /** Same page, or the anchor-only form a lost page left (see restoredHref). */

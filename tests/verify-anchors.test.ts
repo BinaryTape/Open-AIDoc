@@ -56,8 +56,8 @@ describe('verify-anchors', () => {
   })
 
   it('does not count links broken upstream too, in any language (P3-65)', () => {
-    page('ko/spring-ai/api/prompt.html', '<h2 id="prompts">Prompts</h2><a href="#stringtemplate">a</a>')
-    page('spring-ai/api/prompt.html', '<h2 id="prompts">Prompts</h2><a href="#stringtemplate">a</a> <a href="#other">b</a>')
+    page('ko/coil/getting_started.html', '<h2 id="image-loaders">Image loaders</h2><a href="#memory-cache">a</a>')
+    page('coil/getting_started.html', '<h2 id="image-loaders">Image loaders</h2><a href="#memory-cache">a</a> <a href="#other">b</a>')
     const { code, out } = run(1)
     expect(code).toBe(0)
     expect(out).toContain('1 link(s) to 1 missing section(s)')
@@ -77,11 +77,11 @@ describe('verify-anchors', () => {
   })
 
   it('tells when a link broken upstream works again', () => {
-    page('spring-ai/api/prompt.html', '<h2 id="stringtemplate">StringTemplate</h2><a href="#stringtemplate">a</a>')
+    page('coil/getting_started.html', '<h2 id="memory-cache">Memory cache</h2><a href="#memory-cache">a</a>')
     const { code, out } = run()
     expect(code).toBe(0)
-    expect(out).toContain('remove from KNOWN_UPSTREAM: /spring-ai/api/chatclient#entityparamspec')
-    expect(out).toContain('/spring-ai/api/prompt#stringtemplate')
+    expect(out).toContain('remove from KNOWN_UPSTREAM: /kotlin/releases#release-details')
+    expect(out).toContain('/coil/getting_started#memory-cache')
   })
 
   it('leaves links outside the content and to other sites or missing pages alone', () => {
