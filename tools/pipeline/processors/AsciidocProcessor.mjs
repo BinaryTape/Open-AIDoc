@@ -11,7 +11,9 @@
  * - Antora xrefs, which are relative to the module's pages, become relative
  *   `.md` links that VitePress resolves (and checks) in every locale;
  * - admonitions, sidebars and examples become VitePress containers, and
- *   `[tabs]` of code blocks a `::: code-group`.
+ *   `[tabs]` of code blocks a `::: code-group`;
+ * - inline markup is written as tags first and turned into Markdown at the
+ *   end (see INLINE), as Asciidoctor goes on reading the text it is put in.
  */
 import Asciidoctor from "@asciidoctor/core";
 import fs from "fs-extra";
@@ -69,10 +71,11 @@ export function resolveAntoraIncludes(source, partialsDir) {
  * @param {object} options.module - From loadAntoraModule
  * @param {Map<string, string>} [options.pageTitles] - Page path → title, for xrefs written without text
  * @param {string} [options.imageBase] - Site path of the module's images (`/spring-ai/`)
+ * @param {Map<string, string>} [options.movedPages] - Old page path → the page that replaces it (:page-aliases:)
  * @returns {string} Markdown
  */
-export function convertAntoraPage(source, { page, module, pageTitles = new Map(), imageBase = "/" }) {
-  const converter = new MarkdownConverter({ page, pageTitles, imageBase });
+export function convertAntoraPage(source, { page, module, pageTitles = new Map(), imageBase = "/", movedPages = new Map() }) {
+  const converter = new MarkdownConverter({ page, pageTitles, imageBase, movedPages });
   const doc = asciidoctor.load(resolveAntoraIncludes(source, module.partialsDir), {
     safe: "unsafe",
     // Includes are relative to the page (`include::bedrock.adoc[]` in api/bedrock-chat.adoc)
@@ -89,7 +92,7 @@ export function convertAntoraPage(source, { page, module, pageTitles = new Map()
     converter,
   });
   converter.document = doc;
-  return tidy(doc.convert()).replaceAll(TICK, "`");
+  return tidy(inlineMarkdown(doc.convert(), converter.links, source));
 }
 
 /**
@@ -116,9 +119,12 @@ export async function readPageTitles(module, pages) {
 }
 
 class MarkdownConverter {
-  constructor({ page, pageTitles, imageBase }) {
+  constructor({ page, pageTitles, imageBase, movedPages }) {
     this.page = page;
     this.pageTitles = pageTitles;
+    this.movedPages = movedPages;
+    // The links written so far: a link's tag holds its number here
+    this.links = [];
     this.imageBase = imageBase.endsWith("/") ? imageBase : `${imageBase}/`;
     this.document = null;
     this.backend = "markdown";
@@ -200,39 +206,39 @@ class MarkdownConverter {
 
   convert_listing(node) {
     const language = node.getAttribute("language") || (node.getStyle() === "source" ? "" : "text");
-    const code = withCallouts(node.getSource(), language);
+    const code = withCallouts(codeSource(node), language);
     return withTitle(node, anchorBefore(node, fence(code, language)));
   }
 
   convert_literal(node) {
-    return withTitle(node, anchorBefore(node, fence(node.getSource(), "text")));
+    return withTitle(node, anchorBefore(node, fence(codeSource(node), "text")));
   }
 
   convert_admonition(node) {
     const kind = ADMONITIONS[(node.getAttribute("name") || "note").toLowerCase()] ?? "info";
-    return container(kind, node.getTitle() ? inlineText(node.getTitle()) : "", node.getContent());
+    return container(kind, node.getTitle() ? inlineText(node.getTitle()) : "", blockContent(node));
   }
 
   convert_sidebar(node) {
-    return container("info", node.getTitle() ? inlineText(node.getTitle()) : "", node.getContent());
+    return container("info", node.getTitle() ? inlineText(node.getTitle()) : "", blockContent(node));
   }
 
   convert_example(node) {
     if (node.getStyle() === "tabs") return this.convertTabs(node);
     if (node.isOption?.("collapsible")) {
-      return container("details", node.getTitle() ? inlineText(node.getTitle()) : "", node.getContent());
+      return container("details", node.getTitle() ? inlineText(node.getTitle()) : "", blockContent(node));
     }
-    return withTitle(node, node.getContent());
+    return withTitle(node, blockContent(node));
   }
 
   convert_open(node) {
-    if (node.getStyle() === "abstract") return quote(node.getContent());
-    return withTitle(node, node.getContent());
+    if (node.getStyle() === "abstract") return quote(blockContent(node));
+    return withTitle(node, blockContent(node));
   }
 
   convert_quote(node) {
     const attribution = node.getAttribute("attribution");
-    const body = node.getContent() + (attribution ? `\n\n— ${inlineText(attribution)}` : "");
+    const body = blockContent(node) + (attribution ? `\n\n— ${inlineText(attribution)}` : "");
     return withTitle(node, quote(body));
   }
 
@@ -334,7 +340,7 @@ class MarkdownConverter {
         const listing = d.getBlocks()[0];
         const language = listing.getAttribute("language") || "text";
         const label = terms.map((t) => decodeEntities(t.getText())).join(" / ");
-        return fence(withCallouts(listing.getSource(), language), `${language} [${label}]`);
+        return fence(withCallouts(codeSource(listing), language), `${language} [${label}]`);
       });
       return `::: code-group\n\n${fences.join("\n\n")}\n\n:::`;
     }
@@ -356,11 +362,11 @@ class MarkdownConverter {
     const text = node.getText();
     switch (node.getType()) {
       case "monospaced":
-        return codeSpan(decodeEntities(stripTags(text)));
+        return monospaced(text);
       case "strong":
-        return `**${text}**`;
+        return tag("b", text);
       case "emphasis":
-        return `*${text}*`;
+        return tag("i", text);
       case "mark":
         return `<mark>${text}</mark>`;
       case "superscript":
@@ -371,9 +377,11 @@ class MarkdownConverter {
         return `“${text}”`;
       case "single":
         return `‘${text}’`;
+      // The site draws both with MathJax (markdown-it-ws-math.ts)
       case "asciimath":
+        return `<math type="asciimath">${decodeEntities(text).trim()}</math>`;
       case "latexmath":
-        return codeSpan(decodeEntities(text));
+        return `<math>${decodeEntities(text).trim()}</math>`;
       default:
         return text;
     }
@@ -384,7 +392,7 @@ class MarkdownConverter {
     if (type === "link") {
       const target = node.getTarget();
       const text = node.getText() || target.replace(/^(?:https?|mailto):(?:\/\/)?/, "");
-      return `[${text}](${target})`;
+      return this.link(text, target, { bare: node.getRoles().includes("bare") });
     }
     if (type === "xref") return this.xref(node);
     if (type === "ref" || type === "bibref") return `<a id="${node.getId?.() ?? node.getTarget()}"></a>`;
@@ -441,16 +449,24 @@ class MarkdownConverter {
       const ref = this.document?.getRefs?.()[refid];
       const id = ref?.getId?.() ?? refid;
       if (!text) text = ref?.getTitle?.() ? ref.getTitle() : ref?.getReftext?.() ?? refid;
-      return `[${inlineText(text)}](#${id})`;
+      return this.link(inlineText(text), `#${id}`);
     }
 
     // Antora page ids are relative to the module's pages, not to this page.
     // `xref::other#x` (empty component and module) is the same module too.
-    const target = pathAttr.replace(/^(?:[\w.-]*:){1,2}/, "").replace(/\.adoc$/, "");
+    const named = pathAttr.replace(/^(?:[\w.-]*:){1,2}/, "").replace(/\.adoc$/, "");
+    // Antora also takes the address a page had before it moved (:page-aliases:)
+    const target = this.movedPages.get(named) ?? named;
     if (!text) text = this.pageTitles.get(target) ?? target;
     let relative = path.posix.relative(path.posix.dirname(this.page), target) || path.posix.basename(target);
     if (!relative.startsWith(".")) relative = `./${relative}`;
-    return `[${inlineText(text)}](${relative}.md${fragment ? `#${fragment}` : ""})`;
+    return this.link(inlineText(text), `${relative}.md${fragment ? `#${fragment}` : ""}`);
+  }
+
+  /** A link, whose Markdown inlineMarkdown() writes. `bare`: a URL written without a text. */
+  link(text, href, { bare = false } = {}) {
+    this.links.push({ href, bare });
+    return tag("a", text, this.links.length - 1);
   }
 
   imageHref(target) {
@@ -464,12 +480,29 @@ class MarkdownConverter {
 /** Text from Asciidoctor: entities back to characters, except the ones markup needs. */
 function inlineText(text) {
   if (text == null) return "";
-  return decodeEntities(String(text), { keepMarkup: true });
+  // `` `<name>`s ``: with no other backtick after it, Asciidoctor leaves it as text
+  const spans = String(text).replace(/`([^`\n\uE000]+)`(?=[\w"'])/g, (_, code) => tag("c", code));
+  return decodeEntities(codeAsWritten(spans), { keepMarkup: true });
+}
+
+/** What Asciidoctor's typographic replacements put for `->`, `<=` and so on (`…` reads the same, and stays). */
+const REPLACED = [
+  [/&#8201;&#8212;&#8201;/g, " -- "],
+  [/&#8212;&#8203;/g, "--"],
+  [/&#8594;/g, "-&gt;"],
+  [/&#8658;/g, "=&gt;"],
+  [/&#8592;/g, "&lt;-"],
+  [/&#8656;/g, "&lt;="],
+  [/&#8217;/g, "'"],
+];
+
+/** Code as it is in the source: `year <= 2025`, not `year ⇐ 2025`. */
+function codeAsWritten(text) {
+  return text.replace(/<\uE000c>[\s\S]*?<\/\uE000c>/g, (code) => REPLACED.reduce((t, [from, to]) => t.replace(from, to), code));
 }
 
 function decodeEntities(text, { keepMarkup = false } = {}) {
   return String(text)
-    .replaceAll(TICK, "`")
     .replace(/&#8203;/g, "")
     // The thin spaces around an em dash (` -- `): plain spaces read and translate better
     .replace(/&#8201;/g, " ")
@@ -492,17 +525,130 @@ function stripTags(text) {
 }
 
 /**
- * A backtick this converter writes. Asciidoctor goes over a text once for
- * ``…`` and again for `…`, so a real one would be read as its own markup the
- * second time: ``metadata.day: `MONDAY` `` came out with its spans crossed.
+ * Inline markup as the converter writes it: a tag, `<\uE000b>bold</\uE000b>`.
+ * Asciidoctor puts it in the text and goes on reading that text, for more
+ * markup, for links and for section ids. It expects HTML there: it finds a
+ * link after a `>` but not after `**`, takes tags out of an id but not a
+ * Markdown link's address, and reads a Markdown backtick or `*` as its own
+ * markup. So the Markdown is written last, by inlineMarkdown() (P1-19).
+ * Kinds: c code, b strong, i emphasis, a link with its number in converter.links.
  */
-const TICK = "\uE000";
+const INLINE = "\uE000";
+
+const tag = (kind, text, data = "") => `<${INLINE}${kind}${data}>${text}</${INLINE}${kind}>`;
+
+/**
+ * `` `ToolCallPart`s become `tool_calls` `` is one span to Asciidoctor, as no
+ * letter or quote may follow the closing backtick. The author meant two: a
+ * backtick right after a character and before a letter or quote closes a span.
+ */
+function monospaced(text) {
+  const parts = text.split("`");
+  const swallowed = parts.length > 1 && parts.length % 2 === 1 && /^\S/.test(text) && /\S$/.test(parts[0]) && /^[\w"']/.test(parts[1]);
+  if (!swallowed) return tag("c", text);
+  return parts.map((part, i) => (i % 2 ? part : tag("c", part))).join("");
+}
+
+/**
+ * The tags of tag() as Markdown.
+ * @param {string} text
+ * @param {{href: string, bare: boolean}[]} links - converter.links
+ * @param {string} source - The page's AsciiDoc, to tell `*` from `**` in code
+ */
+function inlineMarkdown(text, links, source) {
+  // [text, tag, text, tag, …, text]
+  const parts = codeAsWritten(text).split(/(<\/?\uE000[a-z]\d*>)/).map((part, i) => {
+    if (i % 2 === 0) return { text: part };
+    const [, slash, kind, data] = part.match(/^<(\/?)\uE000([a-z])(\d*)>$/);
+    return { kind, close: slash === "/", data };
+  });
+  const open = {};
+  let code = 0;
+  let span = 0;
+  parts.forEach((part, i) => {
+    if (part.kind === "c" && !part.close && code++ === 0) span++;
+    part.span = code ? span : 0;
+    if (part.kind === "c" && part.close) code--;
+    if (!part.kind) return;
+    if (!part.close) (open[part.kind] ??= []).push(i);
+    else {
+      const from = open[part.kind]?.pop();
+      if (from === undefined) return;
+      part.pair = from;
+      parts[from].pair = i;
+    }
+  });
+  // A strong or emphasis that begins or ends inside code is no markup: its
+  // characters belong to the code (`classpath*:` … `a.*`)
+  const literal = (part) => part.pair === undefined || part.span > 0 || parts[part.pair].span > 0;
+
+  const codeMarkdown = (from, to) => {
+    const inner = parts.slice(from + 1, to);
+    const read = (strong) =>
+      decodeEntities(
+        stripTags(
+          inner
+            .map((part, i) => {
+              if (part.kind === undefined) {
+                // A URL Asciidoctor made a link shows in full, not without its scheme
+                const before = inner[i - 1];
+                return before?.kind === "a" && !before.close && links[before.data].bare ? links[before.data].href : part.text;
+              }
+              return { c: "`", b: strong, i: "_" }[part.kind] ?? "";
+            })
+            .join(""),
+        ),
+      );
+    const single = read("*");
+    const double = read("**");
+    const content = !source.includes(`\`${single}\``) && source.includes(`\`${double}\``) ? double : single;
+    // Code that is a link: Markdown has the link around the code
+    const [first, last] = [inner[1], inner[inner.length - 2]];
+    if (first?.kind === "a" && !links[first.data].bare && inner[first.pair - from - 1] === last && !inner[0].text && !inner.at(-1).text) {
+      return `[${codeSpan(content)}](${links[first.data].href})`;
+    }
+    return codeSpan(content);
+  };
+
+  let out = "";
+  let inLink = false;
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    if (!part.kind) out += part.text;
+    else if (part.kind === "c") {
+      if (part.close || part.pair === undefined) continue;
+      out += codeMarkdown(i, part.pair);
+      i = part.pair;
+    } else if (part.kind === "a") {
+      // No link inside a link: a heading with one, linked by its title
+      if (!part.close && !inLink) {
+        out += "[";
+        inLink = part;
+      } else if (part.close && parts[part.pair] === inLink) {
+        out += `](${links[inLink.data].href})`;
+        inLink = false;
+      }
+    } else out += part.kind === "b" ? (literal(part) ? "*" : "**") : literal(part) ? "_" : "*";
+  }
+  return out;
+}
 
 function codeSpan(text) {
   const runs = text.match(/`+/g) ?? [];
   const ticks = "`".repeat(Math.max(0, ...runs.map((r) => r.length)) + 1);
   const pad = text.startsWith("`") || text.endsWith("`") ? " " : "";
-  return `${ticks}${pad}${text}${pad}${ticks}`.replaceAll("`", TICK);
+  return `${ticks}${pad}${text}${pad}${ticks}`;
+}
+
+/** The code of a block, its attributes filled in when it asks for that (subs="attributes+"). */
+function codeSource(node) {
+  const code = node.getSource();
+  return node.hasSubstitution("attributes") ? node.applySubstitutions(code, ["attributes"]) : code;
+}
+
+/** What a delimited block holds: blocks, or the text of a one-paragraph one (`NOTE: …`). */
+function blockContent(node) {
+  return node.getContentModel() === "simple" ? inlineText(node.getContent()) : node.getContent();
 }
 
 function fence(code, info) {

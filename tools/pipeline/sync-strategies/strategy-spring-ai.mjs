@@ -40,6 +40,8 @@ export async function convertSpringAiPages(repoPath, files) {
   const module = await loadAntoraModule(path.join(repoPath, ANTORA_DIR));
   const allPages = (await glob("**/*.adoc", { cwd: module.pagesDir, posix: true })).map((p) => p.replace(/\.adoc$/, ""));
   const pageTitles = await readPageTitles(module, allPages);
+  const withoutExt = (file) => file.replace(/\.md$/, "");
+  const movedPages = new Map([...(await springAiMovedPages(repoPath))].map(([from, to]) => [withoutExt(from), withoutExt(to)]));
   const converted = [];
   for (const file of files) {
     if (!file.endsWith(".adoc")) {
@@ -48,7 +50,7 @@ export async function convertSpringAiPages(repoPath, files) {
     }
     const page = path.posix.relative(PAGES_DIR, file.replaceAll("\\", "/")).replace(/\.adoc$/, "");
     const source = await fs.readFile(path.join(repoPath, file), "utf8");
-    const markdown = convertAntoraPage(source, { page, module, pageTitles, imageBase: "/spring-ai/" });
+    const markdown = convertAntoraPage(source, { page, module, pageTitles, imageBase: "/spring-ai/", movedPages });
     const target = mapSpringAiDocPath(file);
     await fs.writeFile(path.join(repoPath, target), markdown, "utf8");
     converted.push(target);

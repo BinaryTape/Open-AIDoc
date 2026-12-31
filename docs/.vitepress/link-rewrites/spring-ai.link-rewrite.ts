@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import {
     hasFileExtension,
     isExternalOrFragment,
@@ -10,6 +11,23 @@ import {
 const OFFICIAL = 'https://docs.spring.io/spring-ai/reference/'
 
 /**
+ * Pages upstream moved, old → new, as the pipeline records them for the site's
+ * redirects. Upstream's own text still links to some old addresses, which
+ * docs.spring.io redirects: `api/tools` is `tools/index` (P1-19).
+ */
+let moved: Map<string, string> | undefined
+function currentPage(env: any, target: string): string {
+    if (localDocExists(env, 'spring-ai', target)) return target
+    if (!moved) {
+        const file = 'docs/.vitepress/redirects/spring-ai.json'
+        const list: { from: string, to: string }[] = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
+        const page = (contentPath: string) => contentPath.replace(/^spring-ai\//, '').replace(/\.md$/, '')
+        moved = new Map(list.map(({ from, to }) => [page(from), page(to)]))
+    }
+    return moved.get(target) ?? target
+}
+
+/**
  * Spring AI pages link to each other with relative `.md` links (written by
  * the AsciiDoc conversion from Antora xrefs) and sometimes with full
  * docs.spring.io URLs. A page this site has goes to its local route in the
@@ -18,9 +36,9 @@ const OFFICIAL = 'https://docs.spring.io/spring-ai/reference/'
 export function springAiRewriteHref(env: any, href: string): string {
     if (href.startsWith(OFFICIAL)) {
         const url = new URL(href)
-        const target = url.pathname
+        const target = currentPage(env, url.pathname
             .replace(/^\/spring-ai\/reference\/?/, '')
-            .replace(/\.html$/, '')
+            .replace(/\.html$/, ''))
         if (localDocExists(env, 'spring-ai', target)) {
             return localizedDocRoute(env, 'spring-ai', target, url.hash)
         }
@@ -30,7 +48,7 @@ export function springAiRewriteHref(env: any, href: string): string {
 
     const { pathname, suffix } = splitHref(href)
     if (!pathname) return href
-    const target = resolveRelativeDocTarget(env, 'spring-ai', pathname)
+    const target = currentPage(env, resolveRelativeDocTarget(env, 'spring-ai', pathname))
     if (localDocExists(env, 'spring-ai', target)) {
         return localizedDocRoute(env, 'spring-ai', target, suffix)
     }

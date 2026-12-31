@@ -1,0 +1,10 @@
+/* A diagram put into the page for its links (plugins/markdown/common/markdown-it-linked-diagram.ts) */
+.linked-diagram {
+  display: block;
+  margin: 16px 0;
+}
+
+.linked-diagram > svg {
+  max-width: 100%;
+  height: auto;
+}
