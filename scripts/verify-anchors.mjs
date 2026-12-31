@@ -44,6 +44,8 @@ const KNOWN_UPSTREAM = new Map([
   ["/koog/nodes-and-components#nodellmrequest", "the page has no such section"],
   ["/koog/nodes-and-components#nodellmsendtoolresult", "the page has no such section"],
   ["/koog/nodes-and-components#nodeappendprompt", "the page has no such section"],
+  // spring-ai/upgrading/archive links to api/tools, a page that moved; docs.spring.io redirects it the same way
+  ["/spring-ai/tools/#tool-context", "the section is now in tools/reference"],
 ])
 
 /** /ja/spring-ai/x#y → /spring-ai/x#y */
