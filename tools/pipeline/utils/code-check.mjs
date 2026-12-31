@@ -279,6 +279,37 @@ function besideLike(lines, i, test) {
   return [lines[i - 1], lines[i + 1]].some((other) => other != null && other.trim() && markerOf(other) === markerOf(lines[i]) && test(other))
 }
 
+// A quote, a table row, an indented code block, a message set apart by a tag
+const NOT_PROSE = /^(?:\s*[>|<]| {4,}(?![-*+] |\d+[.)] ))/
+
+/** Text of consecutive lines, as one line. */
+const joined = (lines) => lines.map(plain).join(' ').replace(/\s+/g, ' ').trim()
+
+/**
+ * Runs of lines without a character of the target script that are sentences
+ * of the source, with translated text both before and after them. A licence or
+ * the output of a model has more English next to it, or is quoted.
+ */
+function untranslatedParagraphs(out, src) {
+  const isText = (line) => line != null && plain(line) !== ''
+  const isTranslated = (line) => TARGET_SCRIPT.test(plain(line))
+  const runs = []
+  for (let i = 0; i < out.length; i++) {
+    if (!isText(out[i]) || isTranslated(out[i])) continue
+    const start = i
+    while (i + 1 < out.length && isText(out[i + 1]) && !isTranslated(out[i + 1]) && !/^\s*(?:[-*+]|\d+[.)])\s/.test(out[i + 1])) i++
+    const lines = out.slice(start, i + 1)
+    const text = joined(lines)
+    if (NOT_PROSE.test(lines[0]) || !isSentence(text)) continue
+    const before = out.slice(0, start).findLast(isText)
+    const after = out.slice(i + 1).find(isText)
+    if (before && after && isTranslated(before) && isTranslated(after)) runs.push(text)
+  }
+  if (runs.length === 0) return []
+  const source = joined(src.filter((line) => line != null))
+  return runs.filter((text) => source.includes(text))
+}
+
 /**
  * English sentences of the source the translation kept as they are, among
  * translated lines: the line right above or below, of the same kind, is in
@@ -286,6 +317,10 @@ function besideLike(lines, i, test) {
  * translation in ktor/whats-new-340 (P3-62). English kept on purpose, such as
  * a licence or the output of a model, stands among other English lines and
  * is not taken.
+ *
+ * A paragraph wrapped over several lines, or standing alone between blank
+ * lines, is taken as a whole: the text before and the text after it are both
+ * in the target script (P1-20: zh-Hant/kmp/multiplatform-cocoapods-overview).
  * @returns {string[]} The sentences, empty when none was left behind
  */
 export function untranslatedSentences(translated, source) {
@@ -296,9 +331,8 @@ export function untranslatedSentences(translated, source) {
     const text = plain(line)
     if (isSentence(text)) sentences.add(text)
   }
-  if (sentences.size === 0) return []
   const out = proseLines(translated)
-  const kept = new Set()
+  const kept = new Set(untranslatedParagraphs(out, src))
   for (const [i, line] of out.entries()) {
     if (line == null) continue
     const text = plain(line)

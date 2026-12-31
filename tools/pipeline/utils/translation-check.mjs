@@ -11,7 +11,7 @@
 import MarkdownIt from 'markdown-it'
 import { changedCodeBlocks, untranslatedSentences } from './code-check.mjs'
 import { changedTableRows, lostInlineTags, lostLinks, unpairedBackticks } from './markup-check.mjs'
-import { simplifiedLeftovers } from './script-fixes.mjs'
+import { foreignCharacters, simplifiedLeftovers } from './script-fixes.mjs'
 
 const FENCE_LINE = /^\s*(```|~~~)/
 
@@ -102,6 +102,10 @@ export function checkTranslation(translated, source, lang) {
   const simplified = lang === 'zh-Hant' ? simplifiedLeftovers(translated, source) : 0
   if (simplified >= 2) {
     strong.push(`simplified Chinese characters ${simplified}`)
+  }
+  const foreign = foreignCharacters(translated, source)
+  if (foreign > 0) {
+    strong.push(`characters of another language ${foreign}`)
   }
 
   // Code a model rewrote while translating the text around it (P3-59), and

@@ -1,4 +1,50 @@
 {
+  "docs/intro/koin-vs-hilt.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/quickstart/android-compose.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-18)"
+  },
+  "docs/quickstart/android-viewmodel.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/quickstart/kotlin-annotations.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/quickstart/kotlin.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/quickstart/ktor.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-android/best-practices.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "docs/reference/koin-android/multi-module.md": {
     "langs": [
       "ja",
@@ -6,5 +52,85 @@
       "zh-Hant"
     ],
     "reason": "incomplete translation: unpaired backticks 1"
+  },
+  "docs/reference/koin-android/scope.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-annotations/options.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-core/context-isolation.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/reference/koin-core/dsl.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-core/injection-parameters.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-core/kmp-shared-modules.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-core/starting-koin.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "docs/reference/koin-core/viewmodel.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/reference/koin-ktor/ktor.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/setup/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/support/index.md": {
+    "langs": [
+      "ja",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20, P3-68)"
+  },
+  "docs/support/releases.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "docs/tooling/ide-plugin.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
   }
 }

@@ -1,0 +1,250 @@
+{
+  "topics/compose-desktop-keyboard.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-desktop-menu-bar.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-desktop-scrollbars.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-desktop-swing-interoperability.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-desktop-tooltips.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-desktop-tray.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-ios-migration.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/compose-multiplatform-and-jetpack-compose.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-multiplatform-jetpack-libraries.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/compose-multiplatform-new-project.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/compose-multiplatform-resources-usage.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/compose-multiplatform.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-navigation-3.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-platform-specifics.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-regional-format.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-share-feature.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/compose-swiftui-integration.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-uikit-integration.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/compose-web-resources.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/ios-liquid-glass.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/klibs-io.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/kmp-for-ios.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/kotlin-multiplatform-react-native.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/migrate-from-android.md": {
+    "langs": [
+      "ko",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/multiplatform-advanced-project-structure.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/multiplatform-cocoapods-overview.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/multiplatform-compatibility-guide.md": {
+    "langs": [
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/multiplatform-expect-actual.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/multiplatform-integrate-in-existing-app.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/multiplatform-project-code-sharing-workflow.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/multiplatform-publish-libraries-to-maven.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/multiplatform-spm-export.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/multiplatform-upgrade-app.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/supported-platforms.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/use-cases-examples.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/whats-new-compose-110.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/whats-new-compose-111.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/whats-new-compose-112.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/whats-new-compose-170.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "topics/whats-new-compose-180.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  }
+}

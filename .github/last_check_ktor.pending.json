@@ -1,4 +1,127 @@
 {
+  "topics/client-default-request.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/client-dependencies.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/client-request-retry.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/client-websockets.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "topics/migrating-3.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/migration-to-22x.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "topics/releases.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/server-bearer-auth.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/server-conditional-headers.md": {
+    "langs": [
+      "ja"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/server-create-restful-apis.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/server-custom-plugins-base-api.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/server-dependencies.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/server-di-configuration.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/server-digest-auth.md": {
+    "langs": [
+      "ja",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/server-forward-headers.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/server-oidc-browser-login.md": {
+    "langs": [
+      "ja",
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/server-oidc-resource-server.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "topics/server-openapi.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "topics/server-requests.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/server-routing.md": {
+    "langs": [
+      "ja",
+      "ko"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  },
   "topics/server-ssl.md": {
     "langs": [
       "ko",
@@ -6,5 +129,23 @@
       "zh-Hant"
     ],
     "reason": "incomplete translation: code block 8 (yaml) changed"
+  },
+  "topics/server-websocket-deflate.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+  },
+  "topics/whats-new-320.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "topics/whats-new-340.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
   }
 }

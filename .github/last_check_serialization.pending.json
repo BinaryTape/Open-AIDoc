@@ -1,0 +1,14 @@
+{
+  "docs-website/serialization-json-configuration.md": {
+    "langs": [
+      "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs-website/serialization-transform-json.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-20)"
+  }
+}
