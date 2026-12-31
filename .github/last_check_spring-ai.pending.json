@@ -88,6 +88,12 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/community/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/anthropic/chat.md": {
     "langs": [
       "ja",
@@ -162,6 +168,12 @@
       "ja"
     ],
     "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/chat.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/responses.md": {
     "langs": [
@@ -300,7 +312,8 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/chat-memory.md": {
     "langs": [
-      "zh-Hans"
+      "zh-Hans",
+      "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
@@ -462,6 +475,13 @@
     "reason": "manual: wrong words or sentences (P1-17)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/tool-calling-advisor.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/tool-search-guide.md": {
     "langs": [
       "zh-Hans",
       "zh-Hant"

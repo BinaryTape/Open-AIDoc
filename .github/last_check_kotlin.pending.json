@@ -241,6 +241,12 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "docs/kotlin-ai-apps-development-overview.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "docs/kotlin-language-features-and-proposals.md": {
     "langs": [
       "zh-Hans"
@@ -368,6 +374,12 @@
   "docs/wasm-js-interop.md": {
     "langs": [
       "zh-Hans"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/web-overview.md": {
+    "langs": [
+      "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },

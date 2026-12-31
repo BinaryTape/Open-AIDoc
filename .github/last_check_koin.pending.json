@@ -59,6 +59,13 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "docs/reference/koin-annotations/options.md": {
+    "langs": [
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "docs/reference/koin-core/context-isolation.md": {
     "langs": [
       "zh-Hant"
@@ -100,6 +107,12 @@
       "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "docs/setup/index.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
   },
   "docs/support/index.md": {
     "langs": [

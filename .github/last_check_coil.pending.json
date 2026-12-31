@@ -25,6 +25,12 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "docs/upgrading_to_coil2.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "docs/upgrading_to_coil3.md": {
     "langs": [
       "zh-Hant"

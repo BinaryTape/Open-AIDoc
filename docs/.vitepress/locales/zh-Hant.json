@@ -145,7 +145,7 @@
   "kotlin.java-to-kotlin-migration-guides": "Java 遷移至 Kotlin 指南",
   "kotlin.java-to-kotlin-idioms-strings": "字串",
   "kotlin.java-to-kotlin-collections-guide": "集合",
-  "kotlin.java-to-kotlin-nullability-guide": "可 null 性",
+  "kotlin.java-to-kotlin-nullability-guide": "可空性",
   "kotlin.native": "原生",
   "kotlin.native-c-interop-stability": "C 和 Objective-C 程式庫匯入",
   "kotlin.c-interop": "C 互通",

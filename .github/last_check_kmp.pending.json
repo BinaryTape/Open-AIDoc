@@ -133,6 +133,12 @@
     ],
     "reason": "manual: wrong words or sentences (P3-68)"
   },
+  "topics/kotlin-multiplatform-react-native.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
   "topics/migrate-from-android.md": {
     "langs": [
       "ko",
@@ -202,6 +208,12 @@
       "ja"
     ],
     "reason": "manual: wrong words or sentences (P3-68)"
+  },
+  "topics/use-cases-examples.md": {
+    "langs": [
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
   },
   "topics/whats-new-compose-110.md": {
     "langs": [

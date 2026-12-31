@@ -64,6 +64,23 @@ describe('the glossary', () => {
     for (const terms of [zhHans, zhHant]) expect(terms[a]).not.toBe(terms[b])
   })
 
+  // The sidebar labels are translated once, so a corrected term leaves the old
+  // word there
+  it.each([
+    ['zh-Hans', zhHans],
+    ['zh-Hant', zhHant],
+  ])('has the same words in the %s sidebar', async (lang, terms) => {
+    const labels = async (name: string) =>
+      (await import(`../docs/.vitepress/locales/${name}.json`)).default as Record<string, string>
+    const [en, translated] = [await labels('en'), await labels(lang)]
+    for (const term of ['nullability', 'dependency injection', 'chat memory', 'long-term memory']) {
+      const keys = Object.keys(en).filter((key) => en[key].toLowerCase() === term)
+      expect(keys, term).not.toEqual([])
+      const word = Object.entries(terms).find(([key]) => key.toLowerCase() === term)![1]
+      for (const key of keys) expect(translated[key], key).toBe(word)
+    }
+  })
+
   it('has a translation for every term, and the same terms in both lists', () => {
     for (const terms of [zhHans, zhHant]) {
       expect(Object.entries(terms).filter(([, word]) => !word.trim())).toEqual([])

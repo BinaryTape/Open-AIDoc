@@ -51,6 +51,7 @@
   },
   "docs/docs/examples/Chess.md": {
     "langs": [
+      "zh-Hans",
       "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
@@ -95,6 +96,12 @@
     "langs": [
       "zh-Hans",
       "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "docs/docs/key-features.md": {
+    "langs": [
+      "zh-Hans"
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },

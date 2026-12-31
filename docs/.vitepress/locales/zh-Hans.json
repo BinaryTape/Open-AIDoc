@@ -611,7 +611,7 @@
   "kmp.kmp-ci-tutorial": "为 KMP 应用配置 CI",
   "kmp.multiplatform-project-agp-9-migration": "升级到 AGP 9",
   "kmp.ios-android-app-development": "iOS 与 Android 应用开发",
-  "ktor.dependency-injection": "注入",
+  "ktor.dependency-injection": "依赖注入",
   "ktor.server-dependency-injection": "概览",
   "ktor.server-di-configuration": "配置",
   "ktor.server-di-testing": "测试",
