@@ -33,15 +33,21 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/foundations.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/patterns.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17)"
+    "reason": "manual: wrong words or sentences (P1-17); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/agents/subagents.md": {
     "langs": [
@@ -63,9 +69,12 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/chatclient/responses.md": {
     "langs": [
-      "zh-Hans"
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17)"
+    "reason": "manual: wrong words or sentences (P1-17); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/concepts.md": {
     "langs": [
@@ -94,26 +103,50 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/anthropic/chat.md": {
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/document-readers/markdown.md": {
     "langs": [
       "ja",
+      "ko",
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/anthropic/chat.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/bedrock/converse.md": {
     "langs": [
+      "ja",
       "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+    "reason": "manual: wrong words or sentences (P1-17, P3-68); AsciiDoc conversion fixed (P1-19)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/bedrock/index.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/deepseek.md": {
     "langs": [
-      "zh-Hans"
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17)"
+    "reason": "manual: wrong words or sentences (P1-17); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/google-genai/chat.md": {
     "langs": [
@@ -122,7 +155,7 @@
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: rejected for translated comments in application.properties blocks, now accepted"
+    "reason": "manual: rejected for translated comments in application.properties blocks, now accepted; AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/google-genai/decision.md": {
     "langs": [
@@ -152,10 +185,12 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/ollama/chat.md": {
     "langs": [
+      "ja",
       "ko",
-      "zh-Hans"
+      "zh-Hans",
+      "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-20, P3-68)"
+    "reason": "manual: wrong words or sentences (P1-20, P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/ollama/decision.md": {
     "langs": [
@@ -171,16 +206,21 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/chat.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17)"
+    "reason": "manual: wrong words or sentences (P1-17); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/responses.md": {
     "langs": [
+      "ja",
       "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/models/openai/speech.md": {
     "langs": [
@@ -200,6 +240,15 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/stores/session-jdbc.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/apache-cassandra.md": {
     "langs": [
       "zh-Hant"
@@ -217,6 +266,15 @@
       "ja"
     ],
     "reason": "manual: wrong words or sentences (P1-20)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/opensearch.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/integrations/vector-stores/redis.md": {
     "langs": [
@@ -237,6 +295,15 @@
       "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/examples.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/annotations/index.md": {
     "langs": [
@@ -271,17 +338,21 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/client/modern.md": {
     "langs": [
+      "ja",
       "ko",
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/client/transports.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P3-68)"
+    "reason": "manual: wrong words or sentences (P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/index.md": {
     "langs": [
@@ -299,16 +370,38 @@
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/modern.md": {
     "langs": [
       "ja",
+      "ko",
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/stateless.md": {
     "langs": [
-      "ja"
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
     ],
-    "reason": "incomplete translation: code blocks 11/10"
+    "reason": "manual: AsciiDoc conversion fixed (P1-19); incomplete translation: code blocks 11/10"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/stdio-sse.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/mcp/server/streamable-http.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/chat-memory.md": {
     "langs": [
@@ -319,10 +412,12 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/chat-client.md": {
     "langs": [
+      "ja",
+      "ko",
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P3-68)"
+    "reason": "manual: wrong words or sentences (P1-17, P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/memory/session/compaction.md": {
     "langs": [
@@ -382,9 +477,12 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/prompts/index.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17)"
+    "reason": "manual: wrong words or sentences (P1-17); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/prompts/patterns.md": {
     "langs": [
@@ -418,6 +516,15 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/rag/vector-store/vectors.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/reference/glossary.md": {
     "langs": [
       "zh-Hant"
@@ -439,15 +546,27 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/structured-output/validation.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P3-68)"
+    "reason": "manual: wrong words or sentences (P3-68); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/argument-augmentation.md": {
     "langs": [
       "zh-Hant"
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/chatmodel.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/confirmation.md": {
     "langs": [
@@ -456,11 +575,23 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17)"
   },
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/loop.md": {
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/defining.md": {
     "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/loop.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: wrong words or sentences (P1-17, P1-20); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/tools/mcp.md": {
     "langs": [
@@ -506,9 +637,12 @@
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/anthropic-sdk.md": {
     "langs": [
-      "zh-Hans"
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20); AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/archive.md": {
     "langs": [
@@ -524,13 +658,23 @@
     ],
     "reason": "manual: wrong words or sentences (P1-17, P1-20)"
   },
-  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-0.md": {
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-1-x.md": {
     "langs": [
+      "ja",
       "ko",
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: a code span in the source was converted wrong"
+    "reason": "manual: AsciiDoc conversion fixed (P1-19)"
+  },
+  "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-0.md": {
+    "langs": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "reason": "manual: a code span in the source was converted wrong; AsciiDoc conversion fixed (P1-19)"
   },
   "spring-ai-docs/src/main/antora/modules/ROOT/pages/upgrading/spring-ai-2-1.md": {
     "langs": [
@@ -539,6 +683,6 @@
       "zh-Hans",
       "zh-Hant"
     ],
-    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68)"
+    "reason": "manual: wrong words or sentences (P1-17, P1-20, P3-68); AsciiDoc conversion fixed (P1-19)"
   }
 }

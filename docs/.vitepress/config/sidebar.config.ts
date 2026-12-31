@@ -27,7 +27,10 @@ function generateSidebarNode(lang: string, framework: string, type: string, side
         const label =
             (node.text && locale[node.text]) ??
             (node.link ? getTitleFromMarkdown(framework, relativePrefixDir, node.link) : node.text);
-        const localizedText = label && substituteVariables(label, variables);
+        const plainText = label && substituteVariables(label, variables);
+        // VitePress puts a label in as HTML: `Agent<I, O>` lost its `<I, O>` (P1-19).
+        // Without the status it is a page heading, which is plain text.
+        const localizedText = withStatus && plainText ? escapeLabel(plainText) : plainText;
 
         const status = withStatus && node.link && framework === 'MKDocs' ? getPageStatus(relativePrefixDir, node.link, locale) : '';
 
@@ -147,7 +150,12 @@ export function getPageStatus(rootDir: string, filePath: string, locale: Record<
  */
 function pageTitle(rootDir: string, filePath: string, variables: Record<string, string>) {
     const title = getTitleFromMarkdown('Writerside', rootDir, filePath.replace(/[?#].*$/, ''));
-    return title && substituteVariables(title, variables).replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;');
+    return title && escapeLabel(substituteVariables(title, variables));
+}
+
+/** A label or title as HTML; an entity already in it stays one. */
+function escapeLabel(text: string) {
+    return text.replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;');
 }
 
 function getWritersideTitle(content: string) {

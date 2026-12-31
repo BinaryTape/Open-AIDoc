@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { createMarkdownRenderer, type MarkdownRenderer } from 'vitepress'
 import { registerMarkdownPlugins } from '../docs/.vitepress/config/markdown.config'
 import { WS_INLINE_TAGS } from '../docs/.vitepress/config/inline-tags.config'
-import { renderTex } from '../docs/.vitepress/plugins/markdown/writerside/markdown-it-ws-math'
+import { renderAsciiMath, renderTex } from '../docs/.vitepress/plugins/markdown/writerside/markdown-it-ws-math'
 
 const render = async (md: MarkdownRenderer, src: string) =>
   (await md.renderAsync(src, { relativePath: 'kotlin/kotlin-tour-functions.md', cleanUrls: true })).trim()
@@ -49,6 +49,16 @@ describe('Writerside <math>, TeX rendered as on kotlinlang.org', () => {
     const html = await render(md, '<deflist collapsible="true">\n<def title="Hint">\nThe formula is <math>πr^2</math>.\n</def>\n</deflist>')
     expect(html).toContain('<span class="ws-math"><svg')
     expect(html).not.toContain('<math>')
+  })
+
+  // Spring AI, rag/vector-store/vectors: AsciiMath reads what TeX does not (vec{A}, a brace left open)
+  it('renders AsciiMath, as docs.spring.io does', async () => {
+    const formula = 'similarity(vec{A},vec{B}) = \\cos(\\theta) = \\frac{\\vec{A}\\cdot\\vec{B}}{||\\vec{A}\\||\\cdot||\\vec{B}||'
+    const html = await render(md, `Then <math type="asciimath">${formula}</math>.`)
+    expect(html).toMatch(/^<p>Then <span class="ws-math"><svg [\s\S]*<\/svg><\/span>\.<\/p>$/)
+    expect(html).not.toMatch(/<math|<em>/)
+    // A * is a dot, not a star
+    expect(renderAsciiMath('a * b')).toContain('data-c="22C5"')
   })
 
   it('leaves code alone', async () => {

@@ -28,6 +28,13 @@ function sidebar(type: string, pages: Record<string, { label?: string, source: s
   }
 }
 
+describe('a label with < in it (P1-19)', () => {
+  it('shows it: VitePress puts the label in as HTML', () => {
+    const [page] = sidebar('spring-ai', { foundations: { label: 'Agent<I, O> & more &amp; less', source: '# x\n' } })
+    expect(page.text).toBe('Agent&lt;I, O> &amp; more &amp; less')
+  })
+})
+
 describe('the links to the previous and next page (P2-76)', () => {
   it('name a Writerside page by its title, and leave its label in the sidebar', () => {
     const [guide, same, untitled, topic] = sidebar('kotlin', {

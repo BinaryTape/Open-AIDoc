@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
@@ -10,6 +10,7 @@ import {
   withCallouts,
 } from '../tools/pipeline/processors/AsciidocProcessor.mjs'
 import {
+  convertSpringAiPages,
   mapSpringAiDocPath,
   pageAliases,
   springAiMovedPages,
@@ -33,8 +34,8 @@ beforeAll(async () => {
 
 afterAll(() => rmSync(antora, { recursive: true, force: true }))
 
-const convert = (source: string, page = 'chatclient/basics', pageTitles = new Map<string, string>()) =>
-  convertAntoraPage(source, { page, module, pageTitles, imageBase: '/spring-ai/' })
+const convert = (source: string, page = 'chatclient/basics', pageTitles = new Map<string, string>(), movedPages = new Map<string, string>()) =>
+  convertAntoraPage(source, { page, module, pageTitles, imageBase: '/spring-ai/', movedPages })
 
 describe('Spring AI: AsciiDoc to Markdown', () => {
   it('keeps the title and gives each section its Antora id', () => {
@@ -112,6 +113,72 @@ describe('Spring AI: AsciiDoc to Markdown', () => {
 
   it('writes characters, not entities, except those Markdown or Vue would read as markup', () => {
     expect(convert("= T\n\nIt's -- `Map<String, Object>` and a <b> tag.\n")).toContain('It’s — `Map<String, Object>` and a &lt;b&gt; tag.')
+  })
+})
+
+// Asciidoctor goes on reading the text the converter's inline Markdown is in,
+// and took it for its own markup. The sources are upstream's sentences.
+describe('Spring AI: inline markup (P1-19)', () => {
+  const text = (adoc: string) => convert(`= T\n\n${adoc}\n`).replace('# T\n\n', '').trimEnd()
+
+  it('fills in attributes in a code block that asks for it, and only there', () => {
+    const block = (subs: string) => `[source,xml${subs}]\n----\n<version>{spring-ai-version}</version>\n----`
+    expect(text(block(',subs="attributes+"'))).toBe('```xml\n<version>2.1.0</version>\n```')
+    expect(text(block(''))).toBe('```xml\n<version>{spring-ai-version}</version>\n```')
+    expect(text(`[tabs]\n======\nMaven::\n+\n${block(',subs="attributes+"')}\n======`)).toContain('```xml [Maven]\n<version>2.1.0</version>\n```')
+  })
+
+  it('keeps a * in code', () => {
+    expect(text('such as `classpath:docs/*.md` or locations that start with `classpath*:`.')).toBe('such as `classpath:docs/*.md` or locations that start with `classpath*:`.')
+    expect(text('from `spring.ai.openai.chat.*` to `spring.ai.openai.responses.*`.')).toBe('from `spring.ai.openai.chat.*` to `spring.ai.openai.responses.*`.')
+    expect(text('* *Updates:* `chat.memory.redis.*` → `chat.memory.repository.redis.*`')).toBe('- **Updates:** `chat.memory.redis.*` → `chat.memory.repository.redis.*`')
+    expect(text('Match `docs/**` and `src/**`, or `_a_ b`.')).toBe('Match `docs/**` and `src/**`, or `_a_ b`.')
+  })
+
+  it('ends a code span before a plural s or a possessive', () => {
+    expect(text('- the `ToolCallPart`s become `tool_calls`;')).toBe('- the `ToolCallPart`s become `tool_calls`;')
+    expect(text("`MessageChatMemoryAdvisor`'s default is `X + 200` or `Y`.")).toBe("`MessageChatMemoryAdvisor`'s default is `X + 200` or `Y`.")
+    expect(text('NOTE: Here are the supported `<model-name>`s:')).toBe('::: info\nHere are the supported `<model-name>`s:\n:::')
+  })
+
+  it('shows an escaped URL and a URL in code as they are', () => {
+    expect(text('|===\n|URL |Settings\n\n|`\\http://localhost:3000/sse`\n|`url: http://localhost:3000` +\n`sse-endpoint: /sse`\n|===')).toContain(
+      '| `http://localhost:3000/sse` | `url: http://localhost:3000`<br> `sse-endpoint: /sse` |',
+    )
+  })
+
+  it('makes a link in strong text a link', () => {
+    expect(text('*https://www.promptingguide.ai/techniques/zeroshot[Zero-shot], https://x.dev/few[Few-shot]*: text')).toBe(
+      '**[Zero-shot](https://www.promptingguide.ai/techniques/zeroshot), [Few-shot](https://x.dev/few)**: text',
+    )
+  })
+
+  it('puts a link around the code that holds it', () => {
+    expect(text('the type `xref:models/chat.adoc#ChatResponse[ChatResponse]`.')).toBe('the type [`ChatResponse`](../models/chat.md#ChatResponse).')
+  })
+
+  it('writes the characters of code, in admonitions too', () => {
+    expect(text('NOTE: Use `toolNames(...)` or `List<String>`.')).toBe('::: info\nUse `toolNames(…)` or `List<String>`.\n:::')
+    expect(text("Compare with `<=`, `a -> a.b()` and `don't`.")).toBe("Compare with `<=`, `a -> a.b()` and `don't`.")
+  })
+
+  it('marks a formula for the site to draw', () => {
+    expect(text('The angle stem:[\\theta] and stem:[a_1 * b_2].')).toBe('The angle <math type="asciimath">\\theta</math> and <math type="asciimath">a_1 * b_2</math>.')
+    expect(text('latexmath:[\\frac{a}{b}]')).toBe('<math>\\frac{a}{b}</math>')
+  })
+
+  it('writes bold, not bold italic, for **text**', () => {
+    expect(text('- **Accuracy**: yes, _maybe_.')).toBe('- **Accuracy**: yes, *maybe*.')
+  })
+
+  it('leaves the address of a link out of a heading’s id, as docs.spring.io does', () => {
+    expect(text('== https://modelcontextprotocol.io/specification/server/tools[Tools]')).toBe('## [Tools](https://modelcontextprotocol.io/specification/server/tools) {#_tools}')
+    expect(text('See <<_tools>>.\n\n== https://x.dev/tools[Tools]')).toContain('See [Tools](#_tools).')
+  })
+
+  it('links a page by an address it had before', () => {
+    const moved = new Map([['api/mcp/client-docs', 'mcp/client/index']])
+    expect(convert('= T\n\nxref:api/mcp/client-docs.adoc#_types[types]\n', 'mcp/server/stdio-sse', new Map(), moved)).toContain('[types](../client/index.md#_types)')
   })
 })
 
@@ -214,6 +281,12 @@ describe('Spring AI: pages moved upstream (P2-104)', () => {
       writeFileSync(join(pages, 'chatclient/index.adoc'), '= ChatClient\n:page-aliases: api/chatclient.adoc\n\nText.\n')
       writeFileSync(join(pages, 'mcp/client/index.adoc'), '= MCP Client\n:page-aliases: api/mcp/mcp-client-boot-starter-docs.adoc\n')
       writeFileSync(join(pages, 'index.adoc'), '= Spring AI\n')
+      // A link to an old address goes to the page (P1-19)
+      writeFileSync(join(clone, 'spring-ai-docs/src/main/antora/antora.yml'), 'name: ai\n')
+      writeFileSync(join(pages, 'index.adoc'), '= Spring AI\n\nxref:api/chatclient.adoc[]\n')
+      const index = 'spring-ai-docs/src/main/antora/modules/ROOT/pages/index'
+      expect(await convertSpringAiPages(clone, [`${index}.adoc`])).toEqual([`${index}.md`])
+      expect(readFileSync(join(clone, `${index}.md`), 'utf8')).toContain('[ChatClient](./chatclient/index.md)')
       expect(springAiStrategy.getMovedPages).toBe(springAiMovedPages)
       expect([...(await springAiMovedPages(clone))]).toEqual([
         ['api/chatclient.md', 'chatclient/index.md'],

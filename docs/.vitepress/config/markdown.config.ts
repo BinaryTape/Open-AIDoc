@@ -61,6 +61,7 @@ import markdownItLinkifyCjk from "../plugins/markdown/common/markdown-it-linkify
 import markdownItExplicitHash from "../plugins/markdown/common/markdown-it-explicit-hash"
 import markdownItFenceInfoTrim from "../plugins/markdown/common/markdown-it-fence-info-trim"
 import markdownItMermaid from "../plugins/markdown/common/markdown-it-mermaid"
+import markdownItLinkedDiagram from "../plugins/markdown/common/markdown-it-linked-diagram"
 import markdownItIndentedCode from "../plugins/markdown/common/markdown-it-indented-code"
 import markdownItDedupeAttrs from "../plugins/markdown/common/markdown-it-dedupe-attrs"
 import markdownItTaskList from "../plugins/markdown/common/markdown-it-task-list"
@@ -195,6 +196,8 @@ export function registerMarkdownPlugins(md: any) {
   // After every other HTML renderer: they see the <code-block> tag, which
   // this one then replaces with a code block from the fence renderer above.
   md.use(markdownItWsCodeBlock)
+  // Spring AI's overview maps, whose parts are links (P1-19)
+  md.use(markdownItLinkedDiagram)
   // The outermost fence renderer: a Mermaid diagram keeps the code block
   // the ones above make as its fallback (P1-14).
   md.use(markdownItMermaid)
